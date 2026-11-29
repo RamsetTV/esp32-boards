@@ -10,8 +10,8 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 
 | Variant | Short description | State |
 |---|---|---|
-| Nano | 1 output, 5 to 24 V | (coming soon) |
-| Mini | 2 outputs, 5 to 24 V | (coming soon) |
+| [Nano](Nano/) | 1 output, 5 to 24 V | Design, not built. Schematics and manufacturing data of all revisions are available. |
+| [Mini](Mini/) | 2 outputs, 5 to 24 V | Design, not built. Schematics and manufacturing data of all revisions are available. |
 | [Lite](Lite/) | 4 outputs, 12 to 24 V | V2.0 is built and partly tested and has known faults. Newer revisions contain the corrections and exist as designs. Ready-made firmware images are available for every revision. |
 | Max Eco | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V | (coming soon) |
 | Max | same as Max Eco, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | (coming soon) |

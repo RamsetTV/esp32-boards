@@ -10,8 +10,8 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| Nano | 1 Ausgang, 5 bis 24 V | (folgt) |
-| Mini | 2 Ausgänge, 5 bis 24 V | (folgt) |
+| [Nano](Nano/README.de.md) | 1 Ausgang, 5 bis 24 V | Entwurf, nicht gebaut. Schaltpläne und Fertigungsdaten aller Fassungen sind vorhanden. |
+| [Mini](Mini/README.de.md) | 2 Ausgänge, 5 bis 24 V | Entwurf, nicht gebaut. Schaltpläne und Fertigungsdaten aller Fassungen sind vorhanden. |
 | [Lite](Lite/README.de.md) | 4 Ausgänge, 12 bis 24 V | V2.0 ist gebaut und teilweise getestet und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und liegen als Entwurf vor. Für jede Fassung gibt es fertige Firmware-Images. |
 | Max Eco | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V | (folgt) |
 | Max | wie Max Eco, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | (folgt) |
