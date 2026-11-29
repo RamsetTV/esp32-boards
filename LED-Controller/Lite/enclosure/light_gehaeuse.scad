@@ -203,7 +203,7 @@ if (teil == "lichtleiter_luefter") light_pipe(H_luefter + top_t - 1.1);
 if (teil == "stopfen")             stopfen_druck(stopfen_m, stopfen_h);
 
 // ---- Steckdosen-Halter (Befestigung ohne Bohren): Boden ohne Wandlaschen + flache Rahmenplatte nach oben ----
-// Grundmasse aus dem vorhandenen Halter des Nutzers (Tinkercad-Modell, 19.11.2026), Ausfuehrung verfeinert.
+// Grundmasse aus einem vorhandenen Halter uebernommen, Ausfuehrung verfeinert.
 st_loch      = 72.5;   // quadratische Oeffnung: Metallring der Steckdose (Normraster 71 mm) + 0,75 mm Luft je Seite; bis 20.11.2026: 76 (zu gross)
 st_abdeckung = 80.2;   // Aussenmass Abdeckung mit Rahmen, gemessen (Gira)
 st_kanal_b   = 9.5;    // lichte Breite des Kabeltunnels (zwei Kabel bis ca. 4,5 mm nebeneinander)

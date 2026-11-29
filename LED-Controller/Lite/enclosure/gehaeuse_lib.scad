@@ -157,7 +157,7 @@ module stopfen_druck(m, h_oben) {
 // ---------- STECKDOSEN-RAHMEN (Befestigung ohne Bohren) ----------
 // Flache Platte an der Oberkante des Bodens, so breit wie der Boden. Sie liegt um den Steckdoseneinsatz herum auf der
 // Wand; der Abdeckrahmen der Steckdose drueckt sie mit seinem Rand fest. Die Box haengt darunter.
-// Grundmasse wie beim vorhandenen Halter des Nutzers (Tinkercad-Modell vom 19.11.2026): Oeffnung 76 x 76 mm, Platte 2 mm.
+// Grundmasse wie bei einem vorhandenen Halter: Oeffnung 76 x 76 mm, Platte 2 mm.
 // Feiner ausgefuehrt: sichtbarer Rand rund um die Abdeckung ueberall gleich breit, Sichtkanten angeschraegt,
 // Ecken gerundet (aussen wie das Gehaeuse, innen 1,5 mm), sanfte Rampe zum Boden. Zusammen mit base([], mauern) verwenden.
 //   loch       Kantenlaenge der quadratischen Oeffnung (Metallring passt hindurch, Abdeckrahmen liegt auf dem Rand)
