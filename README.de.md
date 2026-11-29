@@ -1,5 +1,3 @@
-<p align="center"><img src="images/RamsetTV.png" width="150" alt="RamsetTV"></p>
-
 # Platinen für Home Assistant – Arbeitsstand
 
 *English version: [README.md](README.md)*
