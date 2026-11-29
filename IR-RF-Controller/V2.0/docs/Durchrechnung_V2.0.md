@@ -1,0 +1,78 @@
+# IR-RF-Controller V2.0 – Durchrechnung und Abgleich mit den Datenblättern
+
+Stand 20.11.2026. Grundlage: Soll-Netzliste `netlist_irrf_v2.mjs` (76 Bauteile, 53 Netze, deckungsgleich mit dem Layout)
+und die Hersteller-Datenblätter der verbauten Typen. Die Platine V2.0 ist noch nicht gebaut; alle Werte sind gerechnet.
+Werte ohne Datenblatt-Angabe sind als Richtwert gekennzeichnet.
+
+## 1. Befunde (was nicht glatt aufgeht)
+
+| Nr. | Stelle | Befund | Vorschlag für V2.0 |
+|---|---|---|---|
+| 1 | U7 DMX-Baustein | **Erledigt am 20.11.2026:** Der ursprünglich vorgesehene ISO3082 ist laut Datenblatt nur für 200 kbit/s ausgelegt (Flanken 0,5–1,5 µs), DMX läuft mit 250 kbit/s. In V2.0 sitzt jetzt der ISO3088DWR (C39386): gleiche Bauform und Belegung, 20 Mbit/s. Die gebaute V1.1 hat noch den ISO3082 (DMX dort ungetestet). | Eingebaut. |
+| 2 | U2 LM66100 (Trennschalter zum ESP) | **Erledigt am 20.11.2026:** CE lag an Masse (Schalter immer an, sobald die Platine versorgt ist). Jetzt liegt CE am Ausgang (ESP3V3) – so sperrt der Baustein laut Datenblatt gegen Rückspeisung – und ST an Masse. | Eingebaut. |
+| 3 | IR-Strang A (2 × IR333-A) | **Erledigt am 20.11.2026:** Mit R6 = 10 Ω wären es bei 50 % Tastverhältnis (ESPHome-Standard) ungünstigst 114 mA Mittelwert und 179 mW gewesen (Grenzen 100 mA, 150 mW). Jetzt R6 = 12 Ω (C17913, 1206, 0,25 W, bei JLC „Extended"): ungünstigst 197 mA Puls, bei 50 % also unter 100 mA. V2.0 braucht damit keine Sondereinstellung in der Firmware. | Eingebaut. |
+| 4 | J7 Klinke | Welche Lötfläche Spitze und welche Schaft ist, lässt sich aus dem Datenblatt nicht ableiten (Bibliothek zählt 2–5, Datenblatt 1–4). | An der gebauten V1.1 mit dem Durchgangsprüfer ausmessen, dann dokumentieren. |
+| 5 | U1 AMS1117 | Datenblatt nennt 22 µF **Tantal** am Ausgang für sichere Stabilität; verbaut sind 22 µF Keramik. Die V1.1 läuft damit stabil. | Keine Änderung, nur vermerkt. |
+| 6 | Relaiskontakte | Relais selbst 10 A / 250 V, die Platine aber nicht: Leiterbahnen 0,76 mm (etwa 2 A), Abstand zu fremdem Kupfer 0,25–0,46 mm. | Nur Kleinspannung schalten (wie vorgesehen); so in die Anleitung schreiben. |
+| 7 | R7 (56 Ω, 0603, Klinke) | **Erledigt am 20.11.2026:** Mit externem Sender bei 50 % sind es während des Sendens typ. 0,12 W, ungünstigst 0,14 W. Der bisherige Typ trug 0,1 W. Jetzt sitzt dort der Panasonic ERJ-PA3F56R0V (C441914): gleicher Wert, gleiche Bauform 0603, aber 0,25 W. Der Strom durch den externen Sender bleibt unverändert. | Eingebaut. |
+| 8 | Versorgung der DMX-Busseite (U6 B0505S → U7) | **Grundlast erledigt am 20.11.2026:** R20 und R24 (je 470 Ω parallel) ziehen zusammen 21 mA und erfüllen die Mindestlast des Wandlers allein, unabhängig vom Eigenverbrauch des DMX-Bausteins. Es bleibt: Der Wandler ist ungeregelt: bei wenig Last liefert er typ. +5 %, höchstens +10 %, und folgt der Eingangsspannung. Bei 5,0 V am Eingang und DMX im Empfang ergibt das typ. 5,24 V (höchstens 5,5 V) – in Ordnung. Bei 5,25 V vom Netzteil sind es typ. 5,6 V, im ungünstigsten Fall 5,8 V; empfohlen sind für U7 höchstens 5,5 V, zerstörungsfrei bis 6 V. | Für V2.0 vermerkt; mit einem Netzteil nahe 5,0 V unkritisch. |
+
+## 2. IR-Sender
+
+Vorwärtsspannungen aus den Datenblättern: IR333-A 1,4 V typ. / 1,8 V max. bei 100 mA, 2,6 V typ. bei 1 A;
+TSAL6400 1,35 V typ. / 1,6 V max. bei 100 mA, 2,6 V typ. bei 1 A. Dazwischen linear gerechnet.
+
+| Strang | Aufbau | Pulsstrom min. / typ. / max. | Grenze laut Datenblatt | Mittel bei 33 % | Mittel bei 50 % |
+|---|---|---|---|---|---|
+| A gebündelt (±10°) | 5 V – R6 12 Ω – LED2 – LED3 | 95 / 166 / 197 mA | 100 mA Dauer, 1 A Puls (≤ 100 µs, ≤ 1 %), 150 mW | 55 / 65 mA | 83 / 98 mA |
+| B breit, liegend (±25°) | 5 V – R19 + R21 (20 Ω) – LED4 | 152 / 176 / 192 mA | 100 mA Dauer, 200 mA bei 50 % Tastverhältnis, 160 mW | 59 / 64 mA | 88 / 96 mA |
+| C breit, stehend (±25°) | 5 V – R22 + R23 (20 Ω) – LED7 | 152 / 176 / 192 mA | wie B | 59 / 64 mA | 88 / 96 mA |
+
+(min.: 4,75 V und höchste Vorwärtsspannung; max.: 5,25 V und 0,1 V unter der typischen Vorwärtsspannung.)
+
+- Summe: etwa 520 mA Pulsstrom, 170 mA Mittel bei 33 %, 260 mA bei 50 % – jeweils nur während gesendet wird.
+- Vorwiderstände (1206, 0,25 W): R6 0,11 W (33 %) bzw. 0,17 W (50 %), ungünstigst 0,23 W; R19/R21/R22/R23 je 0,10 W bzw. 0,15 W.
+- Q1 AO3400A: Schwelle 0,65–1,45 V, Einschaltwiderstand ≤ 48 mΩ bei 2,5 V. Verlust unter 10 mW.
+- Gate-Ansteuerung: IR_TX – R8 100 Ω – C19 100 nF – Gate, R9 100 kΩ nach Masse, D3 klemmt bei etwa −0,4 V.
+  Das Gate pendelt im Betrieb zwischen etwa −0,4 V und +2,9 V, also sicher aus und sicher voll ein.
+  Bleibt der Pin dauerhaft auf „ein", entlädt R9 das Gate mit 10 ms Zeitkonstante: nach 8–16 ms ist der Transistor aus.
+  Stoßstrom am ESP-Pin höchstens 33 mA für unter 1 µs.
+- Beim Start ist der IR-Sender aus (Gate über R9 an Masse, keine Gleichstromverbindung zum Pin).
+
+## 3. Versorgung
+
+| Verbraucher | Strom aus 5 V | Quelle |
+|---|---|---|
+| ESP32 über U1/U2 | etwa 100 mA im Mittel, Spitzen bis etwa 500 mA | Richtwert |
+| 2 Funkmodule E07 (CC1101) | 2 × 18 mA Empfang, 32 mA Senden | Datenblatt |
+| DMX-Baustein Logikseite, TSOP4838, Anzeige-LEDs | etwa 15 mA | Datenblätter |
+| Relaisspule | 71 mA (0,36 W), zieht ab 3,75 V an | Datenblatt |
+| DMX isoliert (B0505S + ISO3088) | etwa 40 mA Empfang, 90 mA Senden | gerechnet |
+| IR während des Sendens | 170 mA (33 %) bis 260 mA (50 %) | Abschnitt 2 |
+| **Spitze gesamt** | **etwa 1,0 A** | |
+
+- Netzteil 5 V / 1,5 A (steht so auf der Platine) reicht. USB-C: 5,1 kΩ an CC1 und CC2, richtig für 5 V.
+- U1 AMS1117-3.3: 1 A, Strombegrenzung ab 0,9 A, Abfall 1,1 V typ. / 1,3 V max. bei 0,8 A. Braucht also mindestens 4,6 V am Eingang;
+  bei schwachem Netzteil oder langem Kabel ist das die knappste Stelle. Verlust typ. 0,26 W (zulässig 1,2 W).
+- U2 LM66100: 1,5 A, 79–125 mΩ, Abfall bei 0,5 A unter 65 mV.
+- Leiterbahnen VBUS und 3V3 durchgehend 0,5 mm; für 1 A in Ordnung.
+- B0505S-1WR3: verlangt mindestens 10 % Last (20 mA). Vorhanden: R20 und R24, je 470 Ω parallel = 21,3 mA bei 5,0 V – die Mindestlast ist damit ohne den DMX-Baustein erfüllt (dessen typischer Verbrauch ist im Datenblatt nicht angegeben, höchstens 15 mA). Jeder der beiden Widerstände trägt 53 mW, im ungünstigsten Fall (5,8 V) 72 mW (0805, 125 mW).
+
+## 4. Anschlussbelegungen gegen Datenblatt geprüft – in Ordnung
+
+- U1 AMS1117 (1 Masse, 2 Ausgang, 3 Eingang, Fahne Ausgang).
+- U3/U4 E07-400MM10S / E07-900MM10S: 1 VCC, 2/7/16 Masse, 6 Antenne, 12 MISO, 13 MOSI, 14 CSN, 15 SCK, 18 GDO0, 20 GDO2; 1,8–3,6 V.
+- U5 TSOP4838: 1 Ausgang, 2 Masse, 3 Versorgung; 2,5–5,5 V; Filter 100 Ω + 10 µF.
+- Q1/Q2 AO3400A: 1 Gate, 2 Source, 3 Drain. D1/D3 1N4148WS: Kathode an Anschluss 1 (D1 Freilauf, D3 Gate-Klemme).
+- K1 SRD-05VDC-SL-C: Spule an 1 und 4, Wechsler an 5; Öffner/Schließer passen zur Maßzeichnung.
+- U6 B0505S: 1 Masse, 2 Eingang, 3 isolierte Masse, 4 isolierte 5 V.
+- U7 ISO3088 (Belegung wie ISO3082): 1 Logikversorgung (3,3 V zulässig), 3 R, 4 RE, 5 DE, 6 D, 12 = A, 13 = B, 16 isolierte 5 V.
+  XLR: 1 isolierte Masse, 2 = B (Data−), 3 = A (Data+); Eingang Stecker, Ausgang Buchse.
+- D2 PSM712: Leitungen an 1 und 2, Masse an 3.
+- Kondensatoren: 22 µF/25 V, 10 µF/10 V, 1 µF/50 V, 100 nF/50 V – überall mindestens doppelte Betriebsspannung.
+
+## 5. Zustände beim Einschalten
+
+- IR aus (siehe Abschnitt 2), Relais aus (R12 100 kΩ am Gate von Q2), DMX auf Empfang (R16 10 kΩ an DE).
+- Startrelevante ESP-Pins: IO12, IO0, IO2 unbenutzt; IO5 (CS 433) über R4 auf 3,3 V; IO15 (Status-LED 2) beeinflusst nur die Startmeldungen.
+- Taster an IO34 mit eigenem 10-kΩ-Widerstand (der Pin hat keinen internen).
