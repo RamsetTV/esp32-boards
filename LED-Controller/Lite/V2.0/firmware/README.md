@@ -4,7 +4,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 
 **Licence:** these files are derived from WLED. They are licensed under the **EUPL 1.2** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
 
-**Status:** A firmware with these pins, extensions and patches is in use on the built V2.0 (WLED 16.0.1). For the publication the settings file was changed to neutral default values (SK6812 RGBW, 30 LEDs per output, the default brightness limiter of WLED). With these neutral values the firmware has been built (see the images below). It has not been installed on a board yet.
+**Status:** A firmware with these pins, extensions and patches is in use on the built V2.0 (WLED 16.0.1). The settings file here uses default values: SK6812 RGBW, 30 LEDs per output and the default brightness limiter of WLED. With these default values the firmware has been built (see the images below). It has not been installed on a board yet.
 
 ## Ready-made firmware images
 
@@ -13,7 +13,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 | `LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. |
 | `LED-Controller-Lite_V2.0_WLED-16.0.1_update.bin` | Update of a board on which WLED is already running. The file is installed through the WLED web interface (manual OTA update). |
 
-The images were built from the files in this folder with WLED 16.0.1. The optional patch is not included. The images contain no WiFi data, no MQTT data and no personal configuration.
+The images were built from the files in this folder with WLED 16.0.1. The optional patch is not included.
 
 **The images have not been installed on a board yet.**
 
@@ -28,7 +28,7 @@ First installation with esptool: `esptool --chip esp32 write-flash 0x0 LED-Contr
 | `patches/temperature_sensor_clone.patch` | Temperature sensor: the firmware also accepts DS18B20-compatible sensors whose serial number has an invalid checksum. If no sensor answers at the start, the firmware searches again every 15 seconds. In the case of an error, the information page shows a diagnostic line. |
 | `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in German. |
 
-The settings contain no WiFi data, no MQTT data and no personal configuration. WLED asks for the WiFi data at the first start.
+WLED asks for the WiFi data at the first start.
 
 ## How to build the firmware
 
