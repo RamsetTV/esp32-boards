@@ -20,7 +20,7 @@ teil = "alles";
 H = 29;           // Innenhoehe: XLR-Flansch Neutrik (Achse ~12 mm, Flansch 31 mm hoch -> ~27,5 mm)
 xlr_axis = 12;    // Achshoehe XLR ueber Platine
 sma_axis = 6.5;   // Achshoehe SMA ueber Platine. An der gebauten V1.1 gemessen (siehe unten); bis 22.11.2026 stand hier die Annahme 4,2
-                  // -> die Antennenloecher fuer V1.x sassen 2,3 mm zu tief. Seit 23.11.2026 mittig um die Buchsen (Wunsch).
+                  // -> die Antennenloecher fuer V1.x sassen 2,3 mm zu tief. Seit 23.11.2026 mittig um die Buchsen.
 
 tabs = [["L", 22], ["L", 72], ["R", 22], ["R", 72]];
 
@@ -58,7 +58,7 @@ usb_v23 = [43.41, 53.11, 3.7, -0.2];
 
 function oeffnungen(k, u = usb_alt, s8 = sma868, s4 = sma433) = [
   // Klinke IR-Sender (J7) + SMA 868 MHz (J6) + SMA 433 MHz (J5): seit 22.11.2026 abends drei EINZELNE Rundloecher statt eines
-  // Langlochs - jedes zur Haelfte im Boden (Wiege in der Mauer) und zur Haelfte in der Haube ("halb halb", Wunsch nach dem zweiten Druck)
+  // Langlochs - jedes zur Haelfte im Boden (Wiege in der Mauer) und zur Haelfte in der Haube (geaendert nach dem zweiten Druck)
   ["L", [k, s8, s4], 0, 0, "einzeln"],
   ["L", u[0], u[1], u[2]],               // USB-C (J1)
   ["B", 19.3, 24, xlr_axis, "round"],    // XLR DMX OUT (J10)
@@ -100,7 +100,7 @@ mauern = mauern_f(klinke);
 stopfen_m = mauern[6];  stopfen_h = 16.0;
 
 // ---- Stuetzen vom Deckel auf die Steckverbinder (22.11.2026) ----
-// Wunsch: Der Deckel soll die Anschluesse von oben beruehren, damit Einsteck- und Hebelkraefte vom Gehaeuse aufgenommen werden;
+// Der Deckel soll die Anschluesse von oben beruehren, damit Einsteck- und Hebelkraefte vom Gehaeuse aufgenommen werden;
 // bei den DMX-Buchsen druecken sich die Buchsen beim Einstecken oben nach innen -> zusaetzlich ein Anschlag HINTER der Buchse.
 // Masse der Neutrik-Buchsen aus den Massblaettern abgegriffen (Vektorzeichnung, etwa +-0,2 mm) - VOR DEM DRUCK AN DER PLATINE PRUEFEN:
 //   DMX OUT J10 = NC3FAH1 (mit PUSH): Achse x = 19,05, 12,5 mm ueber der Platine. Flansch-Vorderseite liegt 4,89 mm HINTER der
@@ -161,7 +161,7 @@ module deckel(v2 = false) {
   hood(H, openings, v2 ? concat(holes, [[led7[0], led7[1], led7_loch]]) : holes,
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
        wall_slots = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 30, 88, 4, 22], ["B", 84, 91, 2, 10]],
-       label = [], kerben = kerben, halter = halter)   /* ohne Beschriftung (Wunsch 21.11.2026) */ {
+       label = [], kerben = kerben, halter = halter)   /* ohne Beschriftung */ {
     union() {}                                  // keine Anbauten
     // V2.0: 45-Grad-Schraege aussen am LED7-Loch (1 mm tief), damit der Deckel den Strahl nicht beschneidet
     if (v2) translate([led7[0], led7[1], z_pcb_top + H + top_t - 1.0]) cylinder(d1 = led7_loch, d2 = led7_loch + 2.2, h = 1.1);
