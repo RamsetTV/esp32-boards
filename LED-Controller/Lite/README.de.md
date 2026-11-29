@@ -6,9 +6,9 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 Bis zum 25.11.2026 hieß die Platine „Light“. Ältere Dateien, die Schaltpläne und der Aufdruck auf der Platine bis V2.4 verwenden noch diesen Namen.
 
-<img src="images/LED-Controller-Lite_V2.3_3d.png" alt="3D-Ansicht des LED-Controllers Lite, Fassung V2.3" width="640">
+<img src="../images/LED-Controller-Lite_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite, Fassung V2.5" width="640">
 
-*3D-Ansicht der Fassung V2.3 (Entwurf, ohne das ESP32-Modul dargestellt).*
+*3D-Ansicht der Fassung V2.5 (Entwurf, ohne das ESP32-Modul dargestellt).*
 
 **Prototyp, Work in Progress.** Nur die Fassung V2.0 ist gebaut und in Betrieb. Die V2.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen sind Entwürfe und noch nicht gebaut.
 

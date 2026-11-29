@@ -6,9 +6,9 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 
 Until 2026-11-25 the name of the board was "Light". Older files, the schematics and the text printed on the board up to V2.4 still use this name.
 
-<img src="images/LED-Controller-Lite_V2.3_3d.png" alt="3D view of the LED-Controller Lite, revision V2.3" width="640">
+<img src="../images/LED-Controller-Lite_V2.5_3d.png" alt="3D view of the LED-Controller Lite, revision V2.5" width="640">
 
-*3D view of revision V2.3 (design, shown without the ESP32 module).*
+*3D view of revision V2.5 (design, shown without the ESP32 module).*
 
 **Prototype, work in progress.** Only revision V2.0 is built and in use. V2.0 has faults. They are listed below and are corrected in the newer revisions. All newer revisions are designs and have not been built yet.
 
