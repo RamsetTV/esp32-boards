@@ -80,7 +80,7 @@ Mit Ausnahme der Strommessung sind alle oben genannten Werte aus dem Schaltplan 
 
 ## Firmware
 
-Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Jeder Ordner `firmware` enthält außerdem zwei fertige Firmware-Images: eines für die Erstinstallation über USB und eines für Updates über die WLED-Oberfläche. Die Images enthalten keine WLAN-Daten und keine persönliche Konfiguration. Sie sind gebaut und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
+Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Jeder Ordner `firmware` enthält außerdem zwei fertige Firmware-Images: eines für die Erstinstallation über USB und eines für Updates über die WLED-Oberfläche. Sie sind gebaut und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 

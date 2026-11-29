@@ -80,7 +80,7 @@ With the exception of the current measurement, all values above are calculated f
 
 ## Firmware
 
-Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. Each `firmware` folder also contains two ready-made firmware images: one for the first installation through USB and one for updates through the WLED web interface. The images contain no WiFi data and no personal configuration. They have been built and have not been installed on a board yet. Details are in the README of each `firmware` folder.
+Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. Each `firmware` folder also contains two ready-made firmware images: one for the first installation through USB and one for updates through the WLED web interface. They have been built and have not been installed on a board yet. Details are in the README of each `firmware` folder.
 
 ## Notes on the files
 
