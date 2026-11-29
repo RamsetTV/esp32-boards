@@ -1,4 +1,4 @@
-# Firmware settings – LED-Controller Lite V2.1
+# Firmware – LED-Controller Lite V2.1
 
 The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision.
 
@@ -6,7 +6,18 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 
 **Status:** This revision has not been built. For this reason these settings have not been tested on it. The pin assignment is identical to the built V2.0.
 
-Ready-made firmware images: (coming soon)
+## Ready-made firmware images
+
+| File | Use |
+|---|---|
+| `LED-Controller-Lite_V2.1_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. |
+| `LED-Controller-Lite_V2.1_WLED-16.0.1_update.bin` | Update of a board on which WLED is already running. The file is installed through the WLED web interface (manual OTA update). |
+
+The images were built from the files in this folder with WLED 16.0.1. The optional patch is not included. The images contain no WiFi data, no MQTT data and no personal configuration.
+
+**This revision has not been built. The images have not been installed on a board.**
+
+First installation with esptool: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite_V2.1_WLED-16.0.1_full.bin`
 
 ## Files
 
