@@ -83,7 +83,7 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 
 ## OpenSCAD source files
 
-`light_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in German.
+`light_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German.
 
 Two variables at the top of `light_gehaeuse.scad` select what is generated:
 
