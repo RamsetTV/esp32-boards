@@ -35,7 +35,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 | Push button | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Status LEDs that can be switched off | ❌ | ✅ | ✅ | ✅ | ✅ |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in |
-| USB-C port (firmware only, no supply) | onboard | onboard | on the DevKit | on the DevKit | on the DevKit |
+| USB-C port (firmware only, no supply) | onboard | onboard | on DevKit | on DevKit | on DevKit |
 | Copper layers | 2 | 4 | 4 | 4 | 4 |
 | Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 139.7 × 94 | 139.7 × 94 |
 
