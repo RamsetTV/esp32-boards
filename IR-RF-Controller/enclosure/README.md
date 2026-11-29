@@ -88,7 +88,7 @@ The parts for V1.1 fit the built board. This does not mean that they are free of
 
 ## OpenSCAD source files
 
-`irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in German.
+`irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German.
 
 This file has no separate switch for the board revision. The variable `teil` at the top of the file selects the part, and the name of the part determines the board revision:
 

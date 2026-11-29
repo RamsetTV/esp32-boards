@@ -88,7 +88,7 @@ Die Teile für V1.1 passen zur gebauten Platine. Das bedeutet nicht, dass sie fe
 
 ## OpenSCAD-Quelldateien
 
-`irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind in deutscher Sprache.
+`irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch.
 
 Diese Datei hat keinen eigenen Schalter für die Fassung der Platine. Die Variable `teil` am Anfang der Datei wählt das Teil, und der Name des Teils bestimmt die Fassung:
 
