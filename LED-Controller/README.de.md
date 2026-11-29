@@ -28,7 +28,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 | Höchster Gesamtstrom am Eingang | 5 A | 10 A | 12 A | 12 A | 12 A |
 | Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ | ✅ 4 A | ✅ 4 A, mit externer 5-V-Versorgung 12 A |
 | Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ | ✅ eigener Onboard-USB-C-Anschluss |
-| Messung von Spannung und Strom | ❌ | ✅ | ✅ | ✅ am Eingang und an 5 V | ✅ am Eingang und an 5 V |
+| Messung von Spannung und Strom | ❌ | ✅ | ✅ | ✅ an Eingang & 5 V | ✅ an Eingang & 5 V |
 | Temperatursensor | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Lüfteranschluss | ❌ | ❌ | ✅ | ✅ | ✅ |
 | Mikrofonanschluss | ❌ | ✅ | ✅ | ✅ | ✅ |

@@ -28,7 +28,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 | Maximum total current at the input | 5 A | 10 A | 12 A | 12 A | 12 A |
 | Separate 5 V supply for LED strips | ❌ | ❌ | ❌ | ✅ 4 A | ✅ 4 A, or 12 A with an external 5 V supply |
 | Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ | ✅ separate onboard USB-C port |
-| Voltage and current measurement | ❌ | ✅ | ✅ | ✅ at the input and at 5 V | ✅ at the input and at 5 V |
+| Voltage and current measurement | ❌ | ✅ | ✅ | ✅ on Input & 5 V | ✅ on Input & 5 V |
 | Temperature sensor | ❌ | ✅ | ✅ | ✅ | ✅ |
 | Fan connector | ❌ | ❌ | ✅ | ✅ | ✅ |
 | Microphone connector | ❌ | ✅ | ✅ | ✅ | ✅ |
