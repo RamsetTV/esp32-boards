@@ -44,12 +44,12 @@ A comparison with the other LED controllers (Nano, Mini, Max Eco and Max) is on 
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| **V2.0** | 2026-11-02 | **built & partly tested** | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings | first revision; see "Known issues of V2.0" |
-| V2.1 | 2026-11-08 | design – not tested | schematic, manufacturing data, firmware settings | current measurement: separate measuring lines from the INA226 to the measuring resistor; additional input capacitor at the 5 V converter |
-| V2.2 | 2026-11-18 | design – not tested | manufacturing data, firmware settings | larger text printed on the board; outputs also labelled on the bottom side |
-| V2.3 | 2026-11-21 | design – not tested | schematic, manufacturing data, firmware settings | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; larger Schottky diode D8; diode D11 in the speed signal line of the fan; fuse values printed for both inputs |
-| V2.4 | 2026-11-22 | design – not tested | manufacturing data, firmware settings | XT60 connector and DC jack moved outward, so that their front faces are level with the outer side of the enclosure wall |
-| V2.5 | 2026-11-26 | design – not tested | manufacturing data, firmware settings | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
+| **V2.0** | 2026-11-02 | **built & partly tested** | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and images | first revision; see "Known issues of V2.0" |
+| V2.1 | 2026-11-08 | design – not tested | schematic, manufacturing data, firmware settings and images | current measurement: separate measuring lines from the INA226 to the measuring resistor; additional input capacitor at the 5 V converter |
+| V2.2 | 2026-11-18 | design – not tested | manufacturing data, firmware settings and images | larger text printed on the board; outputs also labelled on the bottom side |
+| V2.3 | 2026-11-21 | design – not tested | schematic, manufacturing data, firmware settings and images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; larger Schottky diode D8; diode D11 in the speed signal line of the fan; fuse values printed for both inputs |
+| V2.4 | 2026-11-22 | design – not tested | manufacturing data, firmware settings and images | XT60 connector and DC jack moved outward, so that their front faces are level with the outer side of the enclosure wall |
+| V2.5 | 2026-11-26 | design – not tested | manufacturing data, firmware settings and images | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
 | Lite S3 | 2026-11-28 | design – not tested | (coming soon) | variant with a soldered ESP32-S3 module instead of the plug-in DevKit |
 
 ## Known issues of V2.0
@@ -80,7 +80,7 @@ With the exception of the current measurement, all values above are calculated f
 
 ## Firmware
 
-Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. Details are in the README of each `firmware` folder. Ready-made firmware images: (coming soon)
+Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. Each `firmware` folder also contains two ready-made firmware images: one for the first installation through USB and one for updates through the WLED web interface. The images contain no WiFi data and no personal configuration. They have been built and have not been installed on a board yet. Details are in the README of each `firmware` folder.
 
 ## Notes on the files
 

@@ -44,12 +44,12 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max Eco und Max) steh
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| **V2.0** | 02.11.2026 | **gebaut & teilweise getestet** | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen | erste Fassung; siehe „Bekannte Fehler der V2.0“ |
-| V2.1 | 08.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten, Firmware-Einstellungen | Strommessung: eigene Messleitungen vom INA226 zum Messwiderstand; zusätzlicher Eingangskondensator am 5-V-Wandler |
-| V2.2 | 18.11.2026 | Entwurf – nicht getestet | Fertigungsdaten, Firmware-Einstellungen | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet |
-| V2.3 | 21.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten, Firmware-Einstellungen | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; größere Schottky-Diode D8; Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für beide Eingänge aufgedruckt |
-| V2.4 | 22.11.2026 | Entwurf – nicht getestet | Fertigungsdaten, Firmware-Einstellungen | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten bündig mit der Außenseite der Gehäusewand sind |
-| V2.5 | 26.11.2026 | Entwurf – nicht getestet | Fertigungsdaten, Firmware-Einstellungen | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
+| **V2.0** | 02.11.2026 | **gebaut & teilweise getestet** | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung; siehe „Bekannte Fehler der V2.0“ |
+| V2.1 | 08.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Strommessung: eigene Messleitungen vom INA226 zum Messwiderstand; zusätzlicher Eingangskondensator am 5-V-Wandler |
+| V2.2 | 18.11.2026 | Entwurf – nicht getestet | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet |
+| V2.3 | 21.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; größere Schottky-Diode D8; Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für beide Eingänge aufgedruckt |
+| V2.4 | 22.11.2026 | Entwurf – nicht getestet | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten bündig mit der Außenseite der Gehäusewand sind |
+| V2.5 | 26.11.2026 | Entwurf – nicht getestet | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
 | Lite S3 | 28.11.2026 | Entwurf – nicht getestet | (folgt) | Variante mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
 
 ## Bekannte Fehler der V2.0
@@ -80,7 +80,7 @@ Mit Ausnahme der Strommessung sind alle oben genannten Werte aus dem Schaltplan 
 
 ## Firmware
 
-Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache). Fertige Firmware-Dateien: (folgt)
+Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Jeder Ordner `firmware` enthält außerdem zwei fertige Firmware-Images: eines für die Erstinstallation über USB und eines für Updates über die WLED-Oberfläche. Die Images enthalten keine WLAN-Daten und keine persönliche Konfiguration. Sie sind gebaut und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 
