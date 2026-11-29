@@ -1,0 +1,46 @@
+# LED-Controller
+
+*Deutsche Fassung: [README.de.md](README.de.md)*
+
+The LED controllers control addressable LED strips. The firmware is WLED and the connection is WiFi. There are five variants in different sizes. The smallest variant is the Nano and the largest variant is the Max.
+
+**Prototypes, work in progress.** Only the Lite has been built so far (revision V2.0). All other variants and revisions are designs and have not been built yet.
+
+## Variants
+
+| Variant | Short description | State |
+|---|---|---|
+| Nano | 1 output, 5 to 24 V | (coming soon) |
+| Mini | 2 outputs, 5 to 24 V | (coming soon) |
+| [Lite](Lite/) | 4 outputs, 12 to 24 V | V2.0 is built and in use and has known faults. Newer revisions contain the corrections and exist as designs. |
+| Max Eco | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V | (coming soon) |
+| Max | same as Max Eco, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | (coming soon) |
+
+## Comparison
+
+| | Nano | Mini | Lite | Max Eco | Max |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Status | design – not tested | design – not tested | **V2.0: built & partly tested** | design – not tested | design – not tested |
+| Outputs with the supply voltage | 1 | 2 | 4 | 4 | 4 |
+| Additional outputs with 5 V | ❌ | ❌ | ❌ | ✅ 4 | ✅ 4 |
+| Supply voltage | 5–24 V | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
+| Maximum total current at the input | 5 A | 10 A | 12 A | 12 A | 12 A |
+| Separate 5 V supply for LED strips | ❌ | ❌ | ❌ | ✅ 4 A | ✅ 4 A, or 12 A with an external 5 V supply |
+| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ | ✅ separate onboard USB-C port |
+| Voltage and current measurement | ❌ | ✅ | ✅ | ✅ at the input and at 5 V | ✅ at the input and at 5 V |
+| Temperature sensor | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Fan connector | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Microphone connector | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Infrared receiver | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Push button | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Status LEDs that can be switched off | ❌ | ✅ | ✅ | ✅ | ✅ |
+| ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in |
+| USB-C port (firmware only, no supply) | onboard | onboard | on the DevKit | on the DevKit | on the DevKit |
+| Copper layers | 2 | 4 | 4 | 4 | 4 |
+| Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 139.7 × 94 | 139.7 × 94 |
+
+All five variants use the same input protection circuit, the same level converter and the same fuse holders. The values in the table are design values. For Lite, Max Eco and Max there is an additional design with a soldered ESP32-S3 module instead of the plug-in DevKit.
+
+## Licence
+
+The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../README.md)). The `firmware` folders are derived from WLED and are licensed under the EUPL 1.2.

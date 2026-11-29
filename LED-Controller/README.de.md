@@ -1,0 +1,46 @@
+# LED-Controller
+
+*English version: [README.md](README.md)*
+
+Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, die Verbindung erfolgt über WLAN. Es gibt fünf Varianten in unterschiedlichen Größen. Die kleinste Variante ist der Nano, die größte Variante ist der Max.
+
+**Prototypen, Work in Progress.** Bisher ist nur die Lite gebaut (Fassung V2.0). Alle anderen Varianten und Fassungen sind Entwürfe und noch nicht gebaut.
+
+## Varianten
+
+| Variante | Kurzbeschreibung | Stand |
+|---|---|---|
+| Nano | 1 Ausgang, 5 bis 24 V | (folgt) |
+| Mini | 2 Ausgänge, 5 bis 24 V | (folgt) |
+| [Lite](Lite/README.de.md) | 4 Ausgänge, 12 bis 24 V | V2.0 ist gebaut und in Betrieb und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und liegen als Entwurf vor. |
+| Max Eco | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V | (folgt) |
+| Max | wie Max Eco, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | (folgt) |
+
+## Vergleich
+
+| | Nano | Mini | Lite | Max Eco | Max |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Status | Entwurf – nicht getestet | Entwurf – nicht getestet | **V2.0: gebaut & teilweise getestet** | Entwurf – nicht getestet | Entwurf – nicht getestet |
+| Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 4 | 4 |
+| Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ✅ 4 | ✅ 4 |
+| Versorgungsspannung | 5–24 V | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
+| Höchster Gesamtstrom am Eingang | 5 A | 10 A | 12 A | 12 A | 12 A |
+| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ | ✅ 4 A | ✅ 4 A, mit externer 5-V-Versorgung 12 A |
+| Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ | ✅ eigener Onboard-USB-C-Anschluss |
+| Messung von Spannung und Strom | ❌ | ✅ | ✅ | ✅ am Eingang und an 5 V | ✅ am Eingang und an 5 V |
+| Temperatursensor | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Lüfteranschluss | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Mikrofonanschluss | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Infrarot-Empfänger | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Taster | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Abschaltbare Status-LEDs | ❌ | ✅ | ✅ | ✅ | ✅ |
+| ESP-Modul | ESP32-C3, gelötet | ESP32-S3, gelötet | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt |
+| USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | am DevKit | am DevKit | am DevKit |
+| Kupferlagen | 2 | 4 | 4 | 4 | 4 |
+| Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 139,7 × 94 | 139,7 × 94 |
+
+Alle fünf Varianten verwenden dieselbe Eingangsschutzschaltung, denselben Pegelwandler und dieselben Sicherungshalter. Die Werte in der Tabelle sind Auslegungswerte. Für Lite, Max Eco und Max gibt es zusätzlich einen Entwurf mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits.
+
+## Lizenz
+
+Die Dateien der Platinen stehen unter CC BY-NC-SA 4.0 (siehe [Hauptseite](../README.de.md)). Die Ordner `firmware` sind von WLED abgeleitet und stehen unter der EUPL 1.2.
