@@ -12,7 +12,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 |---|---|---|
 | Nano | 1 Ausgang, 5 bis 24 V | (folgt) |
 | Mini | 2 Ausgänge, 5 bis 24 V | (folgt) |
-| [Lite](Lite/README.de.md) | 4 Ausgänge, 12 bis 24 V | V2.0 ist gebaut und in Betrieb und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und liegen als Entwurf vor. |
+| [Lite](Lite/README.de.md) | 4 Ausgänge, 12 bis 24 V | V2.0 ist gebaut und teilweise getestet und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und liegen als Entwurf vor. |
 | Max Eco | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V | (folgt) |
 | Max | wie Max Eco, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | (folgt) |
 
@@ -20,6 +20,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 
 | | Nano | Mini | Lite | Max Eco | Max |
 |---|:---:|:---:|:---:|:---:|:---:|
+| Vorschau | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D-Ansicht"> | <img src="images/LED-Controller-Lite_V2.5_3d.png" width="100" alt="LED-Controller Lite V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max-Eco_V2.5_3d.png" width="100" alt="LED-Controller Max Eco V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max_V2.5_3d.png" width="100" alt="LED-Controller Max V2.5, 3D-Ansicht"> |
 | Status | Entwurf – nicht getestet | Entwurf – nicht getestet | **V2.0: gebaut & teilweise getestet** | Entwurf – nicht getestet | Entwurf – nicht getestet |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 4 | 4 |
 | Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ✅ 4 | ✅ 4 |
@@ -39,7 +40,9 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 | Kupferlagen | 2 | 4 | 4 | 4 | 4 |
 | Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 139,7 × 94 | 139,7 × 94 |
 
-Alle fünf Varianten verwenden dieselbe Eingangsschutzschaltung, denselben Pegelwandler und dieselben Sicherungshalter. Die Werte in der Tabelle sind Auslegungswerte. Für Lite, Max Eco und Max gibt es zusätzlich einen Entwurf mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits.
+Die Vorschaubilder sind 3D-Ansichten der aktuellen Entwürfe (Nano V2.5, Mini V2.6, Lite V2.5, Max Eco V2.5, Max V2.5). Lite, Max Eco und Max sind ohne das gesteckte ESP32 DevKit dargestellt. Ein Klick auf ein Bild öffnet die größere Ansicht.
+
+Alle fünf Varianten verwenden denselben Verpolungsschutz und dieselben Sicherungshalter. Mini, Lite, Max Eco und Max verwenden denselben achtkanaligen Pegelwandler. Der Nano hat einen einkanaligen Pegelwandler. Die Werte in der Tabelle sind Auslegungswerte. Für Lite, Max Eco und Max gibt es zusätzlich einen Entwurf mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits.
 
 ## Lizenz
 

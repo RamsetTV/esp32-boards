@@ -12,7 +12,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 |---|---|---|
 | Nano | 1 output, 5 to 24 V | (coming soon) |
 | Mini | 2 outputs, 5 to 24 V | (coming soon) |
-| [Lite](Lite/) | 4 outputs, 12 to 24 V | V2.0 is built and in use and has known faults. Newer revisions contain the corrections and exist as designs. |
+| [Lite](Lite/) | 4 outputs, 12 to 24 V | V2.0 is built and partly tested and has known faults. Newer revisions contain the corrections and exist as designs. |
 | Max Eco | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V | (coming soon) |
 | Max | same as Max Eco, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | (coming soon) |
 
@@ -20,6 +20,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 
 | | Nano | Mini | Lite | Max Eco | Max |
 |---|:---:|:---:|:---:|:---:|:---:|
+| Preview | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D view"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D view"> | <img src="images/LED-Controller-Lite_V2.5_3d.png" width="100" alt="LED-Controller Lite V2.5, 3D view"> | <img src="images/LED-Controller-Max-Eco_V2.5_3d.png" width="100" alt="LED-Controller Max Eco V2.5, 3D view"> | <img src="images/LED-Controller-Max_V2.5_3d.png" width="100" alt="LED-Controller Max V2.5, 3D view"> |
 | Status | design – not tested | design – not tested | **V2.0: built & partly tested** | design – not tested | design – not tested |
 | Outputs with the supply voltage | 1 | 2 | 4 | 4 | 4 |
 | Additional outputs with 5 V | ❌ | ❌ | ❌ | ✅ 4 | ✅ 4 |
@@ -39,7 +40,9 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 | Copper layers | 2 | 4 | 4 | 4 | 4 |
 | Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 139.7 × 94 | 139.7 × 94 |
 
-All five variants use the same input protection circuit, the same level converter and the same fuse holders. The values in the table are design values. For Lite, Max Eco and Max there is an additional design with a soldered ESP32-S3 module instead of the plug-in DevKit.
+The preview pictures are 3D views of the current designs (Nano V2.5, Mini V2.6, Lite V2.5, Max Eco V2.5, Max V2.5). Lite, Max Eco and Max are shown without the plug-in ESP32 DevKit. A click on a picture opens the larger view.
+
+All five variants use the same reverse polarity protection and the same fuse holders. Mini, Lite, Max Eco and Max use the same eight-channel level shifter. The Nano has a single-channel level shifter. The values in the table are design values. For Lite, Max Eco and Max there is an additional design with a soldered ESP32-S3 module instead of the plug-in DevKit.
 
 ## Licence
 
