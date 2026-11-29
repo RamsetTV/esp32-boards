@@ -1,3 +1,5 @@
+<p align="center"><img src="images/RamsetTV.png" width="150" alt="RamsetTV"></p>
+
 # Boards for Home Assistant – work in progress
 
 *Deutsche Fassung: [README.de.md](README.de.md)*
