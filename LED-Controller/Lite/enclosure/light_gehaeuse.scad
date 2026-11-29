@@ -75,7 +75,7 @@ wall_slots = [
   ["L",  5, 60, 3, 20],                         // links
   ["B", 71, 91, 2, 10],                         // unten: Zuluft
 ];
-label = [];   // ohne Beschriftung (Wunsch 21.11.2026); vorher: ["LED Controller", 81, 33, 3.6], ["V2 Light", 81, 27, 3.6]
+label = [];   // ohne Beschriftung; vorher: ["LED Controller", 81, 33, 3.6], ["V2 Light", 81, 27, 3.6]
 
 module deckel_flach() { difference() { deckel_flach_roh(); if (p25) j11_frei(); } }
 module deckel_flach_roh() {
@@ -205,7 +205,7 @@ if (teil == "stopfen")             stopfen_druck(stopfen_m, stopfen_h);
 // ---- Steckdosen-Halter (Befestigung ohne Bohren): Boden ohne Wandlaschen + flache Rahmenplatte nach oben ----
 // Grundmasse aus dem vorhandenen Halter des Nutzers (Tinkercad-Modell, 19.11.2026), Ausfuehrung verfeinert.
 st_loch      = 72.5;   // quadratische Oeffnung: Metallring der Steckdose (Normraster 71 mm) + 0,75 mm Luft je Seite; bis 20.11.2026: 76 (zu gross)
-st_abdeckung = 80.2;   // Aussenmass Abdeckung mit Rahmen, vom Nutzer gemessen (Gira)
+st_abdeckung = 80.2;   // Aussenmass Abdeckung mit Rahmen, gemessen (Gira)
 st_kanal_b   = 9.5;    // lichte Breite des Kabeltunnels (zwei Kabel bis ca. 4,5 mm nebeneinander)
 st_kanal_h   = 8.8;    // lichte Hoehe des Kabeltunnels (aussen 10 mm: fuellt die Luecke zwischen Abdeckung und Haube weitgehend,
                        // bleibt aber unter dem Hebel des Schiebeschalters; 0 = offener Kanal ohne Dach)
