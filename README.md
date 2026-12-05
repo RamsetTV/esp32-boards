@@ -2,22 +2,22 @@
 
 *Deutsche Fassung: [README.de.md](README.de.md)*
 
-**Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board is designed, built, tested and improved. Not every revision has completed all of these steps.
+**Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board passes through design, hardware test and improvement. Not every revision has completed all of these steps.
 
 ## Boards
 
 | Board | Purpose | State |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. Firmware: ESPHome | V1.1 is built and in use and has known faults. Newer revisions contain the corrections and exist as designs. |
-| [LED-Controller](LED-Controller/) | Controllers for addressable LED strips in five sizes: Nano, Mini, Lite, Max Eco and Max. Firmware: WLED | The variant [Lite](LED-Controller/Lite/) is published: V2.0 is built and in use and has known faults, newer revisions exist as designs. The other variants: (coming soon) |
+| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. Firmware: ESPHome | V1.1 is partly verified in hardware and has known faults. Newer revisions contain the corrections and are design revisions. |
+| [LED-Controller](LED-Controller/) | Controllers for addressable LED strips in five sizes: Nano, Mini, Lite, Max Eco and Max. Firmware: WLED | The variant [Lite](LED-Controller/Lite/) is published: V2.0 is partly verified in hardware and has known faults, newer revisions are design revisions. The other variants: (coming soon) |
 
 Further boards are in preparation.
 
 ## What "prototype" means here
 
-- Every revision has a **status**. "built & partly tested" means: the board has been built and is in use, and the page of the board lists what has been tested. "design – not tested" means: the board has not been built and has not been tested in hardware.
-- **"Built" does not mean "without faults".** A built revision works, but it has known faults and weaknesses, in the same way as an early version of a software. These faults are listed on the page of the board and are corrected in the newer revisions.
-- **"Newer" does not mean "tested".** The newer revisions contain these corrections, but they have not been built yet. Their changes are calculated and checked. They are not tested in hardware and can contain faults that are not known yet.
+- Every revision has a **status**. "Hardware-verified revision" means: the revision has been tested in hardware, and the page of the board lists what has been tested. The addition "(partly)" means: only a part of the functions has been tested. "Design revision" means: the revision has passed the automatic checks of the design and has not been tested in hardware.
+- **"Hardware-verified" does not mean "without faults".** Such a revision works, but it has known faults and weaknesses, in the same way as an early version of a software. These faults are listed on the page of the board and are corrected in the newer revisions.
+- **"Newer" does not mean "tested".** The newer revisions contain these corrections, but they are design revisions. Their changes are calculated and checked. They are not tested in hardware and can contain faults that are not known yet.
 - A person who builds a board therefore chooses between a tested revision with known faults and a corrected revision without a practical test.
 - You build the boards at your own risk. Please read the revision table before you order.
 

@@ -2,22 +2,22 @@
 
 *English version: [README.md](README.md)*
 
-**Work in Progress.** Alle Inhalte dieses Repositorys befinden sich noch in der Entwicklung. Die Platinen sind **Prototypen**. Jede Platine wird entworfen, gebaut, getestet und verbessert. Nicht jede Fassung hat alle diese Schritte durchlaufen.
+**Work in Progress.** Alle Inhalte dieses Repositorys befinden sich noch in der Entwicklung. Die Platinen sind **Prototypen**. Jede Platine durchläuft Entwurf, Hardwaretest und Verbesserung. Nicht jede Fassung hat alle diese Schritte durchlaufen.
 
 ## Platinen
 
 | Platine | Zweck | Stand |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/README.de.md) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Firmware: ESPHome | V1.1 ist gebaut und in Betrieb und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und liegen als Entwurf vor. |
-| [LED-Controller](LED-Controller/README.de.md) | Controller für adressierbare LED-Streifen in fünf Größen: Nano, Mini, Lite, Max Eco und Max. Firmware: WLED | Die Variante [Lite](LED-Controller/Lite/README.de.md) ist veröffentlicht: V2.0 ist gebaut und in Betrieb und hat bekannte Fehler, neuere Fassungen liegen als Entwurf vor. Die übrigen Varianten: (folgt) |
+| [IR-RF-Controller](IR-RF-Controller/README.de.md) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Firmware: ESPHome | V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und sind Entwurfsfassungen. |
+| [LED-Controller](LED-Controller/README.de.md) | Controller für adressierbare LED-Streifen in fünf Größen: Nano, Mini, Lite, Max Eco und Max. Firmware: WLED | Die Variante [Lite](LED-Controller/Lite/README.de.md) ist veröffentlicht: V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler, neuere Fassungen sind Entwurfsfassungen. Die übrigen Varianten: (folgt) |
 
 Weitere Platinen sind in Vorbereitung.
 
 ## Was „Prototyp“ hier bedeutet
 
-- Jede Fassung hat einen **Status**. „gebaut & teilweise getestet“ bedeutet: Die Platine ist gebaut und in Betrieb, und auf der Seite der Platine steht, was getestet ist. „Entwurf – nicht getestet“ bedeutet: Die Platine ist nicht gebaut und nicht in Hardware getestet.
-- **„Gebaut“ bedeutet nicht „fehlerfrei“.** Eine gebaute Fassung funktioniert, sie hat aber bekannte Fehler und Schwächen, so wie eine frühe Version einer Software. Diese Fehler stehen auf der Seite der jeweiligen Platine und sind in den neueren Fassungen korrigiert.
-- **„Neuer“ bedeutet nicht „getestet“.** Die neueren Fassungen enthalten diese Korrekturen, sie sind aber noch nicht gebaut. Ihre Änderungen sind berechnet und geprüft. Sie sind nicht in Hardware getestet und können Fehler enthalten, die noch nicht bekannt sind.
+- Jede Fassung hat einen **Status**. „In Hardware geprüfte Fassung“ bedeutet: Die Fassung ist in Hardware getestet, und auf der Seite der Platine steht, was getestet ist. Der Zusatz „(teilweise)“ bedeutet: Nur ein Teil der Funktionen ist getestet. „Entwurfsfassung“ bedeutet: Die Fassung hat die automatischen Prüfungen des Entwurfs bestanden und ist nicht in Hardware getestet.
+- **„In Hardware geprüft“ bedeutet nicht „fehlerfrei“.** Eine solche Fassung funktioniert, sie hat aber bekannte Fehler und Schwächen, so wie eine frühe Version einer Software. Diese Fehler stehen auf der Seite der jeweiligen Platine und sind in den neueren Fassungen korrigiert.
+- **„Neuer“ bedeutet nicht „getestet“.** Die neueren Fassungen enthalten diese Korrekturen, sie sind aber Entwurfsfassungen. Ihre Änderungen sind berechnet und geprüft. Sie sind nicht in Hardware getestet und können Fehler enthalten, die noch nicht bekannt sind.
 - Wer eine Platine nachbaut, wählt deshalb zwischen einer getesteten Fassung mit bekannten Fehlern und einer korrigierten Fassung ohne praktischen Test.
 - Der Nachbau erfolgt auf eigene Verantwortung. Vor einer Bestellung bitte die Versionsliste lesen.
 

@@ -4,7 +4,7 @@
 
 Dieser Ordner enthält die Dateien für ein 3D-gedrucktes Gehäuse für den [IR-RF-Controller](../README.de.md). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 
-**Prototyp, Work in Progress.** Der Boden und der Deckel für die Fassung V1.1 wurden am 23.11.2026 in ASA gedruckt und mit der gebauten Platine zusammengesetzt. Sie passen zu dieser Fassung der Platine. Davor waren mehrere Probedrucke mit Korrekturen nötig. Sie stehen unten. Alle anderen Dateien in diesem Ordner sind in ihrem jetzigen Stand nicht gedruckt, und ihre Platinen sind nicht gebaut.
+**Prototyp, Work in Progress.** Der Boden und der Deckel für die Fassung V1.1 sind durch einen Druck in ASA an einer Platine dieser Fassung geprüft. Sie passen zu dieser Fassung der Platine. Diesem Stand gingen mehrere Probedrucke mit Korrekturen voraus. Sie stehen unten. Alle anderen Dateien in diesem Ordner sind in ihrem jetzigen Stand nicht durch einen Druck geprüft, und ihre Fassungen der Platine sind Entwurfsfassungen.
 
 ## Dateien je Fassung der Platine
 
@@ -20,8 +20,8 @@ In den Dateinamen bedeutet `stoessel` die Tasterverlängerung, `stopfen` den Bli
 
 - **Tasterverlängerung:** ein Stift, der durch ein Loch im Deckel führt. Mit ihm wird der Taster der Platine bei montiertem Deckel gedrückt.
 - **Blindstopfen:** Der Blindstopfen verschließt die Öffnung für die Stiftleiste J4 in der Wand, wenn J4 nicht benutzt wird. Diese Öffnung hat in allen Deckeln dieselben Maße.
-- **V1.1:** Nur diese Kombination ist gedruckt und mit einer Platine zusammengesetzt worden.
-- **V1.2 und V1.3:** Diese Platinen sind nicht gebaut. Die Dateien sind ihnen zugeordnet, weil die festgehaltenen Änderungen von V1.1 bis V1.3 die Lage keines Anschlusses betreffen. Diese Zuordnung wurde nicht an einer Platine geprüft.
+- **V1.1:** Nur diese Kombination ist durch einen Druck an einer Platine geprüft.
+- **V1.2 und V1.3:** Diese Fassungen sind Entwurfsfassungen. Die Dateien sind ihnen zugeordnet, weil die festgehaltenen Änderungen von V1.1 bis V1.3 die Lage keines Anschlusses betreffen. Diese Zuordnung wurde nicht an einer Platine geprüft.
 - **V2.0:** Der Deckel ist der Deckel für V1.1 mit einem zusätzlichen Loch. Das Loch befindet sich über der Infrarot-LED LED7, die bei dieser Fassung aufrecht steht. Die LED wird auf die Abstandshülse (Länge 21,5 mm) gesetzt, sodass ihre Spitze 0,8 mm unter der Außenseite des Deckels endet. Der Boden für V2.0 ist dieselbe Datei wie für V1.1. Diese Zuordnung ergibt sich aus der Quelldatei: Der Deckel für V2.0 verwendet dieselben Wandöffnungen wie der Deckel für V1.1.
 - **V2.1 bis V2.4:** In diesen Fassungen wurden die Infrarot-LEDs, die 3,5-mm-Buchse und die USB-C-Buchse schrittweise geändert. Die Antennenanschlüsse wurden in V2.5 geändert. Deshalb passen weder die Dateien für V1.1 noch die Dateien für V2.5 zu diesen Fassungen. Dieser Ordner enthält für sie keine Druckdateien.
 - **V2.5:** Die Öffnungen entsprechen den Anschlüssen dieser Fassung. Die Öffnung für die USB-C-Buchse ist nur so groß wie das Metallgehäuse der Buchse. Das Loch für die 3,5-mm-Buchse hat einen Durchmesser von 5,6 mm. Die beiden Löcher für die Antennenanschlüsse haben einen Durchmesser von 7,0 mm. Jedes dieser drei Löcher liegt zur Hälfte im Boden und zur Hälfte im Deckel. Jede der vier Infrarot-LEDs, die bei dieser Fassung liegend eingebaut sind, hat ein eigenes Loch mit einem Durchmesser von 6,0 mm.
@@ -32,36 +32,36 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 
 | Datei | Druckstand |
 |---|---|
-| `irrf_boden.stl` | Einmal in ASA gedruckt am 23.11.2026 und mit der gebauten Platine V1.1 zusammengesetzt. Ergebnis: passt zu dieser Fassung der Platine. |
-| `irrf_deckel.stl` | Einmal in ASA gedruckt am 23.11.2026 und mit der gebauten Platine V1.1 zusammengesetzt. Ergebnis: passt zu dieser Fassung der Platine. |
-| `irrf_stopfen.stl` | Einmal in PLA als Probedruck gedruckt (21.11.2026). Ein Ergebnis zur Passung ist nicht festgehalten. |
+| `irrf_boden.stl` | Durch einen Druck in ASA an einer Platine der Fassung V1.1 geprüft. Ergebnis: passt zu dieser Fassung der Platine. |
+| `irrf_deckel.stl` | Durch einen Druck in ASA an einer Platine der Fassung V1.1 geprüft. Ergebnis: passt zu dieser Fassung der Platine. |
+| `irrf_stopfen.stl` | Ein Probedruck in PLA. Ein Ergebnis zur Passung ist nicht festgehalten. |
 | `irrf_stoessel.stl` | Ein Druckergebnis ist nicht festgehalten. |
-| `irrf_deckel_v2.stl` | Im jetzigen Stand nicht gedruckt. Ein früherer Stand wurde einmal in PLA als Probedruck gedruckt und mit der Platine V1.1 zusammengesetzt. Eine Platine V2.0 gibt es nicht. |
+| `irrf_deckel_v2.stl` | Im jetzigen Stand nicht gedruckt. Ein Probedruck eines früheren Stands in PLA wurde an einer Platine V1.1 geprüft. Die Fassung V2.0 ist eine Entwurfsfassung. |
 | `irrf_led_huelse.stl` | Nicht gedruckt. |
 | `irrf_boden_v25.stl`, `irrf_deckel_v25.stl` | Nicht gedruckt. |
 
-Die Teile für V1.1 passen zur gebauten Platine. Das bedeutet nicht, dass sie fehlerfrei sind. Die Dateien für V2.0 und V2.5 enthalten die späteren Verbesserungen, sind aber nicht durch einen Druck belegt.
+Die Teile für V1.1 passen zu einer Platine dieser Fassung. Das bedeutet nicht, dass sie fehlerfrei sind. Die Dateien für V2.0 und V2.5 enthalten die späteren Verbesserungen, sind aber nicht durch einen Druck belegt.
 
 ## Probedrucke und Korrekturen für V1.1
 
-1. **Stand vom 02.11.2026, in ASA gedruckt, am 19.11.2026 mit der gebauten V1.1 zusammengesetzt.** Der Steg zwischen den beiden Antennenöffnungen brach beim Einsetzen der Platine ab. Der Entriegelungshebel (PUSH) des XLR-Anschlusses DMX OUT ließ sich nicht drücken. Es gab keine Öffnungen für Infrarot-LEDs, die liegend eingelötet sind. Die Unterseite der Platine war durch die Öffnungen sichtbar. Korrekturen: eine gemeinsame Öffnung für die 3,5-mm-Buchse und die beiden Antennenanschlüsse; eine Lücke in der Wand über dem Entriegelungshebel; ein Fenster in der oberen Wand für die Infrarot-LEDs und den Infrarot-Empfänger; Mauern auf dem Boden unter allen Öffnungen; ein Blindstopfen für die Öffnung von J4.
-2. **Probedruck in PLA, 21.11.2026.** Die Füße der Antennen lagen am Gehäuse an. Der Deckel verdeckte den Entriegelungshebel weiterhin. Korrekturen: Die Öffnungen für die Antennen wurden ringsum um 2 mm vergrößert; die Lücke über dem Entriegelungshebel reicht jetzt auch in die Deckelfläche hinein.
-3. **Probedruck des Deckels in PLA, 22.11.2026.** Die Lücke über dem Entriegelungshebel war etwa 0,5 mm zu flach. Der Boden hob sich beim Anziehen der Schrauben an einer Ecke ab. Korrekturen: Die Lücke wurde vertieft; die Schraubdome des Deckels liegen jetzt auf der Platine auf, und die Wand des Deckels endet 0,2 mm über dem Boden; die untere Hälfte der Öffnung für die 3,5-mm-Buchse und die Antennenanschlüsse wird jetzt von einer Mauer des Bodens gebildet; die Mauer des Bodens unter den Infrarot-LEDs endet jetzt auf Höhe der Oberseite der Platine; im Deckel wurden Stützrippen ergänzt.
-4. **Probedruck des Deckels in PLA, 22.11.2026, mit den Stützrippen.** Die Schraubdome brachen beim Eindrehen der Schrauben. Das Filament dieses Drucks war ein Rest von schlechter Qualität. Der Deckel wurde lose auf die Platine gesetzt. In dieser Lage passte er, einschließlich der Stützen an den XLR-Anschlüssen, an der USB-C-Buchse und an der 3,5-mm-Buchse.
-5. **Messung an der gebauten Platine.** Die Achse der Antennenanschlüsse liegt 6,5 mm über der Platine. Im Modell waren 4,2 mm angenommen. Die Löcher für die Antennen wurden auf die gemessene Höhe gesetzt.
-6. **Druck von Boden und Deckel in ASA, 23.11.2026.** Das sind die jetzigen Dateien. Sie passen zur gebauten Platine V1.1.
+1. **Stand vom 02.11.2026, Druck in ASA, an einer Platine V1.1 geprüft.** Der Steg zwischen den beiden Antennenöffnungen brach beim Einsetzen der Platine ab. Der Entriegelungshebel (PUSH) des XLR-Anschlusses DMX OUT ließ sich nicht drücken. Es gab keine Öffnungen für Infrarot-LEDs, die liegend eingelötet sind. Die Unterseite der Platine war durch die Öffnungen sichtbar. Korrekturen: eine gemeinsame Öffnung für die 3,5-mm-Buchse und die beiden Antennenanschlüsse; eine Lücke in der Wand über dem Entriegelungshebel; ein Fenster in der oberen Wand für die Infrarot-LEDs und den Infrarot-Empfänger; Mauern auf dem Boden unter allen Öffnungen; ein Blindstopfen für die Öffnung von J4.
+2. **Probedruck in PLA.** Die Füße der Antennen lagen am Gehäuse an. Der Deckel verdeckte den Entriegelungshebel weiterhin. Korrekturen: Die Öffnungen für die Antennen wurden ringsum um 2 mm vergrößert; die Lücke über dem Entriegelungshebel reicht jetzt auch in die Deckelfläche hinein.
+3. **Probedruck des Deckels in PLA.** Die Lücke über dem Entriegelungshebel war etwa 0,5 mm zu flach. Der Boden hob sich beim Anziehen der Schrauben an einer Ecke ab. Korrekturen: Die Lücke wurde vertieft; die Schraubdome des Deckels liegen jetzt auf der Platine auf, und die Wand des Deckels endet 0,2 mm über dem Boden; die untere Hälfte der Öffnung für die 3,5-mm-Buchse und die Antennenanschlüsse wird jetzt von einer Mauer des Bodens gebildet; die Mauer des Bodens unter den Infrarot-LEDs endet jetzt auf Höhe der Oberseite der Platine; im Deckel wurden Stützrippen ergänzt.
+4. **Probedruck des Deckels in PLA, mit den Stützrippen.** Die Schraubdome brachen beim Eindrehen der Schrauben. Das Filament dieses Drucks war von schlechter Qualität. Der Deckel wurde lose auf die Platine gesetzt. In dieser Lage passte er, einschließlich der Stützen an den XLR-Anschlüssen, an der USB-C-Buchse und an der 3,5-mm-Buchse.
+5. **Messung an einer Platine V1.1.** Die Achse der Antennenanschlüsse liegt 6,5 mm über der Platine. Im Modell waren 4,2 mm angenommen. Die Löcher für die Antennen wurden auf die gemessene Höhe gesetzt.
+6. **Druck von Boden und Deckel in ASA.** Das sind die jetzigen Dateien. Sie passen zu einer Platine der Fassung V1.1.
 
 ## Eigenschaften des Deckels
 
 - **Stützrippen:** Rippen reichen vom Deckel bis auf die beiden XLR-Anschlüsse, die USB-C-Buchse und die 3,5-mm-Buchse. Hinter jedem XLR-Anschluss befindet sich zusätzlich eine 4,2 mm dicke Anschlagplatte. Die Stützen nehmen die Kräfte auf, die beim Einstecken eines Steckers entstehen. Die Schraubklemme des Relais und die Antennenanschlüsse haben keine Stützen.
-- **XLR-Anschlüsse:** Ihre Maße stammen aus den Maßzeichnungen des Herstellers, mit einer Genauigkeit von etwa ±0,2 mm. Das Zusammensetzen mit der gebauten V1.1 hat sie bestätigt.
+- **XLR-Anschlüsse:** Ihre Maße stammen aus den Maßzeichnungen des Herstellers, mit einer Genauigkeit von etwa ±0,2 mm. Die Prüfung an einer Platine V1.1 hat sie bestätigt.
 - **Entriegelungshebel von DMX OUT:** Die Wand und die Deckelfläche sind über dem Hebel auf einer Breite von 18 mm offen.
-- **Infrarot-LEDs bei V1.1 bis V1.3:** Der Deckel hat in der oberen Wand ein Fenster für die Infrarot-LEDs und den Infrarot-Empfänger. In der Deckelfläche hat er keine Löcher für Infrarot-LEDs. Der Deckel ist für Infrarot-LEDs ausgelegt, die liegend eingelötet sind und über die obere Platinenkante nach außen zeigen. So sind sie bei der gebauten V1.1 eingelötet.
+- **Infrarot-LEDs bei V1.1 bis V1.3:** Der Deckel hat in der oberen Wand ein Fenster für die Infrarot-LEDs und den Infrarot-Empfänger. In der Deckelfläche hat er keine Löcher für Infrarot-LEDs. Der Deckel ist für Infrarot-LEDs ausgelegt, die liegend eingelötet sind und über die obere Platinenkante nach außen zeigen. So waren sie bei der Prüfung an der Platine V1.1 eingebaut.
 - **Antennenanschlüsse bei V2.5:** Diese Anschlüsse haben einen Gewindeteil mit 17 mm Länge. Das Gewinde führt durch die Wand und wird außen mit einer Zahnscheibe und einer Mutter befestigt. Dieser Zusammenbau ist nicht erprobt.
 
 ## Drucken
 
-- Die zusammengesetzten Teile wurden in ASA gedruckt. Die Probedrucke wurden in PLA gedruckt.
+- Material der geprüften Teile: ASA. Material der Probedrucke: PLA.
 - Der Boden wird flach auf dem Druckbett gedruckt.
 - Der Deckel wird mit seiner äußeren Deckelfläche auf dem Druckbett gedruckt. Die STL-Dateien der Deckel liegen bereits in dieser Lage.
 - Der Blindstopfen wird mit seiner Außenfläche auf dem Druckbett gedruckt. Die STL-Datei liegt bereits in dieser Lage.
@@ -115,7 +115,7 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 
 ## Bekannte Grenzen
 
-- Nur der Boden und der Deckel für V1.1 sind in ihrem jetzigen Stand gedruckt und mit einer Platine zusammengesetzt worden.
+- Nur der Boden und der Deckel für V1.1 sind in ihrem jetzigen Stand durch einen Druck an einer Platine geprüft.
 - Die Zuordnung zu V1.2 und V1.3 wurde nicht an einer Platine geprüft.
 - Dieser Ordner enthält keine Druckdateien für V2.1 bis V2.4.
 - Die Maße der Teile für V2.0 und V2.5 stammen aus den Platinendaten und den Datenblättern. Sie wurden nicht an einer Platine gemessen.

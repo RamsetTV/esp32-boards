@@ -4,7 +4,7 @@
 
 This folder contains the files for a 3D-printed enclosure for the [IR-RF-Controller](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
 
-**Prototype, work in progress.** The base and the lid for revision V1.1 were printed in ASA on 2026-11-23 and fitted to the built board. They fit this board revision. Several test prints with corrections were necessary before that. They are listed below. All other files in this folder have not been printed in their current state, and their boards have not been built.
+**Prototype, work in progress.** The base and the lid for revision V1.1 are verified by a print in ASA on a board of this revision. They fit this board revision. Several test prints with corrections preceded this state. They are listed below. All other files in this folder are not verified by a print in their current state, and their board revisions are design revisions.
 
 ## Files for each board revision
 
@@ -20,8 +20,8 @@ The file names are German: `boden` is the base, `deckel` is the lid, `stoessel` 
 
 - **Button extension:** a pin that passes through a hole in the lid. It is used to press the push button of the board when the lid is mounted.
 - **Plug:** the plug closes the opening for pin header J4 in the wall when J4 is not used. This opening has the same dimensions in all lids.
-- **V1.1:** only this combination has been printed and fitted to a board.
-- **V1.2 and V1.3:** these boards have not been built. The files are assigned to them because the recorded changes from V1.1 to V1.3 do not concern the position of a connector. This assignment was not checked with a board.
+- **V1.1:** only this combination is verified by a print on a board.
+- **V1.2 and V1.3:** these are design revisions. The files are assigned to them because the recorded changes from V1.1 to V1.3 do not concern the position of a connector. This assignment was not checked with a board.
 - **V2.0:** the lid is the lid for V1.1 with one additional hole. The hole is located above the infrared LED LED7, which stands upright on this revision. The LED is mounted on the spacer sleeve (length 21.5 mm), so that its tip ends 0.8 mm below the outer side of the lid. The base for V2.0 is the same file as for V1.1. This assignment follows from the source file: the lid for V2.0 uses the same wall openings as the lid for V1.1.
 - **V2.1 to V2.4:** in these revisions the infrared LEDs, the 3.5 mm socket and the USB-C port were changed step by step. The antenna connectors were changed in V2.5. For this reason neither the files for V1.1 nor the files for V2.5 match these revisions. This folder contains no print files for them.
 - **V2.5:** the openings match the connectors of this revision. The opening for the USB-C port is only as large as the metal shell of the socket. The hole for the 3.5 mm socket has a diameter of 5.6 mm. The two holes for the antenna connectors have a diameter of 7.0 mm. One half of each of these three holes is in the base and the other half is in the lid. Each of the four infrared LEDs, which lie flat on this revision, has its own hole with a diameter of 6.0 mm.
@@ -32,36 +32,36 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 
 | File | Print status |
 |---|---|
-| `irrf_boden.stl` | Printed once in ASA on 2026-11-23 and fitted to the built board V1.1. Result: it fits this board revision. |
-| `irrf_deckel.stl` | Printed once in ASA on 2026-11-23 and fitted to the built board V1.1. Result: it fits this board revision. |
-| `irrf_stopfen.stl` | Printed once in PLA as a test print (2026-11-21). No result of the fitting has been recorded. |
+| `irrf_boden.stl` | Verified by one print in ASA on a board of revision V1.1. Result: it fits this board revision. |
+| `irrf_deckel.stl` | Verified by one print in ASA on a board of revision V1.1. Result: it fits this board revision. |
+| `irrf_stopfen.stl` | One test print in PLA. No result of the fitting has been recorded. |
 | `irrf_stoessel.stl` | No print result has been recorded. |
-| `irrf_deckel_v2.stl` | Not printed in its current state. An earlier state was printed once in PLA as a test print and was assembled with the board V1.1. A board V2.0 does not exist. |
+| `irrf_deckel_v2.stl` | Not printed in its current state. One test print in PLA of an earlier state was checked on a board V1.1. Revision V2.0 is a design revision. |
 | `irrf_led_huelse.stl` | Not printed. |
 | `irrf_boden_v25.stl`, `irrf_deckel_v25.stl` | Not printed. |
 
-The parts for V1.1 fit the built board. This does not mean that they are free of faults. The files for V2.0 and V2.5 contain the later improvements, but they are not proven by a print.
+The parts for V1.1 fit a board of this revision. This does not mean that they are free of faults. The files for V2.0 and V2.5 contain the later improvements, but they are not proven by a print.
 
 ## Test prints and corrections for V1.1
 
-1. **State of 2026-11-02, printed in ASA, fitted to the built V1.1 on 2026-11-19.** The bar between the two antenna openings broke when the board was inserted. The release lever (PUSH) of the XLR connector DMX OUT could not be pressed. There were no openings for infrared LEDs that are soldered lying flat. The bottom side of the board was visible through the openings. Corrections: one common opening for the 3.5 mm socket and the two antenna connectors; a gap in the wall above the release lever; a window in the upper wall for the infrared LEDs and the infrared receiver; walls on the base below all openings; a plug for the opening of J4.
-2. **Test print in PLA, 2026-11-21.** The bases of the antennas touched the enclosure. The lid still covered the release lever. Corrections: the openings for the antennas were enlarged by 2 mm of clearance on all sides; the gap above the release lever now also extends into the top of the lid.
-3. **Test print of the lid in PLA, 2026-11-22.** The gap above the release lever was about 0.5 mm too shallow. The base lifted at one corner when the screws were tightened. Corrections: the gap was deepened; the screw posts of the lid now rest on the board, and the wall of the lid ends 0.2 mm above the base; the lower half of the opening for the 3.5 mm socket and the antenna connectors is now formed by a wall of the base; the wall of the base below the infrared LEDs now ends level with the top side of the board; support ribs were added in the lid.
-4. **Test print of the lid in PLA, 2026-11-22, with the support ribs.** The screw posts broke when the screws were inserted. The filament of this print was a leftover of poor quality. The lid was placed loosely on the board. In this position it fitted, including the supports at the XLR connectors, the USB-C port and the 3.5 mm socket.
-5. **Measurement on the built board.** The axis of the antenna connectors is 6.5 mm above the board. The model had assumed 4.2 mm. The holes for the antennas were centred on the measured height.
-6. **Print of the base and the lid in ASA, 2026-11-23.** These are the current files. They fit the built board V1.1.
+1. **State of 2026-11-02, print in ASA, checked on a board V1.1.** The bar between the two antenna openings broke when the board was inserted. The release lever (PUSH) of the XLR connector DMX OUT could not be pressed. There were no openings for infrared LEDs that are soldered lying flat. The bottom side of the board was visible through the openings. Corrections: one common opening for the 3.5 mm socket and the two antenna connectors; a gap in the wall above the release lever; a window in the upper wall for the infrared LEDs and the infrared receiver; walls on the base below all openings; a plug for the opening of J4.
+2. **Test print in PLA.** The bases of the antennas touched the enclosure. The lid still covered the release lever. Corrections: the openings for the antennas were enlarged by 2 mm of clearance on all sides; the gap above the release lever now also extends into the top of the lid.
+3. **Test print of the lid in PLA.** The gap above the release lever was about 0.5 mm too shallow. The base lifted at one corner when the screws were tightened. Corrections: the gap was deepened; the screw posts of the lid now rest on the board, and the wall of the lid ends 0.2 mm above the base; the lower half of the opening for the 3.5 mm socket and the antenna connectors is now formed by a wall of the base; the wall of the base below the infrared LEDs now ends level with the top side of the board; support ribs were added in the lid.
+4. **Test print of the lid in PLA, with the support ribs.** The screw posts broke when the screws were inserted. The filament of this print was of poor quality. The lid was placed loosely on the board. In this position it fitted, including the supports at the XLR connectors, the USB-C port and the 3.5 mm socket.
+5. **Measurement on a board V1.1.** The axis of the antenna connectors is 6.5 mm above the board. The model had assumed 4.2 mm. The holes for the antennas were centred on the measured height.
+6. **Print of the base and the lid in ASA.** These are the current files. They fit a board of revision V1.1.
 
 ## Properties of the lid
 
 - **Support ribs:** ribs reach from the lid down to the two XLR connectors, the USB-C port and the 3.5 mm socket. Behind each XLR connector there is also a stop plate with a thickness of 4.2 mm. The supports take up the forces that occur when a plug is inserted. The screw terminal of the relay and the antenna connectors have no supports.
-- **XLR connectors:** their dimensions were taken from the dimension drawings of the manufacturer, with an accuracy of about ±0.2 mm. The fitting on the built V1.1 confirmed them.
+- **XLR connectors:** their dimensions were taken from the dimension drawings of the manufacturer, with an accuracy of about ±0.2 mm. The check on a board V1.1 confirmed them.
 - **Release lever of DMX OUT:** the wall and the top of the lid are open above the lever over a width of 18 mm.
-- **Infrared LEDs on V1.1 to V1.3:** the lid has a window in the upper wall for the infrared LEDs and the infrared receiver. It has no holes for infrared LEDs in its top. The lid is designed for infrared LEDs that are soldered lying flat and point outward over the upper edge of the board. They were soldered in this way on the built V1.1.
+- **Infrared LEDs on V1.1 to V1.3:** the lid has a window in the upper wall for the infrared LEDs and the infrared receiver. It has no holes for infrared LEDs in its top. The lid is designed for infrared LEDs that are soldered lying flat and point outward over the upper edge of the board. They were mounted in this way for the check on the board V1.1.
 - **Antenna connectors on V2.5:** these connectors have a threaded part with a length of 17 mm. The thread passes through the wall and is fastened on the outside with a toothed washer and a nut. This assembly has not been tested.
 
 ## Printing
 
-- The fitted parts were printed in ASA. The test prints were made in PLA.
+- Material of the verified parts: ASA. Material of the test prints: PLA.
 - The base is printed flat on the print bed.
 - The lid is printed with its outer top face on the print bed. The STL files of the lids are already in this orientation.
 - The plug is printed with its outer face on the print bed. The STL file is already in this orientation.
@@ -115,7 +115,7 @@ The source file contains one further part. This folder contains no print file fo
 
 ## Known limitations
 
-- Only the base and the lid for V1.1 have been printed in their current state and fitted to a board.
+- Only the base and the lid for V1.1 are verified by a print on a board in their current state.
 - The assignment to V1.2 and V1.3 was not checked with a board.
 - This folder contains no print files for V2.1 to V2.4.
 - The dimensions of the parts for V2.0 and V2.5 are taken from the board data and the datasheets. They were not measured on a board.

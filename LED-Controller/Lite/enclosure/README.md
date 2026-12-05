@@ -6,7 +6,7 @@ This folder contains the files for a 3D-printed enclosure for the [LED-Controlle
 
 Until 2026-11-25 the name of the board was "Light". The file names in this folder still use this name.
 
-**Prototype, work in progress.** No file in this folder has been printed in its current state. An earlier state of the base and of both lids was printed once in ASA. The built board V2.0 was fitted into this earlier enclosure on 2026-11-19. The files were changed after that. The changes are listed below. They have not been checked with a new print. The files for V2.4 and V2.5 belong to board revisions that have not been built.
+**Prototype, work in progress.** No file in this folder is verified by a print in its current state. An earlier state of the base and of both lids is verified by one print in ASA with a board V2.0. The files were changed after that. The changes are listed below. They have not been checked with a new print. The files for V2.4 and V2.5 belong to design revisions of the board.
 
 ## Files for each board revision
 
@@ -35,15 +35,15 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 
 | File | Print status |
 |---|---|
-| `light_boden.stl` | Not printed in its current state. An earlier state was printed once in ASA. |
-| `light_deckel_flach.stl` | Not printed in its current state. An earlier state was printed once in ASA. |
-| `light_deckel_luefter.stl` | Not printed in its current state. An earlier state was printed once in ASA. |
+| `light_boden.stl` | Current state: not printed. Earlier state: one print in ASA. |
+| `light_deckel_flach.stl` | Current state: not printed. Earlier state: one print in ASA. |
+| `light_deckel_luefter.stl` | Current state: not printed. Earlier state: one print in ASA. |
 | `light_stopfen.stl` | Not printed. |
 | `light_boden_platine_V2.4.stl` | Not printed. |
 | `light_deckel_flach_platine_V2.4.stl`, `light_deckel_luefter_platine_V2.4.stl` | Not printed. |
 | `light_deckel_flach_platine_V2.5.stl`, `light_deckel_luefter_platine_V2.5.stl` | Not printed. |
 
-The earlier state is the state of 2026-11-02. The built board V2.0 was fitted into the printed enclosure of this state on 2026-11-19. The following changes were made after that:
+The earlier state is the state of 2026-11-02. A board V2.0 was checked in the printed enclosure of this state. The following changes were made after that:
 
 1. **Base, 2026-11-19:** walls were added on the base below all openings of the lid. They end 0.3 mm below the top side of the board. They cover the bottom side of the board and the solder joints, which were visible through the openings before. The plug for the opening of J11 was added on the same day.
 2. **Base, 2026-11-20:** the base now has recesses for socket head cap screws M3 (ISO 4762). The earlier state was made for countersunk screws.
@@ -52,11 +52,11 @@ The earlier state is the state of 2026-11-02. The built board V2.0 was fitted in
 5. **Lids, 2026-11-22:** the screw posts of the lid now rest on the board. Before, they ended 0.2 mm above the board. The wall of the lid now ends 0.2 mm above the base. The reason for this change was found on the enclosure of the IR-RF-Controller: there the base lifted at one corner when the screws were tightened.
 6. **2026-11-22 and 2026-11-26:** the files for V2.4 and for V2.5 were added.
 
-The earlier state fitted the built board. This does not prove that the current files fit without rework. The current files contain the corrections, but they are not proven by a print.
+The earlier state fitted a board V2.0. This does not prove that the current files fit without rework. The current files contain the corrections, but they are not proven by a print.
 
 ## Printing
 
-- The earlier state was printed in ASA.
+- Material of the print of the earlier state: ASA.
 - The base is printed flat on the print bed.
 - The lid is printed with its outer top face on the print bed. The STL files of the lids are already in this orientation.
 - The plug is printed with its outer face on the print bed. The STL file is already in this orientation.
@@ -75,7 +75,7 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 
 ## Operation with the lid mounted
 
-- The slide switch, the push button and the infrared receiver are located in an opening of the upper wall. On the built V2.0 the lever of the slide switch and the push button protrude about 2 to 4 mm beyond the wall. This value is estimated from a photo.
+- The slide switch, the push button and the infrared receiver are located in an opening of the upper wall. On V2.0 the lever of the slide switch and the push button protrude about 2 to 4 mm beyond the wall. This value is estimated from a photo.
 - The lid has twelve holes for a screwdriver above the screws of the output terminals.
 - The lid has holes above the seven LEDs and a group of small holes above the microphone.
 - One wall has an opening for the cable to pin header J11.
@@ -109,7 +109,7 @@ The source file contains further parts. This folder contains no print files for 
 ## Known limitations
 
 - No file in this folder has been printed in its current state (see "Print status").
-- The heights of the components are taken from the datasheets. They were not measured on a board. This applies in particular to the files for V2.4 and V2.5, because these boards have not been built.
+- The heights of the components are taken from the datasheets. They were not measured on a board. This applies in particular to the files for V2.4 and V2.5, because these revisions are design revisions.
 - In the lids for V2.5 the screw post next to pin header J11 is flattened by 0.5 mm. In the model this increases the distance between the screw post and a plug on pin 1 of J11 from 0.30 mm to 0.80 mm. The lids for V2.0 to V2.4 do not have this change.
 - No test results have been recorded for the lid for a fan with a fan installed.
 - There is no enclosure for the variant Lite S3 yet.

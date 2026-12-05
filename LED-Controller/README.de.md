@@ -4,15 +4,15 @@
 
 Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, die Verbindung erfolgt über WLAN. Es gibt fünf Varianten in unterschiedlichen Größen. Die kleinste Variante ist der Nano, die größte Variante ist der Max.
 
-**Prototypen, Work in Progress.** Bisher ist nur die Lite gebaut (Fassung V2.0). Alle anderen Varianten und Fassungen sind Entwürfe und noch nicht gebaut.
+**Prototypen, Work in Progress.** Nur die Lite hat eine Fassung, die in Hardware geprüft ist (V2.0, teilweise). Alle anderen Varianten und Fassungen sind Entwurfsfassungen und nicht in Hardware getestet.
 
 ## Varianten
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Nano](Nano/README.de.md) | 1 Ausgang, 5 bis 24 V | Entwurf, nicht gebaut. Schaltpläne und Fertigungsdaten aller Fassungen sind vorhanden. |
-| [Mini](Mini/README.de.md) | 2 Ausgänge, 5 bis 24 V | Entwurf, nicht gebaut. Schaltpläne und Fertigungsdaten aller Fassungen sind vorhanden. |
-| [Lite](Lite/README.de.md) | 4 Ausgänge, 12 bis 24 V | V2.0 ist gebaut und teilweise getestet und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und liegen als Entwurf vor. Für jede Fassung gibt es fertige Firmware-Images. |
+| [Nano](Nano/README.de.md) | 1 Ausgang, 5 bis 24 V | Nur Entwurfsfassungen. Schaltpläne und Fertigungsdaten aller Fassungen sind vorhanden. |
+| [Mini](Mini/README.de.md) | 2 Ausgänge, 5 bis 24 V | Nur Entwurfsfassungen. Schaltpläne und Fertigungsdaten aller Fassungen sind vorhanden. |
+| [Lite](Lite/README.de.md) | 4 Ausgänge, 12 bis 24 V | V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und sind Entwurfsfassungen. Für jede Fassung gibt es fertige Firmware-Images. |
 | Max Eco | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V | (folgt) |
 | Max | wie Max Eco, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | (folgt) |
 
@@ -21,7 +21,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 | | Nano | Mini | Lite | Max Eco | Max |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Vorschau | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D-Ansicht"> | <img src="images/LED-Controller-Lite_V2.5_3d.png" width="100" alt="LED-Controller Lite V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max-Eco_V2.5_3d.png" width="100" alt="LED-Controller Max Eco V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max_V2.5_3d.png" width="100" alt="LED-Controller Max V2.5, 3D-Ansicht"> |
-| Status | Entwurf – nicht getestet | Entwurf – nicht getestet | **V2.0: gebaut & teilweise getestet** | Entwurf – nicht getestet | Entwurf – nicht getestet |
+| Status | Entwurfsfassung | Entwurfsfassung | **V2.0: in Hardware geprüfte Fassung (teilweise)** | Entwurfsfassung | Entwurfsfassung |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 4 | 4 |
 | Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ✅ 4 | ✅ 4 |
 | Versorgungsspannung | 5–24 V | 5–24 V | 12–24 V | 12–24 V | 12–24 V |

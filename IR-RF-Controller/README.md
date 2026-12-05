@@ -5,13 +5,13 @@
 The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. The ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C.
 
 <p>
-  <img src="images/IR-RF-Controller_V1.1_photo.jpg" alt="Photo of the built IR-RF-Controller, revision V1.1" width="53%">
+  <img src="images/IR-RF-Controller_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller, revision V1.1" width="53%">
   <img src="images/IR-RF-Controller_V1.2_3d.png" alt="3D view of the IR-RF-Controller, revision V1.2" width="45%">
 </p>
 
-*Left: the built revision V1.1 with the ESP32 module and the antennas. Right: 3D view of revision V1.2 (design, shown without the ESP32 module). V1.2 differs from V1.1 in the value of R7 and in the antenna tracks.*
+*Left: photo of revision V1.1 with the ESP32 module and the antennas. Right: 3D view of revision V1.2 (design revision, shown without the ESP32 module). V1.2 differs from V1.1 in the value of R7 and in the antenna tracks.*
 
-**Prototype, work in progress.** Only revision V1.1 is built and in use. V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions are designs and have not been built yet.
+**Prototype, work in progress.** Only revision V1.1 is verified in hardware (partly). V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions are design revisions and have not been tested in hardware.
 
 ## Features
 
@@ -28,7 +28,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 | Push button | ✅ | |
 | Expansion header | ✅ | J4: three GPIOs and 3.3 V |
 | Power supply via USB-C | ✅ | 5 V through the onboard USB-C port (supply only); firmware updates through the USB port of the DevKit |
-| LAN / PoE | ❌ | planned for the variant V3 Pro (design) |
+| LAN / PoE | ❌ | planned for the variant V3 Pro (design revision) |
 | Thread | ❌ | |
 | Outputs for addressable LED strips | ❌ | |
 | Voltage, current and power measurement | ❌ | |
@@ -42,16 +42,16 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 | Revision | Date | Status | Available here | Changes and known issues |
 |---|---|---|---|---|
-| **V1.1** | 2026-11-02 | **built & partly tested** | schematic, manufacturing data (Gerber, BOM, CPL) | first revision; see "Known issues of V1.1" |
-| V1.2 | 2026-11-08 | design – not tested | schematic, manufacturing data | R7 changed to 56 Ω; antenna tracks revised |
-| V1.3 | 2026-11-18 | design – not tested | manufacturing data | larger text printed on the board; pin names of the ESP32 module printed on the board |
-| V2.0 | 2026-11-20 | design – not tested | schematic, calculations, manufacturing data | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter |
-| V2.1 | 2026-11-21 | design – not tested | schematic, supplement to the calculations, manufacturing data | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off |
-| V2.2 | 2026-11-22 | design – not tested | manufacturing data | 3.5 mm socket moved, so that its front face is level with the enclosure wall |
-| V2.3 | 2026-11-22 | design – not tested | manufacturing data | USB-C port replaced by a longer type that reaches the enclosure wall |
-| V2.4 | 2026-11-22 | design – not tested | manufacturing data | 3.5 mm socket replaced by another type |
-| V2.5 | 2026-11-22 | design – not tested | manufacturing data | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
-| V3 Pro | 2026-11-25 | design – not tested | (coming soon) | variant with ESP32-S3, LAN and PoE |
+| **V1.1** | 2026-11-02 | **hardware-verified revision (partly)** | schematic, manufacturing data (Gerber, BOM, CPL) | first revision; see "Known issues of V1.1" |
+| V1.2 | 2026-11-08 | design revision | schematic, manufacturing data | R7 changed to 56 Ω; antenna tracks revised |
+| V1.3 | 2026-11-18 | design revision | manufacturing data | larger text printed on the board; pin names of the ESP32 module printed on the board |
+| V2.0 | 2026-11-20 | design revision | schematic, calculations, manufacturing data | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter |
+| V2.1 | 2026-11-21 | design revision | schematic, supplement to the calculations, manufacturing data | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off |
+| V2.2 | 2026-11-22 | design revision | manufacturing data | 3.5 mm socket moved, so that its front face is level with the enclosure wall |
+| V2.3 | 2026-11-22 | design revision | manufacturing data | USB-C port replaced by a longer type that reaches the enclosure wall |
+| V2.4 | 2026-11-22 | design revision | manufacturing data | 3.5 mm socket replaced by another type |
+| V2.5 | 2026-11-22 | design revision | manufacturing data | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
+| V3 Pro | 2026-11-25 | design revision | (coming soon) | variant with ESP32-S3, LAN and PoE |
 
 ## Known issues of V1.1
 
@@ -61,15 +61,15 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 ## What has been tested on V1.1
 
-- The board is in use with ESPHome. Radio, infrared and the DMX output are in operation.
-- Sending and receiving DMX512 between two boards was tested on 2026-11-28: [esphome-dmx-tests](https://github.com/RamsetTV/esphome-dmx-tests)
+- The revision has been operated with ESPHome. Radio, infrared and the DMX output have been used in this operation.
+- Sending and receiving DMX512 between two boards has been tested. The test report is in the repository [esphome-dmx-tests](https://github.com/RamsetTV/esphome-dmx-tests).
 
 ## Notes on the files
 
-- No schematic export of revision V1.1 was kept. The schematic PDFs of V1.1 are derived from those of V1.2. Only the value of R7 and the version label were changed. The other changes of V1.2 affect only the PCB layout.
+- No schematic export of revision V1.1 is available. The schematic PDFs of V1.1 are derived from those of V1.2. Only the value of R7 and the version label were changed. The other changes of V1.2 affect only the PCB layout.
 - `V1.1/manufacturing/` contains two sets of BOM and CPL. The files without a suffix are the complete export from EasyEDA Pro. They list all 67 parts, including the 16 through-hole parts, with the manufacturer part numbers. The files with the suffix `_JLC` contain only the columns that JLCPCB requires for the upload. Their CPL lists only the 51 SMD parts for machine assembly. For an order you need the Gerber archive, one BOM and one CPL.
-- The manufacturing data of revisions that were not built are exports of the design in its current state. No board was manufactured from them. Each of these folders states this in a README.
-- The revisions V1.x and V2.x are two development lines. V1.3 continues the built V1.1. V2.0 is a reworked design that starts from V1.3.
+- The manufacturing data of the design revisions are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
+- The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3.
 - The technical documentation in `docs/` describes V1.2 and lists the differences from V1.1.
 - The 3D-printed enclosure is in the folder [`enclosure/`](enclosure/).
 - Firmware (ESPHome configuration) and the soldering and commissioning guide: (coming soon)

@@ -4,15 +4,15 @@
 
 The LED controllers control addressable LED strips. The firmware is WLED and the connection is WiFi. There are five variants in different sizes. The smallest variant is the Nano and the largest variant is the Max.
 
-**Prototypes, work in progress.** Only the Lite has been built so far (revision V2.0). All other variants and revisions are designs and have not been built yet.
+**Prototypes, work in progress.** Only the Lite has a revision that is verified in hardware (V2.0, partly). All other variants and revisions are design revisions and have not been tested in hardware.
 
 ## Variants
 
 | Variant | Short description | State |
 |---|---|---|
-| [Nano](Nano/) | 1 output, 5 to 24 V | Design, not built. Schematics and manufacturing data of all revisions are available. |
-| [Mini](Mini/) | 2 outputs, 5 to 24 V | Design, not built. Schematics and manufacturing data of all revisions are available. |
-| [Lite](Lite/) | 4 outputs, 12 to 24 V | V2.0 is built and partly tested and has known faults. Newer revisions contain the corrections and exist as designs. Ready-made firmware images are available for every revision. |
+| [Nano](Nano/) | 1 output, 5 to 24 V | Design revisions only. Schematics and manufacturing data of all revisions are available. |
+| [Mini](Mini/) | 2 outputs, 5 to 24 V | Design revisions only. Schematics and manufacturing data of all revisions are available. |
+| [Lite](Lite/) | 4 outputs, 12 to 24 V | V2.0 is partly verified in hardware and has known faults. Newer revisions contain the corrections and are design revisions. Ready-made firmware images are available for every revision. |
 | Max Eco | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V | (coming soon) |
 | Max | same as Max Eco, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | (coming soon) |
 
@@ -21,7 +21,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 | | Nano | Mini | Lite | Max Eco | Max |
 |---|:---:|:---:|:---:|:---:|:---:|
 | Preview | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D view"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D view"> | <img src="images/LED-Controller-Lite_V2.5_3d.png" width="100" alt="LED-Controller Lite V2.5, 3D view"> | <img src="images/LED-Controller-Max-Eco_V2.5_3d.png" width="100" alt="LED-Controller Max Eco V2.5, 3D view"> | <img src="images/LED-Controller-Max_V2.5_3d.png" width="100" alt="LED-Controller Max V2.5, 3D view"> |
-| Status | design – not tested | design – not tested | **V2.0: built & partly tested** | design – not tested | design – not tested |
+| Status | design revision | design revision | **V2.0: hardware-verified revision (partly)** | design revision | design revision |
 | Outputs with the supply voltage | 1 | 2 | 4 | 4 | 4 |
 | Additional outputs with 5 V | ❌ | ❌ | ❌ | ✅ 4 | ✅ 4 |
 | Supply voltage | 5–24 V | 5–24 V | 12–24 V | 12–24 V | 12–24 V |

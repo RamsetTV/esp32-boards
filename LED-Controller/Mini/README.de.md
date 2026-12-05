@@ -8,7 +8,7 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 
 *3D-Ansicht der Fassung V2.6 (Entwurf).*
 
-**Prototyp, Work in Progress.** Keine Fassung des Mini ist gebaut. Alle Fassungen sind Entwürfe und nicht in Hardware getestet.
+**Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen sind Entwurfsfassungen.
 
 ## Funktionen
 
@@ -42,18 +42,18 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Max Eco und Max) steh
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| V2.1 | 08.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL) | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
-| V2.2 | 21.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
-| V2.3 | 22.11.2026 | Entwurf – nicht getestet | Schaltplan, Fertigungsdaten | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
-| V2.4 | 22.11.2026 | Entwurf – nicht getestet | Fertigungsdaten | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| V2.5 | 22.11.2026 | Entwurf – nicht getestet | Fertigungsdaten | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| V2.6 | 26.11.2026 | Entwurf – nicht getestet | Fertigungsdaten | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
+| V2.1 | 08.11.2026 | Entwurfsfassung | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL) | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
+| V2.2 | 21.11.2026 | Entwurfsfassung | Schaltplan, Fertigungsdaten | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
+| V2.3 | 22.11.2026 | Entwurfsfassung | Schaltplan, Fertigungsdaten | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
+| V2.4 | 22.11.2026 | Entwurfsfassung | Fertigungsdaten | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| V2.5 | 22.11.2026 | Entwurfsfassung | Fertigungsdaten | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| V2.6 | 26.11.2026 | Entwurfsfassung | Fertigungsdaten | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
 
 V2.6 ist die aktuelle Fassung.
 
 ## Bekannte Punkte
 
-Es ist keine Platine gebaut. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
+Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
 Offene Punkte der aktuellen Fassung V2.6:
 
@@ -73,7 +73,7 @@ Grenzen, die für alle Fassungen gelten:
 
 - **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 15 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 10 A. Wenn die Platine über die DC-Buchse versorgt wird, in F1 eine Sicherung mit höchstens 5 A einsetzen.
 - **R47 und R48** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung eine Versorgungsspannung von 24 V berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden.
-- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite (DS18B20U(MY), LCSC C22360666). Auf der gebauten Lite V2.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
+- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite (DS18B20U(MY), LCSC C22360666). Auf der Lite V2.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
 - **Betrieb mit 5 V:** Am Eingang der Platine müssen mindestens etwa 4,6 V ankommen. Bei langen, dünnen Zuleitungen und hohem Strom sinkt die Versorgung des Pegelwandlers sonst unter 4,5 V.
 - **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat. Der Widerstand von 330 Ω begrenzt den Strom auf etwa 12 mA.
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V.
@@ -82,7 +82,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Was getestet ist
 
-- In Hardware ist nichts getestet. Von keiner Fassung ist eine Platine gebaut.
+- In Hardware ist nichts getestet. Alle Fassungen sind Entwurfsfassungen.
 - Automatische Prüfungen der aktuellen Fassung V2.6 (ausgeführt am 26.11.2026): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (94 Bauteile, keine Abweichung bei den Anschlüssen). Eine eigene Verbindungsprüfung hat in den 56 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung.
 - Die Schaltung der Fassung V2.2 wurde am 22.11.2026 Bauteil für Bauteil mit der Schaltung der Lite verglichen. Die Bauteile, die von der Lite abweichen, wurden gegen die Datenblätter geprüft. Dabei wurde kein Schaltungsfehler gefunden.
 - Die Anschlussbelegung der integrierten Schaltungen und des ESP32-S3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen (Fassung V2.5). Dabei wurde kein Verdrahtungsfehler gefunden.
@@ -95,7 +95,7 @@ Die Firmware ist WLED. Build-Einstellungen und Pinbelegung für den Mini: (folgt
 
 ## Hinweise zu den Dateien
 
-- Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Nach ihnen wurde keine Platine gefertigt. Jeder dieser Ordner weist in einer README darauf hin.
+- Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die Bestückungsdatei (CPL) enthält alle 94 Bauteile. Die BOM enthält 83 Bauteile. Die folgenden 11 Bauteile fehlen in der BOM: die Sicherungshalter F1, F3 und F4, die DC-Buchse J2, die Buchsenleisten J8 und J9 für das Mikrofon, die Stiftleiste J11, die Ausgangsklemmen J12 und J13, der Schiebeschalter SW1 und der Taster SW2. Die CPL-Datei nennt diese Bauteile. Alle sind bedrahtete Bauteile, die im Entwurf von der BOM ausgenommen sind.
 - Schaltpläne als PDF gibt es für V2.1, V2.2 und V2.3. Für V2.4, V2.5 und V2.6 ist noch kein Schaltplan gezeichnet. V2.4 und V2.6 ändern die Schaltung nicht, sondern versetzen Anschlüsse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
 - Die Dokumente sind derzeit in deutscher Sprache.

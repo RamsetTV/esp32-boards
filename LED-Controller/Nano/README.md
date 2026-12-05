@@ -8,7 +8,7 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 *3D view of revision V2.5 (design).*
 
-**Prototype, work in progress.** No revision of the Nano has been built. All revisions are designs and have not been tested in hardware.
+**Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions are design revisions.
 
 ## Features
 
@@ -42,17 +42,17 @@ A comparison with the other LED controllers (Mini, Lite, Max Eco and Max) is on 
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| V2.1 | 2026-11-10 | design – not tested | schematic, manufacturing data (Gerber, BOM, CPL) | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
-| V2.2 | 2026-11-21 | design – not tested | schematic, manufacturing data | correction after a check against the datasheets: inductor L1 with a higher saturation current |
-| V2.3 | 2026-11-22 | design – not tested | schematic, manufacturing data | text printed on the board changed to the scheme of the Lite: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
-| V2.4 | 2026-11-22 | design – not tested | manufacturing data | DC jack moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
-| V2.5 | 2026-11-22 | design – not tested | manufacturing data | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
+| V2.1 | 2026-11-10 | design revision | schematic, manufacturing data (Gerber, BOM, CPL) | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
+| V2.2 | 2026-11-21 | design revision | schematic, manufacturing data | correction after a check against the datasheets: inductor L1 with a higher saturation current |
+| V2.3 | 2026-11-22 | design revision | schematic, manufacturing data | text printed on the board changed to the scheme of the Lite: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
+| V2.4 | 2026-11-22 | design revision | manufacturing data | DC jack moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
+| V2.5 | 2026-11-22 | design revision | manufacturing data | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
 
 V2.5 is the current revision.
 
 ## Known issues
 
-No board has been built. The points below come from the checks of the design and not from operation.
+No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
 Open points of the current revision V2.5:
 
@@ -76,7 +76,7 @@ All values in this section are calculated from the board data, the schematic and
 
 ## What has been tested
 
-- Nothing has been tested in hardware. No board of any revision has been built.
+- Nothing has been tested in hardware. All revisions are design revisions.
 - Automatic checks of the current revision V2.5 (last run on 2026-11-23): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (43 parts, 150 pins). A separate connection check found no open connection in the 24 nets that it checks (all nets except ground). There are no track ends without a connection, no vias in solder pads and no copper in the antenna zone.
 - The pin assignment of the integrated circuits and of the ESP32-C3 module was compared with the datasheets of the manufacturers on 2026-11-23. No wiring error was found.
 - Not checked: the current-carrying capacity of the copper areas was not recalculated. Heating and electromagnetic compatibility were not examined.
@@ -88,7 +88,7 @@ The firmware is WLED. Build settings and pin assignment for the Nano: (coming so
 
 ## Notes on the files
 
-- The manufacturing data are exports of the design from EasyEDA Pro. No board was manufactured from them. Each of these folders states this in a README.
+- The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - The BOM and the placement file (CPL) contain all 43 parts.
 - Schematics as PDF exist for V2.1, V2.2 and V2.3. No schematic has been drawn yet for V2.4 and V2.5. V2.4 does not change the circuit; it moves the DC jack on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
 - The documents are currently in German.

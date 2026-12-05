@@ -4,7 +4,7 @@
 //  stopfen = blanking plug, alles = everything / preview)
 // Usage: openscad -o irrf_boden_v21.stl -D "teil=\"boden_v21\"" irrf_gehaeuse.scad
 // Further values of teil for preview and checks are listed at the end of the file.
-// Board V1.x: "boden" + "deckel".  Board V2.0 (never built): "deckel_v2" + "led_huelse".
+// Board V1.x: "boden" + "deckel".  Board V2.0 (design revision): "deckel_v2" + "led_huelse".
 // Board V2.1 .. V2.5: "boden_v21" + "deckel_v21" (IR receiver top left, all four IR LEDs horizontal in one row, no upright LED).
 // As configured these parts match board V2.5: USB-C socket 10 mm long and jack socket PJ-3200 (collar 3.0 mm), both flush with the
 // outer wall face; antenna sockets with a 17 mm threaded section, secured with a nut on the outside.
@@ -19,7 +19,7 @@ teil = "alles";
 // ---- Heights (datasheet values, verify on the real parts) ----
 H = 29;           // inner height: Neutrik XLR flange (axis ~12 mm, flange 31 mm high -> ~27.5 mm)
 xlr_axis = 12;    // XLR axis height above the board
-sma_axis = 6.5;   // SMA axis height above the board, measured on a built V1.1 board (see below)
+sma_axis = 6.5;   // SMA axis height above the board, measured on a V1.1 board (see below)
 
 tabs = [["L", 22], ["L", 72], ["R", 22], ["R", 72]];
 
@@ -33,7 +33,7 @@ sma868 = [71.1, 14.4, sma_axis];
 sma433 = [82.8, 15.0, sma_axis];
 // Board V2.5: Kinghelm KH-SMA-KWE17-G, threaded section 17 mm (1/4"-36, 6.35 mm diameter). The thread protrudes 9.1 mm from the wall and is
 // secured against the wall on the outside with a nut (8 mm across flats) and a toothed washer. Hole 7.0 mm. Axis 6.5 mm above the board:
-// measured on a built V1.1 board (top of the socket cube 9.6 mm, the cube is 6.2 mm high) and as in the datasheet (13 - 3.5 - 3.0).
+// measured on a V1.1 board (top of the socket cube 9.6 mm, the cube is 6.2 mm high) and as in the datasheet (13 - 3.5 - 3.0).
 // The same axis height applies to V1.x (sma_axis above); the large holes remain there because the nut of the
 // antenna base sits inside the wall with the short sockets.
 // Fourth element = shoulder: the block in the base is 1.0 mm wider than the hole on each side and reaches up to 0.2 mm below the axis

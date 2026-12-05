@@ -6,7 +6,7 @@ Dieser Ordner enthält die Dateien für ein 3D-gedrucktes Gehäuse für den [LED
 
 Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in diesem Ordner verwenden noch diesen Namen.
 
-**Prototyp, Work in Progress.** Keine Datei in diesem Ordner ist in ihrem jetzigen Stand gedruckt. Ein früherer Stand des Bodens und der beiden Deckel wurde einmal in ASA gedruckt. Die gebaute Platine V2.0 wurde am 19.11.2026 in dieses frühere Gehäuse eingesetzt. Danach wurden die Dateien geändert. Die Änderungen stehen unten. Sie sind nicht durch einen neuen Druck geprüft. Die Dateien für V2.4 und V2.5 gehören zu Fassungen der Platine, die nicht gebaut sind.
+**Prototyp, Work in Progress.** Keine Datei in diesem Ordner ist in ihrem jetzigen Stand durch einen Druck geprüft. Ein früherer Stand des Bodens und der beiden Deckel ist durch einen Druck in ASA mit einer Platine V2.0 geprüft. Danach wurden die Dateien geändert. Die Änderungen stehen unten. Sie sind nicht durch einen neuen Druck geprüft. Die Dateien für V2.4 und V2.5 gehören zu Entwurfsfassungen der Platine.
 
 ## Dateien je Fassung der Platine
 
@@ -35,15 +35,15 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 
 | Datei | Druckstand |
 |---|---|
-| `light_boden.stl` | Im jetzigen Stand nicht gedruckt. Ein früherer Stand wurde einmal in ASA gedruckt. |
-| `light_deckel_flach.stl` | Im jetzigen Stand nicht gedruckt. Ein früherer Stand wurde einmal in ASA gedruckt. |
-| `light_deckel_luefter.stl` | Im jetzigen Stand nicht gedruckt. Ein früherer Stand wurde einmal in ASA gedruckt. |
+| `light_boden.stl` | Jetziger Stand: nicht gedruckt. Früherer Stand: ein Druck in ASA. |
+| `light_deckel_flach.stl` | Jetziger Stand: nicht gedruckt. Früherer Stand: ein Druck in ASA. |
+| `light_deckel_luefter.stl` | Jetziger Stand: nicht gedruckt. Früherer Stand: ein Druck in ASA. |
 | `light_stopfen.stl` | Nicht gedruckt. |
 | `light_boden_platine_V2.4.stl` | Nicht gedruckt. |
 | `light_deckel_flach_platine_V2.4.stl`, `light_deckel_luefter_platine_V2.4.stl` | Nicht gedruckt. |
 | `light_deckel_flach_platine_V2.5.stl`, `light_deckel_luefter_platine_V2.5.stl` | Nicht gedruckt. |
 
-Der frühere Stand ist der Stand vom 02.11.2026. Die gebaute Platine V2.0 wurde am 19.11.2026 in das gedruckte Gehäuse dieses Stands eingesetzt. Danach wurde Folgendes geändert:
+Der frühere Stand ist der Stand vom 02.11.2026. Eine Platine V2.0 wurde im gedruckten Gehäuse dieses Stands geprüft. Danach wurde Folgendes geändert:
 
 1. **Boden, 19.11.2026:** Auf dem Boden wurden Mauern unter allen Öffnungen des Deckels ergänzt. Sie enden 0,3 mm unter der Oberseite der Platine. Sie verdecken die Unterseite der Platine und die Lötstellen, die vorher durch die Öffnungen sichtbar waren. Am selben Tag wurde der Blindstopfen für die Öffnung von J11 ergänzt.
 2. **Boden, 20.11.2026:** Der Boden hat jetzt Senkungen für Zylinderkopfschrauben M3 mit Innensechskant (ISO 4762). Der frühere Stand war für Senkkopfschrauben ausgelegt.
@@ -52,11 +52,11 @@ Der frühere Stand ist der Stand vom 02.11.2026. Die gebaute Platine V2.0 wurde 
 5. **Deckel, 22.11.2026:** Die Schraubdome des Deckels liegen jetzt auf der Platine auf. Vorher endeten sie 0,2 mm über der Platine. Die Wand des Deckels endet jetzt 0,2 mm über dem Boden. Der Grund für diese Änderung zeigte sich am Gehäuse des IR-RF-Controllers: Dort hob sich der Boden beim Anziehen der Schrauben an einer Ecke ab.
 6. **22.11.2026 und 26.11.2026:** Die Dateien für V2.4 und für V2.5 wurden ergänzt.
 
-Der frühere Stand hat zur gebauten Platine gepasst. Das belegt nicht, dass die jetzigen Dateien ohne Nacharbeit passen. Die jetzigen Dateien enthalten die Korrekturen, sind aber nicht durch einen Druck belegt.
+Der frühere Stand hat zu einer Platine V2.0 gepasst. Das belegt nicht, dass die jetzigen Dateien ohne Nacharbeit passen. Die jetzigen Dateien enthalten die Korrekturen, sind aber nicht durch einen Druck belegt.
 
 ## Drucken
 
-- Der frühere Stand wurde in ASA gedruckt.
+- Material des Drucks des früheren Stands: ASA.
 - Der Boden wird flach auf dem Druckbett gedruckt.
 - Der Deckel wird mit seiner äußeren Deckelfläche auf dem Druckbett gedruckt. Die STL-Dateien der Deckel liegen bereits in dieser Lage.
 - Der Blindstopfen wird mit seiner Außenfläche auf dem Druckbett gedruckt. Die STL-Datei liegt bereits in dieser Lage.
@@ -75,7 +75,7 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 
 ## Bedienung bei montiertem Deckel
 
-- Der Schiebeschalter, der Taster und der Infrarot-Empfänger befinden sich in einer Öffnung der oberen Wand. Bei der gebauten V2.0 ragen der Hebel des Schiebeschalters und der Taster etwa 2 bis 4 mm aus der Wand heraus. Dieser Wert ist aus einem Foto geschätzt.
+- Der Schiebeschalter, der Taster und der Infrarot-Empfänger befinden sich in einer Öffnung der oberen Wand. Bei der V2.0 ragen der Hebel des Schiebeschalters und der Taster etwa 2 bis 4 mm aus der Wand heraus. Dieser Wert ist aus einem Foto geschätzt.
 - Der Deckel hat zwölf Löcher für einen Schraubendreher über den Schrauben der Ausgangsklemmen.
 - Der Deckel hat Löcher über den sieben LEDs und eine Gruppe kleiner Löcher über dem Mikrofon.
 - Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
@@ -109,7 +109,7 @@ Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Dru
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist in ihrem jetzigen Stand gedruckt (siehe „Druckstand“).
-- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen. Das gilt besonders für die Dateien für V2.4 und V2.5, weil diese Platinen nicht gebaut sind.
+- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen. Das gilt besonders für die Dateien für V2.4 und V2.5, weil diese Fassungen Entwurfsfassungen sind.
 - In den Deckeln für V2.5 ist der Schraubdom neben der Stiftleiste J11 um 0,5 mm abgeflacht. Im Modell vergrößert das den Abstand zwischen dem Schraubdom und einem Stecker auf Pin 1 von J11 von 0,30 mm auf 0,80 mm. Die Deckel für V2.0 bis V2.4 haben diese Änderung nicht.
 - Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
 - Für die Variante Lite S3 gibt es noch kein Gehäuse.

@@ -1,17 +1,17 @@
 # IR-RF-Controller V2.0 – Durchrechnung und Abgleich mit den Datenblättern
 
 Stand 20.11.2026. Grundlage: Soll-Netzliste `netlist_irrf_v2.mjs` (76 Bauteile, 53 Netze, deckungsgleich mit dem Layout)
-und die Hersteller-Datenblätter der verbauten Typen. Die Platine V2.0 ist noch nicht gebaut; alle Werte sind gerechnet.
+und die Hersteller-Datenblätter der verbauten Typen. Die V2.0 ist eine Entwurfsfassung; alle Werte sind gerechnet.
 Werte ohne Datenblatt-Angabe sind als Richtwert gekennzeichnet.
 
 ## 1. Befunde (was nicht glatt aufgeht)
 
 | Nr. | Stelle | Befund | Vorschlag für V2.0 |
 |---|---|---|---|
-| 1 | U7 DMX-Baustein | **Erledigt am 20.11.2026:** Der ursprünglich vorgesehene ISO3082 ist laut Datenblatt nur für 200 kbit/s ausgelegt (Flanken 0,5–1,5 µs), DMX läuft mit 250 kbit/s. In V2.0 sitzt jetzt der ISO3088DWR (C39386): gleiche Bauform und Belegung, 20 Mbit/s. Die gebaute V1.1 hat noch den ISO3082 (DMX dort ungetestet). | Eingebaut. |
+| 1 | U7 DMX-Baustein | **Erledigt am 20.11.2026:** Der ursprünglich vorgesehene ISO3082 ist laut Datenblatt nur für 200 kbit/s ausgelegt (Flanken 0,5–1,5 µs), DMX läuft mit 250 kbit/s. In V2.0 sitzt jetzt der ISO3088DWR (C39386): gleiche Bauform und Belegung, 20 Mbit/s. Die Fassung V1.1 hat noch den ISO3082 (DMX dort ungetestet). | Eingebaut. |
 | 2 | U2 LM66100 (Trennschalter zum ESP) | **Erledigt am 20.11.2026:** CE lag an Masse (Schalter immer an, sobald die Platine versorgt ist). Jetzt liegt CE am Ausgang (ESP3V3) – so sperrt der Baustein laut Datenblatt gegen Rückspeisung – und ST an Masse. | Eingebaut. |
 | 3 | IR-Strang A (2 × IR333-A) | **Erledigt am 20.11.2026:** Mit R6 = 10 Ω wären es bei 50 % Tastverhältnis (ESPHome-Standard) ungünstigst 114 mA Mittelwert und 179 mW gewesen (Grenzen 100 mA, 150 mW). Jetzt R6 = 12 Ω (C17913, 1206, 0,25 W, bei JLC „Extended"): ungünstigst 197 mA Puls, bei 50 % also unter 100 mA. V2.0 braucht damit keine Sondereinstellung in der Firmware. | Eingebaut. |
-| 4 | J7 Klinke | Welche Lötfläche Spitze und welche Schaft ist, lässt sich aus dem Datenblatt nicht ableiten (Bibliothek zählt 2–5, Datenblatt 1–4). | An der gebauten V1.1 mit dem Durchgangsprüfer ausmessen, dann dokumentieren. |
+| 4 | J7 Klinke | Welche Lötfläche Spitze und welche Schaft ist, lässt sich aus dem Datenblatt nicht ableiten (Bibliothek zählt 2–5, Datenblatt 1–4). | An einer Platine V1.1 mit dem Durchgangsprüfer ausmessen, dann dokumentieren. |
 | 5 | U1 AMS1117 | Datenblatt nennt 22 µF **Tantal** am Ausgang für sichere Stabilität; verbaut sind 22 µF Keramik. Die V1.1 läuft damit stabil. | Keine Änderung, nur vermerkt. |
 | 6 | Relaiskontakte | Relais selbst 10 A / 250 V, die Platine aber nicht: Leiterbahnen 0,76 mm (etwa 2 A), Abstand zu fremdem Kupfer 0,25–0,46 mm. | Nur Kleinspannung schalten (wie vorgesehen); so in die Anleitung schreiben. |
 | 7 | R7 (56 Ω, 0603, Klinke) | **Erledigt am 20.11.2026:** Mit externem Sender bei 50 % sind es während des Sendens typ. 0,12 W, ungünstigst 0,14 W. Der bisherige Typ trug 0,1 W. Jetzt sitzt dort der Panasonic ERJ-PA3F56R0V (C441914): gleicher Wert, gleiche Bauform 0603, aber 0,25 W. Der Strom durch den externen Sender bleibt unverändert. | Eingebaut. |

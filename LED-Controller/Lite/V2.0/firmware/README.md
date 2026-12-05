@@ -4,7 +4,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 
 **Licence:** these files are derived from WLED. They are licensed under the **EUPL 1.2** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
 
-**Status:** A firmware with these pins, extensions and patches is in use on the built V2.0 (WLED 16.0.1). The settings file here uses default values: SK6812 RGBW, 30 LEDs per output and the default brightness limiter of WLED. With these default values the firmware has been built (see the images below). It has not been installed on a board yet.
+**Status:** A firmware with these pins, extensions and patches has been operated on V2.0 (WLED 16.0.1). The settings file here uses default values: SK6812 RGBW, 30 LEDs per output and the default brightness limiter of WLED. With these default values the firmware has been compiled (see the images below). It has not been installed on a board yet.
 
 ## Ready-made firmware images
 
@@ -13,7 +13,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 | `LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. |
 | `LED-Controller-Lite_V2.0_WLED-16.0.1_update.bin` | Update of a board on which WLED is already running. The file is installed through the WLED web interface (manual OTA update). |
 
-The images were built from the files in this folder with WLED 16.0.1. The optional patch is not included.
+The images were compiled from the files in this folder with WLED 16.0.1. The optional patch is not included.
 
 **The images have not been installed on a board yet.**
 
@@ -32,7 +32,7 @@ WLED asks for the WiFi data at the first start.
 
 ## How to build the firmware
 
-The files were built and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
+The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
 
 1. Download the WLED source code in this version.
 2. Apply the patches in the WLED folder, for example with `git apply patches/ina226_shunt_microohm.patch` or with `patch -p1`.
