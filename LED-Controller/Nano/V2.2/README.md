@@ -1,6 +1,6 @@
 # LED-Controller Nano V2.2
 
-*Deutsche Fassung: [README.de.md](README.de.md)*
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
@@ -19,3 +19,32 @@ A known fault of this revision that is corrected in a later revision concerns th
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Nano_V2.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.2_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Nano_V2.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.2_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision and ready-made firmware images (README in English; image files in the `firmware` folder of [V2.5](../V2.5/firmware/README.md)) |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Nano V2.2
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+Die V2.2 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1). Datum der Fassung: 21.11.2026.
+
+## Änderungen gegenüber der V2.1
+
+- Nach einer Prüfung gegen die Datenblätter ist die Spule L1 durch einen Typ mit höherem Sättigungsstrom ersetzt.
+
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft den Titel auf der Unterseite, der spiegelverkehrt gedruckt ist. Einzelheiten stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#bekannte-punkte).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Nano_V2.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Nano_V2.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.2_schematic_overview_A3.pdf)) |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung und fertige Firmware-Images (README in englischer Sprache; Image-Dateien im Ordner `firmware` der [V2.5](../V2.5/firmware/README.md#deutsch)) |
+
+</details>

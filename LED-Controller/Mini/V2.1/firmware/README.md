@@ -1,5 +1,7 @@
 # Firmware for LED-Controller Mini V2.1
 
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
 The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision.
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it. The pin assignment is identical for V2.1 to V2.6.
@@ -83,3 +85,98 @@ The full image is made from the build results with esptool 5 or later (with espt
 | Motion sensor (pin header J11, pin 5) | 15 |
 | Temperature sensor U17 | 10 |
 | USB D− / D+ (onboard USB-C port) | 19 / 20 |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# Firmware für den LED-Controller Mini V2.1
+
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt.
+
+**Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet. Die Pin-Belegung ist für V2.1 bis V2.6 gleich.
+
+**Lizenz:** Diese Dateien sind von WLED abgeleitet. Sie stehen unter der **EUPL 1.2** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
+
+## Dateien
+
+| Datei | Verwendung |
+|---|---|
+| `platformio_override.ini` | Build-Einstellungen: die Pins dieser Platine, die WLED-Erweiterungen (Usermods AudioReactive, PIR_sensor_switch, INA226_v2 und Temperature) und der voreingestellte LED-Streifentyp SK6812 RGBW. |
+| `patches/ina226_shunt_microohm.patch` | Strommessung: Der Wert des Messwiderstands wird in Mikroohm gespeichert. Der Standardwert wird mit `INA226_SHUNT_UOHM` eingestellt. Die Einstellungsseite nimmt dann Werte in Milliohm mit Nachkommastellen an. Unverändertes WLED nimmt nur ganze Milliohm an. |
+| `patches/temperature_sensor_clone.patch` | Temperatursensor: Die Firmware akzeptiert auch DS18B20-kompatible Sensoren, deren Seriennummer eine ungültige Prüfsumme hat. Antwortet beim Start kein Sensor, sucht die Firmware alle 15 Sekunden erneut. Bei einem Fehler zeigt die Informationsseite eine Diagnosezeile. Die Bezeichnung der Diagnosezeile ist auf Deutsch (Temp-Diagnose). |
+| `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Deutsch. |
+
+Die Patches sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite.
+
+## Fertige Firmware-Images
+
+Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (Build-Umgebung `esp32s3dev_8MB_qspi` von WLED, 8 MB Flash und 2 MB PSRAM wie auf dem Modul ESP32-S3-WROOM-1-N8R2). Der optionale Patch ist nicht enthalten. Die Images sind für V2.1 bis V2.6 gleich und liegen nur einmal vor, im Ordner `firmware` der Fassung [V2.6](../../V2.6/firmware/README.md#deutsch).
+
+| Datei | Verwendung | SHA256 |
+|---|---|---|
+| [`LED-Controller-Mini_V2.6_WLED-16.0.1_full.bin`](../../V2.6/firmware/LED-Controller-Mini_V2.6_WLED-16.0.1_full.bin) | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `3f3f02e63b8ef6e6d2e5e7fe0b7874241310946b43c5c2c10503a7c70834247a` |
+| [`LED-Controller-Mini_V2.6_WLED-16.0.1_update.bin`](../../V2.6/firmware/LED-Controller-Mini_V2.6_WLED-16.0.1_update.bin) | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Mini`) | `a2c8444de24ade6c9adf6a1eda5b74284323e7ee11017075d6014c7c5fb63bd6` |
+
+**Diese Fassung hat den Status Entwurf. Die Images sind auf keiner Platine installiert worden.**
+
+## Erste Installation
+
+Die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt.
+
+**V2.1:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Punkte](../../README.md#bekannte-punkte)). Während der Installation über USB sollte kein LED-Streifen an der Platine angeschlossen sein.
+
+1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
+2. Die Datei `LED-Controller-Mini_V2.6_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Mini_V2.6_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
+
+### Download-Modus
+
+Der Download-Modus wird nur gebraucht, wenn esptool keine Verbindung über USB herstellen kann. Normalerweise schaltet esptool den ESP32-S3 über die eingebaute USB-Schnittstelle des Chips (USB-Serial/JTAG) selbst in den Download-Modus. Dieser Ablauf ist aus der Schaltung abgeleitet und noch nicht an einer Platine getestet.
+
+1. Der BOOT-Taster SW2 wird gedrückt gehalten.
+2. Der RESET-Taster SW3 wird gedrückt und losgelassen. Der ESP32-S3 startet dann im Download-Modus.
+3. Der BOOT-Taster SW2 wird losgelassen.
+
+## Einrichtung nach dem ersten Start
+
+WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folgenden Einstellungen vorgenommen:
+
+- **LED & Hardware:** Auf dieser Einstellungsseite werden der Typ, die Länge und die Farbreihenfolge der angeschlossenen LED-Streifen eingestellt.
+- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
+- **Infrarot-Empfänger:** GPIO 11 ist voreingestellt. Der Typ der Fernbedienung wird unter „LED & Hardware“, Abschnitt „IR Remote“, ausgewählt. Beim ersten Start steht er auf „Remote disabled“.
+- **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
+- **Strommessung:** Der INA226 hat eigene Messleitungen zum Messwiderstand. Der Standardwert ist der Nennwert von 1,0 mΩ. Er wird geprüft, indem der von WLED angezeigte Strom mit dem Strom verglichen wird, der mit einem Multimeter gemessen wird.
+
+## Update
+
+Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Mini_V2.6_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
+
+## Firmware übersetzen
+
+Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
+
+1. Der Quellcode von WLED wird in dieser Version heruntergeladen.
+2. Der Ordner `patches` wird in den WLED-Ordner kopiert. Dort werden die Patches `ina226_shunt_microohm.patch` und `temperature_sensor_clone.patch` angewendet, zum Beispiel mit `git apply patches/ina226_shunt_microohm.patch` oder mit `patch -p1 < patches/ina226_shunt_microohm.patch`. Der Patch `optional_ir_code_display.patch` ist optional und in den fertigen Images nicht enthalten.
+3. Die Datei `platformio_override.ini` wird in den WLED-Ordner kopiert.
+4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_mini`
+5. Die Firmware wird aufgespielt, beim ersten Mal über USB und später über die WLED-Oberfläche (manuelles OTA-Update).
+
+Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Übersetzens erstellt (mit esptool 4 heißt der Befehl `merge_bin`). Die Dateien `bootloader.bin`, `partitions.bin` und `firmware.bin` liegen im Ordner `.pio/build/led_controller_mini` des WLED-Ordners. Die Datei `boot_app0.bin` liegt im Ordner `tools/partitions` des PlatformIO-Pakets `framework-arduinoespressif32`. Befehl: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
+
+## Pin-Belegung (gleich für V2.1 bis V2.6)
+
+| Funktion | GPIO |
+|---|---|
+| LED-Ausgang 1 / 2 | 4 / 5 |
+| Taster (BOOT-Taster SW2) | 0 |
+| Infrarot-Empfänger (Buchsenleiste J4) | 11 |
+| I2C SDA / SCL (INA226 an Adresse 0x40, Stiftleiste J11) | 8 / 9 |
+| Mikrofon INMP441: SD / WS / SCK | 12 / 13 / 14 |
+| Bewegungsmelder (Stiftleiste J11, Pin 5) | 15 |
+| Temperatursensor U17 | 10 |
+| USB D− / D+ (Onboard-USB-C-Anschluss) | 19 / 20 |
+
+</details>

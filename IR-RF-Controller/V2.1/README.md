@@ -1,6 +1,6 @@
 # IR-RF-Controller V2.1
 
-*Deutsche Fassung: [README.de.md](README.de.md)*
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
@@ -21,3 +21,34 @@ V2.1 is a revision of the [IR-RF-Controller](../README.md) with a plug-in ESP32 
 | [`docs/`](docs/) | Supplement to the calculations (in German): [`Durchrechnung_V2.1_Nachtrag.md`](docs/Durchrechnung_V2.1_Nachtrag.md) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration for V2.1 to V2.5 and ready-made firmware images (image files in the `firmware` folder of [V2.5](../V2.5/firmware/README.md)); the firmware compiles but has not been run on this board revision |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# IR-RF-Controller V2.1
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+Die V2.1 ist eine Fassung des [IR-RF-Controllers](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 21.11.2026.
+
+## Änderungen gegenüber der V2.0
+
+- Die Infrarot-LEDs sind in einer Reihe angeordnet.
+- Der Infrarot-Empfänger ist versetzt.
+- Die 3,5-mm-Buchse ist um 2,1 mm zum Platinenrand hin versetzt.
+- Die Betriebs-LED lässt sich über den ESP32 abschalten und dimmen (Transistor Q3 an GPIO2; R3 ist wieder 1 kΩ).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([`IR-RF-Controller_V2.1_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller_V2.1_schematic_sheets_A4.pdf)) und die Gesamtseite in A3 ([`IR-RF-Controller_V2.1_schematic_overview_A3.pdf`](schematic/IR-RF-Controller_V2.1_schematic_overview_A3.pdf)) |
+| [`docs/`](docs/) | Ergänzung zu den Berechnungen: [`Durchrechnung_V2.1_Nachtrag.md`](docs/Durchrechnung_V2.1_Nachtrag.md) |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration für V2.1 bis V2.5 und fertige Firmware-Images (Image-Dateien im Ordner `firmware` der [V2.5](../V2.5/firmware/README.md#deutsch)); die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
+
+</details>

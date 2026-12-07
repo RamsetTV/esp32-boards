@@ -1,5 +1,7 @@
 # Firmware for LED-Controller Lite V2.0
 
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
 The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision.
 
 **Status:** a firmware with these pins, extensions and patches has been operated on V2.0 (WLED 16.0.1). The settings file here uses default values: SK6812 RGBW, 30 LEDs per output and the default brightness limiter of WLED. With these default values the firmware has been compiled (see the images below). It has not been installed on a board yet.
@@ -30,7 +32,7 @@ The images were compiled from the files in this folder with WLED 16.0.1. The opt
 
 The firmware is installed through the USB port of the ESP32 DevKitC.
 
-**V2.0:** the part U12 does not block reverse current (see [Known issues of V2.0](../../README.md#known-issues-of-v20)). USB is disconnected before the 12 to 24 V supply is switched off.
+**V2.0:** the part U12 does not block reverse current (see [Known issues of V2.0](../../README.md#known-issues-of-v20)). USB must be disconnected before the 12 to 24 V supply is switched off.
 
 1. The ESP32 DevKitC is connected to the computer with a USB cable.
 2. The file `LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
@@ -71,3 +73,86 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 | Motion sensor (pin header J11) | 15 |
 | Temperature sensor | 14 |
 | Fan: PWM / speed signal | 32 / 39 |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# Firmware für den LED-Controller Lite V2.0
+
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt.
+
+**Status:** Eine Firmware mit diesen Pins, Erweiterungen und Patches wurde auf der V2.0 betrieben (WLED 16.0.1). Die Einstellungsdatei hier verwendet Standardwerte: SK6812 RGBW, 30 LEDs je Ausgang und die Standard-Helligkeitsbegrenzung von WLED. Mit diesen Standardwerten wurde die Firmware übersetzt (siehe die Images unten). Auf einer Platine wurde sie noch nicht installiert.
+
+**Lizenz:** Diese Dateien sind von WLED abgeleitet. Sie stehen unter der **EUPL 1.2** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
+
+## Dateien
+
+| Datei | Verwendung |
+|---|---|
+| `platformio_override.ini` | Build-Einstellungen: die Pins dieser Platine, die WLED-Erweiterungen (Usermods AudioReactive, PIR_sensor_switch, INA226_v2, Temperature und PWM_fan) und der voreingestellte LED-Streifentyp SK6812 RGBW. |
+| `patches/ina226_shunt_microohm.patch` | Strommessung: Der Wert des Messwiderstands wird in Mikroohm gespeichert. Der Standardwert wird mit `INA226_SHUNT_UOHM` eingestellt. Die Einstellungsseite nimmt dann Werte in Milliohm mit Nachkommastellen an. Unverändertes WLED nimmt nur ganze Milliohm an. |
+| `patches/temperature_sensor_clone.patch` | Temperatursensor: Die Firmware akzeptiert auch DS18B20-kompatible Sensoren, deren Seriennummer eine ungültige Prüfsumme hat. Antwortet beim Start kein Sensor, sucht die Firmware alle 15 Sekunden erneut. Bei einem Fehler zeigt die Informationsseite eine Diagnosezeile. Die Bezeichnung der Diagnosezeile ist auf Deutsch (Temp-Diagnose). |
+| `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Deutsch. |
+
+## Fertige Firmware-Images
+
+Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt. Der optionale Patch ist nicht enthalten.
+
+| Datei | Verwendung | SHA256 |
+|---|---|---|
+| `LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `11d52290a7100dd986de268087ec62e2685ef3546413de23b641cd21cc7096a8` |
+| `LED-Controller-Lite_V2.0_WLED-16.0.1_update.bin` | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Lite`) | `a851bfe3348f83d07807bb8a401ec03ab56200357e6862670ca77d370020c993` |
+
+**Die Images sind noch auf keiner Platine installiert worden.**
+
+## Erste Installation
+
+Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt.
+
+**V2.0:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Fehler der V2.0](../../README.md#bekannte-fehler-der-v20)). Vor dem Abschalten der Versorgung mit 12 bis 24 V muss USB getrennt werden.
+
+1. Das ESP32 DevKitC wird über ein USB-Kabel mit dem Computer verbunden.
+2. Die Datei `LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite_V2.0_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
+
+## Einrichtung nach dem ersten Start
+
+WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folgenden Einstellungen vorgenommen:
+
+- **LED & Hardware:** Auf dieser Einstellungsseite werden der Typ, die Länge und die Farbreihenfolge der angeschlossenen LED-Streifen eingestellt. Die Ausgänge 3 und 4 lassen sich dort als zusätzliche Ausgänge hinzufügen.
+- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
+- **Infrarot-Empfänger:** GPIO 35 ist voreingestellt. Der Typ der Fernbedienung wird unter „LED & Hardware“, Abschnitt „IR Remote“, ausgewählt. Beim ersten Start steht er auf „Remote disabled“.
+- **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
+- **Strommessung:** Ohne Korrektur zeigt die V2.0 zu hohe Werte an. Der Standardwert von 1,66 mΩ wurde an einer Platine ermittelt. Kalibrierung jeder Platine: neuer Widerstandswert = in WLED eingestellter Widerstandswert (Standard 1,66 mΩ) × von WLED angezeigter Strom / mit einem Multimeter gemessener Strom. Der Wert wird in WLED unter Usermods → INA226 → ShuntResistor eingetragen (in mΩ; mit dem Patch sind Nachkommastellen möglich).
+
+## Update
+
+Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite_V2.0_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
+
+## Firmware übersetzen
+
+Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
+
+1. Der Quellcode von WLED wird in dieser Version heruntergeladen.
+2. Der Ordner `patches` wird in den WLED-Ordner kopiert. Dort werden die Patches `ina226_shunt_microohm.patch` und `temperature_sensor_clone.patch` angewendet, zum Beispiel mit `git apply patches/ina226_shunt_microohm.patch` oder mit `patch -p1 < patches/ina226_shunt_microohm.patch`. Der Patch `optional_ir_code_display.patch` ist optional und in den fertigen Images nicht enthalten.
+3. Die Datei `platformio_override.ini` wird in den WLED-Ordner kopiert.
+4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_lite`
+5. Die Firmware wird aufgespielt, beim ersten Mal über USB und später über die WLED-Oberfläche (manuelles OTA-Update).
+
+## Pin-Belegung (gleich für V2.0 bis V2.5)
+
+| Funktion | GPIO |
+|---|---|
+| LED-Ausgang 1 / 2 / 3 / 4 | 23 / 27 / 4 / 13 |
+| Taster | 34 |
+| Infrarot-Empfänger | 35 |
+| I2C SDA / SCL (INA226 an Adresse 0x40, Stiftleiste J11) | 21 / 22 |
+| Mikrofon INMP441: SD / WS / SCK | 33 / 25 / 26 |
+| Bewegungsmelder (Stiftleiste J11) | 15 |
+| Temperatursensor | 14 |
+| Lüfter: PWM / Drehzahlsignal | 32 / 39 |
+
+</details>

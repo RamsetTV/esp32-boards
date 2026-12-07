@@ -1,5 +1,7 @@
 # Design
 
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
 These manufacturing files are an export of revision Pro V3.0 as designed. **The files have not been verified by a production run.** The automatic checks (design rules, netlist compared with the schematic) passed, but that does not prove that the board works. The page of the revision ([README.md](../README.md)) is to be read before an order is placed. Every order is at the risk of the person who places it.
 
 ## Folders
@@ -21,9 +23,14 @@ The board has four copper layers. All parts are on the top side. The through-hol
 
 ---
 
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
 # Entwurf
 
-Diese Fertigungsdaten sind ein Export der Fassung Pro V3.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gilt die Seite der Fassung ([README.de.md](../README.de.md)). Die Bestellung erfolgt auf eigene Verantwortung.
+Diese Fertigungsdaten sind ein Export der Fassung Pro V3.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gilt die Seite der Fassung ([README.md](../README.md#deutsch)). Die Bestellung erfolgt auf eigene Verantwortung.
 
 ## Ordner
 
@@ -41,3 +48,5 @@ Die Platine hat vier Kupferlagen. Alle Bauteile liegen auf der Oberseite. Die be
 - **Drehung:** Die Drehwerte in beiden CPL-Dateien sind unverändert aus EasyEDA Pro übernommen. Eine Korrektur für einen Bestückungsdienst ist nicht eingetragen. In der Bestückungsvorschau des Bestückungsdienstes muss bei jedem gepolten Bauteil Pin 1 bzw. die Kathodenmarke geprüft werden (Dioden, LEDs, integrierte Schaltungen, Transistoren, Quarz Y1), dazu der Pluspol der Polymer-Kondensatoren C22 und C28.
 - **Vias:** Für die Bestellung werden abgedeckte Vias gewählt (Vias mit Lötstopplack überdeckt, Option „Tented vias“ bei JLCPCB).
 - **Bezeichner:** Nicht alle Bezeichner sind auf der Platine gedruckt. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren, Spulen und Ferriten fehlen auf der Platine. Der Bestückungsplan [`Assembly_IR-RF-Controller-Pro_V3.0_top.pdf`](Assembly_IR-RF-Controller-Pro_V3.0_top.pdf) zeigt alle 199 Bezeichner, Pin 1 und die Polungsmarken. Seite 1 zeigt die ganze Platine, die Seiten 2 und 3 zeigen die obere und die untere Hälfte in größerem Maßstab. Seite 1 gibt es auch als Bild: [`Assembly_IR-RF-Controller-Pro_V3.0_top.png`](Assembly_IR-RF-Controller-Pro_V3.0_top.png).
+
+</details>

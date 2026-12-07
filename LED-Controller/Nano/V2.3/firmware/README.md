@@ -1,5 +1,7 @@
 # Firmware for LED-Controller Nano V2.3
 
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
 The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision.
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it. The pin assignment is identical for V2.1 to V2.5.
@@ -69,3 +71,84 @@ The full image is made from the build results with esptool 5 or later (with espt
 | USB D− / D+ (onboard USB-C port) | 18 / 19 |
 
 GPIO 2 and GPIO 8 have pull-up resistors (R9, R10) and are not used otherwise.
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# Firmware für den LED-Controller Nano V2.3
+
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt.
+
+**Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet. Die Pin-Belegung ist für V2.1 bis V2.5 gleich.
+
+**Lizenz:** Diese Dateien sind von WLED abgeleitet. Sie stehen unter der **EUPL 1.2** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
+
+## Dateien
+
+| Datei | Verwendung |
+|---|---|
+| `platformio_override.ini` | Build-Einstellungen: die Pins dieser Platine und der voreingestellte LED-Streifentyp SK6812 RGBW. Der Nano verwendet keine WLED-Erweiterungen (Usermods) und keine Patches. |
+
+## Fertige Firmware-Images
+
+Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (Build-Umgebung `esp32c3dev` von WLED, 4 MB Flash wie auf dem Modul ESP32-C3-MINI-1-N4). Die Images sind für V2.1 bis V2.5 gleich und liegen nur einmal vor, im Ordner `firmware` der Fassung [V2.5](../../V2.5/firmware/README.md#deutsch).
+
+| Datei | Verwendung | SHA256 |
+|---|---|---|
+| [`LED-Controller-Nano_V2.5_WLED-16.0.1_full.bin`](../../V2.5/firmware/LED-Controller-Nano_V2.5_WLED-16.0.1_full.bin) | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `1bae1d032a2aad2047043149ac8f53a678ffa279e647905d9c674df4dc20fe79` |
+| [`LED-Controller-Nano_V2.5_WLED-16.0.1_update.bin`](../../V2.5/firmware/LED-Controller-Nano_V2.5_WLED-16.0.1_update.bin) | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Nano`) | `5eb5364958b8e14f160305682941cc9d33fa15baf813925d024362cefe6821b5` |
+
+**Diese Fassung hat den Status Entwurf. Die Images sind auf keiner Platine installiert worden.**
+
+## Erste Installation
+
+Die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt.
+
+1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
+2. Die Datei `LED-Controller-Nano_V2.5_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32c3 write-flash 0x0 LED-Controller-Nano_V2.5_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
+
+### Download-Modus
+
+Der Download-Modus wird nur gebraucht, wenn esptool keine Verbindung über USB herstellen kann. Normalerweise schaltet esptool den ESP32-C3 über die eingebaute USB-Schnittstelle des Chips (USB-Serial/JTAG) selbst in den Download-Modus. Der Nano hat keinen Reset-Taster. Dieser Ablauf ist aus der Schaltung abgeleitet und noch nicht an einer Platine getestet.
+
+1. Das USB-Kabel und die Versorgung werden getrennt.
+2. Der BOOT-Taster SW1 wird gedrückt gehalten, während das USB-Kabel angeschlossen wird. Der ESP32-C3 startet dann im Download-Modus.
+3. Der BOOT-Taster SW1 wird losgelassen.
+
+## Einrichtung nach dem ersten Start
+
+WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folgenden Einstellungen vorgenommen:
+
+- **LED & Hardware:** Auf dieser Einstellungsseite werden der Typ, die Länge und die Farbreihenfolge des angeschlossenen LED-Streifens eingestellt.
+- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
+
+## Update
+
+Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Nano_V2.5_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
+
+## Firmware übersetzen
+
+Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
+
+1. Der Quellcode von WLED wird in dieser Version heruntergeladen.
+2. Die Datei `platformio_override.ini` wird in den WLED-Ordner kopiert.
+3. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_nano`
+4. Die Firmware wird aufgespielt, beim ersten Mal über USB und später über die WLED-Oberfläche (manuelles OTA-Update).
+
+Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Übersetzens erstellt (mit esptool 4 heißt der Befehl `merge_bin`). Die Dateien `bootloader.bin`, `partitions.bin` und `firmware.bin` liegen im Ordner `.pio/build/led_controller_nano` des WLED-Ordners. Die Datei `boot_app0.bin` liegt im Ordner `tools/partitions` des PlatformIO-Pakets `framework-arduinoespressif32`. Befehl: `esptool --chip esp32c3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
+
+## Pin-Belegung (gleich für V2.1 bis V2.5)
+
+| Funktion | GPIO |
+|---|---|
+| LED-Ausgang | 4 |
+| Taster (BOOT-Taster SW1) | 9 |
+| USB D− / D+ (Onboard-USB-C-Anschluss) | 18 / 19 |
+
+GPIO 2 und GPIO 8 haben Pull-up-Widerstände (R9, R10) und werden sonst nicht verwendet.
+
+</details>

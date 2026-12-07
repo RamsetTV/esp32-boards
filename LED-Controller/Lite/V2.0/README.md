@@ -1,6 +1,6 @@
 # LED-Controller Lite V2.0
 
-*Deutsche Fassung: [README.de.md](README.de.md)*
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 **Status: hardware-verified revision (partly), deprecated.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite: [Known issues of V2.0](../README.md#known-issues-of-v20), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite with a plug-in ESP32 DevKit are not developed further.
 
@@ -13,3 +13,26 @@ V2.0 is the first revision of the [LED-Controller Lite](../README.md) with a plu
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([`LED-Controller-Lite_V2.0_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.0_schematic_sheets_A4.pdf)) and the overview page in A3 ([`LED-Controller-Lite_V2.0_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.0_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, and BOM and CPL in two sets. The files without a suffix are the complete export from EasyEDA Pro: the CPL lists all 126 parts, the BOM the 104 surface-mounted parts. The files with the suffix `_JLC` contain only the columns that JLCPCB requires for the upload. Their BOM and CPL list the 105 parts for the assembly by the manufacturer: the 104 surface-mounted parts and the XT60 connector J1. These are the files from which the tested boards were manufactured |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images (README in English) |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite V2.0
+
+**Status: in Hardware geprüfte Fassung (teilweise), auslaufend.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20), [Was auf der V2.0 getestet ist](../README.md#was-auf-der-v20-getestet-ist). Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt.
+
+Die V2.0 ist die erste Fassung des [LED-Controllers Lite](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 02.11.2026.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([`LED-Controller-Lite_V2.0_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.0_schematic_sheets_A4.pdf)) und die Gesamtseite in A3 ([`LED-Controller-Lite_V2.0_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.0_schematic_overview_A3.pdf)) |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv sowie BOM und CPL in zwei Ausführungen. Die Dateien ohne Zusatz sind der vollständige Export aus EasyEDA Pro: Die CPL nennt alle 126 Bauteile, die BOM die 104 oberflächenmontierten Bauteile. Die Dateien mit dem Zusatz `_JLC` enthalten nur die Spalten, die JLCPCB für das Hochladen verlangt. Ihre BOM und CPL nennen die 105 Bauteile für die Bestückung durch den Hersteller: die 104 oberflächenmontierten Bauteile und den XT60-Anschluss J1. Nach diesen Dateien wurden die getesteten Platinen gefertigt |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images (README in englischer Sprache) |
+
+</details>
