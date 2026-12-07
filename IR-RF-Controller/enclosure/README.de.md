@@ -15,6 +15,7 @@ Dieser Ordner enthält die Dateien für ein 3D-gedrucktes Gehäuse für den [IR-
 | V2.0 | `irrf_boden.stl` | `irrf_deckel_v2.stl` | `irrf_led_huelse.stl`, `irrf_stoessel.stl`; wahlweise: `irrf_stopfen.stl` |
 | V2.1, V2.2, V2.3, V2.4 | keine Druckdateien | | |
 | V2.5 | `irrf_boden_v25.stl` | `irrf_deckel_v25.stl` | `irrf_stoessel.stl`; wahlweise: `irrf_stopfen.stl` |
+| V2.6, V3 Pro | keine Druckdateien | | |
 
 In den Dateinamen bedeutet `stoessel` die Tasterverlängerung, `stopfen` den Blindstopfen und `led_huelse` die Abstandshülse für eine Infrarot-LED.
 
@@ -25,6 +26,7 @@ In den Dateinamen bedeutet `stoessel` die Tasterverlängerung, `stopfen` den Bli
 - **V2.0:** Der Deckel ist der Deckel für V1.1 mit einem zusätzlichen Loch. Das Loch befindet sich über der Infrarot-LED LED7, die bei dieser Fassung aufrecht steht. Die LED wird auf die Abstandshülse (Länge 21,5 mm) gesetzt, sodass ihre Spitze 0,8 mm unter der Außenseite des Deckels endet. Der Boden für V2.0 ist dieselbe Datei wie für V1.1. Diese Zuordnung ergibt sich aus der Quelldatei: Der Deckel für V2.0 verwendet dieselben Wandöffnungen wie der Deckel für V1.1.
 - **V2.1 bis V2.4:** In diesen Fassungen wurden die Infrarot-LEDs, die 3,5-mm-Buchse und die USB-C-Buchse schrittweise geändert. Die Antennenanschlüsse wurden in V2.5 geändert. Deshalb passen weder die Dateien für V1.1 noch die Dateien für V2.5 zu diesen Fassungen. Dieser Ordner enthält für sie keine Druckdateien.
 - **V2.5:** Die Öffnungen entsprechen den Anschlüssen dieser Fassung. Die Öffnung für die USB-C-Buchse ist nur so groß wie das Metallgehäuse der Buchse. Das Loch für die 3,5-mm-Buchse hat einen Durchmesser von 5,6 mm. Die beiden Löcher für die Antennenanschlüsse haben einen Durchmesser von 7,0 mm. Jedes dieser drei Löcher liegt zur Hälfte im Boden und zur Hälfte im Deckel. Jede der vier Infrarot-LEDs, die bei dieser Fassung liegend eingebaut sind, hat ein eigenes Loch mit einem Durchmesser von 6,0 mm.
+- **V2.6 und V3 Pro:** Dieser Ordner enthält für diese Fassungen keine Druckdateien.
 
 Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Breite mit den Wandlaschen. Die Höhe beträgt 40,6 mm. Die Innenhöhe beträgt 29 mm über der Oberseite der Platine.
 
@@ -117,7 +119,7 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 
 - Nur der Boden und der Deckel für V1.1 sind in ihrem jetzigen Stand durch einen Druck an einer Platine geprüft.
 - Die Zuordnung zu V1.2 und V1.3 wurde nicht an einer Platine geprüft.
-- Dieser Ordner enthält keine Druckdateien für V2.1 bis V2.4.
+- Dieser Ordner enthält keine Druckdateien für V2.1 bis V2.4, V2.6 und V3 Pro.
 - Die Maße der Teile für V2.0 und V2.5 stammen aus den Platinendaten und den Datenblättern. Sie wurden nicht an einer Platine gemessen.
 - Eine Wandlasche des Bodens befindet sich direkt unter den Antennenanschlüssen.
 - Die Schrauben schneiden ihr Gewinde selbst in die Schraubdome des Deckels. Bei einem Probedruck in PLA brachen die Schraubdome (siehe „Probedrucke und Korrekturen für V1.1“).

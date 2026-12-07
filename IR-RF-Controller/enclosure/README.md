@@ -15,6 +15,7 @@ This folder contains the files for a 3D-printed enclosure for the [IR-RF-Control
 | V2.0 | `irrf_boden.stl` | `irrf_deckel_v2.stl` | `irrf_led_huelse.stl`, `irrf_stoessel.stl`; optional: `irrf_stopfen.stl` |
 | V2.1, V2.2, V2.3, V2.4 | no print files | | |
 | V2.5 | `irrf_boden_v25.stl` | `irrf_deckel_v25.stl` | `irrf_stoessel.stl`; optional: `irrf_stopfen.stl` |
+| V2.6, V3 Pro | no print files | | |
 
 The file names are German: `boden` is the base, `deckel` is the lid, `stoessel` is the button extension, `stopfen` is the plug, and `led_huelse` is the spacer sleeve for an infrared LED.
 
@@ -25,6 +26,7 @@ The file names are German: `boden` is the base, `deckel` is the lid, `stoessel` 
 - **V2.0:** the lid is the lid for V1.1 with one additional hole. The hole is located above the infrared LED LED7, which stands upright on this revision. The LED is mounted on the spacer sleeve (length 21.5 mm), so that its tip ends 0.8 mm below the outer side of the lid. The base for V2.0 is the same file as for V1.1. This assignment follows from the source file: the lid for V2.0 uses the same wall openings as the lid for V1.1.
 - **V2.1 to V2.4:** in these revisions the infrared LEDs, the 3.5 mm socket and the USB-C port were changed step by step. The antenna connectors were changed in V2.5. For this reason neither the files for V1.1 nor the files for V2.5 match these revisions. This folder contains no print files for them.
 - **V2.5:** the openings match the connectors of this revision. The opening for the USB-C port is only as large as the metal shell of the socket. The hole for the 3.5 mm socket has a diameter of 5.6 mm. The two holes for the antenna connectors have a diameter of 7.0 mm. One half of each of these three holes is in the base and the other half is in the lid. Each of the four infrared LEDs, which lie flat on this revision, has its own hole with a diameter of 6.0 mm.
+- **V2.6 and V3 Pro:** this folder contains no print files for these revisions.
 
 Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123.6 mm in width with the wall tabs. The height is 40.6 mm. The inner height is 29 mm above the top side of the board.
 
@@ -117,7 +119,7 @@ The source file contains one further part. This folder contains no print file fo
 
 - Only the base and the lid for V1.1 are verified by a print on a board in their current state.
 - The assignment to V1.2 and V1.3 was not checked with a board.
-- This folder contains no print files for V2.1 to V2.4.
+- This folder contains no print files for V2.1 to V2.4, V2.6 and V3 Pro.
 - The dimensions of the parts for V2.0 and V2.5 are taken from the board data and the datasheets. They were not measured on a board.
 - One wall tab of the base is located directly below the antenna connectors.
 - The screws cut their own thread in the screw posts of the lid. In one test print in PLA the screw posts broke (see "Test prints and corrections for V1.1").
