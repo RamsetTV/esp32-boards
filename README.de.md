@@ -8,7 +8,7 @@
 
 | Platine | Zweck | Stand |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/README.de.md) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Firmware: ESPHome | V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und sind Entwurfsfassungen. |
+| [IR-RF-Controller](IR-RF-Controller/README.de.md) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro V3.0 hat zusätzlich LAN und PoE. Firmware: ESPHome | V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und sind Entwurfsfassungen. Die neuesten Fassungen sind die V2.6 und die Variante Pro V3.0, beide mit dem Status Entwurf. |
 | [LED-Controller](LED-Controller/README.de.md) | Controller für adressierbare LED-Streifen in fünf Größen: Nano, Mini, Lite, Max Eco und Max. Firmware: WLED | Die Variante [Lite](LED-Controller/Lite/README.de.md) ist veröffentlicht: V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler, neuere Fassungen sind Entwurfsfassungen. Die übrigen Varianten: (folgt) |
 
 Weitere Platinen sind in Vorbereitung.
@@ -34,6 +34,6 @@ Rückmeldungen, Fehlerberichte und Erfahrungen aus dem Nachbau sind ebenso wertv
 
 Alle Inhalte stehen unter der Lizenz [CC BY-NC-SA 4.0](LICENSE). Die Inhalte dürfen nachgebaut, geändert und weitergegeben werden, wenn der Verfasser genannt und dieselbe Lizenz verwendet wird. **Eine kommerzielle Nutzung ist nicht erlaubt.**
 
-Ausnahme: Die Ordner `firmware` enthalten Dateien, die von WLED abgeleitet sind. Für diese Dateien gilt die Lizenz von WLED, die EUPL 1.2. Jeder dieser Ordner enthält eine eigene Datei `LICENSE`.
+Ausnahmen: Die Ordner `firmware` des LED-Controllers enthalten Dateien, die von WLED abgeleitet sind. Für diese Dateien gilt die Lizenz von WLED, die EUPL 1.2. Die Ordner `firmware` des IR-RF-Controllers enthalten ESPHome-Konfigurationen und Firmware-Images, die die ESPHome-Laufzeit enthalten. Für diese Dateien gilt die GNU General Public License Version 3 (GPLv3). Jeder dieser Ordner enthält eine eigene Datei `LICENSE`.
 
 Verfasser: RamsetTV · Schaltpläne und Platinen erstellt mit EasyEDA Pro

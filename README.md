@@ -8,7 +8,7 @@
 
 | Board | Purpose | State |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. Firmware: ESPHome | V1.1 is partly verified in hardware and has known faults. Newer revisions contain the corrections and are design revisions. |
+| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro V3.0 additionally has LAN and PoE. Firmware: ESPHome | V1.1 is partly verified in hardware and has known faults. Newer revisions contain the corrections and are design revisions. The newest revisions are V2.6 and the variant Pro V3.0, both with the status design. |
 | [LED-Controller](LED-Controller/) | Controllers for addressable LED strips in five sizes: Nano, Mini, Lite, Max Eco and Max. Firmware: WLED | The variant [Lite](LED-Controller/Lite/) is published: V2.0 is partly verified in hardware and has known faults, newer revisions are design revisions. The other variants: (coming soon) |
 
 Further boards are in preparation.
@@ -34,6 +34,6 @@ Feedback, bug reports and build experience are equally valuable.
 
 All content is licensed under [CC BY-NC-SA 4.0](LICENSE). You may build, change and share it if you name the author and use the same licence. **Commercial use is not permitted.**
 
-Exception: the `firmware` folders contain files that are derived from WLED. For these files the licence of WLED applies, the EUPL 1.2. Each of these folders contains its own `LICENSE` file.
+Exceptions: the `firmware` folders of the LED-Controller contain files that are derived from WLED. For these files the licence of WLED applies, the EUPL 1.2. The `firmware` folders of the IR-RF-Controller contain ESPHome configurations and firmware images that include the ESPHome runtime. For these files the GNU General Public License version 3 (GPLv3) applies. Each of these folders contains its own `LICENSE` file.
 
 Author: RamsetTV · Schematics and boards created with EasyEDA Pro
