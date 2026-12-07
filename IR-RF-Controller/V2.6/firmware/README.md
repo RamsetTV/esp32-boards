@@ -1,0 +1,85 @@
+# Firmware for IR-RF-Controller V2.6
+
+*Deutsche Fassung: [README.de.md](README.de.md)*
+
+This folder contains the ESPHome configuration for revision V2.6 and ready-made firmware images.
+
+**Status: design.** The firmware compiles with ESPHome 2026.11.1. It has not been run on this board revision.
+
+**Licence:** the firmware images contain the C++ runtime of ESPHome, which is licensed under the GNU General Public License version 3 (GPLv3). The files in this folder are therefore licensed under the **GPLv3** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
+
+## Files
+
+| File | Use |
+|---|---|
+| `ir-rf-controller_v2.6.yaml` | ESPHome configuration of this revision |
+| `ir-rf-controller_v2.6_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller_v2.6.yaml` and removes the network data, the encryption key and the example buttons with fixed infrared codes. |
+| `components/dmx512_rx/` | Own ESPHome component for DMX IN (receive only) |
+| `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) |
+
+DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome downloads it during the compilation, fixed to one commit (entry `external_components` in the YAML file).
+
+## Functions
+
+- Radio modules for 433 MHz and 868 MHz (CC1101): sending and receiving, learning and playback from Home Assistant (component `ir_rf_proxy`, marked as experimental by ESPHome).
+- Infrared transmitter and receiver, 12 memory slots for codes that are learned on the board.
+- DMX OUT: 13 channels for a fog machine, with warm-up lock, fog burst and automatic switch-off after a maximum time. The channel assignment is set in the section `substitutions` at the top of the YAML file.
+- DMX IN: receive only.
+- Relay, push button (short press: fog burst; press of 1 to 5 seconds: relay), power LED and two status LEDs. All three LEDs can be dimmed.
+- Measurement of the 5 V supply (jumper JP1 in position 5V).
+- Bluetooth proxy for Home Assistant.
+
+## Ready-made firmware images
+
+The images were compiled from `ir-rf-controller_v2.6_neutral.yaml` with ESPHome 2026.11.1. They contain no network data and no encryption key.
+
+| File | SHA256 |
+|---|---|
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | `0388f65cb4efc285cfd2e5f5972b3ecd16d34bad380c7acbe31bef679e7478a0` |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | `924b5e75bbc49c81de59e9b7dbe281c8164a9e0bc374762290e0739596c5de1f` |
+
+**The images are intended only for the first setup.** As long as one of these images is installed, the following applies:
+
+- The setup access point "IR-RF-Controller Setup" has no password. Its setup page also accepts a firmware file. The access point is active at the first start and later each time the board has had no Wi-Fi connection for 90 seconds.
+- The firmware accepts OTA updates without a key. Every device in the local network can install a different firmware.
+
+Right after the board has been added to Home Assistant, the image is to be replaced with an own configuration that has its own key (section "Own configuration").
+
+## First installation
+
+The firmware is installed through the USB port of the ESP32 DevKitC. The DevKit can stay plugged into the board for this.
+
+First installation with esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin`
+
+Setup after the first start:
+
+1. The board opens the access point "IR-RF-Controller Setup". After a connection to this access point the setup page opens. On this page the Wi-Fi network is selected and its password is entered.
+2. The board stores these data and connects to the Wi-Fi network.
+3. Home Assistant finds the board through the ESPHome integration. When the board is added, Home Assistant sets the encryption key of the API.
+4. The image is replaced with an own configuration (next section).
+
+A setup through the serial port (Improv over USB) is not possible on this board, because the logger of this configuration does not use a UART.
+
+## Own configuration
+
+1. Copy `secrets.yaml.example` to `secrets.yaml` in the same folder and replace every value: name and password of the Wi-Fi network, password of the setup access point (at least 8 characters) and encryption key of the API. The file `secrets.yaml` is not published.
+2. Compile `ir-rf-controller_v2.6.yaml` with ESPHome (the files were compiled with version 2026.11.1) and install it, the first time through USB or as an OTA update. From then on, OTA updates use the encryption key of the API.
+
+## Operation
+
+- **DMX OUT transmitter:** after every start (switching on, restart, crash, after an OTA update) the transmitter of DMX OUT is off, and nothing reaches the DMX line at J10. The switch "DMX OUT Sender" switches it on. When the switch is turned off, the firmware switches the fog off, sets all DMX OUT channels to 0, sends these values for 0.2 seconds and then switches the transmitter off.
+- **Switch SW2 in position THRU:** there is no hardware lock, and the firmware cannot read the position of the switch. "DMX OUT Sender" may be switched on only when SW2 is in position TERM. In position THRU the transmitter must stay off, because both transceivers are then connected to the same line.
+- **Fog over DMX:** with the selector "Nebel Modus" in position DMX, the switch "Nebel" is blocked while "DMX OUT Sender" is off, and the log shows a warning. An automation that starts fog over DMX therefore has to switch "DMX OUT Sender" on first, again after every restart of the board.
+- **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
+- **Log:** the logger has no serial output (`baud_rate: 0`). The log is available only through the network (ESPHome, Home Assistant). J4 pin 3 is connected to GPIO1 (TXD0). At every start the bootloader writes its messages there (115200 baud), the boot ROM as long as GPIO15 is high at start-up, and after a crash the error report appears there as well. A device on J4 pin 3 must ignore these characters.
+- **UART entries:** the first entry of the list `uart` (`uart0_usb`) only uses the receive line GPIO3 and occupies UART0. This entry must stay the first entry, otherwise DMX OUT is assigned to UART0 and its data also appear on GPIO1 at J4 pin 3 (comment in the YAML file).
+- **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3. It is not active in the images.
+- **DMX IN:** the received values are only reported as sensors ("DMX IN Signal", "DMX IN Kanal 1", frames per second, number of channels). They are not passed on to DMX OUT and do not switch any output.
+- **Radio remote control of the fog machine:** the configuration contains a fallback path to the fog machine through its radio remote control on 315 MHz. Radio transmission on 315 MHz is not permitted in every country. The local regulations must be checked before this function is used.
+- The names of the entities are in German.
+
+## Pin assignment and notes
+
+The pin assignment is in the table [Pin assignment](../README.md#pin-assignment-esp32-devkitc) on the page of the revision. The notes in the section [Notes for the firmware](../README.md#notes-for-the-firmware) apply to this configuration.
