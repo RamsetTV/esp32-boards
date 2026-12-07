@@ -1,0 +1,36 @@
+# =====================================================================
+#  IR-RF-Controller Pro V3.0 - configuration for the ready-made firmware image
+#  This file takes over ir-rf-controller-pro_v3.0.yaml completely and changes only the items below.
+#
+#  First start: the board connects to the LAN (W5500) and gets its address by DHCP. It has no Wi-Fi.
+#  Home Assistant finds the board and sets the encryption key of the API when the board is added.
+#  The image accepts OTA updates without a key (see "ota" below). Right after the first setup, replace
+#  the image with a configuration that has its own key.
+#
+#  ESPHome also reads secrets.yaml for this file, because the included file refers to it.
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller-pro_v3.0.yaml
+
+esphome:
+  project:
+    name: esp32-boards.ir-rf-controller
+
+api:
+  encryption:
+    key: !remove
+
+# The API key is set by Home Assistant at runtime; OTA cannot take it over at build time. The neutral image
+# therefore accepts OTA updates without a key. After the board has been added, replace the image with a
+# configuration that has its own key (USB or OTA).
+ota:
+  - id: !extend ota_esphome
+    encryption: !remove
+
+button:
+  - id: !remove btn_sauger_starten
+  - id: !remove btn_sauger_ladestation
+  - id: !remove btn_sauger_kreis
+  - id: !remove btn_sauger_kante
+  - id: !remove btn_samsung_tv
