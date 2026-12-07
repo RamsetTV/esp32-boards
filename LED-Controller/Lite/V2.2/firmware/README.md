@@ -113,7 +113,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt. D
 
 Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt.
 
-**V2.2:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Fehler der V2.0](../../README.md#bekannte-fehler-der-v20)). Vor dem Abschalten der Versorgung mit 12 bis 24 V muss USB getrennt werden.
+**V2.2:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Fehler der V2.0](../../README.md#deutsch)). Vor dem Abschalten der Versorgung mit 12 bis 24 V muss USB getrennt werden.
 
 1. Das ESP32 DevKitC wird über ein USB-Kabel mit dem Computer verbunden.
 2. Die Datei `LED-Controller-Lite_V2.2_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite_V2.2_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.

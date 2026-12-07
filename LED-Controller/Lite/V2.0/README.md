@@ -23,7 +23,7 @@ V2.0 is the first revision of the [LED-Controller Lite](../README.md) with a plu
 
 # LED-Controller Lite V2.0
 
-**Status: in Hardware geprüfte Fassung (teilweise), auslaufend.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20), [Was auf der V2.0 getestet ist](../README.md#was-auf-der-v20-getestet-ist). Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt.
+**Status: in Hardware geprüfte Fassung (teilweise), auslaufend.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch), [Was auf der V2.0 getestet ist](../README.md#deutsch). Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt.
 
 Die V2.0 ist die erste Fassung des [LED-Controllers Lite](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 02.11.2026.
 

@@ -52,7 +52,7 @@ Die V2.6 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit a
 
 - Die Mikrofonanschlüsse sind um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt.
 
-Die offenen Punkte dieser Fassung und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#bekannte-punkte).
+Die offenen Punkte dieser Fassung und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#deutsch).
 
 ## Schaltung
 

@@ -37,7 +37,7 @@ Die V2.2 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit a
 
 - Nach einer Prüfung gegen die Datenblätter ist die Spule L1 durch einen Typ mit höherem Sättigungsstrom ersetzt.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft den Titel auf der Unterseite, der spiegelverkehrt gedruckt ist. Einzelheiten stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#bekannte-punkte).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft den Titel auf der Unterseite, der spiegelverkehrt gedruckt ist. Einzelheiten stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 

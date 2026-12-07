@@ -40,7 +40,7 @@ Die V2.4 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit g
 
 - Der XT60-Anschluss J1 und die DC-Buchse J2 sind nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter). Die Fertigungsdaten der [V2.3](../V2.3/README.md#deutsch) in diesem Repository enthalten diese Änderung bereits. Bis auf die Fassungsnummer im Titel auf der Platine sind die Fertigungsdaten von V2.3 und V2.4 gleich.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Schaltung
 

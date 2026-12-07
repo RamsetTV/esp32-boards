@@ -127,7 +127,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (B
 
 Die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt.
 
-**V2.1:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Punkte](../../README.md#bekannte-punkte)). Während der Installation über USB sollte kein LED-Streifen an der Platine angeschlossen sein.
+**V2.1:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Punkte](../../README.md#deutsch)). Während der Installation über USB sollte kein LED-Streifen an der Platine angeschlossen sein.
 
 1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
 2. Die Datei `LED-Controller-Mini_V2.6_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Mini_V2.6_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.

@@ -37,7 +37,7 @@ Die V2.2 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit a
 
 - Nach einer Prüfung gegen die Datenblätter sind zwei Punkte korrigiert: Der Freigabe-Pin von U12 liegt am Ausgang des Bausteins, und die Spule L2 hat einen höheren Sättigungsstrom.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#bekannte-punkte).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 

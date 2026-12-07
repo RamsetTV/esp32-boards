@@ -41,7 +41,7 @@ Die V2.3 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit a
 - 240 Durchkontaktierungen in den Leistungsflächen sind entfernt.
 - Die Beschriftung auf der Platine folgt dem Schema der Lite: Die Schrift ist größer, die Sicherungswerte sind aufgedruckt, und die Ausgänge sind zusätzlich auf der Unterseite beschriftet.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#bekannte-punkte).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 

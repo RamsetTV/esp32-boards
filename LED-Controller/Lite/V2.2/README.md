@@ -42,7 +42,7 @@ Die V2.2 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit g
 - Die Beschriftung auf der Platine ist größer.
 - Die Ausgänge sind zusätzlich auf der Unterseite beschriftet.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Diode D8, den Lüfter-Jumper JP3 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Diode D8, den Lüfter-Jumper JP3 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Schaltung
 

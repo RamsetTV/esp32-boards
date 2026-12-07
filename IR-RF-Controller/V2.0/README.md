@@ -46,7 +46,7 @@ Die V2.0 ist eine Fassung des [IR-RF-Controllers](../README.md#deutsch) mit gest
 - Für den isolierten DC/DC-Wandler ist eine Mindestlast ergänzt.
 - Die Betriebs-LED ist gedimmt: R3 ist von 1 kΩ auf 22 kΩ geändert.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Betriebs-LED, die sich nicht abschalten lässt. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#bekannte-fehler-der-v11).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Betriebs-LED, die sich nicht abschalten lässt. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#deutsch).
 
 ## Dateien
 

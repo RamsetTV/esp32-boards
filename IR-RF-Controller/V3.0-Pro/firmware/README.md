@@ -185,6 +185,6 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 
 ## Pin-Belegung und Hinweise
 
-Die Pin-Belegung steht in der Tabelle [Pin-Belegung](../README.md#pin-belegung-esp32-s3) auf der Seite der Fassung. Die Hinweise im Abschnitt [Hinweise für die Firmware](../README.md#hinweise-für-die-firmware) gelten für diese Konfiguration.
+Die Pin-Belegung steht in der Tabelle [Pin-Belegung](../README.md#deutsch) auf der Seite der Fassung. Die Hinweise im Abschnitt [Hinweise für die Firmware](../README.md#deutsch) gelten für diese Konfiguration.
 
 </details>

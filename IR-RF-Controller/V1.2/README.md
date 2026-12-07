@@ -49,7 +49,7 @@ Die V1.2 ist eine Fassung des [IR-RF-Controllers](../README.md#deutsch) mit gest
 - Die Antennenleitungen sind überarbeitet.
 - Der Aufdruck „Min. Supply: V:5 A:1.5“ (Mindestversorgung 5 V, 1,5 A) ist ergänzt, und einige Bauteilbezeichner sind versetzt.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen den DMX-Baustein ISO3082, den Schalter U2 (LM66100), die Betriebs-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#bekannte-fehler-der-v11).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen den DMX-Baustein ISO3082, den Schalter U2 (LM66100), die Betriebs-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#deutsch).
 
 ## Dateien
 

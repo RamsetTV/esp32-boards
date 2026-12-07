@@ -48,7 +48,7 @@ Die V2.5 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit g
 
 - Die Mikrofonanschlüsse und der Lüfteranschluss sind vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt.
 
-Die Grenzen, die für alle Fassungen gelten (Temperatursensor, Schutzwiderstände R47 bis R50, Sicherungen), stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20).
+Die Grenzen, die für alle Fassungen gelten (Temperatursensor, Schutzwiderstände R47 bis R50, Sicherungen), stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Schaltung
 

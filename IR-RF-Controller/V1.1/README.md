@@ -27,7 +27,7 @@ V1.1 is the first revision of the [IR-RF-Controller](../README.md) with a plug-i
 
 # IR-RF-Controller V1.1
 
-**Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler der V1.1 und die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#bekannte-fehler-der-v11), [Was auf der V1.1 getestet ist](../README.md#was-auf-der-v11-getestet-ist).
+**Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler der V1.1 und die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#deutsch), [Was auf der V1.1 getestet ist](../README.md#deutsch).
 
 <img src="../images/IR-RF-Controller_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="640">
 

@@ -43,7 +43,7 @@ Die V2.3 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit g
 
 Die Fertigungsdaten der V2.3 in diesem Repository enthalten bereits die Änderung der V2.4: Der XT60-Anschluss J1 liegt 1,06 mm und die DC-Buchse J2 1,25 mm weiter außen als in der V2.2. Bis auf die Fassungsnummer im Titel auf der Platine sind die Fertigungsdaten von V2.3 und V2.4 gleich. Der Schaltplan der V2.3 ist davon nicht betroffen.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Dateien
 

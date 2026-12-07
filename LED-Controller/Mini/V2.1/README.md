@@ -39,7 +39,7 @@ Die V2.1 ist die älteste vorhandene Fassung des [LED-Controllers Mini](../READM
 - Der INA226 hat eigene Messleitungen zum Messwiderstand.
 - Der Kondensator C34 sitzt direkt am Eingang des 5-V-Wandlers.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#bekannte-punkte).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 

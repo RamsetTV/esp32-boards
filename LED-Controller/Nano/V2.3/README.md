@@ -39,7 +39,7 @@ Die V2.3 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit a
 - Die Beschriftung auf der Platine folgt dem Schema der Lite: Die Ausgangsklemme ist mit „+ D −“ beschriftet, Ausgang und Sicherungswert sind auf der Unterseite aufgedruckt, und der Titel auf der Unterseite, der spiegelverkehrt gedruckt war, ist korrigiert.
 - Drei Masse-Durchkontaktierungen sind versetzt und eine ist entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben.
 
-Die offenen Punkte der aktuellen Fassung V2.5 gelten auch für diese Fassung: der geringe Abstand zwischen C7 und U2, der Name von U2 in der Bestückungsdatei und die Spule L1, die sich nur mit Heißluft löten lässt. Diese Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#bekannte-punkte).
+Die offenen Punkte der aktuellen Fassung V2.5 gelten auch für diese Fassung: der geringe Abstand zwischen C7 und U2, der Name von U2 in der Bestückungsdatei und die Spule L1, die sich nur mit Heißluft löten lässt. Diese Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 

@@ -41,7 +41,7 @@ Die V2.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit g
 - Der Kondensator C34 (100 nF) ist direkt an den Eingang des 5-V-Wandlers U10 versetzt.
 - Die Sicherungshalter F1 und F3 bis F6 sind das Bauteil XF-506P (LCSC C492610) statt XF-505P. Beide Typen haben dasselbe Anschlussbild. In der Bestückungsdatei (CPL) zeigen die Spalten „Device“ und „Footprint“ weiterhin den Namen XF-505P.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Diode D8, den Lüfter-Jumper JP3 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#bekannte-fehler-der-v20).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Diode D8, den Lüfter-Jumper JP3 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Dateien
 

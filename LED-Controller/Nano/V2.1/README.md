@@ -41,7 +41,7 @@ Die V2.1 ist die erste Fassung des [LED-Controllers Nano](../README.md#deutsch).
 - Der Taster ist von der Antenne weg versetzt.
 - Die Leistungsflächen haben zusätzliche Durchkontaktierungen.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen die Spule L1 und den Titel auf der Unterseite, der spiegelverkehrt gedruckt ist. Einzelheiten stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#bekannte-punkte).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen die Spule L1 und den Titel auf der Unterseite, der spiegelverkehrt gedruckt ist. Einzelheiten stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 
