@@ -4,7 +4,7 @@
 
 This folder contains the files for a 3D-printed enclosure for the [IR-RF-Controller](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
 
-**Prototype, work in progress.** The base and the lid for revision V1.1 are verified by a print in ASA on a board of this revision. They fit this board revision. Several test prints with corrections preceded this state. They are listed below. All other files in this folder are not verified by a print in their current state, and their board revisions are design revisions.
+**Prototype, work in progress.** The base and the lid for revision V1.1 are verified by a print in ASA on a board of this revision. They fit this board revision. Several test prints with corrections preceded this state. They are listed below. All other files in this folder are not verified by a print in their current state, and their board revisions have the status design.
 
 ## Files for each board revision
 
@@ -22,7 +22,7 @@ The file names are German: `boden` is the base, `deckel` is the lid, `stoessel` 
 - **Button extension:** a pin that passes through a hole in the lid. It is used to press the push button of the board when the lid is mounted.
 - **Plug:** the plug closes the opening for pin header J4 in the wall when J4 is not used. This opening has the same dimensions in all lids.
 - **V1.1:** only this combination is verified by a print on a board.
-- **V1.2 and V1.3:** these are design revisions. The files are assigned to them because the recorded changes from V1.1 to V1.3 do not concern the position of a connector. This assignment was not checked with a board.
+- **V1.2 and V1.3:** these revisions have the status design. The files are assigned to them because the recorded changes from V1.1 to V1.3 do not concern the position of a connector. This assignment was not checked with a board.
 - **V2.0:** the lid is the lid for V1.1 with one additional hole. The hole is located above the infrared LED LED7, which stands upright on this revision. The LED is mounted on the spacer sleeve (length 21.5 mm), so that its tip ends 0.8 mm below the outer side of the lid. The base for V2.0 is the same file as for V1.1. This assignment follows from the source file: the lid for V2.0 uses the same wall openings as the lid for V1.1.
 - **V2.1 to V2.4:** in these revisions the infrared LEDs, the 3.5 mm socket and the USB-C port were changed step by step. The antenna connectors were changed in V2.5. For this reason neither the files for V1.1 nor the files for V2.5 match these revisions. This folder contains no print files for them.
 - **V2.5:** the openings match the connectors of this revision. The opening for the USB-C port is only as large as the metal shell of the socket. The hole for the 3.5 mm socket has a diameter of 5.6 mm. The two holes for the antenna connectors have a diameter of 7.0 mm. One half of each of these three holes is in the base and the other half is in the lid. Each of the four infrared LEDs, which lie flat on this revision, has its own hole with a diameter of 6.0 mm.
@@ -38,7 +38,7 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 | `irrf_deckel.stl` | Verified by one print in ASA on a board of revision V1.1. Result: it fits this board revision. |
 | `irrf_stopfen.stl` | One test print in PLA. No result of the fitting has been recorded. |
 | `irrf_stoessel.stl` | No print result has been recorded. |
-| `irrf_deckel_v2.stl` | Not printed in its current state. One test print in PLA of an earlier state was checked on a board V1.1. Revision V2.0 is a design revision. |
+| `irrf_deckel_v2.stl` | Not printed in its current state. One test print in PLA of an earlier state was checked on a board V1.1. Revision V2.0 has the status design. |
 | `irrf_led_huelse.stl` | Not printed. |
 | `irrf_boden_v25.stl`, `irrf_deckel_v25.stl` | Not printed. |
 
@@ -73,12 +73,12 @@ The parts for V1.1 fit a board of this revision. This does not mean that they ar
 
 ## Assembly
 
-1. Place the board on the four spacers of the base.
-2. Insert the button extension from the inside into its hole in the lid. Its collar prevents it from falling out.
-3. If the plug is used: insert it from the inside into the opening of the lid. Its collar rests against the inner side of the wall.
-4. Place the lid over the board from above.
-5. Insert four socket head cap screws M3 × 16 (ISO 4762) from below through the base and the board into the screw posts of the lid. The screw posts are the columns in the lid above the four mounting holes of the board. They have a core hole of 2.7 mm, and the screws cut their own thread. The screw heads lie in the recesses of the base.
-6. Fasten the assembled enclosure to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They are countersunk for screws with a diameter of 4 mm.
+1. The board is placed on the four spacers of the base.
+2. The button extension is inserted from the inside into its hole in the lid. Its collar prevents it from falling out.
+3. If the plug is used, it is inserted from the inside into the opening of the lid. Its collar rests against the inner side of the wall.
+4. The lid is placed over the board from above.
+5. Four socket head cap screws M3 × 16 (ISO 4762) are screwed from below through the base and the board into the screw posts of the lid. The screw posts are the columns in the lid above the four mounting holes of the board. They have a core hole of 2.7 mm, and the screws cut their own thread. The screw heads lie in the recesses of the base.
+6. The assembled enclosure is fastened to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They have countersinks for countersunk screws with a diameter of 4 mm.
 
 ## Operation with the lid mounted
 

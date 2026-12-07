@@ -132,7 +132,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 ## Notes for the firmware
 
 - **Module:** GPIO35, GPIO36 and GPIO37 are free only on modules with quad flash and without octal PSRAM. The board is designed for the ESP32-S3-WROOM-1-N8. Modules with octal PSRAM (for example N8R8 or N16R8) do not match this assignment.
-- **First installation through USB-C:** hold the BOOT button while the board is switched on. The ESP32-S3 then starts in download mode. Without the button pressed it starts normally.
+- **Download mode through USB-C:** needed only if esptool cannot connect over USB. The BOOT button SW2 is held while the board is switched on. The ESP32-S3 then starts in download mode. Without the button pressed it starts normally. This procedure is derived from the circuit and not yet tested on a board.
 - **Start-up messages on J4 pin 3:** the strapping pins GPIO3, GPIO45 and GPIO46 are not connected. In this state the ROM loader outputs messages at every start (115200 baud). J4 pin 3 is connected to TXD0 (GPIO43). A device on J4 pin 3 must tolerate these messages at start-up. The published configuration outputs the log of the firmware through the USB-C port, not through J4.
 - **LAN:** W5500 on its own SPI: CS 10, SCK 12, MOSI 11, MISO 13, INT 14, RST 9.
 - **DMX:** reception on DMX IN through GPIO17, sending on DMX OUT through GPIO35 with DE on GPIO36. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT Sender" (see the [README of the firmware](firmware/README.md)).
@@ -145,4 +145,4 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 |---|---|
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.0_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.0_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, assembly drawing with all designators ([`Assembly_IR-RF-Controller-Pro_V3.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0_top.pdf)), see the [README](manufacturing/README.md) |
-| [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware images; the firmware compiles, it has not been run on this board revision |
+| [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware images; the firmware compiles but has not been run on this board revision |

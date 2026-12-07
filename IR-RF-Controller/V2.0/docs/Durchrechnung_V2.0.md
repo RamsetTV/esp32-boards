@@ -1,7 +1,7 @@
 # IR-RF-Controller V2.0 – Durchrechnung und Abgleich mit den Datenblättern
 
 Stand 20.11.2026. Grundlage: Soll-Netzliste `netlist_irrf_v2.mjs` (76 Bauteile, 53 Netze, deckungsgleich mit dem Layout)
-und die Hersteller-Datenblätter der verbauten Typen. Die V2.0 ist eine Entwurfsfassung; alle Werte sind gerechnet.
+und die Hersteller-Datenblätter der verbauten Typen. Die V2.0 hat den Status Entwurf; alle Werte sind gerechnet.
 Werte ohne Datenblatt-Angabe sind als Richtwert gekennzeichnet.
 
 ## 1. Befunde (was nicht glatt aufgeht)

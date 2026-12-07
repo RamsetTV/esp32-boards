@@ -1,4 +1,4 @@
-﻿diff --git a/usermods/Temperature/Temperature.cpp b/usermods/Temperature/Temperature.cpp
+diff --git a/usermods/Temperature/Temperature.cpp b/usermods/Temperature/Temperature.cpp
 index 6dcaa70..ee302b0 100644
 --- a/usermods/Temperature/Temperature.cpp
 +++ b/usermods/Temperature/Temperature.cpp

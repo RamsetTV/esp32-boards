@@ -24,8 +24,9 @@
 #   - Measurement of the 5 V supply (jumper JP1 in position 2-3).
 #   - Bluetooth proxy for Home Assistant.
 #
-#  Pin assignment (ESP32 DevKitC socket J2 = 3V3 side, J3 = 5V side; J11 is the second row of J3
-#  for wide modules and carries the same signals). Net names are the names in the schematic.
+#  Pin assignment (ESP32 DevKitC socket J2 = row with the pins 3V3 to 5V, J3 = row with the pins GND to CLK;
+#  J11 is the second row of J3 for wide modules and carries the same signals). Net names are the names in the
+#  schematic.
 #
 #   GPIO | Socket | Net        | Function
 #   -----+--------+------------+-------------------------------------------------------------------

@@ -4,7 +4,7 @@
 
 Dieser Ordner enthält die ESPHome-Konfiguration der Fassung Pro V3.0 und fertige Firmware-Images.
 
-**Status: Entwurf.** Die Firmware lässt sich mit ESPHome 2026.11.1 übersetzen. Auf dieser Fassung der Platine wurde sie noch nicht betrieben.
+**Status:** Diese Fassung hat den Status Entwurf. Die Firmware lässt sich mit ESPHome 2026.11.1 übersetzen. Auf dieser Fassung der Platine wurde sie noch nicht betrieben.
 
 **Lizenz:** Die Firmware-Images enthalten die C++-Laufzeit von ESPHome, die unter der GNU General Public License Version 3 (GPLv3) steht. Die Dateien in diesem Ordner stehen deshalb unter der **GPLv3** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
 
@@ -16,8 +16,6 @@ Dieser Ordner enthält die ESPHome-Konfiguration der Fassung Pro V3.0 und fertig
 | `ir-rf-controller-pro_v3.0_neutral.yaml` | Konfiguration der fertigen Images. Sie übernimmt `ir-rf-controller-pro_v3.0.yaml` und entfernt den Schlüssel für die Verschlüsselung und die Beispieltasten mit festen Infrarot-Codes. |
 | `components/dmx512_rx/` | Eigene ESPHome-Komponente für DMX IN (nur Empfang) |
 | `secrets.yaml.example` | Vorlage für die Datei `secrets.yaml`, mit Platzhaltern |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) |
 
 DMX OUT verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome lädt sie beim Übersetzen herunter, fest auf einen Commit eingestellt (Eintrag `external_components` in der YAML-Datei).
 
@@ -35,29 +33,45 @@ DMX OUT verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/es
 
 Die Images wurden aus `ir-rf-controller-pro_v3.0_neutral.yaml` mit ESPHome 2026.11.1 übersetzt. Sie enthalten keinen Schlüssel.
 
-| Datei | SHA256 |
-|---|---|
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | `f9650e2701a5eb3171569a717cc7b318bd25cc0deb10d11f5ae3b7598cce63fe` |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | `4bdf7d4421508977be3192528705b6304f34f3d62cf861c65a8adc37ef6581d2` |
+| Datei | Verwendung | SHA256 |
+|---|---|---|
+| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `f9650e2701a5eb3171569a717cc7b318bd25cc0deb10d11f5ae3b7598cce63fe` |
+| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `4bdf7d4421508977be3192528705b6304f34f3d62cf861c65a8adc37ef6581d2` |
 
-**Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, nimmt die Firmware OTA-Updates ohne Schlüssel an. Jedes Gerät im lokalen Netzwerk kann eine andere Firmware aufspielen. Gleich nachdem die Platine in Home Assistant eingebunden ist, wird das Image durch eine eigene Konfiguration mit eigenem Schlüssel ersetzt (Abschnitt „Eigene Konfiguration“).
+**Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, nimmt die Firmware OTA-Updates ohne Schlüssel an. Jedes Gerät im lokalen Netzwerk kann eine andere Firmware aufspielen. Gleich nachdem die Platine in Home Assistant eingebunden ist, muss das Image durch eine eigene Konfiguration mit eigenem Schlüssel ersetzt werden (Abschnitt „Firmware übersetzen“).
 
 ## Erste Installation
 
-Die Firmware wird über den USB-C-Anschluss der Platine aufgespielt. Für die erste Installation den Taster BOOT gedrückt halten, während die Platine eingeschaltet wird. Der ESP32-S3 startet dann im Download-Modus.
+Die Firmware wird über den USB-C-Anschluss der Platine aufgespielt.
 
-Erste Installation mit esptool: `esptool --chip esp32s3 write-flash 0x0 IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin`
+1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
+2. Die Datei `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` wird mit esptool aufgespielt: `esptool --chip esp32s3 write-flash 0x0 IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin`
 
-Einrichtung nach dem ersten Start:
+### Download-Modus
+
+Der Download-Modus wird nur gebraucht, wenn esptool keine Verbindung über USB herstellen kann. Normalerweise schaltet esptool den ESP32-S3 über die eingebaute USB-Schnittstelle des Chips (USB-Serial/JTAG) selbst in den Download-Modus. Dieser Ablauf ist aus der Schaltung abgeleitet und noch nicht an einer Platine getestet.
+
+1. Der Taster BOOT (SW2) wird gedrückt gehalten, während die Platine eingeschaltet wird. Der ESP32-S3 startet dann im Download-Modus.
+2. Der Taster BOOT (SW2) wird losgelassen.
+
+## Einrichtung nach dem ersten Start
 
 1. Die Platine verbindet sich über die RJ45-Buchse mit dem LAN und bezieht ihre Adresse über DHCP.
 2. Home Assistant findet die Platine über die ESPHome-Integration. Beim Hinzufügen setzt Home Assistant den Schlüssel für die Verschlüsselung der API.
-3. Das Image wird durch eine eigene Konfiguration ersetzt (nächster Abschnitt).
+3. Das Image wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
 
-## Eigene Konfiguration
+## Update
 
-1. `secrets.yaml.example` im selben Ordner nach `secrets.yaml` kopieren und den Schlüssel für die Verschlüsselung der API ersetzen. Die Einträge für das WLAN und den Zugangspunkt verwendet diese Konfiguration nicht. Die Datei `secrets.yaml` wird nicht veröffentlicht.
-2. `ir-rf-controller-pro_v3.0.yaml` mit ESPHome übersetzen (die Dateien wurden mit der Version 2026.11.1 übersetzt) und aufspielen, beim ersten Mal über USB oder als OTA-Update. Ab dann verwenden OTA-Updates den Schlüssel der API.
+Spätere Updates werden über das Netzwerk aufgespielt (OTA-Update).
+
+## Firmware übersetzen
+
+Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
+
+1. Die Datei `secrets.yaml.example` wird im selben Ordner nach `secrets.yaml` kopiert.
+2. In dieser Datei wird der Schlüssel für die Verschlüsselung der API ersetzt. Die Einträge für das WLAN und den Zugangspunkt verwendet diese Konfiguration nicht. Die Datei `secrets.yaml` wird nicht veröffentlicht.
+3. Die Datei `ir-rf-controller-pro_v3.0.yaml` wird mit ESPHome übersetzt.
+4. Die Firmware wird aufgespielt, beim ersten Mal über USB oder als OTA-Update. Ab dann verwenden OTA-Updates den Schlüssel der API.
 
 ## Betrieb
 

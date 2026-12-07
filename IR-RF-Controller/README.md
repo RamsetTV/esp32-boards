@@ -9,9 +9,9 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
   <img src="images/IR-RF-Controller_V1.2_3d.png" alt="3D view of the IR-RF-Controller, revision V1.2" width="45%">
 </p>
 
-*Left: photo of revision V1.1 with the ESP32 module and the antennas. Right: 3D view of revision V1.2 (design revision, shown without the ESP32 module). V1.2 differs from V1.1 in the value of R7 and in the antenna tracks. 3D views of V2.6 and V3 Pro are on the pages of these revisions.*
+*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: 3D view of revision V1.2 (design, shown without the ESP32 DevKit). V1.2 differs from V1.1 in the value of R7, in the antenna tracks and in the printing on the board. 3D views of V2.6 and V3 Pro are on the pages of these revisions.*
 
-**Prototype, work in progress.** Only revision V1.1 is verified in hardware (partly). V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions are design revisions.
+**Prototype, work in progress.** Only revision V1.1 is verified in hardware (partly). V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design.
 
 ## Features
 
@@ -19,7 +19,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 |---|:---:|:---:|:---:|
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | Copper layers of the PCB | 2 | 2 | 4 |
-| WiFi (2.4 GHz, through the ESP32 module) | ✅ | ✅ | ✅ |
+| Wi-Fi (2.4 GHz, through the ESP32 module) | ✅ | ✅ | ✅ |
 | Bluetooth (through the ESP32 module; ESPHome can use it as a Bluetooth proxy) | ✅ | ✅ | ✅ |
 | Radio 433 MHz (CC1101 module with its own antenna connector) | ✅ | ✅ | ✅ |
 | Radio 868 MHz (second CC1101 module with its own antenna connector) | ✅ | ✅ | ✅ |
@@ -52,22 +52,23 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 
 | Revision | Date | Status | Available here | Changes and known issues |
 |---|---|---|---|---|
-| **V1.1** | 2026-11-02 | **hardware-verified revision (partly)** | schematic, manufacturing data (Gerber, BOM, CPL) | first revision; see "Known issues of V1.1" |
-| V1.2 | 2026-11-08 | design revision | schematic, manufacturing data | R7 changed to 56 Ω; antenna tracks revised |
-| V1.3 | 2026-11-18 | design revision | manufacturing data | larger text printed on the board; pin names of the ESP32 module printed on the board |
-| V2.0 | 2026-11-20 | design revision | schematic, calculations, manufacturing data | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter |
-| V2.1 | 2026-11-21 | design revision | schematic, supplement to the calculations, manufacturing data | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off |
-| V2.2 | 2026-11-22 | design revision | manufacturing data | 3.5 mm socket moved, so that its front face is level with the enclosure wall |
-| V2.3 | 2026-11-22 | design revision | manufacturing data | USB-C port replaced by a longer type that reaches the enclosure wall |
-| V2.4 | 2026-11-22 | design revision | manufacturing data | 3.5 mm socket replaced by another type |
-| V2.5 | 2026-11-22 | design revision | manufacturing data | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
+| [**V1.1**](V1.1/README.md) | 2026-11-02 | **hardware-verified revision (partly)** | schematic, manufacturing data (Gerber, BOM, CPL), firmware | first revision; see "Known issues of V1.1" |
+| [V1.2](V1.2/README.md) | 2026-11-08 | design | schematic, manufacturing data, firmware | R7 changed to 56 Ω; antenna tracks revised; printing on the board extended |
+| [V1.3](V1.3/README.md) | 2026-11-18 | design | manufacturing data, firmware | larger text printed on the board; pin names of the ESP32 module printed on the board |
+| [V2.0](V2.0/README.md) | 2026-11-20 | design | schematic, calculations, manufacturing data, firmware | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter; power LED dimmed (R3 22 kΩ) |
+| [V2.1](V2.1/README.md) | 2026-11-21 | design | schematic, supplement to the calculations, manufacturing data, firmware | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off; 3.5 mm socket moved toward the board edge |
+| [V2.2](V2.2/README.md) | 2026-11-22 | design | manufacturing data, firmware | version label changed; manufacturing data otherwise as V2.1 |
+| [V2.3](V2.3/README.md) | 2026-11-22 | design | manufacturing data, firmware | USB-C port replaced by a longer type that reaches the enclosure wall |
+| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware | 3.5 mm socket replaced by another type |
+| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
 | [V2.6](V2.6/README.md) | 2026-12-06 | design | schematic, manufacturing data, firmware | separate DMX ports for input and output with a THRU / TERM switch; buck converter for the 3.3 V supply, minimum supply 5 V; fuse and protection diode at the USB-C input; measurement of the 5 V supply; expansion header J4 with a new pin assignment, fuse and ESD protection; ESD protection at the 3.5 mm socket; changed GPIO assignment; see the page of the revision |
 | [V3 Pro](V3.0-Pro/README.md) (V3.0) | 2026-12-06 | design | schematic, manufacturing data, firmware | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6; see the page of the revision |
 
 ## Known issues of V1.1
 
-- **R7 (22 Ω) at the socket for an external infrared transmitter** is overloaded when the board transmits for a longer time. Use this socket only for short transmissions, or replace R7 with a resistor of 47 to 68 Ω (size 0603). Corrected from V1.2.
+- **R7 at the socket for an external infrared transmitter (V1.1 to V1.3)** is loaded beyond its rating of 0.1 W when the board transmits with an external transmitter at this socket and a duty cycle of 50 %: about 0.30 W on V1.1 (22 Ω) and about 0.12 W on V1.2 and V1.3 (56 Ω). On V1.1 the socket is therefore used only for short transmissions, or R7 is replaced with a resistor of 56 Ω, size 0603, rated 0.25 W. On V1.2 and V1.3 a duty cycle of 25 % is sufficient (about 0.06 W). Corrected from V2.0 (56 Ω, 0.25 W).
 - **DMX transceiver ISO3082:** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s. In all tests so far, with short cables, it sent and received without errors. From V2.0 the design uses the ISO3088.
+- **U2 (LM66100) does not block reverse current.** U2 connects the 3.3 V supply of the board to the 3.3 V pin of the DevKit. The enable pin of U2 is connected to ground. According to the datasheet, the part blocks reverse current only if this pin is connected to its output. Corrected from V2.0.
 - **The power LED** is bright and cannot be switched off. From V2.1 it can be switched off.
 
 ## What has been tested on V1.1
@@ -78,11 +79,11 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 ## Notes on the files
 
 - No schematic export of revision V1.1 is available. The schematic PDFs of V1.1 are derived from those of V1.2. Only the value of R7 and the version label were changed. The other changes of V1.2 affect only the PCB layout.
-- `V1.1/manufacturing/` contains two sets of BOM and CPL. The files without a suffix are the complete export from EasyEDA Pro. They list all 67 parts, including the 16 through-hole parts, with the manufacturer part numbers. The files with the suffix `_JLC` contain only the columns that JLCPCB requires for the upload. Their CPL lists only the 51 SMD parts for machine assembly. For an order you need the Gerber archive, one BOM and one CPL.
+- `V1.1/manufacturing/` contains two sets of BOM and CPL. The files without a suffix are the complete export from EasyEDA Pro. They list all 67 parts, including the 16 through-hole parts, with the manufacturer part numbers. The files with the suffix `_JLC` contain only the columns that JLCPCB requires for the upload. Their CPL lists only the 51 SMD parts for machine assembly. An order requires the Gerber archive, one BOM and one CPL.
 - From V2.6 the folder `manufacturing/` contains two subfolders with the same file names: `JLCPCB/` with the files for the upload at JLCPCB, and `Other/` with the same board data for other manufacturers. In addition, the folder contains an assembly drawing with all designators, because not every designator is printed on the board. The README in the folder `manufacturing/` explains the differences.
-- The manufacturing data of the design revisions are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
+- The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3. V3 Pro is a variant of V2.6 with a soldered ESP32-S3, LAN and PoE.
 - The technical documentation in `docs/` describes V1.2 and lists the differences from V1.1.
 - The 3D-printed enclosure is in the folder [`enclosure/`](enclosure/). Print files for V2.6 and V3 Pro: (coming soon)
-- From V2.6 the folder `firmware/` of the revision contains the ESPHome configuration and ready-made firmware images. The firmware compiles; it has not been run on these board revisions. Firmware for the older revisions and the soldering and commissioning guide: (coming soon)
+- The folder `firmware/` of each revision contains the ESPHome configuration and the ready-made firmware images or a link to them. The configuration of V1.1 to V2.5 is derived from that of V2.6 and adapted to the pin assignment of these revisions: one configuration for V1.1 to V2.0, one for V2.1 to V2.5. The ready-made images of these two configurations are stored once each, in the `firmware` folders of [V2.0](V2.0/firmware/README.md) and [V2.5](V2.5/firmware/README.md); the README of every other `firmware` folder of these revisions links to them. The firmware compiles. The configurations in these folders have not been run on a board. Soldering and commissioning guide: (coming soon)
 - The documents are currently in German.

@@ -4,7 +4,7 @@
 
 This folder contains the ESPHome configuration for revision V2.6 and ready-made firmware images.
 
-**Status: design.** The firmware compiles with ESPHome 2026.11.1. It has not been run on this board revision.
+**Status:** this revision has the status design. The firmware compiles with ESPHome 2026.11.1. It has not been run on this board revision.
 
 **Licence:** the firmware images contain the C++ runtime of ESPHome, which is licensed under the GNU General Public License version 3 (GPLv3). The files in this folder are therefore licensed under the **GPLv3** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
 
@@ -16,8 +16,6 @@ This folder contains the ESPHome configuration for revision V2.6 and ready-made 
 | `ir-rf-controller_v2.6_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller_v2.6.yaml` and removes the network data, the encryption key and the example buttons with fixed infrared codes. |
 | `components/dmx512_rx/` | Own ESPHome component for DMX IN (receive only) |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. |
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) |
 
 DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome downloads it during the compilation, fixed to one commit (entry `external_components` in the YAML file).
 
@@ -35,37 +33,47 @@ DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-
 
 The images were compiled from `ir-rf-controller_v2.6_neutral.yaml` with ESPHome 2026.11.1. They contain no network data and no encryption key.
 
-| File | SHA256 |
-|---|---|
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | `0388f65cb4efc285cfd2e5f5972b3ecd16d34bad380c7acbe31bef679e7478a0` |
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | `924b5e75bbc49c81de59e9b7dbe281c8164a9e0bc374762290e0739596c5de1f` |
+| File | Use | SHA256 |
+|---|---|---|
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `0388f65cb4efc285cfd2e5f5972b3ecd16d34bad380c7acbe31bef679e7478a0` |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `924b5e75bbc49c81de59e9b7dbe281c8164a9e0bc374762290e0739596c5de1f` |
 
 **The images are intended only for the first setup.** As long as one of these images is installed, the following applies:
 
 - The setup access point "IR-RF-Controller Setup" has no password. Its setup page also accepts a firmware file. The access point is active at the first start and later each time the board has had no Wi-Fi connection for 90 seconds.
 - The firmware accepts OTA updates without a key. Every device in the local network can install a different firmware.
 
-Right after the board has been added to Home Assistant, the image is to be replaced with an own configuration that has its own key (section "Own configuration").
+Right after the board has been added to Home Assistant, the image must be replaced with a custom configuration that has its own key (section "Compiling the firmware").
 
 ## First installation
 
-The firmware is installed through the USB port of the ESP32 DevKitC. The DevKit can stay plugged into the board for this.
+The firmware is installed through the USB port of the ESP32 DevKitC. While the DevKit is plugged into the board, the relay K1 stands directly in front of this port, and a USB plug cannot be inserted. For the first installation the DevKit is therefore taken out of its socket strips and plugged in again afterwards.
 
-First installation with esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin`
+1. The DevKit is taken out of its socket strips and connected to the computer with a USB cable.
+2. The file `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` is installed with esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin`
+3. The DevKit is plugged into the board again.
 
-Setup after the first start:
+## Setup after the first start
 
 1. The board opens the access point "IR-RF-Controller Setup". After a connection to this access point the setup page opens. On this page the Wi-Fi network is selected and its password is entered.
 2. The board stores these data and connects to the Wi-Fi network.
 3. Home Assistant finds the board through the ESPHome integration. When the board is added, Home Assistant sets the encryption key of the API.
-4. The image is replaced with an own configuration (next section).
+4. The image is replaced with a custom configuration (section "Compiling the firmware").
 
 A setup through the serial port (Improv over USB) is not possible on this board, because the logger of this configuration does not use a UART.
 
-## Own configuration
+## Update
 
-1. Copy `secrets.yaml.example` to `secrets.yaml` in the same folder and replace every value: name and password of the Wi-Fi network, password of the setup access point (at least 8 characters) and encryption key of the API. The file `secrets.yaml` is not published.
-2. Compile `ir-rf-controller_v2.6.yaml` with ESPHome (the files were compiled with version 2026.11.1) and install it, the first time through USB or as an OTA update. From then on, OTA updates use the encryption key of the API.
+Later updates are installed over Wi-Fi (OTA update or setup page of the access point).
+
+## Compiling the firmware
+
+The files were compiled with ESPHome 2026.11.1.
+
+1. The file `secrets.yaml.example` is copied to `secrets.yaml` in the same folder.
+2. Every value in this file is replaced: name and password of the Wi-Fi network, password of the setup access point (at least 8 characters) and encryption key of the API. The file `secrets.yaml` is not published.
+3. The file `ir-rf-controller_v2.6.yaml` is compiled with ESPHome.
+4. The firmware is installed, the first time through USB or as an OTA update. From then on, OTA updates use the encryption key of the API.
 
 ## Operation
 

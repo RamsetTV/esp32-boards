@@ -6,14 +6,14 @@ Dieser Ordner enthält die Dateien für ein 3D-gedrucktes Gehäuse für den [LED
 
 Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in diesem Ordner verwenden noch diesen Namen.
 
-**Prototyp, Work in Progress.** Keine Datei in diesem Ordner ist in ihrem jetzigen Stand durch einen Druck geprüft. Ein früherer Stand des Bodens und der beiden Deckel ist durch einen Druck in ASA mit einer Platine V2.0 geprüft. Danach wurden die Dateien geändert. Die Änderungen stehen unten. Sie sind nicht durch einen neuen Druck geprüft. Die Dateien für V2.4 und V2.5 gehören zu Entwurfsfassungen der Platine.
+**Prototyp, Work in Progress.** Keine Datei in diesem Ordner ist in ihrem jetzigen Stand durch einen Druck geprüft. Ein früherer Stand des Bodens und der beiden Deckel ist durch einen Druck in ASA mit einer Platine V2.0 geprüft. Danach wurden die Dateien geändert. Die Änderungen stehen unten. Sie sind nicht durch einen neuen Druck geprüft. Die Dateien für V2.4 und V2.5 gehören zu Fassungen der Platine mit dem Status Entwurf.
 
 ## Dateien je Fassung der Platine
 
 | Fassung | Boden | Deckel (einer von beiden) | Wahlweise |
 |---|---|---|---|
-| V2.0, V2.1, V2.2, V2.3 | `light_boden.stl` | `light_deckel_flach.stl` oder `light_deckel_luefter.stl` | `light_stopfen.stl` |
-| V2.4 | `light_boden_platine_V2.4.stl` | `light_deckel_flach_platine_V2.4.stl` oder `light_deckel_luefter_platine_V2.4.stl` | `light_stopfen.stl` |
+| V2.0, V2.1, V2.2 | `light_boden.stl` | `light_deckel_flach.stl` oder `light_deckel_luefter.stl` | `light_stopfen.stl` |
+| V2.3, V2.4 | `light_boden_platine_V2.4.stl` | `light_deckel_flach_platine_V2.4.stl` oder `light_deckel_luefter_platine_V2.4.stl` | `light_stopfen.stl` |
 | V2.5 | `light_boden_platine_V2.4.stl` | `light_deckel_flach_platine_V2.5.stl` oder `light_deckel_luefter_platine_V2.5.stl` | `light_stopfen.stl` |
 | Lite S3 | noch kein Gehäuse | | |
 
@@ -25,8 +25,8 @@ In den Dateinamen bedeutet `deckel_flach` den flachen Deckel, `deckel_luefter` d
 
 Die drei Dateisätze unterscheiden sich in folgenden Punkten:
 
-- **V2.0 bis V2.3:** Die Vorderseiten des XT60-Anschlusses und der DC-Buchse liegen 1,6 mm und 1,4 mm außerhalb der Platinenkante. Diese Stelle liegt innerhalb der Gehäusewand. Die Stecker reichen deshalb in die Wand hinein. Die Öffnungen für diese beiden Anschlüsse sind größer als die Anschlüsse.
-- **V2.4:** Beide Anschlüsse sind nach außen versetzt. Ihre Vorderseiten liegen 2,65 mm außerhalb der Platinenkante. Das sind 0,15 mm hinter der Außenseite der Wand. Die Stecker bleiben außerhalb des Gehäuses. Die Öffnungen sind nur so groß wie die Anschlüsse.
+- **V2.0 bis V2.2:** Die Vorderseiten des XT60-Anschlusses und der DC-Buchse liegen 1,6 mm und 1,4 mm außerhalb der Platinenkante. Diese Stelle liegt innerhalb der Gehäusewand. Die Stecker reichen deshalb in die Wand hinein. Die Öffnungen für diese beiden Anschlüsse sind größer als die Anschlüsse.
+- **V2.4:** Beide Anschlüsse sind nach außen versetzt. Ihre Vorderseiten liegen 2,65 mm außerhalb der Platinenkante. Das sind 0,15 mm hinter der Außenseite der Wand. Die Stecker bleiben außerhalb des Gehäuses. Die Öffnungen sind nur so groß wie die Anschlüsse. Die Fertigungsdaten der V2.3 in diesem Repository haben bereits diese Lage.
 - **V2.5:** Der Boden ist derselbe wie für V2.4. Die Mikrofonanschlüsse der Platine sind um 3,43 mm versetzt. Die Schallöffnung des flachen Deckels ist um dieselbe Strecke versetzt. Die Schallöffnung des Deckels für einen Lüfter ist nicht versetzt, weil sonst der Rahmen des Lüfters direkt darunter läge. In beiden Deckeln ist der Schraubdom neben der Stiftleiste J11 um 0,5 mm abgeflacht.
 
 Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Breite mit den Wandlaschen. Die Höhe beträgt 36,6 mm mit dem flachen Deckel und 46,6 mm mit dem Deckel für einen Lüfter.
@@ -65,11 +65,11 @@ Der frühere Stand hat zu einer Platine V2.0 gepasst. Das belegt nicht, dass die
 
 ## Zusammenbau
 
-1. Die Platine auf die vier Abstandshalter des Bodens legen.
-2. Wenn der Blindstopfen verwendet wird: den Blindstopfen von innen in die Öffnung des Deckels stecken. Sein Kragen liegt innen an der Wand an.
-3. Den Deckel von oben über die Platine setzen.
-4. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) von unten durch den Boden und die Platine in die Schraubdome des Deckels drehen. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
-5. Das zusammengebaute Gehäuse mit den vier Laschen des Bodens an der Wand befestigen. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
+1. Die Platine wird auf die vier Abstandshalter des Bodens gelegt.
+2. Wenn der Blindstopfen verwendet wird, wird er von innen in die Öffnung des Deckels gesteckt. Sein Kragen liegt innen an der Wand an.
+3. Der Deckel wird von oben über die Platine gesetzt.
+4. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) werden von unten durch den Boden und die Platine in die Schraubdome des Deckels gedreht. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
+5. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
 
 Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgelegt. In dieser Lage tritt die Luft unten ein und durch die Schlitze oben aus.
 
@@ -109,7 +109,7 @@ Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Dru
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist in ihrem jetzigen Stand gedruckt (siehe „Druckstand“).
-- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen. Das gilt besonders für die Dateien für V2.4 und V2.5, weil diese Fassungen Entwurfsfassungen sind.
+- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen. Das gilt besonders für die Dateien für V2.4 und V2.5, weil diese Fassungen den Status Entwurf haben.
 - In den Deckeln für V2.5 ist der Schraubdom neben der Stiftleiste J11 um 0,5 mm abgeflacht. Im Modell vergrößert das den Abstand zwischen dem Schraubdom und einem Stecker auf Pin 1 von J11 von 0,30 mm auf 0,80 mm. Die Deckel für V2.0 bis V2.4 haben diese Änderung nicht.
 - Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
 - Für die Variante Lite S3 gibt es noch kein Gehäuse.

@@ -8,7 +8,7 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 *3D-Ansicht der Fassung V2.5 (Entwurf).*
 
-**Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen sind Entwurfsfassungen.
+**Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 
 ## Funktionen
 
@@ -42,11 +42,11 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max Eco und Max) steh
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| V2.1 | 10.11.2026 | Entwurfsfassung | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL) | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
-| V2.2 | 21.11.2026 | Entwurfsfassung | Schaltplan, Fertigungsdaten | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
-| V2.3 | 22.11.2026 | Entwurfsfassung | Schaltplan, Fertigungsdaten | Beschriftung auf der Platine an das Schema der Lite angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
-| V2.4 | 22.11.2026 | Entwurfsfassung | Fertigungsdaten | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| V2.5 | 22.11.2026 | Entwurfsfassung | Fertigungsdaten | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.1](V2.1/README.de.md) | 10.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
+| [V2.2](V2.2/README.de.md) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
+| [V2.3](V2.3/README.de.md) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Beschriftung auf der Platine an das Schema der Lite angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
+| [V2.4](V2.4/README.de.md) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.5](V2.5/README.de.md) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 
 V2.5 ist die aktuelle Fassung.
 
@@ -67,7 +67,7 @@ Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
 
 Grenzen, die für alle Fassungen gelten:
 
-- **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Eine Sicherung mit höchstens 5 A einsetzen. Die DC-Buchse ist der einzige Eingang. Der Wert von 5 A stammt aus der Typenbezeichnung der DC-Buchse (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
+- **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Es wird eine Sicherung mit höchstens 5 A eingesetzt. Die DC-Buchse ist der einzige Eingang. Der Wert von 5 A stammt aus der Typenbezeichnung der DC-Buchse (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V.
 - **Betrieb mit 5 V:** Mit einem 5-V-Netzteil erhält der Pegelwandler etwa 4,5 V. Das ist die untere Grenze seines Versorgungsbereichs (4,5 bis 5,5 V).
 - **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
@@ -76,7 +76,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Was getestet ist
 
-- In Hardware ist nichts getestet. Alle Fassungen sind Entwurfsfassungen.
+- In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
 - Automatische Prüfungen der aktuellen Fassung V2.5 (zuletzt am 23.11.2026 ausgeführt): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (43 Bauteile, 150 Anschlüsse). Eine eigene Verbindungsprüfung hat in den 24 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung, keine Durchkontaktierungen in Lötflächen und kein Kupfer in der Antennenzone.
 - Die Anschlussbelegung der integrierten Schaltungen und des ESP32-C3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen. Dabei wurde kein Verdrahtungsfehler gefunden.
 - Nicht geprüft: Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Erwärmung und elektromagnetische Verträglichkeit wurden nicht untersucht.
@@ -84,7 +84,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Firmware
 
-Die Firmware ist WLED. Build-Einstellungen und Pinbelegung für den Nano: (folgt)
+Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images allen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Sie liegen im Ordner `firmware` der [V2.5](V2.5/firmware/README.md); die README jedes anderen Ordners `firmware` verweist darauf und nennt ihre SHA256-Werte. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 

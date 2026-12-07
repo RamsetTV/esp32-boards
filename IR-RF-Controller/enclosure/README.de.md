@@ -4,7 +4,7 @@
 
 Dieser Ordner enthält die Dateien für ein 3D-gedrucktes Gehäuse für den [IR-RF-Controller](../README.de.md). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 
-**Prototyp, Work in Progress.** Der Boden und der Deckel für die Fassung V1.1 sind durch einen Druck in ASA an einer Platine dieser Fassung geprüft. Sie passen zu dieser Fassung der Platine. Diesem Stand gingen mehrere Probedrucke mit Korrekturen voraus. Sie stehen unten. Alle anderen Dateien in diesem Ordner sind in ihrem jetzigen Stand nicht durch einen Druck geprüft, und ihre Fassungen der Platine sind Entwurfsfassungen.
+**Prototyp, Work in Progress.** Der Boden und der Deckel für die Fassung V1.1 sind durch einen Druck in ASA an einer Platine dieser Fassung geprüft. Sie passen zu dieser Fassung der Platine. Diesem Stand gingen mehrere Probedrucke mit Korrekturen voraus. Sie stehen unten. Alle anderen Dateien in diesem Ordner sind in ihrem jetzigen Stand nicht durch einen Druck geprüft, und ihre Fassungen der Platine haben den Status Entwurf.
 
 ## Dateien je Fassung der Platine
 
@@ -22,7 +22,7 @@ In den Dateinamen bedeutet `stoessel` die Tasterverlängerung, `stopfen` den Bli
 - **Tasterverlängerung:** ein Stift, der durch ein Loch im Deckel führt. Mit ihm wird der Taster der Platine bei montiertem Deckel gedrückt.
 - **Blindstopfen:** Der Blindstopfen verschließt die Öffnung für die Stiftleiste J4 in der Wand, wenn J4 nicht benutzt wird. Diese Öffnung hat in allen Deckeln dieselben Maße.
 - **V1.1:** Nur diese Kombination ist durch einen Druck an einer Platine geprüft.
-- **V1.2 und V1.3:** Diese Fassungen sind Entwurfsfassungen. Die Dateien sind ihnen zugeordnet, weil die festgehaltenen Änderungen von V1.1 bis V1.3 die Lage keines Anschlusses betreffen. Diese Zuordnung wurde nicht an einer Platine geprüft.
+- **V1.2 und V1.3:** Diese Fassungen haben den Status Entwurf. Die Dateien sind ihnen zugeordnet, weil die festgehaltenen Änderungen von V1.1 bis V1.3 die Lage keines Anschlusses betreffen. Diese Zuordnung wurde nicht an einer Platine geprüft.
 - **V2.0:** Der Deckel ist der Deckel für V1.1 mit einem zusätzlichen Loch. Das Loch befindet sich über der Infrarot-LED LED7, die bei dieser Fassung aufrecht steht. Die LED wird auf die Abstandshülse (Länge 21,5 mm) gesetzt, sodass ihre Spitze 0,8 mm unter der Außenseite des Deckels endet. Der Boden für V2.0 ist dieselbe Datei wie für V1.1. Diese Zuordnung ergibt sich aus der Quelldatei: Der Deckel für V2.0 verwendet dieselben Wandöffnungen wie der Deckel für V1.1.
 - **V2.1 bis V2.4:** In diesen Fassungen wurden die Infrarot-LEDs, die 3,5-mm-Buchse und die USB-C-Buchse schrittweise geändert. Die Antennenanschlüsse wurden in V2.5 geändert. Deshalb passen weder die Dateien für V1.1 noch die Dateien für V2.5 zu diesen Fassungen. Dieser Ordner enthält für sie keine Druckdateien.
 - **V2.5:** Die Öffnungen entsprechen den Anschlüssen dieser Fassung. Die Öffnung für die USB-C-Buchse ist nur so groß wie das Metallgehäuse der Buchse. Das Loch für die 3,5-mm-Buchse hat einen Durchmesser von 5,6 mm. Die beiden Löcher für die Antennenanschlüsse haben einen Durchmesser von 7,0 mm. Jedes dieser drei Löcher liegt zur Hälfte im Boden und zur Hälfte im Deckel. Jede der vier Infrarot-LEDs, die bei dieser Fassung liegend eingebaut sind, hat ein eigenes Loch mit einem Durchmesser von 6,0 mm.
@@ -38,7 +38,7 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 | `irrf_deckel.stl` | Durch einen Druck in ASA an einer Platine der Fassung V1.1 geprüft. Ergebnis: passt zu dieser Fassung der Platine. |
 | `irrf_stopfen.stl` | Ein Probedruck in PLA. Ein Ergebnis zur Passung ist nicht festgehalten. |
 | `irrf_stoessel.stl` | Ein Druckergebnis ist nicht festgehalten. |
-| `irrf_deckel_v2.stl` | Im jetzigen Stand nicht gedruckt. Ein Probedruck eines früheren Stands in PLA wurde an einer Platine V1.1 geprüft. Die Fassung V2.0 ist eine Entwurfsfassung. |
+| `irrf_deckel_v2.stl` | Im jetzigen Stand nicht gedruckt. Ein Probedruck eines früheren Stands in PLA wurde an einer Platine V1.1 geprüft. Die Fassung V2.0 hat den Status Entwurf. |
 | `irrf_led_huelse.stl` | Nicht gedruckt. |
 | `irrf_boden_v25.stl`, `irrf_deckel_v25.stl` | Nicht gedruckt. |
 
@@ -73,12 +73,12 @@ Die Teile für V1.1 passen zu einer Platine dieser Fassung. Das bedeutet nicht, 
 
 ## Zusammenbau
 
-1. Die Platine auf die vier Abstandshalter des Bodens legen.
-2. Die Tasterverlängerung von innen in ihr Loch im Deckel stecken. Ihr Kragen verhindert, dass sie herausfällt.
-3. Wenn der Blindstopfen verwendet wird: den Blindstopfen von innen in die Öffnung des Deckels stecken. Sein Kragen liegt innen an der Wand an.
-4. Den Deckel von oben über die Platine setzen.
-5. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) von unten durch den Boden und die Platine in die Schraubdome des Deckels drehen. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
-6. Das zusammengebaute Gehäuse mit den vier Laschen des Bodens an der Wand befestigen. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
+1. Die Platine wird auf die vier Abstandshalter des Bodens gelegt.
+2. Die Tasterverlängerung wird von innen in ihr Loch im Deckel gesteckt. Ihr Kragen verhindert, dass sie herausfällt.
+3. Wenn der Blindstopfen verwendet wird, wird er von innen in die Öffnung des Deckels gesteckt. Sein Kragen liegt innen an der Wand an.
+4. Der Deckel wird von oben über die Platine gesetzt.
+5. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) werden von unten durch den Boden und die Platine in die Schraubdome des Deckels gedreht. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
+6. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
 
 ## Bedienung bei montiertem Deckel
 

@@ -4,7 +4,7 @@
 
 This folder contains the ESPHome configuration for revision Pro V3.0 and ready-made firmware images.
 
-**Status: design.** The firmware compiles with ESPHome 2026.11.1. It has not been run on this board revision.
+**Status:** this revision has the status design. The firmware compiles with ESPHome 2026.11.1. It has not been run on this board revision.
 
 **Licence:** the firmware images contain the C++ runtime of ESPHome, which is licensed under the GNU General Public License version 3 (GPLv3). The files in this folder are therefore licensed under the **GPLv3** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
 
@@ -16,8 +16,6 @@ This folder contains the ESPHome configuration for revision Pro V3.0 and ready-m
 | `ir-rf-controller-pro_v3.0_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller-pro_v3.0.yaml` and removes the encryption key and the example buttons with fixed infrared codes. |
 | `components/dmx512_rx/` | Own ESPHome component for DMX IN (receive only) |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) |
 
 DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome downloads it during the compilation, fixed to one commit (entry `external_components` in the YAML file).
 
@@ -35,29 +33,45 @@ DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-
 
 The images were compiled from `ir-rf-controller-pro_v3.0_neutral.yaml` with ESPHome 2026.11.1. They contain no encryption key.
 
-| File | SHA256 |
-|---|---|
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | `f9650e2701a5eb3171569a717cc7b318bd25cc0deb10d11f5ae3b7598cce63fe` |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | `4bdf7d4421508977be3192528705b6304f34f3d62cf861c65a8adc37ef6581d2` |
+| File | Use | SHA256 |
+|---|---|---|
+| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `f9650e2701a5eb3171569a717cc7b318bd25cc0deb10d11f5ae3b7598cce63fe` |
+| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `4bdf7d4421508977be3192528705b6304f34f3d62cf861c65a8adc37ef6581d2` |
 
-**The images are intended only for the first setup.** As long as one of these images is installed, the firmware accepts OTA updates without a key. Every device in the local network can install a different firmware. Right after the board has been added to Home Assistant, the image is to be replaced with an own configuration that has its own key (section "Own configuration").
+**The images are intended only for the first setup.** As long as one of these images is installed, the firmware accepts OTA updates without a key. Every device in the local network can install a different firmware. Right after the board has been added to Home Assistant, the image must be replaced with a custom configuration that has its own key (section "Compiling the firmware").
 
 ## First installation
 
-The firmware is installed through the USB-C port of the board. For the first installation, hold the BOOT button while the board is switched on. The ESP32-S3 then starts in download mode.
+The firmware is installed through the USB-C port of the board.
 
-First installation with esptool: `esptool --chip esp32s3 write-flash 0x0 IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin`
+1. The board is connected to the computer with a USB cable.
+2. The file `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` is installed with esptool: `esptool --chip esp32s3 write-flash 0x0 IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin`
 
-Setup after the first start:
+### Download mode
+
+The download mode is needed only if esptool cannot connect over USB. Normally esptool switches the ESP32-S3 into download mode by itself through the built-in USB interface of the chip (USB-Serial/JTAG). This procedure is derived from the circuit and not yet tested on a board.
+
+1. The BOOT button SW2 is held while the board is switched on. The ESP32-S3 then starts in download mode.
+2. The BOOT button SW2 is released.
+
+## Setup after the first start
 
 1. The board connects to the LAN through the RJ45 socket and gets its address by DHCP.
 2. Home Assistant finds the board through the ESPHome integration. When the board is added, Home Assistant sets the encryption key of the API.
-3. The image is replaced with an own configuration (next section).
+3. The image is replaced with a custom configuration (section "Compiling the firmware").
 
-## Own configuration
+## Update
 
-1. Copy `secrets.yaml.example` to `secrets.yaml` in the same folder and replace the encryption key of the API. This configuration does not use the entries for the Wi-Fi network and the access point. The file `secrets.yaml` is not published.
-2. Compile `ir-rf-controller-pro_v3.0.yaml` with ESPHome (the files were compiled with version 2026.11.1) and install it, the first time through USB or as an OTA update. From then on, OTA updates use the encryption key of the API.
+Later updates are installed over the network (OTA update).
+
+## Compiling the firmware
+
+The files were compiled with ESPHome 2026.11.1.
+
+1. The file `secrets.yaml.example` is copied to `secrets.yaml` in the same folder.
+2. The encryption key of the API in this file is replaced. This configuration does not use the entries for the Wi-Fi network and the access point. The file `secrets.yaml` is not published.
+3. The file `ir-rf-controller-pro_v3.0.yaml` is compiled with ESPHome.
+4. The firmware is installed, the first time through USB or as an OTA update. From then on, OTA updates use the encryption key of the API.
 
 ## Operation
 

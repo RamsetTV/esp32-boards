@@ -1,0 +1,45 @@
+# =====================================================================
+#  IR-RF-Controller V1.1 - configuration for the ready-made firmware image
+#  Boards: IR-RF-Controller V1.1, V1.2, V1.3 and V2.0.
+#  This file takes over ir-rf-controller_v1.1.yaml completely and changes only the items below.
+#
+#  First start: the board opens the access point "IR-RF-Controller Setup" without a password. Connect to it,
+#  the setup page opens (captive portal), select the Wi-Fi network and enter its password. The board stores the
+#  data and connects. Home Assistant then finds the board and sets the encryption key of the API when the
+#  board is added. The image accepts OTA updates without a key (see "ota" below), and the setup page of the
+#  access point also accepts a firmware file. Right after the first setup, replace the image with a
+#  configuration that has its own key.
+#
+#  ESPHome also reads secrets.yaml for this file, because the included file refers to it.
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller_v1.1.yaml
+
+esphome:
+  project:
+    name: esp32-boards.ir-rf-controller
+
+api:
+  encryption:
+    key: !remove
+
+# The API key is set by Home Assistant at runtime; OTA cannot take it over at build time. The neutral image
+# therefore accepts OTA updates without a key. After the board has been added, replace the image with a
+# configuration that has its own key (USB or OTA).
+ota:
+  - id: !extend ota_esphome
+    encryption: !remove
+
+wifi:
+  ssid: !remove
+  password: !remove
+  ap:
+    password: !remove
+
+button:
+  - id: !remove btn_sauger_starten
+  - id: !remove btn_sauger_ladestation
+  - id: !remove btn_sauger_kreis
+  - id: !remove btn_sauger_kante
+  - id: !remove btn_samsung_tv
