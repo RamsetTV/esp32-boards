@@ -14,7 +14,8 @@ include <gehaeuse_lib.scad>
 teil = "alles";
 
 // ---- Heights (datasheet values, verify on the real parts) ----
-H_flach   = 25;    // inner height above the board: tallest part = fuse holder + ATO fuse (~22 mm)
+H_flach   = 25;    // inner height above the board: tallest part = fuse holder XF-505P/XF-506P with a mini blade fuse, worst case
+                   // 21.0 mm (holder 8.70 mm per XFCN drawing, fuse 16.3 mm seated 4.0 mm deep) -> 4.0 mm clearance (fan frame: 3.5 mm)
 fan       = 40;    // fan 40 x 40 x 10 mm, 5 V, 4-pin PWM (e.g. Noctua NF-A4x10 5V PWM)
 fan_h     = 10;
 H_luefter = H_flach + fan_h;
@@ -60,11 +61,15 @@ halter = concat(rippen("L", 85.01, [-4.0, 4.0], halter_wand, 6.0, 8.4 + 0.2),
 term_screws = [for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75, 38.1, 43.18, 48.26, 54.61, 59.69, 64.77]) [x, 5.33, 4.6]];
 leds = [[19.35, 91.7, 2.6], [10.85, 62.75, 2.6], [45.35, 38.85, 2.6],
         [6.75, 20.3, 2.6], [23.25, 20.3, 2.6], [39.75, 20.3, 2.6], [56.25, 20.3, 2.6]];
+// Sound opening: 7 holes d 1.5, six of them on a circle of radius 2.3 -> bars of 0.80 mm between the holes (printable with a 0.4 mm
+// nozzle; until 2026-12-08 radius 1.8 = bars of 0.30 mm).
 mic_x = p25 ? 55.12 : 58.55;      // centre between J8 and J9
-mic  = [for (a = [0 : 60 : 300]) [mic_x + 1.8 * cos(a), 76.2 + 1.8 * sin(a), 1.5], [mic_x, 76.2, 1.5]];
-// Fan hood: the holes stay at x = 58.55. The frame wall of the fan ends at x = 55.65 - at 55.12 it would lie exactly under the holes.
-// The microphone sits a good 20 mm below the lid there; the 3.4 mm offset does not matter for the sound.
-mic_luefter = [for (a = [0 : 60 : 300]) [58.55 + 1.8 * cos(a), 76.2 + 1.8 * sin(a), 1.5], [58.55, 76.2, 1.5]];
+mic  = [for (a = [0 : 60 : 300]) [mic_x + 2.3 * cos(a), 76.2 + 2.3 * sin(a), 1.5], [mic_x, 76.2, 1.5]];
+// Fan hood: the holes stay right of the fan frame, whose wall ends at x = 55.65 - at 55.12 it would lie exactly under the holes.
+// Centre x = 59.2: the outer holes end at x = 56.15, 0.5 mm clear of the frame wall (at 58.55 the larger circle would cut into it).
+// The microphone sits a good 20 mm below the lid there; the offset (0.65 mm on V2.0 .. V2.4, 4.1 mm on V2.5) does not matter for the sound.
+mic_luefter_x = 59.2;
+mic_luefter = [for (a = [0 : 60 : 300]) [mic_luefter_x + 2.3 * cos(a), 76.2 + 2.3 * sin(a), 1.5], [mic_luefter_x, 76.2, 1.5]];
 
 // J11 (pin header bottom right): pin 1 is at y = 8.89 - header and plug reach to y = 7.62, the screw boss (89.66 / 4.32, d 6) to 7.32.
 // That is only 0.30 mm clearance. For board V2.5 the boss is flattened by 0.5 mm on this side (-> 0.80 mm); 1.15 mm of wall remains around the core hole.

@@ -84,7 +84,7 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 - The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3. V3 Pro is a variant of V2.6 with a soldered ESP32-S3, LAN and PoE.
 - The technical documentation in `docs/` describes V1.2 and lists the differences from V1.1.
-- The 3D-printed enclosure is in the folder [`enclosure/`](enclosure/). Print files for V2.6 and V3 Pro: (coming soon)
+- The 3D-printed enclosure is in the folder [`enclosure/`](enclosure/). It has print files for all revisions from V1.1 to V3 Pro.
 - The folder `firmware/` of each revision contains the ESPHome configuration and the ready-made firmware images or a link to them. The configuration of V1.1 to V2.5 is derived from that of V2.6 and adapted to the pin assignment of these revisions: one configuration for V1.1 to V2.0, one for V2.1 to V2.5. The ready-made images of these two configurations are stored once each, in the `firmware` folders of [V2.0](V2.0/firmware/README.md) and [V2.5](V2.5/firmware/README.md); the README of every other `firmware` folder of these revisions links to them. The firmware compiles. The configurations in these folders have not been run on a board. Soldering and commissioning guide: (coming soon)
 - The documents are currently in German.
 
@@ -179,7 +179,7 @@ Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und
 - Die Fertigungsdaten der Fassungen mit dem Status Entwurf sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3 führt die Linie der V1.1 fort. Die V2.0 ist ein überarbeiteter Entwurf, der von der V1.3 ausgeht. Die V3 Pro ist eine Variante der V2.6 mit aufgelötetem ESP32-S3, LAN und PoE.
 - Die technische Dokumentation im Ordner `docs/` beschreibt die V1.2 und nennt die Unterschiede zur V1.1.
-- Das 3D-gedruckte Gehäuse liegt im Ordner [`enclosure/`](enclosure/README.md#deutsch). Druckdateien für V2.6 und V3 Pro: (folgt)
+- Das 3D-gedruckte Gehäuse liegt im Ordner [`enclosure/`](enclosure/README.md#deutsch). Er enthält Druckdateien für alle Fassungen von V1.1 bis V3 Pro.
 - Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und die fertigen Firmware-Images oder einen Verweis darauf. Die Konfiguration der V1.1 bis V2.5 ist von der der V2.6 abgeleitet und an die Pin-Belegung dieser Fassungen angepasst: eine Konfiguration für V1.1 bis V2.0, eine für V2.1 bis V2.5. Die fertigen Images dieser beiden Konfigurationen liegen jeweils nur einmal vor, in den Ordnern `firmware` der [V2.0](V2.0/firmware/README.md#deutsch) und der [V2.5](V2.5/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` dieser Fassungen verweist darauf. Die Firmware lässt sich übersetzen. Die Konfigurationen in diesen Ordnern wurden noch auf keiner Platine betrieben. Löt- und Inbetriebnahme-Anleitung: (folgt)
 - Die Dokumente sind derzeit in deutscher Sprache.
 

@@ -100,7 +100,7 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 - Schematics as PDF exist for V2.1, V2.2 and V2.3. No schematic has been drawn yet for V2.4, V2.5 and V2.6. V2.4 and V2.6 do not change the circuit; they move connectors on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
 - The documents are currently in German.
 - Technical documentation: (coming soon)
-- 3D-printed enclosure: (coming soon)
+- 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
 
 ---
@@ -210,7 +210,7 @@ Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit
 - Schaltpläne als PDF gibt es für V2.1, V2.2 und V2.3. Für V2.4, V2.5 und V2.6 ist noch kein Schaltplan gezeichnet. V2.4 und V2.6 ändern die Schaltung nicht, sondern versetzen Anschlüsse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
 - Die Dokumente sind derzeit in deutscher Sprache.
 - Technische Dokumentation: (folgt)
-- 3D-gedrucktes Gehäuse: (folgt)
+- 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)
 
 </details>

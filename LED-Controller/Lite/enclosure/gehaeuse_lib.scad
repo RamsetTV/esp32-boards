@@ -437,6 +437,32 @@ module wall_slot(w) {
   }
 }
 
+// ---------- Shaft from the lid down to a pin header / jumper / switch ----------
+// A lid opening above a header is always a shaft down to just above the board: a jumper can be set with pliers and can only fall
+// back onto its header, never into the enclosure.
+//   s = [x0, y0, x1, y1, wall, bottom, recesses]
+//       x0 .. x1, y0 .. y1  inner opening (board coordinates); a side may end at the inner wall face (x1 = BX + c etc.):
+//                           the enclosure wall is then that side of the shaft
+//       wall                wall thickness (approx. 1.6 mm)
+//       bottom              lower end of the walls above the board top side (1 .. 1.5 mm: passes over tracks and flat SMD parts,
+//                           no jumper (approx. 2.5 mm) can slip under it)
+//       recesses            [[x0, y0, x1, y1, h], ...]: inside these boxes the wall ends only h above the board (over taller parts)
+// The walls are clipped to the cavity, they never reach through the outer wall.
+module schacht_wand(s, Hin) {
+  difference() {
+    intersection() {
+      translate([s[0] - s[4], s[1] - s[4], z_pcb_top + s[5]]) cube([s[2] - s[0] + 2 * s[4], s[3] - s[1] + 2 * s[4], Hin - s[5] + 0.01]);
+      translate([0, 0, z_pcb_top]) linear_extrude(Hin + 0.01) cavity2d();
+    }
+    translate([s[0], s[1], z_pcb_top - 1]) cube([s[2] - s[0], s[3] - s[1], Hin + 2]);
+    if (len(s) > 6) for (a = s[6]) translate([a[0], a[1], z_pcb_top - 1]) cube([a[2] - a[0], a[3] - a[1], a[4] + 1]);
+  }
+}
+// Matching opening in the lid (2nd child of hood)
+module schacht_loch(s, Hin) {
+  translate([s[0], s[1], z_pcb_top + Hin - 1]) cube([s[2] - s[0], s[3] - s[1], top_t + 2]);
+}
+
 // Light pipe for SMD LEDs (optional, clear / transparent filament)
 module light_pipe(len) {
   cylinder(d = 2.7, h = len);
