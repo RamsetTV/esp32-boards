@@ -1,0 +1,214 @@
+# Enclosure for the LED-Controller Lite S3 V2.7
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite S3 V2.7](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
+
+**Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print.
+
+## Parts
+
+| File | Quantity | Purpose |
+|---|---|---|
+| `lite_s3_boden.stl` | 1 | Base. The board lies on its four spacers. |
+| `lite_s3_deckel_flach.stl` | 1 (alternative to the other lid) | Flat lid. The inner height is 25 mm above the top side of the board. The lid and the walls have ventilation slots. |
+| `lite_s3_deckel_luefter.stl` | 1 (alternative to the other lid) | Lid for a fan. 10 mm higher than the flat lid, with a frame for a fan of 40 × 40 × 10 mm on its inner side. The fan is fastened with four screws through the lid and blows air into the enclosure. |
+| `lite_s3_stopfen.stl` | 1 (optional) | Plug. Closes the opening for pin header J11 in the wall when J11 is not used. |
+
+The file names are German: `boden` is the base, `deckel_flach` is the flat lid, `deckel_luefter` is the lid for a fan, and `stopfen` is the plug.
+
+## Properties of this board revision
+
+- **Board outline and mounting holes:** the same as on the LED-Controller Lite. The positions of the input connectors, the output terminals, the fuses F1 and F3 to F6, the slide switch, the push button, the infrared receiver, the fan header, the microphone headers and pin header J11 are also the same. The openings for these parts have the same dimensions as in the enclosure of the Lite V2.5. The holes above the LEDs are placed at the LED positions of this board.
+- **XT60 connector and DC socket:** their front faces lie 2.65 mm beyond the edge of the board. This is 0.15 mm behind the outer side of the wall. The plugs remain outside the enclosure.
+- **USB-C socket J3:** the socket is in the right wall. Its front face lies 0.07 mm behind the outer side of the wall. The opening is 9.7 mm wide and 3.7 mm high above the board, as large as the metal shell with a clearance of about 0.4 mm. Around the opening the outer side of the wall has a recess of 13.15 × 7.3 mm and 0.5 mm depth. The overmould of a USB-C plug (up to 12.35 × 6.5 mm according to the USB-C specification) fits into this recess.
+- **RESET button SW3:** the button is in the right wall, below the USB-C socket. Its plunger protrudes about 1.2 mm beyond the outer side of the wall according to the footprint data. The opening is 10.5 mm wide and 9 mm high above the board, like the opening for the slide switch and the push button in the upper wall.
+- **Fuse F2:** the fuse of the DC socket is located at the left edge of the board. Like the other fuses, it is reachable when the lid is removed.
+- **Jumper JP3:** the jumper selects the operating mode of the fan. It is set before the lid is mounted. The lid has no opening above JP3. The board carries the text "Set JP3 before lid".
+- **ESP32-S3 module:** the module is soldered to the board. Its height is 3.1 mm. The distance from the module to the inner side of the upper wall is at least 0.6 mm.
+- **Fan:** the fan header J10 supplies 12 V. The lid for a fan is intended for a fan of 40 × 40 × 10 mm with 12 V.
+- **Sound opening:** the microphone headers J8 and J9 are at x = 55.12 mm. The sound opening of the flat lid is above them. The sound opening of the lid for a fan is at x = 59.2 mm, because the frame of the fan would lie directly below an opening at x = 55.12 mm.
+- **Screw post at J11:** in both lids the screw post next to pin header J11 is flattened by 0.5 mm. In the model this increases the distance between the screw post and a plug on pin 1 of J11 from 0.30 mm to 0.80 mm.
+- **Walls of the base:** the base has walls below all openings of the lid. They end 0.3 mm below the top side of the board and cover the bottom side of the board and the solder joints.
+- **Support ribs:** two ribs reach from the lid down to the XT60 connector, two ribs reach down to the DC socket, and one rib reaches down to the USB-C socket. The ribs take up the forces that occur when a plug is inserted or when a cable is pulled. At nominal dimensions the clearance is 0.2 mm above the XT60 connector and 0.15 mm above the DC socket and the USB-C socket.
+- **Screw posts:** the screw posts of the lid rest on the board. The wall of the lid ends 0.2 mm above the base.
+
+Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123.6 mm in width with the wall tabs. The height is 36.6 mm with the flat lid and 46.6 mm with the lid for a fan.
+
+## Print status
+
+| File | Print status |
+|---|---|
+| `lite_s3_boden.stl` | Design |
+| `lite_s3_deckel_flach.stl` | Design |
+| `lite_s3_deckel_luefter.stl` | Design |
+| `lite_s3_stopfen.stl` | Design |
+
+No file in this folder is verified by a print.
+
+## Printing
+
+- The enclosure is designed for ASA.
+- The base is printed flat on the print bed.
+- The lid is printed with its outer top face on the print bed. The STL files of the lids are already in this orientation.
+- The plug is printed with its outer face on the print bed. The STL file is already in this orientation.
+- The base, the lids and the plug are designed for printing without support structures.
+- The parts are designed for a layer height of 0.2 mm. The gap between the wall of the lid and the base is 0.2 mm high. Two auxiliary layers of 0.2 mm above each recess for a screw head allow printing without support structures.
+
+## Assembly
+
+1. Jumper JP3 is set for the fan that is used.
+2. The board is placed on the four spacers of the base.
+3. If the plug is used, it is inserted from the inside into the opening of the lid. Its collar rests against the inner side of the wall.
+4. The lid is placed over the board from above.
+5. Four socket head cap screws M3 × 16 (ISO 4762) are screwed from below through the base and the board into the screw posts of the lid. The screw posts are the columns in the lid above the four mounting holes of the board. They have a core hole of 2.7 mm, and the screws cut their own thread. The screw heads lie in the recesses of the base.
+6. The assembled enclosure is fastened to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They have countersinks for countersunk screws with a diameter of 4 mm.
+
+The enclosure is designed for wall mounting with the output terminals pointing downward. In this position the air enters at the bottom and leaves through the slots at the top.
+
+## Operation with the lid mounted
+
+- The slide switch, the push button and the infrared receiver are located in an opening of the upper wall.
+- The USB-C socket and the RESET button are located in the right wall.
+- The lid has twelve holes for a screwdriver above the screws of the output terminals.
+- The lid has holes above the seven LEDs and a group of small holes above the microphone.
+- One wall has an opening for the cable to pin header J11.
+- The fuses and jumper JP3 are reachable when the lid is removed.
+
+## OpenSCAD source files
+
+`lite_s3_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `lite_s3_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `lite_s3_bauteile.scad` contains a simplified body model of all components of the board. It is created from the layout data and is used only for the previews and the collision checks. The comments in the files are in English; the part names are German.
+
+The variable `teil` at the top of `lite_s3_gehaeuse.scad` selects the part: `"boden"` (base), `"deckel_flach"` (flat lid), `"deckel_luefter"` (lid for a fan), `"stopfen"` (plug). The default `"alles"` shows an overview of the parts and is not intended for printing.
+
+Commands for the command line, one for each print file:
+
+```
+openscad -o lite_s3_boden.stl -D "teil=\"boden\"" lite_s3_gehaeuse.scad
+openscad -o lite_s3_deckel_flach.stl -D "teil=\"deckel_flach\"" lite_s3_gehaeuse.scad
+openscad -o lite_s3_deckel_luefter.stl -D "teil=\"deckel_luefter\"" lite_s3_gehaeuse.scad
+openscad -o lite_s3_stopfen.stl -D "teil=\"stopfen\"" lite_s3_gehaeuse.scad
+```
+
+The lids are modelled in the orientation for printing. The source file also contains light guides for the holes above the LEDs (`lichtleiter_flach`, `lichtleiter_luefter`) and the collision checks (`pruef_...`). This folder contains no print files for the light guides.
+
+## Known limitations
+
+- No file in this folder is verified by a print.
+- The heights of the components are taken from the datasheets. They were not measured on a board. The heights of the fan header with its plug and of the microphone module are assumed values.
+- No test results have been recorded for the lid for a fan with a fan installed.
+
+## Licence
+
+The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# Gehäuse für den LED-Controller Lite S3 V2.7
+
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite S3 V2.7](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
+
+**Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+## Teile
+
+| Datei | Anzahl | Verwendung |
+|---|---|---|
+| `lite_s3_boden.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. |
+| `lite_s3_deckel_flach.stl` | 1 (alternativ zum anderen Deckel) | Flacher Deckel. Die Innenhöhe beträgt 25 mm über der Oberseite der Platine. Der Deckel und die Wände haben Lüftungsschlitze. |
+| `lite_s3_deckel_luefter.stl` | 1 (alternativ zum anderen Deckel) | Deckel für einen Lüfter. 10 mm höher als der flache Deckel, mit einem Rahmen für einen Lüfter von 40 × 40 × 10 mm auf der Innenseite. Der Lüfter wird mit vier Schrauben durch den Deckel befestigt und bläst Luft in das Gehäuse. |
+| `lite_s3_stopfen.stl` | 1 (wahlweise) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J11 in der Wand, wenn J11 nicht benutzt wird. |
+
+In den Dateinamen bedeutet `boden` den Boden, `deckel_flach` den flachen Deckel, `deckel_luefter` den Deckel für einen Lüfter und `stopfen` den Blindstopfen.
+
+## Eigenschaften dieser Fassung der Platine
+
+- **Umriss und Befestigungslöcher der Platine:** wie beim LED-Controller Lite. Auch die Lage der Eingangsanschlüsse, der Ausgangsklemmen, der Sicherungen F1 und F3 bis F6, des Schiebeschalters, des Tasters, des Infrarot-Empfängers, des Lüfteranschlusses, der Mikrofonanschlüsse und der Stiftleiste J11 ist gleich. Die Öffnungen für diese Teile haben dieselben Maße wie im Gehäuse der Lite V2.5. Die Löcher über den LEDs liegen an den LED-Positionen dieser Platine.
+- **XT60-Anschluss und DC-Buchse:** Ihre Vorderseiten liegen 2,65 mm vor dem Rand der Platine. Das sind 0,15 mm hinter der Außenseite der Wand. Die Stecker bleiben außerhalb des Gehäuses.
+- **USB-C-Buchse J3:** Die Buchse liegt in der rechten Wand. Ihre Vorderseite liegt 0,07 mm hinter der Außenseite der Wand. Die Öffnung ist 9,7 mm breit und reicht 3,7 mm über die Platine, so groß wie das Metallgehäuse mit etwa 0,4 mm Luft. Um die Öffnung hat die Außenseite der Wand eine Mulde von 13,15 × 7,3 mm und 0,5 mm Tiefe. Die Umspritzung eines USB-C-Steckers (nach der USB-C-Spezifikation bis 12,35 × 6,5 mm) passt in diese Mulde.
+- **RESET-Taster SW3:** Der Taster liegt in der rechten Wand unterhalb der USB-C-Buchse. Sein Stößel ragt nach den Daten des Footprints etwa 1,2 mm über die Außenseite der Wand hinaus. Die Öffnung ist 10,5 mm breit und reicht 9 mm über die Platine, wie die Öffnung für Schiebeschalter und Taster in der oberen Wand.
+- **Sicherung F2:** Die Sicherung der DC-Buchse liegt am linken Rand der Platine. Wie die anderen Sicherungen ist sie bei abgenommenem Deckel erreichbar.
+- **Jumper JP3:** Der Jumper wählt die Betriebsart des Lüfters. Er wird gesetzt, bevor der Deckel aufgesetzt wird. Der Deckel hat über JP3 keine Öffnung. Auf der Platine steht der Hinweis „Set JP3 before lid“.
+- **ESP32-S3-Modul:** Das Modul ist auf die Platine gelötet. Es ist 3,1 mm hoch. Der Abstand zwischen dem Modul und der Innenseite der oberen Wand beträgt mindestens 0,6 mm.
+- **Lüfter:** Der Lüfteranschluss J10 liefert 12 V. Der Deckel für einen Lüfter ist für einen Lüfter von 40 × 40 × 10 mm mit 12 V gedacht.
+- **Schallöffnung:** Die Mikrofonanschlüsse J8 und J9 liegen bei x = 55,12 mm. Die Schallöffnung des flachen Deckels liegt über ihnen. Die Schallöffnung des Deckels für einen Lüfter liegt bei x = 59,2 mm, weil der Rahmen des Lüfters bei x = 55,12 mm direkt unter der Öffnung läge.
+- **Schraubdom an J11:** In beiden Deckeln ist der Schraubdom neben der Stiftleiste J11 um 0,5 mm abgeflacht. Im Modell vergrößert das den Abstand zwischen dem Schraubdom und einem Stecker auf Pin 1 von J11 von 0,30 mm auf 0,80 mm.
+- **Mauern des Bodens:** Der Boden hat Mauern unter allen Öffnungen des Deckels. Sie enden 0,3 mm unter der Oberseite der Platine und verdecken die Unterseite der Platine und die Lötstellen.
+- **Stützrippen:** Zwei Rippen reichen vom Deckel bis auf den XT60-Anschluss, zwei Rippen bis auf die DC-Buchse und eine Rippe bis auf die USB-C-Buchse. Die Rippen nehmen die Kräfte auf, die beim Einstecken eines Steckers oder beim Zug an einem Kabel entstehen. Beim Nennmaß beträgt der Abstand 0,2 mm über dem XT60-Anschluss und 0,15 mm über der DC-Buchse und der USB-C-Buchse.
+- **Schraubdome:** Die Schraubdome des Deckels liegen auf der Platine auf. Die Wand des Deckels endet 0,2 mm über dem Boden.
+
+Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Breite mit den Wandlaschen. Die Höhe beträgt 36,6 mm mit dem flachen Deckel und 46,6 mm mit dem Deckel für einen Lüfter.
+
+## Druckstand
+
+| Datei | Druckstand |
+|---|---|
+| `lite_s3_boden.stl` | Entwurf |
+| `lite_s3_deckel_flach.stl` | Entwurf |
+| `lite_s3_deckel_luefter.stl` | Entwurf |
+| `lite_s3_stopfen.stl` | Entwurf |
+
+Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+## Drucken
+
+- Das Gehäuse ist für ASA ausgelegt.
+- Der Boden wird flach auf dem Druckbett gedruckt.
+- Der Deckel wird mit seiner äußeren Deckelfläche auf dem Druckbett gedruckt. Die STL-Dateien der Deckel liegen bereits in dieser Lage.
+- Der Blindstopfen wird mit seiner Außenfläche auf dem Druckbett gedruckt. Die STL-Datei liegt bereits in dieser Lage.
+- Der Boden, die Deckel und der Blindstopfen sind für den Druck ohne Stützstrukturen ausgelegt.
+- Die Teile sind für eine Schichthöhe von 0,2 mm ausgelegt. Der Spalt zwischen der Wand des Deckels und dem Boden ist 0,2 mm hoch. Zwei Hilfsschichten von je 0,2 mm über jeder Senkung für einen Schraubenkopf ermöglichen den Druck ohne Stützstrukturen.
+
+## Zusammenbau
+
+1. Der Jumper JP3 wird passend zum verwendeten Lüfter gesetzt.
+2. Die Platine wird auf die vier Abstandshalter des Bodens gelegt.
+3. Wenn der Blindstopfen verwendet wird, wird er von innen in die Öffnung des Deckels gesteckt. Sein Kragen liegt innen an der Wand an.
+4. Der Deckel wird von oben über die Platine gesetzt.
+5. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) werden von unten durch den Boden und die Platine in die Schraubdome des Deckels gedreht. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
+6. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
+
+Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgelegt. In dieser Lage tritt die Luft unten ein und durch die Schlitze oben aus.
+
+## Bedienung bei montiertem Deckel
+
+- Der Schiebeschalter, der Taster und der Infrarot-Empfänger befinden sich in einer Öffnung der oberen Wand.
+- Die USB-C-Buchse und der RESET-Taster befinden sich in der rechten Wand.
+- Der Deckel hat zwölf Löcher für einen Schraubendreher über den Schrauben der Ausgangsklemmen.
+- Der Deckel hat Löcher über den sieben LEDs und eine Gruppe kleiner Löcher über dem Mikrofon.
+- Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
+- Die Sicherungen und der Jumper JP3 sind bei abgenommenem Deckel erreichbar.
+
+## OpenSCAD-Quelldateien
+
+`lite_s3_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `lite_s3_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `lite_s3_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare in den Dateien sind englisch, die Namen der Teile deutsch.
+
+Die Variable `teil` am Anfang von `lite_s3_gehaeuse.scad` legt das Teil fest: `"boden"`, `"deckel_flach"`, `"deckel_luefter"`, `"stopfen"`. Die Vorgabe `"alles"` zeigt eine Übersicht der Teile und ist nicht für den Druck gedacht.
+
+Befehle für die Kommandozeile, einer für jede Druckdatei:
+
+```
+openscad -o lite_s3_boden.stl -D "teil=\"boden\"" lite_s3_gehaeuse.scad
+openscad -o lite_s3_deckel_flach.stl -D "teil=\"deckel_flach\"" lite_s3_gehaeuse.scad
+openscad -o lite_s3_deckel_luefter.stl -D "teil=\"deckel_luefter\"" lite_s3_gehaeuse.scad
+openscad -o lite_s3_stopfen.stl -D "teil=\"stopfen\"" lite_s3_gehaeuse.scad
+```
+
+Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem Lichtleiter für die Löcher über den LEDs (`lichtleiter_flach`, `lichtleiter_luefter`) und die Kollisionsprüfungen (`pruef_...`). Für die Lichtleiter enthält dieser Ordner keine Druckdateien.
+
+## Bekannte Grenzen
+
+- Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen. Die Höhen des Lüfteranschlusses mit Stecker und des Mikrofonmoduls sind angenommene Werte.
+- Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
+
+## Lizenz
+
+Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
+
+</details>
