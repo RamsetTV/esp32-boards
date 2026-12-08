@@ -21,6 +21,7 @@ V2.1 is a revision of the [IR-RF-Controller](../README.md) with a plug-in ESP32 
 | [`docs/`](docs/) | Supplement to the calculations (in German): [`Durchrechnung_V2.1_Nachtrag.md`](docs/Durchrechnung_V2.1_Nachtrag.md) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration for V2.1 to V2.5 and ready-made firmware images (image files in the `firmware` folder of [V2.5](../V2.5/firmware/README.md)); the firmware compiles but has not been run on this board revision |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -50,5 +51,6 @@ Die V2.1 ist eine Fassung des [IR-RF-Controllers](../README.md#deutsch) mit gest
 | [`docs/`](docs/) | Ergänzung zu den Berechnungen: [`Durchrechnung_V2.1_Nachtrag.md`](docs/Durchrechnung_V2.1_Nachtrag.md) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration für V2.1 bis V2.5 und fertige Firmware-Images (Image-Dateien im Ordner `firmware` der [V2.5](../V2.5/firmware/README.md#deutsch)); die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

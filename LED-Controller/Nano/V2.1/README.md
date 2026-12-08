@@ -21,6 +21,7 @@ Known faults of this revision that are corrected in a later revision concern the
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Nano_V2.1_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.1_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Nano_V2.1_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.1_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision and ready-made firmware images (README in English; image files in the `firmware` folder of [V2.5](../V2.5/firmware/README.md)) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -50,5 +51,6 @@ Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, 
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Nano_V2.1_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.1_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Nano_V2.1_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.1_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung und fertige Firmware-Images (README in englischer Sprache; Image-Dateien im Ordner `firmware` der [V2.5](../V2.5/firmware/README.md#deutsch)) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

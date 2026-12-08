@@ -1,0 +1,226 @@
+# Enclosure for the LED-Controller Lite V2.1
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite V2.1](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall. Until 2026-11-25 the name of the board was "Light". The file names in this folder still use this name.
+
+**Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print.
+
+## Parts
+
+| File | Quantity | Purpose |
+|---|---|---|
+| `light_boden.stl` | 1 | Base. The board lies on its four spacers. |
+| `light_deckel_flach.stl` | 1 (alternative to the other lid) | Flat lid. The inner height is 25 mm above the top side of the board. The lid and the walls have ventilation slots. |
+| `light_deckel_luefter.stl` | 1 (alternative to the other lid) | Lid for a fan. 10 mm higher than the flat lid, with a frame for a fan of 40 × 40 × 10 mm on its inner side. The fan is fastened with four screws through the lid and blows air into the enclosure. |
+| `light_stopfen.stl` | 1 (optional) | Plug. Closes the opening for pin header J11 in the wall when J11 is not used. |
+
+The file names are German: `boden` is the base, `deckel_flach` is the flat lid, `deckel_luefter` is the lid for a fan, and `stopfen` is the plug. The file names carry no board revision.
+
+## Properties of this board revision
+
+- **XT60 connector and DC socket:** the front faces of the XT60 connector and of the DC socket lie 1.6 mm and 1.4 mm beyond the edge of the board. This position is inside the wall of the enclosure. The plugs therefore enter the wall. The openings for these two connectors are larger than the connectors.
+- **Plug:** the plug closes the opening for pin header J11 in the wall when J11 is not used. This opening has the same dimensions in all lids.
+- **Sound opening:** the microphone connectors J8 and J9 of the board are at x = 58.55 mm. The sound opening of the flat lid is above them. The sound opening of the lid for a fan is at x = 59.2 mm, which is 0.65 mm to the right. The holes then keep 0.5 mm clear of the wall of the fan frame. The microphone lies more than 20 mm below the lid, so that this offset does not matter for the sound.
+- **Walls of the base:** the base has walls below all openings of the lid. They end 0.3 mm below the top side of the board and cover the bottom side of the board and the solder joints.
+- **Support ribs:** two ribs reach from the lid down to the XT60 connector, and two ribs reach down to the DC socket. The ribs take up the forces that occur when a plug is inserted or when a cable is pulled. At nominal dimensions the clearance is 0.2 mm above the XT60 connector and 0.15 mm above the DC socket.
+- **Screw posts:** the screw posts of the lid rest on the board. The wall of the lid ends 0.2 mm above the base.
+
+Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123.6 mm in width with the wall tabs. The height is 36.6 mm with the flat lid and 46.6 mm with the lid for a fan.
+
+## Print status
+
+| File | Print status |
+|---|---|
+| `light_boden.stl` | Design |
+| `light_deckel_flach.stl` | Design |
+| `light_deckel_luefter.stl` | Design |
+| `light_stopfen.stl` | Design |
+
+No file in this folder is verified by a print.
+
+## Printing
+
+- The enclosure is designed for ASA.
+- The base is printed flat on the print bed.
+- The lid is printed with its outer top face on the print bed. The STL files of the lids are already in this orientation.
+- The plug is printed with its outer face on the print bed. The STL file is already in this orientation.
+- The base, the lids and the plug are designed for printing without support structures.
+- The parts are designed for a layer height of 0.2 mm. The gap between the wall of the lid and the base is 0.2 mm high. Two auxiliary layers of 0.2 mm above each recess for a screw head allow printing without support structures.
+
+## Assembly
+
+1. The board is placed on the four spacers of the base.
+2. If the plug is used, it is inserted from the inside into the opening of the lid. Its collar rests against the inner side of the wall.
+3. The lid is placed over the board from above.
+4. Four socket head cap screws M3 × 16 (ISO 4762) are screwed from below through the base and the board into the screw posts of the lid. The screw posts are the columns in the lid above the four mounting holes of the board. They have a core hole of 2.7 mm, and the screws cut their own thread. The screw heads lie in the recesses of the base.
+5. The assembled enclosure is fastened to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They have countersinks for countersunk screws with a diameter of 4 mm.
+
+The enclosure is designed for wall mounting with the output terminals pointing downward. In this position the air enters at the bottom and leaves through the slots at the top.
+
+## Operation with the lid mounted
+
+- The slide switch, the push button and the infrared receiver are located in an opening of the upper wall. The lever of the slide switch and the push button protrude about 2 to 4 mm beyond the wall. This value is estimated from a photo of a built board of revision V2.0.
+- The lid has twelve holes for a screwdriver above the screws of the output terminals.
+- The lid has holes above the seven LEDs and a group of small holes above the microphone.
+- One wall has an opening for the cable to pin header J11.
+- The USB socket of the ESP32 module is not accessible when the lid is mounted.
+
+## OpenSCAD source files
+
+`light_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German. The source file also contains the settings for the other board revisions of the Lite. They are not needed for this revision.
+
+Two variables at the top of `light_gehaeuse.scad` select what is generated:
+
+| Variable | Values |
+|---|---|
+| `platine` | board revision. For this revision the default value `"V2.0"` is used. |
+| `teil` | part: `"boden"` (base), `"deckel_flach"` (flat lid), `"deckel_luefter"` (lid for a fan), `"stopfen"` (plug). The default `"alles"` shows an overview of the parts and is not intended for printing. |
+
+Commands for the command line, one for each print file:
+
+```
+openscad -o light_boden.stl -D "teil=\"boden\"" light_gehaeuse.scad
+openscad -o light_deckel_flach.stl -D "teil=\"deckel_flach\"" light_gehaeuse.scad
+openscad -o light_deckel_luefter.stl -D "teil=\"deckel_luefter\"" light_gehaeuse.scad
+openscad -o light_stopfen.stl -D "teil=\"stopfen\"" light_gehaeuse.scad
+```
+
+The lids are generated in the orientation for printing.
+
+The source file contains further parts. This folder contains no print files for them:
+
+- **Light guides** for the holes above the LEDs (`lichtleiter_flach`, `lichtleiter_luefter`). In the current model the stem of the light guide has a diameter of 2.7 mm and the holes in the lid have a diameter of 2.6 mm. The light guides have not been printed.
+- **Draft of a lid with a closed operating side** (`deckel_flach_v2`, `boden_v2`, `schieber`, `knopf`). A printed slider and a printed push button operate the slide switch and the push button of the board. Two dimensions of this draft are assumed and not measured. The draft has not been printed.
+- **Base variant for mounting behind the cover frame of a flush-mounted socket outlet** (`boden_steckdose`). Its dimensions apply to one specific cover frame. The current state has not been printed.
+
+## Known limitations
+
+- No file in this folder is verified by a print.
+- The heights of the components are taken from the datasheets. They were not measured on a board.
+- No test results have been recorded for the lid for a fan with a fan installed.
+
+## Licence
+
+The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
+
+## Overview of the board family
+
+The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the LED-Controller Lite with a link to the folder of each revision.
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# Gehäuse für den LED-Controller Lite V2.1
+
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite V2.1](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in diesem Ordner verwenden noch diesen Namen.
+
+**Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+## Teile
+
+| Datei | Anzahl | Verwendung |
+|---|---|---|
+| `light_boden.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. |
+| `light_deckel_flach.stl` | 1 (alternativ zum anderen Deckel) | Flacher Deckel. Die Innenhöhe beträgt 25 mm über der Oberseite der Platine. Der Deckel und die Wände haben Lüftungsschlitze. |
+| `light_deckel_luefter.stl` | 1 (alternativ zum anderen Deckel) | Deckel für einen Lüfter. 10 mm höher als der flache Deckel, mit einem Rahmen für einen Lüfter von 40 × 40 × 10 mm auf der Innenseite. Der Lüfter wird mit vier Schrauben durch den Deckel befestigt und bläst Luft in das Gehäuse. |
+| `light_stopfen.stl` | 1 (wahlweise) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J11 in der Wand, wenn J11 nicht benutzt wird. |
+
+In den Dateinamen bedeutet `deckel_flach` den flachen Deckel, `deckel_luefter` den Deckel für einen Lüfter und `stopfen` den Blindstopfen. Die Dateinamen tragen keine Fassung der Platine.
+
+## Eigenschaften dieser Fassung der Platine
+
+- **XT60-Anschluss und DC-Buchse:** Die Vorderseiten des XT60-Anschlusses und der DC-Buchse liegen 1,6 mm und 1,4 mm über den Rand der Platine hinaus. Diese Lage ist innerhalb der Wand des Gehäuses. Die Stecker tauchen deshalb in die Wand ein. Die Öffnungen für diese beiden Anschlüsse sind größer als die Anschlüsse.
+- **Blindstopfen:** Der Blindstopfen verschließt die Öffnung für die Stiftleiste J11 in der Wand, wenn J11 nicht benutzt wird. Diese Öffnung hat in allen Deckeln dieselben Maße.
+- **Schallöffnung:** Die Mikrofonanschlüsse J8 und J9 der Platine liegen bei x = 58,55 mm. Die Schallöffnung des flachen Deckels liegt über ihnen. Die Schallöffnung des Deckels für einen Lüfter liegt bei x = 59,2 mm, also 0,65 mm weiter rechts. Die Löcher halten dann 0,5 mm Abstand zur Wand des Lüfterrahmens. Das Mikrofon liegt mehr als 20 mm unter dem Deckel, sodass diese Verschiebung für den Schall keine Rolle spielt.
+- **Mauern des Bodens:** Der Boden hat Mauern unter allen Öffnungen des Deckels. Sie enden 0,3 mm unter der Oberseite der Platine und verdecken die Unterseite der Platine und die Lötstellen.
+- **Stützrippen:** Zwei Rippen reichen vom Deckel bis auf den XT60-Anschluss, zwei Rippen bis auf die DC-Buchse. Die Rippen nehmen die Kräfte auf, die beim Einstecken eines Steckers oder beim Zug an einem Kabel entstehen. Beim Nennmaß beträgt der Abstand 0,2 mm über dem XT60-Anschluss und 0,15 mm über der DC-Buchse.
+- **Schraubdome:** Die Schraubdome des Deckels liegen auf der Platine auf. Die Wand des Deckels endet 0,2 mm über dem Boden.
+
+Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Breite mit den Wandlaschen. Die Höhe beträgt 36,6 mm mit dem flachen Deckel und 46,6 mm mit dem Deckel für einen Lüfter.
+
+## Druckstand
+
+| Datei | Druckstand |
+|---|---|
+| `light_boden.stl` | Entwurf |
+| `light_deckel_flach.stl` | Entwurf |
+| `light_deckel_luefter.stl` | Entwurf |
+| `light_stopfen.stl` | Entwurf |
+
+Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+## Drucken
+
+- Das Gehäuse ist für ASA ausgelegt.
+- Der Boden wird flach auf dem Druckbett gedruckt.
+- Der Deckel wird mit seiner äußeren Deckelfläche auf dem Druckbett gedruckt. Die STL-Dateien der Deckel liegen bereits in dieser Lage.
+- Der Blindstopfen wird mit seiner Außenfläche auf dem Druckbett gedruckt. Die STL-Datei liegt bereits in dieser Lage.
+- Der Boden, die Deckel und der Blindstopfen sind für den Druck ohne Stützstrukturen ausgelegt.
+- Die Teile sind für eine Schichthöhe von 0,2 mm ausgelegt. Der Spalt zwischen der Wand des Deckels und dem Boden ist 0,2 mm hoch. Zwei Hilfsschichten von je 0,2 mm über jeder Senkung für einen Schraubenkopf ermöglichen den Druck ohne Stützstrukturen.
+
+## Zusammenbau
+
+1. Die Platine wird auf die vier Abstandshalter des Bodens gelegt.
+2. Wenn der Blindstopfen verwendet wird, wird er von innen in die Öffnung des Deckels gesteckt. Sein Kragen liegt innen an der Wand an.
+3. Der Deckel wird von oben über die Platine gesetzt.
+4. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) werden von unten durch den Boden und die Platine in die Schraubdome des Deckels gedreht. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
+5. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
+
+Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgelegt. In dieser Lage tritt die Luft unten ein und durch die Schlitze oben aus.
+
+## Bedienung bei montiertem Deckel
+
+- Der Schiebeschalter, der Taster und der Infrarot-Empfänger befinden sich in einer Öffnung der oberen Wand. Der Hebel des Schiebeschalters und der Taster ragen etwa 2 bis 4 mm aus der Wand heraus. Dieser Wert ist aus einem Foto einer gebauten Platine der Fassung V2.0 geschätzt.
+- Der Deckel hat zwölf Löcher für einen Schraubendreher über den Schrauben der Ausgangsklemmen.
+- Der Deckel hat Löcher über den sieben LEDs und eine Gruppe kleiner Löcher über dem Mikrofon.
+- Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
+- Die USB-Buchse des ESP32-Moduls ist bei montiertem Deckel nicht zugänglich.
+
+## OpenSCAD-Quelldateien
+
+`light_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen der Lite. Sie werden für diese Fassung nicht gebraucht.
+
+Zwei Variablen am Anfang von `light_gehaeuse.scad` legen fest, was erzeugt wird:
+
+| Variable | Werte |
+|---|---|
+| `platine` | Fassung der Platine. Für diese Fassung wird der Vorgabewert `"V2.0"` verwendet. |
+| `teil` | Teil: `"boden"`, `"deckel_flach"`, `"deckel_luefter"`, `"stopfen"`. Die Vorgabe `"alles"` zeigt eine Übersicht der Teile und ist nicht für den Druck gedacht. |
+
+Befehle für die Kommandozeile, einer für jede Druckdatei:
+
+```
+openscad -o light_boden.stl -D "teil=\"boden\"" light_gehaeuse.scad
+openscad -o light_deckel_flach.stl -D "teil=\"deckel_flach\"" light_gehaeuse.scad
+openscad -o light_deckel_luefter.stl -D "teil=\"deckel_luefter\"" light_gehaeuse.scad
+openscad -o light_stopfen.stl -D "teil=\"stopfen\"" light_gehaeuse.scad
+```
+
+Die Deckel werden in der Lage für den Druck erzeugt.
+
+Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Druckdateien:
+
+- **Lichtleiter** für die Löcher über den LEDs (`lichtleiter_flach`, `lichtleiter_luefter`). Im jetzigen Modell hat der Schaft des Lichtleiters einen Durchmesser von 2,7 mm, und die Löcher im Deckel haben einen Durchmesser von 2,6 mm. Die Lichtleiter sind nicht gedruckt.
+- **Entwurf eines Deckels mit geschlossener Bedienseite** (`deckel_flach_v2`, `boden_v2`, `schieber`, `knopf`). Ein gedruckter Schieber und ein gedruckter Druckknopf betätigen den Schiebeschalter und den Taster der Platine. Zwei Maße dieses Entwurfs sind angenommen und nicht gemessen. Der Entwurf ist nicht gedruckt.
+- **Boden-Variante für die Montage hinter dem Abdeckrahmen einer Unterputz-Steckdose** (`boden_steckdose`). Ihre Maße gelten für einen bestimmten Abdeckrahmen. Der jetzige Stand ist nicht gedruckt.
+
+## Bekannte Grenzen
+
+- Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen.
+- Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
+
+## Lizenz
+
+Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
+
+## Überblick der Platinenfamilie
+
+Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des LED-Controllers Lite mit einem Verweis auf den Ordner jeder Fassung auf.
+
+</details>

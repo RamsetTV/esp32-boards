@@ -25,6 +25,7 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 |---|---|
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | Copy of the firmware of V2.1 (same pin assignment): ESPHome configuration and ready-made firmware images (image files in the `firmware` folder of [V2.5](../V2.5/firmware/README.md)); the firmware compiles but has not been run on this board revision |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -58,5 +59,6 @@ Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe 
 |---|---|
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | Kopie der Firmware der V2.1 (gleiche Pin-Belegung): ESPHome-Konfiguration und fertige Firmware-Images (Image-Dateien im Ordner `firmware` der [V2.5](../V2.5/firmware/README.md#deutsch)); die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

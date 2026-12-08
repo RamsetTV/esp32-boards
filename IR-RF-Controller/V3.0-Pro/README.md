@@ -146,6 +146,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.0_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.0_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, assembly drawing with all designators ([`Assembly_IR-RF-Controller-Pro_V3.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0_top.pdf)), see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware images; the firmware compiles but has not been run on this board revision |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -300,5 +301,6 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Pro_V3.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.0_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Pro_V3.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.0_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, Bestückungsplan mit allen Bezeichnern ([`Assembly_IR-RF-Controller-Pro_V3.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0_top.pdf)), siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertige Firmware-Images; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

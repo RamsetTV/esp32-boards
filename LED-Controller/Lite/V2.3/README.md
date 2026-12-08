@@ -22,6 +22,7 @@ A known fault of this revision that is corrected in a later revision concerns th
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Lite_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images (README in English) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -52,5 +53,6 @@ Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert i
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Lite_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images (README in englischer Sprache) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>
