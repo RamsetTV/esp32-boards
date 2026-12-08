@@ -6,7 +6,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 
 **Prototypes, work in progress.** Only the Lite has a revision that is verified in hardware (V2.0, partly). All other variants and revisions have the status design and have not been tested in hardware.
 
-The variants with a soldered ESP module are developed further: Nano, Mini, Lite S3 and Max S3. The variants with a plug-in ESP32 DevKit are deprecated: Lite, Max Eco and Max. They are not developed further.
+The variants with a soldered ESP module are developed further: Nano, Mini, Lite S3 and Max S3. The variants with a plug-in ESP32 DevKit are superseded: the Lite by the [Lite S3](Lite-S3/) and the Max by the Max S3 (in development). The Max Eco is discontinued. Their files stay online, but they are not recommended for new builds.
 
 ## Variants that are developed further
 
@@ -14,50 +14,52 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 |---|---|---|
 | [Nano](Nano/) | 1 output, 5 to 24 V, soldered ESP32-C3 module | Revisions V2.1 to V2.5, all with the status design. Schematics, manufacturing data and ready-made firmware images are available. |
 | [Mini](Mini/) | 2 outputs, 5 to 24 V, soldered ESP32-S3 module | Revisions V2.1 to V2.6, all with the status design. Schematics, manufacturing data and ready-made firmware images are available. |
-| Lite S3 | variant of the Lite with a soldered ESP32-S3 module instead of the plug-in DevKit | (coming soon) |
+| [Lite S3](Lite-S3/) | 4 outputs, 12 to 24 V, soldered ESP32-S3 module with onboard USB-C port | Revision V2.7 with the status design. Schematic, manufacturing data, assembly drawing and a ready-made firmware image are available. The files of the 3D-printed enclosure are included. |
 | Max S3 | successor of the Max with a soldered ESP32-S3 module instead of the plug-in DevKit (see "In development") | (coming soon) |
 
-**In development** (not published yet): the next revisions of these variants are being designed for a supply voltage of 12 to 24 V. Mini, Lite S3 and Max S3 get a switching regulator for the 3.3 V supply; the Nano already has one. The Max S3 gets 8 outputs with the supply voltage, no outputs with 5 V and a board size of 100 × 100 mm. LED strips with 5 V then need an external 5 V power supply; the data line and GND come from the board.
+**In development** (not published yet): the next revisions of Nano, Mini and Max S3 are being designed for a supply voltage of 12 to 24 V. Mini and Max S3 get a switching regulator for the 3.3 V supply; Nano and Lite S3 already have one. The Max S3 gets 8 outputs with the supply voltage, no outputs with 5 V and a board size of 100 × 100 mm. LED strips with 5 V then need an external 5 V power supply; the data line and GND come from the board.
 
-| | Nano | Mini |
-|---|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D view"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D view"> |
-| Revision in this table | V2.5 | V2.6 |
-| Status | design | design |
-| Outputs with the supply voltage | 1 | 2 |
-| Additional outputs with 5 V | ❌ | ❌ |
-| Supply voltage | 5–24 V | 5–24 V |
-| LED strip voltage | 5–24 V | 5–24 V |
-| Maximum total current at the input | 5 A | 10 A |
-| Separate 5 V supply for LED strips | ❌ | ❌ |
-| Power supply via USB-C Power Delivery | ❌ | ❌ |
-| Voltage and current measurement | ❌ | ✅ |
-| Temperature sensor | ❌ | ✅ |
-| Fan connector | ❌ | ❌ |
-| Microphone connector | ❌ | ✅ |
-| Infrared receiver | ❌ | ✅ |
-| Push button | ✅ | ✅ |
-| Status LEDs that can be switched off | ❌ | ✅ |
-| ESP module | ESP32-C3, soldered | ESP32-S3, soldered |
-| USB-C port (firmware only, no supply) | onboard | onboard |
-| Copper layers | 2 | 4 |
-| Size in mm | 45.7 × 36.8 | 94 × 61 |
+| | Nano | Mini | Lite S3 |
+|---|:---:|:---:|:---:|
+| Preview | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D view"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D view"> | (no 3D view yet) |
+| Revision in this table | V2.5 | V2.6 | V2.7 |
+| Status | design | design | design |
+| Outputs with the supply voltage | 1 | 2 | 4 |
+| Additional outputs with 5 V | ❌ | ❌ | ❌ |
+| Supply voltage | 5–24 V | 5–24 V | 12–24 V |
+| LED strip voltage | 5–24 V | 5–24 V | 12–24 V |
+| Maximum total current at the input | 5 A | 10 A | 12 A |
+| Separate 5 V supply for LED strips | ❌ | ❌ | ❌ |
+| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ |
+| Voltage and current measurement | ❌ | ✅ | ✅ |
+| Temperature sensor | ❌ | ✅ | ✅ |
+| Fan connector | ❌ | ❌ | ✅ |
+| Microphone connector | ❌ | ✅ | ✅ |
+| Infrared receiver | ❌ | ✅ | ✅ |
+| Push button | ✅ | ✅ | ✅ |
+| Status LEDs that can be switched off | ❌ | ✅ | ✅ |
+| ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
+| USB-C port (firmware only, no supply) | onboard | onboard | onboard |
+| Copper layers | 2 | 4 | 4 |
+| Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 |
 
-Lite S3 and Max S3 are added to this table when their files are published.
+LED strips with 5 V can be used on the Lite S3 only with an external 5 V power supply for the strips. The data line and GND come from the board; the plus terminal of the output carries 12 to 24 V and stays unconnected.
 
-## Variants with a plug-in ESP32 DevKit (deprecated)
+Max S3 is added to this table when its files are published.
+
+## Variants with a plug-in ESP32 DevKit (superseded)
 
 | Variant | Short description | State |
 |---|---|---|
-| [Lite](Lite/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Deprecated. V2.0 is partly verified in hardware and has known faults. V2.1 to V2.5 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
-| Max Eco | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Deprecated. |
-| Max | same as Max Eco, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | Deprecated. |
+| [Lite](Lite/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Superseded by the [Lite S3](Lite-S3/); not recommended for new builds. V2.0 is partly verified in hardware and has known faults. V2.1 to V2.5 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
+| Max Eco | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued. Not recommended for new builds. |
+| Max | same as Max Eco, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | Superseded by the Max S3 (in development); not recommended for new builds. |
 
 | | Lite | Max Eco | Max |
 |---|:---:|:---:|:---:|
 | Preview | <img src="images/LED-Controller-Lite_V2.5_3d.png" width="100" alt="LED-Controller Lite V2.5, 3D view"> | <img src="images/LED-Controller-Max-Eco_V2.5_3d.png" width="100" alt="LED-Controller Max Eco V2.5, 3D view"> | <img src="images/LED-Controller-Max_V2.5_3d.png" width="100" alt="LED-Controller Max V2.5, 3D view"> |
 | Revision in this table | V2.5 | V2.5 (not published) | V2.5 (not published) |
-| Status | design, deprecated (**V2.0: hardware-verified revision (partly)**) | design, deprecated | design, deprecated |
+| Status | design, superseded (**V2.0: hardware-verified revision (partly)**) | design, discontinued | design, superseded |
 | Outputs with the supply voltage | 4 | 4 | 4 |
 | Additional outputs with 5 V | ❌ | ✅ 4 | ✅ 4 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V |
@@ -82,7 +84,7 @@ LED strips with 5 V can be used on the Lite only with an external 5 V power supp
 ## Notes on the tables
 
 - The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures are 3D views of these revisions. Lite, Max Eco and Max are shown without the plug-in ESP32 DevKit. A click on a picture opens the larger view.
-- In these revisions, Nano, Mini, Lite, Max Eco and Max use the same reverse polarity protection and the same fuse holders. Mini, Lite, Max Eco and Max use the same eight-channel level shifter. The Nano has a single-channel level shifter.
+- In these revisions, Nano, Mini, Lite S3, Lite, Max Eco and Max use the same reverse polarity protection and the same fuse holders. Mini, Lite S3, Lite, Max Eco and Max use the same eight-channel level shifter. The Nano has a single-channel level shifter.
 
 ## Licence
 
@@ -101,7 +103,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 
 **Prototypen, Work in Progress.** Nur die Lite hat eine Fassung, die in Hardware geprüft ist (V2.0, teilweise). Alle anderen Varianten und Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
 
-Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, Lite S3 und Max S3. Die Varianten mit gestecktem ESP32 DevKit laufen aus: Lite, Max Eco und Max. Sie werden nicht weiterentwickelt.
+Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, Lite S3 und Max S3. Die Varianten mit gestecktem ESP32 DevKit sind abgelöst: die Lite durch die [Lite S3](Lite-S3/README.md#deutsch) und der Max durch den Max S3 (in Entwicklung). Der Max Eco wird eingestellt. Ihre Dateien bleiben online, werden aber für Neubauten nicht empfohlen.
 
 ## Varianten, die weiterentwickelt werden
 
@@ -109,50 +111,52 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 |---|---|---|
 | [Nano](Nano/README.md#deutsch) | 1 Ausgang, 5 bis 24 V, aufgelötetes ESP32-C3-Modul | Fassungen V2.1 bis V2.5, alle mit dem Status Entwurf. Schaltpläne, Fertigungsdaten und fertige Firmware-Images sind vorhanden. |
 | [Mini](Mini/README.md#deutsch) | 2 Ausgänge, 5 bis 24 V, aufgelötetes ESP32-S3-Modul | Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Schaltpläne, Fertigungsdaten und fertige Firmware-Images sind vorhanden. |
-| Lite S3 | Variante der Lite mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits | (folgt) |
+| [Lite S3](Lite-S3/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul mit Onboard-USB-C-Anschluss | Fassung V2.7 mit dem Status Entwurf. Schaltplan, Fertigungsdaten, Bestückungsplan und ein fertiges Firmware-Image sind vorhanden. Die Dateien des 3D-gedruckten Gehäuses sind enthalten. |
 | Max S3 | Nachfolger des Max mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits (siehe „In Entwicklung“) | (folgt) |
 
-**In Entwicklung** (noch nicht veröffentlicht): Die nächsten Fassungen dieser Varianten werden für eine Versorgungsspannung von 12 bis 24 V ausgelegt. Mini, Lite S3 und Max S3 erhalten einen Schaltregler für die 3,3-V-Versorgung; der Nano hat bereits einen. Der Max S3 erhält 8 Ausgänge mit der Versorgungsspannung, keine Ausgänge mit 5 V und eine Platinengröße von 100 × 100 mm. LED-Streifen mit 5 V brauchen dann ein externes 5-V-Netzteil; Datenleitung und GND kommen von der Platine.
+**In Entwicklung** (noch nicht veröffentlicht): Die nächsten Fassungen von Nano, Mini und Max S3 werden für eine Versorgungsspannung von 12 bis 24 V ausgelegt. Mini und Max S3 erhalten einen Schaltregler für die 3,3-V-Versorgung; Nano und Lite S3 haben bereits einen. Der Max S3 erhält 8 Ausgänge mit der Versorgungsspannung, keine Ausgänge mit 5 V und eine Platinengröße von 100 × 100 mm. LED-Streifen mit 5 V brauchen dann ein externes 5-V-Netzteil; Datenleitung und GND kommen von der Platine.
 
-| | Nano | Mini |
-|---|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D-Ansicht"> |
-| Fassung in dieser Tabelle | V2.5 | V2.6 |
-| Status | Entwurf | Entwurf |
-| Ausgänge mit der Versorgungsspannung | 1 | 2 |
-| Zusätzliche Ausgänge mit 5 V | ❌ | ❌ |
-| Versorgungsspannung | 5–24 V | 5–24 V |
-| Spannung der LED-Streifen | 5–24 V | 5–24 V |
-| Höchster Gesamtstrom am Eingang | 5 A | 10 A |
-| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ |
-| Stromversorgung über USB-C Power Delivery | ❌ | ❌ |
-| Messung von Spannung und Strom | ❌ | ✅ |
-| Temperatursensor | ❌ | ✅ |
-| Lüfteranschluss | ❌ | ❌ |
-| Mikrofonanschluss | ❌ | ✅ |
-| Infrarot-Empfänger | ❌ | ✅ |
-| Taster | ✅ | ✅ |
-| Abschaltbare Status-LEDs | ❌ | ✅ |
-| ESP-Modul | ESP32-C3, gelötet | ESP32-S3, gelötet |
-| USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard |
-| Kupferlagen | 2 | 4 |
-| Größe in mm | 45,7 × 36,8 | 94 × 61 |
+| | Nano | Mini | Lite S3 |
+|---|:---:|:---:|:---:|
+| Vorschau | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D-Ansicht"> | (no 3D view yet) |
+| Fassung in dieser Tabelle | V2.5 | V2.6 | V2.7 |
+| Status | Entwurf | Entwurf | design |
+| Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 |
+| Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ |
+| Versorgungsspannung | 5–24 V | 5–24 V | 12–24 V |
+| Spannung der LED-Streifen | 5–24 V | 5–24 V | 12–24 V |
+| Höchster Gesamtstrom am Eingang | 5 A | 10 A | 12 A |
+| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ❌ |
+| Messung von Spannung und Strom | ❌ | ✅ | ✅ |
+| Temperatursensor | ❌ | ✅ | ✅ |
+| Lüfteranschluss | ❌ | ❌ | ✅ |
+| Mikrofonanschluss | ❌ | ✅ | ✅ |
+| Infrarot-Empfänger | ❌ | ✅ | ✅ |
+| Taster | ✅ | ✅ | ✅ |
+| Abschaltbare Status-LEDs | ❌ | ✅ | ✅ |
+| ESP-Modul | ESP32-C3, gelötet | ESP32-S3, gelötet | ESP32-S3, soldered |
+| USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard |
+| Kupferlagen | 2 | 4 | 4 |
+| Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 |
 
-Lite S3 und Max S3 kommen in diese Tabelle, wenn ihre Dateien veröffentlicht sind.
+LED-Streifen mit 5 V lassen sich an der Lite S3 nur mit einem externen 5-V-Netzteil für die Streifen betreiben. Datenleitung und GND kommen von der Platine; der Plus-Anschluss des Ausgangs führt 12 bis 24 V und bleibt frei.
 
-## Varianten mit gestecktem ESP32 DevKit (auslaufend)
+Der Max S3 kommt in diese Tabelle, wenn seine Dateien veröffentlicht sind.
+
+## Varianten mit gestecktem ESP32 DevKit (abgelöst)
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Lite](Lite/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Auslaufend. V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1 bis V2.5 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung gibt es fertige Firmware-Images. |
-| Max Eco | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Auslaufend. |
-| Max | wie Max Eco, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | Auslaufend. |
+| [Lite](Lite/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Lite S3](Lite-S3/README.md#deutsch); für Neubauten nicht empfohlen. V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1 bis V2.5 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung gibt es fertige Firmware-Images. |
+| Max Eco | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt. Für Neubauten nicht empfohlen. |
+| Max | wie Max Eco, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | Abgelöst durch den Max S3 (in Entwicklung); für Neubauten nicht empfohlen. |
 
 | | Lite | Max Eco | Max |
 |---|:---:|:---:|:---:|
 | Vorschau | <img src="images/LED-Controller-Lite_V2.5_3d.png" width="100" alt="LED-Controller Lite V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max-Eco_V2.5_3d.png" width="100" alt="LED-Controller Max Eco V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max_V2.5_3d.png" width="100" alt="LED-Controller Max V2.5, 3D-Ansicht"> |
 | Fassung in dieser Tabelle | V2.5 | V2.5 (nicht veröffentlicht) | V2.5 (nicht veröffentlicht) |
-| Status | Entwurf, auslaufend (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, auslaufend | Entwurf, auslaufend |
+| Status | Entwurf, abgelöst (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, eingestellt | Entwurf, abgelöst |
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 |
 | Zusätzliche Ausgänge mit 5 V | ❌ | ✅ 4 | ✅ 4 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V |
@@ -177,7 +181,7 @@ LED-Streifen mit 5 V lassen sich an der Lite nur mit einem externen 5-V-Netzteil
 ## Hinweise zu den Tabellen
 
 - Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder sind 3D-Ansichten dieser Fassungen. Lite, Max Eco und Max sind ohne das gesteckte ESP32 DevKit dargestellt. Ein Klick auf ein Bild öffnet die größere Ansicht.
-- In diesen Fassungen verwenden Nano, Mini, Lite, Max Eco und Max denselben Verpolungsschutz und dieselben Sicherungshalter. Mini, Lite, Max Eco und Max verwenden denselben achtkanaligen Pegelwandler. Der Nano hat einen einkanaligen Pegelwandler.
+- In diesen Fassungen verwenden Nano, Mini, Lite S3, Lite, Max Eco und Max denselben Verpolungsschutz und dieselben Sicherungshalter. Mini, Lite S3, Lite, Max Eco und Max verwenden denselben achtkanaligen Pegelwandler. Der Nano hat einen einkanaligen Pegelwandler.
 
 ## Lizenz
 
