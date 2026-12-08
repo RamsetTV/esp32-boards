@@ -12,6 +12,8 @@ Until 2026-11-25 the name of the board was "Light". Older files, the schematics 
 
 **Prototype, work in progress.** Only revision V2.0 is verified in hardware (partly). V2.0 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design and have not been tested in hardware.
 
+**Superseded.** The Lite with a plug-in ESP32 DevKit is replaced by the [Lite S3](../Lite-S3/README.md). The Lite S3 has a soldered ESP32-S3 module with an onboard USB-C port, a switching regulator for the 3.3 V supply, a 12 V supply for the fan and status LEDs that the firmware can dim. The revisions V2.0 to V2.5 stay online, but they are not recommended for new builds.
+
 ## Features
 
 | Feature | | Note |
@@ -38,21 +40,21 @@ Until 2026-11-25 the name of the board was "Light". Older files, the schematics 
 
 Board size: 94 × 94 mm.
 
-A comparison with the other LED controllers (Nano, Mini, Max Eco and Max) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Nano, Mini, Lite S3, Max Eco and Max) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [**V2.0**](V2.0/README.md) | 2026-11-02 | **hardware-verified revision (partly)**, deprecated | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | first revision; see "Known issues of V2.0" |
-| [V2.1](V2.1/README.md) | 2026-11-08 | design, deprecated | schematic, manufacturing data, firmware settings and firmware images | current measurement: separate measuring lines from the INA226 to the measuring resistor; capacitor C34 moved directly to the input of the 5 V converter U10; fuse holders XF-506P instead of XF-505P |
-| [V2.2](V2.2/README.md) | 2026-11-18 | design, deprecated | manufacturing data, firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side |
-| [V2.3](V2.3/README.md) | 2026-11-21 | design, deprecated | schematic, manufacturing data, firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diode D8 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for both inputs; in the manufacturing data in this repository, the XT60 connector and the DC socket are already at the positions of V2.4 |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design, deprecated | manufacturing data, firmware settings and firmware images | XT60 connector and DC socket moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it, already contained in the manufacturing data of V2.3 in this repository) |
-| [V2.5](V2.5/README.md) | 2026-11-26 | design, deprecated | manufacturing data, firmware settings and firmware images | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
-| Lite S3 | 2026-11-28 | design | (coming soon) | variant with a soldered ESP32-S3 module instead of the plug-in DevKit |
+| [**V2.0**](V2.0/README.md) | 2026-11-02 | **hardware-verified revision (partly)**, superseded | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | first revision; see "Known issues of V2.0" |
+| [V2.1](V2.1/README.md) | 2026-11-08 | design, superseded | schematic, manufacturing data, firmware settings and firmware images | current measurement: separate measuring lines from the INA226 to the measuring resistor; capacitor C34 moved directly to the input of the 5 V converter U10; fuse holders XF-506P instead of XF-505P |
+| [V2.2](V2.2/README.md) | 2026-11-18 | design, superseded | manufacturing data, firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side |
+| [V2.3](V2.3/README.md) | 2026-11-21 | design, superseded | schematic, manufacturing data, firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diode D8 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for both inputs; in the manufacturing data in this repository, the XT60 connector and the DC socket are already at the positions of V2.4 |
+| [V2.4](V2.4/README.md) | 2026-11-22 | design, superseded | manufacturing data, firmware settings and firmware images | XT60 connector and DC socket moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it, already contained in the manufacturing data of V2.3 in this repository) |
+| [V2.5](V2.5/README.md) | 2026-11-26 | design, superseded | manufacturing data, firmware settings and firmware images | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
+| [Lite S3 V2.7](../Lite-S3/V2.7/README.md) | 2026-12-08 | design | see the page [Lite S3](../Lite-S3/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit |
 
-The revisions V2.0 to V2.5 with a plug-in ESP32 DevKit are not developed further. Only the variant Lite S3 is developed further.
+The revisions V2.0 to V2.5 with a plug-in ESP32 DevKit are superseded by the [Lite S3](../Lite-S3/README.md). They are not developed further and are not recommended for new builds.
 
 ## Known issues of V2.0
 
@@ -116,6 +118,8 @@ Bis zum 25.11.2026 hieß die Platine „Light“. Ältere Dateien, die Schaltpl�
 
 **Prototyp, Work in Progress.** Nur die Fassung V2.0 ist in Hardware geprüft (teilweise). Die V2.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
 
+**Abgelöst.** Die Lite mit gestecktem ESP32 DevKit wird durch die [Lite S3](../Lite-S3/README.md#deutsch) abgelöst. Die Lite S3 hat ein aufgelötetes ESP32-S3-Modul mit Onboard-USB-C-Anschluss, einen Schaltregler für die 3,3-V-Versorgung, eine 12-V-Versorgung für den Lüfter und Status-LEDs, die die Firmware dimmen kann. Die Fassungen V2.0 bis V2.5 bleiben online, werden aber für Neubauten nicht empfohlen.
+
 ## Funktionen
 
 | Funktion | | Hinweis |
@@ -142,21 +146,21 @@ Bis zum 25.11.2026 hieß die Platine „Light“. Ältere Dateien, die Schaltpl�
 
 Größe der Platine: 94 × 94 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max Eco und Max) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite S3, Max Eco und Max) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [**V2.0**](V2.0/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)**, auslaufend | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung; siehe „Bekannte Fehler der V2.0“ |
-| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, auslaufend | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Strommessung: eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt an den Eingang des 5-V-Wandlers U10 versetzt; Sicherungshalter XF-506P statt XF-505P |
-| [V2.2](V2.2/README.md#deutsch) | 18.11.2026 | Entwurf, auslaufend | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet |
-| [V2.3](V2.3/README.md#deutsch) | 21.11.2026 | Entwurf, auslaufend | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Diode D8 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für beide Eingänge aufgedruckt; in den Fertigungsdaten in diesem Repository liegen XT60-Anschluss und DC-Buchse bereits an den Stellen der V2.4 |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, auslaufend | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter, bereits in den Fertigungsdaten der V2.3 in diesem Repository enthalten) |
-| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, auslaufend | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
-| Lite S3 | 28.11.2026 | Entwurf | (folgt) | Variante mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
+| [**V2.0**](V2.0/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)**, abgelöst | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung; siehe „Bekannte Fehler der V2.0“ |
+| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Strommessung: eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt an den Eingang des 5-V-Wandlers U10 versetzt; Sicherungshalter XF-506P statt XF-505P |
+| [V2.2](V2.2/README.md#deutsch) | 18.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet |
+| [V2.3](V2.3/README.md#deutsch) | 21.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Diode D8 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für beide Eingänge aufgedruckt; in den Fertigungsdaten in diesem Repository liegen XT60-Anschluss und DC-Buchse bereits an den Stellen der V2.4 |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter, bereits in den Fertigungsdaten der V2.3 in diesem Repository enthalten) |
+| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
+| [Lite S3 V2.7](../Lite-S3/V2.7/README.md#deutsch) | 08.12.2026 | Entwurf | siehe die Seite [Lite S3](../Lite-S3/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
 
-Die Fassungen V2.0 bis V2.5 mit gestecktem ESP32 DevKit werden nicht weiterentwickelt. Weiterentwickelt wird nur die Variante Lite S3.
+Die Fassungen V2.0 bis V2.5 mit gestecktem ESP32 DevKit werden durch die [Lite S3](../Lite-S3/README.md#deutsch) abgelöst. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen.
 
 ## Bekannte Fehler der V2.0
 
