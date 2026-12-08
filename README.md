@@ -9,7 +9,7 @@
 | Board | Purpose | State |
 |---|---|---|
 | [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro V3.0 additionally has LAN and PoE. Firmware: ESPHome | V1.1 is partly verified in hardware and has known faults. Newer revisions contain the corrections and have the status design. The newest revisions are V2.6 and the variant Pro V3.0. |
-| [LED-Controller](LED-Controller/) | Controllers for addressable LED strips. Nano, Mini, Lite S3 and Max S3 with a soldered ESP module are developed further. Lite, Max Eco and Max with a plug-in ESP32 DevKit are deprecated. Firmware: WLED | [Nano](LED-Controller/Nano/), [Mini](LED-Controller/Mini/) and [Lite](LED-Controller/Lite/) are published, each with ready-made firmware images. Lite V2.0 is partly verified in hardware and has known faults. All other revisions have the status design. Lite S3 and Max S3: (coming soon) |
+| [LED-Controller](LED-Controller/) | Controllers for addressable LED strips. Nano, Mini, Lite S3 and Max S3 with a soldered ESP module are developed further. Lite and Max with a plug-in ESP32 DevKit are superseded (successors: Lite S3 and Max S3), Max Eco is discontinued. Firmware: WLED | [Nano](LED-Controller/Nano/), [Mini](LED-Controller/Mini/), [Lite](LED-Controller/Lite/) and [Lite S3](LED-Controller/Lite-S3/) are published, each with ready-made firmware images. Lite V2.0 is partly verified in hardware and has known faults. All other revisions have the status design. Max S3: (coming soon) |
 
 Further boards are in preparation.
 
@@ -23,7 +23,7 @@ Further boards are in preparation.
 
 ## Support
 
-This project is privately funded. For budget reasons, the current revisions have not been manufactured yet. Donations are used to manufacture and test the prototypes and to continue their development. Any support is voluntary and greatly appreciated.
+This project is privately funded. The current revisions have the status design (explained above). Donations are used to manufacture and test the prototypes and to continue their development. Any support is voluntary and greatly appreciated.
 
 - Ko-fi: <https://ko-fi.com/ramset>
 - PayPal: <https://www.paypal.com/paypalme/Ramset2020>
@@ -54,7 +54,7 @@ Author: RamsetTV · Schematics and boards created with EasyEDA Pro
 | Platine | Zweck | Stand |
 |---|---|---|
 | [IR-RF-Controller](IR-RF-Controller/README.md#deutsch) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro V3.0 hat zusätzlich LAN und PoE. Firmware: ESPHome | V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und haben den Status Entwurf. Die neuesten Fassungen sind die V2.6 und die Variante Pro V3.0. |
-| [LED-Controller](LED-Controller/README.md#deutsch) | Controller für adressierbare LED-Streifen. Weiterentwickelt werden Nano, Mini, Lite S3 und Max S3 mit aufgelötetem ESP-Modul. Lite, Max Eco und Max mit gestecktem ESP32 DevKit laufen aus. Firmware: WLED | [Nano](LED-Controller/Nano/README.md#deutsch), [Mini](LED-Controller/Mini/README.md#deutsch) und [Lite](LED-Controller/Lite/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Lite V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Lite S3 und Max S3: (folgt) |
+| [LED-Controller](LED-Controller/README.md#deutsch) | Controller für adressierbare LED-Streifen. Weiterentwickelt werden Nano, Mini, Lite S3 und Max S3 mit aufgelötetem ESP-Modul. Lite und Max mit gestecktem ESP32 DevKit sind abgelöst (Nachfolger: Lite S3 und Max S3), Max Eco wird eingestellt. Firmware: WLED | [Nano](LED-Controller/Nano/README.md#deutsch), [Mini](LED-Controller/Mini/README.md#deutsch), [Lite](LED-Controller/Lite/README.md#deutsch) und [Lite S3](LED-Controller/Lite-S3/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Lite V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Max S3: (folgt) |
 
 Weitere Platinen sind in Vorbereitung.
 
@@ -68,7 +68,7 @@ Weitere Platinen sind in Vorbereitung.
 
 ## Unterstützen
 
-Dieses Projekt wird privat finanziert. Aus Kostengründen wurden die aktuellen Fassungen noch nicht gefertigt. Spenden werden für die Fertigung und den Test der Prototypen und für die Weiterentwicklung verwendet. Jede Unterstützung ist freiwillig und sehr willkommen.
+Dieses Projekt wird privat finanziert. Die aktuellen Fassungen haben den Status Entwurf (oben erklärt). Spenden werden für die Fertigung und den Test der Prototypen und für die Weiterentwicklung verwendet. Jede Unterstützung ist freiwillig und sehr willkommen.
 
 - Ko-fi: <https://ko-fi.com/ramset>
 - PayPal: <https://www.paypal.com/paypalme/Ramset2020>
