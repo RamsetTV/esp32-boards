@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: hardware-verified revision (partly), deprecated.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite: [Known issues of V2.0](../README.md#known-issues-of-v20), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite with a plug-in ESP32 DevKit are not developed further.
+**Status: hardware-verified revision (partly), superseded.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite: [Known issues of V2.0](../README.md#known-issues-of-v20), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite S3](../../Lite-S3/README.md).
 
 V2.0 is the first revision of the [LED-Controller Lite](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-02.
 
@@ -24,7 +24,7 @@ V2.0 is the first revision of the [LED-Controller Lite](../README.md) with a plu
 
 # LED-Controller Lite V2.0
 
-**Status: in Hardware geprüfte Fassung (teilweise), auslaufend.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch), [Was auf der V2.0 getestet ist](../README.md#deutsch). Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt.
+**Status: in Hardware geprüfte Fassung (teilweise), abgelöst.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch), [Was auf der V2.0 getestet ist](../README.md#deutsch). Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite S3](../../Lite-S3/README.md#deutsch).
 
 Die V2.0 ist die erste Fassung des [LED-Controllers Lite](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 02.11.2026.
 
