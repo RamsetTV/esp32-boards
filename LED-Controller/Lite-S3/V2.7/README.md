@@ -1,0 +1,168 @@
+# LED-Controller Lite S3 V2.7
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<img src="manufacturing/Assembly_LED-Controller-Lite-S3_V2.7_top.png" alt="Assembly drawing of the LED-Controller Lite S3, revision V2.7, top side" width="640">
+
+*Assembly drawing of the design, top side. All parts are on the top side.*
+
+V2.7 is the first published revision of the [LED-Controller Lite S3](../README.md). It is based on the [Lite V2.5](../../Lite/V2.5/README.md) and has a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). Date of the revision: 2026-12-08.
+
+## Changes from the Lite V2.5
+
+- ESP32-S3 module soldered onto the board instead of the plug-in ESP32 DevKitC. The onboard USB-C port J3 connects to the USB interface of the module and is used for the firmware.
+- Switching regulator LMR51610 (U21) with a 3.3 µH inductor for the 3.3 V supply instead of a linear regulator. It is the same circuit as on the [IR-RF-Controller V2.6](../../../IR-RF-Controller/V2.6/README.md).
+- Own 12 V supply for the fan (LMR51606, U20). The firmware can switch it off through GPIO 46. Without firmware it is on.
+- Status LEDs with a common switching transistor that the firmware can dim through GPIO 16. Without firmware the status LEDs are off. The slide switch SW1 switches them off in any case. The two reverse polarity indicators LED1 and LED2 are not dimmed.
+- Measurement of the input voltage by the ESP32-S3 (GPIO 1, voltage divider R88, R8, R9), in addition to the INA226.
+- Filter (100 Ω and 22 µF) in the 3.3 V line of the microphone connector J9.
+- The DC socket J2 has its own fuse F2.
+- Four copper layers, 94 × 94 mm.
+
+## Technical data
+
+| Item | Value |
+|---|---|
+| ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB PSRAM), soldered; onboard USB-C port J3 for the firmware |
+| PCB | 4 copper layers, 93.98 × 93.98 mm, all parts on the top side |
+| Power supply | 12 to 24 V at the XT60 connector J1 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A; the printed fuse values are 15 A for J1 and 5 A for J2 |
+| Outputs | four outputs for LED strips at the screw terminals J12 to J15 (+, data, −); each output has a fuse F3 to F6 (printed: 7.5 A); printed on the board: maximum 5 A per output and 12 A in total |
+| Level shifter | SN74HCT245 (U13) with 330 Ω series resistors in the data lines |
+| 5 V supply | LMR36520 (U10), 5 V for the control electronics; the control electronics can also be supplied through USB (diode D4) |
+| Current measurement | INA226 (U5) with a 1 mΩ measuring resistor (RS1); separate measuring lines to the resistor |
+| Fan | connector J10 (4 pins, 12 V, PWM, tacho); jumper JP3 selects a 4-pin or a 3-pin fan |
+| Sensors | temperature sensor DS18B20U (U17), infrared receiver TSOP4838 (U16), connectors for an INMP441 microphone module (J8, J9) and a PIR sensor (J11) |
+
+## Connectors and controls
+
+| Designator | Type | Function |
+|---|---|---|
+| J1 | XT60 connector | Power supply 12 to 24 V |
+| J2 | DC socket | Power supply 12 to 24 V (alternative to J1) |
+| J3 | USB-C | Firmware; supplies the control electronics only |
+| J8, J9 | socket strips, 3 pins each | INMP441 microphone module |
+| J10 | connector, 4 pins | Fan, 12 V |
+| J11 | pin header, 6 pins | Expansion: 3.3 V, GND, SDA, SCL, IO15, 5 V (printed for a PIR sensor: 5 V, IO15, GND) |
+| J12 to J15 | screw terminals, 3 pins | LED outputs 1 to 4 |
+| JP3 | pin header, 3 pins, with jumper | Fan type (printed 4PIN and 3PIN). The jumper is set before the lid is mounted (printed: "Set JP3 before lid"). |
+| SW1 | slide switch | Status LEDs on or off |
+| SW2 | push button | BOOT button, also the button for WLED |
+| SW3 | push button | RESET |
+| F1, F2 | fuse holders | Input fuses (J1 and J2) |
+| F3 to F6 | fuse holders | Output fuses 1 to 4 |
+
+Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_LED-Controller-Lite-S3_V2.7_top.pdf) shows all designators.
+
+## GPIO assignment
+
+The assignment of the pins is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
+
+## Circuit
+
+The schematic is available as a PDF: [sheets (A4)](schematic/LED-Controller-Lite-S3_V2.7_schematic_sheets_A4.pdf) and [overview of all parts (A3)](schematic/LED-Controller-Lite-S3_V2.7_schematic_overview_A3.pdf). The netlist of the schematic was compared with the netlist of the board.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the dimming of the status LEDs, the switching of the fan supply and the entry into the download mode.
+- At the USB-C socket J3, the solder mask bridges between the pads are 0.12 mm wide in the Gerber archive. The automatic check of JLCPCB (JLCDFM) marks these bridges.
+- At the pad of the converter U10 (pin 9), a via lies inside the pad. This is intended for the thermal connection.
+- The Coilcraft inductor L2 (XAL5050-103MEC) and the ESP32-S3 module each have a single source.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as PDF (A4 sheets and A3 overview) |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, assembly drawing, see the [README](manufacturing/README.md) |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and a ready-made firmware image (README in English) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite S3 V2.7
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<img src="manufacturing/Assembly_LED-Controller-Lite-S3_V2.7_top.png" alt="Bestückungsplan des LED-Controllers Lite S3, Fassung V2.7, Oberseite" width="640">
+
+*Bestückungsplan des Entwurfs, Oberseite. Alle Bauteile liegen auf der Oberseite.*
+
+Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite S3](../README.md#deutsch). Sie baut auf der [Lite V2.5](../../Lite/V2.5/README.md#deutsch) auf und hat ein aufgelötetes ESP32-S3-Modul (ESP32-S3-WROOM-1-N8R2). Datum der Fassung: 08.12.2026.
+
+## Änderungen gegenüber der Lite V2.5
+
+- ESP32-S3-Modul auf die Platine gelötet anstelle des gesteckten ESP32 DevKitC. Der Onboard-USB-C-Anschluss J3 ist mit der USB-Schnittstelle des Moduls verbunden und dient für die Firmware.
+- Schaltregler LMR51610 (U21) mit einer 3,3-µH-Spule für die 3,3-V-Versorgung anstelle eines Linearreglers. Es ist dieselbe Schaltung wie beim [IR-RF-Controller V2.6](../../../IR-RF-Controller/V2.6/README.md#deutsch).
+- Eigene 12-V-Versorgung für den Lüfter (LMR51606, U20). Die Firmware kann sie über GPIO 46 abschalten. Ohne Firmware ist sie an.
+- Status-LEDs mit einem gemeinsamen Schalttransistor, den die Firmware über GPIO 16 dimmen kann. Ohne Firmware sind die Status-LEDs aus. Der Schiebeschalter SW1 schaltet sie in jedem Fall aus. Die beiden Verpolungsanzeigen LED1 und LED2 werden nicht gedimmt.
+- Messung der Eingangsspannung durch den ESP32-S3 (GPIO 1, Spannungsteiler R88, R8, R9), zusätzlich zum INA226.
+- Filter (100 Ω und 22 µF) in der 3,3-V-Leitung des Mikrofonanschlusses J9.
+- Die DC-Buchse J2 hat eine eigene Sicherung F2.
+- Vier Kupferlagen, 94 × 94 mm.
+
+## Technische Daten
+
+| Punkt | Wert |
+|---|---|
+| ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB PSRAM), aufgelötet; Onboard-USB-C-Anschluss J3 für die Firmware |
+| Platine | 4 Kupferlagen, 93,98 × 93,98 mm, alle Bauteile auf der Oberseite |
+| Stromversorgung | 12 bis 24 V am XT60-Anschluss J1 oder an der DC-Buchse J2; Verpolungsschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A; die aufgedruckten Sicherungswerte sind 15 A für J1 und 5 A für J2 |
+| Ausgänge | vier Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J15 (+, Daten, −); jeder Ausgang hat eine Sicherung F3 bis F6 (aufgedruckt: 7,5 A); auf der Platine aufgedruckt: höchstens 5 A je Ausgang und 12 A insgesamt |
+| Pegelwandler | SN74HCT245 (U13) mit 330-Ω-Vorwiderständen in den Datenleitungen |
+| 5-V-Versorgung | LMR36520 (U10), 5 V für die Steuerelektronik; die Steuerelektronik kann auch über USB versorgt werden (Diode D4) |
+| Strommessung | INA226 (U5) mit einem 1-mΩ-Messwiderstand (RS1); eigene Messleitungen zum Widerstand |
+| Lüfter | Anschluss J10 (4 Pin, 12 V, PWM, Tacho); der Jumper JP3 wählt einen 4-poligen oder einen 3-poligen Lüfter |
+| Sensoren | Temperatursensor DS18B20U (U17), Infrarot-Empfänger TSOP4838 (U16), Anschlüsse für ein INMP441-Mikrofonmodul (J8, J9) und einen PIR-Sensor (J11) |
+
+## Anschlüsse und Bedienelemente
+
+| Bezeichner | Typ | Funktion |
+|---|---|---|
+| J1 | XT60-Anschluss | Stromversorgung 12 bis 24 V |
+| J2 | DC-Buchse | Stromversorgung 12 bis 24 V (alternativ zu J1) |
+| J3 | USB-C | Firmware; versorgt nur die Steuerelektronik |
+| J8, J9 | Buchsenleisten, je 3 Pin | INMP441-Mikrofonmodul |
+| J10 | Steckverbinder, 4 Pin | Lüfter, 12 V |
+| J11 | Stiftleiste, 6 Pin | Erweiterung: 3,3 V, GND, SDA, SCL, IO15, 5 V (aufgedruckt für einen PIR-Sensor: 5 V, IO15, GND) |
+| J12 bis J15 | Schraubklemmen, 3 Pin | LED-Ausgänge 1 bis 4 |
+| JP3 | Stiftleiste, 3 Pin, mit Jumper | Lüftertyp (aufgedruckt 4PIN und 3PIN). Der Jumper wird vor dem Aufsetzen des Deckels gesetzt (aufgedruckt: „Set JP3 before lid“). |
+| SW1 | Schiebeschalter | Status-LEDs ein oder aus |
+| SW2 | Taster | BOOT-Taster, auch der Taster für WLED |
+| SW3 | Taster | RESET |
+| F1, F2 | Sicherungshalter | Eingangssicherungen (J1 und J2) |
+| F3 bis F6 | Sicherungshalter | Ausgangssicherungen 1 bis 4 |
+
+Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_LED-Controller-Lite-S3_V2.7_top.pdf) zeigt alle Bezeichner.
+
+## GPIO-Belegung
+
+Die Belegung der Pins ist auf der Platine gedruckt und in der [README der Firmware](firmware/README.md#deutsch) aufgelistet.
+
+## Schaltung
+
+Der Schaltplan liegt als PDF vor: [Blätter (A4)](schematic/LED-Controller-Lite-S3_V2.7_schematic_sheets_A4.pdf) und [Übersicht aller Bauteile (A3)](schematic/LED-Controller-Lite-S3_V2.7_schematic_overview_A3.pdf). Die Netzliste des Schaltplans wurde mit der Netzliste der Platine verglichen.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, das Dimmen der Status-LEDs, das Schalten der Lüfterversorgung und den Übergang in den Download-Modus.
+- An der USB-C-Buchse J3 sind die Lötstopplack-Stege zwischen den Pads im Gerber-Archiv 0,12 mm breit. Die automatische Prüfung von JLCPCB (JLCDFM) markiert diese Stege.
+- Am Pad des Wandlers U10 (Pin 9) liegt ein Via im Pad. Das ist für die thermische Anbindung vorgesehen.
+- Die Coilcraft-Spule L2 (XAL5050-103MEC) und das ESP32-S3-Modul haben jeweils nur eine Bezugsquelle.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als PDF (A4-Blätter und A3-Übersicht) |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, Bestückungsplan, siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und ein fertiges Firmware-Image (README in englischer Sprache) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
