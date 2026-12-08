@@ -1,0 +1,112 @@
+# LED-Controller Lite S3
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+The LED-Controller Lite S3 controls up to four addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1-N8R2) is soldered onto the board, and the firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature. It is the successor of the [LED-Controller Lite](../Lite/README.md) with a plug-in ESP32 DevKit.
+
+**Prototype, work in progress.** The Lite S3 has not been tested in hardware. Revision V2.7 has the status design.
+
+## Features
+
+| Feature | | Note |
+|---|:---:|---|
+| Wi-Fi | ✅ | 2.4 GHz, provided by the soldered ESP32-S3 module |
+| Outputs for addressable LED strips | ✅ | 4 outputs, each with its own Mini blade fuse; data lines with level shifter |
+| Voltage, current and power measurement | ✅ | INA226 at the input; the input voltage is also measured by the ESP32-S3 |
+| Temperature sensor | ✅ | on the board |
+| Fan connector | ✅ | own 12 V supply, PWM speed control and tacho signal; the supply can be switched off by the firmware |
+| Microphone connector | ✅ | for an I2S microphone module (INMP441), for audio-reactive effects |
+| Motion sensor connector | ✅ | PIR sensor at pin header J11 |
+| Infrared receiver | ✅ | for a remote control |
+| Push buttons | ✅ | BOOT button, also used as the button for WLED, and RESET button |
+| Expansion header | ✅ | J11: I2C, one GPIO, 3.3 V and 5 V |
+| Status LEDs that can be dimmed and switched off | ✅ | brightness set by the firmware, slide switch SW1 switches them off |
+| Power supply 12–24 V | ✅ | XT60 connector and DC socket, both with reverse polarity protection |
+| Onboard USB-C port | ✅ | for the firmware; it supplies only the control electronics and not the LED strips |
+| Bluetooth | ❌ | WLED does not use it |
+| LAN / PoE | ❌ | |
+| Thread | ❌ | |
+| Radio 433 / 868 MHz | ❌ | |
+| DMX512 | ❌ | |
+| Infrared transmitter | ❌ | |
+| Relay output | ❌ | |
+| Power supply via USB-C Power Delivery | ❌ | |
+
+Board size: 94 × 94 mm, four copper layers.
+
+A comparison with the other LED controllers (Nano, Mini, Lite, Max Eco and Max) is on the page [LED-Controller](../README.md).
+
+## Revisions
+
+| Revision | Date | Status | Available here | Changes |
+|---|---|---|---|---|
+| [V2.7](V2.7/README.md) | 2026-12-08 | design | schematic, manufacturing data, assembly drawing, firmware settings and firmware image, enclosure | first published revision of the Lite S3 |
+
+## Notes on the files
+
+- The manufacturing data are exports of the design. They have not been verified by a production run. The folder `manufacturing` of the revision states this in a README.
+- The documents are in English. The collapsible German block at the end of each page contains the German text.
+
+## Licence
+
+The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../../README.md)). The `firmware` folder is derived from WLED and is licensed under the EUPL 1.2.
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite S3
+
+Der LED-Controller Lite S3 steuert bis zu vier adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V. Die Firmware ist WLED. Das ESP32-S3-Modul (ESP32-S3-WROOM-1-N8R2) ist auf die Platine gelötet, und die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur. Sie ist der Nachfolger des [LED-Controllers Lite](../Lite/README.md#deutsch) mit gestecktem ESP32 DevKit.
+
+**Prototyp, Work in Progress.** Die Lite S3 ist nicht in Hardware getestet. Die Fassung V2.7 hat den Status Entwurf.
+
+## Funktionen
+
+| Funktion | | Hinweis |
+|---|:---:|---|
+| WLAN | ✅ | 2,4 GHz, über das aufgelötete ESP32-S3-Modul |
+| Ausgänge für adressierbare LED-Streifen | ✅ | 4 Ausgänge, jeder mit eigener Mini-Flachsicherung; Datenleitungen mit Pegelwandler |
+| Messung von Spannung, Strom und Leistung | ✅ | INA226 am Eingang; die Eingangsspannung misst zusätzlich der ESP32-S3 |
+| Temperatursensor | ✅ | auf der Platine |
+| Lüfteranschluss | ✅ | eigene 12-V-Versorgung, PWM-Drehzahlregelung und Tachosignal; die Versorgung lässt sich per Firmware abschalten |
+| Mikrofonanschluss | ✅ | für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte |
+| Anschluss für Bewegungsmelder | ✅ | PIR-Sensor an der Stiftleiste J11 |
+| Infrarot-Empfänger | ✅ | für eine Fernbedienung |
+| Taster | ✅ | BOOT-Taster, auch als Taster für WLED verwendet, und RESET-Taster |
+| Erweiterungsanschluss | ✅ | J11: I2C, ein GPIO, 3,3 V und 5 V |
+| Status-LEDs dimmbar und abschaltbar | ✅ | Helligkeit per Firmware, der Schiebeschalter SW1 schaltet sie ab |
+| Stromversorgung 12–24 V | ✅ | XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz |
+| Onboard-USB-C-Anschluss | ✅ | für die Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen |
+| Bluetooth | ❌ | WLED nutzt es nicht |
+| LAN / PoE | ❌ | |
+| Thread | ❌ | |
+| Funk 433 / 868 MHz | ❌ | |
+| DMX512 | ❌ | |
+| Infrarot-Sender | ❌ | |
+| Relaisausgang | ❌ | |
+| Stromversorgung über USB-C Power Delivery | ❌ | |
+
+Größe der Platine: 94 × 94 mm, vier Kupferlagen.
+
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max Eco und Max) steht auf der Seite [LED-Controller](../README.md#deutsch).
+
+## Fassungen
+
+| Fassung | Datum | Status | Hier vorhanden | Änderungen |
+|---|---|---|---|---|
+| [V2.7](V2.7/README.md#deutsch) | 08.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Bestückungsplan, Firmware-Einstellungen und Firmware-Image, Gehäuse | erste veröffentlichte Fassung der Lite S3 |
+
+## Hinweise zu den Dateien
+
+- Die Fertigungsdaten sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Der Ordner `manufacturing` der Fassung weist in einer README darauf hin.
+- Die Dokumente sind in englischer Sprache. Der aufklappbare deutsche Block am Ende jeder Seite enthält den deutschen Text.
+
+## Lizenz
+
+Die Dateien der Platine stehen unter CC BY-NC-SA 4.0 (siehe [Hauptseite](../../README.md#deutsch)). Der Ordner `firmware` ist von WLED abgeleitet und steht unter der EUPL 1.2.
+
+</details>
