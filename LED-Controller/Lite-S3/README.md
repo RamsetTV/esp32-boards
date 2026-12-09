@@ -32,7 +32,7 @@ The LED-Controller Lite S3 controls up to four addressable LED strips with a sup
 | Relay output | ❌ | |
 | Power supply via USB-C Power Delivery | ❌ | |
 
-Board size: 94 × 94 mm, four copper layers.
+Board size: 94 × 94 mm.
 
 A comparison with the other LED controllers (Nano, Mini, Lite, Max Eco and Max) is on the page [LED-Controller](../README.md).
 
@@ -90,7 +90,7 @@ Der LED-Controller Lite S3 steuert bis zu vier adressierbare LED-Streifen mit ei
 | Relaisausgang | ❌ | |
 | Stromversorgung über USB-C Power Delivery | ❌ | |
 
-Größe der Platine: 94 × 94 mm, vier Kupferlagen.
+Größe der Platine: 94 × 94 mm.
 
 Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max Eco und Max) steht auf der Seite [LED-Controller](../README.md#deutsch).
 

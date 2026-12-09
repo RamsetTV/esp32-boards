@@ -19,7 +19,6 @@ V2.7 is the first published revision of the [LED-Controller Lite S3](../README.m
 - Measurement of the input voltage by the ESP32-S3 (GPIO 1, voltage divider R88, R8, R9), in addition to the INA226.
 - Filter (100 Ω and 22 µF) in the 3.3 V line of the microphone connector J9.
 - The DC socket J2 has its own fuse F2.
-- Four copper layers, 94 × 94 mm.
 
 ## Technical data
 
@@ -105,7 +104,6 @@ Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite S3](..
 - Messung der Eingangsspannung durch den ESP32-S3 (GPIO 1, Spannungsteiler R88, R8, R9), zusätzlich zum INA226.
 - Filter (100 Ω und 22 µF) in der 3,3-V-Leitung des Mikrofonanschlusses J9.
 - Die DC-Buchse J2 hat eine eigene Sicherung F2.
-- Vier Kupferlagen, 94 × 94 mm.
 
 ## Technische Daten
 

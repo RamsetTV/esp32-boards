@@ -22,7 +22,6 @@ Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../README.md)
 | BOOT button | on the DevKit | on the board |
 | Expansion header J4 | 3.3 V through a fuse (200 mA hold current), TX, input IO36 through JP1 | 3.3 V through a fuse (200 mA hold current), TX and RX (UART0) |
 | Measurement of the 5 V supply | through jumper JP1 | not available |
-| Copper layers | 2 | 4 |
 
 ## Technical data
 
@@ -177,7 +176,6 @@ Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../README.m
 | Taster BOOT | am DevKit | auf der Platine |
 | Erweiterungsanschluss J4 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX, Eingang IO36 über JP1 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX und RX (UART0) |
 | Messung der 5-V-Versorgung | über Jumper JP1 | nicht vorhanden |
-| Kupferlagen | 2 | 4 |
 
 ## Technische Daten
 

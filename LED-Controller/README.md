@@ -40,7 +40,6 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | Status LEDs that can be switched off | ❌ | ✅ | ✅ |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | USB-C port (firmware only, no supply) | onboard | onboard | onboard |
-| Copper layers | 2 | 4 | 4 |
 | Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 |
 
 LED strips with 5 V can be used on the Lite S3 only with an external 5 V power supply for the strips. The data line and GND come from the board; the plus terminal of the output carries 12 to 24 V and stays unconnected.
@@ -76,7 +75,6 @@ Max S3 is added to this table when its files are published.
 | Status LEDs that can be switched off | ✅ | ✅ | ✅ |
 | ESP module | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in |
 | USB-C port (firmware only, no supply) | on DevKit | on DevKit | on DevKit |
-| Copper layers | 4 | 4 | 4 |
 | Size in mm | 94 × 94 | 139.7 × 94 | 139.7 × 94 |
 
 LED strips with 5 V can be used on the Lite only with an external 5 V power supply for the strips. The data line and GND come from the board; the plus terminal of the output carries 12 to 24 V and stays unconnected.
@@ -137,7 +135,6 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | Abschaltbare Status-LEDs | ❌ | ✅ | ✅ |
 | ESP-Modul | ESP32-C3, gelötet | ESP32-S3, gelötet | ESP32-S3, soldered |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard |
-| Kupferlagen | 2 | 4 | 4 |
 | Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 |
 
 LED-Streifen mit 5 V lassen sich an der Lite S3 nur mit einem externen 5-V-Netzteil für die Streifen betreiben. Datenleitung und GND kommen von der Platine; der Plus-Anschluss des Ausgangs führt 12 bis 24 V und bleibt frei.
@@ -173,7 +170,6 @@ Der Max S3 kommt in diese Tabelle, wenn seine Dateien veröffentlicht sind.
 | Abschaltbare Status-LEDs | ✅ | ✅ | ✅ |
 | ESP-Modul | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | am DevKit | am DevKit | am DevKit |
-| Kupferlagen | 4 | 4 | 4 |
 | Größe in mm | 94 × 94 | 139,7 × 94 | 139,7 × 94 |
 
 LED-Streifen mit 5 V lassen sich an der Lite nur mit einem externen 5-V-Netzteil für die Streifen betreiben. Datenleitung und GND kommen von der Platine; der Plus-Anschluss des Ausgangs führt 12 bis 24 V und bleibt frei.

@@ -18,7 +18,6 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 | Feature | V1.1 to V2.5 | V2.6 | V3 Pro |
 |---|:---:|:---:|:---:|
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
-| Copper layers of the PCB | 2 | 2 | 4 |
 | Wi-Fi (2.4 GHz, through the ESP32 module) | ✅ | ✅ | ✅ |
 | Bluetooth (through the ESP32 module; ESPHome can use it as a Bluetooth proxy) | ✅ | ✅ | ✅ |
 | Radio 433 MHz (CC1101 module with its own antenna connector) | ✅ | ✅ | ✅ |
@@ -113,7 +112,6 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 | Funktion | V1.1 bis V2.5 | V2.6 | V3 Pro |
 |---|:---:|:---:|:---:|
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
-| Kupferlagen der Leiterplatte | 2 | 2 | 4 |
 | WLAN (2,4 GHz, über das ESP32-Modul) | ✅ | ✅ | ✅ |
 | Bluetooth (über das ESP32-Modul; ESPHome kann es als Bluetooth-Proxy nutzen) | ✅ | ✅ | ✅ |
 | Funk 433 MHz (CC1101-Modul mit eigenem Antennenanschluss) | ✅ | ✅ | ✅ |
