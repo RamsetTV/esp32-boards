@@ -4,7 +4,7 @@
 
 These manufacturing files are an export of revision Pro V3.0 as designed. **The files have not been verified by a production run.** The automatic checks (design rules, netlist compared with the schematic) passed, but that does not prove that the board works. The page of the revision ([README.md](../README.md)) is to be read before an order is placed. Every order is at the risk of the person who places it.
 
-Manufacturing data updated on 2026-12-09: the track routing was cleaned up (track angles, pad entries, duplicate tracks removed). The circuit and the parts are unchanged, so the bill of materials is unchanged. The schematic PDFs are now in English.
+Manufacturing data updated on 2026-12-09: the track routing was cleaned up (track angles, pad entries, duplicate tracks and leftover track pieces removed). The circuit and the parts are unchanged, so the bill of materials is unchanged. The schematic PDFs are now in English.
 
 ## Folders
 
@@ -34,7 +34,7 @@ The board has four copper layers. All parts are on the top side. The through-hol
 
 Diese Fertigungsdaten sind ein Export der Fassung Pro V3.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gilt die Seite der Fassung ([README.md](../README.md#deutsch)). Die Bestellung erfolgt auf eigene Verantwortung.
 
-Fertigungsdaten aktualisiert am 09.12.2026: Die Leiterbahnführung wurde bereinigt (Bahnwinkel, Pad-Anschlüsse, doppelte Bahnen entfernt). Der Schaltplan und die Bauteile sind unverändert, die Stückliste ist deshalb unverändert. Die Schaltplan-PDF sind jetzt in englischer Sprache.
+Fertigungsdaten aktualisiert am 09.12.2026: Die Leiterbahnführung wurde bereinigt (Bahnwinkel, Pad-Anschlüsse, doppelte Bahnen und übrig gebliebene Bahnstücke entfernt). Der Schaltplan und die Bauteile sind unverändert, die Stückliste ist deshalb unverändert. Die Schaltplan-PDF sind jetzt in englischer Sprache.
 
 ## Ordner
 
