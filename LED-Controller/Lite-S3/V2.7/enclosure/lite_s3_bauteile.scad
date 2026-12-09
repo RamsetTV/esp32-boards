@@ -199,11 +199,11 @@ module bauteile_tht() {
   q_(86.706, 96.706, 43.79, 52.73, 0.05, 3.31);  // J3 USB-C HX TYPE-C 16P L10.0: metal shell 8.94 x 3.26, 10.0 long, front 5.27 mm before the front pegs
   q_(74.466, 92.666, 68.27, 93.97, 0, 3.25);     // U3 ESP32-S3-WROOM-1 18.0 x 25.5 x 3.1 (+-0.2 / +-0.2 / +-0.15), body y 68.37 .. 93.87 nominal (3D model position)
   // Pin headers and plug-in parts
-  q_(35.41, 45.91, 71.74, 78.42, 0, 17.0);       // J10 fan header Molex 47053-1000 with mated KK 254 plug and cable bend (assumed 17 mm)
+  q_(35.41, 45.91, 71.74, 78.42, 0, 17.0);       // J10 fan header Molex 47053-1000 with mated KK 254 plug (top of plug 15.8 mm, measured on a built LED-Controller Lite) and cable bend (17 mm)
   q_(41.81, 49.63, 67.21, 69.95, 0, 9.0);        // JP3 1 x 3 header 2.54 (2.5 insulator + 6.0 pin) with jumper
   q_(52.34, 57.90, 71.11, 73.67, 0, 8.5);        // J8 female header 1 x 3, 8.5 mm
   q_(52.34, 57.90, 78.73, 81.29, 0, 8.5);        // J9 female header 1 x 3, 8.5 mm
-  translate([55.118, 76.2, z_pcb_top + 8.5]) cylinder(d = 15.0, h = 5.5, $fn = 64);   // INMP441 module (14 .. 15 mm) on J8 / J9, top assumed 14.0
+  translate([55.118, 76.2, z_pcb_top + 8.5]) cylinder(d = 15.0, h = 5.5, $fn = 64);   // INMP441 module on J8 / J9: module board 11.8 mm, tips of its solder pins 13.7 mm (measured on a built LED-Controller Lite), modelled with 14.0
   q_(88.74, 91.60, 7.51, 23.02, 0, 8.5);         // J11 pin header PZ2.54-1X6P-H25 (2.5 insulator + 6.0 pins)
   q_(88.90, 91.44, 7.62, 22.86, 8.5, 16.5);      // J11 six Dupont housings 2.54 x 2.54 x 14 mm on the insulator
 }

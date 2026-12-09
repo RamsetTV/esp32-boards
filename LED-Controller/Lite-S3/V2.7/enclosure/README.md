@@ -97,7 +97,7 @@ The lids are modelled in the orientation for printing. The source file also cont
 ## Known limitations
 
 - No file in this folder is verified by a print.
-- The heights of the components are taken from the datasheets. They were not measured on a board. The heights of the fan header with its plug and of the microphone module are assumed values.
+- The heights of the components are taken from the datasheets. They were not measured on a board, with two exceptions, both measured on a built LED-Controller Lite: the top of the plug on the fan header is 15.8 mm above the board (17 mm are reserved for the plug with its cable bend), and the tips of the solder pins on the plugged-in microphone module are 13.7 mm above the board (14 mm are reserved).
 - No test results have been recorded for the lid for a fan with a fan installed.
 
 ## Licence
@@ -208,7 +208,7 @@ Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält au
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft.
-- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen. Die Höhen des Lüfteranschlusses mit Stecker und des Mikrofonmoduls sind angenommene Werte.
+- Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen, mit zwei Ausnahmen, beide gemessen an einer gebauten LED-Controller Lite: Die Oberkante des Steckers auf dem Lüfteranschluss liegt 15,8 mm über der Platine (für den Stecker mit seinem Kabelbogen sind 17 mm vorgesehen), und die Spitzen der Lötstifte auf dem gesteckten Mikrofonmodul liegen 13,7 mm über der Platine (vorgesehen sind 14 mm).
 - Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
 
 ## Lizenz
