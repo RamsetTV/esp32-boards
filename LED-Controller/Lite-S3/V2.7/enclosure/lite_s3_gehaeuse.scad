@@ -18,6 +18,24 @@
 include <gehaeuse_lib.scad>
 include <lite_s3_bauteile.scad>
 
+// ---- Corner top right: smaller radius (board outline: 1.016 mm = 40 mil), the other three corners keep R ----
+// This block overrides the library modules cavity2d() and outer2d(). It depends on these two module names in gehaeuse_lib.scad;
+// gehaeuse_lib.scad itself stays unchanged. If the library renames them, the override has no effect and the check "pruef_platine" is no longer empty.
+// The ESP32-S3-WROOM-1 body (18 x 25.5 mm) would otherwise overhang the rounded corner by 0.30 mm (nominal).
+// Redefinition of the library modules (the shared library stays unchanged): corner radii [bottom left, bottom right, top right, top left]
+R_tr = 1.016;
+function radien(zus = 0) = [R + zus, R + zus, R_tr + zus, R + zus];
+module rsq4(x0, y0, x1, y1, rr) {
+  hull() {
+    translate([x0 + rr[0], y0 + rr[0]]) circle(rr[0]);
+    translate([x1 - rr[1], y0 + rr[1]]) circle(rr[1]);
+    translate([x1 - rr[2], y1 - rr[2]]) circle(rr[2]);
+    translate([x0 + rr[3], y1 - rr[3]]) circle(rr[3]);
+  }
+}
+module cavity2d() { rsq4(-c, -c, BX + c, BY + c, radien(c)); }
+module outer2d()  { rsq4(-c - t, -c - t, BX + c + t, BY + c + t, radien(c + t)); }
+
 teil = "alles";
 
 // ---- Heights (datasheet values, see lite_s3_bauteile.scad) ----
@@ -147,7 +165,7 @@ if (teil == "alles") { boden(); %deckel_flach(); color("orange") stopfen(stopfen
 
 // --- previews and checks only ---
 // Board with its four mounting holes (d 3.2 mm, copper ring d 6.0 mm in the layout; same positions as MH)
-module platine_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) difference() { rsq(0, 0, BX, BY, R); for (m = MH) translate(m) circle(d = 3.2); } }
+module platine_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) difference() { rsq4(0, 0, BX, BY, radien(0)); for (m = MH) translate(m) circle(d = 3.2); } }
 // Mating parts outside the walls (nominal sizes): USB-C plug overmould 12.35 x 6.5 mm (maximum per USB-C specification),
 // starting at the socket front; pressed RESET plunger (travel 0.25 mm, B3F) needs no room inside the wall.
 module stecker_aussen_() {
@@ -164,7 +182,7 @@ if (teil == "pruef_boden_deckel")   intersection() { boden(); deckel_flach(); }
 if (teil == "pruef_boden_luefter")  intersection() { boden(); deckel_luefter(); }
 if (teil == "pruef_bauteile_flach")   intersection() { bauteile(); union() { boden(); deckel_flach(); } }
 if (teil == "pruef_bauteile_luefter") intersection() { bauteile(); union() { boden(); deckel_luefter(); luefter_(); } }
-if (teil == "pruef_platine")        intersection() { translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t - 0.02) rsq(0, 0, BX, BY, R); union() { boden(); deckel_flach(); deckel_luefter(); } }
+if (teil == "pruef_platine")        intersection() { translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t - 0.02) rsq4(0, 0, BX, BY, radien(0)); union() { boden(); deckel_flach(); deckel_luefter(); } }
 if (teil == "pruef_stopfen")        intersection() { stopfen(stopfen_m, stopfen_h); union() { boden(); deckel_flach(); deckel_luefter(); platine_(); bauteile(); } }
 if (teil == "pruef_stecker")        intersection() { stecker_aussen_(); union() { boden(); deckel_flach(); deckel_luefter(); } }
 if (teil == "ansicht")       { color([0.30, 0.45, 0.70]) boden(); color("SeaGreen") platine_(); color("Goldenrod") bauteile(); color([0.72, 0.73, 0.76]) deckel_flach(); color("DarkOrange") stopfen(stopfen_m, stopfen_h); }

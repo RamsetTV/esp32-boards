@@ -19,13 +19,15 @@ V2.7 is the first published revision of the [LED-Controller Lite S3](../README.m
 - Measurement of the input voltage by the ESP32-S3 (GPIO 1, voltage divider R88, R8, R9), in addition to the INA226.
 - Filter (100 Ω and 22 µF) in the 3.3 V line of the microphone connector J9.
 - The DC socket J2 has its own fuse F2.
+- The corner at the top right of the board has a radius of 1.016 mm (the other three corners: 3.048 mm), so that the ESP32-S3 module stays inside the board outline.
+- The routing has been cleaned up (leftover track pieces removed). The circuit is unchanged.
 
 ## Technical data
 
 | Item | Value |
 |---|---|
 | ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB PSRAM), soldered; onboard USB-C port J3 for the firmware |
-| PCB | 4 copper layers, 93.98 × 93.98 mm, all parts on the top side |
+| PCB | 4 copper layers, 93.98 × 93.98 mm (corner at the top right: radius 1.016 mm), all parts on the top side |
 | Power supply | 12 to 24 V at the XT60 connector J1 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A; the printed fuse values are 15 A for J1 and 5 A for J2 |
 | Outputs | four outputs for LED strips at the screw terminals J12 to J15 (+, data, −); each output has a fuse F3 to F6 (printed: 7.5 A); printed on the board: maximum 5 A per output and 12 A in total |
 | Level shifter | SN74HCT245 (U13) with 330 Ω series resistors in the data lines |
@@ -104,13 +106,15 @@ Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite S3](..
 - Messung der Eingangsspannung durch den ESP32-S3 (GPIO 1, Spannungsteiler R88, R8, R9), zusätzlich zum INA226.
 - Filter (100 Ω und 22 µF) in der 3,3-V-Leitung des Mikrofonanschlusses J9.
 - Die DC-Buchse J2 hat eine eigene Sicherung F2.
+- Die Ecke oben rechts der Platine hat den Radius 1,016 mm (die anderen drei Ecken: 3,048 mm), damit das ESP32-S3-Modul innerhalb des Platinenumrisses bleibt.
+- Die Leiterbahnführung wurde bereinigt (übrig gebliebene Leiterbahnstücke entfernt). Der Schaltplan ist unverändert.
 
 ## Technische Daten
 
 | Punkt | Wert |
 |---|---|
 | ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB PSRAM), aufgelötet; Onboard-USB-C-Anschluss J3 für die Firmware |
-| Platine | 4 Kupferlagen, 93,98 × 93,98 mm, alle Bauteile auf der Oberseite |
+| Platine | 4 Kupferlagen, 93,98 × 93,98 mm (Ecke oben rechts: Radius 1,016 mm), alle Bauteile auf der Oberseite |
 | Stromversorgung | 12 bis 24 V am XT60-Anschluss J1 oder an der DC-Buchse J2; Verpolungsschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A; die aufgedruckten Sicherungswerte sind 15 A für J1 und 5 A für J2 |
 | Ausgänge | vier Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J15 (+, Daten, −); jeder Ausgang hat eine Sicherung F3 bis F6 (aufgedruckt: 7,5 A); auf der Platine aufgedruckt: höchstens 5 A je Ausgang und 12 A insgesamt |
 | Pegelwandler | SN74HCT245 (U13) mit 330-Ω-Vorwiderständen in den Datenleitungen |
