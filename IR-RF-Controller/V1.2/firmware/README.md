@@ -13,7 +13,7 @@ This folder contains a copy of the firmware of revision [V1.1](../../V1.1/firmwa
 | File | Use |
 |---|---|
 | `ir-rf-controller_v1.1.yaml` | ESPHome configuration for the revisions V1.1, V1.2, V1.3 and V2.0 |
-| `ir-rf-controller_v1.1_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller_v1.1.yaml` and removes the network data, the encryption key and the example buttons with fixed infrared codes. |
+| `ir-rf-controller_v1.1_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller_v1.1.yaml` and removes the network data and the encryption key. |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
 
 DMX uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome downloads it during the compilation, fixed to one commit (entry `external_components` in the YAML file).
@@ -22,7 +22,7 @@ DMX uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx5
 
 - Radio modules for 433 MHz and 868 MHz (CC1101): sending and receiving, learning and playback from Home Assistant (component `ir_rf_proxy`, marked as experimental by ESPHome).
 - Infrared transmitter and receiver, 12 memory slots for codes that are learned on the board.
-- DMX: 13 channels for a fog machine, with warm-up lock, fog burst and automatic switch-off after a maximum time. The channel assignment is set in the section `substitutions` at the top of the YAML file. The connectors DMX IN (J9) and DMX OUT (J10) are connected in parallel to one transceiver (U7). The firmware only sends.
+- DMX: Example with 13 channels for a fog machine (fog and two LED groups), with warm-up lock, fog burst and automatic switch-off after a maximum time. The channel assignment and the entities are an example and have to be adapted to the connected device. The channel assignment is set in the section `substitutions` at the top of the YAML file. The connectors DMX IN (J9) and DMX OUT (J10) are connected in parallel to one transceiver (U7). The firmware only sends.
 - Relay, push button (short press: fog burst; press of 1 to 5 seconds: relay) and two status LEDs. Both status LEDs can be dimmed. The power LED is connected to the supply and cannot be switched by the firmware.
 - Bluetooth proxy for Home Assistant.
 
@@ -41,8 +41,8 @@ The images were compiled from `ir-rf-controller_v1.1_neutral.yaml` with ESPHome 
 
 | File | Use | SHA256 |
 |---|---|---|
-| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin) | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. The file is stored in the `firmware` folder of revision V2.0. | `e62d8b734d0bf8c7fcd17c089836f88315551d877d7233ce72c5c82ee367d9bd` |
-| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin) | Update of a board on which ESPHome already runs (OTA update). The file is stored in the `firmware` folder of revision V2.0. | `f4aa5b0c8a82006c8c5f5dffd63d7d7c5aed19ed4fe9bdd6e5c2d8254ee6c49c` |
+| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin) | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. The file is stored in the `firmware` folder of revision V2.0. | `0187519bbffb66c23ca797910e2a2057dde08140c9c8e14f9728be3e5be684e4` |
+| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin) | Update of a board on which ESPHome already runs (OTA update). The file is stored in the `firmware` folder of revision V2.0. | `0ac21608c6e1b3dab9af1c64ad444869c96c6abac3b4f75c5db7aeef90f33999` |
 
 **The images are intended only for the first setup.** As long as one of these images is installed, the following applies:
 
@@ -94,7 +94,6 @@ The files were compiled with ESPHome 2026.11.1.
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3 (GPIO22). A resistor of 4.7 kΩ between J4 pin 3 and J4 pin 1 (3.3 V) is needed, or a sensor module with this resistor. The option is not active in the images.
 - **DMX transceiver ISO3082 (V1.1 to V1.3):** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s (see the known issues of V1.1 on the [page of the IR-RF-Controller](../../README.md#known-issues-of-v11)). V2.0 uses the ISO3088.
 - **Socket J7 on V1.1 to V1.3:** the configuration drives the infrared transmitter with a duty cycle of 50 %. With an external transmitter at J7, R7 is loaded beyond its rating of 0.1 W while the board transmits: about 0.30 W on V1.1 (22 Ω) and about 0.12 W on V1.2 and V1.3 (56 Ω). On V1.2 and V1.3, `carrier_duty_percent` of `ir_tx` is set to 25 % in the YAML file when an external transmitter is plugged into J7 (about 0.06 W). On V1.1, 25 % is not sufficient (about 0.15 W). There, J7 is used only for short transmissions, or R7 is replaced with a resistor of 56 Ω, size 0603, rated 0.25 W (for example Panasonic ERJ-PA3F56R0V, as from V2.0). The comment in the YAML file describes this.
-- **Radio remote control of the fog machine:** the configuration contains a fallback path to the fog machine through its radio remote control on 315 MHz. Radio transmission on 315 MHz is not permitted in every country. The local regulations must be checked before this function is used.
 - The names of the entities are in German.
 
 ## Pin assignment
@@ -148,7 +147,7 @@ Dieser Ordner enthält eine Kopie der Firmware der Fassung [V1.1](../../V1.1/fir
 | Datei | Verwendung |
 |---|---|
 | `ir-rf-controller_v1.1.yaml` | ESPHome-Konfiguration für die Fassungen V1.1, V1.2, V1.3 und V2.0 |
-| `ir-rf-controller_v1.1_neutral.yaml` | Konfiguration der fertigen Images. Sie übernimmt `ir-rf-controller_v1.1.yaml` und entfernt die Netzwerkdaten, den Schlüssel für die Verschlüsselung und die Beispieltasten mit festen Infrarot-Codes. |
+| `ir-rf-controller_v1.1_neutral.yaml` | Konfiguration der fertigen Images. Sie übernimmt `ir-rf-controller_v1.1.yaml` und entfernt die Netzwerkdaten und den Schlüssel für die Verschlüsselung. |
 | `secrets.yaml.example` | Vorlage für die Datei `secrets.yaml`, mit Platzhaltern |
 
 DMX verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome lädt sie beim Übersetzen herunter, fest auf einen Commit eingestellt (Eintrag `external_components` in der YAML-Datei).
@@ -157,7 +156,7 @@ DMX verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/esphom
 
 - Funkmodule für 433 MHz und 868 MHz (CC1101): Senden und Empfangen, Anlernen und Abspielen aus Home Assistant (Komponente `ir_rf_proxy`, von ESPHome als experimentell gekennzeichnet).
 - Infrarot-Sender und -Empfänger, 12 Speicherplätze für Codes, die auf der Platine angelernt werden.
-- DMX: 13 Kanäle für eine Nebelmaschine, mit Aufheizsperre, Nebelstoß und automatischer Abschaltung nach einer Höchstdauer. Die Kanalbelegung steht im Abschnitt `substitutions` am Anfang der YAML-Datei. Die Anschlüsse DMX IN (J9) und DMX OUT (J10) liegen parallel an einem Baustein (U7). Die Firmware sendet nur.
+- DMX: Beispiel mit 13 Kanälen für eine Nebelmaschine (Nebel und zwei LED-Gruppen), mit Aufheizsperre, Nebelstoß und automatischer Abschaltung nach einer Höchstdauer. Die Kanalbelegung und die Entitäten sind ein Beispiel und müssen an das angeschlossene Gerät angepasst werden. Die Kanalbelegung steht im Abschnitt `substitutions` am Anfang der YAML-Datei. Die Anschlüsse DMX IN (J9) und DMX OUT (J10) liegen parallel an einem Baustein (U7). Die Firmware sendet nur.
 - Relais, Taster (kurz gedrückt: Nebelstoß; 1 bis 5 Sekunden gedrückt: Relais) und zwei Status-LEDs. Beide Status-LEDs lassen sich dimmen. Die Betriebs-LED hängt an der Versorgung und lässt sich von der Firmware nicht schalten.
 - Bluetooth-Proxy für Home Assistant.
 
@@ -176,8 +175,8 @@ Die Images wurden aus `ir-rf-controller_v1.1_neutral.yaml` mit ESPHome 2026.11.1
 
 | Datei | Verwendung | SHA256 |
 |---|---|---|
-| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin) | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. Die Datei liegt im Ordner `firmware` der Fassung V2.0. | `e62d8b734d0bf8c7fcd17c089836f88315551d877d7233ce72c5c82ee367d9bd` |
-| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin) | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update). Die Datei liegt im Ordner `firmware` der Fassung V2.0. | `f4aa5b0c8a82006c8c5f5dffd63d7d7c5aed19ed4fe9bdd6e5c2d8254ee6c49c` |
+| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin) | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. Die Datei liegt im Ordner `firmware` der Fassung V2.0. | `0187519bbffb66c23ca797910e2a2057dde08140c9c8e14f9728be3e5be684e4` |
+| [`IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin`](../../V2.0/firmware/IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin) | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update). Die Datei liegt im Ordner `firmware` der Fassung V2.0. | `0ac21608c6e1b3dab9af1c64ad444869c96c6abac3b4f75c5db7aeef90f33999` |
 
 **Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, gilt:
 
@@ -229,7 +228,6 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 - **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3 (GPIO22). Dafür wird ein Widerstand mit 4,7 kΩ zwischen J4 Stift 3 und J4 Stift 1 (3,3 V) benötigt oder ein Sensormodul mit diesem Widerstand. In den Images ist die Option nicht aktiv.
 - **DMX-Baustein ISO3082 (V1.1 bis V1.3):** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s (siehe die bekannten Fehler der V1.1 auf der [Seite des IR-RF-Controllers](../../README.md#deutsch)). Die V2.0 verwendet den ISO3088.
 - **Buchse J7 auf der V1.1 bis V1.3:** Die Konfiguration betreibt den Infrarot-Sender mit einem Tastverhältnis von 50 %. Mit einem externen Sender an J7 wird R7 beim Senden über seine Belastbarkeit von 0,1 W hinaus belastet: etwa 0,30 W auf der V1.1 (22 Ω) und etwa 0,12 W auf der V1.2 und V1.3 (56 Ω). Auf der V1.2 und V1.3 wird `carrier_duty_percent` von `ir_tx` in der YAML-Datei auf 25 % gestellt, wenn an J7 ein externer Sender steckt (etwa 0,06 W). Auf der V1.1 reichen 25 % nicht (etwa 0,15 W). Dort wird J7 nur für kurze Sendungen verwendet, oder R7 wird durch einen Widerstand mit 56 Ω, Bauform 0603, 0,25 W ersetzt (zum Beispiel Panasonic ERJ-PA3F56R0V wie ab V2.0). Der Kommentar in der YAML-Datei beschreibt das.
-- **Funkfernbedienung der Nebelmaschine:** Die Konfiguration enthält einen Ersatzweg zur Nebelmaschine über deren Funkfernbedienung auf 315 MHz. Senden auf 315 MHz ist nicht in jedem Land erlaubt. Vor der Verwendung dieser Funktion sind die örtlichen Vorschriften zu prüfen.
 - Die Namen der Entitäten sind deutsch.
 
 ## Pin-Belegung

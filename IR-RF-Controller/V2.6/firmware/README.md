@@ -13,7 +13,7 @@ This folder contains the ESPHome configuration for revision V2.6 and ready-made 
 | File | Use |
 |---|---|
 | `ir-rf-controller_v2.6.yaml` | ESPHome configuration of this revision |
-| `ir-rf-controller_v2.6_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller_v2.6.yaml` and removes the network data, the encryption key and the example buttons with fixed infrared codes. |
+| `ir-rf-controller_v2.6_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller_v2.6.yaml` and removes the network data and the encryption key. |
 | `components/dmx512_rx/` | Own ESPHome component for DMX IN (receive only) |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
 
@@ -23,7 +23,7 @@ DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-
 
 - Radio modules for 433 MHz and 868 MHz (CC1101): sending and receiving, learning and playback from Home Assistant (component `ir_rf_proxy`, marked as experimental by ESPHome).
 - Infrared transmitter and receiver, 12 memory slots for codes that are learned on the board.
-- DMX OUT: 13 channels for a fog machine, with warm-up lock, fog burst and automatic switch-off after a maximum time. The channel assignment is set in the section `substitutions` at the top of the YAML file.
+- DMX OUT: Example with 13 channels for a fog machine (fog and two LED groups), with warm-up lock, fog burst and automatic switch-off after a maximum time. The channel assignment and the entities are an example and have to be adapted to the connected device. The channel assignment is set in the section `substitutions` at the top of the YAML file.
 - DMX IN: receive only.
 - Relay, push button (short press: fog burst; press of 1 to 5 seconds: relay), power LED and two status LEDs. All three LEDs can be dimmed.
 - Measurement of the 5 V supply (jumper JP1 in position 5V).
@@ -35,8 +35,8 @@ The images were compiled from `ir-rf-controller_v2.6_neutral.yaml` with ESPHome 
 
 | File | Use | SHA256 |
 |---|---|---|
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `0388f65cb4efc285cfd2e5f5972b3ecd16d34bad380c7acbe31bef679e7478a0` |
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `924b5e75bbc49c81de59e9b7dbe281c8164a9e0bc374762290e0739596c5de1f` |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `bb042d35b6c50a1df972c83a97c2050fef4502a43977e1694cfbe2330fa41164` |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `12d55221fd196e5517e6556a5e44017a1f8fe6e58c64f8bc10dbe3d7858239a9` |
 
 **The images are intended only for the first setup.** As long as one of these images is installed, the following applies:
 
@@ -85,7 +85,6 @@ The files were compiled with ESPHome 2026.11.1.
 - **UART entries:** the first entry of the list `uart` (`uart0_usb`) only uses the receive line GPIO3 and occupies UART0. This entry must stay the first entry, otherwise DMX OUT is assigned to UART0 and its data also appear on GPIO1 at J4 pin 3 (comment in the YAML file).
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3. It is not active in the images.
 - **DMX IN:** the received values are only reported as sensors ("DMX IN Signal", "DMX IN Kanal 1", frames per second, number of channels). They are not passed on to DMX OUT and do not switch any output.
-- **Radio remote control of the fog machine:** the configuration contains a fallback path to the fog machine through its radio remote control on 315 MHz. Radio transmission on 315 MHz is not permitted in every country. The local regulations must be checked before this function is used.
 - The names of the entities are in German.
 
 ## Pin assignment and notes
@@ -112,7 +111,7 @@ Dieser Ordner enthält die ESPHome-Konfiguration der Fassung V2.6 und fertige Fi
 | Datei | Verwendung |
 |---|---|
 | `ir-rf-controller_v2.6.yaml` | ESPHome-Konfiguration dieser Fassung |
-| `ir-rf-controller_v2.6_neutral.yaml` | Konfiguration der fertigen Images. Sie übernimmt `ir-rf-controller_v2.6.yaml` und entfernt die Netzwerkdaten, den Schlüssel für die Verschlüsselung und die Beispieltasten mit festen Infrarot-Codes. |
+| `ir-rf-controller_v2.6_neutral.yaml` | Konfiguration der fertigen Images. Sie übernimmt `ir-rf-controller_v2.6.yaml` und entfernt die Netzwerkdaten und den Schlüssel für die Verschlüsselung. |
 | `components/dmx512_rx/` | Eigene ESPHome-Komponente für DMX IN (nur Empfang) |
 | `secrets.yaml.example` | Vorlage für die Datei `secrets.yaml`, mit Platzhaltern |
 
@@ -122,7 +121,7 @@ DMX OUT verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/es
 
 - Funkmodule für 433 MHz und 868 MHz (CC1101): Senden und Empfangen, Anlernen und Abspielen aus Home Assistant (Komponente `ir_rf_proxy`, von ESPHome als experimentell gekennzeichnet).
 - Infrarot-Sender und -Empfänger, 12 Speicherplätze für Codes, die auf der Platine angelernt werden.
-- DMX OUT: 13 Kanäle für eine Nebelmaschine, mit Aufheizsperre, Nebelstoß und automatischer Abschaltung nach einer Höchstdauer. Die Kanalbelegung steht im Abschnitt `substitutions` am Anfang der YAML-Datei.
+- DMX OUT: Beispiel mit 13 Kanälen für eine Nebelmaschine (Nebel und zwei LED-Gruppen), mit Aufheizsperre, Nebelstoß und automatischer Abschaltung nach einer Höchstdauer. Die Kanalbelegung und die Entitäten sind ein Beispiel und müssen an das angeschlossene Gerät angepasst werden. Die Kanalbelegung steht im Abschnitt `substitutions` am Anfang der YAML-Datei.
 - DMX IN: nur Empfang.
 - Relais, Taster (kurz gedrückt: Nebelstoß; 1 bis 5 Sekunden gedrückt: Relais), Betriebs-LED und zwei Status-LEDs. Alle drei LEDs lassen sich dimmen.
 - Messung der 5-V-Versorgung (Jumper JP1 in Stellung 5V).
@@ -134,8 +133,8 @@ Die Images wurden aus `ir-rf-controller_v2.6_neutral.yaml` mit ESPHome 2026.11.1
 
 | Datei | Verwendung | SHA256 |
 |---|---|---|
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `0388f65cb4efc285cfd2e5f5972b3ecd16d34bad380c7acbe31bef679e7478a0` |
-| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `924b5e75bbc49c81de59e9b7dbe281c8164a9e0bc374762290e0739596c5de1f` |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `bb042d35b6c50a1df972c83a97c2050fef4502a43977e1694cfbe2330fa41164` |
+| `IR-RF-Controller_V2.6_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `12d55221fd196e5517e6556a5e44017a1f8fe6e58c64f8bc10dbe3d7858239a9` |
 
 **Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, gilt:
 
@@ -184,7 +183,6 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 - **UART-Einträge:** Der erste Eintrag der Liste `uart` (`uart0_usb`) verwendet nur die Empfangsleitung GPIO3 und belegt die UART0. Dieser Eintrag muss der erste Eintrag bleiben, sonst wird DMX OUT der UART0 zugeteilt, und seine Daten erscheinen auch an GPIO1 an J4 Stift 3 (Kommentar in der YAML-Datei).
 - **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3. In den Images ist sie nicht aktiv.
 - **DMX IN:** Die empfangenen Werte werden nur als Sensoren gemeldet („DMX IN Signal“, „DMX IN Kanal 1“, Rahmen pro Sekunde, Kanalzahl). Sie werden nicht an DMX OUT weitergegeben und schalten keinen Ausgang.
-- **Funkfernbedienung der Nebelmaschine:** Die Konfiguration enthält einen Ersatzweg zur Nebelmaschine über deren Funkfernbedienung auf 315 MHz. Senden auf 315 MHz ist nicht in jedem Land erlaubt. Vor der Verwendung dieser Funktion sind die örtlichen Vorschriften zu prüfen.
 - Die Namen der Entitäten sind deutsch.
 
 ## Pin-Belegung und Hinweise

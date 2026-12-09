@@ -36,10 +36,3 @@ wifi:
   password: !remove
   ap:
     password: !remove
-
-button:
-  - id: !remove btn_sauger_starten
-  - id: !remove btn_sauger_ladestation
-  - id: !remove btn_sauger_kreis
-  - id: !remove btn_sauger_kante
-  - id: !remove btn_samsung_tv
