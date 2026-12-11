@@ -1,8 +1,8 @@
-# Enclosure for the IR-RF-Controller V1.2
+# Enclosure for the IR-RF-Controller Dev V1.2
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [IR-RF-Controller V1.2](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [IR-RF-Controller Dev V1.2](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
 
 **Prototype, work in progress.** The files are the files for V1.1. The base and the lid are verified by a print in ASA on a board of revision V1.1, not on a board of this revision. This revision has the status design. Its manufacturing data have the same positions of all parts and the same component holes as the manufacturing data of V1.1. The button extension and the plug have the status design.
 
@@ -124,7 +124,7 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 
 ## Overview of the board family
 
-The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the IR-RF-Controller with a link to the folder of each revision.
+The page [`enclosure/`](../../../enclosure/README.md) of the board family lists the enclosures of all revisions of the IR-RF-Controller with a link to the folder of each revision.
 
 ---
 
@@ -133,9 +133,9 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Gehäuse für den IR-RF-Controller V1.2
+# Gehäuse für den IR-RF-Controller Dev V1.2
 
-Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [IR-RF-Controller V1.2](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [IR-RF-Controller Dev V1.2](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 
 **Prototyp, Work in Progress.** Die Dateien sind die Dateien für V1.1. Der Boden und der Deckel sind durch einen Druck in ASA an einer Platine der Fassung V1.1 geprüft, nicht an einer Platine dieser Fassung. Diese Fassung hat den Status Entwurf. Ihre Fertigungsdaten haben dieselbe Lage aller Bauteile und dieselben Bauteillöcher wie die Fertigungsdaten der V1.1. Die Tasterverlängerung und der Blindstopfen haben den Status Entwurf.
 
@@ -257,6 +257,6 @@ Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der L
 
 ## Überblick der Platinenfamilie
 
-Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des IR-RF-Controllers mit einem Verweis auf den Ordner jeder Fassung auf.
+Die Seite [`enclosure/`](../../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des IR-RF-Controllers mit einem Verweis auf den Ordner jeder Fassung auf.
 
 </details>

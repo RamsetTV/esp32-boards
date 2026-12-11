@@ -1,6 +1,6 @@
-// Shared enclosure library for the LED-Controller V2 Lite, Mini, Nano and the IR-RF-Controller.
+// Shared enclosure library for the LED-Controller V2 Lite Dev, Mini, Nano and the IR-RF-Controller.
 // Rectangular boards (Mini, Nano): the device file sets BX, BY, R, MH (and STUETZEN if needed) AFTER the include.
-// Lite / IR-RF board: 93.98 x 93.98 mm, corner radius 3.05 mm, 4 mounting holes (same positions on both boards).
+// Lite Dev / IR-RF board: 93.98 x 93.98 mm, corner radius 3.05 mm, 4 mounting holes (same positions on both boards).
 // Coordinates are board coordinates in mm (origin bottom left, outputs / XLR at the bottom edge).
 //
 // Structure: base (flat plate, standoffs, mounting tabs) + hood (walls and lid).
@@ -9,7 +9,7 @@
 // Printing: base flat; hood upside down (lid face on the print bed), without supports.
 $fn = 48;
 
-B      = 93.98;   // board size Lite / IR-RF (square)
+B      = 93.98;   // board size Lite Dev / IR-RF (square)
 BX     = B;       // board width (x) - device files for rectangular boards override BX and BY
 BY     = B;       // board height (y)
 R      = 3.05;    // board corner radius
