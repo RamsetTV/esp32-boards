@@ -1,8 +1,8 @@
-# Enclosure for the LED-Controller Lite
+# Enclosure for the LED-Controller Lite Dev
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-Each revision of the [LED-Controller Lite](../README.md) has its own folder `enclosure/` with the print files (STL), the OpenSCAD source files and the full description of the 3D-printed enclosure for this revision. Each of these folders is a complete dataset on its own. This page is the overview. It lists the folders and does not contain print files. Until 2026-11-25 the name of the board was "Light". The file names in the folders still use this name.
+Each revision of the [LED-Controller Lite Dev](../README.md) has its own folder `enclosure/` with the print files (STL), the OpenSCAD source files and the full description of the 3D-printed enclosure for this revision. Each of these folders is a complete dataset on its own. This page is the overview. It lists the folders and does not contain print files.
 
 **Prototype, work in progress.** All files have the status design. No file is verified by a print.
 
@@ -16,7 +16,6 @@ Each revision of the [LED-Controller Lite](../README.md) has its own folder `enc
 | V2.3 | [`V2.3/enclosure/`](../V2.3/enclosure/README.md) | design | XT60 connector and DC socket moved outward; the files carry the name `platine_V2.4`. |
 | V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md) | design | XT60 connector and DC socket moved outward, openings only as large as the connectors. |
 | V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md) | design | Microphone connectors moved; new lids; the base has the same content as for V2.4. |
-| Lite S3 | - | - | no enclosure yet |
 
 ## Licence
 
@@ -29,9 +28,9 @@ The files in the folders of the revisions are licensed under CC BY-NC-SA 4.0, li
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Gehäuse für den LED-Controller Lite
+# Gehäuse für den LED-Controller Lite Dev
 
-Jede Fassung des [LED-Controller Lite](../README.md#deutsch) hat einen eigenen Ordner `enclosure/` mit den Druckdateien (STL), den OpenSCAD-Quelldateien und der vollständigen Beschreibung des 3D-gedruckten Gehäuses für diese Fassung. Jeder dieser Ordner ist für sich ein vollständiger Datensatz. Diese Seite ist die Übersicht. Sie listet die Ordner auf und enthält keine Druckdateien. Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in den Ordnern verwenden noch diesen Namen.
+Jede Fassung des [LED-Controller Lite Dev](../README.md#deutsch) hat einen eigenen Ordner `enclosure/` mit den Druckdateien (STL), den OpenSCAD-Quelldateien und der vollständigen Beschreibung des 3D-gedruckten Gehäuses für diese Fassung. Jeder dieser Ordner ist für sich ein vollständiger Datensatz. Diese Seite ist die Übersicht. Sie listet die Ordner auf und enthält keine Druckdateien.
 
 **Prototyp, Work in Progress.** Alle Dateien haben den Status Entwurf. Keine Datei ist durch einen Druck geprüft.
 
@@ -45,7 +44,6 @@ Jede Fassung des [LED-Controller Lite](../README.md#deutsch) hat einen eigenen O
 | V2.3 | [`V2.3/enclosure/`](../V2.3/enclosure/README.md#deutsch) | Entwurf | XT60-Anschluss und DC-Buchse nach außen versetzt; die Dateien tragen den Namen `platine_V2.4`. |
 | V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md#deutsch) | Entwurf | XT60-Anschluss und DC-Buchse nach außen versetzt, Öffnungen nur so groß wie die Anschlüsse. |
 | V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md#deutsch) | Entwurf | Mikrofonanschlüsse versetzt; neue Deckel; der Boden hat denselben Inhalt wie für V2.4. |
-| Lite S3 | - | - | noch kein Gehäuse |
 
 ## Lizenz
 
