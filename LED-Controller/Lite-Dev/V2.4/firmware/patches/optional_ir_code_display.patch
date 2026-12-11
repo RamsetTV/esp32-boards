@@ -1,3 +1,8 @@
+Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
+Modified by RamsetTV. Date of the modification: 2026-11-21.
+Change: Infrared: the information page shows the last infrared code that was received.
+Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
+
 diff --git a/wled00/ir.cpp b/wled00/ir.cpp
 index 106dc6a..2b8d6e2 100644
 --- a/wled00/ir.cpp

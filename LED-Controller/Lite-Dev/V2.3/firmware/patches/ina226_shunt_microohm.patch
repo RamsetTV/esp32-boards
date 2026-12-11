@@ -1,3 +1,8 @@
+Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
+Modified by RamsetTV. Date of the modification: 2026-11-08.
+Change: Usermod INA226_v2: the value of the measuring resistor is stored in micro-ohm (default value INA226_SHUNT_UOHM, settings page in milliohm with decimal places).
+Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
+
 --- a/usermods/INA226_v2/INA226_v2.cpp	2026-11-08 18:09:53.427374600 +0100
 +++ b/usermods/INA226_v2/INA226_v2.cpp	2026-11-08 18:09:53.472048100 +0100
 @@ -2,6 +2,13 @@
