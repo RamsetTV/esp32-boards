@@ -8,7 +8,7 @@ Manufacturing data updated on 2026-12-09: the track routing was cleaned up (trac
 
 ## Folders
 
-Both folders contain files with the same names: the Gerber archive `Gerber_IR-RF-Controller_V2.6.zip`, the bill of materials `BOM_IR-RF-Controller_V2.6.csv` and the placement file `CPL_IR-RF-Controller_V2.6.csv`.
+Both folders contain files with the same names: the Gerber archive `Gerber_IR-RF-Controller-Dev_V2.6.zip`, the bill of materials `BOM_IR-RF-Controller-Dev_V2.6.csv` and the placement file `CPL_IR-RF-Controller-Dev_V2.6.csv`.
 
 | Folder | Content |
 |---|---|
@@ -21,7 +21,7 @@ The board has two copper layers. All parts are on the top side. The through-hole
 
 - **Rotation:** the rotation values in both CPL files are taken unchanged from EasyEDA Pro. No correction for an assembly service is applied. In the placement preview of the assembly service, pin 1 or the cathode mark of every polarised part must be checked (diodes, LEDs, integrated circuits, transistors).
 - **Vias:** tented vias are selected for the order (vias covered with solder mask, option "Tented vias" at JLCPCB).
-- **Designators:** not every designator is printed on the board. The designators of resistors, capacitors, diodes, transistors and the inductor are not printed. The assembly drawing [`Assembly_IR-RF-Controller_V2.6_top.pdf`](Assembly_IR-RF-Controller_V2.6_top.pdf) shows all 134 designators, pin 1 and the polarity marks. Page 1 shows the whole board, pages 2 and 3 show the upper and the lower half at a larger scale. Page 1 is also available as an image: [`Assembly_IR-RF-Controller_V2.6_top.png`](Assembly_IR-RF-Controller_V2.6_top.png).
+- **Designators:** not every designator is printed on the board. The designators of resistors, capacitors, diodes, transistors and the inductor are not printed. The assembly drawing [`Assembly_IR-RF-Controller-Dev_V2.6_top.pdf`](Assembly_IR-RF-Controller-Dev_V2.6_top.pdf) shows all 134 designators, pin 1 and the polarity marks. Page 1 shows the whole board, pages 2 and 3 show the upper and the lower half at a larger scale. Page 1 is also available as an image: [`Assembly_IR-RF-Controller-Dev_V2.6_top.png`](Assembly_IR-RF-Controller-Dev_V2.6_top.png).
 
 ---
 
@@ -38,7 +38,7 @@ Fertigungsdaten aktualisiert am 09.12.2026: Die Leiterbahnführung wurde bereini
 
 ## Ordner
 
-Beide Ordner enthalten Dateien mit gleichen Namen: das Gerber-Archiv `Gerber_IR-RF-Controller_V2.6.zip`, die Stückliste `BOM_IR-RF-Controller_V2.6.csv` und die Bestückungsdatei `CPL_IR-RF-Controller_V2.6.csv`.
+Beide Ordner enthalten Dateien mit gleichen Namen: das Gerber-Archiv `Gerber_IR-RF-Controller-Dev_V2.6.zip`, die Stückliste `BOM_IR-RF-Controller-Dev_V2.6.csv` und die Bestückungsdatei `CPL_IR-RF-Controller-Dev_V2.6.csv`.
 
 | Ordner | Inhalt |
 |---|---|
@@ -51,6 +51,6 @@ Die Platine hat zwei Kupferlagen. Alle Bauteile liegen auf der Oberseite. Die be
 
 - **Drehung:** Die Drehwerte in beiden CPL-Dateien sind unverändert aus EasyEDA Pro übernommen. Eine Korrektur für einen Bestückungsdienst ist nicht eingetragen. In der Bestückungsvorschau des Bestückungsdienstes muss bei jedem gepolten Bauteil Pin 1 bzw. die Kathodenmarke geprüft werden (Dioden, LEDs, integrierte Schaltungen, Transistoren).
 - **Vias:** Für die Bestellung werden abgedeckte Vias gewählt (Vias mit Lötstopplack überdeckt, Option „Tented vias“ bei JLCPCB).
-- **Bezeichner:** Nicht alle Bezeichner sind auf der Platine gedruckt. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und der Spule fehlen auf der Platine. Der Bestückungsplan [`Assembly_IR-RF-Controller_V2.6_top.pdf`](Assembly_IR-RF-Controller_V2.6_top.pdf) zeigt alle 134 Bezeichner, Pin 1 und die Polungsmarken. Seite 1 zeigt die ganze Platine, die Seiten 2 und 3 zeigen die obere und die untere Hälfte in größerem Maßstab. Seite 1 gibt es auch als Bild: [`Assembly_IR-RF-Controller_V2.6_top.png`](Assembly_IR-RF-Controller_V2.6_top.png).
+- **Bezeichner:** Nicht alle Bezeichner sind auf der Platine gedruckt. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und der Spule fehlen auf der Platine. Der Bestückungsplan [`Assembly_IR-RF-Controller-Dev_V2.6_top.pdf`](Assembly_IR-RF-Controller-Dev_V2.6_top.pdf) zeigt alle 134 Bezeichner, Pin 1 und die Polungsmarken. Seite 1 zeigt die ganze Platine, die Seiten 2 und 3 zeigen die obere und die untere Hälfte in größerem Maßstab. Seite 1 gibt es auch als Bild: [`Assembly_IR-RF-Controller-Dev_V2.6_top.png`](Assembly_IR-RF-Controller-Dev_V2.6_top.png).
 
 </details>

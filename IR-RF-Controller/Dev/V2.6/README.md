@@ -1,14 +1,16 @@
-# IR-RF-Controller V2.6
+# IR-RF-Controller Dev V2.6
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-<img src="../images/IR-RF-Controller_V2.6_3d.png" alt="3D view of the IR-RF-Controller, revision V2.6" width="640">
+The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
+
+<img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D view of the IR-RF-Controller Dev, revision V2.6" width="640">
 
 *3D view of the design, shown without the ESP32 DevKit.*
 
-V2.6 is the revision of the [IR-RF-Controller](../README.md) with a plug-in ESP32 DevKitC. It has two separate DMX ports: DMX IN and DMX OUT. A switch connects both ports to one loop-through line, or separates them and terminates the input.
+V2.6 is the revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It has two separate DMX ports: DMX IN and DMX OUT. A switch connects both ports to one loop-through line, or separates them and terminates the input.
 
 ## Changes from V2.5
 
@@ -63,7 +65,7 @@ V2.6 is the revision of the [IR-RF-Controller](../README.md) with a plug-in ESP3
 | LED5, LED6 | LED | Status LEDs S1 and S2 |
 | TP1 to TP17 | test points | Measuring points for signals and supplies |
 
-Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller_V2.6_top.pdf) shows all designators.
+Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller-Dev_V2.6_top.pdf) shows all designators.
 
 ### Expansion header J4
 
@@ -152,8 +154,8 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 | Folder | Content |
 |---|---|
-| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller_V2.6_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller_V2.6_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller_V2.6_schematic_overview_A3.pdf`](schematic/IR-RF-Controller_V2.6_schematic_overview_A3.pdf)) The PDFs are in English. |
-| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, assembly drawing with all designators ([`Assembly_IR-RF-Controller_V2.6_top.pdf`](manufacturing/Assembly_IR-RF-Controller_V2.6_top.pdf)), see the [README](manufacturing/README.md) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Dev_V2.6_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.6_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Dev_V2.6_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.6_schematic_overview_A3.pdf)) The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, assembly drawing with all designators ([`Assembly_IR-RF-Controller-Dev_V2.6_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Dev_V2.6_top.pdf)), see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware images; the firmware compiles but has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
@@ -164,15 +166,17 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 <details>
 <summary><b>Deutsch</b></summary>
 
-# IR-RF-Controller V2.6
+# IR-RF-Controller Dev V2.6
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-<img src="../images/IR-RF-Controller_V2.6_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V2.6" width="640">
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
+
+<img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V2.6" width="640">
 
 *3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt.*
 
-Die V2.6 ist die Fassung des [IR-RF-Controllers](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie hat zwei getrennte DMX-Anschlüsse: DMX IN und DMX OUT. Ein Schalter verbindet beide Anschlüsse zu einer durchgeschleiften Leitung oder trennt sie und schließt den Eingang ab.
+Die V2.6 ist die Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie hat zwei getrennte DMX-Anschlüsse: DMX IN und DMX OUT. Ein Schalter verbindet beide Anschlüsse zu einer durchgeschleiften Leitung oder trennt sie und schließt den Eingang ab.
 
 ## Änderungen gegenüber V2.5
 
@@ -227,7 +231,7 @@ Die V2.6 ist die Fassung des [IR-RF-Controllers](../README.md#deutsch) mit geste
 | LED5, LED6 | LED | Status-LEDs S1 und S2 |
 | TP1 bis TP17 | Testpunkte | Messpunkte für Signale und Versorgungen |
 
-Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller_V2.6_top.pdf) zeigt alle Bezeichner.
+Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller-Dev_V2.6_top.pdf) zeigt alle Bezeichner.
 
 ### Erweiterungsanschluss J4
 
@@ -316,8 +320,8 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
 | Ordner | Inhalt |
 |---|---|
-| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller_V2.6_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller_V2.6_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller_V2.6_schematic_overview_A3.pdf`](schematic/IR-RF-Controller_V2.6_schematic_overview_A3.pdf)) Die PDF sind in englischer Sprache. |
-| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, Bestückungsplan mit allen Bezeichnern ([`Assembly_IR-RF-Controller_V2.6_top.pdf`](manufacturing/Assembly_IR-RF-Controller_V2.6_top.pdf)), siehe die [README](manufacturing/README.md#deutsch) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Dev_V2.6_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.6_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Dev_V2.6_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.6_schematic_overview_A3.pdf)) Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, Bestückungsplan mit allen Bezeichnern ([`Assembly_IR-RF-Controller-Dev_V2.6_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Dev_V2.6_top.pdf)), siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertige Firmware-Images; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
