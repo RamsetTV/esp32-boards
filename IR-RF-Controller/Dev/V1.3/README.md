@@ -1,17 +1,19 @@
-# IR-RF-Controller V1.3
+# IR-RF-Controller Dev V1.3
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-V1.3 is a revision of the [IR-RF-Controller](../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-18.
+The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
+
+V1.3 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-18.
 
 ## Changes from V1.2
 
 - The text printed on the board is larger.
 - The pin names of the ESP32 module are printed on the board.
 
-Known faults of this revision that are corrected in a later revision concern the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../README.md#known-issues-of-v11).
+Known faults of this revision that are corrected in a later revision concern the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues-of-v11).
 
 ## Circuit
 
@@ -32,18 +34,20 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V1
 <details>
 <summary><b>Deutsch</b></summary>
 
-# IR-RF-Controller V1.3
+# IR-RF-Controller Dev V1.3
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-Die V1.3 ist eine Fassung des [IR-RF-Controllers](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 18.11.2026.
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
+
+Die V1.3 ist eine Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 18.11.2026.
 
 ## Änderungen gegenüber der V1.2
 
 - Die Beschriftung auf der Platine ist größer.
 - Die Pin-Namen des ESP32-Moduls sind auf die Platine gedruckt.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen den DMX-Baustein ISO3082, den Schalter U2 (LM66100), die Betriebs-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../README.md#deutsch).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen den DMX-Baustein ISO3082, den Schalter U2 (LM66100), die Betriebs-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../../README.md#deutsch).
 
 ## Schaltung
 
