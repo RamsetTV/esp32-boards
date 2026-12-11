@@ -6,7 +6,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it. The pin assignment is identical for V2.1 to V2.5.
 
-**Licence:** these files are derived from WLED. They are licensed under the **EUPL 1.2** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
+**Licence:** these files are derived from WLED. They are licensed under the **EUPL 1.2** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder. The ready-made firmware images (stored in the `firmware` folder of revision V2.5) also contain libraries and parts of the platform for the ESP32. At least one of these components states the GNU General Public License version 3 (GPLv3) as its licence. The images as a whole are therefore distributed under the GPLv3 (compatibility clause in Article 5 of the EUPL). The file [`THIRD_PARTY_NOTICES.md`](../../V2.5/firmware/THIRD_PARTY_NOTICES.md) in that folder lists all components, their licences and the source code.
 
 ## Files
 
@@ -53,7 +53,7 @@ Later updates are installed through the WLED web interface (manual OTA update). 
 
 ## Compiling the firmware
 
-The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
+The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff53aea742d17063b985906c`). The ready-made images are built from unmodified WLED 16.0.1 with the build settings in the folder of revision V2.5. The file [`THIRD_PARTY_NOTICES.md`](../../V2.5/firmware/THIRD_PARTY_NOTICES.md) lists the complete source code of the images.
 
 1. The WLED source code is downloaded in this version.
 2. The file `platformio_override.ini` is copied into the WLED folder.
@@ -85,7 +85,7 @@ Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für 
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet. Die Pin-Belegung ist für V2.1 bis V2.5 gleich.
 
-**Lizenz:** Diese Dateien sind von WLED abgeleitet. Sie stehen unter der **EUPL 1.2** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
+**Lizenz:** Diese Dateien sind von WLED abgeleitet. Sie stehen unter der **EUPL 1.2** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht. Die fertigen Firmware-Images (im Ordner `firmware` der Fassung V2.5) enthalten außerdem Bibliotheken und Teile der Plattform für den ESP32. Mindestens eine dieser Komponenten gibt die GNU General Public License Version 3 (GPLv3) als Lizenz an. Die Images als Ganzes werden deshalb unter der GPLv3 weitergegeben (Kompatibilitätsklausel in Artikel 5 der EUPL). Die Datei [`THIRD_PARTY_NOTICES.md`](../../V2.5/firmware/THIRD_PARTY_NOTICES.md#deutsch) in diesem Ordner nennt alle Komponenten, ihre Lizenzen und den Quellcode.
 
 ## Dateien
 
@@ -132,7 +132,7 @@ Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Up
 
 ## Firmware übersetzen
 
-Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1aaec6ff53aea742d17063b985906c`).
+Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1aaec6ff53aea742d17063b985906c`). Die fertigen Images werden aus unverändertem WLED 16.0.1 mit den Build-Einstellungen im Ordner der Fassung V2.5 gebaut. Die Datei [`THIRD_PARTY_NOTICES.md`](../../V2.5/firmware/THIRD_PARTY_NOTICES.md#deutsch) nennt den vollständigen Quellcode der Images.
 
 1. Der Quellcode von WLED wird in dieser Version heruntergeladen.
 2. Die Datei `platformio_override.ini` wird in den WLED-Ordner kopiert.
