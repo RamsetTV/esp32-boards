@@ -8,7 +8,7 @@ V2.3 is a revision of the [LED-Controller Nano](../README.md) with a soldered ES
 
 ## Changes from V2.2
 
-- The text printed on the board follows the scheme of the Lite: the output terminal is labelled "+ D −", the output and the fuse value are printed on the bottom side, and the title on the bottom side, which was printed mirrored, is corrected.
+- The text printed on the board follows the scheme of the Lite Dev: the output terminal is labelled "+ D −", the output and the fuse value are printed on the bottom side, and the title on the bottom side, which was printed mirrored, is corrected.
 - Three ground vias are moved and one is removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper.
 
 The open points of the current revision V2.5 also apply to this revision: the small distance between C7 and U2, the name of U2 in the placement file and the inductor L1, which can only be soldered with hot air. These points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
@@ -37,7 +37,7 @@ Die V2.3 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit a
 
 ## Änderungen gegenüber der V2.2
 
-- Die Beschriftung auf der Platine folgt dem Schema der Lite: Die Ausgangsklemme ist mit „+ D −“ beschriftet, Ausgang und Sicherungswert sind auf der Unterseite aufgedruckt, und der Titel auf der Unterseite, der spiegelverkehrt gedruckt war, ist korrigiert.
+- Die Beschriftung auf der Platine folgt dem Schema der Lite Dev: Die Ausgangsklemme ist mit „+ D −“ beschriftet, Ausgang und Sicherungswert sind auf der Unterseite aufgedruckt, und der Titel auf der Unterseite, der spiegelverkehrt gedruckt war, ist korrigiert.
 - Drei Masse-Durchkontaktierungen sind versetzt und eine ist entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben.
 
 Die offenen Punkte der aktuellen Fassung V2.5 gelten auch für diese Fassung: der geringe Abstand zwischen C7 und U2, der Name von U2 in der Bestückungsdatei und die Spule L1, die sich nur mit Heißluft löten lässt. Diese Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).

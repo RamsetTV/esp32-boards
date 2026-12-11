@@ -7,7 +7,7 @@
 // Only 2 mounting holes (diagonal); in the other two corners the board rests on support posts.
 // Positions are taken from the PCB layout data, heights from datasheets -> verify on the real parts.
 //
-// Construction (same as Lite and IR-RF, shared library gehaeuse_lib.scad):
+// Construction (same as Lite Dev and IR-RF, shared library gehaeuse_lib.scad):
 //  - base walls under all cutouts (cover the board underside and the solder joints)
 //  - screws: M3 x 16 socket head cap screws, head recessed in the base
 include <gehaeuse_lib.scad>
