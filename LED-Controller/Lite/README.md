@@ -51,7 +51,7 @@ A comparison with the other LED controllers (Nano, Mini, Lite Dev, Max Eco Dev a
 
 ## Licence
 
-The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../../README.md)). The `firmware` folder is derived from WLED and is licensed under the EUPL 1.2.
+The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../../README.md)). The `firmware` folder is derived from WLED and is licensed under the EUPL 1.2. The ready-made firmware images are distributed under the GPLv3 (see the file `THIRD_PARTY_NOTICES.md` in the `firmware` folders).
 
 ---
 
@@ -111,6 +111,6 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite Dev, Max Eco Dev
 
 ## Lizenz
 
-Die Dateien der Platine stehen unter CC BY-NC-SA 4.0 (siehe [Hauptseite](../../README.md#deutsch)). Der Ordner `firmware` ist von WLED abgeleitet und steht unter der EUPL 1.2.
+Die Dateien der Platine stehen unter CC BY-NC-SA 4.0 (siehe [Hauptseite](../../README.md#deutsch)). Der Ordner `firmware` ist von WLED abgeleitet und steht unter der EUPL 1.2. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben (siehe die Datei `THIRD_PARTY_NOTICES.md` in den Ordnern `firmware`).
 
 </details>

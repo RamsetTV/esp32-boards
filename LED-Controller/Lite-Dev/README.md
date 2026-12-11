@@ -8,7 +8,7 @@ Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was 
 
 <img src="../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D view of the LED-Controller Lite Dev, revision V2.5" width="640">
 
-*3D view of revision V2.5 (design, shown without the ESP32 module).*
+*3D view of revision V2.5 (design, shown without the ESP32 module). The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
 **Prototype, work in progress.** Only revision V2.0 is verified in hardware (partly). V2.0 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design and have not been tested in hardware.
 
@@ -88,7 +88,7 @@ Note on the revisions V2.1 to V2.5:
 
 ## Firmware
 
-Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. Each `firmware` folder also contains two ready-made firmware images: one for the first installation through USB and one for updates through the WLED web interface. They have been compiled and have not been installed on a board yet. Details are in the README of each `firmware` folder.
+Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. Each `firmware` folder also contains two ready-made firmware images: one for the first installation through USB and one for updates through the WLED web interface. They have been compiled and have not been installed on a board yet. Details are in the README of each `firmware` folder.
 
 ## Notes on the files
 
@@ -114,7 +114,7 @@ Bis zum 25.11.2026 hieß die Platine „Light“, bis zum 10.12.2026 „Lite“.
 
 <img src="../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev, Fassung V2.5" width="640">
 
-*3D-Ansicht der Fassung V2.5 (Entwurf, ohne das ESP32-Modul dargestellt).*
+*3D-Ansicht der Fassung V2.5 (Entwurf, ohne das ESP32-Modul dargestellt). Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 **Prototyp, Work in Progress.** Nur die Fassung V2.0 ist in Hardware geprüft (teilweise). Die V2.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
 
@@ -194,7 +194,7 @@ Hinweis zu den Fassungen V2.1 bis V2.5:
 
 ## Firmware
 
-Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Jeder Ordner `firmware` enthält außerdem zwei fertige Firmware-Images: eines für die erste Installation über USB und eines für Updates über die WLED-Oberfläche. Sie sind übersetzt und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
+Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Jeder Ordner `firmware` enthält außerdem zwei fertige Firmware-Images: eines für die erste Installation über USB und eines für Updates über die WLED-Oberfläche. Sie sind übersetzt und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 

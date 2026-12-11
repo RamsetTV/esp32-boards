@@ -6,7 +6,7 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 <img src="../images/LED-Controller-Nano_V2.5_3d.png" alt="3D view of the LED-Controller Nano, revision V2.5" width="480">
 
-*3D view of revision V2.5 (design).*
+*3D view of revision V2.5 (design). The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
 **Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
 
@@ -84,7 +84,7 @@ All values in this section are calculated from the board data, the schematic and
 
 ## Firmware
 
-The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The pin assignment is the same for all revisions. For this reason one pair of ready-made firmware images serves all revisions: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. The images have been compiled and have not been installed on a board yet. They are stored in the `firmware` folder of [V2.5](V2.5/firmware/README.md); the README of every other `firmware` folder links to them and lists their SHA256 values. Details are in the README of each `firmware` folder.
+The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for all revisions. For this reason one pair of ready-made firmware images serves all revisions: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. The images have been compiled and have not been installed on a board yet. They are stored in the `firmware` folder of [V2.5](V2.5/firmware/README.md); the README of every other `firmware` folder links to them and lists their SHA256 values. Details are in the README of each `firmware` folder.
 
 ## Notes on the files
 
@@ -109,7 +109,7 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 <img src="../images/LED-Controller-Nano_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Nano, Fassung V2.5" width="480">
 
-*3D-Ansicht der Fassung V2.5 (Entwurf).*
+*3D-Ansicht der Fassung V2.5 (Entwurf). Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 
@@ -187,7 +187,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Firmware
 
-Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images allen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Sie liegen im Ordner `firmware` der [V2.5](V2.5/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` verweist darauf und nennt ihre SHA256-Werte. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
+Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images allen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Sie liegen im Ordner `firmware` der [V2.5](V2.5/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` verweist darauf und nennt ihre SHA256-Werte. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 

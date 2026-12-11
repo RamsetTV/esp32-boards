@@ -6,7 +6,7 @@
 
 <img src="../../images/LED-Controller-Mini_V2.6_3d.png" alt="3D view of the LED-Controller Mini, revision V2.6" width="640">
 
-*3D view of the design.*
+*3D view of the design. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
 V2.6 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1). Date of the revision: 2026-11-26.
 
@@ -45,7 +45,7 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 
 <img src="../../images/LED-Controller-Mini_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Mini, Fassung V2.6" width="640">
 
-*3D-Ansicht des Entwurfs.*
+*3D-Ansicht des Entwurfs. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 Die V2.6 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1). Datum der Fassung: 26.11.2026.
 
