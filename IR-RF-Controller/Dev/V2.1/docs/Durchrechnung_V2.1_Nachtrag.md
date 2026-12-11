@@ -1,4 +1,4 @@
-# IR-RF-Controller V2.1 – Nachtrag zur Durchrechnung
+# IR-RF-Controller Dev V2.1 – Nachtrag zur Durchrechnung
 
 Stand 21.11.2026. Gilt zusätzlich zu [Durchrechnung_V2.0.md](../../V2.0/docs/Durchrechnung_V2.0.md); alles dort Gerechnete bleibt gültig.
 Soll-Netzliste: `netlist_irrf_v21.mjs` (78 Bauteile, 55 Netze, deckungsgleich mit dem Layout). V2.1 hat den Status Entwurf, alle Werte sind gerechnet.
