@@ -4,11 +4,11 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-<img src="../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D view of the IR-RF-Controller Pro, revision V3.0" width="640">
+<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D view of the IR-RF-Controller Pro, revision V3.0" width="640">
 
 *3D view of the design.*
 
-Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../README.md). It has the same functions as [V2.6](../V2.6/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
+Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.6](../../Dev/V2.6/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
 
 ## Differences from V2.6
 
@@ -83,7 +83,7 @@ The ESD protection on J4 is an SRV05-4 device.
 
 ## DMX
 
-The DMX part has the same design as on V2.6: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.6](../V2.6/README.md#dmx).
+The DMX part has the same design as on V2.6: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.6](../../Dev/V2.6/README.md#dmx).
 
 In the THRU position both transceivers are connected to the same line. There is no hardware lock. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT Sender" must stay off.
 
@@ -158,11 +158,11 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-<img src="../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro, Fassung V3.0" width="640">
+<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro, Fassung V3.0" width="640">
 
 *3D-Ansicht des Entwurfs.*
 
-Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.6](../V2.6/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
+Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.6](../../Dev/V2.6/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
 
 ## Unterschiede zur V2.6
 
@@ -237,7 +237,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 
 ## DMX
 
-Der DMX-Teil ist wie bei der V2.6 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.6](../V2.6/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.6 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.6](../../Dev/V2.6/README.md#deutsch).
 
 In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT Sender“ dann aus bleiben.
 
