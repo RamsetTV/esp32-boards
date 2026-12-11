@@ -36,7 +36,7 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 
 Board size: 94 × 61 mm.
 
-A comparison with the other LED controllers (Nano, Lite, Lite S3, Max Eco and Max) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Nano, Lite Dev, Lite, Max Eco Dev and Max Dev) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -44,7 +44,7 @@ A comparison with the other LED controllers (Nano, Lite, Lite S3, Max Eco and Ma
 |---|---|---|---|---|
 | [V2.1](V2.1/README.md) | 2026-11-08 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | oldest revision that is available: the first state (V2.0) with the corrections of the same day (separate measuring lines from the INA226 to the measuring resistor; capacitor C34 directly at the input of the 5 V converter) |
 | [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | resistor R25 changed from 24 kΩ to 24.9 kΩ (5 V supply of the control electronics at 5.0 V instead of 5.17 V); 240 vias removed from the power areas; text printed on the board changed to the scheme of the Lite (larger text, fuse values printed, outputs also labelled on the bottom side) |
+| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | resistor R25 changed from 24 kΩ to 24.9 kΩ (5 V supply of the control electronics at 5.0 V instead of 5.17 V); 240 vias removed from the power areas; text printed on the board changed to the scheme of the Lite Dev (larger text, fuse values printed, outputs also labelled on the bottom side) |
 | [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | DC socket moved outward by 1.25 mm, so that its front face is level with the outer side of the enclosure wall |
 | [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
 | [V2.6](V2.6/README.md) | 2026-11-26 | design | manufacturing data, firmware settings and firmware images | microphone connectors moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11 |
@@ -73,7 +73,7 @@ Limits that apply to all revisions:
 
 - **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 15 A. The fuses F3 and F4 of the outputs have a value of 7.5 A each. Each output is designed for a continuous current of 5 A, and both outputs together for 10 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
 - **R47 and R48** (330 Ω in the data lines) are protective resistors. If a data line touches a supply voltage of 24 V, the resistor is destroyed and the other parts remain intact. The resistor must then be replaced.
-- **Temperature sensor:** the Mini uses the same sensor type as the Lite (DS18B20U(MY), LCSC C22360666). On the Lite V2.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
+- **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
 - **Operation with 5 V:** at least about 4.6 V must arrive at the input of the board. With long, thin supply lines and a high current, the supply of the level shifter otherwise falls below 4.5 V.
 - **Only USB connected:** the level shifter is then supplied and drives the data line of an LED strip that has no supply. The 330 Ω resistor limits the current to about 12 mA.
 - **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V.
@@ -84,7 +84,7 @@ All values in this section are calculated from the board data, the schematic and
 
 - Nothing has been tested in hardware. All revisions have the status design.
 - Automatic checks of the current revision V2.6 (run on 2026-11-26): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (94 parts, no pin differences). A separate connection check found no open connection in the 56 nets that it checks (all nets except ground). There are no track ends without a connection.
-- The circuit of revision V2.2 was compared part by part with the circuit of the Lite on 2026-11-22. The parts that differ from the Lite were checked against the datasheets. No circuit fault was found.
+- The circuit of revision V2.2 was compared part by part with the circuit of the Lite Dev on 2026-11-22. The parts that differ from the Lite Dev were checked against the datasheets. No circuit fault was found.
 - The pin assignment of the integrated circuits and of the ESP32-S3 module was compared with the datasheets of the manufacturers on 2026-11-23 (revision V2.5). No wiring error was found.
 - Not checked: the voltage drop in the power path at a supply of 5 V and the heating in an enclosure. The current-carrying capacity of the copper areas was not recalculated. Electromagnetic compatibility was not examined.
 - These checks do not prove that the board works.
@@ -146,7 +146,7 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 
 Größe der Platine: 94 × 61 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Lite S3, Max Eco und Max) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Nano, Lite Dev, Lite, Max Eco Dev und Max Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 
@@ -154,7 +154,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Lite S3, Max Eco und 
 |---|---|---|---|---|
 | [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
 | [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite Dev angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
 | [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.6](V2.6/README.md#deutsch) | 26.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
@@ -183,7 +183,7 @@ Grenzen, die für alle Fassungen gelten:
 
 - **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 15 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 10 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
 - **R47 und R48** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung eine Versorgungsspannung von 24 V berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden.
-- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite (DS18B20U(MY), LCSC C22360666). Auf der Lite V2.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
+- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
 - **Betrieb mit 5 V:** Am Eingang der Platine müssen mindestens etwa 4,6 V ankommen. Bei langen, dünnen Zuleitungen und hohem Strom sinkt die Versorgung des Pegelwandlers sonst unter 4,5 V.
 - **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat. Der Widerstand von 330 Ω begrenzt den Strom auf etwa 12 mA.
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V.
@@ -194,7 +194,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 - In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
 - Automatische Prüfungen der aktuellen Fassung V2.6 (ausgeführt am 26.11.2026): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (94 Bauteile, keine Abweichung bei den Anschlüssen). Eine eigene Verbindungsprüfung hat in den 56 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung.
-- Die Schaltung der Fassung V2.2 wurde am 22.11.2026 Bauteil für Bauteil mit der Schaltung der Lite verglichen. Die Bauteile, die von der Lite abweichen, wurden gegen die Datenblätter geprüft. Dabei wurde kein Schaltungsfehler gefunden.
+- Die Schaltung der Fassung V2.2 wurde am 22.11.2026 Bauteil für Bauteil mit der Schaltung der Lite Dev verglichen. Die Bauteile, die von der Lite Dev abweichen, wurden gegen die Datenblätter geprüft. Dabei wurde kein Schaltungsfehler gefunden.
 - Die Anschlussbelegung der integrierten Schaltungen und des ESP32-S3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen (Fassung V2.5). Dabei wurde kein Verdrahtungsfehler gefunden.
 - Nicht geprüft: der Spannungsabfall im Leistungsweg bei einer Versorgung mit 5 V und die Erwärmung in einem Gehäuse. Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Die elektromagnetische Verträglichkeit wurde nicht untersucht.
 - Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
