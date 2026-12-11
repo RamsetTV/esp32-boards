@@ -1,4 +1,4 @@
-# Firmware for IR-RF-Controller V2.0
+# Firmware for IR-RF-Controller Dev V2.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
@@ -41,8 +41,8 @@ The images were compiled from `ir-rf-controller_v1.1_neutral.yaml` with ESPHome 
 
 | File | Use | SHA256 |
 |---|---|---|
-| `IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `0187519bbffb66c23ca797910e2a2057dde08140c9c8e14f9728be3e5be684e4` |
-| `IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `0ac21608c6e1b3dab9af1c64ad444869c96c6abac3b4f75c5db7aeef90f33999` |
+| `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `0187519bbffb66c23ca797910e2a2057dde08140c9c8e14f9728be3e5be684e4` |
+| `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `0ac21608c6e1b3dab9af1c64ad444869c96c6abac3b4f75c5db7aeef90f33999` |
 
 **The images are intended only for the first setup.** As long as one of these images is installed, the following applies:
 
@@ -56,9 +56,9 @@ Right after the board has been added to Home Assistant, the image must be replac
 The firmware is installed through the USB port of the ESP32 DevKitC. While the DevKit is plugged into the board, the relay K1 stands directly in front of this port, and a USB plug cannot be inserted. For the first installation the DevKit is therefore taken out of its socket strips and plugged in again afterwards.
 
 1. The DevKit is taken out of its socket strips and connected to the computer with a USB cable.
-2. The file `IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin` is installed in one of the following ways:
-   - With esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin`
-   - With [ESPHome Web](https://web.esphome.io) in a browser with Web Serial (for example Chrome or Edge): after the buttons "Connect" and "Install", the file `IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin` is selected.
+2. The file `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin` is installed in one of the following ways:
+   - With esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin`
+   - With [ESPHome Web](https://web.esphome.io) in a browser with Web Serial (for example Chrome or Edge): after the buttons "Connect" and "Install", the file `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin` is selected.
 3. The DevKit is plugged into the board again.
 
 ## Setup after the first start
@@ -70,9 +70,9 @@ The firmware is installed through the USB port of the ESP32 DevKitC. While the D
 
 ## Update
 
-Later updates are installed over Wi-Fi (OTA update or setup page of the access point). The file `IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin` is not suitable for the first installation. It is used only for an update of a board on which ESPHome already runs:
+Later updates are installed over Wi-Fi (OTA update or setup page of the access point). The file `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_ota.bin` is not suitable for the first installation. It is used only for an update of a board on which ESPHome already runs:
 
-- With the ESPHome command line: `esphome upload --file IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin --device <IP address>`
+- With the ESPHome command line: `esphome upload --file IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_ota.bin --device <IP address>`
 - Through the setup page of the access point.
 
 ## Compiling the firmware
@@ -92,7 +92,7 @@ The files were compiled with ESPHome 2026.11.1.
 - **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
 - **Log:** the log is output through the network (ESPHome, Home Assistant) and on the USB port of the DevKitC (115200 baud). The USB port can be used only while the DevKit is not plugged into the board, because the relay K1 stands in front of it.
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3 (GPIO22). A resistor of 4.7 kΩ between J4 pin 3 and J4 pin 1 (3.3 V) is needed, or a sensor module with this resistor. The option is not active in the images.
-- **DMX transceiver ISO3082 (V1.1 to V1.3):** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s (see the known issues of V1.1 on the [page of the IR-RF-Controller](../../README.md#known-issues-of-v11)). V2.0 uses the ISO3088.
+- **DMX transceiver ISO3082 (V1.1 to V1.3):** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s (see the known issues of V1.1 on the [page of the IR-RF-Controller](../../../README.md#known-issues-of-v11)). V2.0 uses the ISO3088.
 - The names of the entities are in German.
 
 ## Pin assignment
@@ -133,7 +133,7 @@ Expansion header J4: pin 1 = 3.3 V, pin 2 = GND, pin 3 = GPIO22, pin 4 = GPIO36,
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den IR-RF-Controller V2.0
+# Firmware für den IR-RF-Controller Dev V2.0
 
 Dieser Ordner enthält eine Kopie der Firmware der Fassung [V1.1](../../V1.1/firmware/README.md#deutsch): die ESPHome-Konfiguration und fertige Firmware-Images. Die Fassungen V1.1, V1.2, V1.3 und V2.0 haben dieselbe Pin-Belegung des ESP32 (Vergleich der Netzlisten in den Fertigungsdaten). Die Konfiguration und die Images sind deshalb für diese Fassungen gleich. Die Dateinamen und die Projektversion, die Home Assistant anzeigt, beziehen sich auf die V1.1.
 
@@ -174,8 +174,8 @@ Die Images wurden aus `ir-rf-controller_v1.1_neutral.yaml` mit ESPHome 2026.11.1
 
 | Datei | Verwendung | SHA256 |
 |---|---|---|
-| `IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `0187519bbffb66c23ca797910e2a2057dde08140c9c8e14f9728be3e5be684e4` |
-| `IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `0ac21608c6e1b3dab9af1c64ad444869c96c6abac3b4f75c5db7aeef90f33999` |
+| `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `0187519bbffb66c23ca797910e2a2057dde08140c9c8e14f9728be3e5be684e4` |
+| `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `0ac21608c6e1b3dab9af1c64ad444869c96c6abac3b4f75c5db7aeef90f33999` |
 
 **Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, gilt:
 
@@ -189,9 +189,9 @@ Gleich nachdem die Platine in Home Assistant eingebunden ist, muss das Image dur
 Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange das DevKit auf der Platine steckt, steht das Relais K1 direkt vor diesem Anschluss, und ein USB-Stecker lässt sich nicht einstecken. Für die erste Installation wird das DevKit deshalb aus den Buchsenleisten gezogen und danach wieder gesteckt.
 
 1. Das DevKit wird aus den Buchsenleisten gezogen und über ein USB-Kabel mit dem Computer verbunden.
-2. Die Datei `IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin` wird auf einem der folgenden Wege aufgespielt:
-   - Mit esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin`
-   - Mit [ESPHome Web](https://web.esphome.io) in einem Browser mit Web Serial (zum Beispiel Chrome oder Edge): Nach den Schaltflächen „Connect“ und „Install“ wird die Datei `IR-RF-Controller_V1.1_ESPHome-2026.11.1_factory.bin` ausgewählt.
+2. Die Datei `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin` wird auf einem der folgenden Wege aufgespielt:
+   - Mit esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin`
+   - Mit [ESPHome Web](https://web.esphome.io) in einem Browser mit Web Serial (zum Beispiel Chrome oder Edge): Nach den Schaltflächen „Connect“ und „Install“ wird die Datei `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_factory.bin` ausgewählt.
 3. Das DevKit wird wieder auf die Platine gesteckt.
 
 ## Einrichtung nach dem ersten Start
@@ -203,9 +203,9 @@ Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange
 
 ## Update
 
-Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseite des Zugangspunkts). Die Datei `IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin` eignet sich nicht für die erste Installation. Sie dient nur dem Update einer Platine, auf der ESPHome bereits läuft:
+Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseite des Zugangspunkts). Die Datei `IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_ota.bin` eignet sich nicht für die erste Installation. Sie dient nur dem Update einer Platine, auf der ESPHome bereits läuft:
 
-- Mit der ESPHome-Befehlszeile: `esphome upload --file IR-RF-Controller_V1.1_ESPHome-2026.11.1_ota.bin --device <IP-Adresse>`
+- Mit der ESPHome-Befehlszeile: `esphome upload --file IR-RF-Controller-Dev_V1.1_ESPHome-2026.11.1_ota.bin --device <IP-Adresse>`
 - Über die Einrichtungsseite des Zugangspunkts.
 
 ## Firmware übersetzen
@@ -225,7 +225,7 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 - **OTA-Update:** Zu Beginn eines OTA-Updates über ESPHome oder Home Assistant schaltet die Firmware den Nebel aus und sendet noch einen DMX-Rahmen mit ausgeschaltetem Nebel. Während der Übertragung werden keine DMX-Rahmen gesendet. Ein Firmware-Upload über die Einrichtungsseite des Zugangspunkts enthält diesen Schritt nicht.
 - **Protokoll:** Das Protokoll wird über das Netzwerk (ESPHome, Home Assistant) und am USB-Anschluss des DevKitC (115200 Baud) ausgegeben. Der USB-Anschluss ist nur nutzbar, solange das DevKit nicht auf der Platine steckt, weil das Relais K1 davor steht.
 - **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3 (GPIO22). Dafür wird ein Widerstand mit 4,7 kΩ zwischen J4 Stift 3 und J4 Stift 1 (3,3 V) benötigt oder ein Sensormodul mit diesem Widerstand. In den Images ist die Option nicht aktiv.
-- **DMX-Baustein ISO3082 (V1.1 bis V1.3):** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s (siehe die bekannten Fehler der V1.1 auf der [Seite des IR-RF-Controllers](../../README.md#deutsch)). Die V2.0 verwendet den ISO3088.
+- **DMX-Baustein ISO3082 (V1.1 bis V1.3):** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s (siehe die bekannten Fehler der V1.1 auf der [Seite des IR-RF-Controllers](../../../README.md#deutsch)). Die V2.0 verwendet den ISO3088.
 - Die Namen der Entitäten sind deutsch.
 
 ## Pin-Belegung
