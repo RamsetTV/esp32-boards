@@ -6,7 +6,7 @@ These manufacturing files are an export of revision V2.7 as designed. **The file
 
 ## Folders
 
-Both folders contain files with the same names: the Gerber archive `Gerber_LED-Controller-Lite-S3_V2.7.zip`, the bill of materials `BOM_LED-Controller-Lite-S3_V2.7.csv` and the placement file `CPL_LED-Controller-Lite-S3_V2.7.csv`.
+Both folders contain files with the same names: the Gerber archive `Gerber_LED-Controller-Lite_V2.7.zip`, the bill of materials `BOM_LED-Controller-Lite_V2.7.csv` and the placement file `CPL_LED-Controller-Lite_V2.7.csv`.
 
 | Folder | Content |
 |---|---|
@@ -17,7 +17,7 @@ The board has four copper layers. All parts are on the top side. The through-hol
 
 ## Assembly drawing
 
-The assembly drawing [`Assembly_LED-Controller-Lite-S3_V2.7_top.pdf`](Assembly_LED-Controller-Lite-S3_V2.7_top.pdf) shows all 154 designators, pin 1 and the polarity marks. Page 1 shows the whole board, pages 2 and 3 show the upper and the lower half at a larger scale. Page 1 is also available as an image: [`Assembly_LED-Controller-Lite-S3_V2.7_top.png`](Assembly_LED-Controller-Lite-S3_V2.7_top.png).
+The assembly drawing [`Assembly_LED-Controller-Lite_V2.7_top.pdf`](Assembly_LED-Controller-Lite_V2.7_top.pdf) shows all 154 designators, pin 1 and the polarity marks. Page 1 shows the whole board, pages 2 and 3 show the upper and the lower half at a larger scale. Page 1 is also available as an image: [`Assembly_LED-Controller-Lite_V2.7_top.png`](Assembly_LED-Controller-Lite_V2.7_top.png).
 
 ## Notes for the order
 
@@ -40,7 +40,7 @@ Diese Fertigungsdaten sind ein Export der Fassung V2.7, wie sie entworfen ist. *
 
 ## Ordner
 
-Beide Ordner enthalten Dateien mit gleichen Namen: das Gerber-Archiv `Gerber_LED-Controller-Lite-S3_V2.7.zip`, die Stückliste `BOM_LED-Controller-Lite-S3_V2.7.csv` und die Bestückungsdatei `CPL_LED-Controller-Lite-S3_V2.7.csv`.
+Beide Ordner enthalten Dateien mit gleichen Namen: das Gerber-Archiv `Gerber_LED-Controller-Lite_V2.7.zip`, die Stückliste `BOM_LED-Controller-Lite_V2.7.csv` und die Bestückungsdatei `CPL_LED-Controller-Lite_V2.7.csv`.
 
 | Ordner | Inhalt |
 |---|---|
@@ -51,7 +51,7 @@ Die Platine hat vier Kupferlagen. Alle Bauteile liegen auf der Oberseite. Die be
 
 ## Bestückungsplan
 
-Der Bestückungsplan [`Assembly_LED-Controller-Lite-S3_V2.7_top.pdf`](Assembly_LED-Controller-Lite-S3_V2.7_top.pdf) zeigt alle 154 Bezeichner, Pin 1 und die Polungsmarken. Seite 1 zeigt die ganze Platine, die Seiten 2 und 3 zeigen die obere und die untere Hälfte in größerem Maßstab. Seite 1 gibt es auch als Bild: [`Assembly_LED-Controller-Lite-S3_V2.7_top.png`](Assembly_LED-Controller-Lite-S3_V2.7_top.png).
+Der Bestückungsplan [`Assembly_LED-Controller-Lite_V2.7_top.pdf`](Assembly_LED-Controller-Lite_V2.7_top.pdf) zeigt alle 154 Bezeichner, Pin 1 und die Polungsmarken. Seite 1 zeigt die ganze Platine, die Seiten 2 und 3 zeigen die obere und die untere Hälfte in größerem Maßstab. Seite 1 gibt es auch als Bild: [`Assembly_LED-Controller-Lite_V2.7_top.png`](Assembly_LED-Controller-Lite_V2.7_top.png).
 
 ## Hinweise für die Bestellung
 

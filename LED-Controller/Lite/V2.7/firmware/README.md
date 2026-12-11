@@ -1,4 +1,4 @@
-# Firmware for LED-Controller Lite S3 V2.7
+# Firmware for LED-Controller Lite V2.7
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
@@ -18,7 +18,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 | `patches/temperature_sensor_clone.patch` | Temperature sensor: the firmware also accepts DS18B20-compatible sensors whose serial number has an invalid checksum. If no sensor answers at the start, the firmware searches again every 15 seconds. In the case of an error, the information page shows a diagnostic line. The label of the diagnostic line is in German (Temp-Diagnose). |
 | `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in German. |
 
-The patches `ina226_shunt_microohm.patch`, `temperature_sensor_clone.patch` and `optional_ir_code_display.patch` are the same files as in the `firmware` folders of the LED-Controller Lite.
+The patches `ina226_shunt_microohm.patch`, `temperature_sensor_clone.patch` and `optional_ir_code_display.patch` are the same files as in the `firmware` folders of the LED-Controller Lite Dev.
 
 ## Functions
 
@@ -35,8 +35,8 @@ The images were compiled from the files in this folder with WLED 16.0.1 (build e
 
 | File | Use | SHA256 |
 |---|---|---|
-| `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `ed8c4e1216b3cb38fc69e2d14696a12832616709da4d9a344cc8207b2af4d934` |
-| `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_update.bin` | Update of a board on which this firmware is already running (release name `LED-Controller_Lite_S3`) | `10f6f5256743b4798d2498c7f6e6773e574d1105f3b455ae6a3af2bdd60130a7` |
+| `LED-Controller-Lite_V2.7_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `b6a0953b77ac8871d8b63400e282840ceaeab9467b1b9fb857bb693953ddafc7` |
+| `LED-Controller-Lite_V2.7_WLED-16.0.1_update.bin` | Update of a board on which this firmware is already running (release name `LED-Controller_Lite`) | `41ae7dc91afbcb6677d6d86a878600448886937159d29f044435d3dbcadfadde` |
 
 **This revision has the status design. The images have not been installed on a board.**
 
@@ -45,7 +45,7 @@ The images were compiled from the files in this folder with WLED 16.0.1 (build e
 The firmware is installed through the onboard USB-C port J3.
 
 1. The board is connected to the computer with a USB cable.
-2. The file `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Lite-S3_V2.7_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
+2. The file `LED-Controller-Lite_V2.7_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Lite_V2.7_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
 
 ### Download mode
 
@@ -68,7 +68,7 @@ WLED asks for the Wi-Fi data at the first start. After that, the following setti
 
 ## Update
 
-Later updates are installed through the WLED web interface (manual OTA update). The file `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_update.bin` is installed in this way. WLED 16 rejects a file with a different release name unless the option "Ignore firmware validation" is selected.
+Later updates are installed through the WLED web interface (manual OTA update). The file `LED-Controller-Lite_V2.7_WLED-16.0.1_update.bin` is installed in this way. WLED 16 rejects a file with a different release name unless the option "Ignore firmware validation" is selected.
 
 ## Compiling the firmware
 
@@ -77,10 +77,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 1. The WLED source code is downloaded in this version.
 2. The folder `patches` is copied into the WLED folder. The patches `ina226_shunt_microohm.patch`, `led_controller_board_usermod.patch` and `temperature_sensor_clone.patch` are applied there, for example with `git apply patches/led_controller_board_usermod.patch` or with `patch -p1 < patches/led_controller_board_usermod.patch`. The patch `optional_ir_code_display.patch` is optional and is not contained in the ready-made images.
 3. The file `platformio_override.ini` is copied into the WLED folder.
-4. The firmware is built with PlatformIO: `pio run -e led_controller_lite_s3`
+4. The firmware is built with PlatformIO: `pio run -e led_controller_lite`
 5. The firmware is installed, the first time through USB and later through the WLED web interface (manual OTA update).
 
-The full image is made from the build results with esptool 5 or later (with esptool 4 the command is `merge_bin`). The files `bootloader.bin`, `partitions.bin` and `firmware.bin` are in the folder `.pio/build/led_controller_lite_s3` of the WLED folder. The file `boot_app0.bin` is in the folder `tools/partitions` of the PlatformIO package `framework-arduinoespressif32`. Command: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
+The full image is made from the build results with esptool 5 or later (with esptool 4 the command is `merge_bin`). The files `bootloader.bin`, `partitions.bin` and `firmware.bin` are in the folder `.pio/build/led_controller_lite` of the WLED folder. The file `boot_app0.bin` is in the folder `tools/partitions` of the PlatformIO package `framework-arduinoespressif32`. Command: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
 ## Operation
 
@@ -117,7 +117,7 @@ GPIO 0 and GPIO 46 are strapping pins of the ESP32-S3. The resistor R80 keeps GP
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den LED-Controller Lite S3 V2.7
+# Firmware für den LED-Controller Lite V2.7
 
 Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt.
 
@@ -135,7 +135,7 @@ Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für 
 | `patches/temperature_sensor_clone.patch` | Temperatursensor: Die Firmware akzeptiert auch DS18B20-kompatible Sensoren, deren Seriennummer eine ungültige Prüfsumme hat. Antwortet beim Start kein Sensor, sucht die Firmware alle 15 Sekunden erneut. Bei einem Fehler zeigt die Informationsseite eine Diagnosezeile. Die Bezeichnung der Diagnosezeile ist auf Deutsch (Temp-Diagnose). |
 | `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Deutsch. |
 
-Die Patches `ina226_shunt_microohm.patch`, `temperature_sensor_clone.patch` und `optional_ir_code_display.patch` sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite.
+Die Patches `ina226_shunt_microohm.patch`, `temperature_sensor_clone.patch` und `optional_ir_code_display.patch` sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite Dev.
 
 ## Funktionen
 
@@ -152,8 +152,8 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (B
 
 | Datei | Verwendung | SHA256 |
 |---|---|---|
-| `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_full.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `ed8c4e1216b3cb38fc69e2d14696a12832616709da4d9a344cc8207b2af4d934` |
-| `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_update.bin` | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Lite_S3`) | `10f6f5256743b4798d2498c7f6e6773e574d1105f3b455ae6a3af2bdd60130a7` |
+| `LED-Controller-Lite_V2.7_WLED-16.0.1_full.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `b6a0953b77ac8871d8b63400e282840ceaeab9467b1b9fb857bb693953ddafc7` |
+| `LED-Controller-Lite_V2.7_WLED-16.0.1_update.bin` | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Lite`) | `41ae7dc91afbcb6677d6d86a878600448886937159d29f044435d3dbcadfadde` |
 
 **Diese Fassung hat den Status Entwurf. Die Images sind auf keiner Platine installiert worden.**
 
@@ -162,7 +162,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (B
 Die Firmware wird über den Onboard-USB-C-Anschluss J3 aufgespielt.
 
 1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
-2. Die Datei `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Lite-S3_V2.7_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
+2. Die Datei `LED-Controller-Lite_V2.7_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Lite_V2.7_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
 
 ### Download-Modus
 
@@ -185,7 +185,7 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 
 ## Update
 
-Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite-S3_V2.7_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
+Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite_V2.7_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
 
 ## Firmware übersetzen
 
@@ -194,10 +194,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 1. Der Quellcode von WLED wird in dieser Version heruntergeladen.
 2. Der Ordner `patches` wird in den WLED-Ordner kopiert. Dort werden die Patches `ina226_shunt_microohm.patch`, `led_controller_board_usermod.patch` und `temperature_sensor_clone.patch` angewendet, zum Beispiel mit `git apply patches/led_controller_board_usermod.patch` oder mit `patch -p1 < patches/led_controller_board_usermod.patch`. Der Patch `optional_ir_code_display.patch` ist optional und in den fertigen Images nicht enthalten.
 3. Die Datei `platformio_override.ini` wird in den WLED-Ordner kopiert.
-4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_lite_s3`
+4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_lite`
 5. Die Firmware wird aufgespielt, beim ersten Mal über USB und später über die WLED-Oberfläche (manuelles OTA-Update).
 
-Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Übersetzens erstellt (mit esptool 4 heißt der Befehl `merge_bin`). Die Dateien `bootloader.bin`, `partitions.bin` und `firmware.bin` liegen im Ordner `.pio/build/led_controller_lite_s3` des WLED-Ordners. Die Datei `boot_app0.bin` liegt im Ordner `tools/partitions` des PlatformIO-Pakets `framework-arduinoespressif32`. Befehl: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
+Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Übersetzens erstellt (mit esptool 4 heißt der Befehl `merge_bin`). Die Dateien `bootloader.bin`, `partitions.bin` und `firmware.bin` liegen im Ordner `.pio/build/led_controller_lite` des WLED-Ordners. Die Datei `boot_app0.bin` liegt im Ordner `tools/partitions` des PlatformIO-Pakets `framework-arduinoespressif32`. Befehl: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
 ## Betrieb
 

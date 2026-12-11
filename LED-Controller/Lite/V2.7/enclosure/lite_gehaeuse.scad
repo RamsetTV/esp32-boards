@@ -1,13 +1,13 @@
-// Enclosure for the LED-Controller Lite S3 V2.7
+// Enclosure for the LED-Controller Lite V2.7
 // teil = "boden" | "deckel_flach" | "deckel_luefter" | "stopfen" | "lichtleiter_flach" | "lichtleiter_luefter" | "alles"
 // (boden = base, deckel_flach = flat lid, deckel_luefter = fan lid, stopfen = blanking plug for the J11 cutout,
 //  lichtleiter = light pipe, alles = overview, not for printing)
-// Usage: openscad -o lite_s3_boden.stl -D "teil=\"boden\"" lite_s3_gehaeuse.scad
+// Usage: openscad -o lite_boden.stl -D "teil=\"boden\"" lite_gehaeuse.scad
 // Further values of teil for previews and checks are listed at the end of the file.
 //
-// The board has the outline, the mounting holes and - apart from the ESP32 area - the connector positions of the Lite V2.5
+// The board has the outline, the mounting holes and - apart from the ESP32 area - the connector positions of the Lite Dev V2.5
 // (same footprint coordinates for J1, J2, J8 .. J15, JP3, F1, F3 .. F6, SW1, SW2, U16 and the LEDs). The enclosure therefore uses
-// the Lite V2.5 openings and adds what is new on the Lite S3:
+// the Lite Dev V2.5 openings and adds what is new on the Lite:
 //  - right wall: USB-C socket J3 (flush with the outer wall face, shallow recess for the plug overmould) and RESET button SW3,
 //  - fuse F2 for the DC socket at the left board edge (inside, no opening; reachable with the lid removed like F1, F3 .. F6),
 //  - soldered ESP32-S3-WROOM-1 module (3.1 mm high) instead of the plug-in DevKit,
@@ -16,7 +16,7 @@
 // "Set JP3 before lid"). A shaft would overlap the microphone module and the fan frame.
 // Wall mounting: outputs facing DOWN -> air enters at the bottom / sides and leaves at the top.
 include <gehaeuse_lib.scad>
-include <lite_s3_bauteile.scad>
+include <lite_bauteile.scad>
 
 // ---- Corner top right: smaller radius (board outline: 1.016 mm = 40 mil), the other three corners keep R ----
 // This block overrides the library modules cavity2d() and outer2d(). It depends on these two module names in gehaeuse_lib.scad;
@@ -38,7 +38,7 @@ module outer2d()  { rsq4(-c - t, -c - t, BX + c + t, BY + c + t, radien(c + t));
 
 teil = "alles";
 
-// ---- Heights (datasheet values, see lite_s3_bauteile.scad) ----
+// ---- Heights (datasheet values, see lite_bauteile.scad) ----
 H_flach   = 25;    // inner height above the board: tallest parts = fuse holders XF-506P with a mini blade fuse, worst case 21.0 mm
                    // (holder 8.70 mm per XFCN drawing, fuse 16.3 mm seated 4.0 mm deep) -> 4.0 mm clearance (fan: 4.0 mm)
 fan       = 40;    // fan 40 x 40 x 10 mm, 12 V (J10 supplies 12 V), 4-pin PWM or 3-pin (JP3)
