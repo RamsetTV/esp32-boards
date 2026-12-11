@@ -1,4 +1,4 @@
-# Firmware for IR-RF-Controller V2.5
+# Firmware for IR-RF-Controller Dev V2.5
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
@@ -40,8 +40,8 @@ The images were compiled from `ir-rf-controller_v2.1_neutral.yaml` with ESPHome 
 
 | File | Use | SHA256 |
 |---|---|---|
-| `IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `ffa5f8bea0931a16b480acea8057380eaf0b2bfae8b0be3a558e8773588de313` |
-| `IR-RF-Controller_V2.1_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `12aca99857a37095b3528359f5d2b1c5a8a817e5dffdbaaab81b1eb707d8c0c3` |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `ffa5f8bea0931a16b480acea8057380eaf0b2bfae8b0be3a558e8773588de313` |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `12aca99857a37095b3528359f5d2b1c5a8a817e5dffdbaaab81b1eb707d8c0c3` |
 
 **The images are intended only for the first setup.** As long as one of these images is installed, the following applies:
 
@@ -55,9 +55,9 @@ Right after the board has been added to Home Assistant, the image must be replac
 The firmware is installed through the USB port of the ESP32 DevKitC. While the DevKit is plugged into the board, the relay K1 stands directly in front of this port, and a USB plug cannot be inserted. For the first installation the DevKit is therefore taken out of its socket strips and plugged in again afterwards.
 
 1. The DevKit is taken out of its socket strips and connected to the computer with a USB cable.
-2. The file `IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin` is installed in one of the following ways:
-   - With esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin`
-   - With [ESPHome Web](https://web.esphome.io) in a browser with Web Serial (for example Chrome or Edge): after the buttons "Connect" and "Install", the file `IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin` is selected.
+2. The file `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin` is installed in one of the following ways:
+   - With esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin`
+   - With [ESPHome Web](https://web.esphome.io) in a browser with Web Serial (for example Chrome or Edge): after the buttons "Connect" and "Install", the file `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin` is selected.
 3. The DevKit is plugged into the board again.
 
 ## Setup after the first start
@@ -69,9 +69,9 @@ The firmware is installed through the USB port of the ESP32 DevKitC. While the D
 
 ## Update
 
-Later updates are installed over Wi-Fi (OTA update or setup page of the access point). The file `IR-RF-Controller_V2.1_ESPHome-2026.11.1_ota.bin` is not suitable for the first installation. It is used only for an update of a board on which ESPHome already runs:
+Later updates are installed over Wi-Fi (OTA update or setup page of the access point). The file `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_ota.bin` is not suitable for the first installation. It is used only for an update of a board on which ESPHome already runs:
 
-- With the ESPHome command line: `esphome upload --file IR-RF-Controller_V2.1_ESPHome-2026.11.1_ota.bin --device <IP address>`
+- With the ESPHome command line: `esphome upload --file IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_ota.bin --device <IP address>`
 - Through the setup page of the access point.
 
 ## Compiling the firmware
@@ -131,7 +131,7 @@ Expansion header J4: pin 1 = 3.3 V, pin 2 = GND, pin 3 = GPIO22, pin 4 = GPIO36,
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den IR-RF-Controller V2.5
+# Firmware für den IR-RF-Controller Dev V2.5
 
 Dieser Ordner enthält eine Kopie der Firmware der Fassung [V2.1](../../V2.1/firmware/README.md#deutsch): die ESPHome-Konfiguration und fertige Firmware-Images. Die Fassungen V2.1, V2.2, V2.3, V2.4 und V2.5 haben dieselbe Pin-Belegung des ESP32 (Vergleich der Netzlisten in den Fertigungsdaten). Die Konfiguration und die Images sind deshalb für diese Fassungen gleich. Die Dateinamen und die Projektversion, die Home Assistant anzeigt, beziehen sich auf die V2.1.
 
@@ -171,8 +171,8 @@ Die Images wurden aus `ir-rf-controller_v2.1_neutral.yaml` mit ESPHome 2026.11.1
 
 | Datei | Verwendung | SHA256 |
 |---|---|---|
-| `IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `ffa5f8bea0931a16b480acea8057380eaf0b2bfae8b0be3a558e8773588de313` |
-| `IR-RF-Controller_V2.1_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `12aca99857a37095b3528359f5d2b1c5a8a817e5dffdbaaab81b1eb707d8c0c3` |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `ffa5f8bea0931a16b480acea8057380eaf0b2bfae8b0be3a558e8773588de313` |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `12aca99857a37095b3528359f5d2b1c5a8a817e5dffdbaaab81b1eb707d8c0c3` |
 
 **Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, gilt:
 
@@ -186,9 +186,9 @@ Gleich nachdem die Platine in Home Assistant eingebunden ist, muss das Image dur
 Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange das DevKit auf der Platine steckt, steht das Relais K1 direkt vor diesem Anschluss, und ein USB-Stecker lässt sich nicht einstecken. Für die erste Installation wird das DevKit deshalb aus den Buchsenleisten gezogen und danach wieder gesteckt.
 
 1. Das DevKit wird aus den Buchsenleisten gezogen und über ein USB-Kabel mit dem Computer verbunden.
-2. Die Datei `IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin` wird auf einem der folgenden Wege aufgespielt:
-   - Mit esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin`
-   - Mit [ESPHome Web](https://web.esphome.io) in einem Browser mit Web Serial (zum Beispiel Chrome oder Edge): Nach den Schaltflächen „Connect“ und „Install“ wird die Datei `IR-RF-Controller_V2.1_ESPHome-2026.11.1_factory.bin` ausgewählt.
+2. Die Datei `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin` wird auf einem der folgenden Wege aufgespielt:
+   - Mit esptool: `esptool --chip esp32 write-flash 0x0 IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin`
+   - Mit [ESPHome Web](https://web.esphome.io) in einem Browser mit Web Serial (zum Beispiel Chrome oder Edge): Nach den Schaltflächen „Connect“ und „Install“ wird die Datei `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_factory.bin` ausgewählt.
 3. Das DevKit wird wieder auf die Platine gesteckt.
 
 ## Einrichtung nach dem ersten Start
@@ -200,9 +200,9 @@ Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange
 
 ## Update
 
-Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseite des Zugangspunkts). Die Datei `IR-RF-Controller_V2.1_ESPHome-2026.11.1_ota.bin` eignet sich nicht für die erste Installation. Sie dient nur dem Update einer Platine, auf der ESPHome bereits läuft:
+Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseite des Zugangspunkts). Die Datei `IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_ota.bin` eignet sich nicht für die erste Installation. Sie dient nur dem Update einer Platine, auf der ESPHome bereits läuft:
 
-- Mit der ESPHome-Befehlszeile: `esphome upload --file IR-RF-Controller_V2.1_ESPHome-2026.11.1_ota.bin --device <IP-Adresse>`
+- Mit der ESPHome-Befehlszeile: `esphome upload --file IR-RF-Controller-Dev_V2.1_ESPHome-2026.11.1_ota.bin --device <IP-Adresse>`
 - Über die Einrichtungsseite des Zugangspunkts.
 
 ## Firmware übersetzen
