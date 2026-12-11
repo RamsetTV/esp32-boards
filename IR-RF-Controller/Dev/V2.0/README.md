@@ -25,7 +25,7 @@ A known fault of this revision that is corrected in a later revision concerns th
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([`IR-RF-Controller-Dev_V2.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.0_schematic_sheets_A4.pdf)) and the overview page in A3 ([`IR-RF-Controller-Dev_V2.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.0_schematic_overview_A3.pdf)) |
 | [`docs/`](docs/) | Calculations (in German): [`Durchrechnung_V2.0.md`](docs/Durchrechnung_V2.0.md) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
-| [`firmware/`](firmware/README.md) | Copy of the firmware of V1.1 (same pin assignment): ESPHome configuration and ready-made firmware images; the firmware compiles but has not been run on this board revision |
+| [`firmware/`](firmware/README.md) | Copy of the firmware of V1.1 (same pin assignment): ESPHome configuration; the firmware compiles but has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
@@ -60,7 +60,7 @@ Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert i
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([`IR-RF-Controller-Dev_V2.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.0_schematic_sheets_A4.pdf)) und die Gesamtseite in A3 ([`IR-RF-Controller-Dev_V2.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.0_schematic_overview_A3.pdf)) |
 | [`docs/`](docs/) | Berechnungen: [`Durchrechnung_V2.0.md`](docs/Durchrechnung_V2.0.md) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
-| [`firmware/`](firmware/README.md#deutsch) | Kopie der Firmware der V1.1 (gleiche Pin-Belegung): ESPHome-Konfiguration und fertige Firmware-Images; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
+| [`firmware/`](firmware/README.md#deutsch) | Kopie der Firmware der V1.1 (gleiche Pin-Belegung): ESPHome-Konfiguration; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

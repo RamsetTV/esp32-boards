@@ -18,7 +18,7 @@ V1.1 is the first revision of the [IR-RF-Controller Dev](../../README.md) with a
 |---|---|
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([`IR-RF-Controller-Dev_V1.1_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V1.1_schematic_sheets_A4.pdf)) and the overview page in A3 ([`IR-RF-Controller-Dev_V1.1_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V1.1_schematic_overview_A3.pdf)). No schematic export of V1.1 is available; these PDFs are derived from those of V1.2, with the value of R7 and the version label changed |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, and BOM and CPL in two sets: the complete export from EasyEDA Pro and the files with the suffix `_JLC` with only the columns that JLCPCB requires for the upload |
-| [`firmware/`](firmware/README.md) | ESPHome configuration for V1.1 to V2.0 and ready-made firmware images (image files in the `firmware` folder of [V2.0](../V2.0/firmware/README.md)); the firmware compiles but has not been run on a board |
+| [`firmware/`](firmware/README.md) | ESPHome configuration for V1.1 to V2.0; the firmware compiles but has not been run on a board |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
@@ -46,7 +46,7 @@ Die V1.1 ist die erste Fassung des [IR-RF-Controller Dev](../../README.md#deutsc
 |---|---|
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([`IR-RF-Controller-Dev_V1.1_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V1.1_schematic_sheets_A4.pdf)) und die Gesamtseite in A3 ([`IR-RF-Controller-Dev_V1.1_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V1.1_schematic_overview_A3.pdf)). Von der V1.1 liegt kein Schaltplan-Export vor; diese PDFs sind aus denen der V1.2 abgeleitet, geändert sind der Wert von R7 und die Versionsangabe |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv sowie BOM und CPL in zwei Ausführungen: der vollständige Export aus EasyEDA Pro und die Dateien mit dem Zusatz `_JLC` mit nur den Spalten, die JLCPCB für das Hochladen verlangt |
-| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration für V1.1 bis V2.0 und fertige Firmware-Images (Image-Dateien im Ordner `firmware` der [V2.0](../V2.0/firmware/README.md#deutsch)); die Firmware lässt sich übersetzen, auf einer Platine wurde sie noch nicht betrieben |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration für V1.1 bis V2.0; die Firmware lässt sich übersetzen, auf einer Platine wurde sie noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

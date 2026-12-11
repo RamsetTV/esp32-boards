@@ -2,18 +2,18 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the ESPHome configuration for revision Pro V3.0 and ready-made firmware images.
+This folder contains the ESPHome configuration for revision Pro V3.0.
 
 **Status:** this revision has the status design. The firmware compiles with ESPHome 2026.11.1. It has not been run on this board revision.
 
-**Licence:** the firmware images contain the C++ runtime of ESPHome, which is licensed under the GNU General Public License version 3 (GPLv3). The files in this folder are therefore licensed under the **GPLv3** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
+**Licence:** a firmware compiled from these files contains the C++ runtime of ESPHome, which is licensed under the GNU General Public License version 3 (GPLv3). The files in this folder are therefore licensed under the **GPLv3** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
 
 ## Files
 
 | File | Use |
 |---|---|
 | `ir-rf-controller-pro_v3.0.yaml` | ESPHome configuration of this revision |
-| `ir-rf-controller-pro_v3.0_neutral.yaml` | Configuration of the ready-made images. It takes over `ir-rf-controller-pro_v3.0.yaml` and removes the encryption key. |
+| `ir-rf-controller-pro_v3.0_neutral.yaml` | Configuration for the first setup. It takes over `ir-rf-controller-pro_v3.0.yaml` and removes the encryption key. |
 | `components/dmx512_rx/` | Own ESPHome component for DMX IN (receive only) |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
 
@@ -29,23 +29,16 @@ DMX OUT uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-
 - Relay, push button (short press: fog burst; press of 1 to 5 seconds: relay), power LED and two status LEDs. All three LEDs can be dimmed.
 - Bluetooth proxy for Home Assistant.
 
-## Ready-made firmware images
+## Firmware for the first setup
 
-The images were compiled from `ir-rf-controller-pro_v3.0_neutral.yaml` with ESPHome 2026.11.1. They contain no encryption key.
-
-| File | Use | SHA256 |
-|---|---|---|
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `bfeff6cc6b61bd34fa06e1a488eb1c05a82df5d9c9eeb59b38bafd128dc842ab` |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | Update of a board on which ESPHome already runs (OTA update) | `c300ac78c5080316ff03d7ddbb6477b0c70251b3e8fb04d166075b356aa54070` |
-
-**The images are intended only for the first setup.** As long as one of these images is installed, the firmware accepts OTA updates without a key. Every device in the local network can install a different firmware. Right after the board has been added to Home Assistant, the image must be replaced with a custom configuration that has its own key (section "Compiling the firmware").
+The firmware is compiled with ESPHome from the configuration in this folder (sections "First installation" and "Compiling the firmware"). The file `ir-rf-controller-pro_v3.0_neutral.yaml` contains no encryption key. A firmware compiled from it is intended only for the first setup. As long as it is installed, the firmware accepts OTA updates without a key. Every device in the local network can install a different firmware. Right after the board has been added to Home Assistant, this firmware must be replaced with a custom configuration that has its own key (section "Compiling the firmware").
 
 ## First installation
 
 The firmware is installed through the USB-C port of the board.
 
 1. The board is connected to the computer with a USB cable.
-2. The file `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` is installed with esptool: `esptool --chip esp32s3 write-flash 0x0 IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin`
+2. A firmware is compiled from `ir-rf-controller-pro_v3.0_neutral.yaml` with ESPHome and installed through USB, for example with `esphome run ir-rf-controller-pro_v3.0_neutral.yaml`. ESPHome also reads the file `secrets.yaml` for this configuration (section "Compiling the firmware", steps 1 and 2).
 
 ### Download mode
 
@@ -58,7 +51,7 @@ The download mode is needed only if esptool cannot connect over USB. Normally es
 
 1. The board connects to the LAN through the RJ45 socket and gets its address by DHCP.
 2. Home Assistant finds the board through the ESPHome integration. When the board is added, Home Assistant sets the encryption key of the API.
-3. The image is replaced with a custom configuration (section "Compiling the firmware").
+3. This firmware is replaced with a custom configuration (section "Compiling the firmware").
 
 ## Update
 
@@ -81,7 +74,7 @@ The files were compiled with ESPHome 2026.11.1.
 - **OTA update:** at the start of an OTA update the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent.
 - **Log:** the log is output through the USB-C port and through the network (ESPHome, Home Assistant). J4 pin 3 is connected to GPIO43 (TXD0). At every start the boot ROM writes its messages there (115200 baud). A device on J4 pin 3 must ignore these characters.
 - **UART at J4:** the configuration sets up UART0 at J4 (TX GPIO43, RX GPIO44, 115200 baud) as the entry `j4_uart` for extensions. This entry must stay the first entry of the list `uart`, otherwise DMX OUT is assigned to UART0 (comment in the YAML file).
-- **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3. It is not active in the images.
+- **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3. It is not active in the configuration.
 - **DMX IN:** the received values are only reported as sensors ("DMX IN Signal", "DMX IN Kanal 1", frames per second, number of channels). They are not passed on to DMX OUT and do not switch any output. On the ESP32-S3 the component checks the start of a frame only by the level of the receive line. A frame that is not delimited correctly can therefore show wrong values in the sensors.
 - The names of the entities are in German.
 
@@ -98,18 +91,18 @@ The pin assignment is in the table [Pin assignment](../README.md#pin-assignment-
 
 # Firmware für den IR-RF-Controller Pro V3.0
 
-Dieser Ordner enthält die ESPHome-Konfiguration der Fassung Pro V3.0 und fertige Firmware-Images.
+Dieser Ordner enthält die ESPHome-Konfiguration der Fassung Pro V3.0.
 
 **Status:** Diese Fassung hat den Status Entwurf. Die Firmware lässt sich mit ESPHome 2026.11.1 übersetzen. Auf dieser Fassung der Platine wurde sie noch nicht betrieben.
 
-**Lizenz:** Die Firmware-Images enthalten die C++-Laufzeit von ESPHome, die unter der GNU General Public License Version 3 (GPLv3) steht. Die Dateien in diesem Ordner stehen deshalb unter der **GPLv3** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
+**Lizenz:** Eine aus diesen Dateien übersetzte Firmware enthält die C++-Laufzeit von ESPHome, die unter der GNU General Public License Version 3 (GPLv3) steht. Die Dateien in diesem Ordner stehen deshalb unter der **GPLv3** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
 
 ## Dateien
 
 | Datei | Verwendung |
 |---|---|
 | `ir-rf-controller-pro_v3.0.yaml` | ESPHome-Konfiguration dieser Fassung |
-| `ir-rf-controller-pro_v3.0_neutral.yaml` | Konfiguration der fertigen Images. Sie übernimmt `ir-rf-controller-pro_v3.0.yaml` und entfernt den Schlüssel für die Verschlüsselung. |
+| `ir-rf-controller-pro_v3.0_neutral.yaml` | Konfiguration für die erste Einrichtung. Sie übernimmt `ir-rf-controller-pro_v3.0.yaml` und entfernt den Schlüssel für die Verschlüsselung. |
 | `components/dmx512_rx/` | Eigene ESPHome-Komponente für DMX IN (nur Empfang) |
 | `secrets.yaml.example` | Vorlage für die Datei `secrets.yaml`, mit Platzhaltern |
 
@@ -125,23 +118,16 @@ DMX OUT verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/es
 - Relais, Taster (kurz gedrückt: Nebelstoß; 1 bis 5 Sekunden gedrückt: Relais), Betriebs-LED und zwei Status-LEDs. Alle drei LEDs lassen sich dimmen.
 - Bluetooth-Proxy für Home Assistant.
 
-## Fertige Firmware-Images
+## Firmware für die erste Einrichtung
 
-Die Images wurden aus `ir-rf-controller-pro_v3.0_neutral.yaml` mit ESPHome 2026.11.1 übersetzt. Sie enthalten keinen Schlüssel.
-
-| Datei | Verwendung | SHA256 |
-|---|---|---|
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `bfeff6cc6b61bd34fa06e1a488eb1c05a82df5d9c9eeb59b38bafd128dc842ab` |
-| `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_ota.bin` | Update einer Platine, auf der ESPHome bereits läuft (OTA-Update) | `c300ac78c5080316ff03d7ddbb6477b0c70251b3e8fb04d166075b356aa54070` |
-
-**Die Images sind nur für die erste Einrichtung gedacht.** Solange eines dieser Images installiert ist, nimmt die Firmware OTA-Updates ohne Schlüssel an. Jedes Gerät im lokalen Netzwerk kann eine andere Firmware aufspielen. Gleich nachdem die Platine in Home Assistant eingebunden ist, muss das Image durch eine eigene Konfiguration mit eigenem Schlüssel ersetzt werden (Abschnitt „Firmware übersetzen“).
+Die Firmware wird mit ESPHome aus der Konfiguration in diesem Ordner übersetzt (Abschnitte „Erste Installation“ und „Firmware übersetzen“). Die Datei `ir-rf-controller-pro_v3.0_neutral.yaml` enthält keinen Schlüssel. Eine daraus übersetzte Firmware ist nur für die erste Einrichtung gedacht. Solange sie installiert ist, nimmt die Firmware OTA-Updates ohne Schlüssel an. Jedes Gerät im lokalen Netzwerk kann eine andere Firmware aufspielen. Gleich nachdem die Platine in Home Assistant eingebunden ist, muss diese Firmware durch eine eigene Konfiguration mit eigenem Schlüssel ersetzt werden (Abschnitt „Firmware übersetzen“).
 
 ## Erste Installation
 
 Die Firmware wird über den USB-C-Anschluss der Platine aufgespielt.
 
 1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
-2. Die Datei `IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin` wird mit esptool aufgespielt: `esptool --chip esp32s3 write-flash 0x0 IR-RF-Controller-Pro_V3.0_ESPHome-2026.11.1_factory.bin`
+2. Aus `ir-rf-controller-pro_v3.0_neutral.yaml` wird mit ESPHome eine Firmware übersetzt und über USB aufgespielt, zum Beispiel mit `esphome run ir-rf-controller-pro_v3.0_neutral.yaml`. ESPHome liest für diese Konfiguration auch die Datei `secrets.yaml` (Abschnitt „Firmware übersetzen“, Schritte 1 und 2).
 
 ### Download-Modus
 
@@ -154,7 +140,7 @@ Der Download-Modus wird nur gebraucht, wenn esptool keine Verbindung über USB h
 
 1. Die Platine verbindet sich über die RJ45-Buchse mit dem LAN und bezieht ihre Adresse über DHCP.
 2. Home Assistant findet die Platine über die ESPHome-Integration. Beim Hinzufügen setzt Home Assistant den Schlüssel für die Verschlüsselung der API.
-3. Das Image wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
+3. Diese Firmware wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
 
 ## Update
 
@@ -177,7 +163,7 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 - **OTA-Update:** Zu Beginn eines OTA-Updates schaltet die Firmware den Nebel aus und sendet noch einen DMX-Rahmen mit ausgeschaltetem Nebel. Während der Übertragung werden keine DMX-Rahmen gesendet.
 - **Protokoll:** Das Protokoll wird über den USB-C-Anschluss und über das Netzwerk ausgegeben (ESPHome, Home Assistant). J4 Stift 3 ist mit GPIO43 (TXD0) verbunden. Bei jedem Start schreibt der ROM-Lader dort seine Meldungen (115200 Baud). Ein Gerät an J4 Stift 3 muss diese Zeichen übergehen.
 - **UART an J4:** Die Konfiguration richtet UART0 an J4 (TX GPIO43, RX GPIO44, 115200 Baud) als Eintrag `j4_uart` für Erweiterungen ein. Dieser Eintrag muss der erste Eintrag der Liste `uart` bleiben, sonst wird DMX OUT der UART0 zugeteilt (Kommentar in der YAML-Datei).
-- **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3. In den Images ist sie nicht aktiv.
+- **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3. In der Konfiguration ist sie nicht aktiv.
 - **DMX IN:** Die empfangenen Werte werden nur als Sensoren gemeldet („DMX IN Signal“, „DMX IN Kanal 1“, Rahmen pro Sekunde, Kanalzahl). Sie werden nicht an DMX OUT weitergegeben und schalten keinen Ausgang. Auf dem ESP32-S3 prüft die Komponente den Beginn eines Rahmens nur am Pegel der Empfangsleitung. Ein nicht sauber abgegrenzter Rahmen kann deshalb falsche Werte in den Sensoren zeigen.
 - Die Namen der Entitäten sind deutsch.
 
