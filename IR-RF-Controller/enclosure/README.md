@@ -10,17 +10,17 @@ Each revision of the [IR-RF-Controller](../README.md) has its own folder `enclos
 
 | Board revision | Folder | Print status | Note |
 |---|---|---|---|
-| V1.1 | [`V1.1/enclosure/`](../V1.1/enclosure/README.md) | verified (base, lid) | Base and lid verified by a print in ASA on a board V1.1. |
-| V1.2 | [`V1.2/enclosure/`](../V1.2/enclosure/README.md) | design | Same files as V1.1, assigned by the manufacturing data. |
-| V1.3 | [`V1.3/enclosure/`](../V1.3/enclosure/README.md) | design | Same files as V1.1, assigned by the manufacturing data. |
-| V2.0 | [`V2.0/enclosure/`](../V2.0/enclosure/README.md) | design | Lid with a hole and a spacer sleeve for the upright infrared LED LED7; base as for V1.1. |
-| V2.1 | [`V2.1/enclosure/`](../V2.1/enclosure/README.md) | design | Four flat infrared LEDs with their own holes; short antenna connectors; recess for the 3.5 mm socket. |
-| V2.2 | [`V2.2/enclosure/`](../V2.2/enclosure/README.md) | design | Same files as V2.1. |
-| V2.3 | [`V2.3/enclosure/`](../V2.3/enclosure/README.md) | design | Longer USB-C socket, flush with the wall. |
-| V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md) | design | 3.5 mm socket flush with the wall. |
-| V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md) | design | Longer antenna connectors, fastened with a nut. |
-| V2.6 | [`V2.6/enclosure/`](../V2.6/enclosure/README.md) | design | Lid with shafts above the slide switch SW2 and the jumper JP1. |
-| V3 Pro | [`V3.0-Pro/enclosure/`](../V3.0-Pro/enclosure/README.md) | design | RJ45 socket, shaft above J4, second button extension. |
+| V1.1 | [`Dev/V1.1/enclosure/`](../Dev/V1.1/enclosure/README.md) | verified (base, lid) | Base and lid verified by a print in ASA on a board V1.1. |
+| V1.2 | [`Dev/V1.2/enclosure/`](../Dev/V1.2/enclosure/README.md) | design | Same files as V1.1, assigned by the manufacturing data. |
+| V1.3 | [`Dev/V1.3/enclosure/`](../Dev/V1.3/enclosure/README.md) | design | Same files as V1.1, assigned by the manufacturing data. |
+| V2.0 | [`Dev/V2.0/enclosure/`](../Dev/V2.0/enclosure/README.md) | design | Lid with a hole and a spacer sleeve for the upright infrared LED LED7; base as for V1.1. |
+| V2.1 | [`Dev/V2.1/enclosure/`](../Dev/V2.1/enclosure/README.md) | design | Four flat infrared LEDs with their own holes; short antenna connectors; recess for the 3.5 mm socket. |
+| V2.2 | [`Dev/V2.2/enclosure/`](../Dev/V2.2/enclosure/README.md) | design | Same files as V2.1. |
+| V2.3 | [`Dev/V2.3/enclosure/`](../Dev/V2.3/enclosure/README.md) | design | Longer USB-C socket, flush with the wall. |
+| V2.4 | [`Dev/V2.4/enclosure/`](../Dev/V2.4/enclosure/README.md) | design | 3.5 mm socket flush with the wall. |
+| V2.5 | [`Dev/V2.5/enclosure/`](../Dev/V2.5/enclosure/README.md) | design | Longer antenna connectors, fastened with a nut. |
+| V2.6 | [`Dev/V2.6/enclosure/`](../Dev/V2.6/enclosure/README.md) | design | Lid with shafts above the slide switch SW2 and the jumper JP1. |
+| V3 Pro | [`Pro/V3.0/enclosure/`](../Pro/V3.0/enclosure/README.md) | design | RJ45 socket, shaft above J4, second button extension. |
 
 ## Licence
 
@@ -43,17 +43,17 @@ Jede Fassung des [IR-RF-Controller](../README.md#deutsch) hat einen eigenen Ordn
 
 | Fassung der Platine | Ordner | Druckstand | Hinweis |
 |---|---|---|---|
-| V1.1 | [`V1.1/enclosure/`](../V1.1/enclosure/README.md#deutsch) | geprüft (Boden, Deckel) | Boden und Deckel durch einen Druck in ASA an einer Platine V1.1 geprüft. |
-| V1.2 | [`V1.2/enclosure/`](../V1.2/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V1.1, zugeordnet über die Fertigungsdaten. |
-| V1.3 | [`V1.3/enclosure/`](../V1.3/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V1.1, zugeordnet über die Fertigungsdaten. |
-| V2.0 | [`V2.0/enclosure/`](../V2.0/enclosure/README.md#deutsch) | Entwurf | Deckel mit einem Loch und Abstandshülse für die stehende Infrarot-LED LED7; Boden wie für V1.1. |
-| V2.1 | [`V2.1/enclosure/`](../V2.1/enclosure/README.md#deutsch) | Entwurf | Vier liegende Infrarot-LEDs mit eigenen Löchern; kurze Antennenanschlüsse; Mulde für die 3,5-mm-Buchse. |
-| V2.2 | [`V2.2/enclosure/`](../V2.2/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.1. |
-| V2.3 | [`V2.3/enclosure/`](../V2.3/enclosure/README.md#deutsch) | Entwurf | Längere USB-C-Buchse, bündig mit der Wand. |
-| V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md#deutsch) | Entwurf | 3,5-mm-Buchse bündig mit der Wand. |
-| V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md#deutsch) | Entwurf | Längere Antennenanschlüsse, mit einer Mutter befestigt. |
-| V2.6 | [`V2.6/enclosure/`](../V2.6/enclosure/README.md#deutsch) | Entwurf | Deckel mit Schächten über dem Schiebeschalter SW2 und der Steckbrücke JP1. |
-| V3 Pro | [`V3.0-Pro/enclosure/`](../V3.0-Pro/enclosure/README.md#deutsch) | Entwurf | RJ45-Buchse, Schacht über J4, zweite Tasterverlängerung. |
+| V1.1 | [`Dev/V1.1/enclosure/`](../Dev/V1.1/enclosure/README.md#deutsch) | geprüft (Boden, Deckel) | Boden und Deckel durch einen Druck in ASA an einer Platine V1.1 geprüft. |
+| V1.2 | [`Dev/V1.2/enclosure/`](../Dev/V1.2/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V1.1, zugeordnet über die Fertigungsdaten. |
+| V1.3 | [`Dev/V1.3/enclosure/`](../Dev/V1.3/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V1.1, zugeordnet über die Fertigungsdaten. |
+| V2.0 | [`Dev/V2.0/enclosure/`](../Dev/V2.0/enclosure/README.md#deutsch) | Entwurf | Deckel mit einem Loch und Abstandshülse für die stehende Infrarot-LED LED7; Boden wie für V1.1. |
+| V2.1 | [`Dev/V2.1/enclosure/`](../Dev/V2.1/enclosure/README.md#deutsch) | Entwurf | Vier liegende Infrarot-LEDs mit eigenen Löchern; kurze Antennenanschlüsse; Mulde für die 3,5-mm-Buchse. |
+| V2.2 | [`Dev/V2.2/enclosure/`](../Dev/V2.2/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.1. |
+| V2.3 | [`Dev/V2.3/enclosure/`](../Dev/V2.3/enclosure/README.md#deutsch) | Entwurf | Längere USB-C-Buchse, bündig mit der Wand. |
+| V2.4 | [`Dev/V2.4/enclosure/`](../Dev/V2.4/enclosure/README.md#deutsch) | Entwurf | 3,5-mm-Buchse bündig mit der Wand. |
+| V2.5 | [`Dev/V2.5/enclosure/`](../Dev/V2.5/enclosure/README.md#deutsch) | Entwurf | Längere Antennenanschlüsse, mit einer Mutter befestigt. |
+| V2.6 | [`Dev/V2.6/enclosure/`](../Dev/V2.6/enclosure/README.md#deutsch) | Entwurf | Deckel mit Schächten über dem Schiebeschalter SW2 und der Steckbrücke JP1. |
+| V3 Pro | [`Pro/V3.0/enclosure/`](../Pro/V3.0/enclosure/README.md#deutsch) | Entwurf | RJ45-Buchse, Schacht über J4, zweite Tasterverlängerung. |
 
 ## Lizenz
 
