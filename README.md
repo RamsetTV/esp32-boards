@@ -34,9 +34,19 @@ Feedback, bug reports and build experience are equally valuable.
 
 All content is licensed under [CC BY-NC-SA 4.0](LICENSE). You may build, change and share it if you name the author and use the same licence. **Commercial use is not permitted.**
 
-Exceptions: the `firmware` folders of the LED-Controller contain files that are derived from WLED. For these files the licence of WLED applies, the EUPL 1.2. The `firmware` folders of the IR-RF-Controller contain ESPHome configurations and firmware images that include the ESPHome runtime. For these files the GNU General Public License version 3 (GPLv3) applies. Each of these folders contains its own `LICENSE` file.
+Exceptions:
+
+- The `firmware` folders of the LED-Controller contain build settings and patches that are derived from WLED. For these files the licence of WLED applies, the EUPL 1.2. The ready-made firmware images in these folders also contain third-party libraries, some of them under the GNU General Public License version 3 (GPLv3). The images are therefore distributed under the GPLv3. The file `THIRD_PARTY_NOTICES.md` next to the images lists all components, their licences and the source code.
+- The `firmware` folders of the IR-RF-Controller contain ESPHome configurations and, from V2.6, my own ESPHome component `dmx512_rx`. A firmware compiled from them contains the ESPHome runtime. For these files the GNU General Public License version 3 (GPLv3) applies.
+- The 3D views of the boards were rendered with EasyEDA Pro. The 3D models of the parts shown in them come from the EasyEDA/LCSC library. These models belong to their owners and are not covered by the CC licence.
+
+Each `firmware` folder contains its own `LICENSE` file.
 
 Author: RamsetTV · Schematics and boards created with EasyEDA Pro
+
+## Names and trademarks
+
+WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are names or trademarks of their respective owners. They are used here only to describe the software, the parts and the tools that the boards work with. This project is not affiliated with, endorsed by or sponsored by any of these projects or companies.
 
 ---
 
@@ -79,8 +89,18 @@ Rückmeldungen, Fehlerberichte und Erfahrungen aus dem Nachbau sind ebenso wertv
 
 Alle Inhalte stehen unter der Lizenz [CC BY-NC-SA 4.0](LICENSE). Die Inhalte dürfen nachgebaut, geändert und weitergegeben werden, wenn der Verfasser genannt und dieselbe Lizenz verwendet wird. **Eine kommerzielle Nutzung ist nicht erlaubt.**
 
-Ausnahmen: Die Ordner `firmware` des LED-Controllers enthalten Dateien, die von WLED abgeleitet sind. Für diese Dateien gilt die Lizenz von WLED, die EUPL 1.2. Die Ordner `firmware` des IR-RF-Controllers enthalten ESPHome-Konfigurationen und Firmware-Images, die die ESPHome-Laufzeit enthalten. Für diese Dateien gilt die GNU General Public License Version 3 (GPLv3). Jeder dieser Ordner enthält eine eigene Datei `LICENSE`.
+Ausnahmen:
+
+- Die Ordner `firmware` des LED-Controllers enthalten Build-Einstellungen und Patches, die von WLED abgeleitet sind. Für diese Dateien gilt die Lizenz von WLED, die EUPL 1.2. Die fertigen Firmware-Images in diesen Ordnern enthalten außerdem Bibliotheken anderer Autoren, einige davon unter der GNU General Public License Version 3 (GPLv3). Die Images werden deshalb unter der GPLv3 weitergegeben. Die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt alle Komponenten, ihre Lizenzen und den Quellcode.
+- Die Ordner `firmware` des IR-RF-Controllers enthalten ESPHome-Konfigurationen und ab der V2.6 meine eigene ESPHome-Komponente `dmx512_rx`. Eine daraus übersetzte Firmware enthält die ESPHome-Laufzeit. Für diese Dateien gilt die GNU General Public License Version 3 (GPLv3).
+- Die 3D-Ansichten der Platinen wurden mit EasyEDA Pro erstellt. Die darin gezeigten 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek. Diese Modelle gehören ihren Inhabern und fallen nicht unter die CC-Lizenz.
+
+Jeder Ordner `firmware` enthält eine eigene Datei `LICENSE`.
 
 Verfasser: RamsetTV · Schaltpläne und Platinen erstellt mit EasyEDA Pro
+
+## Namen und Marken
+
+WLED, ESPHome, Home Assistant, Espressif und ESP32, EasyEDA, JLCPCB und LCSC sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur verwendet, um die Software, die Bauteile und die Werkzeuge zu beschreiben, mit denen die Platinen arbeiten. Dieses Projekt ist mit keinem dieser Projekte oder Unternehmen verbunden und wird von ihnen weder unterstützt noch gefördert.
 
 </details>
