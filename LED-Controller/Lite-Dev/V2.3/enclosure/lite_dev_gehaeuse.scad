@@ -1,9 +1,9 @@
-// Enclosure for the LED-Controller V2 Lite (file and part names use "light")
+// Enclosure for the LED-Controller V2 Lite Dev
 // platine = "V2.0" (boards V2.0 .. V2.3) | "V2.4" (XT60 + DC socket further out, smaller cutouts) | "V2.5" (like V2.4, microphone 3.43 mm further left) - see below
 // teil = "boden" | "boden_steckdose" | "boden_v2" | "deckel_flach" | "deckel_flach_v2" | "schieber" | "knopf" | "deckel_luefter" | "lichtleiter_flach" | "lichtleiter_luefter" | "stopfen" | "alles"
 // (boden = base, boden_steckdose = base with wall-socket frame, deckel_flach = flat hood, deckel_luefter = fan hood, schieber = slider,
 //  knopf = push button, lichtleiter = light pipe, stopfen = blanking plug, alles = everything / preview; *_v2 = closed flat hood, see below)
-// Usage: openscad -o light_boden.stl -D "teil=\"boden\"" -D "platine=\"V2.4\"" light_gehaeuse.scad
+// Usage: openscad -o lite_dev_boden.stl -D "teil=\"boden\"" -D "platine=\"V2.4\"" lite_dev_gehaeuse.scad
 // Further values of teil for preview and checks are listed at the end of the file.
 // Base walls under all cutouts, blanking plug for the J11 cutout.
 // Heat sources (approx. 3 W at 12 A load): reverse-polarity protection MOSFETs Q1/Q2 + main fuse F1 + shunt (top left),

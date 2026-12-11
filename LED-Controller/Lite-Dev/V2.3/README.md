@@ -1,10 +1,12 @@
-# LED-Controller Lite V2.3
+# LED-Controller Lite Dev V2.3
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design, superseded.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite S3](../../Lite-S3/README.md).
+**Status: design, superseded.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
 
-V2.3 is a revision of the [LED-Controller Lite](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-21.
+The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
+
+V2.3 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-21.
 
 ## Changes from V2.2
 
@@ -13,13 +15,13 @@ V2.3 is a revision of the [LED-Controller Lite](../README.md) with a plug-in ESP
 
 The manufacturing data of V2.3 in this repository already contain the change of V2.4: the XT60 connector J1 lies 1.06 mm and the DC socket J2 1.25 mm further outward than in V2.2. Apart from the revision number in the title printed on the board, the manufacturing data of V2.3 and V2.4 are the same. The schematic of V2.3 is not affected.
 
-A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Lite: [Known issues of V2.0](../README.md#known-issues-of-v20).
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
 
 ## Files
 
 | Folder | Content |
 |---|---|
-| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Lite_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_overview_A3.pdf)) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Lite-Dev_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite-Dev_V2.3_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Lite-Dev_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite-Dev_V2.3_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images (README in English) |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
@@ -31,11 +33,13 @@ A known fault of this revision that is corrected in a later revision concerns th
 <details>
 <summary><b>Deutsch</b></summary>
 
-# LED-Controller Lite V2.3
+# LED-Controller Lite Dev V2.3
 
-**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite S3](../../Lite-S3/README.md#deutsch).
+**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
 
-Die V2.3 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 21.11.2026.
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
+
+Die V2.3 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 21.11.2026.
 
 ## Änderungen gegenüber der V2.2
 
@@ -44,13 +48,13 @@ Die V2.3 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit g
 
 Die Fertigungsdaten der V2.3 in diesem Repository enthalten bereits die Änderung der V2.4: Der XT60-Anschluss J1 liegt 1,06 mm und die DC-Buchse J2 1,25 mm weiter außen als in der V2.2. Bis auf die Fassungsnummer im Titel auf der Platine sind die Fertigungsdaten von V2.3 und V2.4 gleich. Der Schaltplan der V2.3 ist davon nicht betroffen.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Lite_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.3_schematic_overview_A3.pdf)) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Lite-Dev_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite-Dev_V2.3_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Lite-Dev_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite-Dev_V2.3_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images (README in englischer Sprache) |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
