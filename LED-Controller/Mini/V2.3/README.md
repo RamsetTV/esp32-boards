@@ -10,7 +10,7 @@ V2.3 is a revision of the [LED-Controller Mini](../README.md) with a soldered ES
 
 - The resistor R25 has 24.9 kΩ instead of 24 kΩ. With this value, the 5 V supply of the control electronics is set to 5.0 V instead of 5.17 V.
 - 240 vias in the power areas are removed.
-- The text printed on the board follows the scheme of the Lite: the text is larger, the fuse values are printed, and the outputs are also labelled on the bottom side.
+- The text printed on the board follows the scheme of the Lite Dev: the text is larger, the fuse values are printed, and the outputs are also labelled on the bottom side.
 
 A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the LED-Controller Mini: [Known issues](../README.md#known-issues).
 
@@ -40,7 +40,7 @@ Die V2.3 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit a
 
 - Der Widerstand R25 hat 24,9 kΩ statt 24 kΩ. Mit diesem Wert ist die 5-V-Versorgung der Steuerelektronik auf 5,0 V statt 5,17 V eingestellt.
 - 240 Durchkontaktierungen in den Leistungsflächen sind entfernt.
-- Die Beschriftung auf der Platine folgt dem Schema der Lite: Die Schrift ist größer, die Sicherungswerte sind aufgedruckt, und die Ausgänge sind zusätzlich auf der Unterseite beschriftet.
+- Die Beschriftung auf der Platine folgt dem Schema der Lite Dev: Die Schrift ist größer, die Sicherungswerte sind aufgedruckt, und die Ausgänge sind zusätzlich auf der Unterseite beschriftet.
 
 Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#deutsch).
 

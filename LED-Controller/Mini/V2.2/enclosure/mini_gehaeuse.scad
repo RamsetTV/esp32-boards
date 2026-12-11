@@ -8,7 +8,7 @@
 // Heat sources: reverse-polarity protection Q1/Q2, main fuse F1, shunt RS1 (bottom centre), converter U10/L2 (top left).
 // Positions are taken from the PCB layout data, heights from datasheets -> verify on the real parts.
 //
-// Construction (same as Lite and IR-RF, shared library gehaeuse_lib.scad):
+// Construction (same as Lite Dev and IR-RF, shared library gehaeuse_lib.scad):
 //  - base walls under all cutouts up to the board top side (cover the board underside and the solder joints)
 //  - screws: M3 x 16 socket head cap screws, head recessed in the base
 //  - input terminal block and DC socket share ONE cutout (a 0.6 mm web between them would break off)

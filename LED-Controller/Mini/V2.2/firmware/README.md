@@ -17,7 +17,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 | `patches/temperature_sensor_clone.patch` | Temperature sensor: the firmware also accepts DS18B20-compatible sensors whose serial number has an invalid checksum. If no sensor answers at the start, the firmware searches again every 15 seconds. In the case of an error, the information page shows a diagnostic line. The label of the diagnostic line is in German (Temp-Diagnose). |
 | `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in German. |
 
-The patches are the same files as in the `firmware` folders of the LED-Controller Lite.
+The patches are the same files as in the `firmware` folders of the LED-Controller Lite Dev.
 
 ## Ready-made firmware images
 
@@ -108,7 +108,7 @@ Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für 
 | `patches/temperature_sensor_clone.patch` | Temperatursensor: Die Firmware akzeptiert auch DS18B20-kompatible Sensoren, deren Seriennummer eine ungültige Prüfsumme hat. Antwortet beim Start kein Sensor, sucht die Firmware alle 15 Sekunden erneut. Bei einem Fehler zeigt die Informationsseite eine Diagnosezeile. Die Bezeichnung der Diagnosezeile ist auf Deutsch (Temp-Diagnose). |
 | `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Deutsch. |
 
-Die Patches sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite.
+Die Patches sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite Dev.
 
 ## Fertige Firmware-Images
 
