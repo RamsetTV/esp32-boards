@@ -1,20 +1,22 @@
-# LED-Controller Lite V2.5
+# LED-Controller Lite Dev V2.5
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design, superseded.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite S3](../../Lite-S3/README.md).
+**Status: design, superseded.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
 
-<img src="../../images/LED-Controller-Lite_V2.5_3d.png" alt="3D view of the LED-Controller Lite, revision V2.5" width="640">
+The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Lite". The name of this variant is now Lite Dev.
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D view of the LED-Controller Lite Dev, revision V2.5" width="640">
 
 *3D view of the design, shown without the ESP32 DevKit.*
 
-V2.5 is a revision of the [LED-Controller Lite](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-26.
+V2.5 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-26.
 
 ## Changes from V2.4
 
 - The microphone connectors and the fan connector are moved away from the ESP32 module, so that a round microphone module fits next to the module.
 
-The limits that apply to all revisions (temperature sensor, protective resistors R47 to R50, fuses) are listed on the page of the Lite: [Known issues of V2.0](../README.md#known-issues-of-v20).
+The limits that apply to all revisions (temperature sensor, protective resistors R47 to R50, fuses) are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
 
 ## Circuit
 
@@ -35,21 +37,23 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 <details>
 <summary><b>Deutsch</b></summary>
 
-# LED-Controller Lite V2.5
+# LED-Controller Lite Dev V2.5
 
-**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite S3](../../Lite-S3/README.md#deutsch).
+**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
 
-<img src="../../images/LED-Controller-Lite_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite, Fassung V2.5" width="640">
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Lite“. Der Name dieser Variante lautet jetzt Lite Dev.
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev, Fassung V2.5" width="640">
 
 *3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt.*
 
-Die V2.5 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 26.11.2026.
+Die V2.5 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 26.11.2026.
 
 ## Änderungen gegenüber der V2.4
 
 - Die Mikrofonanschlüsse und der Lüfteranschluss sind vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt.
 
-Die Grenzen, die für alle Fassungen gelten (Temperatursensor, Schutzwiderstände R47 bis R50, Sicherungen), stehen auf der Seite der Lite: [Bekannte Fehler der V2.0](../README.md#deutsch).
+Die Grenzen, die für alle Fassungen gelten (Temperatursensor, Schutzwiderstände R47 bis R50, Sicherungen), stehen auf der Seite der Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Schaltung
 
