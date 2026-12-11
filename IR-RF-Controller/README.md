@@ -2,11 +2,13 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. The ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro V3.0 (V3 Pro for short) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
+The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.6), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (V3 Pro for short, revision V3.0) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
+
+**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/V2.6/README.md) contains the revisions V1.1 to V2.6 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/V3.0`](Pro/V3.0/README.md) contains the revision with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards, the schematic PDFs and the manufacturing files of the revisions V1.1 to V2.6 carry the name "IR-RF-Controller" without the addition "Dev".
 
 <p>
-  <img src="images/IR-RF-Controller_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller, revision V1.1" width="53%">
-  <img src="images/IR-RF-Controller_V1.2_3d.png" alt="3D view of the IR-RF-Controller, revision V1.2" width="45%">
+  <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="53%">
+  <img src="images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D view of the IR-RF-Controller Dev, revision V1.2" width="45%">
 </p>
 
 *Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: 3D view of revision V1.2 (design, shown without the ESP32 DevKit). V1.2 differs from V1.1 in the value of R7, in the antenna tracks and in the printing on the board. 3D views of V2.6 and V3 Pro are on the pages of these revisions.*
@@ -45,23 +47,23 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 | Motion sensor connector | ❌ | ❌ | ❌ |
 | Power supply 12–24 V | ❌ | ❌ | ❌ |
 
-The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and notes are on the pages [V2.6](V2.6/README.md) and [V3 Pro](V3.0-Pro/README.md).
+The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and notes are on the pages [V2.6](Dev/V2.6/README.md) and [V3 Pro](Pro/V3.0/README.md).
 
 ## Revisions
 
 | Revision | Date | Status | Available here | Changes and known issues |
 |---|---|---|---|---|
-| [**V1.1**](V1.1/README.md) | 2026-11-02 | **hardware-verified revision (partly)** | schematic, manufacturing data (Gerber, BOM, CPL), firmware | first revision; see "Known issues of V1.1" |
-| [V1.2](V1.2/README.md) | 2026-11-08 | design | schematic, manufacturing data, firmware | R7 changed to 56 Ω; antenna tracks revised; printing on the board extended |
-| [V1.3](V1.3/README.md) | 2026-11-18 | design | manufacturing data, firmware | larger text printed on the board; pin names of the ESP32 module printed on the board |
-| [V2.0](V2.0/README.md) | 2026-11-20 | design | schematic, calculations, manufacturing data, firmware | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter; power LED dimmed (R3 22 kΩ) |
-| [V2.1](V2.1/README.md) | 2026-11-21 | design | schematic, supplement to the calculations, manufacturing data, firmware | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off; 3.5 mm socket moved toward the board edge |
-| [V2.2](V2.2/README.md) | 2026-11-22 | design | manufacturing data, firmware | version label changed; manufacturing data otherwise as V2.1 |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | manufacturing data, firmware | USB-C port replaced by a longer type that reaches the enclosure wall |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware | 3.5 mm socket replaced by another type |
-| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
-| [V2.6](V2.6/README.md) | 2026-12-06 | design | schematic, manufacturing data, firmware | separate DMX ports for input and output with a THRU / TERM switch; buck converter for the 3.3 V supply, minimum supply 5 V; fuse and protection diode at the USB-C input; measurement of the 5 V supply; expansion header J4 with a new pin assignment, fuse and ESD protection; ESD protection at the 3.5 mm socket; changed GPIO assignment; see the page of the revision |
-| [V3 Pro](V3.0-Pro/README.md) (V3.0) | 2026-12-06 | design | schematic, manufacturing data, firmware | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6; see the page of the revision |
+| [**V1.1**](Dev/V1.1/README.md) | 2026-11-02 | **hardware-verified revision (partly)** | schematic, manufacturing data (Gerber, BOM, CPL), firmware | first revision; see "Known issues of V1.1" |
+| [V1.2](Dev/V1.2/README.md) | 2026-11-08 | design | schematic, manufacturing data, firmware | R7 changed to 56 Ω; antenna tracks revised; printing on the board extended |
+| [V1.3](Dev/V1.3/README.md) | 2026-11-18 | design | manufacturing data, firmware | larger text printed on the board; pin names of the ESP32 module printed on the board |
+| [V2.0](Dev/V2.0/README.md) | 2026-11-20 | design | schematic, calculations, manufacturing data, firmware | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter; power LED dimmed (R3 22 kΩ) |
+| [V2.1](Dev/V2.1/README.md) | 2026-11-21 | design | schematic, supplement to the calculations, manufacturing data, firmware | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off; 3.5 mm socket moved toward the board edge |
+| [V2.2](Dev/V2.2/README.md) | 2026-11-22 | design | manufacturing data, firmware | version label changed; manufacturing data otherwise as V2.1 |
+| [V2.3](Dev/V2.3/README.md) | 2026-11-22 | design | manufacturing data, firmware | USB-C port replaced by a longer type that reaches the enclosure wall |
+| [V2.4](Dev/V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware | 3.5 mm socket replaced by another type |
+| [V2.5](Dev/V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
+| [V2.6](Dev/V2.6/README.md) | 2026-12-06 | design | schematic, manufacturing data, firmware | separate DMX ports for input and output with a THRU / TERM switch; buck converter for the 3.3 V supply, minimum supply 5 V; fuse and protection diode at the USB-C input; measurement of the 5 V supply; expansion header J4 with a new pin assignment, fuse and ESD protection; ESD protection at the 3.5 mm socket; changed GPIO assignment; see the page of the revision |
+| [V3 Pro](Pro/V3.0/README.md) (V3.0) | 2026-12-06 | design | schematic, manufacturing data, firmware | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6; see the page of the revision |
 
 ## Known issues of V1.1
 
@@ -78,13 +80,13 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 ## Notes on the files
 
 - No schematic export of revision V1.1 is available. The schematic PDFs of V1.1 are derived from those of V1.2. Only the value of R7 and the version label were changed. The other changes of V1.2 affect only the PCB layout.
-- `V1.1/manufacturing/` contains two sets of BOM and CPL. The files without a suffix are the complete export from EasyEDA Pro. They list all 67 parts, including the 16 through-hole parts, with the manufacturer part numbers. The files with the suffix `_JLC` contain only the columns that JLCPCB requires for the upload. Their CPL lists only the 51 SMD parts for machine assembly. An order requires the Gerber archive, one BOM and one CPL.
+- `Dev/V1.1/manufacturing/` contains two sets of BOM and CPL. The files without a suffix are the complete export from EasyEDA Pro. They list all 67 parts, including the 16 through-hole parts, with the manufacturer part numbers. The files with the suffix `_JLC` contain only the columns that JLCPCB requires for the upload. Their CPL lists only the 51 SMD parts for machine assembly. An order requires the Gerber archive, one BOM and one CPL.
 - From V2.6 the folder `manufacturing/` contains two subfolders with the same file names: `JLCPCB/` with the files for the upload at JLCPCB, and `Other/` with the same board data for other manufacturers. In addition, the folder contains an assembly drawing with all designators, because not every designator is printed on the board. The README in the folder `manufacturing/` explains the differences.
 - The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3. V3 Pro is a variant of V2.6 with a soldered ESP32-S3, LAN and PoE.
 - The technical documentation in `docs/` describes V1.2 and lists the differences from V1.1.
 - The 3D-printed enclosure is in the folder [`enclosure/`](enclosure/). It has print files for all revisions from V1.1 to V3 Pro.
-- The folder `firmware/` of each revision contains the ESPHome configuration and the ready-made firmware images or a link to them. The configuration of V1.1 to V2.5 is derived from that of V2.6 and adapted to the pin assignment of these revisions: one configuration for V1.1 to V2.0, one for V2.1 to V2.5. The ready-made images of these two configurations are stored once each, in the `firmware` folders of [V2.0](V2.0/firmware/README.md) and [V2.5](V2.5/firmware/README.md); the README of every other `firmware` folder of these revisions links to them. The firmware compiles. The configurations in these folders have not been run on a board. Soldering and commissioning guide: (coming soon)
+- The folder `firmware/` of each revision contains the ESPHome configuration and the ready-made firmware images or a link to them. The configuration of V1.1 to V2.5 is derived from that of V2.6 and adapted to the pin assignment of these revisions: one configuration for V1.1 to V2.0, one for V2.1 to V2.5. The ready-made images of these two configurations are stored once each, in the `firmware` folders of [V2.0](Dev/V2.0/firmware/README.md) and [V2.5](Dev/V2.5/firmware/README.md); the README of every other `firmware` folder of these revisions links to them. The firmware compiles. The configurations in these folders have not been run on a board. Soldering and commissioning guide: (coming soon)
 - The documents are currently in German.
 
 ---
@@ -96,11 +98,13 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 
 # IR-RF-Controller
 
-Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. Das Modul ESP32 DevKitC (38 Pin) wird auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro V3.0 (kurz V3 Pro) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
+Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. Das Modul ESP32 DevKitC (38 Pin) wird auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (kurz V3 Pro, Fassung V3.0) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
+
+**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/V2.6/README.md#deutsch) enthält die Fassungen V1.1 bis V2.6 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/V3.0`](Pro/V3.0/README.md#deutsch) enthält die Fassung mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen, die Schaltplan-PDF und die Fertigungsdateien der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
 
 <p>
-  <img src="images/IR-RF-Controller_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="53%">
-  <img src="images/IR-RF-Controller_V1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V1.2" width="45%">
+  <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="53%">
+  <img src="images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V1.2" width="45%">
 </p>
 
 *Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: 3D-Ansicht der Fassung V1.2 (Entwurf, ohne das ESP32 DevKit dargestellt). Die V1.2 unterscheidet sich von der V1.1 im Wert von R7, in den Antennenleitungen und im Aufdruck. 3D-Ansichten der V2.6 und der V3 Pro stehen auf den Seiten dieser Fassungen.*
@@ -139,23 +143,23 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 | Anschluss für Bewegungsmelder | ❌ | ❌ | ❌ |
 | Stromversorgung 12–24 V | ❌ | ❌ | ❌ |
 
-Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf den Seiten [V2.6](V2.6/README.md#deutsch) und [V3 Pro](V3.0-Pro/README.md#deutsch).
+Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf den Seiten [V2.6](Dev/V2.6/README.md#deutsch) und [V3 Pro](Pro/V3.0/README.md#deutsch).
 
 ## Fassungen
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen und bekannte Fehler |
 |---|---|---|---|---|
-| [**V1.1**](V1.1/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)** | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware | erste Fassung; siehe „Bekannte Fehler der V1.1“ |
-| [V1.2](V1.2/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | R7 auf 56 Ω geändert; Antennenleitungen überarbeitet; Aufdruck ergänzt |
-| [V1.3](V1.3/README.md#deutsch) | 18.11.2026 | Entwurf | Fertigungsdaten, Firmware | größere Beschriftung auf der Platine; Pin-Namen des ESP32-Moduls auf der Platine aufgedruckt |
-| [V2.0](V2.0/README.md#deutsch) | 20.11.2026 | Entwurf | Schaltplan, Berechnungen, Fertigungsdaten, Firmware | Schaltung des Infrarot-Senders neu ausgelegt; DMX-Baustein auf ISO3088 geändert; Umschaltung der Versorgung korrigiert; Mindestlast für den isolierten DC/DC-Wandler ergänzt; Betriebs-LED gedimmt (R3 22 kΩ) |
-| [V2.1](V2.1/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Ergänzung zu den Berechnungen, Fertigungsdaten, Firmware | Infrarot-LEDs in einer Reihe angeordnet; Infrarot-Empfänger versetzt; Betriebs-LED abschaltbar; 3,5-mm-Buchse zum Platinenrand hin versetzt |
-| [V2.2](V2.2/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | Versionsaufdruck geändert; Fertigungsdaten sonst wie V2.1 |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | USB-C-Anschluss durch einen längeren Typ ersetzt, der bis zur Gehäusewand reicht |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | 3,5-mm-Buchse durch einen anderen Typ ersetzt |
-| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | Antennenanschlüsse durch einen längeren Typ ersetzt, der sich mit einer Mutter am Gehäuse befestigen lässt |
-| [V2.6](V2.6/README.md#deutsch) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | getrennte DMX-Anschlüsse für Eingang und Ausgang mit Schalter THRU / TERM; Abwärtswandler für die 3,3-V-Versorgung, Mindestversorgung 5 V; Sicherung und Schutzdiode am USB-C-Eingang; Messung der 5-V-Versorgung; Erweiterungsanschluss J4 neu belegt, mit Sicherung und ESD-Schutz; ESD-Schutz an der 3,5-mm-Buchse; geänderte GPIO-Belegung; siehe Seite der Fassung |
-| [V3 Pro](V3.0-Pro/README.md#deutsch) (V3.0) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | Variante mit aufgelötetem ESP32-S3, LAN und PoE; DMX-Teil wie V2.6; siehe Seite der Fassung |
+| [**V1.1**](Dev/V1.1/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)** | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware | erste Fassung; siehe „Bekannte Fehler der V1.1“ |
+| [V1.2](Dev/V1.2/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | R7 auf 56 Ω geändert; Antennenleitungen überarbeitet; Aufdruck ergänzt |
+| [V1.3](Dev/V1.3/README.md#deutsch) | 18.11.2026 | Entwurf | Fertigungsdaten, Firmware | größere Beschriftung auf der Platine; Pin-Namen des ESP32-Moduls auf der Platine aufgedruckt |
+| [V2.0](Dev/V2.0/README.md#deutsch) | 20.11.2026 | Entwurf | Schaltplan, Berechnungen, Fertigungsdaten, Firmware | Schaltung des Infrarot-Senders neu ausgelegt; DMX-Baustein auf ISO3088 geändert; Umschaltung der Versorgung korrigiert; Mindestlast für den isolierten DC/DC-Wandler ergänzt; Betriebs-LED gedimmt (R3 22 kΩ) |
+| [V2.1](Dev/V2.1/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Ergänzung zu den Berechnungen, Fertigungsdaten, Firmware | Infrarot-LEDs in einer Reihe angeordnet; Infrarot-Empfänger versetzt; Betriebs-LED abschaltbar; 3,5-mm-Buchse zum Platinenrand hin versetzt |
+| [V2.2](Dev/V2.2/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | Versionsaufdruck geändert; Fertigungsdaten sonst wie V2.1 |
+| [V2.3](Dev/V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | USB-C-Anschluss durch einen längeren Typ ersetzt, der bis zur Gehäusewand reicht |
+| [V2.4](Dev/V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | 3,5-mm-Buchse durch einen anderen Typ ersetzt |
+| [V2.5](Dev/V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | Antennenanschlüsse durch einen längeren Typ ersetzt, der sich mit einer Mutter am Gehäuse befestigen lässt |
+| [V2.6](Dev/V2.6/README.md#deutsch) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | getrennte DMX-Anschlüsse für Eingang und Ausgang mit Schalter THRU / TERM; Abwärtswandler für die 3,3-V-Versorgung, Mindestversorgung 5 V; Sicherung und Schutzdiode am USB-C-Eingang; Messung der 5-V-Versorgung; Erweiterungsanschluss J4 neu belegt, mit Sicherung und ESD-Schutz; ESD-Schutz an der 3,5-mm-Buchse; geänderte GPIO-Belegung; siehe Seite der Fassung |
+| [V3 Pro](Pro/V3.0/README.md#deutsch) (V3.0) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | Variante mit aufgelötetem ESP32-S3, LAN und PoE; DMX-Teil wie V2.6; siehe Seite der Fassung |
 
 ## Bekannte Fehler der V1.1
 
@@ -172,13 +176,13 @@ Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und
 ## Hinweise zu den Dateien
 
 - Von der Fassung V1.1 liegt kein Schaltplan-Export vor. Die Schaltplan-PDFs der V1.1 sind aus denen der V1.2 abgeleitet. Geändert wurden nur der Wert von R7 und die Versionsangabe. Die übrigen Änderungen der V1.2 betreffen nur das Layout der Leiterplatte.
-- Der Ordner `V1.1/manufacturing/` enthält BOM und CPL in zwei Ausführungen. Die Dateien ohne Zusatz sind der vollständige Export aus EasyEDA Pro. Sie enthalten alle 67 Bauteile einschließlich der 16 bedrahteten Bauteile, mit den Teilenummern der Hersteller. Die Dateien mit dem Zusatz `_JLC` enthalten nur die Spalten, die JLCPCB für das Hochladen verlangt. Ihre CPL enthält nur die 51 SMD-Bauteile für die maschinelle Bestückung. Für eine Bestellung werden das Gerber-Archiv, eine BOM und eine CPL benötigt.
+- Der Ordner `Dev/V1.1/manufacturing/` enthält BOM und CPL in zwei Ausführungen. Die Dateien ohne Zusatz sind der vollständige Export aus EasyEDA Pro. Sie enthalten alle 67 Bauteile einschließlich der 16 bedrahteten Bauteile, mit den Teilenummern der Hersteller. Die Dateien mit dem Zusatz `_JLC` enthalten nur die Spalten, die JLCPCB für das Hochladen verlangt. Ihre CPL enthält nur die 51 SMD-Bauteile für die maschinelle Bestückung. Für eine Bestellung werden das Gerber-Archiv, eine BOM und eine CPL benötigt.
 - Ab der V2.6 enthält der Ordner `manufacturing/` zwei Unterordner mit gleichen Dateinamen: `JLCPCB/` mit den Dateien für das Hochladen bei JLCPCB und `Other/` mit denselben Platinendaten für andere Hersteller. Dazu enthält der Ordner einen Bestückungsplan mit allen Bezeichnern, weil nicht alle Bezeichner auf der Platine gedruckt sind. Die README im Ordner `manufacturing/` erklärt die Unterschiede.
 - Die Fertigungsdaten der Fassungen mit dem Status Entwurf sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3 führt die Linie der V1.1 fort. Die V2.0 ist ein überarbeiteter Entwurf, der von der V1.3 ausgeht. Die V3 Pro ist eine Variante der V2.6 mit aufgelötetem ESP32-S3, LAN und PoE.
 - Die technische Dokumentation im Ordner `docs/` beschreibt die V1.2 und nennt die Unterschiede zur V1.1.
 - Das 3D-gedruckte Gehäuse liegt im Ordner [`enclosure/`](enclosure/README.md#deutsch). Er enthält Druckdateien für alle Fassungen von V1.1 bis V3 Pro.
-- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und die fertigen Firmware-Images oder einen Verweis darauf. Die Konfiguration der V1.1 bis V2.5 ist von der der V2.6 abgeleitet und an die Pin-Belegung dieser Fassungen angepasst: eine Konfiguration für V1.1 bis V2.0, eine für V2.1 bis V2.5. Die fertigen Images dieser beiden Konfigurationen liegen jeweils nur einmal vor, in den Ordnern `firmware` der [V2.0](V2.0/firmware/README.md#deutsch) und der [V2.5](V2.5/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` dieser Fassungen verweist darauf. Die Firmware lässt sich übersetzen. Die Konfigurationen in diesen Ordnern wurden noch auf keiner Platine betrieben. Löt- und Inbetriebnahme-Anleitung: (folgt)
+- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und die fertigen Firmware-Images oder einen Verweis darauf. Die Konfiguration der V1.1 bis V2.5 ist von der der V2.6 abgeleitet und an die Pin-Belegung dieser Fassungen angepasst: eine Konfiguration für V1.1 bis V2.0, eine für V2.1 bis V2.5. Die fertigen Images dieser beiden Konfigurationen liegen jeweils nur einmal vor, in den Ordnern `firmware` der [V2.0](Dev/V2.0/firmware/README.md#deutsch) und der [V2.5](Dev/V2.5/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` dieser Fassungen verweist darauf. Die Firmware lässt sich übersetzen. Die Konfigurationen in diesen Ordnern wurden noch auf keiner Platine betrieben. Löt- und Inbetriebnahme-Anleitung: (folgt)
 - Die Dokumente sind derzeit in deutscher Sprache.
 
 </details>
