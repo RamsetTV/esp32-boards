@@ -1,11 +1,19 @@
+Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
+Modified by RamsetTV. Date of the modification: 2026-12-07.
+Change: New usermod LED_Controller_board (status LEDs, 12 V fan supply, input voltage).
+Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
+
 diff --git a/usermods/LED_Controller_board/LED_Controller_board.cpp b/usermods/LED_Controller_board/LED_Controller_board.cpp
 new file mode 100644
-index 0000000..5e41448
+index 0000000..263b401
 --- /dev/null
 +++ b/usermods/LED_Controller_board/LED_Controller_board.cpp
-@@ -0,0 +1,273 @@
+@@ -0,0 +1,276 @@
 +/*
 + * LED-Controller board functions
++ *
++ * Copyright (c) 2026 RamsetTV
++ * Licensed under the EUPL-1.2 (the licence of WLED). Usermod for WLED 16.0.1.
 + *
 + * This usermod controls three circuits of the LED-Controller boards that no other usermod covers:
 + * - Status LEDs: PWM on the gate of the transistor that switches the status LEDs.
