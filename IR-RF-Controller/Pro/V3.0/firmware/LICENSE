@@ -1,3 +1,10 @@
+Copyright (C) 2026 RamsetTV
+
+The ESPHome configuration files and the ESPHome component dmx512_rx in this folder are licensed under the
+GNU General Public License version 3. ESPHome itself is developed by the ESPHome contributors;
+its C++ runtime is licensed under the GNU General Public License version 3.
+The full licence text follows below.
+
                     GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
 
