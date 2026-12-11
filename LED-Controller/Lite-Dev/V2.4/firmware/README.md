@@ -1,4 +1,4 @@
-# Firmware for LED-Controller Lite V2.4
+# Firmware for LED-Controller Lite Dev V2.4
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
@@ -23,8 +23,8 @@ The images were compiled from the files in this folder with WLED 16.0.1. The opt
 
 | File | Use | SHA256 |
 |---|---|---|
-| `LED-Controller-Lite_V2.4_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `3a4eda7e92091e36831390c191e46f7f0ac6dd269909b7c8485a4fc550f8e9b0` |
-| `LED-Controller-Lite_V2.4_WLED-16.0.1_update.bin` | Update of a board on which this firmware is already running (release name `LED-Controller_Lite`) | `80f3c2b82d72c58ca8d6f4516ede3b0ca3052fea40ec74a2203fe645e9a534d1` |
+| `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_full.bin` | First installation through USB. The file contains the bootloader, the partition table and the firmware. It is written from address 0x0. | `86ff4a834da59ed526c88ba654d964b2c4f2f97eb3b9b8faeb68a24b4ee45442` |
+| `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_update.bin` | Update of a board on which this firmware is already running (release name `LED-Controller_Lite_Dev`) | `1ede1fb15581ba5a82dc6de777fdee3c026a34365c0df580d9b3c90234b5f0e6` |
 
 **This revision has the status design. The images have not been installed on a board.**
 
@@ -33,7 +33,7 @@ The images were compiled from the files in this folder with WLED 16.0.1. The opt
 The firmware is installed through the USB port of the ESP32 DevKitC.
 
 1. The ESP32 DevKitC is connected to the computer with a USB cable.
-2. The file `LED-Controller-Lite_V2.4_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite_V2.4_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
+2. The file `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
 
 ## Setup after the first start
 
@@ -47,7 +47,7 @@ WLED asks for the Wi-Fi data at the first start. After that, the following setti
 
 ## Update
 
-Later updates are installed through the WLED web interface (manual OTA update). The file `LED-Controller-Lite_V2.4_WLED-16.0.1_update.bin` is installed in this way. WLED 16 rejects a file with a different release name unless the option "Ignore firmware validation" is selected.
+Later updates are installed through the WLED web interface (manual OTA update). The file `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_update.bin` is installed in this way. WLED 16 rejects a file with a different release name unless the option "Ignore firmware validation" is selected. Images of the Lite Dev from before 2026-12-10 carry the release name `LED-Controller_Lite`; to update a board that runs such an image, this option is selected.
 
 ## Compiling the firmware
 
@@ -56,7 +56,7 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 1. The WLED source code is downloaded in this version.
 2. The folder `patches` is copied into the WLED folder. The patches `ina226_shunt_microohm.patch` and `temperature_sensor_clone.patch` are applied there, for example with `git apply patches/ina226_shunt_microohm.patch` or with `patch -p1 < patches/ina226_shunt_microohm.patch`. The patch `optional_ir_code_display.patch` is optional and is not contained in the ready-made images.
 3. The file `platformio_override.ini` is copied into the WLED folder.
-4. The firmware is built with PlatformIO: `pio run -e led_controller_lite`
+4. The firmware is built with PlatformIO: `pio run -e led_controller_lite_dev`
 5. The firmware is installed, the first time through USB and later through the WLED web interface (manual OTA update).
 
 ## Pin assignment (identical for V2.0 to V2.5)
@@ -79,7 +79,7 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den LED-Controller Lite V2.4
+# Firmware für den LED-Controller Lite Dev V2.4
 
 Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt.
 
@@ -102,8 +102,8 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt. D
 
 | Datei | Verwendung | SHA256 |
 |---|---|---|
-| `LED-Controller-Lite_V2.4_WLED-16.0.1_full.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `3a4eda7e92091e36831390c191e46f7f0ac6dd269909b7c8485a4fc550f8e9b0` |
-| `LED-Controller-Lite_V2.4_WLED-16.0.1_update.bin` | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Lite`) | `80f3c2b82d72c58ca8d6f4516ede3b0ca3052fea40ec74a2203fe645e9a534d1` |
+| `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_full.bin` | Erste Installation über USB. Die Datei enthält den Bootloader, die Partitionstabelle und die Firmware. Sie wird ab Adresse 0x0 geschrieben. | `86ff4a834da59ed526c88ba654d964b2c4f2f97eb3b9b8faeb68a24b4ee45442` |
+| `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_update.bin` | Update einer Platine, auf der diese Firmware bereits läuft (Release-Name `LED-Controller_Lite_Dev`) | `1ede1fb15581ba5a82dc6de777fdee3c026a34365c0df580d9b3c90234b5f0e6` |
 
 **Diese Fassung hat den Status Entwurf. Die Images sind auf keiner Platine installiert worden.**
 
@@ -112,7 +112,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt. D
 Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt.
 
 1. Das ESP32 DevKitC wird über ein USB-Kabel mit dem Computer verbunden.
-2. Die Datei `LED-Controller-Lite_V2.4_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite_V2.4_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
+2. Die Datei `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
 
 ## Einrichtung nach dem ersten Start
 
@@ -126,7 +126,7 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 
 ## Update
 
-Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite_V2.4_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
+Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist. Images der Lite Dev von vor dem 10.12.2026 tragen den Release-Namen `LED-Controller_Lite`; um eine Platine zu aktualisieren, auf der ein solches Image läuft, wird diese Option ausgewählt.
 
 ## Firmware übersetzen
 
@@ -135,7 +135,7 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 1. Der Quellcode von WLED wird in dieser Version heruntergeladen.
 2. Der Ordner `patches` wird in den WLED-Ordner kopiert. Dort werden die Patches `ina226_shunt_microohm.patch` und `temperature_sensor_clone.patch` angewendet, zum Beispiel mit `git apply patches/ina226_shunt_microohm.patch` oder mit `patch -p1 < patches/ina226_shunt_microohm.patch`. Der Patch `optional_ir_code_display.patch` ist optional und in den fertigen Images nicht enthalten.
 3. Die Datei `platformio_override.ini` wird in den WLED-Ordner kopiert.
-4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_lite`
+4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_lite_dev`
 5. Die Firmware wird aufgespielt, beim ersten Mal über USB und später über die WLED-Oberfläche (manuelles OTA-Update).
 
 ## Pin-Belegung (gleich für V2.0 bis V2.5)
