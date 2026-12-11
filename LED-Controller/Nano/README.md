@@ -36,7 +36,7 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 Board size: 45.7 × 36.8 mm.
 
-A comparison with the other LED controllers (Mini, Lite, Lite S3, Max Eco and Max) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Mini, Lite Dev, Lite, Max Eco Dev and Max Dev) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -44,7 +44,7 @@ A comparison with the other LED controllers (Mini, Lite, Lite S3, Max Eco and Ma
 |---|---|---|---|---|
 | [V2.1](V2.1/README.md) | 2026-11-10 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
 | [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images | correction after a check against the datasheets: inductor L1 with a higher saturation current |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | text printed on the board changed to the scheme of the Lite: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
+| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | text printed on the board changed to the scheme of the Lite Dev: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
 | [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
 | [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
 
@@ -139,7 +139,7 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 Größe der Platine: 45,7 × 36,8 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Lite S3, Max Eco und Max) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Mini, Lite Dev, Lite, Max Eco Dev und Max Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 
@@ -147,7 +147,7 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Lite S3, Max Eco und 
 |---|---|---|---|---|
 | [V2.1](V2.1/README.md#deutsch) | 10.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
 | [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Beschriftung auf der Platine an das Schema der Lite angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Beschriftung auf der Platine an das Schema der Lite Dev angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
 | [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 
