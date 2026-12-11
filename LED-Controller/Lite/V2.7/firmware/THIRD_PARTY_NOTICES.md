@@ -25,7 +25,7 @@ The images were built from the following sources:
 | Libraries | versions in the table "Components" | addresses in the table "Components" |
 | PlatformIO platform | tasmota/platform-espressif32 2024.06.00 | https://github.com/tasmota/platform-espressif32/releases/tag/2024.06.00 |
 | Compiler | toolchain-xtensa-esp32s3 8.4.0+2021r2-patch5 | https://github.com/espressif/crosstool-NG/releases/tag/esp-2021r2-patch5 |
-<!--QUELLKOPIE-->
+| Copy of the complete source code | WLED 16.0.1 with my changes and all build settings: tag `esp32-boards-wled-16.0.1`; source code of the libraries: file `esp32-boards_WLED-16.0.1_library-sources.zip` in the release of this tag | https://github.com/RamsetTV/WLED/tree/esp32-boards-wled-16.0.1 ; https://github.com/RamsetTV/WLED/releases/tag/esp32-boards-wled-16.0.1 |
 
 The steps for building are described in [`README.md`](README.md), section "Compiling the firmware". The optional patch `patches/optional_ir_code_display.patch` is not contained in the images.
 
@@ -181,6 +181,6 @@ Die Lizenztexte liegen im Ordner [`licenses`](licenses/). Die EUPL 1.2 steht in 
 ## Quellcode
 
 Die Images wurden aus WLED 16.0.1 (Commit `29b389df1c1aaec6ff53aea742d17063b985906c`), den Patches in diesem Ordner und mit den Build-Einstellungen in `platformio_override.ini` gebaut. Die Bibliotheken und die Plattform stehen mit Version und Adresse in den Tabellen oben. Die Schritte zum Bauen beschreibt [`README.md`](README.md#deutsch), Abschnitt „Firmware übersetzen“.
-<!--QUELLKOPIE:DE-->
+Eine vollständige Kopie des Quellcodes liegt bei RamsetTV/WLED: WLED 16.0.1 mit meinen Änderungen und allen Build-Einstellungen im Tag [`esp32-boards-wled-16.0.1`](https://github.com/RamsetTV/WLED/tree/esp32-boards-wled-16.0.1), der Quellcode der Bibliotheken als Datei `esp32-boards_WLED-16.0.1_library-sources.zip` im [Release dieses Tags](https://github.com/RamsetTV/WLED/releases/tag/esp32-boards-wled-16.0.1).
 
 </details>
