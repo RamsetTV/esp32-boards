@@ -1,8 +1,8 @@
-# Enclosure for the LED-Controller Lite V2.1
+# Enclosure for the LED-Controller Lite Dev V2.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite V2.1](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall. Until 2026-11-25 the name of the board was "Light". The file names in this folder still use this name.
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite Dev V2.1](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall. Until 2026-11-25 the name of the board was "Light". The file names in this folder still use this name.
 
 **Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print.
 
@@ -10,10 +10,10 @@ This folder contains the print files, the source files and the description for t
 
 | File | Quantity | Purpose |
 |---|---|---|
-| `light_boden.stl` | 1 | Base. The board lies on its four spacers. |
-| `light_deckel_flach.stl` | 1 (alternative to the other lid) | Flat lid. The inner height is 25 mm above the top side of the board. The lid and the walls have ventilation slots. |
-| `light_deckel_luefter.stl` | 1 (alternative to the other lid) | Lid for a fan. 10 mm higher than the flat lid, with a frame for a fan of 40 × 40 × 10 mm on its inner side. The fan is fastened with four screws through the lid and blows air into the enclosure. |
-| `light_stopfen.stl` | 1 (optional) | Plug. Closes the opening for pin header J11 in the wall when J11 is not used. |
+| `lite_dev_boden.stl` | 1 | Base. The board lies on its four spacers. |
+| `lite_dev_deckel_flach.stl` | 1 (alternative to the other lid) | Flat lid. The inner height is 25 mm above the top side of the board. The lid and the walls have ventilation slots. |
+| `lite_dev_deckel_luefter.stl` | 1 (alternative to the other lid) | Lid for a fan. 10 mm higher than the flat lid, with a frame for a fan of 40 × 40 × 10 mm on its inner side. The fan is fastened with four screws through the lid and blows air into the enclosure. |
+| `lite_dev_stopfen.stl` | 1 (optional) | Plug. Closes the opening for pin header J11 in the wall when J11 is not used. |
 
 The file names are German: `boden` is the base, `deckel_flach` is the flat lid, `deckel_luefter` is the lid for a fan, and `stopfen` is the plug. The file names carry no board revision.
 
@@ -32,10 +32,10 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 
 | File | Print status |
 |---|---|
-| `light_boden.stl` | Design |
-| `light_deckel_flach.stl` | Design |
-| `light_deckel_luefter.stl` | Design |
-| `light_stopfen.stl` | Design |
+| `lite_dev_boden.stl` | Design |
+| `lite_dev_deckel_flach.stl` | Design |
+| `lite_dev_deckel_luefter.stl` | Design |
+| `lite_dev_stopfen.stl` | Design |
 
 No file in this folder is verified by a print.
 
@@ -68,9 +68,9 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 
 ## OpenSCAD source files
 
-`light_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German. The source file also contains the settings for the other board revisions of the Lite. They are not needed for this revision.
+`lite_dev_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German. The source file also contains the settings for the other board revisions of the Lite Dev. They are not needed for this revision.
 
-Two variables at the top of `light_gehaeuse.scad` select what is generated:
+Two variables at the top of `lite_dev_gehaeuse.scad` select what is generated:
 
 | Variable | Values |
 |---|---|
@@ -80,10 +80,10 @@ Two variables at the top of `light_gehaeuse.scad` select what is generated:
 Commands for the command line, one for each print file:
 
 ```
-openscad -o light_boden.stl -D "teil=\"boden\"" light_gehaeuse.scad
-openscad -o light_deckel_flach.stl -D "teil=\"deckel_flach\"" light_gehaeuse.scad
-openscad -o light_deckel_luefter.stl -D "teil=\"deckel_luefter\"" light_gehaeuse.scad
-openscad -o light_stopfen.stl -D "teil=\"stopfen\"" light_gehaeuse.scad
+openscad -o lite_dev_boden.stl -D "teil=\"boden\"" lite_dev_gehaeuse.scad
+openscad -o lite_dev_deckel_flach.stl -D "teil=\"deckel_flach\"" lite_dev_gehaeuse.scad
+openscad -o lite_dev_deckel_luefter.stl -D "teil=\"deckel_luefter\"" lite_dev_gehaeuse.scad
+openscad -o lite_dev_stopfen.stl -D "teil=\"stopfen\"" lite_dev_gehaeuse.scad
 ```
 
 The lids are generated in the orientation for printing.
@@ -106,7 +106,7 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 
 ## Overview of the board family
 
-The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the LED-Controller Lite with a link to the folder of each revision.
+The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the LED-Controller Lite Dev with a link to the folder of each revision.
 
 ---
 
@@ -115,9 +115,9 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Gehäuse für den LED-Controller Lite V2.1
+# Gehäuse für den LED-Controller Lite Dev V2.1
 
-Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite V2.1](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in diesem Ordner verwenden noch diesen Namen.
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite Dev V2.1](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in diesem Ordner verwenden noch diesen Namen.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
@@ -125,10 +125,10 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 
 | Datei | Anzahl | Verwendung |
 |---|---|---|
-| `light_boden.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. |
-| `light_deckel_flach.stl` | 1 (alternativ zum anderen Deckel) | Flacher Deckel. Die Innenhöhe beträgt 25 mm über der Oberseite der Platine. Der Deckel und die Wände haben Lüftungsschlitze. |
-| `light_deckel_luefter.stl` | 1 (alternativ zum anderen Deckel) | Deckel für einen Lüfter. 10 mm höher als der flache Deckel, mit einem Rahmen für einen Lüfter von 40 × 40 × 10 mm auf der Innenseite. Der Lüfter wird mit vier Schrauben durch den Deckel befestigt und bläst Luft in das Gehäuse. |
-| `light_stopfen.stl` | 1 (wahlweise) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J11 in der Wand, wenn J11 nicht benutzt wird. |
+| `lite_dev_boden.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. |
+| `lite_dev_deckel_flach.stl` | 1 (alternativ zum anderen Deckel) | Flacher Deckel. Die Innenhöhe beträgt 25 mm über der Oberseite der Platine. Der Deckel und die Wände haben Lüftungsschlitze. |
+| `lite_dev_deckel_luefter.stl` | 1 (alternativ zum anderen Deckel) | Deckel für einen Lüfter. 10 mm höher als der flache Deckel, mit einem Rahmen für einen Lüfter von 40 × 40 × 10 mm auf der Innenseite. Der Lüfter wird mit vier Schrauben durch den Deckel befestigt und bläst Luft in das Gehäuse. |
+| `lite_dev_stopfen.stl` | 1 (wahlweise) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J11 in der Wand, wenn J11 nicht benutzt wird. |
 
 In den Dateinamen bedeutet `deckel_flach` den flachen Deckel, `deckel_luefter` den Deckel für einen Lüfter und `stopfen` den Blindstopfen. Die Dateinamen tragen keine Fassung der Platine.
 
@@ -147,10 +147,10 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 
 | Datei | Druckstand |
 |---|---|
-| `light_boden.stl` | Entwurf |
-| `light_deckel_flach.stl` | Entwurf |
-| `light_deckel_luefter.stl` | Entwurf |
-| `light_stopfen.stl` | Entwurf |
+| `lite_dev_boden.stl` | Entwurf |
+| `lite_dev_deckel_flach.stl` | Entwurf |
+| `lite_dev_deckel_luefter.stl` | Entwurf |
+| `lite_dev_stopfen.stl` | Entwurf |
 
 Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
@@ -183,9 +183,9 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 
 ## OpenSCAD-Quelldateien
 
-`light_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen der Lite. Sie werden für diese Fassung nicht gebraucht.
+`lite_dev_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen der Lite Dev. Sie werden für diese Fassung nicht gebraucht.
 
-Zwei Variablen am Anfang von `light_gehaeuse.scad` legen fest, was erzeugt wird:
+Zwei Variablen am Anfang von `lite_dev_gehaeuse.scad` legen fest, was erzeugt wird:
 
 | Variable | Werte |
 |---|---|
@@ -195,10 +195,10 @@ Zwei Variablen am Anfang von `light_gehaeuse.scad` legen fest, was erzeugt wird:
 Befehle für die Kommandozeile, einer für jede Druckdatei:
 
 ```
-openscad -o light_boden.stl -D "teil=\"boden\"" light_gehaeuse.scad
-openscad -o light_deckel_flach.stl -D "teil=\"deckel_flach\"" light_gehaeuse.scad
-openscad -o light_deckel_luefter.stl -D "teil=\"deckel_luefter\"" light_gehaeuse.scad
-openscad -o light_stopfen.stl -D "teil=\"stopfen\"" light_gehaeuse.scad
+openscad -o lite_dev_boden.stl -D "teil=\"boden\"" lite_dev_gehaeuse.scad
+openscad -o lite_dev_deckel_flach.stl -D "teil=\"deckel_flach\"" lite_dev_gehaeuse.scad
+openscad -o lite_dev_deckel_luefter.stl -D "teil=\"deckel_luefter\"" lite_dev_gehaeuse.scad
+openscad -o lite_dev_stopfen.stl -D "teil=\"stopfen\"" lite_dev_gehaeuse.scad
 ```
 
 Die Deckel werden in der Lage für den Druck erzeugt.
@@ -221,6 +221,6 @@ Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der L
 
 ## Überblick der Platinenfamilie
 
-Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des LED-Controllers Lite mit einem Verweis auf den Ordner jeder Fassung auf.
+Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des LED-Controllers Lite Dev mit einem Verweis auf den Ordner jeder Fassung auf.
 
 </details>
