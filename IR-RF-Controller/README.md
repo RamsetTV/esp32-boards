@@ -11,7 +11,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
   <img src="images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D view of the IR-RF-Controller Dev, revision V1.2" width="45%">
 </p>
 
-*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: 3D view of revision V1.2 (design, shown without the ESP32 DevKit). V1.2 differs from V1.1 in the value of R7, in the antenna tracks and in the printing on the board. 3D views of V2.6 and V3 Pro are on the pages of these revisions.*
+*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: 3D view of revision V1.2 (design, shown without the ESP32 DevKit). V1.2 differs from V1.1 in the value of R7, in the antenna tracks and in the printing on the board. 3D views of V2.6 and V3 Pro are on the pages of these revisions. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
 **Prototype, work in progress.** Only revision V1.1 is verified in hardware (partly). V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design.
 
@@ -107,7 +107,7 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
   <img src="images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V1.2" width="45%">
 </p>
 
-*Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: 3D-Ansicht der Fassung V1.2 (Entwurf, ohne das ESP32 DevKit dargestellt). Die V1.2 unterscheidet sich von der V1.1 im Wert von R7, in den Antennenleitungen und im Aufdruck. 3D-Ansichten der V2.6 und der V3 Pro stehen auf den Seiten dieser Fassungen.*
+*Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: 3D-Ansicht der Fassung V1.2 (Entwurf, ohne das ESP32 DevKit dargestellt). Die V1.2 unterscheidet sich von der V1.1 im Wert von R7, in den Antennenleitungen und im Aufdruck. 3D-Ansichten der V2.6 und der V3 Pro stehen auf den Seiten dieser Fassungen. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 **Prototyp, Work in Progress.** Nur die Fassung V1.1 ist in Hardware geprüft (teilweise). Die V1.1 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf.
 

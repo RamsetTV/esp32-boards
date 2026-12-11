@@ -8,7 +8,7 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 <img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D view of the IR-RF-Controller Dev, revision V2.6" width="640">
 
-*3D view of the design, shown without the ESP32 DevKit.*
+*3D view of the design, shown without the ESP32 DevKit. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
 V2.6 is the revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It has two separate DMX ports: DMX IN and DMX OUT. A switch connects both ports to one loop-through line, or separates them and terminates the input.
 
@@ -174,7 +174,7 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 
 <img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V2.6" width="640">
 
-*3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt.*
+*3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 Die V2.6 ist die Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie hat zwei getrennte DMX-Anschlüsse: DMX IN und DMX OUT. Ein Schalter verbindet beide Anschlüsse zu einer durchgeschleiften Leitung oder trennt sie und schließt den Eingang ab.
 
