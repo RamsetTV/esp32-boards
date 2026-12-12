@@ -88,7 +88,7 @@ The ESD protection on J4 is an SRV05-4 device.
 
 The DMX part has the same design as on V2.6: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.6](../../Dev/V2.6/README.md#dmx).
 
-In the THRU position both transceivers are connected to the same line. There is no hardware lock. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT Sender" must stay off.
+In the THRU position both transceivers are connected to the same line. There is no hardware lock. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT transmitter" must stay off.
 
 ## Pin assignment (ESP32-S3)
 
@@ -137,7 +137,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 - **Download mode through USB-C:** needed only if esptool cannot connect over USB. The BOOT button SW2 is held while the board is switched on. The ESP32-S3 then starts in download mode. Without the button pressed it starts normally. This procedure is derived from the circuit and not yet tested on a board.
 - **Start-up messages on J4 pin 3:** the strapping pins GPIO3, GPIO45 and GPIO46 are not connected. In this state the ROM loader outputs messages at every start (115200 baud). J4 pin 3 is connected to TXD0 (GPIO43). A device on J4 pin 3 must tolerate these messages at start-up. The published configuration outputs the log of the firmware through the USB-C port, not through J4.
 - **LAN:** W5500 on its own SPI: CS 10, SCK 12, MOSI 11, MISO 13, INT 14, RST 9.
-- **DMX:** reception on DMX IN through GPIO17, sending on DMX OUT through GPIO35 with DE on GPIO36. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT Sender" (see the [README of the firmware](firmware/README.md)).
+- **DMX:** reception on DMX IN through GPIO17, sending on DMX OUT through GPIO35 with DE on GPIO36. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT transmitter" (see the [README of the firmware](firmware/README.md)).
 - The ESP32 errata on GPIO36 and GPIO39 does not apply to the ESP32-S3.
 - There is no measurement of the 5 V supply on this revision. All ADC-capable pins except the strapping pin GPIO3 are in use.
 
@@ -245,7 +245,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 
 Der DMX-Teil ist wie bei der V2.6 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.6](../../Dev/V2.6/README.md#deutsch).
 
-In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT Sender“ dann aus bleiben.
+In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT transmitter“ dann aus bleiben.
 
 ## Pin-Belegung (ESP32-S3)
 
@@ -294,7 +294,7 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 - **Download-Modus über USB-C:** nur nötig, wenn esptool keine Verbindung über USB herstellen kann. Der Taster BOOT (SW2) wird gedrückt gehalten, während die Platine eingeschaltet wird. Der ESP32-S3 startet dann im Download-Modus. Ohne gedrückten Taster startet er normal. Dieser Ablauf ist aus der Schaltung abgeleitet und noch nicht an einer Platine getestet.
 - **Startmeldungen an J4 Stift 3:** Die Strapping-Pins GPIO3, GPIO45 und GPIO46 sind nicht beschaltet. In diesem Zustand gibt der ROM-Lader bei jedem Start Meldungen aus (115200 Baud). J4 Stift 3 ist mit TXD0 (GPIO43) verbunden. Ein Gerät an J4 Stift 3 muss diese Meldungen beim Start dulden. Die veröffentlichte Konfiguration gibt das Protokoll der Firmware über den USB-C-Anschluss aus, nicht über J4.
 - **LAN:** W5500 an einem eigenen SPI: CS 10, SCK 12, MOSI 11, MISO 13, INT 14, RST 9.
-- **DMX:** Empfang an DMX IN über GPIO17, Senden an DMX OUT über GPIO35 mit DE an GPIO36. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach jedem Start aus und wird mit dem Schalter „DMX OUT Sender“ eingeschaltet (siehe die [README der Firmware](firmware/README.md#deutsch)).
+- **DMX:** Empfang an DMX IN über GPIO17, Senden an DMX OUT über GPIO35 mit DE an GPIO36. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach jedem Start aus und wird mit dem Schalter „DMX OUT transmitter“ eingeschaltet (siehe die [README der Firmware](firmware/README.md#deutsch)).
 - Das Errata des ESP32 zu GPIO36 und GPIO39 betrifft den ESP32-S3 nicht.
 - Eine Messung der 5-V-Versorgung gibt es auf dieser Fassung nicht. Alle ADC-fähigen Pins außer dem Strapping-Pin GPIO3 sind belegt.
 

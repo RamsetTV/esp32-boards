@@ -13,7 +13,7 @@
 #     and receiver (TSOP4838). 12 memory slots for codes that are learned on the board.
 #   - DMX OUT (isolated, ISO3088 U7, connector J10): 13 channels of a fog machine (example, see the note below)
 #     with warm-up lock, fog burst and automatic switch-off after a maximum time. The DMX OUT driver
-#     is off after every start; the switch "DMX OUT Sender" turns it on.
+#     is off after every start; the switch "DMX OUT transmitter" turns it on.
 #   - DMX IN (isolated, ISO3088 U8, connector J9): receive only (own component dmx512_rx). The
 #     received values are reported as sensors. They do not switch any output.
 #   - Relay (potential-free contact, extra-low voltage only), push button, power LED and two status
@@ -21,9 +21,9 @@
 #   - Measurement of the 5 V supply (jumper JP1 in position 2-3).
 #   - Bluetooth proxy for Home Assistant.
 #
-#  Example: the fog machine part (13 DMX channels for fog and two LED groups, the entities "Nebelmaschine bereit",
-#  "Nebel", "Nebeldichte", "Nebelstoss", "Aufheizzeit" and the LED groups A/B) is an example for a DMX OUT
-#  device. Adapt the channel map and the entities to your own device.
+#  Example: the fog machine part (13 DMX channels for fog and two LED groups, the entities "Fog machine ready",
+#  "Fog", "Fog density", "Fog burst", "Warm-up time" and the LED groups A/B) is an example for a DMX OUT
+#  device. The channel map and the entities have to be adapted to the connected device.
 #
 #  Pin assignment (ESP32 DevKitC socket J2 = row with the pins 3V3 to 5V, J3 = row with the pins GND to CLK;
 #  J11 is the second row of J3 for wide modules and carries the same signals). Net names are the names in the
@@ -47,7 +47,7 @@
 #    14  | J2.12  | LED_S1     | Status LED S1 (R14 330 ohm)
 #    12  | J2.13  | DMX_DE     | DMX OUT driver enable (U7 pins DE and /RE), pull-down R26 10 k.
 #        |        |            | Strapping pin MTDI. Low after every
-#        |        |            | start (switch "DMX OUT Sender").
+#        |        |            | start (switch "DMX OUT transmitter").
 #    13  | J2.15  | IR_TX      | Infrared transmitter, transistor Q1
 #    23  | J3.2   | MOSI       | SPI MOSI of both radio modules
 #    22  | J3.3   | DMX_TX     | DMX OUT transmit data (U7 pin D), test point TP1
@@ -75,8 +75,8 @@ substitutions:
   name: ir-rf-controller
   friendly_name: IR-RF-Controller
   # ---- DMX channels of the fog machine (DMX OUT) ---------------------
-  # Example: fog machine with 13 DMX channels (fog + two LED groups). Adapt the channel map and the
-  # entities to your own device.
+  # Example: fog machine with 13 DMX channels (fog + two LED groups). The channel map and the
+  # entities have to be adapted to the connected device.
   # Start address on the machine = 1 (display "A001").
   # For another start address, add (address - 1) to all 13 values.
   ch_fog: 1          # CH1  fog density
@@ -93,7 +93,7 @@ substitutions:
   ch_ab_fx: 12       # CH12 groups A+B light effect
   ch_ab_spd: 13      # CH13 groups A+B effect speed
   # ---- DMX IN ---------------------------------------------------------
-  # Channel of the received universe that is reported as the sensor "DMX IN Kanal".
+  # Channel of the received universe that is reported as the sensor "DMX IN channel".
   dmx_in_ch: "1"
 
 esphome:
@@ -183,25 +183,25 @@ output:
   # Power LED LED1 (white). It is supplied from 5 V (R3 1 kohm, about 2 mA) and is switched by
   # transistor Q3 from GPIO2. R25 (100 kohm) holds the gate low during the start.
   - platform: ledc
-    id: betriebs_led_ausgang
+    id: power_led_output
     pin:
       number: GPIO2
       ignore_strapping_warning: true    # R25 holds GPIO2 low during reset, as required for the boot mode
     frequency: 1000Hz
   # Status LED S1. It shows the status of the device (see "light" below). Its brightness is limited
-  # with the number "Status-LED S1 Helligkeit".
+  # with the number "Status LED S1 brightness".
   - platform: ledc
-    id: led_s1_ausgang
+    id: led_s1_output
     pin: GPIO14
     frequency: 1000Hz
   # Status LED S2, free for own use, dimmable.
   - platform: ledc
-    id: led_s2_ausgang
+    id: led_s2_output
     pin:
       number: GPIO15
       ignore_strapping_warning: true    # strapping pin MTDO; the firmware drives it only after the start
     frequency: 1000Hz
-  # DMX OUT driver enable (U7 DE and /RE). Only the switch "DMX OUT Sender" controls it.
+  # DMX OUT driver enable (U7 DE and /RE). Only the switch "DMX OUT transmitter" controls it.
   # GPIO12 is the strapping pin MTDI; R26 (10 k) holds it low during reset.
   - platform: gpio
     id: dmx_out_de
@@ -269,14 +269,14 @@ output:
 switch:
   - platform: gpio
     pin: GPIO27
-    name: "Relais"
+    name: "Relay"
     id: relay
     icon: mdi:electric-switch
     restore_mode: ALWAYS_OFF
 
   # ---- Fog machine ----
   - platform: template
-    name: "Nebelmaschine bereit"
+    name: "Fog machine ready"
     id: fog_ready
     icon: mdi:thermometer-check
     optimistic: true
@@ -287,7 +287,7 @@ switch:
       - switch.turn_off: fog
 
   - platform: template
-    name: "Nebel"
+    name: "Fog"
     id: fog
     icon: mdi:weather-fog
     optimistic: true
@@ -297,19 +297,19 @@ switch:
           condition:
             or:
               - switch.is_off: fog_ready
-              - lambda: "return id(fog_modus).active_index().value_or(1) == 1;"
-              - lambda: "return id(fog_modus).active_index().value_or(1) == 0 && !id(dmx_out_sender).state;"
+              - lambda: "return id(fog_mode).active_index().value_or(1) == 1;"
+              - lambda: "return id(fog_mode).active_index().value_or(1) == 0 && !id(dmx_out_sender).state;"
           then:
             - logger.log:
                 level: WARN
-                format: "Fog blocked: 'Nebelmaschine bereit' is off, 'Nebel Modus' is set to Aus, or 'DMX OUT Sender' is off in position DMX"
+                format: "Fog blocked: 'Fog machine ready' is off, 'Fog mode' is set to Off, or 'DMX OUT transmitter' is off in position DMX"
             - switch.template.publish: { id: fog, state: false }
           else:
             - script.execute: fog_watchdog
             # Position DMX: fog density through DMX channel 1
             - if:
                 condition:
-                  lambda: "return id(fog_modus).active_index().value_or(1) == 0;"
+                  lambda: "return id(fog_mode).active_index().value_or(1) == 0;"
                 then:
                   - output.set_level:
                       id: dmx_fog
@@ -327,23 +327,23 @@ switch:
   # console at DMX IN, and both drivers would work against each other.
   # Before the driver is switched off, all DMX OUT channels are set to 0 and sent for 0.2 s.
   - platform: template
-    name: "DMX OUT Sender"
+    name: "DMX OUT transmitter"
     id: dmx_out_sender
     icon: mdi:export
     optimistic: true
     restore_mode: ALWAYS_OFF
     turn_on_action:
-      - script.stop: dmx_sender_aus
+      - script.stop: dmx_transmitter_off
       - output.turn_on: dmx_out_de
     turn_off_action:
-      - script.execute: dmx_sender_aus
+      - script.execute: dmx_transmitter_off
 
 # ---------------------------------------------------------------------
 #  Settings (in Home Assistant under "Configuration" of the device)
 # ---------------------------------------------------------------------
 number:
   - platform: template
-    name: "Nebeldichte"
+    name: "Fog density"
     id: fog_density
     icon: mdi:weather-fog
     unit_of_measurement: "%"
@@ -359,7 +359,7 @@ number:
           condition:
             and:
               - switch.is_on: fog
-              - lambda: "return id(fog_modus).active_index().value_or(1) == 0;"
+              - lambda: "return id(fog_mode).active_index().value_or(1) == 0;"
           then:
             - output.set_level:
                 id: dmx_fog
@@ -368,7 +368,7 @@ number:
                   return (31.0f + (255.0f - 31.0f) * (p - 1.0f) / 99.0f) / 255.0f;
 
   - platform: template
-    name: "Nebelstoss Dauer"
+    name: "Fog burst duration"
     id: fog_burst_s
     icon: mdi:timer-outline
     entity_category: config
@@ -384,7 +384,7 @@ number:
   # (fog burst, push button, automation). The board switches the fog off by itself (fog_watchdog).
   # With fog density; protects pump and fluid.
   - platform: template
-    name: "Nebel Hoechstdauer DMX"
+    name: "Fog maximum duration DMX"
     id: fog_max_s
     icon: mdi:timer-alert-outline
     entity_category: config
@@ -397,7 +397,7 @@ number:
     optimistic: true
 
   - platform: template
-    name: "Aufheizzeit"
+    name: "Warm-up time"
     id: warmup_s
     icon: mdi:fire
     entity_category: config
@@ -411,7 +411,7 @@ number:
 
   # ---- Effect speeds (0 = off, 1..100 % -> DMX 30..255) ----
   - platform: template
-    name: "LED Tempo Gruppe A"
+    name: "LED speed group A"
     id: spd_a
     icon: mdi:speedometer
     min_value: 0
@@ -422,7 +422,7 @@ number:
     on_value:
       - output.set_level: { id: dmx_a_spd, level: !lambda "return x < 1 ? 0.0f : (30.0f + 225.0f * (x - 1.0f) / 99.0f) / 255.0f;" }
   - platform: template
-    name: "LED Tempo Gruppe B"
+    name: "LED speed group B"
     id: spd_b
     icon: mdi:speedometer
     min_value: 0
@@ -433,7 +433,7 @@ number:
     on_value:
       - output.set_level: { id: dmx_b_spd, level: !lambda "return x < 1 ? 0.0f : (30.0f + 225.0f * (x - 1.0f) / 99.0f) / 255.0f;" }
   - platform: template
-    name: "LED Tempo A+B"
+    name: "LED speed A+B"
     id: spd_ab
     icon: mdi:speedometer
     min_value: 0
@@ -448,8 +448,8 @@ number:
   # How often a stored code is sent per key press. 1 suits most devices (Samsung, LG, NEC ...),
   # Sony devices need 3. For toggle keys (on/off) do not set it higher than necessary.
   - platform: template
-    name: "IR Wiederholungen"
-    id: ir_wdh
+    name: "IR repeats"
+    id: ir_repeats
     icon: mdi:repeat
     entity_category: config
     mode: box
@@ -463,8 +463,8 @@ number:
   # ---- Brightness of status LED S1 ----
   # Upper limit of the PWM level of S1. It applies to the status indication and to manual switching.
   - platform: template
-    name: "Status-LED S1 Helligkeit"
-    id: led_s1_helligkeit
+    name: "Status LED S1 brightness"
+    id: led_s1_brightness
     icon: mdi:brightness-6
     entity_category: config
     unit_of_measurement: "%"
@@ -476,29 +476,29 @@ number:
     optimistic: true
     on_value:
       - output.set_max_power:
-          id: led_s1_ausgang
+          id: led_s1_output
           max_power: !lambda "return x / 100.0f;"
 
 # ---- Selectors ----
 select:
-  # Memory slot used by "IR anlernen" and "IR Speicherplatz loeschen"
+  # Memory slot used by "Learn IR" and "Clear IR slot"
   - platform: template
-    name: "IR Speicherplatz"
-    id: ir_platz
+    name: "IR slot"
+    id: ir_slot
     icon: mdi:numeric
     entity_category: config
     options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
     initial_option: "1"
     optimistic: true
   # Path to the fog machine:
-  # DMX = through the DMX cable (with fog density), Aus = no fog.
-  # It applies to everything that uses the switch "Nebel": fog burst, push button on the board, automations.
+  # DMX = through the DMX cable (with fog density), Off = no fog.
+  # It applies to everything that uses the switch "Fog": fog burst, push button on the board, automations.
   - platform: template
-    name: "Nebel Modus"
-    id: fog_modus
+    name: "Fog mode"
+    id: fog_mode
     icon: mdi:swap-horizontal
-    options: ["DMX", "Aus"]
-    initial_option: "Aus"
+    options: ["DMX", "Off"]
+    initial_option: "Off"
     restore_value: true
     optimistic: true
     on_value:
@@ -506,29 +506,29 @@ select:
       - switch.turn_off: fog
   # ---- Light effects (CH5 / CH10 / CH12) ----
   - platform: template
-    name: "LED Effekt Gruppe A"
+    name: "LED effect group A"
     id: fx_a
     icon: mdi:auto-fix
-    options: &fx_options ["Aus", "Pulsieren", "Springen", "Verblassen", "Stroboskop"]
-    initial_option: "Aus"
+    options: &fx_options ["Off", "Pulse", "Jump", "Fade", "Strobe"]
+    initial_option: "Off"
     optimistic: true
     on_value:
       - output.set_level: { id: dmx_a_fx, level: !lambda "static const float v[] = {0, 60, 125, 175, 230}; return v[i] / 255.0f;" }
   - platform: template
-    name: "LED Effekt Gruppe B"
+    name: "LED effect group B"
     id: fx_b
     icon: mdi:auto-fix
     options: *fx_options
-    initial_option: "Aus"
+    initial_option: "Off"
     optimistic: true
     on_value:
       - output.set_level: { id: dmx_b_fx, level: !lambda "static const float v[] = {0, 60, 125, 175, 230}; return v[i] / 255.0f;" }
   - platform: template
-    name: "LED Effekt A+B"
+    name: "LED effect A+B"
     id: fx_ab
     icon: mdi:auto-fix
     options: *fx_options
-    initial_option: "Aus"
+    initial_option: "Off"
     optimistic: true
     on_value:
       - output.set_level: { id: dmx_ab_fx, level: !lambda "static const float v[] = {0, 60, 125, 175, 230}; return v[i] / 255.0f;" }
@@ -536,29 +536,29 @@ select:
 light:
   # Power LED (white), can be switched and dimmed
   - platform: monochromatic
-    name: "Betriebs-LED"
-    id: betriebs_led
-    output: betriebs_led_ausgang
+    name: "Power LED"
+    id: power_led
+    output: power_led_output
     restore_mode: RESTORE_DEFAULT_ON
     default_transition_length: 0s
     icon: mdi:led-on
   # Status LED S1: blinks on Wi-Fi or API problems and on warnings, off = everything in order.
   # While no problem is shown, it can be switched like a normal light.
   - platform: status_led
-    name: "Status-LED S1"
+    name: "Status LED S1"
     id: led_s1
-    output: led_s1_ausgang
+    output: led_s1_output
     restore_mode: ALWAYS_OFF
   # Status LED S2, free for own use
   - platform: monochromatic
-    name: "Status-LED S2"
+    name: "Status LED S2"
     id: led_s2
-    output: led_s2_ausgang
+    output: led_s2_output
     restore_mode: ALWAYS_OFF
     default_transition_length: 0s
   # ---- RGB LEDs of the fog machine (CH2-4 / CH7-9) ----
   - platform: rgb
-    name: "Nebelmaschine LEDs A"
+    name: "Fog machine LEDs A"
     id: light_a
     red: dmx_a_r
     green: dmx_a_g
@@ -567,7 +567,7 @@ light:
     default_transition_length: 0.5s
     restore_mode: ALWAYS_OFF
   - platform: rgb
-    name: "Nebelmaschine LEDs B"
+    name: "Fog machine LEDs B"
     id: light_b
     red: dmx_b_r
     green: dmx_b_g
@@ -578,114 +578,114 @@ light:
 
 button:
   - platform: template
-    name: "Nebelstoss"
+    name: "Fog burst"
     icon: mdi:weather-fog
     on_press:
       - script.execute: fog_burst
 
   - platform: template
-    name: "Nebelmaschine eingeschaltet (Aufheizen starten)"
+    name: "Fog machine on (start warm-up)"
     icon: mdi:fire
     on_press:
       - script.execute: warmup
 
   # Buttons with a fixed infrared code can be added here, for example with remote_transmitter.transmit_nec
-  # (transmitter_id: ir_tx). Other devices are learned with the block "IR-Codes selbst anlernen" below.
+  # (transmitter_id: ir_tx). Other devices are learned with the block "Learn IR codes on the board" below.
 
-  # ===== IR-Codes selbst anlernen (learn IR codes on the board) =====
-  # 1. Select "IR Speicherplatz".  2. Press "IR anlernen".  3. Point the remote control at receiver U5 from
-  # 20-50 cm and press the key ONCE BRIEFLY. "IR Lernstatus" shows the result. The code stays on the board
-  # (also after a restart and a firmware update) and is sent with "IR Taste <slot>".
+  # ===== Learn IR codes on the board =====
+  # 1. Select "IR slot".  2. Press "Learn IR".  3. Point the remote control at receiver U5 from
+  # 20-50 cm and press the key ONCE BRIEFLY. "IR learn status" shows the result. The code stays on the board
+  # (also after a restart and a firmware update) and is sent with "IR key <slot>".
   - platform: template
-    name: "IR anlernen"
+    name: "Learn IR"
     icon: mdi:record-rec
     entity_category: config
     on_press:
-      - script.execute: ir_lernen
+      - script.execute: ir_learn
   - platform: template
-    name: "IR Speicherplatz loeschen"
+    name: "Clear IR slot"
     icon: mdi:delete-outline
     entity_category: config
     on_press:
       - lambda: |-
-          const int idx = id(ir_platz).active_index().value_or(0);
-          id(ir_speicher)[idx * 201] = 0;
+          const int idx = id(ir_slot).active_index().value_or(0);
+          id(ir_memory)[idx * 201] = 0;
           char b[48];
-          snprintf(b, sizeof(b), "Platz %d geloescht", idx + 1);
+          snprintf(b, sizeof(b), "Slot %d cleared", idx + 1);
           id(ir_status).publish_state(b);
   - platform: template
-    name: "IR Taste 01"
+    name: "IR key 01"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 1 }
+      - script.execute: { id: ir_send, slot: 1 }
   - platform: template
-    name: "IR Taste 02"
+    name: "IR key 02"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 2 }
+      - script.execute: { id: ir_send, slot: 2 }
   - platform: template
-    name: "IR Taste 03"
+    name: "IR key 03"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 3 }
+      - script.execute: { id: ir_send, slot: 3 }
   - platform: template
-    name: "IR Taste 04"
+    name: "IR key 04"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 4 }
+      - script.execute: { id: ir_send, slot: 4 }
   - platform: template
-    name: "IR Taste 05"
+    name: "IR key 05"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 5 }
+      - script.execute: { id: ir_send, slot: 5 }
   - platform: template
-    name: "IR Taste 06"
+    name: "IR key 06"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 6 }
+      - script.execute: { id: ir_send, slot: 6 }
   - platform: template
-    name: "IR Taste 07"
+    name: "IR key 07"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 7 }
+      - script.execute: { id: ir_send, slot: 7 }
   - platform: template
-    name: "IR Taste 08"
+    name: "IR key 08"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 8 }
+      - script.execute: { id: ir_send, slot: 8 }
   - platform: template
-    name: "IR Taste 09"
+    name: "IR key 09"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 9 }
+      - script.execute: { id: ir_send, slot: 9 }
   - platform: template
-    name: "IR Taste 10"
+    name: "IR key 10"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 10 }
+      - script.execute: { id: ir_send, slot: 10 }
   - platform: template
-    name: "IR Taste 11"
+    name: "IR key 11"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 11 }
+      - script.execute: { id: ir_send, slot: 11 }
   - platform: template
-    name: "IR Taste 12"
+    name: "IR key 12"
     icon: mdi:remote
     on_press:
-      - script.execute: { id: ir_senden, platz: 12 }
+      - script.execute: { id: ir_send, slot: 12 }
 
   - platform: restart
-    name: "Neustart"
+    name: "Restart"
     entity_category: config
 
 globals:
   # IR memory: 12 slots of 201 values each. Value 0 of a slot = number of timings (0 = empty), followed by the
   # timings in microseconds (positive = IR on, negative = pause). Stored in the flash of the board; it survives
   # a restart and a firmware update.
-  - id: ir_speicher
+  - id: ir_memory
     type: std::array<int16_t, 2412>
     restore_value: true
-  - id: ir_lern_aktiv            # true = the next received IR code is stored in the selected slot
+  - id: ir_learn_active            # true = the next received IR code is stored in the selected slot
     type: bool
     restore_value: false
     initial_value: 'false'
@@ -723,7 +723,7 @@ script:
 
   # Switches the DMX OUT driver off: fog off, all channels 0, 0.2 s of frames with these values,
   # then driver enable low.
-  - id: dmx_sender_aus
+  - id: dmx_transmitter_off
     mode: restart
     then:
       - switch.turn_off: fog
@@ -741,49 +741,49 @@ script:
 
   # ---- Learn and send own IR codes ----
   # Learning: for 20 s the next complete code from the IR receiver is stored (see remote_receiver ir_rx).
-  - id: ir_lernen
+  - id: ir_learn
     mode: restart
     then:
       - lambda: |-
-          id(ir_lern_aktiv) = true;
+          id(ir_learn_active) = true;
           char b[96];
-          snprintf(b, sizeof(b), "Warte auf Fernbedienung (Platz %d) - Taste jetzt einmal kurz druecken", (int) id(ir_platz).active_index().value_or(0) + 1);
+          snprintf(b, sizeof(b), "Waiting for the remote control (slot %d) - press the key once briefly now", (int) id(ir_slot).active_index().value_or(0) + 1);
           id(ir_status).publish_state(b);
       - delay: 20s
       - lambda: |-
-          if (id(ir_lern_aktiv)) {
-            id(ir_lern_aktiv) = false;
-            id(ir_status).publish_state("Kein Code empfangen - 'IR anlernen' erneut druecken");
+          if (id(ir_learn_active)) {
+            id(ir_learn_active) = false;
+            id(ir_status).publish_state("No code received - press 'Learn IR' again");
           }
   # Sending: output the stored code of a slot (1..12) with a 38 kHz carrier
-  - id: ir_senden
+  - id: ir_send
     mode: queued
     max_runs: 4
     parameters:
-      platz: int
+      slot: int
     then:
       - if:
           condition:
-            lambda: "return platz >= 1 && platz <= 12 && id(ir_speicher)[(platz - 1) * 201] > 0;"
+            lambda: "return slot >= 1 && slot <= 12 && id(ir_memory)[(slot - 1) * 201] > 0;"
           then:
             - remote_transmitter.transmit_raw:
                 transmitter_id: ir_tx
                 carrier_frequency: 38kHz
                 code: !lambda |-
-                  const int o = (platz - 1) * 201;
-                  const int n = id(ir_speicher)[o];
+                  const int o = (slot - 1) * 201;
+                  const int n = id(ir_memory)[o];
                   std::vector<int32_t> v;
                   v.reserve(n);
-                  for (int i = 1; i <= n; i++) v.push_back(id(ir_speicher)[o + i]);
+                  for (int i = 1; i <= n; i++) v.push_back(id(ir_memory)[o + i]);
                   return v;
                 repeat:
-                  times: !lambda "return (uint32_t) id(ir_wdh).state;"
+                  times: !lambda "return (uint32_t) id(ir_repeats).state;"
                   wait_time: 40ms
             - delay: 250ms
           else:
             - lambda: |-
                 char b[48];
-                snprintf(b, sizeof(b), "Platz %d ist leer - zuerst anlernen", platz);
+                snprintf(b, sizeof(b), "Slot %d is empty - learn a code first", slot);
                 id(ir_status).publish_state(b);
 
 # ---------------------------------------------------------------------
@@ -795,13 +795,13 @@ script:
 #  The filter delayed_on_off: 30ms and the minimum press length of 30 ms ignore such pulses. The filter
 #  MUST stay. use_interrupt: false: the pin is polled in the main loop instead of an edge interrupt
 #  (ESP-IDF advises against interrupts on GPIO36 / GPIO39 when Wi-Fi or Bluetooth uses sleep modes).
-#  A press only starts the script fog_burst. Fog follows only if "Nebelmaschine bereit" is on and the selector
-#  "Nebel Modus" is not set to Aus, and in position DMX only if "DMX OUT Sender" is on. The switch "Nebel"
+#  A press only starts the script fog_burst. Fog follows only if "Fog machine ready" is on and the selector
+#  "Fog mode" is not set to Off, and in position DMX only if "DMX OUT transmitter" is on. The switch "Fog"
 #  checks these conditions.
 # ---------------------------------------------------------------------
 binary_sensor:
   - platform: gpio
-    name: "Taster"
+    name: "Button"
     id: btn
     pin:
       number: GPIO39
@@ -850,7 +850,7 @@ uart:
 # ---------------------------------------------------------------------
 #  DMX OUT (J10): UART 250 kbaud, 8N2, ISO3088 U7. Transmit data GPIO22, driver enable GPIO12.
 #  The component dmx512 has no enable_pin here: it would set the driver enable high in its setup and keep it
-#  high. The driver enable is the output dmx_out_de, controlled only by the switch "DMX OUT Sender", which is
+#  high. The driver enable is the output dmx_out_de, controlled only by the switch "DMX OUT transmitter", which is
 #  off after every start. While it is off, the frames on GPIO22 do not reach the DMX line.
 #  GPIO12 is the strapping pin MTDI (flash voltage). R26 (10 k) holds it low during reset.
 #  In the switch position "Thru" (SW2) the DMX OUT transceiver is on the same line as the console at DMX IN;
@@ -938,15 +938,15 @@ remote_receiver:
     on_raw:
       # Learning: the next complete code is stored in the selected slot
       - lambda: |-
-          if (!id(ir_lern_aktiv)) return;
+          if (!id(ir_learn_active)) return;
           const int n = x.size();
           if (n < 16) return;                       // stray light, fragments, repeat codes
-          const int idx = id(ir_platz).active_index().value_or(0);
+          const int idx = id(ir_slot).active_index().value_or(0);
           char b[96];
-          id(ir_lern_aktiv) = false;
-          id(ir_lernen).stop();
+          id(ir_learn_active) = false;
+          id(ir_learn).stop();
           if (n > 200) {
-            snprintf(b, sizeof(b), "Code zu lang (%d Zeiten, hoechstens 200) - nicht gespeichert", n);
+            snprintf(b, sizeof(b), "Code too long (%d timings, max. 200) - not saved", n);
             id(ir_status).publish_state(b);
             return;
           }
@@ -955,37 +955,37 @@ remote_receiver:
             int32_t v = x[i];
             if (v > 32767) v = 32767;
             if (v < -32767) v = -32767;
-            id(ir_speicher)[o + 1 + i] = (int16_t) v;
+            id(ir_memory)[o + 1 + i] = (int16_t) v;
           }
-          id(ir_speicher)[o] = (int16_t) n;
-          snprintf(b, sizeof(b), "Platz %d gelernt (%d Zeiten) - senden mit 'IR Taste %02d'", idx + 1, n, idx + 1);
+          id(ir_memory)[o] = (int16_t) n;
+          snprintf(b, sizeof(b), "Slot %d learned (%d timings) - send with 'IR key %02d'", idx + 1, n, idx + 1);
           id(ir_status).publish_state(b);
     # Plain text of the last received code for known protocols (for looking up and documenting)
     on_samsung:
       - lambda: |-
           char b[48];
-          snprintf(b, sizeof(b), "Samsung 0x%08lX (%d Bit)", (unsigned long) x.data, (int) x.nbits);
-          if (id(ir_zuletzt).state != b) id(ir_zuletzt).publish_state(b);
+          snprintf(b, sizeof(b), "Samsung 0x%08lX (%d bits)", (unsigned long) x.data, (int) x.nbits);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
     on_nec:
       - lambda: |-
           char b[48];
-          snprintf(b, sizeof(b), "NEC Adresse 0x%04X Befehl 0x%04X", (unsigned) x.address, (unsigned) x.command);
-          if (id(ir_zuletzt).state != b) id(ir_zuletzt).publish_state(b);
+          snprintf(b, sizeof(b), "NEC address 0x%04X command 0x%04X", (unsigned) x.address, (unsigned) x.command);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
     on_sony:
       - lambda: |-
           char b[48];
-          snprintf(b, sizeof(b), "Sony 0x%lX (%d Bit)", (unsigned long) x.data, (int) x.nbits);
-          if (id(ir_zuletzt).state != b) id(ir_zuletzt).publish_state(b);
+          snprintf(b, sizeof(b), "Sony 0x%lX (%d bits)", (unsigned long) x.data, (int) x.nbits);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
     on_rc5:
       - lambda: |-
           char b[48];
-          snprintf(b, sizeof(b), "RC5 Adresse 0x%02X Befehl 0x%02X", (unsigned) x.address, (unsigned) x.command);
-          if (id(ir_zuletzt).state != b) id(ir_zuletzt).publish_state(b);
+          snprintf(b, sizeof(b), "RC5 address 0x%02X command 0x%02X", (unsigned) x.address, (unsigned) x.command);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
     on_panasonic:
       - lambda: |-
           char b[56];
-          snprintf(b, sizeof(b), "Panasonic Adresse 0x%04X Befehl 0x%08lX", (unsigned) x.address, (unsigned long) x.command);
-          if (id(ir_zuletzt).state != b) id(ir_zuletzt).publish_state(b);
+          snprintf(b, sizeof(b), "Panasonic address 0x%04X command 0x%08lX", (unsigned) x.address, (unsigned long) x.command);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
   - id: rf433_rx
     pin: GPIO33              # GDO2 433
     rmt_symbols: 64
@@ -1007,16 +1007,16 @@ remote_receiver:
 # ---------------------------------------------------------------------
 infrared:
   - platform: ir_rf_proxy
-    name: "IR Sender"
+    name: "IR transmitter"
     remote_transmitter_id: ir_tx
   - platform: ir_rf_proxy
-    name: "IR Empfaenger"
+    name: "IR receiver"
     receiver_frequency: 38kHz
     remote_receiver_id: ir_rx
 
 radio_frequency:
   - platform: ir_rf_proxy
-    name: "433 MHz Sender"
+    name: "433 MHz transmitter"
     frequency: 433.92MHz
     remote_transmitter_id: rf433_tx
     on_control:
@@ -1029,11 +1029,11 @@ radio_frequency:
                   id: cc433
                   value: !lambda "return *x.get_frequency();"
   - platform: ir_rf_proxy
-    name: "433 MHz Empfaenger"
+    name: "433 MHz receiver"
     frequency: 433.92MHz
     remote_receiver_id: rf433_rx
   - platform: ir_rf_proxy
-    name: "868 MHz Sender"
+    name: "868 MHz transmitter"
     frequency: 868.30MHz
     remote_transmitter_id: rf868_tx
     on_control:
@@ -1046,7 +1046,7 @@ radio_frequency:
                   id: cc868
                   value: !lambda "return *x.get_frequency();"
   - platform: ir_rf_proxy
-    name: "868 MHz Empfaenger"
+    name: "868 MHz receiver"
     frequency: 868.30MHz
     remote_receiver_id: rf868_rx
 
@@ -1055,19 +1055,19 @@ radio_frequency:
 # ---------------------------------------------------------------------
 text_sensor:
   - platform: template
-    name: "IR Lernstatus"
+    name: "IR learn status"
     id: ir_status
     icon: mdi:information-outline
     update_interval: never
   - platform: template
-    name: "IR zuletzt empfangen"
-    id: ir_zuletzt
+    name: "IR last received"
+    id: ir_last
     icon: mdi:remote-tv
     update_interval: never
 
 text:
   - platform: template
-    name: "IR Taste 01 Name"
+    name: "IR key 01 name"
     <<: &ir_name
       mode: text
       max_length: 24
@@ -1076,37 +1076,37 @@ text:
       entity_category: config
       icon: mdi:label-outline
   - platform: template
-    name: "IR Taste 02 Name"
+    name: "IR key 02 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 03 Name"
+    name: "IR key 03 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 04 Name"
+    name: "IR key 04 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 05 Name"
+    name: "IR key 05 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 06 Name"
+    name: "IR key 06 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 07 Name"
+    name: "IR key 07 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 08 Name"
+    name: "IR key 08 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 09 Name"
+    name: "IR key 09 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 10 Name"
+    name: "IR key 10 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 11 Name"
+    name: "IR key 11 name"
     <<: *ir_name
   - platform: template
-    name: "IR Taste 12 Name"
+    name: "IR key 12 name"
     <<: *ir_name
 
 # ---------------------------------------------------------------------
@@ -1114,10 +1114,10 @@ text:
 # ---------------------------------------------------------------------
 sensor:
   - platform: wifi_signal
-    name: "WLAN Signal"
+    name: "WiFi signal"
     update_interval: 60s
   - platform: uptime
-    name: "Laufzeit"
+    name: "Uptime"
 
   # ---- 5 V measurement at GPIO36 (jumper JP1) ----
   # JP1 in position 2-3: GPIO36 measures the 5 V supply through the divider R30 150 k / R31 100 k
@@ -1133,8 +1133,8 @@ sensor:
   #  - If this sensor is removed (for example to use J4 pin 4 as a digital input), the pulses return on GPIO36
   #    and GPIO39. The push button is protected by its filter; a digital input on GPIO36 needs a filter of its own.
   - platform: adc
-    name: "Versorgung 5 V"
-    id: versorgung_5v
+    name: "Supply 5 V"
+    id: supply_5v
     pin: GPIO36
     attenuation: 12db
     samples: 8
@@ -1151,15 +1151,15 @@ sensor:
   - platform: dmx512_rx
     dmx512_rx_id: dmx_in
     channel: ${dmx_in_ch}
-    name: "DMX IN Kanal ${dmx_in_ch}"
+    name: "DMX IN channel ${dmx_in_ch}"
   - platform: dmx512_rx
     dmx512_rx_id: dmx_in
     type: frame_rate
-    name: "DMX IN Rahmen pro Sekunde"
+    name: "DMX IN frames per second"
   - platform: dmx512_rx
     dmx512_rx_id: dmx_in
     type: slots
-    name: "DMX IN Kanalzahl"
+    name: "DMX IN channel count"
 
 # ---------------------------------------------------------------------
 #  OPTIONAL: temperature sensor DS18B20 at J4 (pin 3 = GPIO1, pin 1 = 3V3, pin 2 = GND).
@@ -1174,5 +1174,5 @@ sensor:
 #
 # sensor:   # (add this entry to the existing "sensor:" list above)
 #   - platform: dallas_temp
-#     name: "Temperatur"
+#     name: "Temperature"
 #     update_interval: 30s

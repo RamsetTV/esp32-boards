@@ -73,13 +73,13 @@ The files were compiled with ESPHome 2026.11.1.
 
 ## Operation
 
-- **DMX transmitter:** after every start (switching on, restart, crash, after an OTA update) the DMX driver is off, and nothing reaches the DMX line at J9 and J10. The switch "DMX OUT Sender" switches it on. When the switch is turned off, the firmware switches the fog off, sets all DMX channels to 0, sends these values for 0.2 seconds and then switches the driver off.
-- **Connectors J9 and J10:** both XLR connectors are connected in parallel to the same transceiver. "DMX OUT Sender" may be switched on only when no other device sends on this DMX line, because both drivers would then work against each other. Jumper JP1 connects the termination resistor R18 (120 Ω) between DMX A and DMX B. It is set only when the board is at the end of the DMX line.
-- **Fog over DMX:** with the selector "Nebel Modus" in position DMX, the switch "Nebel" is blocked while "DMX OUT Sender" is off, and the log shows a warning. An automation that starts fog over DMX therefore has to switch "DMX OUT Sender" on first, again after every restart of the board.
+- **DMX transmitter:** after every start (switching on, restart, crash, after an OTA update) the DMX driver is off, and nothing reaches the DMX line at J9 and J10. The switch "DMX OUT transmitter" switches it on. When the switch is turned off, the firmware switches the fog off, sets all DMX channels to 0, sends these values for 0.2 seconds and then switches the driver off.
+- **Connectors J9 and J10:** both XLR connectors are connected in parallel to the same transceiver. "DMX OUT transmitter" may be switched on only when no other device sends on this DMX line, because both drivers would then work against each other. Jumper JP1 connects the termination resistor R18 (120 Ω) between DMX A and DMX B. It is set only when the board is at the end of the DMX line.
+- **Fog over DMX:** with the selector "Fog mode" in position DMX, the switch "Fog" is blocked while "DMX OUT transmitter" is off, and the log shows a warning. An automation that starts fog over DMX therefore has to switch "DMX OUT transmitter" on first, again after every restart of the board.
 - **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
 - **Log:** the log is output through the network (ESPHome, Home Assistant) and on the USB port of the DevKitC (115200 baud). The USB port can be used only while the DevKit is not plugged into the board, because the relay K1 stands in front of it.
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3 (GPIO22). A resistor of 4.7 kΩ between J4 pin 3 and J4 pin 1 (3.3 V) is needed, or a sensor module with this resistor. The option is not active in the configuration.
-- The names of the entities are in German.
+- The names of the entities are in English (section [Changes](#changes)).
 
 ## Pin assignment
 
@@ -111,6 +111,10 @@ Taken from the netlists in the manufacturing data of the revisions V2.1, V2.2, V
 | 0, 12 | not connected on the board | strapping pins |
 
 Expansion header J4: pin 1 = 3.3 V, pin 2 = GND, pin 3 = GPIO22, pin 4 = GPIO36, pin 5 = GPIO39.
+
+## Changes
+
+- December 2026: the names of the entities, the options of the selectors, the status messages and the comments of the YAML file are in English, and the internal IDs of the configuration have English names. Home Assistant derives the entity IDs from the names of the entities, so the entity IDs change as well. Automations, scripts and dashboards that use the previous entity IDs have to be adapted. After an update from the previous configuration, the board does not take over its stored settings (for example fog density, warm-up time and the names of the IR keys) and the IR codes that were learned on the board. The settings are entered again, and the IR codes are learned again.
 
 ---
 
@@ -192,13 +196,13 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 
 ## Betrieb
 
-- **DMX-Sender:** Nach jedem Start (Einschalten, Neustart, Absturz, nach einem OTA-Update) ist der DMX-Treiber aus, und nichts gelangt auf die DMX-Leitung an J9 und J10. Der Schalter „DMX OUT Sender“ schaltet ihn ein. Beim Ausschalten des Schalters schaltet die Firmware den Nebel aus, setzt alle DMX-Kanäle auf 0, sendet diese Werte 0,2 Sekunden lang und schaltet danach den Treiber aus.
-- **Anschlüsse J9 und J10:** Beide XLR-Anschlüsse liegen parallel am selben Baustein. „DMX OUT Sender“ darf nur eingeschaltet werden, wenn kein anderes Gerät auf dieser DMX-Leitung sendet, weil sonst beide Treiber gegeneinander arbeiten. Der Jumper JP1 schaltet den Abschlusswiderstand R18 (120 Ω) zwischen DMX A und DMX B. Er wird nur gesetzt, wenn die Platine am Ende der DMX-Leitung liegt.
-- **Nebel über DMX:** Steht die Auswahl „Nebel Modus“ auf DMX, ist der Schalter „Nebel“ gesperrt, solange „DMX OUT Sender“ aus ist, und das Protokoll zeigt eine Warnung. Eine Automation, die Nebel über DMX auslöst, muss deshalb zuerst „DMX OUT Sender“ einschalten, nach jedem Neustart der Platine erneut.
+- **DMX-Sender:** Nach jedem Start (Einschalten, Neustart, Absturz, nach einem OTA-Update) ist der DMX-Treiber aus, und nichts gelangt auf die DMX-Leitung an J9 und J10. Der Schalter „DMX OUT transmitter“ schaltet ihn ein. Beim Ausschalten des Schalters schaltet die Firmware den Nebel aus, setzt alle DMX-Kanäle auf 0, sendet diese Werte 0,2 Sekunden lang und schaltet danach den Treiber aus.
+- **Anschlüsse J9 und J10:** Beide XLR-Anschlüsse liegen parallel am selben Baustein. „DMX OUT transmitter“ darf nur eingeschaltet werden, wenn kein anderes Gerät auf dieser DMX-Leitung sendet, weil sonst beide Treiber gegeneinander arbeiten. Der Jumper JP1 schaltet den Abschlusswiderstand R18 (120 Ω) zwischen DMX A und DMX B. Er wird nur gesetzt, wenn die Platine am Ende der DMX-Leitung liegt.
+- **Nebel über DMX:** Steht die Auswahl „Fog mode“ auf DMX, ist der Schalter „Fog“ gesperrt, solange „DMX OUT transmitter“ aus ist, und das Protokoll zeigt eine Warnung. Eine Automation, die Nebel über DMX auslöst, muss deshalb zuerst „DMX OUT transmitter“ einschalten, nach jedem Neustart der Platine erneut.
 - **OTA-Update:** Zu Beginn eines OTA-Updates über ESPHome oder Home Assistant schaltet die Firmware den Nebel aus und sendet noch einen DMX-Rahmen mit ausgeschaltetem Nebel. Während der Übertragung werden keine DMX-Rahmen gesendet. Ein Firmware-Upload über die Einrichtungsseite des Zugangspunkts enthält diesen Schritt nicht.
 - **Protokoll:** Das Protokoll wird über das Netzwerk (ESPHome, Home Assistant) und am USB-Anschluss des DevKitC (115200 Baud) ausgegeben. Der USB-Anschluss ist nur nutzbar, solange das DevKit nicht auf der Platine steckt, weil das Relais K1 davor steht.
 - **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3 (GPIO22). Dafür wird ein Widerstand mit 4,7 kΩ zwischen J4 Stift 3 und J4 Stift 1 (3,3 V) benötigt oder ein Sensormodul mit diesem Widerstand. In der Konfiguration ist die Option nicht aktiv.
-- Die Namen der Entitäten sind deutsch.
+- Die Namen der Entitäten sind englisch (Abschnitt „Änderungen“).
 
 ## Pin-Belegung
 
@@ -230,5 +234,9 @@ Aus den Netzlisten in den Fertigungsdaten der Fassungen V2.1, V2.2, V2.3, V2.4 u
 | 0, 12 | auf der Platine nicht angeschlossen | Strapping-Pins |
 
 Erweiterungsanschluss J4: Stift 1 = 3,3 V, Stift 2 = GND, Stift 3 = GPIO22, Stift 4 = GPIO36, Stift 5 = GPIO39.
+
+## Änderungen
+
+- Dezember 2026: Die Namen der Entitäten, die Optionen der Auswahlfelder, die Statusmeldungen und die Kommentare der YAML-Datei sind englisch, und die internen IDs der Konfiguration haben englische Namen. Home Assistant bildet die Entity-IDs aus den Namen der Entitäten, deshalb ändern sich auch die Entity-IDs. Automationen, Skripte und Dashboards, die die bisherigen Entity-IDs verwenden, müssen angepasst werden. Nach einem Update von der bisherigen Konfiguration übernimmt die Platine ihre gespeicherten Einstellungen (zum Beispiel Nebeldichte, Aufheizzeit und die Namen der IR-Tasten) und die auf der Platine angelernten IR-Codes nicht. Die Einstellungen werden neu eingegeben, und die IR-Codes werden neu angelernt.
 
 </details>

@@ -107,7 +107,7 @@ GPIO1 is also connected to the USB-to-serial converter of the DevKit. Pin 3 ther
 | TERM | "<TERM" | The ports are separate. DMX IN is terminated with 120 Ω (two 240 Ω resistors in parallel). DMX OUT is a separate output. |
 | THRU | "THRU>" | A and B of DMX IN are connected directly to A and B of DMX OUT. There is no termination resistor. The path from connector to connector passes through no resistor. |
 
-In the THRU position both transceivers are connected to the same line. There is no hardware lock that prevents sending in this position. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT Sender" must stay off.
+In the THRU position both transceivers are connected to the same line. There is no hardware lock that prevents sending in this position. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT transmitter" must stay off.
 
 ## Pin assignment (ESP32 DevKitC)
 
@@ -151,7 +151,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
   - On this revision DMX is not connected to GPIO36 or GPIO39.
 - **Measurement of the 5 V supply (JP1 set to 5V):** ADC sensor on GPIO36 with the measuring range up to about 2.45 V (in ESPHome `attenuation: 12db`) and the factor 2.5. The value includes the errors of the ESP32 ADC and the tolerance of the resistors (1 %).
 - **GPIO34 to GPIO39** are inputs only and have no internal pull-up or pull-down resistors.
-- **DMX:** reception on DMX IN through GPIO34, sending on DMX OUT through GPIO22 with DE on GPIO12. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT Sender" (see the [README of the firmware](firmware/README.md)).
+- **DMX:** reception on DMX IN through GPIO34, sending on DMX OUT through GPIO22 with DE on GPIO12. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT transmitter" (see the [README of the firmware](firmware/README.md)).
 
 ## Files
 
@@ -276,7 +276,7 @@ GPIO1 ist auch mit dem USB-Seriell-Wandler des DevKits verbunden. Stift 3 gibt d
 | TERM | „<TERM“ | Die Anschlüsse sind getrennt. DMX IN ist mit 120 Ω abgeschlossen (zwei Widerstände 240 Ω parallel). DMX OUT ist ein eigener Ausgang. |
 | THRU | „THRU>“ | A und B von DMX IN sind direkt mit A und B von DMX OUT verbunden. Es gibt keinen Abschlusswiderstand. Der Weg von Buchse zu Buchse führt durch keinen Widerstand. |
 
-In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware, die das Senden in dieser Stellung verhindert, gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT Sender“ dann aus bleiben.
+In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware, die das Senden in dieser Stellung verhindert, gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT transmitter“ dann aus bleiben.
 
 ## Pin-Belegung (ESP32 DevKitC)
 
@@ -320,7 +320,7 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
   - DMX ist auf dieser Fassung nicht an GPIO36 oder GPIO39 angeschlossen.
 - **Messung der 5-V-Versorgung (JP1 auf 5V):** ADC-Sensor an GPIO36 mit dem Messbereich bis etwa 2,45 V (in ESPHome `attenuation: 12db`) und dem Faktor 2,5. Der Messwert enthält die Fehler des ADC des ESP32 und die Toleranz der Widerstände (1 %).
 - **GPIO34 bis GPIO39** sind nur Eingänge und haben keine internen Pull-up- oder Pull-down-Widerstände.
-- **DMX:** Empfang an DMX IN über GPIO34, Senden an DMX OUT über GPIO22 mit DE an GPIO12. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach jedem Start aus und wird mit dem Schalter „DMX OUT Sender“ eingeschaltet (siehe die [README der Firmware](firmware/README.md#deutsch)).
+- **DMX:** Empfang an DMX IN über GPIO34, Senden an DMX OUT über GPIO22 mit DE an GPIO12. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach jedem Start aus und wird mit dem Schalter „DMX OUT transmitter“ eingeschaltet (siehe die [README der Firmware](firmware/README.md#deutsch)).
 
 ## Dateien
 

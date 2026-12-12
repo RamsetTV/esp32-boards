@@ -70,19 +70,23 @@ The files were compiled with ESPHome 2026.11.1.
 
 ## Operation
 
-- **DMX OUT transmitter:** after every start (switching on, restart, crash, after an OTA update) the transmitter of DMX OUT is off, and nothing reaches the DMX line at J10. The switch "DMX OUT Sender" switches it on. When the switch is turned off, the firmware switches the fog off, sets all DMX OUT channels to 0, sends these values for 0.2 seconds and then switches the transmitter off.
-- **Switch SW2 in position THRU:** there is no hardware lock, and the firmware cannot read the position of the switch. "DMX OUT Sender" may be switched on only when SW2 is in position TERM. In position THRU the transmitter must stay off, because both transceivers are then connected to the same line.
-- **Fog over DMX:** with the selector "Nebel Modus" in position DMX, the switch "Nebel" is blocked while "DMX OUT Sender" is off, and the log shows a warning. An automation that starts fog over DMX therefore has to switch "DMX OUT Sender" on first, again after every restart of the board.
+- **DMX OUT transmitter:** after every start (switching on, restart, crash, after an OTA update) the transmitter of DMX OUT is off, and nothing reaches the DMX line at J10. The switch "DMX OUT transmitter" switches it on. When the switch is turned off, the firmware switches the fog off, sets all DMX OUT channels to 0, sends these values for 0.2 seconds and then switches the transmitter off.
+- **Switch SW2 in position THRU:** there is no hardware lock, and the firmware cannot read the position of the switch. "DMX OUT transmitter" may be switched on only when SW2 is in position TERM. In position THRU the transmitter must stay off, because both transceivers are then connected to the same line.
+- **Fog over DMX:** with the selector "Fog mode" in position DMX, the switch "Fog" is blocked while "DMX OUT transmitter" is off, and the log shows a warning. An automation that starts fog over DMX therefore has to switch "DMX OUT transmitter" on first, again after every restart of the board.
 - **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
 - **Log:** the logger has no serial output (`baud_rate: 0`). The log is available only through the network (ESPHome, Home Assistant). J4 pin 3 is connected to GPIO1 (TXD0). At every start the bootloader writes its messages there (115200 baud), the boot ROM as long as GPIO15 is high at start-up, and after a crash the error report appears there as well. A device on J4 pin 3 must ignore these characters.
 - **UART entries:** the first entry of the list `uart` (`uart0_usb`) only uses the receive line GPIO3 and occupies UART0. This entry must stay the first entry, otherwise DMX OUT is assigned to UART0 and its data also appear on GPIO1 at J4 pin 3 (comment in the YAML file).
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3. It is not active in the configuration.
-- **DMX IN:** the received values are only reported as sensors ("DMX IN Signal", "DMX IN Kanal 1", frames per second, number of channels). They are not passed on to DMX OUT and do not switch any output.
-- The names of the entities are in German.
+- **DMX IN:** the received values are only reported as sensors ("DMX IN Signal", "DMX IN channel 1", frames per second, number of channels). They are not passed on to DMX OUT and do not switch any output.
+- The names of the entities are in English (section [Changes](#changes)).
 
 ## Pin assignment and notes
 
 The pin assignment is in the table [Pin assignment](../README.md#pin-assignment-esp32-devkitc) on the page of the revision. The notes in the section [Notes for the firmware](../README.md#notes-for-the-firmware) apply to this configuration.
+
+## Changes
+
+- December 2026: the names of the entities, the options of the selectors, the status messages and the comments of the YAML file are in English, and the internal IDs of the configuration have English names. Home Assistant derives the entity IDs from the names of the entities, so the entity IDs change as well. Automations, scripts and dashboards that use the previous entity IDs have to be adapted. After an update from the previous configuration, the board does not take over its stored settings (for example fog density, warm-up time and the names of the IR keys) and the IR codes that were learned on the board. The settings are entered again, and the IR codes are learned again.
 
 ---
 
@@ -161,18 +165,22 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 
 ## Betrieb
 
-- **Sender von DMX OUT:** Nach jedem Start (Einschalten, Neustart, Absturz, nach einem OTA-Update) ist der Sender von DMX OUT aus, und nichts gelangt auf die DMX-Leitung an J10. Der Schalter „DMX OUT Sender“ schaltet ihn ein. Beim Ausschalten des Schalters schaltet die Firmware den Nebel aus, setzt alle Kanäle von DMX OUT auf 0, sendet diese Werte 0,2 Sekunden lang und schaltet danach den Sender aus.
-- **Schalter SW2 in Stellung THRU:** Eine Sperre in der Hardware gibt es nicht, und die Firmware kann die Stellung des Schalters nicht lesen. „DMX OUT Sender“ darf nur eingeschaltet werden, wenn SW2 in Stellung TERM steht. In Stellung THRU muss der Sender aus bleiben, weil dann beide Bausteine an derselben Leitung liegen.
-- **Nebel über DMX:** Steht die Auswahl „Nebel Modus“ auf DMX, ist der Schalter „Nebel“ gesperrt, solange „DMX OUT Sender“ aus ist, und das Protokoll zeigt eine Warnung. Eine Automation, die Nebel über DMX auslöst, muss deshalb zuerst „DMX OUT Sender“ einschalten, nach jedem Neustart der Platine erneut.
+- **Sender von DMX OUT:** Nach jedem Start (Einschalten, Neustart, Absturz, nach einem OTA-Update) ist der Sender von DMX OUT aus, und nichts gelangt auf die DMX-Leitung an J10. Der Schalter „DMX OUT transmitter“ schaltet ihn ein. Beim Ausschalten des Schalters schaltet die Firmware den Nebel aus, setzt alle Kanäle von DMX OUT auf 0, sendet diese Werte 0,2 Sekunden lang und schaltet danach den Sender aus.
+- **Schalter SW2 in Stellung THRU:** Eine Sperre in der Hardware gibt es nicht, und die Firmware kann die Stellung des Schalters nicht lesen. „DMX OUT transmitter“ darf nur eingeschaltet werden, wenn SW2 in Stellung TERM steht. In Stellung THRU muss der Sender aus bleiben, weil dann beide Bausteine an derselben Leitung liegen.
+- **Nebel über DMX:** Steht die Auswahl „Fog mode“ auf DMX, ist der Schalter „Fog“ gesperrt, solange „DMX OUT transmitter“ aus ist, und das Protokoll zeigt eine Warnung. Eine Automation, die Nebel über DMX auslöst, muss deshalb zuerst „DMX OUT transmitter“ einschalten, nach jedem Neustart der Platine erneut.
 - **OTA-Update:** Zu Beginn eines OTA-Updates über ESPHome oder Home Assistant schaltet die Firmware den Nebel aus und sendet noch einen DMX-Rahmen mit ausgeschaltetem Nebel. Während der Übertragung werden keine DMX-Rahmen gesendet. Ein Firmware-Upload über die Einrichtungsseite des Zugangspunkts enthält diesen Schritt nicht.
 - **Protokoll:** Der Logger hat keine serielle Ausgabe (`baud_rate: 0`). Das Protokoll ist nur über das Netzwerk verfügbar (ESPHome, Home Assistant). J4 Stift 3 ist mit GPIO1 (TXD0) verbunden. Bei jedem Start schreibt der Bootloader dort seine Meldungen (115200 Baud), der ROM-Lader, solange GPIO15 beim Start high ist, und nach einem Absturz erscheint dort auch der Fehlerbericht. Ein Gerät an J4 Stift 3 muss diese Zeichen übergehen.
 - **UART-Einträge:** Der erste Eintrag der Liste `uart` (`uart0_usb`) verwendet nur die Empfangsleitung GPIO3 und belegt die UART0. Dieser Eintrag muss der erste Eintrag bleiben, sonst wird DMX OUT der UART0 zugeteilt, und seine Daten erscheinen auch an GPIO1 an J4 Stift 3 (Kommentar in der YAML-Datei).
 - **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3. In der Konfiguration ist sie nicht aktiv.
-- **DMX IN:** Die empfangenen Werte werden nur als Sensoren gemeldet („DMX IN Signal“, „DMX IN Kanal 1“, Rahmen pro Sekunde, Kanalzahl). Sie werden nicht an DMX OUT weitergegeben und schalten keinen Ausgang.
-- Die Namen der Entitäten sind deutsch.
+- **DMX IN:** Die empfangenen Werte werden nur als Sensoren gemeldet („DMX IN Signal“, „DMX IN channel 1“, Rahmen pro Sekunde, Kanalzahl). Sie werden nicht an DMX OUT weitergegeben und schalten keinen Ausgang.
+- Die Namen der Entitäten sind englisch (Abschnitt „Änderungen“).
 
 ## Pin-Belegung und Hinweise
 
 Die Pin-Belegung steht in der Tabelle [Pin-Belegung](../README.md#deutsch) auf der Seite der Fassung. Die Hinweise im Abschnitt [Hinweise für die Firmware](../README.md#deutsch) gelten für diese Konfiguration.
+
+## Änderungen
+
+- Dezember 2026: Die Namen der Entitäten, die Optionen der Auswahlfelder, die Statusmeldungen und die Kommentare der YAML-Datei sind englisch, und die internen IDs der Konfiguration haben englische Namen. Home Assistant bildet die Entity-IDs aus den Namen der Entitäten, deshalb ändern sich auch die Entity-IDs. Automationen, Skripte und Dashboards, die die bisherigen Entity-IDs verwenden, müssen angepasst werden. Nach einem Update von der bisherigen Konfiguration übernimmt die Platine ihre gespeicherten Einstellungen (zum Beispiel Nebeldichte, Aufheizzeit und die Namen der IR-Tasten) und die auf der Platine angelernten IR-Codes nicht. Die Einstellungen werden neu eingegeben, und die IR-Codes werden neu angelernt.
 
 </details>
