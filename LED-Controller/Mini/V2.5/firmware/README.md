@@ -15,7 +15,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 | `platformio_override.ini` | Build settings: the pins of this board, the WLED extensions (usermods AudioReactive, PIR_sensor_switch, INA226_v2 and Temperature) and the default LED strip type SK6812 RGBW. |
 | `patches/ina226_shunt_microohm.patch` | Current measurement: the value of the measuring resistor is stored in micro-ohm. The default value is set with `INA226_SHUNT_UOHM`. The settings page then accepts values in milliohm with decimal places. Unmodified WLED accepts only whole milliohm. |
 | `patches/temperature_sensor_clone.patch` | Temperature sensor: the firmware also accepts DS18B20-compatible sensors whose serial number has an invalid checksum. If no sensor answers at the start, the firmware searches again every 15 seconds. In the case of an error, the information page shows a diagnostic line. The label of the diagnostic line is in German (Temp-Diagnose). |
-| `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in German. |
+| `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in English. |
 
 The patches are the same files as in the `firmware` folders of the LED-Controller Lite Dev.
 
@@ -106,7 +106,7 @@ Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für 
 | `platformio_override.ini` | Build-Einstellungen: die Pins dieser Platine, die WLED-Erweiterungen (Usermods AudioReactive, PIR_sensor_switch, INA226_v2 und Temperature) und der voreingestellte LED-Streifentyp SK6812 RGBW. |
 | `patches/ina226_shunt_microohm.patch` | Strommessung: Der Wert des Messwiderstands wird in Mikroohm gespeichert. Der Standardwert wird mit `INA226_SHUNT_UOHM` eingestellt. Die Einstellungsseite nimmt dann Werte in Milliohm mit Nachkommastellen an. Unverändertes WLED nimmt nur ganze Milliohm an. |
 | `patches/temperature_sensor_clone.patch` | Temperatursensor: Die Firmware akzeptiert auch DS18B20-kompatible Sensoren, deren Seriennummer eine ungültige Prüfsumme hat. Antwortet beim Start kein Sensor, sucht die Firmware alle 15 Sekunden erneut. Bei einem Fehler zeigt die Informationsseite eine Diagnosezeile. Die Bezeichnung der Diagnosezeile ist auf Deutsch (Temp-Diagnose). |
-| `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Deutsch. |
+| `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Englisch. |
 
 Die Patches sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite Dev.
 

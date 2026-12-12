@@ -16,7 +16,7 @@ The files in this folder are used to build [WLED](https://github.com/wled/WLED) 
 | `patches/led_controller_board_usermod.patch` | Board functions: the patch adds the usermod `LED_Controller_board` to WLED. The usermod sets the brightness of the status LEDs, switches the 12 V supply of the fan connector and measures the input voltage (section "Functions"). |
 | `patches/ina226_shunt_microohm.patch` | Current measurement: the value of the measuring resistor is stored in micro-ohm. The default value is set with `INA226_SHUNT_UOHM`. The settings page then accepts values in milliohm with decimal places. Unmodified WLED accepts only whole milliohm. |
 | `patches/temperature_sensor_clone.patch` | Temperature sensor: the firmware also accepts DS18B20-compatible sensors whose serial number has an invalid checksum. If no sensor answers at the start, the firmware searches again every 15 seconds. In the case of an error, the information page shows a diagnostic line. The label of the diagnostic line is in German (Temp-Diagnose). |
-| `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in German. |
+| `patches/optional_ir_code_display.patch` | Optional: the information page shows the last infrared code that was received. This is useful for assigning the buttons of any remote control. The added texts are in English. |
 
 The patches `ina226_shunt_microohm.patch`, `temperature_sensor_clone.patch` and `optional_ir_code_display.patch` are the same files as in the `firmware` folders of the LED-Controller Lite Dev.
 
@@ -133,7 +133,7 @@ Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für 
 | `patches/led_controller_board_usermod.patch` | Platinenfunktionen: Der Patch fügt WLED den Usermod `LED_Controller_board` hinzu. Der Usermod stellt die Helligkeit der Status-LEDs ein, schaltet die 12-V-Versorgung des Lüfteranschlusses und misst die Eingangsspannung (Abschnitt „Funktionen“). |
 | `patches/ina226_shunt_microohm.patch` | Strommessung: Der Wert des Messwiderstands wird in Mikroohm gespeichert. Der Standardwert wird mit `INA226_SHUNT_UOHM` eingestellt. Die Einstellungsseite nimmt dann Werte in Milliohm mit Nachkommastellen an. Unverändertes WLED nimmt nur ganze Milliohm an. |
 | `patches/temperature_sensor_clone.patch` | Temperatursensor: Die Firmware akzeptiert auch DS18B20-kompatible Sensoren, deren Seriennummer eine ungültige Prüfsumme hat. Antwortet beim Start kein Sensor, sucht die Firmware alle 15 Sekunden erneut. Bei einem Fehler zeigt die Informationsseite eine Diagnosezeile. Die Bezeichnung der Diagnosezeile ist auf Deutsch (Temp-Diagnose). |
-| `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Deutsch. |
+| `patches/optional_ir_code_display.patch` | Optional: Die Informationsseite zeigt den zuletzt empfangenen Infrarot-Code. Das hilft beim Zuordnen der Tasten einer beliebigen Fernbedienung. Die hinzugefügten Texte sind auf Englisch. |
 
 Die Patches `ina226_shunt_microohm.patch`, `temperature_sensor_clone.patch` und `optional_ir_code_display.patch` sind dieselben Dateien wie in den Ordnern `firmware` des LED-Controllers Lite Dev.
 

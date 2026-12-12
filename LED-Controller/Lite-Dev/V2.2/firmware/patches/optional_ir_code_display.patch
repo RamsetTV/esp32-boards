@@ -1,5 +1,5 @@
 Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
-Modified by RamsetTV. Date of the modification: 2026-11-21.
+Modified by RamsetTV. Date of the modification: 2026-11-21. Texts and comments in English: 2026-12.
 Change: Infrared: the information page shows the last infrared code that was received.
 Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
 
@@ -11,9 +11,9 @@ index 106dc6a..2b8d6e2 100644
  static decode_results results;
  static unsigned long irCheckedTime = 0;
  static uint32_t lastValidCode = 0;
-+// LED-Controller V2, Fassung "IR-Anzeige": zuletzt empfangener IR-Code fuer die Info-Seite (siehe json.cpp)
-+uint32_t irAnzeigeCode = 0;
-+unsigned long irAnzeigeZeit = 0;
++// LED-Controller V2, variant "IR display": last received IR code for the info page (see json.cpp)
++uint32_t irDisplayCode = 0;
++unsigned long irDisplayTime = 0;
  static byte lastRepeatableAction = ACTION_NONE;
  static uint8_t lastRepeatableValue = 0;
  static uint16_t irTimesRepeated = 0;
@@ -21,9 +21,9 @@ index 106dc6a..2b8d6e2 100644
        if (results.value != 0 && serialCanTX) { // only print results if anything is received ( != 0 )
          Serial.printf_P(PSTR("IR recv: 0x%lX\n"), (unsigned long)results.value);
        }
-+      if (results.value != 0 && results.value != 0xFFFFFFFF) { // 0xFFFFFFFF = Taste gehalten (Wiederholung)
-+        irAnzeigeCode = results.value;
-+        irAnzeigeZeit = millis();
++      if (results.value != 0 && results.value != 0xFFFFFFFF) { // 0xFFFFFFFF = key held (repeat)
++        irDisplayCode = results.value;
++        irDisplayTime = millis();
 +      }
        decodeIR(results.value);
        irrecv->resume();
@@ -36,8 +36,8 @@ index 19c40a3..85916e2 100644
  #include "wled.h"
  
 +#ifndef WLED_DISABLE_INFRARED
-+extern uint32_t irAnzeigeCode;       // ir.cpp
-+extern unsigned long irAnzeigeZeit;
++extern uint32_t irDisplayCode;       // ir.cpp
++extern unsigned long irDisplayTime;
 +#endif
 +
  #define JSON_PATH_STATE      1
@@ -48,16 +48,16 @@ index 19c40a3..85916e2 100644
    root[F("time")] = time;
  
 +  #ifndef WLED_DISABLE_INFRARED
-+  { // LED-Controller V2, Fassung "IR-Anzeige": zuletzt empfangenen IR-Code zeigen (Schluessel fuer ir.json)
++  { // LED-Controller V2, variant "IR display": show the last received IR code (key for ir.json)
 +    JsonObject irUser = root["u"];
 +    if (irUser.isNull()) irUser = root.createNestedObject("u");
-+    JsonArray irZeile = irUser.createNestedArray(F("IR-Code"));
-+    if (irEnabled == 0) irZeile.add(F("Fernbedienung ist ausgeschaltet"));
-+    else if (irAnzeigeCode == 0) irZeile.add(F("noch keiner empfangen"));
++    JsonArray irRow = irUser.createNestedArray(F("IR-Code"));
++    if (irEnabled == 0) irRow.add(F("Remote control is switched off"));
++    else if (irDisplayCode == 0) irRow.add(F("none received yet"));
 +    else {
 +      char irText[40];
-+      snprintf_P(irText, sizeof(irText), PSTR("0x%lX (vor %lu s)"), (unsigned long)irAnzeigeCode, (unsigned long)((millis() - irAnzeigeZeit) / 1000UL));
-+      irZeile.add(irText);
++      snprintf_P(irText, sizeof(irText), PSTR("0x%lX (%lu s ago)"), (unsigned long)irDisplayCode, (unsigned long)((millis() - irDisplayTime) / 1000UL));
++      irRow.add(irText);
 +    }
 +  }
 +  #endif
