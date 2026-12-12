@@ -6,6 +6,13 @@
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
 
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.1_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.1, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.1_bottom.png" alt="Bottom side of the bare board LED-Controller Lite Dev V2.1, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.1 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-08.
 
 ## Changes from V2.0
@@ -37,6 +44,13 @@ Known faults of this revision that are corrected in a later revision concern U12
 **Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.1, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.1_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite Dev V2.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.1 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 08.11.2026.
 

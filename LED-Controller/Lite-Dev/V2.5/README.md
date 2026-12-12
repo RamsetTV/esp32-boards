@@ -10,6 +10,13 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 *3D view of the design, shown without the ESP32 DevKit. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.5_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.5, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.5_bottom.png" alt="Bottom side of the bare board LED-Controller Lite Dev V2.5, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.5 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-26.
 
 ## Changes from V2.4
@@ -46,6 +53,13 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 <img src="../../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev, Fassung V2.5" width="640">
 
 *3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.5, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.5_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite Dev V2.5, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.5 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 26.11.2026.
 
