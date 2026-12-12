@@ -13,6 +13,10 @@
 
 Further boards are in preparation.
 
+## Language
+
+This repository is written in English. Each page has a German translation in a collapsible block at the end. Older revisions keep their published state: their silkscreen, their schematic PDFs and some documents and file names are in German. Newer revisions are labelled in English.
+
 ## What "prototype" means here
 
 - Every revision has a **status**. "Hardware-verified revision" means: the revision has been tested in hardware, and the page of the board lists what has been tested. The addition "(partly)" means: only a part of the functions has been tested. "Design" means: the revision has passed the automatic checks of the design and has not been tested in hardware.
@@ -67,6 +71,10 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 | [LED-Controller](LED-Controller/README.md#deutsch) | Controller für adressierbare LED-Streifen. Weiterentwickelt werden Nano, Mini, Lite und Max mit aufgelötetem ESP-Modul. Lite Dev und Max Dev mit gestecktem ESP32 DevKit sind abgelöst (Nachfolger: Lite und Max), Max Eco Dev wird eingestellt. Firmware: WLED | [Nano](LED-Controller/Nano/README.md#deutsch), [Mini](LED-Controller/Mini/README.md#deutsch), [Lite Dev](LED-Controller/Lite-Dev/README.md#deutsch) und [Lite](LED-Controller/Lite/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Lite Dev V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Max: (folgt) |
 
 Weitere Platinen sind in Vorbereitung.
+
+## Sprache
+
+Dieses Repository ist auf Englisch geschrieben. Jede Seite hat am Ende eine deutsche Übersetzung zum Aufklappen. Ältere Fassungen bleiben im veröffentlichten Stand: Ihre Beschriftung auf der Platine, ihre Schaltplan-PDFs sowie einige Dokumente und Dateinamen sind deutsch. Neuere Fassungen sind englisch beschriftet.
 
 ## Was „Prototyp“ hier bedeutet
 
