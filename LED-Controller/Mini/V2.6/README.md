@@ -8,6 +8,13 @@
 
 *3D view of the design. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
+<p>
+  <img src="../../images/LED-Controller-Mini_V2.6_top.png" alt="Top side of the bare board LED-Controller Mini V2.6, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Mini_V2.6_bottom.png" alt="Bottom side of the bare board LED-Controller Mini V2.6, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.6 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1). Date of the revision: 2026-11-26.
 
 ## Changes from V2.5
@@ -46,6 +53,13 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 <img src="../../images/LED-Controller-Mini_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Mini, Fassung V2.6" width="640">
 
 *3D-Ansicht des Entwurfs. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+
+<p>
+  <img src="../../images/LED-Controller-Mini_V2.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Mini V2.6, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Mini_V2.6_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Mini V2.6, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.6 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1). Datum der Fassung: 26.11.2026.
 

@@ -4,6 +4,13 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<p>
+  <img src="../../images/LED-Controller-Mini_V2.5_top.png" alt="Top side of the bare board LED-Controller Mini V2.5, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Mini_V2.5_bottom.png" alt="Bottom side of the bare board LED-Controller Mini V2.5, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.5 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1). Date of the revision: 2026-11-22.
 
 ## Changes from V2.4
@@ -38,6 +45,13 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 # LED-Controller Mini V2.5
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<p>
+  <img src="../../images/LED-Controller-Mini_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Mini V2.5, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Mini_V2.5_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Mini V2.5, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.5 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1). Datum der Fassung: 22.11.2026.
 
