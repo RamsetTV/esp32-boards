@@ -4,6 +4,13 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.2_top.png" alt="Top side of the bare board LED-Controller Nano V2.2, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.2_bottom.png" alt="Bottom side of the bare board LED-Controller Nano V2.2, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.2 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1). Date of the revision: 2026-11-21.
 
 ## Changes from V2.1
@@ -31,6 +38,13 @@ A known fault of this revision that is corrected in a later revision concerns th
 # LED-Controller Nano V2.2
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.2_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.2, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.2_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Nano V2.2, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.2 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1). Datum der Fassung: 21.11.2026.
 
