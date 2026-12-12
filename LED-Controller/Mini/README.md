@@ -4,9 +4,9 @@
 
 The LED-Controller Mini controls up to two addressable LED strips with a supply voltage of 5 to 24 V. The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature.
 
-<img src="../images/LED-Controller-Mini_V2.6_3d.png" alt="3D view of the LED-Controller Mini, revision V2.6" width="640">
+<img src="../images/LED-Controller-Mini_V2.6_top.png" alt="Top side of the bare board LED-Controller Mini V2.6, rendered from the Gerber files" width="640">
 
-*3D view of revision V2.6 (design). The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
+*Top side of the bare board, revision V2.6 (design), rendered from the Gerber files. No parts are shown.*
 
 **Prototype, work in progress.** No revision of the Mini has been tested in hardware. All revisions have the status design.
 
@@ -114,9 +114,9 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer Versorgungsspannung von 5 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-S3 (ESP32-S3-WROOM-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur.
 
-<img src="../images/LED-Controller-Mini_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Mini, Fassung V2.6" width="640">
+<img src="../images/LED-Controller-Mini_V2.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Mini V2.6, aus den Gerber-Daten gerendert" width="640">
 
-*3D-Ansicht der Fassung V2.6 (Entwurf). Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+*Oberseite der unbestückten Platine, Fassung V2.6 (Entwurf), aus den Gerber-Daten gerendert. Es sind keine Bauteile dargestellt.*
 
 **Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 

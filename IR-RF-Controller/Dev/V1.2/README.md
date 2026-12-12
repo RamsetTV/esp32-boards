@@ -6,10 +6,6 @@
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
 
-<img src="../../images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D view of the IR-RF-Controller Dev, revision V1.2" width="640">
-
-*3D view of the design, shown without the ESP32 DevKit. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
-
 <p>
   <img src="../../images/IR-RF-Controller-Dev_V1.2_top.png" alt="Top side of the bare board IR-RF-Controller Dev V1.2, rendered from the Gerber files" width="49%">
   <img src="../../images/IR-RF-Controller-Dev_V1.2_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V1.2, seen from below, rendered from the Gerber files" width="49%">
@@ -48,10 +44,6 @@ Known faults of this revision that are corrected in a later revision concern the
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
-
-<img src="../../images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V1.2" width="640">
-
-*3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 <p>
   <img src="../../images/IR-RF-Controller-Dev_V1.2_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.2, erzeugt aus den Gerber-Dateien" width="49%">

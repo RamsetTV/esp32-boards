@@ -6,10 +6,6 @@
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Lite". The name of this variant is now Lite Dev.
 
-<img src="../../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D view of the LED-Controller Lite Dev, revision V2.5" width="640">
-
-*3D view of the design, shown without the ESP32 DevKit. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
-
 <p>
   <img src="../../images/LED-Controller-Lite-Dev_V2.5_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.5, rendered from the Gerber files" width="49%">
   <img src="../../images/LED-Controller-Lite-Dev_V2.5_bottom.png" alt="Bottom side of the bare board LED-Controller Lite Dev V2.5, seen from below, rendered from the Gerber files" width="49%">
@@ -49,10 +45,6 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 **Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Lite“. Der Name dieser Variante lautet jetzt Lite Dev.
-
-<img src="../../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev, Fassung V2.5" width="640">
-
-*3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 <p>
   <img src="../../images/LED-Controller-Lite-Dev_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.5, erzeugt aus den Gerber-Dateien" width="49%">

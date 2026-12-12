@@ -4,10 +4,6 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-<img src="../../images/LED-Controller-Nano_V2.5_3d.png" alt="3D view of the LED-Controller Nano, revision V2.5" width="640">
-
-*3D view of the design. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
-
 <p>
   <img src="../../images/LED-Controller-Nano_V2.5_top.png" alt="Top side of the bare board LED-Controller Nano V2.5, rendered from the Gerber files" width="49%">
   <img src="../../images/LED-Controller-Nano_V2.5_bottom.png" alt="Bottom side of the bare board LED-Controller Nano V2.5, seen from below, rendered from the Gerber files" width="49%">
@@ -49,10 +45,6 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 # LED-Controller Nano V2.5
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
-
-<img src="../../images/LED-Controller-Nano_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Nano, Fassung V2.5" width="640">
-
-*3D-Ansicht des Entwurfs. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 <p>
   <img src="../../images/LED-Controller-Nano_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.5, erzeugt aus den Gerber-Dateien" width="49%">

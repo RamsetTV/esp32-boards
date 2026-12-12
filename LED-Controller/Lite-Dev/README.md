@@ -6,9 +6,9 @@ The LED-Controller Lite Dev controls up to four addressable LED strips with a su
 
 Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was "Lite". Since 2026-12-10 the addition "Dev" marks the variant with a plug-in ESP32 DevKit; the variant with a soldered ESP32-S3 module is the [Lite](../Lite/README.md) (formerly "Lite S3"). Older files, the schematics, the manufacturing data and the text printed on the board still use the earlier names: "Light" up to V2.4 and "Lite" on V2.5.
 
-<img src="../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D view of the LED-Controller Lite Dev, revision V2.5" width="640">
+<img src="../images/LED-Controller-Lite-Dev_V2.5_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.5, rendered from the Gerber files" width="640">
 
-*3D view of revision V2.5 (design, shown without the ESP32 module). The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
+*Top side of the bare board, revision V2.5 (design), rendered from the Gerber files. No parts are shown.*
 
 **Prototype, work in progress.** Only revision V2.0 is verified in hardware (partly). V2.0 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design and have not been tested in hardware.
 
@@ -112,9 +112,9 @@ Der LED-Controller Lite Dev steuert bis zu vier adressierbare LED-Streifen mit e
 
 Bis zum 25.11.2026 hieß die Platine „Light“, bis zum 10.12.2026 „Lite“. Seit dem 10.12.2026 kennzeichnet der Zusatz „Dev“ die Variante mit gestecktem ESP32 DevKit; die Variante mit aufgelötetem ESP32-S3-Modul ist die [Lite](../Lite/README.md#deutsch) (früher „Lite S3“). Ältere Dateien, die Schaltpläne, die Fertigungsdaten und der Aufdruck auf der Platine verwenden noch die früheren Namen: „Light“ bis V2.4 und „Lite“ auf der V2.5.
 
-<img src="../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev, Fassung V2.5" width="640">
+<img src="../images/LED-Controller-Lite-Dev_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.5, aus den Gerber-Daten gerendert" width="640">
 
-*3D-Ansicht der Fassung V2.5 (Entwurf, ohne das ESP32-Modul dargestellt). Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+*Oberseite der unbestückten Platine, Fassung V2.5 (Entwurf), aus den Gerber-Daten gerendert. Es sind keine Bauteile dargestellt.*
 
 **Prototyp, Work in Progress.** Nur die Fassung V2.0 ist in Hardware geprüft (teilweise). Die V2.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
 

@@ -4,10 +4,6 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D view of the IR-RF-Controller Pro, revision V3.0" width="640">
-
-*3D view of the design. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
-
 <p>
   <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Top side of the bare board IR-RF-Controller Pro V3.0, rendered from the Gerber files" width="49%">
   <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Pro V3.0, seen from below, rendered from the Gerber files" width="49%">
@@ -164,10 +160,6 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 # IR-RF-Controller Pro V3.0
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
-
-<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro, Fassung V3.0" width="640">
-
-*3D-Ansicht des Entwurfs. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
 
 <p>
   <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.0, erzeugt aus den Gerber-Dateien" width="49%">

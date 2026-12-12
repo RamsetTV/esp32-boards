@@ -4,9 +4,9 @@
 
 The LED-Controller Nano controls one addressable LED strip with a supply voltage of 5 to 24 V. The firmware is WLED. The ESP32-C3 module (ESP32-C3-MINI-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The Nano is the smallest LED controller. It has no measurement of voltage, current or temperature and no status LEDs.
 
-<img src="../images/LED-Controller-Nano_V2.5_3d.png" alt="3D view of the LED-Controller Nano, revision V2.5" width="480">
+<img src="../images/LED-Controller-Nano_V2.5_top.png" alt="Top side of the bare board LED-Controller Nano V2.5, rendered from the Gerber files" width="480">
 
-*3D view of revision V2.5 (design). The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
+*Top side of the bare board, revision V2.5 (design), rendered from the Gerber files. No parts are shown.*
 
 **Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
 
@@ -107,9 +107,9 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Versorgungsspannung von 5 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-C3 (ESP32-C3-MINI-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Der Nano ist der kleinste LED-Controller. Er hat keine Messung von Spannung, Strom oder Temperatur und keine Status-LEDs.
 
-<img src="../images/LED-Controller-Nano_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Nano, Fassung V2.5" width="480">
+<img src="../images/LED-Controller-Nano_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.5, aus den Gerber-Daten gerendert" width="480">
 
-*3D-Ansicht der Fassung V2.5 (Entwurf). Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+*Oberseite der unbestückten Platine, Fassung V2.5 (Entwurf), aus den Gerber-Daten gerendert. Es sind keine Bauteile dargestellt.*
 
 **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 

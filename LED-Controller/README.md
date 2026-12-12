@@ -23,7 +23,7 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 
 | | Nano | Mini | Lite |
 |---|:---:|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D view"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D view"> | <img src="images/LED-Controller-Lite_V2.7_top.png" width="100" alt="LED-Controller Lite V2.7, top side"> |
+| Preview | <img src="images/LED-Controller-Nano_V2.5_top.png" width="100" alt="LED-Controller Nano V2.5, top side"> | <img src="images/LED-Controller-Mini_V2.6_top.png" width="100" alt="LED-Controller Mini V2.6, top side"> | <img src="images/LED-Controller-Lite_V2.7_top.png" width="100" alt="LED-Controller Lite V2.7, top side"> |
 | Revision in this table | V2.5 | V2.6 | V2.7 |
 | Status | design | design | design |
 | Outputs with the supply voltage | 1 | 2 | 4 |
@@ -58,7 +58,7 @@ Max is added to this table when its files are published.
 
 | | Lite Dev | Max Eco Dev | Max Dev |
 |---|:---:|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Lite-Dev_V2.5_3d.png" width="100" alt="LED-Controller Lite Dev V2.5, 3D view"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.5_3d.png" width="100" alt="LED-Controller Max Eco Dev V2.5, 3D view"> | <img src="images/LED-Controller-Max-Dev_V2.5_3d.png" width="100" alt="LED-Controller Max Dev V2.5, 3D view"> |
+| Preview | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, top side"> | (preview follows) | (preview follows) |
 | Revision in this table | V2.5 | V2.5 (not published) | V2.5 (not published) |
 | Status | design, superseded (**V2.0: hardware-verified revision (partly)**) | design, discontinued | design, superseded |
 | Outputs with the supply voltage | 4 | 4 | 4 |
@@ -83,7 +83,7 @@ LED strips with 5 V can be used on the Lite Dev only with an external 5 V power 
 
 ## Notes on the tables
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures are 3D views of these revisions. For the Lite, no 3D view is available yet; its preview picture shows the top side of the bare board, rendered from the Gerber files of revision V2.7. Lite Dev, Max Eco Dev and Max Dev are shown without the plug-in ESP32 DevKit. The 3D views were rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project. A click on a picture opens the larger view.
+- The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures show the top side of the bare boards, rendered from the Gerber files of these revisions; no parts are shown. For Max Eco Dev and Max Dev, no Gerber files are published yet, so the preview follows. A click on a picture opens the larger view.
 - In these revisions, Nano, Mini, Lite, Lite Dev, Max Eco Dev and Max Dev use the same reverse polarity protection and the same fuse holders. Mini, Lite, Lite Dev, Max Eco Dev and Max Dev use the same eight-channel level shifter. The Nano has a single-channel level shifter.
 
 ## Licence
@@ -120,7 +120,7 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 
 | | Nano | Mini | Lite |
 |---|:---:|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Nano_V2.5_3d.png" width="100" alt="LED-Controller Nano V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Mini_V2.6_3d.png" width="100" alt="LED-Controller Mini V2.6, 3D-Ansicht"> | <img src="images/LED-Controller-Lite_V2.7_top.png" width="100" alt="LED-Controller Lite V2.7, Oberseite"> |
+| Vorschau | <img src="images/LED-Controller-Nano_V2.5_top.png" width="100" alt="LED-Controller Nano V2.5, Oberseite"> | <img src="images/LED-Controller-Mini_V2.6_top.png" width="100" alt="LED-Controller Mini V2.6, Oberseite"> | <img src="images/LED-Controller-Lite_V2.7_top.png" width="100" alt="LED-Controller Lite V2.7, Oberseite"> |
 | Fassung in dieser Tabelle | V2.5 | V2.6 | V2.7 |
 | Status | Entwurf | Entwurf | design |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 |
@@ -155,7 +155,7 @@ Der Max kommt in diese Tabelle, wenn seine Dateien veröffentlicht sind.
 
 | | Lite Dev | Max Eco Dev | Max Dev |
 |---|:---:|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.5_3d.png" width="100" alt="LED-Controller Lite Dev V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.5_3d.png" width="100" alt="LED-Controller Max Eco Dev V2.5, 3D-Ansicht"> | <img src="images/LED-Controller-Max-Dev_V2.5_3d.png" width="100" alt="LED-Controller Max Dev V2.5, 3D-Ansicht"> |
+| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, Oberseite"> | (Vorschau folgt) | (Vorschau folgt) |
 | Fassung in dieser Tabelle | V2.5 | V2.5 (nicht veröffentlicht) | V2.5 (nicht veröffentlicht) |
 | Status | Entwurf, abgelöst (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, eingestellt | Entwurf, abgelöst |
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 |
@@ -180,7 +180,7 @@ LED-Streifen mit 5 V lassen sich an der Lite Dev nur mit einem externen 5-V-Netz
 
 ## Hinweise zu den Tabellen
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder sind 3D-Ansichten dieser Fassungen. Für die Lite gibt es noch keine 3D-Ansicht; ihr Vorschaubild zeigt die Oberseite der unbestückten Platine, erzeugt aus den Gerber-Dateien der Fassung V2.7. Lite Dev, Max Eco Dev und Max Dev sind ohne das gesteckte ESP32 DevKit dargestellt. Die 3D-Ansichten wurden mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts. Ein Klick auf ein Bild öffnet die größere Ansicht.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder zeigen die Oberseite der unbestückten Platinen, aus den Gerber-Dateien dieser Fassungen gerendert; es sind keine Bauteile dargestellt. Für Max Eco Dev und Max Dev sind noch keine Gerber-Dateien veröffentlicht, die Vorschau folgt. Ein Klick auf ein Bild öffnet die größere Ansicht.
 - In diesen Fassungen verwenden Nano, Mini, Lite, Lite Dev, Max Eco Dev und Max Dev denselben Verpolungsschutz und dieselben Sicherungshalter. Mini, Lite, Lite Dev, Max Eco Dev und Max Dev verwenden denselben achtkanaligen Pegelwandler. Der Nano hat einen einkanaligen Pegelwandler.
 
 ## Lizenz
