@@ -58,7 +58,7 @@ Max is added to this table when its files are published.
 
 | | Lite Dev | Max Eco Dev | Max Dev |
 |---|:---:|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, top side"> | (preview follows) | (preview follows) |
+| Preview | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, top side"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Eco Dev V2.5, top side"> | <img src="images/LED-Controller-Max-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Dev V2.5, top side"> |
 | Revision in this table | V2.5 | V2.5 (not published) | V2.5 (not published) |
 | Status | design, superseded (**V2.0: hardware-verified revision (partly)**) | design, discontinued | design, superseded |
 | Outputs with the supply voltage | 4 | 4 | 4 |
@@ -83,7 +83,7 @@ LED strips with 5 V can be used on the Lite Dev only with an external 5 V power 
 
 ## Notes on the tables
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures show the top side of the bare boards, rendered from the Gerber files of these revisions; no parts are shown. For Max Eco Dev and Max Dev, no Gerber files are published yet, so the preview follows. A click on a picture opens the larger view.
+- The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures show the top side of the bare boards, rendered from the Gerber files of these revisions; no parts are shown. The Gerber files of Max Eco Dev and Max Dev are not published yet; their previews are rendered from the unpublished files of revision V2.5. A click on a picture opens the larger view.
 - In these revisions, Nano, Mini, Lite, Lite Dev, Max Eco Dev and Max Dev use the same reverse polarity protection and the same fuse holders. Mini, Lite, Lite Dev, Max Eco Dev and Max Dev use the same eight-channel level shifter. The Nano has a single-channel level shifter.
 
 ## Licence
@@ -155,7 +155,7 @@ Der Max kommt in diese Tabelle, wenn seine Dateien veröffentlicht sind.
 
 | | Lite Dev | Max Eco Dev | Max Dev |
 |---|:---:|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, Oberseite"> | (Vorschau folgt) | (Vorschau folgt) |
+| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, Oberseite"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Eco Dev V2.5, Oberseite"> | <img src="images/LED-Controller-Max-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Dev V2.5, Oberseite"> |
 | Fassung in dieser Tabelle | V2.5 | V2.5 (nicht veröffentlicht) | V2.5 (nicht veröffentlicht) |
 | Status | Entwurf, abgelöst (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, eingestellt | Entwurf, abgelöst |
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 |
@@ -180,7 +180,7 @@ LED-Streifen mit 5 V lassen sich an der Lite Dev nur mit einem externen 5-V-Netz
 
 ## Hinweise zu den Tabellen
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder zeigen die Oberseite der unbestückten Platinen, aus den Gerber-Dateien dieser Fassungen gerendert; es sind keine Bauteile dargestellt. Für Max Eco Dev und Max Dev sind noch keine Gerber-Dateien veröffentlicht, die Vorschau folgt. Ein Klick auf ein Bild öffnet die größere Ansicht.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder zeigen die Oberseite der unbestückten Platinen, aus den Gerber-Dateien dieser Fassungen gerendert; es sind keine Bauteile dargestellt. Die Gerber-Dateien von Max Eco Dev und Max Dev sind noch nicht veröffentlicht; ihre Vorschaubilder sind aus den unveröffentlichten Dateien der Fassung V2.5 gerendert. Ein Klick auf ein Bild öffnet die größere Ansicht.
 - In diesen Fassungen verwenden Nano, Mini, Lite, Lite Dev, Max Eco Dev und Max Dev denselben Verpolungsschutz und dieselben Sicherungshalter. Mini, Lite, Lite Dev, Max Eco Dev und Max Dev verwenden denselben achtkanaligen Pegelwandler. Der Nano hat einen einkanaligen Pegelwandler.
 
 ## Lizenz
