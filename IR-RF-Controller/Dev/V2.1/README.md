@@ -27,7 +27,7 @@ V2.1 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 | Folder | Content |
 |---|---|
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([`IR-RF-Controller-Dev_V2.1_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.1_schematic_sheets_A4.pdf)) and the overview page in A3 ([`IR-RF-Controller-Dev_V2.1_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.1_schematic_overview_A3.pdf)) |
-| [`docs/`](docs/) | Supplement to the calculations (in German): [`Durchrechnung_V2.1_Nachtrag.md`](docs/Durchrechnung_V2.1_Nachtrag.md) |
+| [`docs/`](docs/) | Supplement to the calculations: [`Calculation_V2.1_addendum.md`](docs/Calculation_V2.1_addendum.md) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration for V2.1 to V2.5; the firmware compiles but has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
@@ -66,7 +66,7 @@ Die V2.1 ist eine Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mi
 | Ordner | Inhalt |
 |---|---|
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([`IR-RF-Controller-Dev_V2.1_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.1_schematic_sheets_A4.pdf)) und die Gesamtseite in A3 ([`IR-RF-Controller-Dev_V2.1_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.1_schematic_overview_A3.pdf)) |
-| [`docs/`](docs/) | Ergänzung zu den Berechnungen: [`Durchrechnung_V2.1_Nachtrag.md`](docs/Durchrechnung_V2.1_Nachtrag.md) |
+| [`docs/`](docs/) | Ergänzung zu den Berechnungen: [`Calculation_V2.1_addendum.md`](docs/Calculation_V2.1_addendum.md#deutsch) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration für V2.1 bis V2.5; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
