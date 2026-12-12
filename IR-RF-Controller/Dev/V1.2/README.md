@@ -10,6 +10,13 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 *3D view of the design, shown without the ESP32 DevKit. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.2_top.png" alt="Top side of the bare board IR-RF-Controller Dev V1.2, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.2_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V1.2, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V1.2 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-08.
 
 ## Changes from V1.1
@@ -45,6 +52,13 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 <img src="../../images/IR-RF-Controller-Dev_V1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers, Fassung V1.2" width="640">
 
 *3D-Ansicht des Entwurfs, ohne das ESP32 DevKit dargestellt. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.2_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.2, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.2_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V1.2, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V1.2 ist eine Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 08.11.2026.
 

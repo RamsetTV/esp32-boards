@@ -6,6 +6,13 @@
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
 
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.3_top.png" alt="Top side of the bare board IR-RF-Controller Dev V1.3, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.3_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V1.3, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V1.3 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-18.
 
 ## Changes from V1.2
@@ -39,6 +46,13 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V1
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.3_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.3, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.3_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V1.3, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V1.3 ist eine Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 18.11.2026.
 

@@ -8,6 +8,13 @@
 
 *3D view of the design. The 3D view was rendered with EasyEDA Pro. The 3D models of the parts come from the EasyEDA/LCSC library; they belong to their owners and are not covered by the licence of this project.*
 
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Top side of the bare board IR-RF-Controller Pro V3.0, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Pro V3.0, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.6](../../Dev/V2.6/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
 
 ## Differences from V2.6
@@ -161,6 +168,13 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 <img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro, Fassung V3.0" width="640">
 
 *3D-Ansicht des Entwurfs. Die 3D-Ansicht wurde mit EasyEDA Pro erstellt. Die 3D-Modelle der Bauteile stammen aus der EasyEDA/LCSC-Bibliothek; sie gehören ihren Inhabern und fallen nicht unter die Lizenz dieses Projekts.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.0, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.6](../../Dev/V2.6/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
 
