@@ -10,6 +10,13 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 *Assembly drawing of the design, top side. All parts are on the top side.*
 
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.7_top.png" alt="Top side of the bare board LED-Controller Lite V2.7, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.7_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.7, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.7 is the first published revision of the [LED-Controller Lite](../README.md). It is based on the [Lite Dev V2.5](../../Lite-Dev/V2.5/README.md) and has a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). Date of the revision: 2026-12-08.
 
 ## Changes from the Lite Dev V2.5
@@ -98,6 +105,13 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 <img src="manufacturing/Assembly_LED-Controller-Lite_V2.7_top.png" alt="Bestückungsplan des LED-Controllers Lite, Fassung V2.7, Oberseite" width="640">
 
 *Bestückungsplan des Entwurfs, Oberseite. Alle Bauteile liegen auf der Oberseite.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.7_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.7, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.7_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite](../README.md#deutsch). Sie baut auf der [Lite Dev V2.5](../../Lite-Dev/V2.5/README.md#deutsch) auf und hat ein aufgelötetes ESP32-S3-Modul (ESP32-S3-WROOM-1-N8R2). Datum der Fassung: 08.12.2026.
 

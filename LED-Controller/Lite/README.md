@@ -8,6 +8,13 @@ The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, t
 
 **Prototype, work in progress.** The Lite has not been tested in hardware. Revision V2.7 has the status design.
 
+<p>
+  <img src="../images/LED-Controller-Lite_V2.7_top.png" alt="Top side of the bare board LED-Controller Lite V2.7, rendered from the Gerber files" width="49%">
+  <img src="../images/LED-Controller-Lite_V2.7_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.7, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Revision V2.7 (design), with the earlier name "Lite S3" printed on the board. Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
+
 ## Features
 
 | Feature | | Note |
@@ -67,6 +74,13 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.5, früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
 
 **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassung V2.7 hat den Status Entwurf.
+
+<p>
+  <img src="../images/LED-Controller-Lite_V2.7_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.7, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../images/LED-Controller-Lite_V2.7_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Fassung V2.7 (Entwurf), auf der Platine noch mit dem früheren Namen „Lite S3“. Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
 
 ## Funktionen
 
