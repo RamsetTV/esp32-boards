@@ -54,12 +54,12 @@ Max is added to this table when its files are published.
 |---|---|---|
 | [Lite Dev](Lite-Dev/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Superseded by the [Lite](Lite/); not recommended for new builds. V2.0 is partly verified in hardware and has known faults. V2.1 to V2.5 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
 | Max Eco Dev | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued. Not recommended for new builds. |
-| Max Dev | same as Max Eco Dev, with an additional input for USB-C Power Delivery and an input for an external 5 V supply | Superseded by the Max (in development); not recommended for new builds. |
+| Max Dev | same as Max Eco Dev, with an additional input for an external 5 V supply | Superseded by the Max (in development); not recommended for new builds. |
 
 | | Lite Dev | Max Eco Dev | Max Dev |
 |---|:---:|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, top side"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Eco Dev V2.5, top side"> | <img src="images/LED-Controller-Max-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Dev V2.5, top side"> |
-| Revision in this table | V2.5 | V2.5 (not published) | V2.5 (not published) |
+| Preview | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, top side"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_top.png" width="100" alt="LED-Controller Max Eco Dev V2.6, top side"> | <img src="images/LED-Controller-Max-Dev_V2.6_top.png" width="100" alt="LED-Controller Max Dev V2.6, top side"> |
+| Revision in this table | V2.5 | V2.6 (not published) | V2.6 (not published) |
 | Status | design, superseded (**V2.0: hardware-verified revision (partly)**) | design, discontinued | design, superseded |
 | Outputs with the supply voltage | 4 | 4 | 4 |
 | Additional outputs with 5 V | ❌ | ✅ 4 | ✅ 4 |
@@ -67,7 +67,7 @@ Max is added to this table when its files are published.
 | LED strip voltage | 12–24 V | 12–24 V and 5 V | 12–24 V and 5 V |
 | Maximum total current at the input | 12 A | 12 A | 12 A |
 | Separate 5 V supply for LED strips | ❌ | ✅ 4 A | ✅ 4 A, or 12 A with an external 5 V supply |
-| Power supply via USB-C Power Delivery | ❌ | ❌ | ✅ separate onboard USB-C port |
+| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ |
 | Voltage and current measurement | ✅ | ✅ on Input & 5 V | ✅ on Input & 5 V |
 | Temperature sensor | ✅ | ✅ | ✅ |
 | Fan connector | ✅ | ✅ | ✅ |
@@ -83,7 +83,7 @@ LED strips with 5 V can be used on the Lite Dev only with an external 5 V power 
 
 ## Notes on the tables
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures show the top side of the bare boards, rendered from the Gerber files of these revisions; no parts are shown. The Gerber files of Max Eco Dev and Max Dev are not published yet; their previews are rendered from the unpublished files of revision V2.5. A click on a picture opens the larger view.
+- The values in the tables are design values of the revision in the row "Revision in this table". The preview pictures show the top side of the bare boards, rendered from the Gerber files of these revisions; no parts are shown. The Gerber files of Max Eco Dev and Max Dev are not published yet; their previews are rendered from the unpublished files of revision V2.6. The Max Dev V2.6 no longer has the input for USB-C Power Delivery of the earlier revisions. A click on a picture opens the larger view.
 - In these revisions, Nano, Mini, Lite, Lite Dev, Max Eco Dev and Max Dev use the same reverse polarity protection and the same fuse holders. Mini, Lite, Lite Dev, Max Eco Dev and Max Dev use the same eight-channel level shifter. The Nano has a single-channel level shifter.
 
 ## Licence
@@ -151,12 +151,12 @@ Der Max kommt in diese Tabelle, wenn seine Dateien veröffentlicht sind.
 |---|---|---|
 | [Lite Dev](Lite-Dev/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Lite](Lite/README.md#deutsch); für Neubauten nicht empfohlen. V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1 bis V2.5 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung gibt es fertige Firmware-Images. |
 | Max Eco Dev | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt. Für Neubauten nicht empfohlen. |
-| Max Dev | wie Max Eco Dev, zusätzlich mit einem Eingang für USB-C Power Delivery und einem Eingang für eine externe 5-V-Versorgung | Abgelöst durch den Max (in Entwicklung); für Neubauten nicht empfohlen. |
+| Max Dev | wie Max Eco Dev, zusätzlich mit einem Eingang für eine externe 5-V-Versorgung | Abgelöst durch den Max (in Entwicklung); für Neubauten nicht empfohlen. |
 
 | | Lite Dev | Max Eco Dev | Max Dev |
 |---|:---:|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, Oberseite"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Eco Dev V2.5, Oberseite"> | <img src="images/LED-Controller-Max-Dev_V2.5_top.png" width="100" alt="LED-Controller Max Dev V2.5, Oberseite"> |
-| Fassung in dieser Tabelle | V2.5 | V2.5 (nicht veröffentlicht) | V2.5 (nicht veröffentlicht) |
+| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.5_top.png" width="100" alt="LED-Controller Lite Dev V2.5, Oberseite"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_top.png" width="100" alt="LED-Controller Max Eco Dev V2.6, Oberseite"> | <img src="images/LED-Controller-Max-Dev_V2.6_top.png" width="100" alt="LED-Controller Max Dev V2.6, Oberseite"> |
+| Fassung in dieser Tabelle | V2.5 | V2.6 (nicht veröffentlicht) | V2.6 (nicht veröffentlicht) |
 | Status | Entwurf, abgelöst (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, eingestellt | Entwurf, abgelöst |
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 |
 | Zusätzliche Ausgänge mit 5 V | ❌ | ✅ 4 | ✅ 4 |
@@ -164,7 +164,7 @@ Der Max kommt in diese Tabelle, wenn seine Dateien veröffentlicht sind.
 | Spannung der LED-Streifen | 12–24 V | 12–24 V und 5 V | 12–24 V und 5 V |
 | Höchster Gesamtstrom am Eingang | 12 A | 12 A | 12 A |
 | Eigene 5-V-Versorgung für LED-Streifen | ❌ | ✅ 4 A | ✅ 4 A, mit externer 5-V-Versorgung 12 A |
-| Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ✅ eigener USB-C-Anschluss auf der Platine |
+| Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ❌ |
 | Messung von Spannung und Strom | ✅ | ✅ an Eingang & 5 V | ✅ an Eingang & 5 V |
 | Temperatursensor | ✅ | ✅ | ✅ |
 | Lüfteranschluss | ✅ | ✅ | ✅ |
@@ -180,7 +180,7 @@ LED-Streifen mit 5 V lassen sich an der Lite Dev nur mit einem externen 5-V-Netz
 
 ## Hinweise zu den Tabellen
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder zeigen die Oberseite der unbestückten Platinen, aus den Gerber-Dateien dieser Fassungen gerendert; es sind keine Bauteile dargestellt. Die Gerber-Dateien von Max Eco Dev und Max Dev sind noch nicht veröffentlicht; ihre Vorschaubilder sind aus den unveröffentlichten Dateien der Fassung V2.5 gerendert. Ein Klick auf ein Bild öffnet die größere Ansicht.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Vorschaubilder zeigen die Oberseite der unbestückten Platinen, aus den Gerber-Dateien dieser Fassungen gerendert; es sind keine Bauteile dargestellt. Die Gerber-Dateien von Max Eco Dev und Max Dev sind noch nicht veröffentlicht; ihre Vorschaubilder sind aus den unveröffentlichten Dateien der Fassung V2.6 gerendert. Der Max Dev V2.6 hat den Eingang für USB-C Power Delivery der früheren Fassungen nicht mehr. Ein Klick auf ein Bild öffnet die größere Ansicht.
 - In diesen Fassungen verwenden Nano, Mini, Lite, Lite Dev, Max Eco Dev und Max Dev denselben Verpolungsschutz und dieselben Sicherungshalter. Mini, Lite, Lite Dev, Max Eco Dev und Max Dev verwenden denselben achtkanaligen Pegelwandler. Der Nano hat einen einkanaligen Pegelwandler.
 
 ## Lizenz

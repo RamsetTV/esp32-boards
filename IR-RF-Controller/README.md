@@ -8,10 +8,10 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="53%">
-  <img src="images/IR-RF-Controller-Dev_V1.2_top.png" alt="Top side of the bare board of the IR-RF-Controller Dev, revision V1.2, rendered from the Gerber files" width="45%">
+  <img src="images/IR-RF-Controller-Dev_V2.6_top.png" alt="Top side of the bare board of the IR-RF-Controller Dev, revision V2.6, rendered from the Gerber files" width="45%">
 </p>
 
-*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: top side of the bare board of revision V1.2 (design), rendered from the Gerber files. V1.2 differs from V1.1 in the value of R7, in the antenna tracks and in the printing on the board. Pictures of the other revisions are on the pages of these revisions.*
+*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: top side of the bare board of revision V2.6 (design), rendered from the Gerber files. Pictures of the other revisions are on the pages of these revisions.*
 
 **Prototype, work in progress.** Only revision V1.1 is verified in hardware (partly). V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design.
 
@@ -104,10 +104,10 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="53%">
-  <img src="images/IR-RF-Controller-Dev_V1.2_top.png" alt="Oberseite der unbestückten Platine des IR-RF-Controllers Dev, Fassung V1.2, aus den Gerber-Daten gerendert" width="45%">
+  <img src="images/IR-RF-Controller-Dev_V2.6_top.png" alt="Oberseite der unbestückten Platine des IR-RF-Controllers Dev, Fassung V2.6, aus den Gerber-Daten gerendert" width="45%">
 </p>
 
-*Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: Oberseite der unbestückten Platine der Fassung V1.2 (Entwurf), aus den Gerber-Daten gerendert. Die V1.2 unterscheidet sich von der V1.1 im Wert von R7, in den Antennenleitungen und im Aufdruck. Bilder der übrigen Fassungen stehen auf den Seiten dieser Fassungen.*
+*Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: Oberseite der unbestückten Platine der Fassung V2.6 (Entwurf), aus den Gerber-Daten gerendert. Bilder der übrigen Fassungen stehen auf den Seiten dieser Fassungen.*
 
 **Prototyp, Work in Progress.** Nur die Fassung V1.1 ist in Hardware geprüft (teilweise). Die V1.1 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf.
 
