@@ -6,14 +6,11 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 
 The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0 to V2.5, formerly "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
 
-**Prototype, work in progress.** The Lite has not been tested in hardware. Revision V2.7 has the status design.
+**Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7 and V2.8 have the status design.
 
-<p>
-  <img src="../images/LED-Controller-Lite_V2.7_top.png" alt="Top side of the bare board LED-Controller Lite V2.7, rendered from the Gerber files" width="49%">
-  <img src="../images/LED-Controller-Lite_V2.7_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.7, seen from below, rendered from the Gerber files" width="49%">
-</p>
+<img src="../images/LED-Controller-Lite_V2.8_3d.png" alt="3D view of the LED-Controller Lite V2.8" width="640">
 
-*Revision V2.7 (design), with the earlier name "Lite S3" printed on the board. Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
+*Revision V2.8 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 ## Features
 
@@ -50,6 +47,7 @@ A comparison with the other LED controllers (Nano, Mini, Lite Dev, Max Eco Dev a
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
 | [V2.7](V2.7/README.md) | 2026-12-08 | design | schematic, manufacturing data, assembly drawing, firmware settings and firmware image, enclosure | first published revision of the Lite |
+| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure; schematic and assembly drawing (coming soon) | protection stage in each data output with the inverting level shifter SN74AHCT540; transistor Q11 for 60 V; footprint of the push buttons SW2 and SW3 with the pins 3 and 4 at GND; larger pads at J1, J2, J3, J10 and JP3; copper weight 2 oz on all layers; name "Lite" printed on the board |
 
 ## Notes on the files
 
@@ -73,14 +71,11 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.5, früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
 
-**Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassung V2.7 hat den Status Entwurf.
+**Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7 und V2.8 haben den Status Entwurf.
 
-<p>
-  <img src="../images/LED-Controller-Lite_V2.7_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.7, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../images/LED-Controller-Lite_V2.7_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
+<img src="../images/LED-Controller-Lite_V2.8_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8" width="640">
 
-*Fassung V2.7 (Entwurf), auf der Platine noch mit dem früheren Namen „Lite S3“. Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
+*Fassung V2.8 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 ## Funktionen
 
@@ -117,6 +112,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite Dev, Max Eco Dev
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
 | [V2.7](V2.7/README.md#deutsch) | 08.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Bestückungsplan, Firmware-Einstellungen und Firmware-Image, Gehäuse | erste veröffentlichte Fassung der Lite |
+| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse; Schaltplan und Bestückungsplan (folgt) | Schutzstufe in jedem Datenausgang mit dem invertierenden Pegelwandler SN74AHCT540; Transistor Q11 für 60 V; Footprint der Taster SW2 und SW3 mit den Pins 3 und 4 an GND; größere Pads an J1, J2, J3, J10 und JP3; Kupferstärke 2 oz auf allen Lagen; Name „Lite“ auf der Platine gedruckt |
 
 ## Hinweise zu den Dateien
 
