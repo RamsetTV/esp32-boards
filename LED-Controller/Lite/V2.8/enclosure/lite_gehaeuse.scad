@@ -22,7 +22,7 @@ include <lite_bauteile.scad>
 // The ESP32-S3-WROOM-1 body (18 x 25.5 mm) would otherwise overhang the rounded corner by 0.30 mm (nominal).
 // Redefinition of the library modules (the shared library stays unchanged): corner radii [bottom left, bottom right, top right, top left]
 R_tr = 1.016;
-function radien(zus = 0) = [R + zus, R + zus, R_tr + zus, R + zus];
+function radii(extra = 0) = [R + extra, R + extra, R_tr + extra, R + extra];
 module rsq4(x0, y0, x1, y1, rr) {
   hull() {
     translate([x0 + rr[0], y0 + rr[0]]) circle(rr[0]);
@@ -31,17 +31,17 @@ module rsq4(x0, y0, x1, y1, rr) {
     translate([x0 + rr[3], y1 - rr[3]]) circle(rr[3]);
   }
 }
-module cavity2d() { rsq4(-c, -c, BX + c, BY + c, radien(c)); }
-module outer2d()  { rsq4(-c - t, -c - t, BX + c + t, BY + c + t, radien(c + t)); }
+module cavity2d() { rsq4(-c, -c, BX + c, BY + c, radii(c)); }
+module outer2d()  { rsq4(-c - t, -c - t, BX + c + t, BY + c + t, radii(c + t)); }
 
 part = "all";
 
 // ---- Heights (datasheet values, see lite_bauteile.scad) ----
-H_flach   = 25;    // inner height above the board: tallest parts = fuse holders XF-506P with a mini blade fuse, worst case 21.0 mm
+H_flat   = 25;    // inner height above the board: tallest parts = fuse holders XF-506P with a mini blade fuse, worst case 21.0 mm
                    // (holder 8.70 mm per XFCN drawing, fuse 16.3 mm seated 4.0 mm deep) -> 4.0 mm clearance (fan: 4.0 mm)
 fan       = 40;    // fan 40 x 40 x 10 mm, 12 V (J10 supplies 12 V), 4-pin PWM or 3-pin (JP3)
 fan_h     = 10;
-H_luefter = H_flach + fan_h;
+H_fan = H_flat + fan_h;
 fan_c     = [34, 64.5];   // fan above the power section (Q1/Q2, F1, shunt, electrolytic capacitors)
 
 tabs = [["L", 22], ["L", 72], ["R", 22], ["R", 72]];
@@ -53,9 +53,9 @@ tabs = [["L", 22], ["L", 72], ["R", 22], ["R", 72]];
 // RESET button SW3 B3F-3152 (right angle) at y = 60.96: same footprint and offset as SW2 at the top wall, plunger 4.03 mm beyond
 //   the board edge = 1.23 mm beyond the outer wall face, body 9.71 mm wide (outline of the footprint).
 usb_y    = 48.26;
-usb_oeff = [43.41, 53.11];        // shell 43.79 .. 52.73 + 0.38 mm per side
+usb_opening = [43.41, 53.11];        // shell 43.79 .. 52.73 + 0.38 mm per side
 h_usb    = 3.7;                   // shell top 3.31 + 0.39
-sw3_oeff = [55.7, 66.2];          // body 56.105 .. 65.815 + 0.4 mm per side
+sw3_opening = [55.7, 66.2];          // body 56.105 .. 65.815 + 0.4 mm per side
 h_sw3    = 9.0;                   // as the SW1 / SW2 / U16 cutout of the top wall (button body 7.5 mm)
 
 openings = [
@@ -64,36 +64,36 @@ openings = [
   ["B",  2.0, 68.2, 11.0],        // 4 output terminal blocks (J12 .. J15)
   ["T", 28.7, 60.3,  9.0],        // LED switch (SW1), button / BOOT (SW2), IR receiver (U16)
   ["R",  7.0, 24.0, 16.0],        // sensor cable (J11)
-  ["R", usb_oeff[0], usb_oeff[1], h_usb],   // USB-C (J3)
-  ["R", sw3_oeff[0], sw3_oeff[1], h_sw3],   // RESET (SW3)
+  ["R", usb_opening[0], usb_opening[1], h_usb],   // USB-C (J3)
+  ["R", sw3_opening[0], sw3_opening[1], h_sw3],   // RESET (SW3)
 ];
 
 // Base walls: [side, from, to, top edge relative to the board top side, special form]
-mauern = [
+base_walls = [
   ["L", 66.6, 93.3, -0.3],                  // XT60 + DC socket
   ["B",  2.0, 68.2, -0.3],                  // output terminal blocks
   ["T", 28.7, 60.3, -0.3],                  // switch, button, IR receiver
-  ["R",  7.0, 24.0, -0.3, "stopfen"],       // J11, can be closed with the blanking plug
-  ["R", usb_oeff[0], usb_oeff[1], -0.3],    // USB-C
-  ["R", sw3_oeff[0], sw3_oeff[1], -0.3],    // RESET
+  ["R",  7.0, 24.0, -0.3, "blanking_plug"],       // J11, can be closed with the blanking plug
+  ["R", usb_opening[0], usb_opening[1], -0.3],    // USB-C
+  ["R", sw3_opening[0], sw3_opening[1], -0.3],    // RESET
 ];
-stopfen_m = mauern[3];  stopfen_h = 16.0;
+plug_wall = base_walls[3];  plug_h = 16.0;
 
 // Recess around the USB-C cutout on the outer wall face: the plug overmould (USB-C specification: up to 12.35 x 6.5 mm, axis
 // 1.63 mm above the board) would otherwise meet the wall 0.07 mm before the plug is fully inserted.
-usb_achse = 1.63;
-usb_mulde = [13.15, 7.3, 0.5];    // width, height, depth; corner radius 1.0 (a square 12.35 x 6.5 box still fits)
-module usb_mulde_() {
-  translate([BX + c + t - usb_mulde[2], usb_y, z_pcb_top + usb_achse]) rotate([0, 90, 0])
-    linear_extrude(usb_mulde[2] + 1) offset(r = 1.0) offset(delta = -1.0) square([usb_mulde[1], usb_mulde[0]], center = true);
+usb_axis = 1.63;
+usb_recess = [13.15, 7.3, 0.5];    // width, height, depth; corner radius 1.0 (a square 12.35 x 6.5 box still fits)
+module usb_recess_() {
+  translate([BX + c + t - usb_recess[2], usb_y, z_pcb_top + usb_axis]) rotate([0, 90, 0])
+    linear_extrude(usb_recess[2] + 1) offset(r = 1.0) offset(delta = -1.0) square([usb_recess[1], usb_recess[0]], center = true);
 }
 
 // Supports from the lid onto the connectors: ribs across the wall, joined to the wall.
 // XT60PW-M: centre y = 85.01, top face 8.4 +-0.3 mm. DC-005K-5A-2.0: axis y = 71.59, top face 11.0 +-0.2 mm.
 // USB-C: one rib above the shell (top 3.31 mm), 6.2 mm deep; inside the cutout it is trimmed back to 0.4 mm behind the board edge.
-halter = concat(rippen("L", 85.01, [-4.0, 4.0], halter_wand, 6.0, 8.4 + 0.2),
-                rippen("L", 71.59, [-2.4, 2.4], halter_wand, 6.0, 11.01 + halter_luft),
-                rippen("R", usb_y, [0], halter_wand, 6.2, 3.31 + halter_luft));
+supports = concat(ribs("L", 85.01, [-4.0, 4.0], support_wall, 6.0, 8.4 + 0.2),
+                ribs("L", 71.59, [-2.4, 2.4], support_wall, 6.0, 11.01 + support_gap),
+                ribs("R", usb_y, [0], support_wall, 6.2, 3.31 + support_gap));
 
 // Lid holes: screwdriver holes above the terminal screws, holes above the 7 LEDs, sound opening above the microphone module
 term_screws = [for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75, 38.1, 43.18, 48.26, 54.61, 59.69, 64.77]) [x, 5.33, 4.6]];
@@ -104,12 +104,12 @@ leds = [[19.431, 91.694, 2.6], [10.922, 62.738, 2.6], [45.466, 38.862, 2.6],
 mic_x = 55.118;  mic_y = 76.2;
 mic  = [for (a = [0 : 60 : 300]) [mic_x + 2.3 * cos(a), mic_y + 2.3 * sin(a), 1.5], [mic_x, mic_y, 1.5]];
 // Fan lid: the holes stay right of the fan frame, whose wall ends at x = 55.65 (0.5 mm clear at x = 59.2).
-mic_luefter_x = 59.2;
-mic_luefter = [for (a = [0 : 60 : 300]) [mic_luefter_x + 2.3 * cos(a), mic_y + 2.3 * sin(a), 1.5], [mic_luefter_x, mic_y, 1.5]];
+mic_fan_x = 59.2;
+mic_fan = [for (a = [0 : 60 : 300]) [mic_fan_x + 2.3 * cos(a), mic_y + 2.3 * sin(a), 1.5], [mic_fan_x, mic_y, 1.5]];
 
 // J11 (pin header bottom right): pin 1 at y = 8.89, header and plug reach to y = 7.62, the screw boss (89.66 / 4.32, d 6) to 7.32.
 // The boss is flattened by 0.5 mm on this side (-> 0.80 mm clearance); 1.15 mm of wall remains around the core hole.
-module j11_frei() { translate([88.5, 6.82, z_pcb_top - 0.01]) cube([3.4, 3.6, 17.5]); }
+module j11_free() { translate([88.5, 6.82, z_pcb_top - 0.01]) cube([3.4, 3.6, 17.5]); }
 
 wall_slots = [
   ["T",  3,   26,   6, 22], ["T", 63, 91, 6, 22],   // top: exhaust air
@@ -120,68 +120,68 @@ wall_slots = [
 ];
 label = [];
 
-module boden() { difference() { base(tabs, mauern); usb_mulde_(); } }
+module base_part() { difference() { base(tabs, base_walls); usb_recess_(); } }
 
-module deckel_flach() {
+module lid_flat_part() {
   difference() {
-    hood(H_flach, openings, concat(term_screws, leds, mic),
+    hood(H_flat, openings, concat(term_screws, leds, mic),
          lid_slots = [[8, 66, 40, 85], [52, 40, 66, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
-         wall_slots = wall_slots, label = label, halter = halter);
-    j11_frei();
-    usb_mulde_();
+         wall_slots = wall_slots, label = label, supports = supports);
+    j11_free();
+    usb_recess_();
   }
 }
 
-module deckel_luefter() {
-  Ht = z_pcb_top + H_luefter + top_t;
+module lid_fan_part() {
+  Ht = z_pcb_top + H_fan + top_t;
   fp = fan + 0.5; fw = 1.4;
   fan_holes = [for (dx = [-16, 16], dy = [-16, 16]) [fan_c[0] + dx, fan_c[1] + dy, 3.4]];
   difference() {
-    hood(H_luefter, openings, concat(term_screws, leds, mic_luefter, fan_holes),
+    hood(H_fan, openings, concat(term_screws, leds, mic_fan, fan_holes),
          lid_slots = [[fan_c[0] - 9, fan_c[1] - 18, fan_c[0] + 9, fan_c[1] + 18],     // fan grille, centre
                       [fan_c[0] - 17, fan_c[1] - 12, fan_c[0] - 11, fan_c[1] + 12],   // left (corners stay solid
                       [fan_c[0] + 11, fan_c[1] - 12, fan_c[0] + 17, fan_c[1] + 12],   //  for the fan screws)
                       [57, 40, 68, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
-         wall_slots = wall_slots, label = label, halter = halter)
+         wall_slots = wall_slots, label = label, supports = supports)
       // fan frame hangs from the lid into the enclosure
       translate([fan_c[0] - fp / 2 - fw, fan_c[1] - fp / 2 - fw, Ht - top_t - fan_h - 0.5])
         difference() { cube([fp + 2 * fw, fp + 2 * fw, fan_h + 0.6]); translate([fw, fw, -1]) cube([fp, fp, fan_h + 3]); }
-    j11_frei();
-    usb_mulde_();
+    j11_free();
+    usb_recess_();
   }
 }
 // The fan itself in its installed position (checks and previews only)
-module luefter_() { translate([fan_c[0] - fan / 2, fan_c[1] - fan / 2, z_pcb_top + H_luefter - fan_h]) cube([fan, fan, fan_h]); }
+module fan_body_() { translate([fan_c[0] - fan / 2, fan_c[1] - fan / 2, z_pcb_top + H_fan - fan_h]) cube([fan, fan, fan_h]); }
 
-if (part == "base")               boden();
-if (part == "lid_flat")        druck_lage(H_flach) deckel_flach();
-if (part == "lid_fan")      druck_lage(H_luefter) deckel_luefter();
-if (part == "plug")             stopfen_druck(stopfen_m, stopfen_h);
-if (part == "light_pipe_flat")   light_pipe(H_flach + top_t - 1.1);
-if (part == "light_pipe_fan") light_pipe(H_luefter + top_t - 1.1);
-if (part == "all") { boden(); %deckel_flach(); color("orange") stopfen(stopfen_m, stopfen_h); translate([120, 0, 0]) deckel_luefter(); }
+if (part == "base")               base_part();
+if (part == "lid_flat")        print_pose(H_flat) lid_flat_part();
+if (part == "lid_fan")      print_pose(H_fan) lid_fan_part();
+if (part == "plug")             blanking_plug_print(plug_wall, plug_h);
+if (part == "light_pipe_flat")   light_pipe(H_flat + top_t - 1.1);
+if (part == "light_pipe_fan") light_pipe(H_fan + top_t - 1.1);
+if (part == "all") { base_part(); %lid_flat_part(); color("orange") blanking_plug(plug_wall, plug_h); translate([120, 0, 0]) lid_fan_part(); }
 
 // --- previews and checks only ---
 // Board with its four mounting holes (d 3.2 mm, copper ring d 6.0 mm in the layout; same positions as MH)
-module platine_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) difference() { rsq4(0, 0, BX, BY, radien(0)); for (m = MH) translate(m) circle(d = 3.2); } }
+module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) difference() { rsq4(0, 0, BX, BY, radii(0)); for (m = MH) translate(m) circle(d = 3.2); } }
 // Mating parts outside the walls (nominal sizes): USB-C plug overmould 12.35 x 6.5 mm (maximum per USB-C specification),
 // starting at the socket front; pressed RESET plunger (travel 0.25 mm, B3F) needs no room inside the wall.
-module stecker_aussen_() {
-  translate([96.706, usb_y - 12.35 / 2, z_pcb_top + usb_achse - 6.5 / 2]) cube([12, 12.35, 6.5]);
+module mating_plugs_() {
+  translate([96.706, usb_y - 12.35 / 2, z_pcb_top + usb_axis - 6.5 / 2]) cube([12, 12.35, 6.5]);
 }
-if (part == "fitted_base")         boden();
-if (part == "fitted_lid_flat")  deckel_flach();
-if (part == "fitted_lid_fan") deckel_luefter();
-if (part == "fitted_plug")       stopfen(stopfen_m, stopfen_h);
-if (part == "fitted_fan")       luefter_();
-if (part == "board")              platine_();
-if (part == "parts")             bauteile();
-if (part == "check_base_lid")   intersection() { boden(); deckel_flach(); }
-if (part == "check_base_fan")  intersection() { boden(); deckel_luefter(); }
-if (part == "check_parts_flat")   intersection() { bauteile(); union() { boden(); deckel_flach(); } }
-if (part == "check_parts_fan") intersection() { bauteile(); union() { boden(); deckel_luefter(); luefter_(); } }
-if (part == "check_board")        intersection() { translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t - 0.02) rsq4(0, 0, BX, BY, radien(0)); union() { boden(); deckel_flach(); deckel_luefter(); } }
-if (part == "check_plug")        intersection() { stopfen(stopfen_m, stopfen_h); union() { boden(); deckel_flach(); deckel_luefter(); platine_(); bauteile(); } }
-if (part == "check_plugs")        intersection() { stecker_aussen_(); union() { boden(); deckel_flach(); deckel_luefter(); } }
-if (part == "view")       { color([0.30, 0.45, 0.70]) boden(); color("SeaGreen") platine_(); color("Goldenrod") bauteile(); color([0.72, 0.73, 0.76]) deckel_flach(); color("DarkOrange") stopfen(stopfen_m, stopfen_h); }
-if (part == "view_open") { color([0.30, 0.45, 0.70]) boden(); color("SeaGreen") platine_(); color("Goldenrod") bauteile(); color("DarkOrange") stopfen(stopfen_m, stopfen_h); }
+if (part == "fitted_base")         base_part();
+if (part == "fitted_lid_flat")  lid_flat_part();
+if (part == "fitted_lid_fan") lid_fan_part();
+if (part == "fitted_plug")       blanking_plug(plug_wall, plug_h);
+if (part == "fitted_fan")       fan_body_();
+if (part == "board")              pcb_body_();
+if (part == "parts")             components();
+if (part == "check_base_lid")   intersection() { base_part(); lid_flat_part(); }
+if (part == "check_base_fan")  intersection() { base_part(); lid_fan_part(); }
+if (part == "check_parts_flat")   intersection() { components(); union() { base_part(); lid_flat_part(); } }
+if (part == "check_parts_fan") intersection() { components(); union() { base_part(); lid_fan_part(); fan_body_(); } }
+if (part == "check_board")        intersection() { translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t - 0.02) rsq4(0, 0, BX, BY, radii(0)); union() { base_part(); lid_flat_part(); lid_fan_part(); } }
+if (part == "check_plug")        intersection() { blanking_plug(plug_wall, plug_h); union() { base_part(); lid_flat_part(); lid_fan_part(); pcb_body_(); components(); } }
+if (part == "check_plugs")        intersection() { mating_plugs_(); union() { base_part(); lid_flat_part(); lid_fan_part(); } }
+if (part == "view")       { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color([0.72, 0.73, 0.76]) lid_flat_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }

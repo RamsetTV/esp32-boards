@@ -82,7 +82,7 @@ The test prints were made on a board of revision V1.1.
 
 ## OpenSCAD source files
 
-`irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments and the values of the variables are in English; only the names of the modules inside the files are German. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V1.3. The source file also contains the parts for the other board revisions of the IR-RF-Controller. They are not needed for this revision.
+`irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V1.3. The source file also contains the parts for the other board revisions of the IR-RF-Controller. They are not needed for this revision.
 
 The variable `part` at the top of the file selects the part.
 
@@ -213,7 +213,7 @@ Die Probedrucke wurden an einer Platine der Fassung V1.1 gemacht.
 
 ## OpenSCAD-Quelldateien
 
-`irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare und die Werte der Variablen sind englisch; nur die Namen der Module in den Dateien sind deutsch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V1.3. Die Quelldatei enthält auch die Teile für die anderen Fassungen des IR-RF-Controllers. Sie werden für diese Fassung nicht gebraucht.
+`irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V1.3. Die Quelldatei enthält auch die Teile für die anderen Fassungen des IR-RF-Controllers. Sie werden für diese Fassung nicht gebraucht.
 
 Die Variable `part` am Anfang der Datei wählt das Teil.
 

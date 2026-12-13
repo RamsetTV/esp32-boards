@@ -61,7 +61,7 @@ No file in this folder is verified by a print.
 
 ## OpenSCAD source files
 
-`nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and support ribs. The comments and the values of the variables are in English; only the names of the modules inside the files are German. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
+`nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
 
 The variable `part` at the top of `nano_gehaeuse.scad` selects the part: `"base"` (base), `"lid"` (lid) or `"plunger"` (button extension). The default `"all"` shows an overview of the parts and is not intended for printing. The variable `board` selects the board revision. For this revision `"V2.6"` is used; it gives the same parts as `"V2.5"`, because the positions of the connectors and of the button are unchanged.
 
@@ -157,7 +157,7 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
 ## OpenSCAD-Quelldateien
 
-`nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare und die Werte der Variablen sind englisch; nur die Namen der Module in den Dateien sind deutsch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
+`nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
 
 Die Variable `part` am Anfang von `nano_gehaeuse.scad` legt das Teil fest: `"base"`, `"lid"` oder `"plunger"`. Die Vorgabe `"all"` zeigt eine Übersicht der Teile und ist nicht für den Druck gedacht. Die Variable `board` legt die Fassung der Platine fest. Für diese Fassung wird `"V2.6"` verwendet; es ergibt dieselben Teile wie `"V2.5"`, weil die Lage der Anschlüsse und des Tasters unverändert ist.
 

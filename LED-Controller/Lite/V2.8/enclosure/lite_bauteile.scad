@@ -38,7 +38,7 @@ module smd(name, pb, c, k, h) {
 //   SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL              3.05 mm /  1.45 mm  (standard package SOT-23-6 max 1.45)
 //   SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR              3.05 mm /  1.45 mm  (standard package SOT-23-6 max 1.45)
 //   TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL              6.60 mm /  1.20 mm  (standard package TSSOP max 1.2)
-module bauteile_smd() {
+module components_smd() {
   smd("C1", [18.330, 20.532, 88.450, 89.350], [19.431, 88.900], 1.700, 0.95);
   smd("C10", [43.586, 45.314, 47.194, 51.866], [44.450, 49.530], 3.400, 1.80);
   smd("C11", [46.126, 47.854, 47.194, 51.866], [46.990, 49.530], 3.400, 1.80);
@@ -171,7 +171,7 @@ module bauteile_smd() {
   smd("U4", [81.300, 83.800, 46.361, 50.161], [82.550, 48.261], 3.050, 1.45);
   smd("U5", [36.706, 38.986, 62.865, 68.707], [37.846, 65.786], 5.050, 1.10);
 }
-module bauteile_tht() {
+module components_tht() {
   q_(28.872, 34.280, 62.320, 77.380, 0, 8.70);   // F1 fuse holder XF-506P (body or footprint outline, whichever is larger)
   q_(29.800, 33.700, 64.350, 75.350, 8.70, 21.0); // F1 mini blade fuse (16.3 mm, seated 4.0 mm deep)
   q_(1.796, 7.204, 50.153, 65.213, 0, 8.70);   // F2 fuse holder XF-506P (body or footprint outline, whichever is larger)
@@ -207,4 +207,4 @@ module bauteile_tht() {
   q_(88.74, 91.60, 7.51, 23.02, 0, 8.5);         // J11 pin header PZ2.54-1X6P-H25 (2.5 insulator + 6.0 pins)
   q_(88.90, 91.44, 7.62, 22.86, 8.5, 16.5);      // J11 six Dupont housings 2.54 x 2.54 x 14 mm on the insulator
 }
-module bauteile() { bauteile_smd(); bauteile_tht(); }
+module components() { components_smd(); components_tht(); }

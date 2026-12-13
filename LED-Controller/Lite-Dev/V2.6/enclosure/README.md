@@ -69,7 +69,7 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 
 ## OpenSCAD source files
 
-`lite_dev_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments and the values of the variables are in English; only the names of the modules inside the files are German. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5. The source file also contains the settings for the other board revisions of the Lite Dev. They are not needed for this revision.
+`lite_dev_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5. The source file also contains the settings for the other board revisions of the Lite Dev. They are not needed for this revision.
 
 Two variables at the top of `lite_dev_gehaeuse.scad` select what is generated:
 
@@ -185,7 +185,7 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 
 ## OpenSCAD-Quelldateien
 
-`lite_dev_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare und die Werte der Variablen sind englisch; nur die Namen der Module in den Dateien sind deutsch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen der Lite Dev. Sie werden für diese Fassung nicht gebraucht.
+`lite_dev_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen der Lite Dev. Sie werden für diese Fassung nicht gebraucht.
 
 Zwei Variablen am Anfang von `lite_dev_gehaeuse.scad` legen fest, was erzeugt wird:
 

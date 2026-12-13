@@ -25,8 +25,8 @@ tabs = [["L", 22], ["L", 72], ["R", 22], ["R", 72]];
 
 // Jack socket: [centre, hole diameter, axis height]. V1.x: the collar of the socket ends 2.6 mm behind the outer face -> hole sized for the plug grip.
 // V2.1: socket 2.1 mm further out, its collar (5.0 mm diameter, 2.0 mm long) sits in the wall -> hole only 5.6 mm.
-klinke     = [62.2, 6.5, 2.6];
-klinke_v21 = [62.23, 5.6, 2.5];
+audio_jack     = [62.2, 6.5, 2.6];
+audio_jack_v21 = [62.23, 5.6, 2.5];
 // Antenna holes for V1.x: [centre, diameter, axis height]. The diameters (868 MHz 14.4 mm, 433 MHz 15.0 mm) leave
 // clearance all round the antenna base.
 sma868 = [71.1, 14.4, sma_axis];
@@ -40,41 +40,41 @@ sma433 = [82.8, 15.0, sma_axis];
 // -> full semicircular recess in the base, semicircle in the hood, horizontal joint at axis height.
 sma868_v25 = [71.12, 7.0, 6.5, 1.0];
 sma433_v25 = [82.80, 7.0, 6.5, 1.0];
-fuge_luft = 0.2;   // vertical gap between base block and hood at the joint
+joint_gap = 0.2;   // vertical gap between base block and hood at the joint
 // The jack hole is split in the same way. Left shoulder 1.0 mm; the right one extends to the block of the 868 MHz socket (1.59 mm) -
 // with 1.0 mm a 0.6 mm thin, 9 mm long wall web would remain between the two slots in the hood. The base carries one continuous
 // block with a step there: 2.3 mm high below the jack, 6.3 mm high below the antenna socket (above the board top side).
-klinke_v25 = [klinke_v21[0], klinke_v21[1], klinke_v21[2],
-              [1.0, (sma868_v25[0] - sma868_v25[1] / 2 - sma868_v25[3]) - (klinke_v21[0] + klinke_v21[1] / 2)]];
+audio_jack_v25 = [audio_jack_v21[0], audio_jack_v21[1], audio_jack_v21[2],
+              [1.0, (sma868_v25[0] - sma868_v25[1] / 2 - sma868_v25[3]) - (audio_jack_v21[0] + audio_jack_v21[1] / 2)]];
 
 // USB-C J1: [from, to, top edge of the cutout, top edge of the base wall].
 // Board V1.x .. V2.2 (TYPE-C-31-M-12): the socket ends 2.2 mm behind the outer wall face -> cutout sized for the plug with its overmould.
 // Board V2.3 and later (HX TYPE-C 16P L10.0, 10 mm long): front face flush with the outer wall face -> cutout only as large as the
 // metal shell (8.94 x 3.26 mm around y = 48.26), the base wall below it reaches up to the board.
-usb_alt = [41.5, 55.0, 6.0, -2.2];
+usb_old = [41.5, 55.0, 6.0, -2.2];
 usb_v23 = [43.41, 53.11, 3.7, -0.2];
 
 // ---- Board revision for the parts "base_v21" / "lid_v21" (and the base under "lid_v26") ----
 // The revisions V2.1 .. V2.5 differ only at the left wall (fabrication data compared part by part):
 //   J5 / J6 antenna sockets: V2.1 .. V2.4 BWSMA-KWE-Z001 (short, 8.5 mm threaded section, as on V1.x) -> large holes as V1.x
 //                            (sma868 / sma433, axis 6.5 mm); V2.5 and later KH-SMA-KWE17-G -> 7.0 mm holes with a nut outside
-//   J7 jack socket:          V2.1 .. V2.3 PJ-320A at x = 7.04 (collar ends 0.52 mm inside the wall -> recess, see mulde);
+//   J7 jack socket:          V2.1 .. V2.3 PJ-320A at x = 7.04 (collar ends 0.52 mm inside the wall -> recess, see recess);
 //                            V2.4 and later PJ-3200 at x = 5.80 (collar flush with the outer wall face)
-//   J1 USB-C:                V2.1 / V2.2 TYPE-C-31-M-12 (ends 2.2 mm behind the outer face -> usb_alt);
+//   J1 USB-C:                V2.1 / V2.2 TYPE-C-31-M-12 (ends 2.2 mm behind the outer face -> usb_old);
 //                            V2.3 and later HX TYPE-C 16P L10.0 (flush -> usb_v23)
 // V2.6 uses the V2.5 base and its own hood "lid_v26".
 revision = "V2.5";
 assert(revision == "V2.1" || revision == "V2.2" || revision == "V2.3" || revision == "V2.4" || revision == "V2.5" || revision == "V2.6",
        "revision: V2.1 .. V2.6");
-f_sma_kurz = revision == "V2.1" || revision == "V2.2" || revision == "V2.3" || revision == "V2.4";
+f_sma_short = revision == "V2.1" || revision == "V2.2" || revision == "V2.3" || revision == "V2.4";
 f_pj320    = revision == "V2.1" || revision == "V2.2" || revision == "V2.3";
-f_usb_alt  = revision == "V2.1" || revision == "V2.2";
-usb_f      = f_usb_alt ? usb_alt : usb_v23;
+f_usb_old  = revision == "V2.1" || revision == "V2.2";
+usb_f      = f_usb_old ? usb_old : usb_v23;
 
-function oeffnungen(k, u = usb_alt, s8 = sma868, s4 = sma433) = [
+function make_openings(k, u = usb_old, s8 = sma868, s4 = sma433) = [
   // Jack socket IR emitter (J7) + SMA 868 MHz (J6) + SMA 433 MHz (J5): three SEPARATE round holes,
   // each half in the base (cradle in the base wall) and half in the hood
-  ["L", [k, s8, s4], 0, 0, "einzeln"],
+  ["L", [k, s8, s4], 0, 0, "separate"],
   ["L", u[0], u[1], u[2]],               // USB-C (J1)
   ["B", 19.3, 24, xlr_axis, "round"],    // XLR DMX OUT (J10)
   ["B", 46.05, 24, xlr_axis, "round"],   // XLR DMX IN (J9)
@@ -82,35 +82,35 @@ function oeffnungen(k, u = usb_alt, s8 = sma868, s4 = sma433) = [
   ["T", 29.5, 57.8, 8.0],                // IR LEDs LED2/LED3, IR receiver (U5), IR LED LED4 (LEDs horizontal, pointing outwards)
   ["R", 10.5, 25.0, 16.0],               // cable of expansion header J4 (e.g. DS18B20)
 ];
-openings = oeffnungen(klinke);
+openings = make_openings(audio_jack);
 
 // Finger clearance above the PUSH tab of the XLR socket DMX OUT (J10): 18 mm wide, open at the top.
 // The gap reaches 3.6 mm behind the inner wall face, so the lid is open above the tab and it can be pressed.
-kerben = [["B", 19.3 - 9, 19.3 + 9, xlr_axis + 4, 3.6]];
+notches = [["B", 19.3 - 9, 19.3 + 9, xlr_axis + 4, 3.6]];
 
 // Base walls: [side, from, to, top edge relative to the board top side, special form]
-wand_bis = -0.2;   // "at board level": 0.2 mm below it, so that a wall printed slightly too high does not lift an LED
-// getrennt = true (board V2.5): the holes do not overlap -> each antenna socket gets its own cradle
-function mauern_f(k, u = usb_alt, s8 = sma868, s4 = sma433, getrennt = false) = concat([
+wall_to = -0.2;   // "at board level": 0.2 mm below it, so that a wall printed slightly too high does not lift an LED
+// separate_cradles = true (board V2.5): the holes do not overlap -> each antenna socket gets its own cradle
+function base_walls_f(k, u = usb_old, s8 = sma868, s4 = sma433, separate_cradles = false) = concat([
   // Antennas: wall up to the axis, with recesses = lower halves of the holes (the jack recess is cut as well where the holes overlap)
-  getrennt ? ["L", s8[0] - s8[1] / 2 - s8[3], s8[0] + s8[1] / 2 + s8[3], s8[2] - fuge_luft, ["rund", [s8]]]
+  separate_cradles ? ["L", s8[0] - s8[1] / 2 - s8[3], s8[0] + s8[1] / 2 + s8[3], s8[2] - joint_gap, ["round", [s8]]]
            // V1.x: starts exactly at the hole edge. A wall starting before it would leave a 0.3 mm thin free-standing
            // sliver above the jack hole beside the recess.
-           : ["L", s8[0] - s8[1] / 2, 90.3, s8[2], ["rund", [k, s8, s4]]],
+           : ["L", s8[0] - s8[1] / 2, 90.3, s8[2], ["round", [k, s8, s4]]],
   ["L", u[0], u[1], u[3]],                                             // USB-C (lower up to V2.2: the plug grip reaches below the board)
-  ["B", 7.3, 31.3, xlr_axis - 7, ["rund", 19.3, 24.6, xlr_axis]],      // XLR DMX OUT: recess
-  ["B", 34.05, 58.05, xlr_axis - 7, ["rund", 46.05, 24.6, xlr_axis]],  // XLR DMX IN: recess
+  ["B", 7.3, 31.3, xlr_axis - 7, ["round", 19.3, 24.6, xlr_axis]],      // XLR DMX OUT: recess
+  ["B", 34.05, 58.05, xlr_axis - 7, ["round", 46.05, 24.6, xlr_axis]],  // XLR DMX IN: recess
   ["B", 65.0, 81.5, -0.3],                                             // relay terminal block
-  ["T", 29.5, 57.8, wand_bis],                                         // IR LEDs + IR receiver: ends level with the board top side
-  ["R", 10.5, 25.0, -0.3, "stopfen"],                                  // J4, can be closed with the blanking plug
+  ["T", 29.5, 57.8, wall_to],                                         // IR LEDs + IR receiver: ends level with the board top side
+  ["R", 10.5, 25.0, -0.3, "blanking_plug"],                                  // J4, can be closed with the blanking plug
   // Jack: cradle up to the axis (appended last so that entries 5 and 6 keep their index). With shoulder (fourth element, board V2.5):
   // block up to 0.2 mm below the axis, on the right extending into the block of the 868 MHz socket (2 x clearance + 0.1 mm overlap).
-  (getrennt && len(k) > 3)
-    ? ["L", k[0] - k[1] / 2 - schulter_l(k), k[0] + k[1] / 2 + schulter_r(k) + 2 * sp + 0.1, k[2] - fuge_luft, ["rund", [k]]]
-    : ["L", k[0] - k[1] / 2, k[0] + k[1] / 2, k[2], ["rund", getrennt ? [k] : [k, s8]]],
-], getrennt ? [["L", s4[0] - s4[1] / 2 - s4[3], s4[0] + s4[1] / 2 + s4[3], s4[2] - fuge_luft, ["rund", [s4]]]] : []);
-mauern = mauern_f(klinke);
-stopfen_m = mauern[6];  stopfen_h = 16.0;
+  (separate_cradles && len(k) > 3)
+    ? ["L", k[0] - k[1] / 2 - shoulder_l(k), k[0] + k[1] / 2 + shoulder_r(k) + 2 * sp + 0.1, k[2] - joint_gap, ["round", [k]]]
+    : ["L", k[0] - k[1] / 2, k[0] + k[1] / 2, k[2], ["round", separate_cradles ? [k] : [k, s8]]],
+], separate_cradles ? [["L", s4[0] - s4[1] / 2 - s4[3], s4[0] + s4[1] / 2 + s4[3], s4[2] - joint_gap, ["round", [s4]]]] : []);
+base_walls = base_walls_f(audio_jack);
+plug_wall = base_walls[6];  plug_h = 16.0;
 
 // ---- Supports from the lid onto the connectors ----
 // The lid touches the connectors from above so that insertion and lever forces are taken by the enclosure;
@@ -122,40 +122,40 @@ stopfen_m = mauern[6];  stopfen_h = 16.0;
 //   DMX IN J9 = NC3MAAH: axis x = 46.23. Flange front face at the board edge (pins at y = 17.78 = 17.78 mm behind the flange).
 //       Round body d 22 up to y = 11.76, on top a 6.9 mm wide block with its top face 23.8 mm above the board (y 6.25 .. 11.76);
 //       behind it only the low contact carrier (up to 14.6 mm high).
-xlr_luft   = 0.3;                 // clearance of the DMX supports upwards and to the rear (larger because the dimensions are scaled from drawings)
+xlr_gap   = 0.3;                 // clearance of the DMX supports upwards and to the rear (larger because the dimensions are scaled from drawings)
 xlr_f      = [19.05, 4.89];       // DMX OUT: axis x, flange front face y
-xlr_f_dach = 24.9;  xlr_f_tief = 19.5;
+xlr_f_roof = 24.9;  xlr_f_deep = 19.5;
 xlr_m      = [46.23, 0.0];        // DMX IN
-xlr_m_dach = 23.8;  xlr_m_tief = 11.76;
-xlr_anschlag = 19.0;              // bottom edge of the stop plate behind the socket (above the board)
-xlr_platte   = 4.2;               // thickness of the stop plate: it hangs 10 mm free from the lid and must take the insertion force.
+xlr_m_roof = 23.8;  xlr_m_deep = 11.76;
+xlr_stop = 19.0;              // bottom edge of the stop plate behind the socket (above the board)
+xlr_plate   = 4.2;               // thickness of the stop plate: it hangs 10 mm free from the lid and must take the insertion force.
                                   // For this reason the lid ventilation slots start at y = 29.5; otherwise they would notch the root of the plate.
 // USB-C J1 (left, centre y = 48.26): metal shell 3.26 mm high, x -0.65 .. 6.70. Jack socket J7 PJ-320A (axis y = 62.23): body 5.0 mm high,
 // V1.x x 1.82 .. 14.02, V2.1 x -0.28 .. 11.92; from V2.4 PJ-3200: body 11 x 6 x 5 mm, x 0.20 .. 11.20 -> the rib from x = 2.4 to 8.4 fits all of them.
-halter = concat(
+supports = concat(
   // DMX OUT: lengthwise rib on the roof apex (starts behind flange and PUSH gap) + stop plate behind the rear face
-  rippen("B", xlr_f[0], [0], xlr_f[1] + 4.7, xlr_f[1] + xlr_f_tief + xlr_luft + 0.1, xlr_f_dach + xlr_luft),
-  [["B", xlr_f[0] - 6.0, xlr_f[0] + 6.0, xlr_f[1] + xlr_f_tief + xlr_luft, xlr_f[1] + xlr_f_tief + xlr_luft + xlr_platte, xlr_anschlag]],
+  ribs("B", xlr_f[0], [0], xlr_f[1] + 4.7, xlr_f[1] + xlr_f_deep + xlr_gap + 0.1, xlr_f_roof + xlr_gap),
+  [["B", xlr_f[0] - 6.0, xlr_f[0] + 6.0, xlr_f[1] + xlr_f_deep + xlr_gap, xlr_f[1] + xlr_f_deep + xlr_gap + xlr_plate, xlr_stop]],
   // DMX IN: lengthwise rib on the top block + stop plate behind the body
-  rippen("B", xlr_m[0], [0], xlr_m[1] + 6.6, xlr_m[1] + xlr_m_tief + xlr_luft + 0.1, xlr_m_dach + xlr_luft),
-  [["B", xlr_m[0] - 6.0, xlr_m[0] + 6.0, xlr_m[1] + xlr_m_tief + xlr_luft, xlr_m[1] + xlr_m_tief + xlr_luft + xlr_platte, xlr_anschlag]],
+  ribs("B", xlr_m[0], [0], xlr_m[1] + 6.6, xlr_m[1] + xlr_m_deep + xlr_gap + 0.1, xlr_m_roof + xlr_gap),
+  [["B", xlr_m[0] - 6.0, xlr_m[0] + 6.0, xlr_m[1] + xlr_m_deep + xlr_gap, xlr_m[1] + xlr_m_deep + xlr_gap + xlr_plate, xlr_stop]],
   // USB-C: one rib, joined to the wall above the cutout (inside the cutout it is trimmed back to x = 0.4)
-  rippen("L", 48.26, [0], halter_wand, 6.2, 3.26 + halter_luft),
+  ribs("L", 48.26, [0], support_wall, 6.2, 3.26 + support_gap),
   // Jack: rib on the socket body, joined to the wall above 7 mm
-  rippen("L", 62.23, [0], 2.4, 8.4, 5.0 + halter_luft),
-  rippen("L", 62.23, [0], halter_wand, 8.4, 7.0));
+  ribs("L", 62.23, [0], 2.4, 8.4, 5.0 + support_gap),
+  ribs("L", 62.23, [0], support_wall, 8.4, 7.0));
 
 // Board V2.3 and later: the USB-C rib sits directly behind the wall (the plug stays outside), top of the socket 3.31 mm
 // (boards V2.1 / V2.2 keep the V1.x rib: same socket type at the same position)
-halter_v21 = f_usb_alt ? halter : [for (i = [0 : len(halter) - 1]) i == 4 ? rippen("L", 48.26, [0], halter_wand, 6.2, 3.31 + halter_luft)[0] : halter[i]];
+supports_v21 = f_usb_old ? supports : [for (i = [0 : len(supports) - 1]) i == 4 ? ribs("L", 48.26, [0], support_wall, 6.2, 3.31 + support_gap)[0] : supports[i]];
 // Recess on the outside around the jack hole: only for boards V2.1 .. V2.3 (PJ-320A, collar 2.0 mm, ending 0.6 mm inside the wall).
 // From V2.4 the PJ-3200 is fitted; its 3.0 mm collar ends flush with the outer wall face -> depth 0 = no recess.
 // [diameter, depth]; set by the revision switch revision.
-mulde = [9.5, f_pj320 ? 0.6 : 0.0];
-module mulde_klinke() {
-  if (mulde[1] > 0) translate([-c - t - 0.01, klinke_v21[0], z_pcb_top + klinke_v21[2]]) rotate([0, 90, 0]) cylinder(d = mulde[0], h = mulde[1] + 0.01, $fn = 96);
+recess = [9.5, f_pj320 ? 0.6 : 0.0];
+module recess_audio_jack() {
+  if (recess[1] > 0) translate([-c - t - 0.01, audio_jack_v21[0], z_pcb_top + audio_jack_v21[2]]) rotate([0, 90, 0]) cylinder(d = recess[0], h = recess[1] + 0.01, $fn = 96);
 }
-module boden_v21() { difference() { base(tabs, mauern_v21); mulde_klinke(); } }
+module base_part_v21() { difference() { base(tabs, base_walls_v21); recess_audio_jack(); } }
 
 holes = [
   [20.2, 57.15, 2.6], [31.35, 40.85, 2.0], [31.35, 43.25, 2.0],  // LEDs PWR / S1 / S2
@@ -169,16 +169,16 @@ holes = [
 // lid face (a chamfer in the hole clears the beam). Lead length needed: 21.5 + 1.6 board + 1 = 24.1 mm.
 led7      = [50.8, 78.7];   // centre per layout V2.0 (2000 / 3100 mil)
 led7_h    = 21.5;           // sleeve length = height of the LED collar above the board
-led7_loch = 5.6;            // hole in the lid: LED body 5.0 mm + clearance
+led7_hole = 5.6;            // hole in the lid: LED body 5.0 mm + clearance
 
-module deckel(v2 = false) {
-  hood(H, openings, v2 ? concat(holes, [[led7[0], led7[1], led7_loch]]) : holes,
+module lid_part(v2 = false) {
+  hood(H, openings, v2 ? concat(holes, [[led7[0], led7[1], led7_hole]]) : holes,
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
        wall_slots = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 30, 88, 4, 22], ["B", 84, 91, 2, 10]],
-       label = [], kerben = kerben, halter = halter)   /* no label on the lid */ {
+       label = [], notches = notches, supports = supports)   /* no label on the lid */ {
     union() {}                                  // no additions
     // V2.0: 45 degree chamfer on the outside of the LED7 hole (1 mm deep) so that the lid does not clip the beam
-    if (v2) translate([led7[0], led7[1], z_pcb_top + H + top_t - 1.0]) cylinder(d1 = led7_loch, d2 = led7_loch + 2.2, h = 1.1);
+    if (v2) translate([led7[0], led7[1], z_pcb_top + H + top_t - 1.0]) cylinder(d1 = led7_hole, d2 = led7_hole + 2.2, h = 1.1);
   }
 }
 
@@ -191,25 +191,25 @@ tsop_v21     = [14.3, 22.3];                                              // wal
 // A horizontal 5 mm LED rests with its collar (5.8 mm) on the board -> axis at least 2.9 mm above the board.
 led_v21   = [33.02, 40.13, 47.24, 54.36];
 led_d     = 6.0;    // hole: body 5.0 mm + 0.5 mm clearance all round; a 1.1 mm web remains between two holes
-led_achse = 3.1;    // hole centre above the board (LED axis 2.9 to 3.5 mm) -> the cradle starts 0.1 mm above the board top side
-function ohne_fenster(liste) = [for (i = [0 : len(liste) - 1]) if (i != 5) liste[i]];   // entry 5 = large IR window / its base wall
+led_axis = 3.1;    // hole centre above the board (LED axis 2.9 to 3.5 mm) -> the cradle starts 0.1 mm above the board top side
+function without_window(entries) = [for (i = [0 : len(entries) - 1]) if (i != 5) entries[i]];   // entry 5 = large IR window / its base wall
 // V2.1 .. V2.4: jack and antenna holes as V1.x (overlapping holes, one common cradle wall); V2.5 and later: separate cradles
-openings_v21 = concat(ohne_fenster(f_sma_kurz ? oeffnungen(klinke_v21, usb_f, sma868, sma433) : oeffnungen(klinke_v25, usb_f, sma868_v25, sma433_v25)), [for (x = led_v21) ["T", x, led_d, led_achse, "round"]], [["T", tsop_v21[0], tsop_v21[1], 8.0]]);
-mauern_v21   = concat(ohne_fenster(f_sma_kurz ? mauern_f(klinke_v21, usb_f, sma868, sma433, false) : mauern_f(klinke_v25, usb_f, sma868_v25, sma433_v25, true)), [for (x = led_v21) ["T", x - led_d / 2, x + led_d / 2, led_achse, ["rund", x, led_d, led_achse]]],
-                      [["T", tsop_v21[0], tsop_v21[1], wand_bis]]);
+openings_v21 = concat(without_window(f_sma_short ? make_openings(audio_jack_v21, usb_f, sma868, sma433) : make_openings(audio_jack_v25, usb_f, sma868_v25, sma433_v25)), [for (x = led_v21) ["T", x, led_d, led_axis, "round"]], [["T", tsop_v21[0], tsop_v21[1], 8.0]]);
+base_walls_v21   = concat(without_window(f_sma_short ? base_walls_f(audio_jack_v21, usb_f, sma868, sma433, false) : base_walls_f(audio_jack_v25, usb_f, sma868_v25, sma433_v25, true)), [for (x = led_v21) ["T", x - led_d / 2, x + led_d / 2, led_axis, ["round", x, led_d, led_axis]]],
+                      [["T", tsop_v21[0], tsop_v21[1], wall_to]]);
 
-module deckel_v21() {
+module lid_part_v21() {
   hood(H, openings_v21, holes,
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
        wall_slots = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 30, 88, 4, 22], ["B", 84, 91, 2, 10]],
-       label = [], kerben = kerben, halter = halter_v21) {
+       label = [], notches = notches, supports = supports_v21) {
     union() {}                                  // no additions
-    mulde_klinke();                             // recess around the jack (only V2.1 .. V2.3, see mulde)
+    recess_audio_jack();                             // recess around the jack (only V2.1 .. V2.3, see recess)
   }
 }
 
 // ---- Board V2.6 (separate DMX IN / OUT): all connectors at the V2.5 positions -> base "base_v21", hood "lid_v26" ----
-// Additionally reached through the lid (36 mm apart -> two shafts, see schacht_wand in the library):
+// Additionally reached through the lid (36 mm apart -> two shafts, see shaft_wall in the library):
 //   SW2 = XKB SS-22E01-L5, slide switch, positions printed "<TERM" and "THRU>": body 11.0 x 6.2 x 5.5 mm around 53.85 / 26.42, long side along x,
 //         knob 5 mm above the body (top approx. 10.5 mm above the board), travel 2.5 mm along x -> set with a small screwdriver or pen.
 //         Shaft 2 mm around the body. The left wall passes over U8 (ISO3088, SOIC-16 wide, max. 2.65 mm high, x up to 46.81,
@@ -222,21 +222,21 @@ module deckel_v21() {
 //         Where the blanking plug of the J4 cutout reaches behind the wall (x >= 92.98, y <= 26.0, up to 17.05 mm above the board)
 //         the bottom wall ends higher; the remaining gap (1.8 mm wide) is narrower than a jumper.
 // The ventilation slots in the right wall start at y = 40 (above the JP1 shaft).
-schacht_sw2 = [46.35, 21.32, 61.35, 31.52, 1.6, 1.5, [[44.0, 27.8, 47.2, 34.0, 3.05]]];
-schacht_jp1 = [86.92, 26.20, B + c, 36.54, 1.6, 1.2, [[92.8, 23.0, B + c + 0.1, 27.0, 17.4]]];
-module jp1_wand_duenn_() { translate([80, 20, z_pcb_top - 1]) cube([92.8 - 80, 25.0 - 20, H + 5]); }   // bottom wall 1.2 mm above J4
+shaft_sw2 = [46.35, 21.32, 61.35, 31.52, 1.6, 1.5, [[44.0, 27.8, 47.2, 34.0, 3.05]]];
+shaft_jp1 = [86.92, 26.20, B + c, 36.54, 1.6, 1.2, [[92.8, 23.0, B + c + 0.1, 27.0, 17.4]]];
+module jp1_wall_thin_() { translate([80, 20, z_pcb_top - 1]) cube([92.8 - 80, 25.0 - 20, H + 5]); }   // bottom wall 1.2 mm above J4
 wall_slots_v26 = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 40, 88, 4, 22], ["B", 84, 91, 2, 10]];
 
-module deckel_v26() {
+module lid_part_v26() {
   hood(H, openings_v21, holes,
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
-       wall_slots = wall_slots_v26, label = [], kerben = kerben, halter = halter_v21) {
-    union() { schacht_wand(schacht_sw2, H); difference() { schacht_wand(schacht_jp1, H); jp1_wand_duenn_(); } }
-    union() { mulde_klinke(); schacht_loch(schacht_sw2, H); schacht_loch(schacht_jp1, H); }
+       wall_slots = wall_slots_v26, label = [], notches = notches, supports = supports_v21) {
+    union() { shaft_wall(shaft_sw2, H); difference() { shaft_wall(shaft_jp1, H); jp1_wall_thin_(); } }
+    union() { recess_audio_jack(); shaft_hole(shaft_sw2, H); shaft_hole(shaft_jp1, H); }
   }
 }
 // Envelope bodies V2.6 (checks only): SW2 body + knob, JP1 header + jumper (with grip tab up to 14 mm), J4 header + Dupont plugs
-module stecker_v26_() {
+module connectors_v26_() {
   q_(48.15, 59.55, 23.12, 29.72, 0, 5.5);         // SW2 body (11.0 x 6.2 x 5.5 mm, +0.2 per side)
   q_(51.10, 56.60, 24.92, 27.92, 5.5, 10.5);      // SW2 knob incl. travel
   q_(88.92, 91.42, 26.92, 34.54, 0, 2.5);         // JP1 insulator
@@ -245,7 +245,7 @@ module stecker_v26_() {
   q_(64.35, 83.75, 18.77, 34.57, 0, 15.8);        // K1 relay SRD (Songle datasheet: 19.2 x 15.6 x 15.8 mm max., pin column 3.4 mm from the end)
 }
 // Access (checks only): tool above the SW2 knob, plier jaws beside the jumper - must be free up to the top of the lid
-module zugang_v26_() {
+module access_v26_() {
   q_(50.60, 57.10, 24.40, 28.40, 10.5, H + top_t + 1);
   q_(87.00, 88.80, 26.90, 34.56, 2.5, H + top_t + 1);
   q_(91.60, 93.40, 26.90, 34.56, 2.5, H + top_t + 1);
@@ -266,7 +266,7 @@ module zugang_v26_() {
 //       nominal size; the shaft wall ends 0.3 mm above the springs), left 2 mm, bottom 1.75 mm plier room. Under the left and bottom wall: Q2 (SOT-23), U14 (SOT-23-6), C30 (0805)
 //       -> wall ends 1.9 mm above the board there, elsewhere 1.2 mm (0603 resistors).
 //   SW2 BOOT button TS-1187A (1.5 mm high, same type as SW1) at 73.41 / 15.37: hole 5.4 mm + second plunger "plunger".
-//   SW3 slide switch SS-22E01-L5 (DMX, positions "<TERM" / "THRU>") at the position of V2.6 SW2 -> same shaft schacht_sw2
+//   SW3 slide switch SS-22E01-L5 (DMX, positions "<TERM" / "THRU>") at the position of V2.6 SW2 -> same shaft shaft_sw2
 //       (neighbouring parts compared: D2, C56, TP10 .. TP13, TP17, U16 at the V2.6 positions).
 //   U9 PoE module DP9900MTB: 22.21 x 14.92 mm, 13.90 mm high (max.) -> top 15.1 mm below the lid, nothing of the enclosure in
 //       its keep-out area.
@@ -275,29 +275,29 @@ module zugang_v26_() {
 // 0.07 W, base load R32/R33 0.17 W, W5500 0.42 W, buck U11 0.13 W; open area of all slots approx. 890 mm2 (V2.6: 926 mm2,
 // V2.5: 998 mm2).
 rj45_v3 = [48.26, 16.6, 14.3];                                   // [centre y, cutout width, cutout top edge above the board]
-schacht_j4 = [88.93, 23.78, B + c, 39.2, 1.6, 1.2,
+shaft_j4 = [88.93, 23.78, B + c, 39.2, 1.6, 1.2,
               [[86.9, 20.9, 89.6, 22.9, 1.9],                    // C30 0805
                [87.0, 29.9, 89.1, 37.2, 1.9],                    // Q2, U14
                [87.2, 39.1, B + c + 0.1, 40.9, 16.0]]];          // on top of the RJ45 (springs up to 15.71 mm)
 boot_v3 = [73.41, 15.37];
-function ohne_j4(liste) = [for (i = [0 : len(liste) - 1]) if (i != 5) liste[i]];   // entry 5 of openings_v21 / mauern_v21 = J4 cutout
-openings_v3 = concat(ohne_j4(openings_v21), [["R", rj45_v3[0] - rj45_v3[1] / 2, rj45_v3[0] + rj45_v3[1] / 2, rj45_v3[2]]]);
-mauern_v3   = concat(ohne_j4(mauern_v21), [["R", rj45_v3[0] - rj45_v3[1] / 2, rj45_v3[0] + rj45_v3[1] / 2, wand_bis,
-                                             ["stufe", [[rj45_v3[0] - 4.0, rj45_v3[0] + 4.0, -4.0]]]]]);
+function without_j4(entries) = [for (i = [0 : len(entries) - 1]) if (i != 5) entries[i]];   // entry 5 of openings_v21 / base_walls_v21 = J4 cutout
+openings_v3 = concat(without_j4(openings_v21), [["R", rj45_v3[0] - rj45_v3[1] / 2, rj45_v3[0] + rj45_v3[1] / 2, rj45_v3[2]]]);
+base_walls_v3   = concat(without_j4(base_walls_v21), [["R", rj45_v3[0] - rj45_v3[1] / 2, rj45_v3[0] + rj45_v3[1] / 2, wall_to,
+                                             ["step", [[rj45_v3[0] - 4.0, rj45_v3[0] + 4.0, -4.0]]]]]);
 wall_slots_v3 = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 9, 21, 4, 22], ["R", 59, 88, 4, 22], ["B", 84, 91, 2, 10]];
-module v3_pruefen() { assert(revision == "V2.5" || revision == "V2.6", "V3.0-Pro uses the V2.5 left wall: leave revision at V2.5"); }
-module boden_v3() { v3_pruefen(); difference() { base(tabs, mauern_v3); mulde_klinke(); } }
-module deckel_v3() {
-  v3_pruefen();
+module v3_check() { assert(revision == "V2.5" || revision == "V2.6", "V3.0-Pro uses the V2.5 left wall: leave revision at V2.5"); }
+module base_part_v3() { v3_check(); difference() { base(tabs, base_walls_v3); recess_audio_jack(); } }
+module lid_part_v3() {
+  v3_check();
   hood(H, openings_v3, concat(holes, [[boot_v3[0], boot_v3[1], 5.4]]),
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
-       wall_slots = wall_slots_v3, label = [], kerben = kerben, halter = halter_v21) {
-    union() { schacht_wand(schacht_sw2, H); schacht_wand(schacht_j4, H); }
-    union() { mulde_klinke(); schacht_loch(schacht_sw2, H); schacht_loch(schacht_j4, H); }
+       wall_slots = wall_slots_v3, label = [], notches = notches, supports = supports_v21) {
+    union() { shaft_wall(shaft_sw2, H); shaft_wall(shaft_j4, H); }
+    union() { recess_audio_jack(); shaft_hole(shaft_sw2, H); shaft_hole(shaft_j4, H); }
   }
 }
 // Envelope bodies V3.0-Pro (checks only, datasheet maximum values)
-module stecker_v3_() {
+module connectors_v3_() {
   q_(72.24, 93.84, 40.26, 56.26, 0, 13.95);       // RJ45 body
   q_(88.10, 93.84, 39.27, 57.25, 0, 15.71);       // RJ45 shield springs (front 6 mm)
   q_(90.93, 93.47, 25.38, 38.88, 0, 16.5);        // J4 header (13.2 +0.3 mm) with Dupont housings
@@ -310,7 +310,7 @@ module stecker_v3_() {
 }
 // Outside / access (checks only): RJ45 plug with boot (13 mm wide, 1 .. 12 mm above the board), J4 cable through the lid,
 // tool above SW3, plier jaws left of J4 and below J4, both plungers on SW1 / SW2
-module zugang_v3_() {
+module access_v3_() {
   q_(93.90, 112, 48.26 - 6.5, 48.26 + 6.5, 1.0, 12.0);
   q_(90.93, 93.47, 25.53, 38.73, 16.5, H + top_t + 5);
   q_(50.60, 57.10, 24.40, 28.40, 10.5, H + top_t + 1);
@@ -329,11 +329,11 @@ module sma_v25_() {
     translate([-c - t - 2.75, y, z_pcb_top + 6.5]) rotate([0, 90, 0]) rotate([0, 0, 30]) cylinder(d = 9.24, h = 1.8, $fn = 6);
   }
 }
-module stoessel_v3_() { for (p = [[39.37, 75.69], boot_v3]) translate([p[0], p[1], z_pcb_top + 1.5]) stoessel(); }
+module plunger_v3_() { for (p = [[39.37, 75.69], boot_v3]) translate([p[0], p[1], z_pcb_top + 1.5]) plunger(); }
 
 // Spacer sleeve for LED7 (V2.0): stands on the board around the two leads, the LED rests on top with its collar.
 // The bore is wider over the bottom 1.2 mm (room for solder on the board top side). Print upright.
-module led_huelse() {
+module led_sleeve() {
   difference() {
     cylinder(d = 6.6, h = led7_h, $fn = 64);
     translate([0, 0, -0.1]) cylinder(d = 4.0, h = led7_h + 0.2, $fn = 48);
@@ -342,37 +342,37 @@ module led_huelse() {
 }
 
 // Button plunger: rests on SW1 (1.5 mm high), protrudes 1.5 mm from the lid
-module stoessel() {
+module plunger() {
   L = H + top_t - 1.5 + 1.5;
   cylinder(d = 5.0, h = L);
   translate([0, 0, L - 1.5 - top_t - 1.5 - 0.3]) cylinder(d = 9, h = 1.5);
 }
 
-if (part == "base")       base(tabs, mauern);
-if (part == "lid")      druck_lage(H) deckel();
-if (part == "lid_v2")   druck_lage(H) deckel(true);
-if (part == "led_sleeve")  led_huelse();
-if (part == "base_v21")   boden_v21();
-if (part == "lid_v21")  druck_lage(H) deckel_v21();
-if (part == "fitted_lid_v21") deckel_v21();
-if (part == "check_v21")   intersection() { boden_v21(); deckel_v21(); }
-if (part == "view_v21") { color([0.30, 0.45, 0.70]) boden_v21(); color("SeaGreen") platine_(); color([0.72, 0.73, 0.76]) deckel_v21(); }
-if (part == "view_v21_open") { color([0.30, 0.45, 0.70]) boden_v21(); color("SeaGreen") platine_(); }
-if (part == "plunger")    stoessel();
+if (part == "base")       base(tabs, base_walls);
+if (part == "lid")      print_pose(H) lid_part();
+if (part == "lid_v2")   print_pose(H) lid_part(true);
+if (part == "led_sleeve")  led_sleeve();
+if (part == "base_v21")   base_part_v21();
+if (part == "lid_v21")  print_pose(H) lid_part_v21();
+if (part == "fitted_lid_v21") lid_part_v21();
+if (part == "check_v21")   intersection() { base_part_v21(); lid_part_v21(); }
+if (part == "view_v21") { color([0.30, 0.45, 0.70]) base_part_v21(); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_part_v21(); }
+if (part == "view_v21_open") { color([0.30, 0.45, 0.70]) base_part_v21(); color("SeaGreen") pcb_body_(); }
+if (part == "plunger")    plunger();
 if (part == "light_pipe") light_pipe(H + top_t - 1.1);
-if (part == "plug")     stopfen_druck(stopfen_m, stopfen_h);
-if (part == "all") { base(tabs, mauern); %deckel(); color("orange") stopfen(stopfen_m, stopfen_h); }
+if (part == "plug")     blanking_plug_print(plug_wall, plug_h);
+if (part == "all") { base(tabs, base_walls); %lid_part(); color("orange") blanking_plug(plug_wall, plug_h); }
 // --- preview and checks only ---
-if (part == "fitted_lid")  deckel();
-if (part == "fitted_lid_v2") deckel(true);
-if (part == "fitted_led7")    translate([led7[0], led7[1], z_pcb_top]) { led_huelse(); translate([0, 0, led7_h]) { cylinder(d = 5.8, h = 1.0); cylinder(d = 5.0, h = 8.7 - 2.49); translate([0, 0, 8.7 - 2.49]) sphere(r = 2.49, $fn = 48); } }
-if (part == "check_led7")     intersection() { deckel(true); translate([led7[0], led7[1], z_pcb_top]) { led_huelse(); translate([0, 0, led7_h]) { cylinder(d = 5.8, h = 1.0); cylinder(d = 5.0, h = 8.7 - 2.49); translate([0, 0, 8.7 - 2.49]) sphere(r = 2.49, $fn = 48); } } }
-if (part == "fitted_plug") stopfen(stopfen_m, stopfen_h);
+if (part == "fitted_lid")  lid_part();
+if (part == "fitted_lid_v2") lid_part(true);
+if (part == "fitted_led7")    translate([led7[0], led7[1], z_pcb_top]) { led_sleeve(); translate([0, 0, led7_h]) { cylinder(d = 5.8, h = 1.0); cylinder(d = 5.0, h = 8.7 - 2.49); translate([0, 0, 8.7 - 2.49]) sphere(r = 2.49, $fn = 48); } }
+if (part == "check_led7")     intersection() { lid_part(true); translate([led7[0], led7[1], z_pcb_top]) { led_sleeve(); translate([0, 0, led7_h]) { cylinder(d = 5.8, h = 1.0); cylinder(d = 5.0, h = 8.7 - 2.49); translate([0, 0, 8.7 - 2.49]) sphere(r = 2.49, $fn = 48); } } }
+if (part == "fitted_plug") blanking_plug(plug_wall, plug_h);
 if (part == "board")        translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R);
-if (part == "check_base_lid")  intersection() { base(tabs, mauern); deckel(); }
-if (part == "check_plug")       intersection() { stopfen(stopfen_m, stopfen_h); union() { base(tabs, mauern); deckel(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } }
-if (part == "check_base_board") intersection() { base(tabs, mauern); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, B, B, R); }
-module platine_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); }
+if (part == "check_base_lid")  intersection() { base(tabs, base_walls); lid_part(); }
+if (part == "check_plug")       intersection() { blanking_plug(plug_wall, plug_h); union() { base(tabs, base_walls); lid_part(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } }
+if (part == "check_base_board") intersection() { base(tabs, base_walls); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, B, B, R); }
+module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); }
 // Envelope bodies of the connectors per dimension sheet (nominal size) - for checks and preview only
 module q_(x0, x1, y0, y1, z0, z1) { translate([x0, y0, z_pcb_top + z0]) cube([x1 - x0, y1 - y0, z1 - z0]); }
 module xlr_f_() {      // NC3FAH1 (DMX OUT)
@@ -380,7 +380,7 @@ module xlr_f_() {      // NC3FAH1 (DMX OUT)
     translate([0, 0, xlr_f[1] - 2.7]) cylinder(d = 21.8, h = 2.71, $fn = 96);             // nose in front of the flange
     translate([0, 0, xlr_f[1]]) cylinder(d = 21.9, h = 17.5, $fn = 96);                   // round body
     intersection() {                                                                       // curved roof up to the rear face
-      translate([0, 0, xlr_f[1] + 3.9]) cylinder(r = 12.4, h = xlr_f_tief - 3.9, $fn = 120);
+      translate([0, 0, xlr_f[1] + 3.9]) cylinder(r = 12.4, h = xlr_f_deep - 3.9, $fn = 120);
       translate([-6.2, -13, 0]) cube([12.4, 13 - 6.0, 60]);
     }
   }
@@ -389,14 +389,14 @@ module xlr_f_() {      // NC3FAH1 (DMX OUT)
   q_(xlr_f[0] - 5.0, xlr_f[0] + 5.0, xlr_f[1] - 6.8, xlr_f[1], 22.4, 23.3);               //             arm up to the flange
 }
 module xlr_m_() {      // NC3MAAH (DMX IN)
-  translate([xlr_m[0], 0, z_pcb_top + 12.5]) rotate([-90, 0, 0]) translate([0, 0, xlr_m[1] - 2.7]) cylinder(d = 22.0, h = 2.7 + xlr_m_tief, $fn = 96);
-  q_(xlr_m[0] - 3.43, xlr_m[0] + 3.43, xlr_m[1] + 6.25, xlr_m[1] + xlr_m_tief, 12.5, xlr_m_dach);   // top block
-  q_(xlr_m[0] - 8.0, xlr_m[0] + 8.0, xlr_m[1] + xlr_m_tief, xlr_m[1] + 18.5, 6.4, 14.6);            // contact carrier and pins
+  translate([xlr_m[0], 0, z_pcb_top + 12.5]) rotate([-90, 0, 0]) translate([0, 0, xlr_m[1] - 2.7]) cylinder(d = 22.0, h = 2.7 + xlr_m_deep, $fn = 96);
+  q_(xlr_m[0] - 3.43, xlr_m[0] + 3.43, xlr_m[1] + 6.25, xlr_m[1] + xlr_m_deep, 12.5, xlr_m_roof);   // top block
+  q_(xlr_m[0] - 8.0, xlr_m[0] + 8.0, xlr_m[1] + xlr_m_deep, xlr_m[1] + 18.5, 6.4, 14.6);            // contact carrier and pins
   q_(xlr_m[0] - 12.8, xlr_m[0] + 12.5, xlr_m[1], xlr_m[1] + 6.25, 0, 12.5 + 10.9);                  // flange (without the two ears)
 }
-module stecker_(v21 = false) {
+module connectors_(v21 = false) {
   xlr_f_(); xlr_m_();
-  if (v21 && !f_usb_alt) q_(-2.80, 7.20, 48.26 - 4.47, 48.26 + 4.47, 0.05, 3.31);         // USB-C J1, board V2.3 and later (10 mm long, flush)
+  if (v21 && !f_usb_old) q_(-2.80, 7.20, 48.26 - 4.47, 48.26 + 4.47, 0.05, 3.31);         // USB-C J1, board V2.3 and later (10 mm long, flush)
   else                   q_(-0.65, 6.70, 48.26 - 4.47, 48.26 + 4.47, 0, 3.26);            // USB-C J1 up to V2.2
   // Jack J7: V1.x PJ-320A (body 12.2 x 6.2, collar 2.0 mm); board V2.4 PJ-3200 (body 11.0 x 6.0, collar 3.0 mm, tip at x = -2.80)
   //   boards V2.1 .. V2.3: PJ-320A at x = 7.04 -> body x -0.28 .. 11.92
@@ -406,11 +406,11 @@ module stecker_(v21 = false) {
   translate([kx - kk, 62.23, z_pcb_top + 2.5]) rotate([0, 90, 0]) cylinder(d = 5.0, h = kk + 0.01, $fn = 48);   // collar
   // Short antenna sockets BWSMA-KWE-Z001 (V1.x .. V2.4), datasheet: cube 6 x 6 mm, top 9.5 mm (measured 9.6 mm), axis 6.4 mm
   // (measured 6.5 mm), threaded section 8.5 mm -> tip at x = 8.13 - 3.0 - 8.5 = -3.37, 0.57 mm in front of the outer wall face
-  if (!v21 || f_sma_kurz) for (s = [sma868, sma433]) {
+  if (!v21 || f_sma_short) for (s = [sma868, sma433]) {
     q_(8.13 - 3.1, 8.13 + 3.1, s[0] - 3.1, s[0] + 3.1, 0, 9.6);
     translate([8.13 - 3.0 - 8.5, s[0], z_pcb_top + s[2]]) rotate([0, 90, 0]) cylinder(d = 6.5, h = 8.5, $fn = 48);
   }
-  if (v21 && !f_sma_kurz) for (s = [sma868_v25, sma433_v25]) {                            // antenna sockets J6 / J5, board V2.5
+  if (v21 && !f_sma_short) for (s = [sma868_v25, sma433_v25]) {                            // antenna sockets J6 / J5, board V2.5
     q_(8.13 - 3.1, 8.13 + 3.1, s[0] - 3.1, s[0] + 3.1, 0, 9.6);                           //   base and cube (top edge 9.6 mm, measured)
     translate([8.13 - 3.0 - 17.0, s[0], z_pcb_top + s[2]]) rotate([0, 90, 0]) cylinder(d = 6.35, h = 17.0, $fn = 48);   //   threaded section 17 mm
   }
@@ -421,43 +421,43 @@ module stecker_(v21 = false) {
 // from the socket front outwards; 3.5 mm jack plug grip 9.0 mm from the socket collar outwards; SMA plug of the antenna
 // (coupling nut 8 mm across flats = 9.3 mm across corners, 5.0 mm long) over the thread of the short socket - the nut reaches
 // through the wall into the enclosure, which is why V1.x .. V2.4 have the large antenna holes.
-module gegenstuecke_(v21 = false) {
-  ux = (v21 && !f_usb_alt) ? -2.85 : -0.50;   // short socket TYPE-C-31-M-12: front 6.28 mm in front of the pegs (drawing C165948)
+module mating_parts_(v21 = false) {
+  ux = (v21 && !f_usb_old) ? -2.85 : -0.50;   // short socket TYPE-C-31-M-12: front 6.28 mm in front of the pegs (drawing C165948)
   q_(-14, ux, 48.26 - 6.18, 48.26 + 6.18, 1.63 - 3.25, 1.63 + 3.25);
   kf = (v21 && !f_pj320) ? -2.80 : (v21 ? -2.28 : 1.82 - 2.0);
   translate([-14, 62.23, z_pcb_top + 2.5]) rotate([0, 90, 0]) cylinder(d = 9.0, h = 14 + kf - 0.05, $fn = 64);
-  if (!v21 || f_sma_kurz) for (s = [sma868, sma433])
+  if (!v21 || f_sma_short) for (s = [sma868, sma433])
     translate([-3.37, s[0], z_pcb_top + s[2]]) rotate([0, 90, 0]) cylinder(d = 9.3, h = 5.0, $fn = 6);
 }
-if (part == "mating_parts_v21")  gegenstuecke_(true);
-if (part == "check_mating_parts_v21") intersection() { union() { boden_v21(); deckel_v21(); platine_(); } gegenstuecke_(true); }
-if (part == "check_plugs")     intersection() { union() { base(tabs, mauern); deckel(); } stecker_(false); }
-if (part == "check_plugs_v21") intersection() { union() { boden_v21(); deckel_v21(); } stecker_(true); }
-if (part == "lid_v26")          druck_lage(H) deckel_v26();
-if (part == "fitted_lid_v26")   deckel_v26();
-if (part == "check_sma_v25")       intersection() { union() { boden_v21(); deckel_v21(); } sma_v25_(); }
-if (part == "check_sma_v26")       intersection() { union() { boden_v21(); deckel_v26(); } sma_v25_(); }
-if (part == "check_sma_v3")        intersection() { union() { boden_v3(); deckel_v3(); } sma_v25_(); }
-if (part == "envelopes_v26")         { stecker_(true); stecker_v26_(); }
-if (part == "access_v26")          zugang_v26_();
-if (part == "check_v26_base_lid") intersection() { boden_v21(); deckel_v26(); }
-if (part == "check_v26_plugs")   intersection() { union() { boden_v21(); deckel_v26(); } union() { stecker_(true); stecker_v26_(); } }
-if (part == "check_v26_access")    intersection() { deckel_v26(); zugang_v26_(); }
-if (part == "check_v26_plug")   intersection() { stopfen(stopfen_m, stopfen_h); union() { boden_v21(); deckel_v26(); platine_(); } }
-if (part == "check_v26_board")   intersection() { deckel_v26(); platine_(); }
-if (part == "base_v3")            boden_v3();
-if (part == "lid_v3")           druck_lage(H) deckel_v3();
-if (part == "fitted_lid_v3")    deckel_v3();
-if (part == "envelopes_v3")          { stecker_(true); stecker_v3_(); }
-if (part == "access_v3")           { zugang_v3_(); stoessel_v3_(); }
-if (part == "check_v3_base_lid") intersection() { boden_v3(); deckel_v3(); }
-if (part == "check_v3_plugs")    intersection() { union() { boden_v3(); deckel_v3(); } union() { stecker_(true); stecker_v3_(); } }
-if (part == "check_v3_access")     intersection() { union() { boden_v3(); deckel_v3(); } union() { zugang_v3_(); stoessel_v3_(); } }
-if (part == "check_v3_plunger")   intersection() { translate([0, 0, 0.02]) stoessel_v3_(); union() { stecker_(true); stecker_v3_(); } }
-if (part == "check_v3_board")    intersection() { deckel_v3(); platine_(); }
-if (part == "view_plugs")     { color([0.30, 0.45, 0.70]) base(tabs, mauern); color("SeaGreen") platine_(); color("Gold") stecker_(false); }
-if (part == "fitted_plugs")      stecker_(false);
-if (part == "fitted_plugs_v21")  stecker_(true);
-if (part == "view")       { color([0.30, 0.45, 0.70]) base(tabs, mauern); color("SeaGreen") platine_(); color([0.72, 0.73, 0.76]) deckel(); color("DarkOrange") stopfen(stopfen_m, stopfen_h); }
-if (part == "view_nolid")  { color([0.30, 0.45, 0.70]) base(tabs, mauern); color("SeaGreen") platine_(); color([0.72, 0.73, 0.76]) deckel(); }
-if (part == "view_open") { color([0.30, 0.45, 0.70]) base(tabs, mauern); color("SeaGreen") platine_(); color("DarkOrange") stopfen(stopfen_m, stopfen_h); }
+if (part == "mating_parts_v21")  mating_parts_(true);
+if (part == "check_mating_parts_v21") intersection() { union() { base_part_v21(); lid_part_v21(); pcb_body_(); } mating_parts_(true); }
+if (part == "check_plugs")     intersection() { union() { base(tabs, base_walls); lid_part(); } connectors_(false); }
+if (part == "check_plugs_v21") intersection() { union() { base_part_v21(); lid_part_v21(); } connectors_(true); }
+if (part == "lid_v26")          print_pose(H) lid_part_v26();
+if (part == "fitted_lid_v26")   lid_part_v26();
+if (part == "check_sma_v25")       intersection() { union() { base_part_v21(); lid_part_v21(); } sma_v25_(); }
+if (part == "check_sma_v26")       intersection() { union() { base_part_v21(); lid_part_v26(); } sma_v25_(); }
+if (part == "check_sma_v3")        intersection() { union() { base_part_v3(); lid_part_v3(); } sma_v25_(); }
+if (part == "envelopes_v26")         { connectors_(true); connectors_v26_(); }
+if (part == "access_v26")          access_v26_();
+if (part == "check_v26_base_lid") intersection() { base_part_v21(); lid_part_v26(); }
+if (part == "check_v26_plugs")   intersection() { union() { base_part_v21(); lid_part_v26(); } union() { connectors_(true); connectors_v26_(); } }
+if (part == "check_v26_access")    intersection() { lid_part_v26(); access_v26_(); }
+if (part == "check_v26_plug")   intersection() { blanking_plug(plug_wall, plug_h); union() { base_part_v21(); lid_part_v26(); pcb_body_(); } }
+if (part == "check_v26_board")   intersection() { lid_part_v26(); pcb_body_(); }
+if (part == "base_v3")            base_part_v3();
+if (part == "lid_v3")           print_pose(H) lid_part_v3();
+if (part == "fitted_lid_v3")    lid_part_v3();
+if (part == "envelopes_v3")          { connectors_(true); connectors_v3_(); }
+if (part == "access_v3")           { access_v3_(); plunger_v3_(); }
+if (part == "check_v3_base_lid") intersection() { base_part_v3(); lid_part_v3(); }
+if (part == "check_v3_plugs")    intersection() { union() { base_part_v3(); lid_part_v3(); } union() { connectors_(true); connectors_v3_(); } }
+if (part == "check_v3_access")     intersection() { union() { base_part_v3(); lid_part_v3(); } union() { access_v3_(); plunger_v3_(); } }
+if (part == "check_v3_plunger")   intersection() { translate([0, 0, 0.02]) plunger_v3_(); union() { connectors_(true); connectors_v3_(); } }
+if (part == "check_v3_board")    intersection() { lid_part_v3(); pcb_body_(); }
+if (part == "view_plugs")     { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color("Gold") connectors_(false); }
+if (part == "fitted_plugs")      connectors_(false);
+if (part == "fitted_plugs_v21")  connectors_(true);
+if (part == "view")       { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "view_nolid")  { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_part(); }
+if (part == "view_open") { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
