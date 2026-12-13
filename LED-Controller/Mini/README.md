@@ -2,11 +2,11 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The LED-Controller Mini controls up to two addressable LED strips with a supply voltage of 5 to 24 V. The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature.
+The LED-Controller Mini controls up to two addressable LED strips with a supply voltage of 12 to 24 V (revisions V2.1 to V2.6: 5 to 24 V). The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature.
 
-<img src="../images/LED-Controller-Mini_V2.6_top.png" alt="Top side of the bare board LED-Controller Mini V2.6, rendered from the Gerber files" width="640">
+<img src="../images/LED-Controller-Mini_V2.8_3d.png" alt="3D view of the LED-Controller Mini V2.8" width="640">
 
-*Top side of the bare board, revision V2.6 (design), rendered from the Gerber files. No parts are shown.*
+*Revision V2.8 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 **Prototype, work in progress.** No revision of the Mini has been tested in hardware. All revisions have the status design.
 
@@ -23,7 +23,7 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 | Infrared receiver | ✅ | socket J4 for a plug-in receiver (TSOP4838), for a remote control |
 | Push button | ✅ | BOOT button, also used as the button for WLED; additional RESET button |
 | Expansion header | ✅ | J11: I2C, one GPIO, 3.3 V and 5 V |
-| Power supply 5–24 V | ✅ | screw terminal and DC socket (5.5 × 2.1 mm, according to the part number), both with reverse polarity protection |
+| Power supply 12–24 V | ✅ | from V2.8 (V2.1 to V2.6: 5–24 V); screw terminal and DC socket (5.5 × 2.1 mm, according to the part number), both with reverse polarity protection |
 | Fan connector | ❌ | |
 | Bluetooth | ❌ | WLED does not use it |
 | LAN / PoE | ❌ | |
@@ -48,8 +48,9 @@ A comparison with the other LED controllers (Nano, Lite Dev, Lite, Max Eco Dev a
 | [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | DC socket moved outward by 1.25 mm, so that its front face is level with the outer side of the enclosure wall |
 | [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
 | [V2.6](V2.6/README.md) | 2026-11-26 | design | manufacturing data, firmware settings and firmware images | microphone connectors moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11 |
+| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images; schematic and enclosure (coming soon) | supply voltage 12 to 24 V only; switching regulator LMR51610 for the 3.3 V supply instead of the linear regulator; own fuse for the DC socket; level shifter SN74AHCT540 and a protection stage in each data output; status LEDs dimmable by the firmware; copper weight 2 oz on all layers; text printed on the board in English |
 
-V2.6 is the current revision.
+V2.8 is the current revision; the number V2.7 was not published. The open points of V2.8 are listed on the [page of V2.8](V2.8/README.md#open-points). The sections "Known issues" and "What has been tested" below describe V2.6.
 
 ## Known issues
 
@@ -112,11 +113,11 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 # LED-Controller Mini
 
-Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer Versorgungsspannung von 5 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-S3 (ESP32-S3-WROOM-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur.
+Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V (Fassungen V2.1 bis V2.6: 5 bis 24 V). Die Firmware ist WLED. Das Modul ESP32-S3 (ESP32-S3-WROOM-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur.
 
-<img src="../images/LED-Controller-Mini_V2.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Mini V2.6, aus den Gerber-Daten gerendert" width="640">
+<img src="../images/LED-Controller-Mini_V2.8_3d.png" alt="3D-Ansicht des LED-Controllers Mini V2.8" width="640">
 
-*Oberseite der unbestückten Platine, Fassung V2.6 (Entwurf), aus den Gerber-Daten gerendert. Es sind keine Bauteile dargestellt.*
+*Fassung V2.8 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 **Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 
@@ -133,7 +134,7 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 | Infrarot-Empfänger | ✅ | Buchsenleiste J4 für einen gesteckten Empfänger (TSOP4838), für eine Fernbedienung |
 | Taster | ✅ | BOOT-Taster, zugleich Taster für WLED; zusätzlich ein RESET-Taster |
 | Erweiterungsanschluss | ✅ | J11: I2C, ein GPIO, 3,3 V und 5 V |
-| Stromversorgung 5–24 V | ✅ | Schraubklemme und DC-Buchse (5,5 × 2,1 mm, laut Typenbezeichnung), beide mit Verpolungsschutz |
+| Stromversorgung 12–24 V | ✅ | ab V2.8 (V2.1 bis V2.6: 5–24 V); Schraubklemme und DC-Buchse (5,5 × 2,1 mm, laut Typenbezeichnung), beide mit Verpolungsschutz |
 | Lüfteranschluss | ❌ | |
 | Bluetooth | ❌ | WLED nutzt es nicht |
 | LAN / PoE | ❌ | |
@@ -158,8 +159,9 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Lite Dev, Lite, Max Eco Dev
 | [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.6](V2.6/README.md#deutsch) | 26.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
+| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images; Schaltplan und Gehäuse (folgt) | Versorgungsspannung nur noch 12 bis 24 V; Schaltregler LMR51610 für die 3,3-V-Versorgung anstelle des Linearreglers; eigene Sicherung für die DC-Buchse; Pegelwandler SN74AHCT540 und eine Schutzstufe in jedem Datenausgang; Status-LEDs von der Firmware dimmbar; Kupferstärke 2 oz auf allen Lagen; Aufdruck auf der Platine englisch |
 
-V2.6 ist die aktuelle Fassung.
+V2.8 ist die aktuelle Fassung; die Nummer V2.7 wurde nicht veröffentlicht. Die offenen Punkte der V2.8 stehen auf der [Seite der V2.8](V2.8/README.md#deutsch). Die Abschnitte „Bekannte Punkte“ und „Was getestet ist“ unten beschreiben die V2.6.
 
 ## Bekannte Punkte
 

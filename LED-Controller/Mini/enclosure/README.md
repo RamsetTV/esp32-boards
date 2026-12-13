@@ -16,6 +16,7 @@ Each revision of the [LED-Controller Mini](../README.md) has its own folder `enc
 | V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md) | design | Short USB-C socket; DC socket flush with the wall; the base has the same content as for V2.1. |
 | V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md) | design | Long USB-C socket; DC socket and USB-C socket nearly flush with the wall. |
 | V2.6 | [`V2.6/enclosure/`](../V2.6/enclosure/README.md) | design | Sound opening moved; the base has the same content as for V2.5. |
+| V2.8 | (coming soon) | – | Parts have moved and the fuse holder F2 is new; the enclosure of V2.6 does not fit without a check. |
 
 ## Licence
 
@@ -44,6 +45,7 @@ Jede Fassung des [LED-Controller Mini](../README.md#deutsch) hat einen eigenen O
 | V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md#deutsch) | Entwurf | Kurze USB-C-Buchse; DC-Buchse bündig mit der Wand; der Boden hat denselben Inhalt wie für V2.1. |
 | V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md#deutsch) | Entwurf | Lange USB-C-Buchse; DC-Buchse und USB-C-Buchse fast bündig mit der Wand. |
 | V2.6 | [`V2.6/enclosure/`](../V2.6/enclosure/README.md#deutsch) | Entwurf | Schallöffnung versetzt; der Boden hat denselben Inhalt wie für V2.5. |
+| V2.8 | (folgt) | – | Bauteile sind versetzt und der Sicherungshalter F2 ist neu; das Gehäuse der V2.6 passt nicht ohne Prüfung. |
 
 ## Lizenz
 
