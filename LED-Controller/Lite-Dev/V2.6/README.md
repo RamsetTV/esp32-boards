@@ -31,13 +31,13 @@ The board has a voltage divider for the input voltage on GPIO 36 (R8 100 kΩ, R9
 
 ## Circuit
 
-The schematic as PDF: (coming soon). The circuit is the same as in [V2.5](../V2.5/README.md). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in [V2.5](../V2.5/README.md). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
 
 ## Files
 
 | Folder | Content |
 |---|---|
-| `schematic/` | Schematic as PDF: (coming soon) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Lite-Dev_V2.6_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite-Dev_V2.6_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Lite-Dev_V2.6_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite-Dev_V2.6_schematic_overview_A3.pdf)). The PDFs are in English. |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
@@ -80,13 +80,13 @@ Die Platine hat an GPIO 36 einen Spannungsteiler für die Eingangsspannung (R8 1
 
 ## Schaltung
 
-Der Schaltplan als PDF: (folgt). Die Schaltung ist dieselbe wie bei der [V2.5](../V2.5/README.md#deutsch). Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch).
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist dieselbe wie bei der [V2.5](../V2.5/README.md#deutsch). Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch).
 
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Lite-Dev_V2.6_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite-Dev_V2.6_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Lite-Dev_V2.6_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite-Dev_V2.6_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |

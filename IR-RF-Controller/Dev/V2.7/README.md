@@ -33,13 +33,13 @@ The technical data, the connectors, the pin assignment and the notes for the fir
 
 ## Circuit
 
-The schematic as PDF: (coming soon). The circuit is the same as in V2.6. Schematic of V2.6: [`../V2.6/schematic/`](../V2.6/schematic/)
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in V2.6. Schematic of V2.6: [`../V2.6/schematic/`](../V2.6/schematic/)
 
 ## Files
 
 | Folder | Content |
 |---|---|
-| `schematic/` | Schematic as PDF: (coming soon) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Dev_V2.7_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.7_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Dev_V2.7_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.7_schematic_overview_A3.pdf)). The PDFs are in English. |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration; the firmware compiles but has not been run on this board revision (copy of the firmware of V2.6, same pin assignment) |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
@@ -84,13 +84,13 @@ Die technischen Daten, die Anschlüsse, die Pin-Belegung und die Hinweise für d
 
 ## Schaltung
 
-Der Schaltplan als PDF: (folgt). Die Schaltung ist dieselbe wie bei der V2.6. Schaltplan der V2.6: [`../V2.6/schematic/`](../V2.6/schematic/)
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist dieselbe wie bei der V2.6. Schaltplan der V2.6: [`../V2.6/schematic/`](../V2.6/schematic/)
 
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Dev_V2.7_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.7_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Dev_V2.7_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.7_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration; die Firmware lässt sich übersetzen, wurde aber auf dieser Fassung der Platine nicht ausgeführt (Kopie der Firmware der V2.6, dieselbe Pin-Belegung) |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |

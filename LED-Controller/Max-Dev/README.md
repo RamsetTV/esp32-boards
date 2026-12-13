@@ -14,7 +14,7 @@ The LED-Controller Max Dev has four outputs with the supply voltage (12 to 24 V)
 
 | Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V2.6](V2.6/README.md) | 2026-12-12 | design, deprecated | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images; schematic and assembly drawing (coming soon) |
+| [V2.6](V2.6/README.md) | 2026-12-12 | design, deprecated | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) |
 
 V2.6 is the only published revision. There is no enclosure for this variant.
 
@@ -43,7 +43,7 @@ Der LED-Controller Max Dev hat vier Ausgänge mit der Versorgungsspannung (12 bi
 
 | Fassung | Datum | Status | Hier vorhanden |
 |---|---|---|---|
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, abgelöst | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images; Schaltplan und Bestückungsplan (folgt) |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, abgelöst | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) |
 
 Die V2.6 ist die einzige veröffentlichte Fassung. Für diese Variante gibt es kein Gehäuse.
 

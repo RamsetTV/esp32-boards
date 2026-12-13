@@ -26,13 +26,13 @@ V2.6 is a revision of the [LED-Controller Nano](../README.md) with a soldered ES
 
 ## Circuit
 
-The schematic as PDF: (coming soon). The circuit is the same as in [V2.5](../V2.5/README.md#circuit). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in [V2.5](../V2.5/README.md#circuit). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
 
 ## Files
 
 | Folder | Content |
 |---|---|
-| `schematic/` | Schematic as PDF: (coming soon) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Nano_V2.6_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.6_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Nano_V2.6_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.6_schematic_overview_A3.pdf)). The PDFs are in English. |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
@@ -70,13 +70,13 @@ Die V2.6 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit a
 
 ## Schaltung
 
-Der Schaltplan als PDF: (folgt). Die Schaltung ist dieselbe wie bei der [V2.5](../V2.5/README.md#deutsch). Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist dieselbe wie bei der [V2.5](../V2.5/README.md#deutsch). Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Nano_V2.6_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.6_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Nano_V2.6_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.6_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
