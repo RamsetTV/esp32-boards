@@ -21,7 +21,7 @@ V2.6 is the first published revision of the [LED-Controller Max Eco Dev](../READ
 
 - Larger copper-free zone below the antenna of the ESP32 module. With a DevKitC with the narrow module (socket rows 22.86 mm apart) and with the wide module (rows 25.4 mm apart) no copper lies below the antenna. With a wide module, the socket strip of the 22.86 mm row next to the antenna is best left unpopulated. One GND via is added.
 - The push button SW2 (Omron B3F-3152) has a new footprint. Its pins 3 and 4 are connected to GND.
-- Larger pads at the plated holes and slots of the DC socket J2, so that the annular ring is at least 0.254 mm.
+- Larger pads at the plated holes and slots of the XT60 connector J1, the DC socket J2, the fan connector J10, the jumper headers JP2 and JP3 and the fuse holders F1 and F3 to F10, so that the annular ring is at least 0.254 mm.
 - The text printed on the board is in English. The designators of resistors, capacitors, diodes, transistors and inductors are not printed.
 
 ## Firmware
@@ -72,7 +72,7 @@ Die V2.6 ist die erste veröffentlichte Fassung des [LED-Controllers Max Eco Dev
 
 - Größere kupferfreie Zone unter der Antenne des ESP32-Moduls. Mit einem DevKitC mit dem schmalen Modul (Buchsenreihen 22,86 mm auseinander) und mit dem breiten Modul (Reihen 25,4 mm auseinander) liegt kein Kupfer unter der Antenne. Bei einem breiten Modul bleibt die Buchsenleiste der 22,86-mm-Reihe neben der Antenne am besten unbestückt. Ein GND-Via kommt hinzu.
 - Der Taster SW2 (Omron B3F-3152) hat einen neuen Footprint. Seine Pins 3 und 4 sind mit GND verbunden.
-- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen von der DC-Buchse J2, sodass der Restring mindestens 0,254 mm beträgt.
+- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen des XT60-Anschlusses J1, der DC-Buchse J2, des Lüfteranschlusses J10, der Stiftleisten JP2 und JP3 und der Sicherungshalter F1 und F3 bis F10, sodass der Restring mindestens 0,254 mm beträgt.
 - Der Aufdruck auf der Platine ist englisch. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen sind nicht gedruckt.
 
 ## Firmware

@@ -20,7 +20,7 @@ V2.6 is the first published revision of the [LED-Controller Max Eco](../README.m
 ## Changes in this revision
 
 - The push buttons SW2 and SW3 (Omron B3F-3152) have a new footprint. Their pins 3 and 4 are connected to GND. The track ESP_EN is routed again for this.
-- Larger pads at the plated holes and slots of the DC socket J2 and of the shield of the USB-C socket J3, so that the annular ring is at least 0.254 mm.
+- Larger pads at the plated holes and slots of the XT60 connector J1, the DC socket J2, the shield of the USB-C socket J3, the fan connector J10, the jumper headers JP2 and JP3 and the fuse holders F1 and F3 to F10, so that the annular ring is at least 0.254 mm.
 - The text printed on the board is in English. The designators of resistors, capacitors, diodes, transistors and inductors are not printed.
 
 ## Firmware
@@ -70,7 +70,7 @@ Die V2.6 ist die erste veröffentlichte Fassung des [LED-Controllers Max Eco](..
 ## Änderungen in dieser Fassung
 
 - Die Taster SW2 und SW3 (Omron B3F-3152) haben einen neuen Footprint. Ihre Pins 3 und 4 sind mit GND verbunden. Die Leiterbahn ESP_EN ist dafür neu verlegt.
-- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen von der DC-Buchse J2 und der Abschirmung der USB-C-Buchse J3, sodass der Restring mindestens 0,254 mm beträgt.
+- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen des XT60-Anschlusses J1, der DC-Buchse J2, der Abschirmung der USB-C-Buchse J3, des Lüfteranschlusses J10, der Stiftleisten JP2 und JP3 und der Sicherungshalter F1 und F3 bis F10, sodass der Restring mindestens 0,254 mm beträgt.
 - Der Aufdruck auf der Platine ist englisch. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen sind nicht gedruckt.
 
 ## Firmware

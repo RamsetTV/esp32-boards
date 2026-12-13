@@ -21,7 +21,7 @@ V2.6 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in
 
 - Larger copper-free zone below the antenna of the ESP32 module. With a DevKitC with the narrow module (socket rows 22.86 mm apart) and with the wide module (rows 25.4 mm apart) no copper lies below the antenna. With a wide module, the socket strip of the 22.86 mm row next to the antenna is best left unpopulated: its pads lie 0.36 mm next to the antenna.
 - The push button SW2 (Omron B3F-3152) has a new footprint. Its pins 3 and 4 are connected to GND.
-- Larger pads at the plated holes and slots of the DC socket J2, so that the annular ring is at least 0.254 mm.
+- Larger pads at the plated holes and slots of the XT60 connector J1, the DC socket J2, the fan connector J10, the jumper header JP3 and the fuse holders F1, F3, F5 and F6, so that the annular ring is at least 0.254 mm. Exception: the fuse holder F4 keeps its original pads with an annular ring of 0.1995 mm, because a larger pad would come closer than 0.10 mm to a track on the bottom layer.
 - The text printed on the board is in English.
 - The capacitor C9 is moved by 0.38 mm. The circuit is the same as in V2.5.
 
@@ -70,7 +70,7 @@ Die V2.6 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) m
 
 - Größere kupferfreie Zone unter der Antenne des ESP32-Moduls. Mit einem DevKitC mit dem schmalen Modul (Buchsenreihen 22,86 mm auseinander) und mit dem breiten Modul (Reihen 25,4 mm auseinander) liegt kein Kupfer unter der Antenne. Bei einem breiten Modul bleibt die Buchsenleiste der 22,86-mm-Reihe neben der Antenne am besten unbestückt: Ihre Pads liegen 0,36 mm neben der Antenne.
 - Der Taster SW2 (Omron B3F-3152) hat einen neuen Footprint. Seine Pins 3 und 4 sind mit GND verbunden.
-- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen von der DC-Buchse J2, sodass der Restring mindestens 0,254 mm beträgt.
+- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen des XT60-Anschlusses J1, der DC-Buchse J2, des Lüfteranschlusses J10, der Stiftleiste JP3 und der Sicherungshalter F1, F3, F5 und F6, sodass der Restring mindestens 0,254 mm beträgt. Ausnahme: Der Sicherungshalter F4 behält seine ursprünglichen Pads mit einem Restring von 0,1995 mm, weil ein größeres Pad einer Leiterbahn auf der Unterseite näher als 0,10 mm käme.
 - Der Aufdruck auf der Platine ist englisch.
 - Der Kondensator C9 ist um 0,38 mm versetzt. Die Schaltung ist dieselbe wie bei der V2.5.
 
