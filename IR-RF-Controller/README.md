@@ -8,10 +8,10 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="53%">
-  <img src="images/IR-RF-Controller-Dev_V2.6_top.png" alt="Top side of the bare board of the IR-RF-Controller Dev, revision V2.6, rendered from the Gerber files" width="45%">
+  <img src="images/IR-RF-Controller-Dev_V2.7_3d.png" alt="3D view of the IR-RF-Controller Dev, revision V2.7" width="45%">
 </p>
 
-*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: top side of the bare board of revision V2.6 (design), rendered from the Gerber files. Pictures of the other revisions are on the pages of these revisions.*
+*Left: photo of revision V1.1 with the ESP32 DevKit and the antennas. Right: 3D view of revision V2.7 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. Pictures of the other revisions are on the pages of these revisions.*
 
 **Prototype, work in progress.** Only revision V1.1 is verified in hardware (partly). V1.1 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design.
 
@@ -56,6 +56,7 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 | [**V1.1**](Dev/V1.1/README.md) | 2026-11-02 | **hardware-verified revision (partly)** | schematic, manufacturing data (Gerber, BOM, CPL), firmware | first revision; see "Known issues of V1.1" |
 | [V1.2](Dev/V1.2/README.md) | 2026-11-08 | design | schematic, manufacturing data, firmware | R7 changed to 56 Ω; antenna tracks revised; printing on the board extended |
 | [V1.3](Dev/V1.3/README.md) | 2026-11-18 | design | manufacturing data, firmware | larger text printed on the board; pin names of the ESP32 module printed on the board |
+| [V1.4](Dev/V1.4/README.md) | 2026-12-13 | design | manufacturing data, firmware, enclosure; schematic (coming soon) | text printed on the board in English; larger copper-free zone below the antenna, also for a DevKitC with the wide module; smaller solder mask openings at the USB-C socket; larger pads at the 3.5 mm socket J7 |
 | [V2.0](Dev/V2.0/README.md) | 2026-11-20 | design | schematic, calculations, manufacturing data, firmware | infrared transmitter circuit redesigned; DMX transceiver changed to ISO3088; switching of the supply corrected; minimum load added for the isolated DC/DC converter; power LED dimmed (R3 22 kΩ) |
 | [V2.1](Dev/V2.1/README.md) | 2026-11-21 | design | schematic, supplement to the calculations, manufacturing data, firmware | infrared LEDs arranged in one row; infrared receiver moved; power LED can be switched off; 3.5 mm socket moved toward the board edge |
 | [V2.2](Dev/V2.2/README.md) | 2026-11-22 | design | manufacturing data, firmware | version label changed; manufacturing data otherwise as V2.1 |
@@ -63,6 +64,7 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 | [V2.4](Dev/V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware | 3.5 mm socket replaced by another type |
 | [V2.5](Dev/V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware | antenna connectors replaced by a longer type that can be fastened to the enclosure with a nut |
 | [V2.6](Dev/V2.6/README.md) | 2026-12-06 | design | schematic, manufacturing data, firmware | separate DMX ports for input and output with a THRU / TERM switch; buck converter for the 3.3 V supply, minimum supply 5 V; fuse and protection diode at the USB-C input; measurement of the 5 V supply; expansion header J4 with a new pin assignment, fuse and ESD protection; ESD protection at the 3.5 mm socket; changed GPIO assignment; see the page of the revision |
+| [V2.7](Dev/V2.7/README.md) | 2026-12-13 | design | manufacturing data, firmware, enclosure; schematic (coming soon) | larger copper-free zone below the antenna, also for a DevKitC with the wide module; smaller solder mask openings at the USB-C socket; larger pads at J1 and SW2; one ground track of the DMX part wider |
 | [V3 Pro](Pro/V3.0/README.md) (V3.0) | 2026-12-06 | design | schematic, manufacturing data, firmware | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6; see the page of the revision |
 
 ## Known issues of V1.1
@@ -104,10 +106,10 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="53%">
-  <img src="images/IR-RF-Controller-Dev_V2.6_top.png" alt="Oberseite der unbestückten Platine des IR-RF-Controllers Dev, Fassung V2.6, aus den Gerber-Daten gerendert" width="45%">
+  <img src="images/IR-RF-Controller-Dev_V2.7_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev, Fassung V2.7" width="45%">
 </p>
 
-*Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: Oberseite der unbestückten Platine der Fassung V2.6 (Entwurf), aus den Gerber-Daten gerendert. Bilder der übrigen Fassungen stehen auf den Seiten dieser Fassungen.*
+*Links: Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Rechts: 3D-Ansicht der Fassung V2.7 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Bilder der übrigen Fassungen stehen auf den Seiten dieser Fassungen.*
 
 **Prototyp, Work in Progress.** Nur die Fassung V1.1 ist in Hardware geprüft (teilweise). Die V1.1 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf.
 
@@ -152,6 +154,7 @@ Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und
 | [**V1.1**](Dev/V1.1/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)** | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware | erste Fassung; siehe „Bekannte Fehler der V1.1“ |
 | [V1.2](Dev/V1.2/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | R7 auf 56 Ω geändert; Antennenleitungen überarbeitet; Aufdruck ergänzt |
 | [V1.3](Dev/V1.3/README.md#deutsch) | 18.11.2026 | Entwurf | Fertigungsdaten, Firmware | größere Beschriftung auf der Platine; Pin-Namen des ESP32-Moduls auf der Platine aufgedruckt |
+| [V1.4](Dev/V1.4/README.md#deutsch) | 13.12.2026 | Entwurf | Fertigungsdaten, Firmware, Gehäuse; Schaltplan (folgt) | Aufdruck auf der Platine englisch; größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; kleinere Lötstopplack-Öffnungen an der USB-C-Buchse; größere Pads an der 3,5-mm-Buchse J7 |
 | [V2.0](Dev/V2.0/README.md#deutsch) | 20.11.2026 | Entwurf | Schaltplan, Berechnungen, Fertigungsdaten, Firmware | Schaltung des Infrarot-Senders neu ausgelegt; DMX-Baustein auf ISO3088 geändert; Umschaltung der Versorgung korrigiert; Mindestlast für den isolierten DC/DC-Wandler ergänzt; Betriebs-LED gedimmt (R3 22 kΩ) |
 | [V2.1](Dev/V2.1/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Ergänzung zu den Berechnungen, Fertigungsdaten, Firmware | Infrarot-LEDs in einer Reihe angeordnet; Infrarot-Empfänger versetzt; Betriebs-LED abschaltbar; 3,5-mm-Buchse zum Platinenrand hin versetzt |
 | [V2.2](Dev/V2.2/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | Versionsaufdruck geändert; Fertigungsdaten sonst wie V2.1 |
@@ -159,6 +162,7 @@ Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und
 | [V2.4](Dev/V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | 3,5-mm-Buchse durch einen anderen Typ ersetzt |
 | [V2.5](Dev/V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware | Antennenanschlüsse durch einen längeren Typ ersetzt, der sich mit einer Mutter am Gehäuse befestigen lässt |
 | [V2.6](Dev/V2.6/README.md#deutsch) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | getrennte DMX-Anschlüsse für Eingang und Ausgang mit Schalter THRU / TERM; Abwärtswandler für die 3,3-V-Versorgung, Mindestversorgung 5 V; Sicherung und Schutzdiode am USB-C-Eingang; Messung der 5-V-Versorgung; Erweiterungsanschluss J4 neu belegt, mit Sicherung und ESD-Schutz; ESD-Schutz an der 3,5-mm-Buchse; geänderte GPIO-Belegung; siehe Seite der Fassung |
+| [V2.7](Dev/V2.7/README.md#deutsch) | 13.12.2026 | Entwurf | Fertigungsdaten, Firmware, Gehäuse; Schaltplan (folgt) | größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; kleinere Lötstopplack-Öffnungen an der USB-C-Buchse; größere Pads an J1 und SW2; eine Masseleitung des DMX-Teils breiter |
 | [V3 Pro](Pro/V3.0/README.md#deutsch) (V3.0) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | Variante mit aufgelötetem ESP32-S3, LAN und PoE; DMX-Teil wie V2.6; siehe Seite der Fassung |
 
 ## Bekannte Fehler der V1.1
