@@ -36,7 +36,7 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 Board size: 45.7 × 36.8 mm.
 
-A comparison with the other LED controllers (Mini, Lite Dev, Lite, Max Eco Dev and Max Dev) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -140,7 +140,7 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 Größe der Platine: 45,7 × 36,8 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Mini, Lite Dev, Lite, Max Eco Dev und Max Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 

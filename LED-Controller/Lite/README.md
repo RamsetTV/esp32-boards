@@ -40,7 +40,7 @@ The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, t
 
 Board size: 94 × 94 mm.
 
-A comparison with the other LED controllers (Nano, Mini, Lite Dev, Max Eco Dev and Max Dev) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -105,7 +105,7 @@ Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, d
 
 Größe der Platine: 94 × 94 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite Dev, Max Eco Dev und Max Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 

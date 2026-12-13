@@ -40,7 +40,7 @@ Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was 
 
 Board size: 94 × 94 mm.
 
-A comparison with the other LED controllers (Nano, Mini, Lite, Max Eco Dev and Max Dev) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Nano, Mini, Lite, Max, Max Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -147,7 +147,7 @@ Bis zum 25.11.2026 hieß die Platine „Light“, bis zum 10.12.2026 „Lite“.
 
 Größe der Platine: 94 × 94 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max Eco Dev und Max Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Max Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 

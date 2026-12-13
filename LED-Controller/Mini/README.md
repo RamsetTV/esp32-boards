@@ -36,7 +36,7 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 
 Board size: 94 × 61 mm.
 
-A comparison with the other LED controllers (Nano, Lite Dev, Lite, Max Eco Dev and Max Dev) is on the page [LED-Controller](../README.md).
+A comparison with the other LED controllers (Nano, Lite, Max, Lite Dev, Max Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -147,7 +147,7 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 
 Größe der Platine: 94 × 61 mm.
 
-Ein Vergleich mit den anderen LED-Controllern (Nano, Lite Dev, Lite, Max Eco Dev und Max Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
+Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Max, Lite Dev, Max Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 
