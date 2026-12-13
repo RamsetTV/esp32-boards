@@ -8,8 +8,9 @@
 
 | Board | Purpose | State |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro V3.0 additionally has LAN and PoE. Firmware: ESPHome | V1.1 is partly verified in hardware and has known faults. Newer revisions contain the corrections and have the status design. The newest revisions are V2.6 and the variant Pro V3.0. |
-| [LED-Controller](LED-Controller/) | Controllers for addressable LED strips. Nano, Mini, Lite and Max with a soldered ESP module are developed further. Lite Dev and Max Dev with a plug-in ESP32 DevKit are superseded (successors: Lite and Max), Max Eco Dev is discontinued. Firmware: WLED | [Nano](LED-Controller/Nano/), [Mini](LED-Controller/Mini/), [Lite Dev](LED-Controller/Lite-Dev/) and [Lite](LED-Controller/Lite/) are published, each with ready-made firmware images. Lite Dev V2.0 is partly verified in hardware and has known faults. All other revisions have the status design. Max: (coming soon) |
+| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro V3.0 additionally has LAN and PoE. Firmware: ESPHome | V1.1 is partly verified in hardware and has known faults. Newer revisions contain the corrections and have the status design. The newest revisions are V1.4 (line V1), V2.7 and the variant Pro V3.0. |
+| [LED-Controller](LED-Controller/) | Controllers for addressable LED strips. Nano, Mini, Lite and Max with a soldered ESP module are developed further. Lite Dev, Max Dev and Max Eco Dev with a plug-in ESP32 DevKit and the Max Eco are superseded (successors: Lite and Max). Firmware: WLED | [Nano](LED-Controller/Nano/), [Mini](LED-Controller/Mini/), [Lite](LED-Controller/Lite/) and [Max](LED-Controller/Max/) are published, as well as the superseded variants [Lite Dev](LED-Controller/Lite-Dev/), [Max Dev](LED-Controller/Max-Dev/), [Max Eco Dev](LED-Controller/Max-Eco-Dev/) and [Max Eco](LED-Controller/Max-Eco/), each with ready-made firmware images. Lite Dev V2.0 is partly verified in hardware and has known faults. All other revisions have the status design. |
+| [Thread Border Router](Thread-Border-Router/) | Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi (ESP32-S3 with ESP32-H2 as Thread radio) | Alpha, in development: V1.0 is a design; no firmware exists for it yet. |
 
 Further boards are in preparation.
 
@@ -46,6 +47,8 @@ Exceptions:
 
 Each `firmware` folder contains its own `LICENSE` file.
 
+The 3D views of the boards (`*_3d*.png`) are rendered with part models of the KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and with simple bodies drawn from the datasheets. The credit for the KiCad library is given voluntarily.
+
 Author: RamsetTV · Schematics and boards created with EasyEDA Pro
 
 ## Names and trademarks
@@ -67,8 +70,9 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 
 | Platine | Zweck | Stand |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/README.md#deutsch) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro V3.0 hat zusätzlich LAN und PoE. Firmware: ESPHome | V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und haben den Status Entwurf. Die neuesten Fassungen sind die V2.6 und die Variante Pro V3.0. |
-| [LED-Controller](LED-Controller/README.md#deutsch) | Controller für adressierbare LED-Streifen. Weiterentwickelt werden Nano, Mini, Lite und Max mit aufgelötetem ESP-Modul. Lite Dev und Max Dev mit gestecktem ESP32 DevKit sind abgelöst (Nachfolger: Lite und Max), Max Eco Dev wird eingestellt. Firmware: WLED | [Nano](LED-Controller/Nano/README.md#deutsch), [Mini](LED-Controller/Mini/README.md#deutsch), [Lite Dev](LED-Controller/Lite-Dev/README.md#deutsch) und [Lite](LED-Controller/Lite/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Lite Dev V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Max: (folgt) |
+| [IR-RF-Controller](IR-RF-Controller/README.md#deutsch) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro V3.0 hat zusätzlich LAN und PoE. Firmware: ESPHome | V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Neuere Fassungen enthalten die Korrekturen und haben den Status Entwurf. Die neuesten Fassungen sind die V1.4 (Linie V1), die V2.7 und die Variante Pro V3.0. |
+| [LED-Controller](LED-Controller/README.md#deutsch) | Controller für adressierbare LED-Streifen. Weiterentwickelt werden Nano, Mini, Lite und Max mit aufgelötetem ESP-Modul. Lite Dev, Max Dev und Max Eco Dev mit gestecktem ESP32 DevKit sowie die Max Eco sind abgelöst (Nachfolger: Lite und Max). Firmware: WLED | [Nano](LED-Controller/Nano/README.md#deutsch), [Mini](LED-Controller/Mini/README.md#deutsch), [Lite](LED-Controller/Lite/README.md#deutsch) und [Max](LED-Controller/Max/README.md#deutsch) sind veröffentlicht, außerdem die abgelösten Varianten [Lite Dev](LED-Controller/Lite-Dev/README.md#deutsch), [Max Dev](LED-Controller/Max-Dev/README.md#deutsch), [Max Eco Dev](LED-Controller/Max-Eco-Dev/README.md#deutsch) und [Max Eco](LED-Controller/Max-Eco/README.md#deutsch), jeweils mit fertigen Firmware-Images. Die Lite Dev V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. |
+| [Thread Border Router](Thread-Border-Router/README.md#deutsch) | Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN (ESP32-S3 mit ESP32-H2 als Thread-Funk) | Alpha, in Entwicklung: Die V1.0 ist ein Entwurf; für sie gibt es noch keine Firmware. |
 
 Weitere Platinen sind in Vorbereitung.
 
@@ -104,6 +108,8 @@ Ausnahmen:
 - Mein Logo, das RAMSET-Logo in den Schriftfeldern der Schaltpläne und meine Avatar-Grafik (einschließlich des Oktopus) fallen nicht unter die CC-Lizenz. Alle Rechte vorbehalten; sie dürfen nicht verwendet, verändert oder getrennt von den unveränderten Dokumenten, in denen sie vorkommen, weitergegeben werden.
 
 Jeder Ordner `firmware` enthält eine eigene Datei `LICENSE`.
+
+Die 3D-Ansichten der Platinen (`*_3d*.png`) sind mit Bauteilmodellen der KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und mit einfachen Körpern nach Datenblatt gerendert. Der Hinweis auf die KiCad-Bibliothek erfolgt freiwillig.
 
 Verfasser: RamsetTV · Schaltpläne und Platinen erstellt mit EasyEDA Pro
 
