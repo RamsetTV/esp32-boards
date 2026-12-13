@@ -1,10 +1,10 @@
 Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
-Modified by RamsetTV. Date of the modification: 2026-11-19. Comments and texts in English: 2026-12.
+Modified by RamsetTV. Date of the modification: 2026-11-19. Comments in English: 2026-12.
 Change: Usermod Temperature: DS18B20-compatible sensors with an invalid checksum of the serial number are accepted, new search every 15 seconds, diagnostic line on the information page.
 Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
 
 diff --git a/usermods/Temperature/Temperature.cpp b/usermods/Temperature/Temperature.cpp
-index 6dcaa70..60fe4cf 100644
+index 6dcaa70..ee302b0 100644
 --- a/usermods/Temperature/Temperature.cpp
 +++ b/usermods/Temperature/Temperature.cpp
 @@ -2,6 +2,10 @@
@@ -97,10 +97,10 @@ index 6dcaa70..60fe4cf 100644
  
 +  if (temperature <= -100.0f) {
 +    // LED-Controller V2: diagnostic line only in the case of an error (serial number, measurement data, checksums)
-+    JsonArray dg = user.createNestedArray(F("Temp diagnosis"));
++    JsonArray dg = user.createNestedArray(F("Temp-Diagnose"));
 +    char lcD[150];
 +    uint8_t romCrc = (OneWire::crc8(lcDiagRom, 7) == lcDiagRom[7]) ? 1 : 0;
-+    snprintf_P(lcD, sizeof(lcD), PSTR("pres=%u n=%u rom=%02X%02X%02X%02X%02X%02X%02X%02X romcrc=%u typ=%02X pad=%02X%02X%02X%02X%02X%02X%02X%02X%02X padcrc=%u runs=%u"),
++    snprintf_P(lcD, sizeof(lcD), PSTR("pres=%u n=%u rom=%02X%02X%02X%02X%02X%02X%02X%02X romcrc=%u typ=%02X pad=%02X%02X%02X%02X%02X%02X%02X%02X%02X padcrc=%u lauf=%u"),
 +               lcDiagPres, lcDiagN, lcDiagRom[0], lcDiagRom[1], lcDiagRom[2], lcDiagRom[3], lcDiagRom[4], lcDiagRom[5], lcDiagRom[6], lcDiagRom[7], romCrc, sensorFound,
 +               lcDiagPad[0], lcDiagPad[1], lcDiagPad[2], lcDiagPad[3], lcDiagPad[4], lcDiagPad[5], lcDiagPad[6], lcDiagPad[7], lcDiagPad[8], lcDiagPadCrc, lcDiagTries);
 +    dg.add(String(lcD));
