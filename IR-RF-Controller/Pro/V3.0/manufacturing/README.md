@@ -6,6 +6,8 @@ These manufacturing files are an export of revision Pro V3.0 as designed. **The 
 
 Manufacturing data updated on 2026-12-09: the track routing was cleaned up (track angles, pad entries, duplicate tracks and leftover track pieces removed). The circuit and the parts are unchanged, so the bill of materials is unchanged. The schematic PDFs are now in English.
 
+Manufacturing data updated on 2026-12-13: larger pads at the shield of the USB-C socket J1, at the RJ45 socket J12 (shield and pins 11 to 14) and at the fixing pins of the switch SW3, so that the annular ring is at least 0.254 mm. The printed outlines of some small passive parts were removed. The circuit, the parts and their positions are unchanged; the assembly drawing therefore still applies.
+
 ## Folders
 
 Both folders contain files with the same names: the Gerber archive `Gerber_IR-RF-Controller-Pro_V3.0.zip`, the bill of materials `BOM_IR-RF-Controller-Pro_V3.0.csv` and the placement file `CPL_IR-RF-Controller-Pro_V3.0.csv`.
@@ -35,6 +37,8 @@ The board has four copper layers. All parts are on the top side. The through-hol
 Diese Fertigungsdaten sind ein Export der Fassung Pro V3.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gilt die Seite der Fassung ([README.md](../README.md#deutsch)). Die Bestellung erfolgt auf eigene Verantwortung.
 
 Fertigungsdaten aktualisiert am 09.12.2026: Die Leiterbahnführung wurde bereinigt (Bahnwinkel, Pad-Anschlüsse, doppelte Bahnen und übrig gebliebene Bahnstücke entfernt). Der Schaltplan und die Bauteile sind unverändert, die Stückliste ist deshalb unverändert. Die Schaltplan-PDF sind jetzt in englischer Sprache.
+
+Fertigungsdaten aktualisiert am 13.12.2026: größere Pads an der Abschirmung der USB-C-Buchse J1, an der RJ45-Buchse J12 (Abschirmung und Pins 11 bis 14) und an den Haltestiften des Schalters SW3, sodass der Restring mindestens 0,254 mm beträgt. Die gedruckten Umrisse einiger kleiner passiver Bauteile sind entfernt. Die Schaltung, die Bauteile und ihre Lage sind unverändert; der Bestückungsplan gilt deshalb weiter.
 
 ## Ordner
 
