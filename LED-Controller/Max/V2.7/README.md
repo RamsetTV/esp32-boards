@@ -1,0 +1,144 @@
+# LED-Controller Max V2.7
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Max_V2.7_3d.png" alt="3D view of the LED-Controller Max V2.7" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7_3d_top.png" alt="Top side of the LED-Controller Max V2.7, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7_3d_bottom.png" alt="Bottom side of the LED-Controller Max V2.7, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+V2.7 is the first published revision of the [LED-Controller Max](../README.md). It replaces the Max Dev and the Max Eco Dev with their plug-in ESP32 DevKit and the Max Eco. Date of the revision: 2026-12-12.
+
+## Technical data
+
+| Item | Value |
+|---|---|
+| ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB quad PSRAM), soldered; onboard USB-C port J20 for the firmware |
+| PCB | 4 copper layers, 2 oz on all layers, 100 × 100 mm, all parts on the top side |
+| Power supply | 12 to 24 V at the XT60 connector J1, at the screw terminal J21 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A |
+| Outputs | eight outputs for LED strips at the screw terminals J12 to J19 (+, data, −), all at the supply voltage; outputs 1 to 4 and 5 to 8 form two groups, each with its own fuse (F1, F1b: 15 A) and its own current measurement; each output has a fuse F3 to F10 (7.5 A); the DC socket J2 has the fuse F11 (5 A) |
+| Level shifter | SN74HCT240 (U13) and a protection stage in each data output |
+| 5 V supply | LMR36520 (U10) for the control electronics |
+| 3.3 V supply | switching regulator LMR51610 (U21) |
+| Network | Wi-Fi; Ethernet with the W5500 (U23) at the RJ45 socket J22 |
+| Current measurement | two INA226 (U5 at 0x40, U9 at 0x41), one per group, each with a 1 mΩ measuring resistor (RS1, RS1b) |
+| Fan | connector J10 (4 pins, 12 V from its own converter LMR51606, U20, switchable through GPIO 46, PWM, tacho); jumper JP3 for a 4-pin or a 3-pin fan |
+| Sensors | temperature sensor DS18B20U (U17), infrared receiver TSOP4838 (U16), connectors for an INMP441 microphone module (J8, J9) and a motion sensor at the pin header J11 (which also carries I2C); input voltage on GPIO 3 |
+| Controls | slide switch SW1 (status LEDs), push buttons SW2 (BOOT, also the button for WLED) and SW3 (RESET); status LEDs and the LEDs of the RJ45 socket dimmable by the firmware |
+
+## Currents
+
+- Each group of four outputs: at most 10 A continuous (group fuse F1 or F1b: 15 A). Each output: fuse 7.5 A.
+- In total at most 20 A continuous in a closed enclosure at a room temperature of 40 °C (22 A at 25 °C). The limit is the derating of the group fuses.
+- DC socket J2: 5 A (fuse F11).
+- The current values apply to 2 oz copper on all layers. They are calculated and have not been measured.
+
+## GPIO assignment
+
+The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment). GPIO 35 drives LED output 8. For this reason the module must have quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
+
+## Circuit
+
+The schematic as PDF: (coming soon). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection stage and the entry into the download mode.
+- At the USB-C socket J20 the solder mask bridges between the pads are 0.125 mm wide. For 2 oz copper, JLCPCB states a minimum of 0.20 mm.
+- The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
+- Enclosure for this revision: (coming soon).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| `schematic/` | Schematic as PDF: (coming soon) |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+| `enclosure/` | 3D-printed enclosure for this revision: (coming soon) |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Max V2.7
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Max_V2.7_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7_3d_top.png" alt="Oberseite des LED-Controllers Max V2.7, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7_3d_bottom.png" alt="Unterseite des LED-Controllers Max V2.7, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Max](../README.md#deutsch). Sie ersetzt die Max Dev und die Max Eco Dev mit gestecktem ESP32 DevKit sowie die Max Eco. Datum der Fassung: 12.12.2026.
+
+## Technische Daten
+
+| Punkt | Wert |
+|---|---|
+| ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB Quad-PSRAM), aufgelötet; Onboard-USB-C-Anschluss J20 für die Firmware |
+| Platine | 4 Kupferlagen, 2 oz auf allen Lagen, 100 × 100 mm, alle Bauteile auf der Oberseite |
+| Versorgung | 12 bis 24 V am XT60-Anschluss J1, an der Schraubklemme J21 oder an der DC-Buchse J2; Verpolschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A |
+| Ausgänge | acht Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J19 (+, Daten, −), alle mit der Versorgungsspannung; die Ausgänge 1 bis 4 und 5 bis 8 bilden zwei Gruppen mit je eigener Sicherung (F1, F1b: 15 A) und eigener Strommessung; jeder Ausgang hat eine Sicherung F3 bis F10 (7,5 A); die DC-Buchse J2 hat die Sicherung F11 (5 A) |
+| Pegelwandler | SN74HCT240 (U13) und eine Schutzstufe in jedem Datenausgang |
+| 5-V-Versorgung | LMR36520 (U10) für die Steuerelektronik |
+| 3,3-V-Versorgung | Schaltregler LMR51610 (U21) |
+| Netzwerk | WLAN; Ethernet mit dem W5500 (U23) an der RJ45-Buchse J22 |
+| Strommessung | zwei INA226 (U5 an 0x40, U9 an 0x41), einer je Gruppe, jeder mit einem 1-mΩ-Messwiderstand (RS1, RS1b) |
+| Lüfter | Anschluss J10 (4 Pins, 12 V aus einem eigenen Wandler LMR51606, U20, über GPIO 46 abschaltbar, PWM, Tacho); Jumper JP3 für einen Lüfter mit 4 oder 3 Anschlüssen |
+| Sensoren | Temperatursensor DS18B20U (U17), Infrarot-Empfänger TSOP4838 (U16), Anschlüsse für ein Mikrofonmodul INMP441 (J8, J9) und einen Bewegungsmelder an der Stiftleiste J11 (die auch I2C führt); Eingangsspannung an GPIO 3 |
+| Bedienung | Schiebeschalter SW1 (Status-LEDs), Taster SW2 (BOOT, zugleich Taster für WLED) und SW3 (RESET); Status-LEDs und die LEDs der RJ45-Buchse von der Firmware dimmbar |
+
+## Ströme
+
+- Jede Gruppe aus vier Ausgängen: höchstens 10 A Dauerstrom (Gruppensicherung F1 bzw. F1b: 15 A). Jeder Ausgang: Sicherung 7,5 A.
+- Insgesamt höchstens 20 A Dauerstrom in einem geschlossenen Gehäuse bei 40 °C Raumtemperatur (22 A bei 25 °C). Die Grenze ist die Minderung der Belastbarkeit der Gruppensicherungen.
+- DC-Buchse J2: 5 A (Sicherung F11).
+- Die Stromwerte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
+
+## GPIO-Belegung
+
+Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch). GPIO 35 steuert den LED-Ausgang 8. Das Modul muss deshalb Quad-PSRAM haben (N8R2); ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
+
+## Schaltung
+
+Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
+- An der USB-C-Buchse J20 sind die Lötstopplack-Stege zwischen den Pads 0,125 mm breit. Für 2 oz Kupfer nennt JLCPCB mindestens 0,20 mm.
+- Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
+- Gehäuse für diese Fassung: (folgt).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+| `enclosure/` | 3D-gedrucktes Gehäuse für diese Fassung: (folgt) |
+
+</details>
