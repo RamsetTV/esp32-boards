@@ -74,7 +74,7 @@ The enclosure is designed for wall mounting with the output terminals J12 to J15
 
 ## OpenSCAD source files
 
-`max_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `max_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, shafts and support ribs; it is the same file as in the enclosure of the Lite V2.8. `max_bauteile.scad` contains a simplified body model of all components of the board. It is created from the layout data and is used only for the previews and the collision checks. The comments and the values of the variables are in English; only the names of the modules inside the files are German.
+`max_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `max_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, shafts and support ribs. `max_bauteile.scad` contains a simplified body model of all components of the board. It is created from the layout data and is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English.
 
 The variable `part` at the top of `max_gehaeuse.scad` selects the part: `"base"` (base), `"lid_flat"` (flat lid), `"lid_fan"` (lid for a fan). The default `"all"` shows an overview of the parts and is not intended for printing.
 
@@ -180,7 +180,7 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen J12 bis J15 nach u
 
 ## OpenSCAD-Quelldateien
 
-`max_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `max_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Schächte und Stützrippen; sie ist dieselbe Datei wie im Gehäuse der Lite V2.8. `max_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare und die Werte der Variablen sind englisch; nur die Namen der Module in den Dateien sind deutsch.
+`max_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `max_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Schächte und Stützrippen. `max_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch.
 
 Die Variable `part` am Anfang von `max_gehaeuse.scad` legt das Teil fest: `"base"`, `"lid_flat"`, `"lid_fan"`. Die Vorgabe `"all"` zeigt eine Übersicht der Teile und ist nicht für den Druck gedacht.
 

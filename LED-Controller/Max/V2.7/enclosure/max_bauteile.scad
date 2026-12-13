@@ -4,13 +4,13 @@
 // Board coordinates in mm, origin bottom left. All components are on the top side.
 // SMD parts: bounding box of the part body + 0.1 mm per side, height = body height + 0.15 mm or the maximum height of the
 //   package, whichever is larger. Through-hole parts: bounding box of the part body; connectors, plugs and modules in addition
-//   as envelope bodies from the datasheet dimensions (module bauteile_huellen). Pin ends with solder: the exposed pad
+//   as envelope bodies from the datasheet dimensions (module components_envelopes). Pin ends with solder: the exposed pad
 //   (solder mask opening on the bottom side) of each component hole, 2.5 mm below the board.
 // Requires gehaeuse_lib.scad (z_pcb_top, z_pcb_bot) to be included before this file.
 
 module q_(x0, x1, y0, y1, z0, z1) { translate([x0, y0, z_pcb_top + z0]) cube([x1 - x0, y1 - y0, z1 - z0]); }
 
-module bauteile_smd() {
+module components_smd() {
   q_(23.885, 24.883, 48.059, 49.859, 0, 0.95);   // C1 C0603 (model 0.80)
   q_(17.281, 18.279, 48.059, 49.859, 0, 0.95);   // C2 C0603 (model 0.80)
   q_(26.679, 27.677, 42.661, 44.461, 0, 0.95);   // C3 C0603 (model 0.80)
@@ -293,7 +293,7 @@ module bauteile_smd() {
   q_(52.706, 56.106, 83.994, 86.695, 0, 1.00);   // Y1 CRYSTAL-SMD_4P-L3.2-W2.5-BL (model 0.64)
 }
 
-module bauteile_tht() {
+module components_tht() {
   q_(26.001, 40.801, 51.543, 56.343, 0, 8.60);   // F1 FUSE-TH_XF-506P (body model)
   q_(2.760, 17.560, 13.088, 17.888, 0, 8.60);   // F3 FUSE-TH_XF-506P (body model)
   q_(19.270, 34.070, 13.190, 17.990, 0, 8.60);   // F4 FUSE-TH_XF-506P (body model)
@@ -329,7 +329,7 @@ module bauteile_tht() {
   q_(38.206, 44.206, 95.651, 101.251, 0, 10.34);   // U16 SENSOR-TH_TSOP4X (body model)
 }
 
-module bauteile_huellen() {
+module components_envelopes() {
   q_(27.901, 38.901, 52.343, 56.243, 8.60, 21.00);   // F1 mini blade fuse in the holder (16.3 mm long, seated 4.0 mm deep in the worst case -> top 21.0 mm)
   q_(84.588, 88.488, 59.295, 70.295, 8.60, 21.00);   // F10 mini blade fuse in the holder (16.3 mm long, seated 4.0 mm deep in the worst case -> top 21.0 mm)
   q_(14.820, 25.820, 22.688, 26.588, 8.60, 21.00);   // F11 mini blade fuse in the holder (16.3 mm long, seated 4.0 mm deep in the worst case -> top 21.0 mm)
@@ -356,7 +356,7 @@ module bauteile_huellen() {
 }
 
 // indicator LEDs separately (light pipes stand on them)
-module bauteile_led() {
+module components_led() {
   q_(11.726, 13.928, 66.204, 67.654, 0, 1.30);   // LED1 LED0805-RD (model 1.10)
   q_(13.758, 15.960, 28.866, 30.316, 0, 1.30);   // LED2 LED0805-RD (model 1.10)
   q_(36.872, 39.074, 24.294, 25.744, 0, 1.30);   // LED4 LED0805-R-RD (model 1.10)
@@ -371,7 +371,7 @@ module bauteile_led() {
 }
 
 // ends of the through-hole pins below the board (solder joint + cut lead)
-module pinenden() {
+module pin_ends() {
   translate([35.553, 92.073, z_pcb_bot - 2.5]) cube([1.289, 2.389, 2.5]);   // pin d 0.60 at 36.197 / 93.267
   translate([26.913, 92.073, z_pcb_bot - 2.5]) cube([1.289, 2.389, 2.5]);   // pin d 0.60 at 27.557 / 93.267
   translate([26.913, 96.503, z_pcb_bot - 2.5]) cube([1.289, 1.888, 2.5]);   // pin d 0.60 at 27.557 / 97.447
@@ -462,5 +462,5 @@ module pinenden() {
   translate([11.751, 55.518, z_pcb_bot - 2.5]) cube([3.900, 3.900, 2.5]);   // pin d 2.90 at 13.701 / 57.468
 }
 
-module bauteile_ohne_led() { bauteile_smd(); bauteile_tht(); bauteile_huellen(); }
-module bauteile() { bauteile_ohne_led(); bauteile_led(); }
+module components_no_led() { components_smd(); components_tht(); components_envelopes(); }
+module components() { components_no_led(); components_led(); }

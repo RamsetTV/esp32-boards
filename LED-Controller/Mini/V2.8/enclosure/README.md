@@ -81,7 +81,7 @@ The enclosure is designed for wall mounting with the connectors pointing downwar
 
 ## OpenSCAD source files
 
-`mini_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `mini_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `mini_bauteile.scad` contains a simplified body model of all components of the V2.8 board. It is created from the layout data and is used only for the previews and the collision checks. The comments and the values of the variables are in English; only the names of the modules inside the files are German. The source file also contains the settings for the earlier board revisions of the Mini (V2.1 to V2.6). With `board = "V2.6"` it generates the same geometry as the print files for V2.6.
+`mini_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `mini_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `mini_bauteile.scad` contains a simplified body model of all components of the V2.8 board. It is created from the layout data and is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English. The source file also contains the settings for the earlier board revisions of the Mini (V2.1 to V2.6). With `board = "V2.6"` it generates the same geometry as the print files for V2.6.
 
 Two variables at the top of `mini_gehaeuse.scad` select what is generated:
 
@@ -202,7 +202,7 @@ Das Gehäuse ist für die Wandmontage mit den Anschlüssen nach unten ausgelegt.
 
 ## OpenSCAD-Quelldateien
 
-`mini_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `mini_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `mini_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare und die Werte der Variablen sind englisch; nur die Namen der Module in den Dateien sind deutsch. Die Quelldatei enthält auch die Einstellungen für die früheren Fassungen der Mini (V2.1 bis V2.6). Mit `board = "V2.6"` entsteht dieselbe Geometrie wie die der Druckdateien für V2.6.
+`mini_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `mini_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `mini_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Quelldatei enthält auch die Einstellungen für die früheren Fassungen der Mini (V2.1 bis V2.6). Mit `board = "V2.6"` entsteht dieselbe Geometrie wie die der Druckdateien für V2.6.
 
 Zwei Variablen am Anfang von `mini_gehaeuse.scad` legen fest, was erzeugt wird:
 
