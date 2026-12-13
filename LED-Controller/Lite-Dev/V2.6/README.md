@@ -1,0 +1,94 @@
+# LED-Controller Lite Dev V2.6
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is superseded by the [Lite](../../Lite/README.md).
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.6_3d.png" alt="3D view of the LED-Controller Lite Dev V2.6" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_3d_top.png" alt="Top side of the LED-Controller Lite Dev V2.6, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_3d_bottom.png" alt="Bottom side of the LED-Controller Lite Dev V2.6, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+V2.6 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-12-12.
+
+## Changes from V2.5
+
+- Larger copper-free zone below the antenna of the ESP32 module. With a DevKitC with the narrow module (socket rows 22.86 mm apart) and with the wide module (rows 25.4 mm apart) no copper lies below the antenna. With a wide module, the socket strip of the 22.86 mm row next to the antenna is best left unpopulated: its pads lie 0.36 mm next to the antenna.
+- The push button SW2 (Omron B3F-3152) has a new footprint. Its pins 3 and 4 are connected to GND.
+- Larger pads at the plated holes and slots of the DC socket J2, so that the annular ring is at least 0.254 mm.
+- The text printed on the board is in English.
+- The capacitor C9 is moved by 0.38 mm. The circuit is the same as in V2.5.
+
+## Input voltage on GPIO 36
+
+The board has a voltage divider for the input voltage on GPIO 36 (R8 100 kΩ, R9 10 kΩ). The firmware does not evaluate it, as on V2.0 to V2.5. The INA226 measures the input voltage.
+
+## Circuit
+
+The schematic as PDF: (coming soon). The circuit is the same as in [V2.5](../V2.5/README.md). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| `schematic/` | Schematic as PDF: (coming soon) |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite Dev V2.6
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist durch die [Lite](../../Lite/README.md#deutsch) abgelöst.
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_3d_top.png" alt="Oberseite des LED-Controllers Lite Dev V2.6, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_3d_bottom.png" alt="Unterseite des LED-Controllers Lite Dev V2.6, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+Die V2.6 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Datum der Fassung: 12.12.2026.
+
+## Änderungen gegenüber der V2.5
+
+- Größere kupferfreie Zone unter der Antenne des ESP32-Moduls. Mit einem DevKitC mit dem schmalen Modul (Buchsenreihen 22,86 mm auseinander) und mit dem breiten Modul (Reihen 25,4 mm auseinander) liegt kein Kupfer unter der Antenne. Bei einem breiten Modul bleibt die Buchsenleiste der 22,86-mm-Reihe neben der Antenne am besten unbestückt: Ihre Pads liegen 0,36 mm neben der Antenne.
+- Der Taster SW2 (Omron B3F-3152) hat einen neuen Footprint. Seine Pins 3 und 4 sind mit GND verbunden.
+- Größere Pads an den durchkontaktierten Bohrungen und Schlitzen von der DC-Buchse J2, sodass der Restring mindestens 0,254 mm beträgt.
+- Der Aufdruck auf der Platine ist englisch.
+- Der Kondensator C9 ist um 0,38 mm versetzt. Die Schaltung ist dieselbe wie bei der V2.5.
+
+## Eingangsspannung an GPIO 36
+
+Die Platine hat an GPIO 36 einen Spannungsteiler für die Eingangsspannung (R8 100 kΩ, R9 10 kΩ). Die Firmware wertet ihn nicht aus, wie bei V2.0 bis V2.5. Der INA226 misst die Eingangsspannung.
+
+## Schaltung
+
+Der Schaltplan als PDF: (folgt). Die Schaltung ist dieselbe wie bei der [V2.5](../V2.5/README.md#deutsch). Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
