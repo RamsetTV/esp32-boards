@@ -24,7 +24,7 @@ V1.4 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 - The text printed on the board is in English.
 - Larger copper-free zone below the antenna of the ESP32 module. With a DevKitC with the narrow module (socket rows 22.86 mm apart) and with the wide module (rows 25.4 mm apart) no copper lies below the antenna. With a wide module, the socket strip of the 22.86 mm row next to the antenna is best left unpopulated.
 - Smaller solder mask openings at the signal pads of the USB-C socket J1, so that the solder mask bridges between the pads are wider.
-- Larger pads at the plated holes of the 3.5 mm socket J7, so that the annular ring is at least 0.254 mm.
+- Larger pads at the plated holes of the 3.5 mm socket J7, so that the annular ring is at least 0.254 mm. The pads at the shield of the USB-C socket J1 are unchanged (annular ring 0.1998 mm): larger pads would make the solder mask bridges to the neighbouring GND pads of J1 narrower than 0.10 mm.
 - The circuit, the parts and their positions are the same as in V1.3. All designators are printed on the board.
 
 The known faults of V1.1 to V1.3 that are corrected in later revisions also apply to V1.4: the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues-of-v11).
@@ -73,7 +73,7 @@ Die V1.4 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) m
 - Der Aufdruck auf der Platine ist englisch.
 - Größere kupferfreie Zone unter der Antenne des ESP32-Moduls. Mit einem DevKitC mit dem schmalen Modul (Buchsenreihen 22,86 mm auseinander) und mit dem breiten Modul (Reihen 25,4 mm auseinander) liegt kein Kupfer unter der Antenne. Bei einem breiten Modul bleibt die Buchsenleiste der 22,86-mm-Reihe neben der Antenne am besten unbestückt.
 - Kleinere Lötstopplack-Öffnungen an den Signalpads der USB-C-Buchse J1, damit die Stege zwischen den Pads breiter sind.
-- Größere Pads an den durchkontaktierten Bohrungen der 3,5-mm-Buchse J7, sodass der Restring mindestens 0,254 mm beträgt.
+- Größere Pads an den durchkontaktierten Bohrungen der 3,5-mm-Buchse J7, sodass der Restring mindestens 0,254 mm beträgt. Die Pads an der Abschirmung der USB-C-Buchse J1 sind unverändert (Restring 0,1998 mm): Größere Pads würden die Lötstopplack-Stege zu den benachbarten GND-Pads von J1 schmaler als 0,10 mm machen.
 - Die Schaltung, die Bauteile und ihre Lage sind dieselben wie bei der V1.3. Alle Bezeichner sind auf der Platine gedruckt.
 
 Die bekannten Fehler der V1.1 bis V1.3, die in späteren Fassungen behoben sind, gelten auch für die V1.4: der DMX-Baustein ISO3082, der Schalter U2 (LM66100), die Power-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../../README.md#deutsch).
