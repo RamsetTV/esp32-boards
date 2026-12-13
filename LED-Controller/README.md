@@ -28,7 +28,7 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | Additional outputs with 5 V | ❌ | ❌ | ❌ | ❌ |
 | Supply voltage | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
 | LED strip voltage | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Maximum total current at the input | 5 A | 12 A | 12 A | 20 A (2 groups of 10 A) |
+| Maximum total current at the input (design values, not measured) | 5 A | 12 A | 12 A | 20 A (2 groups of 10 A) |
 | Separate 5 V supply for LED strips | ❌ | ❌ | ❌ | ❌ |
 | Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 | Voltage and current measurement | ❌ | ✅ | ✅ | ✅ 2 groups |
@@ -42,7 +42,7 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | Ethernet | ❌ | ❌ | ❌ | ✅ W5500 |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | USB-C port (firmware only, no supply) | onboard | onboard | onboard | onboard |
-| Copper weight for the order | not specified | 2 oz on all layers | 2 oz on all layers | 2 oz on all layers |
+| Copper weight for the order | 1 oz (35 µm) on the outer layers, 2 layers | 2 oz on all layers | 2 oz on all layers | 2 oz on all layers |
 | Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 100 × 100 |
 
 LED strips with 5 V can be used on the Mini V2.8, the Lite and the Max only with an external 5 V power supply for the strips. The data line and GND come from the board; the plus terminal of the output carries 12 to 24 V and stays unconnected.
@@ -65,8 +65,8 @@ LED strips with 5 V can be used on the Mini V2.8, the Lite and the Max only with
 | Additional outputs with 5 V | ❌ | ✅ 4 | ✅ 4 | ✅ 4 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | LED strip voltage | 12–24 V | 12–24 V and 5 V | 12–24 V and 5 V | 12–24 V and 5 V |
-| Maximum total current at the input | 12 A | 12 A | 12 A | 12 A |
-| Separate 5 V supply for LED strips | ❌ | ✅ 4 A | ✅ 4 A, or 12 A with an external 5 V supply | ✅ 4 A |
+| Maximum total current at the input (design values, not measured) | 12 A | 12 A | 12 A | 12 A |
+| Separate 5 V supply for LED strips (current: design values, not measured) | ❌ | ✅ 4 A | ✅ 4 A, or 12 A with an external 5 V supply | ✅ 4 A |
 | Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 | Voltage and current measurement | ✅ | ✅ on input and 5 V | ✅ on input and 5 V | ✅ on input and 5 V |
 | Temperature sensor | ✅ | ✅ | ✅ | ✅ |
@@ -81,7 +81,7 @@ LED strips with 5 V can be used on the Mini V2.8, the Lite and the Max only with
 
 ## Notes on the tables
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The current values of the Mini V2.8, the Lite V2.8 and the Max V2.7 apply to the copper weight in the row "Copper weight for the order".
+- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6, the Mini V2.8, the Lite V2.8 and the Max V2.7 apply to the copper weight in the row "Copper weight for the order".
 - The preview pictures are 3D views of these revisions, rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
 - Mini V2.8, Lite V2.8 and Max V2.7 have a protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips. This has not been tested.
 
@@ -124,7 +124,7 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ❌ |
 | Versorgungsspannung | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
 | Spannung der LED-Streifen | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Höchster Gesamtstrom am Eingang | 5 A | 12 A | 12 A | 20 A (2 Gruppen zu 10 A) |
+| Höchster Gesamtstrom am Eingang (Auslegungswerte, nicht gemessen) | 5 A | 12 A | 12 A | 20 A (2 Gruppen zu 10 A) |
 | Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ | ❌ |
 | Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 | Spannungs- und Strommessung | ❌ | ✅ | ✅ | ✅ 2 Gruppen |
@@ -138,7 +138,7 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | Ethernet | ❌ | ❌ | ❌ | ✅ W5500 |
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard | onboard |
-| Kupferstärke für die Bestellung | nicht festgelegt | 2 oz auf allen Lagen | 2 oz auf allen Lagen | 2 oz auf allen Lagen |
+| Kupferstärke für die Bestellung | 1 oz (35 µm) auf den Außenlagen, 2 Lagen | 2 oz auf allen Lagen | 2 oz auf allen Lagen | 2 oz auf allen Lagen |
 | Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 100 × 100 |
 
 LED-Streifen mit 5 V lassen sich an der Mini V2.8, der Lite und der Max nur mit einem externen 5-V-Netzteil für die Streifen betreiben. Datenleitung und GND kommen von der Platine; die Plusklemme des Ausgangs führt 12 bis 24 V und bleibt unbeschaltet.
@@ -161,8 +161,8 @@ LED-Streifen mit 5 V lassen sich an der Mini V2.8, der Lite und der Max nur mit 
 | Zusätzliche Ausgänge mit 5 V | ❌ | ✅ 4 | ✅ 4 | ✅ 4 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | Spannung der LED-Streifen | 12–24 V | 12–24 V und 5 V | 12–24 V und 5 V | 12–24 V und 5 V |
-| Höchster Gesamtstrom am Eingang | 12 A | 12 A | 12 A | 12 A |
-| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ✅ 4 A | ✅ 4 A, oder 12 A mit einer externen 5-V-Versorgung | ✅ 4 A |
+| Höchster Gesamtstrom am Eingang (Auslegungswerte, nicht gemessen) | 12 A | 12 A | 12 A | 12 A |
+| Eigene 5-V-Versorgung für LED-Streifen (Strom: Auslegungswerte, nicht gemessen) | ❌ | ✅ 4 A | ✅ 4 A, oder 12 A mit einer externen 5-V-Versorgung | ✅ 4 A |
 | Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 | Spannungs- und Strommessung | ✅ | ✅ am Eingang und an 5 V | ✅ am Eingang und an 5 V | ✅ am Eingang und an 5 V |
 | Temperatursensor | ✅ | ✅ | ✅ | ✅ |
@@ -177,7 +177,7 @@ LED-Streifen mit 5 V lassen sich an der Mini V2.8, der Lite und der Max nur mit 
 
 ## Hinweise zu den Tabellen
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte der Mini V2.8, der Lite V2.8 und der Max V2.7 gelten für die Kupferstärke in der Zeile „Kupferstärke für die Bestellung“.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte der Nano V2.6, der Mini V2.8, der Lite V2.8 und der Max V2.7 gelten für die Kupferstärke in der Zeile „Kupferstärke für die Bestellung“.
 - Die Vorschaubilder sind 3D-Ansichten dieser Fassungen, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
 - Mini V2.8, Lite V2.8 und Max V2.7 haben in jedem Datenausgang eine Schutzstufe; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus. Das ist nicht getestet.
 
