@@ -4,9 +4,9 @@
 
 The LED-Controller Nano controls one addressable LED strip with a supply voltage of 5 to 24 V. The firmware is WLED. The ESP32-C3 module (ESP32-C3-MINI-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The Nano is the smallest LED controller. It has no measurement of voltage, current or temperature and no status LEDs.
 
-<img src="../images/LED-Controller-Nano_V2.5_top.png" alt="Top side of the bare board LED-Controller Nano V2.5, rendered from the Gerber files" width="480">
+<img src="../images/LED-Controller-Nano_V2.6_3d.png" alt="3D view of the LED-Controller Nano V2.6" width="480">
 
-*Top side of the bare board, revision V2.5 (design), rendered from the Gerber files. No parts are shown.*
+*Revision V2.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 **Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
 
@@ -47,8 +47,9 @@ A comparison with the other LED controllers (Mini, Lite Dev, Lite, Max Eco Dev a
 | [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | text printed on the board changed to the scheme of the Lite Dev: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
 | [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
 | [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
+| [V2.6](V2.6/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure; schematic (coming soon) | text printed on the board in English; designators of resistors, capacitors, diodes, transistors and inductors no longer printed; larger pads at the DC socket J1 and at the shield of the USB-C socket J3 |
 
-V2.5 is the current revision.
+V2.6 is the current revision. It differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
 
 ## Known issues
 
@@ -107,9 +108,9 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Versorgungsspannung von 5 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-C3 (ESP32-C3-MINI-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Der Nano ist der kleinste LED-Controller. Er hat keine Messung von Spannung, Strom oder Temperatur und keine Status-LEDs.
 
-<img src="../images/LED-Controller-Nano_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.5, aus den Gerber-Daten gerendert" width="480">
+<img src="../images/LED-Controller-Nano_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6" width="480">
 
-*Oberseite der unbestückten Platine, Fassung V2.5 (Entwurf), aus den Gerber-Daten gerendert. Es sind keine Bauteile dargestellt.*
+*Fassung V2.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 
@@ -150,8 +151,9 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite Dev, Lite, Max Eco Dev
 | [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Beschriftung auf der Platine an das Schema der Lite Dev angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
 | [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse; Schaltplan (folgt) | Aufdruck auf der Platine englisch; Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen nicht mehr gedruckt; größere Pads an der DC-Buchse J1 und an der Abschirmung der USB-C-Buchse J3 |
 
-V2.5 ist die aktuelle Fassung.
+V2.6 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
 
 ## Bekannte Punkte
 
