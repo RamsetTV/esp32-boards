@@ -16,6 +16,7 @@ Each revision of the [LED-Controller Lite Dev](../README.md) has its own folder 
 | V2.3 | [`V2.3/enclosure/`](../V2.3/enclosure/README.md) | design | XT60 connector and DC socket moved outward; the files carry the name `platine_V2.4`. |
 | V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md) | design | XT60 connector and DC socket moved outward, openings only as large as the connectors. |
 | V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md) | design | Microphone connectors moved; new lids; the base has the same content as for V2.4. |
+| V2.6 | [`V2.6/enclosure/`](../V2.6/enclosure/README.md) | design | Same geometry as for V2.5; English file names and English values of the variable `part`. |
 
 ## Licence
 
@@ -44,6 +45,7 @@ Jede Fassung des [LED-Controller Lite Dev](../README.md#deutsch) hat einen eigen
 | V2.3 | [`V2.3/enclosure/`](../V2.3/enclosure/README.md#deutsch) | Entwurf | XT60-Anschluss und DC-Buchse nach außen versetzt; die Dateien tragen den Namen `platine_V2.4`. |
 | V2.4 | [`V2.4/enclosure/`](../V2.4/enclosure/README.md#deutsch) | Entwurf | XT60-Anschluss und DC-Buchse nach außen versetzt, Öffnungen nur so groß wie die Anschlüsse. |
 | V2.5 | [`V2.5/enclosure/`](../V2.5/enclosure/README.md#deutsch) | Entwurf | Mikrofonanschlüsse versetzt; neue Deckel; der Boden hat denselben Inhalt wie für V2.4. |
+| V2.6 | [`V2.6/enclosure/`](../V2.6/enclosure/README.md#deutsch) | Entwurf | Dieselbe Geometrie wie für V2.5; englische Dateinamen und englische Werte der Variablen `part`. |
 
 ## Lizenz
 
