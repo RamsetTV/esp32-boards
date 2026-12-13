@@ -16,7 +16,7 @@ The Max replaces the [Max Dev](../Max-Dev/README.md) and the [Max Eco Dev](../Ma
 
 | Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V2.7](V2.7/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure; schematic and assembly drawing (coming soon) |
+| [V2.7](V2.7/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) |
 
 V2.7 is the first published revision. The number continues the numbering of the Max Dev.
 
@@ -47,7 +47,7 @@ Die Max ersetzt die [Max Dev](../Max-Dev/README.md#deutsch) und die [Max Eco Dev
 
 | Fassung | Datum | Status | Hier vorhanden |
 |---|---|---|---|
-| [V2.7](V2.7/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse; Schaltplan und Bestückungsplan (folgt) |
+| [V2.7](V2.7/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) |
 
 Die V2.7 ist die erste veröffentlichte Fassung. Die Nummer setzt die Zählung der Max Dev fort.
 

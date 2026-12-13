@@ -47,7 +47,7 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
 | [V2.7](V2.7/README.md) | 2026-12-08 | design | schematic, manufacturing data, assembly drawing, firmware settings and firmware image, enclosure | first published revision of the Lite |
-| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure; schematic and assembly drawing (coming soon) | protection stage in each data output with the inverting level shifter SN74AHCT540; transistor Q11 for 60 V; footprint of the push buttons SW2 and SW3 with the pins 3 and 4 at GND; larger pads at J1, J2, J3, J10 and JP3; copper weight 2 oz on all layers; name "Lite" printed on the board |
+| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | protection stage in each data output with the inverting level shifter SN74AHCT540; transistor Q11 for 60 V; footprint of the push buttons SW2 and SW3 with the pins 3 and 4 at GND; larger pads at J1, J2, J3, J10 and JP3; copper weight 2 oz on all layers; name "Lite" printed on the board |
 
 ## Notes on the files
 
@@ -112,7 +112,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
 | [V2.7](V2.7/README.md#deutsch) | 08.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Bestückungsplan, Firmware-Einstellungen und Firmware-Image, Gehäuse | erste veröffentlichte Fassung der Lite |
-| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse; Schaltplan und Bestückungsplan (folgt) | Schutzstufe in jedem Datenausgang mit dem invertierenden Pegelwandler SN74AHCT540; Transistor Q11 für 60 V; Footprint der Taster SW2 und SW3 mit den Pins 3 und 4 an GND; größere Pads an J1, J2, J3, J10 und JP3; Kupferstärke 2 oz auf allen Lagen; Name „Lite“ auf der Platine gedruckt |
+| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Schutzstufe in jedem Datenausgang mit dem invertierenden Pegelwandler SN74AHCT540; Transistor Q11 für 60 V; Footprint der Taster SW2 und SW3 mit den Pins 3 und 4 an GND; größere Pads an J1, J2, J3, J10 und JP3; Kupferstärke 2 oz auf allen Lagen; Name „Lite“ auf der Platine gedruckt |
 
 ## Hinweise zu den Dateien
 

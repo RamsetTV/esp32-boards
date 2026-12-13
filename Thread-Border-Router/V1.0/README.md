@@ -34,13 +34,13 @@ V1.0 is the first revision of the [Thread Border Router](../README.md). Date of 
 - The minimum load of the PoE module is estimated, not measured.
 - The ESP32-H2 variant with a PCB antenna fits the same footprint according to the datasheet; this has not been checked on this board.
 - Enclosure: none.
-- Schematic as PDF and assembly drawing: (coming soon).
+- Assembly drawing: (coming soon).
 
 ## Files
 
 | Folder | Content |
 |---|---|
-| `schematic/` | Schematic as PDF: (coming soon) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`Thread-Border-Router_V1.0_schematic_sheets_A4.pdf`](schematic/Thread-Border-Router_V1.0_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`Thread-Border-Router_V1.0_schematic_overview_A3.pdf`](schematic/Thread-Border-Router_V1.0_schematic_overview_A3.pdf)). The PDFs are in English. |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 
 ---
@@ -84,13 +84,13 @@ Die V1.0 ist die erste Fassung des [Thread Border Routers](../README.md#deutsch)
 - Die Mindestlast des PoE-Moduls ist geschätzt, nicht gemessen.
 - Die Variante des ESP32-H2 mit Leiterplattenantenne passt laut Datenblatt auf denselben Footprint; das ist an dieser Platine nicht geprüft.
 - Gehäuse: keines.
-- Schaltplan als PDF und Bestückungsplan: (folgt).
+- Bestückungsplan: (folgt).
 
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`Thread-Border-Router_V1.0_schematic_sheets_A4.pdf`](schematic/Thread-Border-Router_V1.0_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`Thread-Border-Router_V1.0_schematic_overview_A3.pdf`](schematic/Thread-Border-Router_V1.0_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 
 </details>

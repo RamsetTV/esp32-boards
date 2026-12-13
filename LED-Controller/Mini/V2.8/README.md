@@ -40,7 +40,7 @@ V2.8 is a revision of the [LED-Controller Mini](../README.md) with a soldered ES
 
 ## Circuit
 
-The schematic as PDF: (coming soon). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
 
 ## Open points
 
@@ -54,7 +54,7 @@ The schematic as PDF: (coming soon). The netlist of the schematic was compared w
 
 | Folder | Content |
 |---|---|
-| `schematic/` | Schematic as PDF: (coming soon) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Mini_V2.8_schematic_sheets_A4.pdf`](schematic/LED-Controller-Mini_V2.8_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Mini_V2.8_schematic_overview_A3.pdf`](schematic/LED-Controller-Mini_V2.8_schematic_overview_A3.pdf)). The PDFs are in English. |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
@@ -106,7 +106,7 @@ Die V2.8 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit a
 
 ## Schaltung
 
-Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
 
 ## Offene Punkte
 
@@ -120,7 +120,7 @@ Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA 
 
 | Ordner | Inhalt |
 |---|---|
-| `schematic/` | Schaltplan als PDF: (folgt) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Mini_V2.8_schematic_sheets_A4.pdf`](schematic/LED-Controller-Mini_V2.8_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Mini_V2.8_schematic_overview_A3.pdf`](schematic/LED-Controller-Mini_V2.8_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
