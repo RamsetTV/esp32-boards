@@ -17,7 +17,7 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | [Nano](Nano/) | 1 output, 5 to 24 V, soldered ESP32-C3 module | Revisions V2.1 to V2.6, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
 | [Mini](Mini/) | 2 outputs, 12 to 24 V (V2.1 to V2.6: 5 to 24 V), soldered ESP32-S3 module | Revisions V2.1 to V2.6 and V2.8, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
 | [Lite](Lite/) | 4 outputs, 12 to 24 V, soldered ESP32-S3 module | Revisions V2.7 and V2.8 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
-| [Max](Max/) | 8 outputs, 12 to 24 V, soldered ESP32-S3 module, Ethernet | Revision V2.7 with the status design. Manufacturing data and ready-made firmware images are available. |
+| [Max](Max/) | 8 outputs, 12 to 24 V, soldered ESP32-S3 module, Ethernet | Revision V2.7 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
@@ -113,7 +113,7 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | [Nano](Nano/README.md#deutsch) | 1 Ausgang, 5 bis 24 V, aufgelötetes ESP32-C3-Modul | Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
 | [Mini](Mini/README.md#deutsch) | 2 Ausgänge, 12 bis 24 V (V2.1 bis V2.6: 5 bis 24 V), aufgelötetes ESP32-S3-Modul | Fassungen V2.1 bis V2.6 und V2.8, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
 | [Lite](Lite/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul | Fassungen V2.7 und V2.8 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
-| [Max](Max/README.md#deutsch) | 8 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul, Ethernet | Fassung V2.7 mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind vorhanden. |
+| [Max](Max/README.md#deutsch) | 8 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul, Ethernet | Fassung V2.7 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|

@@ -56,7 +56,7 @@ The schematic as PDF: (coming soon). The netlist of the schematic was compared w
 - The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection stage and the entry into the download mode.
 - At the USB-C socket J20 the solder mask bridges between the pads are 0.125 mm wide. For 2 oz copper, JLCPCB states a minimum of 0.20 mm.
 - The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
-- Enclosure for this revision: (coming soon).
+- The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
 
 ## Files
 
@@ -65,7 +65,7 @@ The schematic as PDF: (coming soon). The netlist of the schematic was compared w
 | `schematic/` | Schematic as PDF: (coming soon) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
-| `enclosure/` | 3D-printed enclosure for this revision: (coming soon) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -130,7 +130,7 @@ Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA 
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
 - An der USB-C-Buchse J20 sind die Lötstopplack-Stege zwischen den Pads 0,125 mm breit. Für 2 oz Kupfer nennt JLCPCB mindestens 0,20 mm.
 - Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
-- Gehäuse für diese Fassung: (folgt).
+- Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
 
 ## Dateien
 
@@ -139,6 +139,6 @@ Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA 
 | `schematic/` | Schaltplan als PDF: (folgt) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
-| `enclosure/` | 3D-gedrucktes Gehäuse für diese Fassung: (folgt) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

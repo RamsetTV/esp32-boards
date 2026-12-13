@@ -48,7 +48,7 @@ The schematic as PDF: (coming soon). The netlist of the schematic was compared w
 - At the USB-C socket J3 the solder mask bridges between the pads are 0.149 mm wide. For 2 oz copper, JLCPCB states a minimum of 0.20 mm.
 - 22 places with a distance of 6.70 to 7.46 mil (0.17 to 0.19 mm) between copper of different nets. The design rule check with the rules for 2 oz copper reports no error.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
-- Enclosure for this revision: (coming soon). The enclosure of V2.6 does not fit without a check, because parts have moved and the fuse holder F2 is new.
+- The enclosure of V2.6 does not fit this revision without changes, because parts have moved and the fuse holder F2 is new. The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
 
 ## Files
 
@@ -57,7 +57,7 @@ The schematic as PDF: (coming soon). The netlist of the schematic was compared w
 | `schematic/` | Schematic as PDF: (coming soon) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
-| `enclosure/` | 3D-printed enclosure for this revision: (coming soon) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
 
@@ -114,7 +114,7 @@ Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA 
 - An der USB-C-Buchse J3 sind die Lötstopplack-Stege zwischen den Pads 0,149 mm breit. Für 2 oz Kupfer nennt JLCPCB mindestens 0,20 mm.
 - 22 Stellen mit 6,70 bis 7,46 mil (0,17 bis 0,19 mm) Abstand zwischen Kupfer verschiedener Netze. Die Entwurfsprüfung mit den Regeln für 2 oz Kupfer meldet keinen Fehler.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
-- Gehäuse für diese Fassung: (folgt). Das Gehäuse der V2.6 passt nicht ohne Prüfung, weil Bauteile versetzt sind und der Sicherungshalter F2 neu ist.
+- Das Gehäuse der V2.6 passt nicht ohne Änderungen zu dieser Fassung, weil Bauteile versetzt sind und der Sicherungshalter F2 neu ist. Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
 
 ## Dateien
 
@@ -123,6 +123,6 @@ Der Schaltplan als PDF: (folgt). Die Netzliste des Schaltplans wurde in EasyEDA 
 | `schematic/` | Schaltplan als PDF: (folgt) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
-| `enclosure/` | 3D-gedrucktes Gehäuse für diese Fassung: (folgt) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>
