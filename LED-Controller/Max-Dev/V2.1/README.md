@@ -6,6 +6,17 @@
 
 The title printed on the board reads "LED Controller V2.1"; the schematic PDFs carry the earlier name "Max". The name of this variant is now Max Dev.
 
+<img src="../../images/LED-Controller-Max-Dev_V2.1_3d.png" alt="3D view of the LED-Controller Max Dev V2.1" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Max-Dev_V2.1_3d_top.png" alt="Top side of the LED-Controller Max Dev V2.1, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Max-Dev_V2.1_3d_bottom.png" alt="Bottom side of the LED-Controller Max Dev V2.1, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 <p>
   <img src="../../images/LED-Controller-Max-Dev_V2.1_top.png" alt="Top side of the bare board LED-Controller Max Dev V2.1, rendered from the Gerber files" width="49%">
   <img src="../../images/LED-Controller-Max-Dev_V2.1_bottom.png" alt="Bottom side of the bare board LED-Controller Max Dev V2.1, seen from below, rendered from the Gerber files" width="49%">
@@ -44,6 +55,17 @@ Known faults of this revision that are corrected in a later revision concern U12
 **Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
 
 Der Titel auf der Platine lautet „LED Controller V2.1“; die Schaltplan-PDF tragen den früheren Namen „Max“. Der Name dieser Variante lautet jetzt Max Dev.
+
+<img src="../../images/LED-Controller-Max-Dev_V2.1_3d.png" alt="3D-Ansicht des LED-Controllers Max Dev V2.1" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Max-Dev_V2.1_3d_top.png" alt="Oberseite des LED-Controllers Max Dev V2.1, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Max-Dev_V2.1_3d_bottom.png" alt="Unterseite des LED-Controllers Max Dev V2.1, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 <p>
   <img src="../../images/LED-Controller-Max-Dev_V2.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max Dev V2.1, erzeugt aus den Gerber-Dateien" width="49%">
