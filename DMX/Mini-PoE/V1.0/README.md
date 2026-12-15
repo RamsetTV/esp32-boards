@@ -4,6 +4,17 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<img src="../../images/DMX-Mini-PoE_V1.0_3d.png" alt="3D view of the DMX Mini PoE V1.0" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/DMX-Mini-PoE_V1.0_3d_top.png" alt="Top side of the DMX Mini PoE V1.0, 3D view" width="49%">
+  <img src="../../images/DMX-Mini-PoE_V1.0_3d_bottom.png" alt="Bottom side of the DMX Mini PoE V1.0, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 V1.0 is the first revision of the [DMX Mini PoE](../README.md). Date of the revision: 2026-12-15. The board connects one galvanically isolated DMX512 port (XLR3 and XLR5 in parallel) with a LAN (W5500). It is supplied through Power over Ethernet or through USB-C. The ESP32-S3 module is soldered onto the board. The firmware is ESPHome.
 
 ## Technical data
@@ -109,6 +120,17 @@ All other GPIOs are not connected.
 # DMX Mini PoE V1.0
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<img src="../../images/DMX-Mini-PoE_V1.0_3d.png" alt="3D-Ansicht des DMX Mini PoE V1.0" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/DMX-Mini-PoE_V1.0_3d_top.png" alt="Oberseite des DMX Mini PoE V1.0, 3D-Ansicht" width="49%">
+  <img src="../../images/DMX-Mini-PoE_V1.0_3d_bottom.png" alt="Unterseite des DMX Mini PoE V1.0, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 Die V1.0 ist die erste Fassung des [DMX Mini PoE](../README.md#deutsch). Datum der Fassung: 15.12.2026. Die Platine verbindet einen galvanisch getrennten DMX512-Anschluss (XLR3 und XLR5 parallel) mit einem LAN (W5500). Sie wird über Power over Ethernet oder über USB-C versorgt. Das Modul ESP32-S3 ist auf die Platine gelötet. Die Firmware ist ESPHome.
 

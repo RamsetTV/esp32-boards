@@ -22,6 +22,43 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 
 Variants marked "planned" have no folder in this repository yet. Their data can change before a design exists.
 
+| | Pico | Mini PoE |
+|---|:---:|:---:|
+| Preview | <img src="images/DMX-Pico_V1.0_3d.png" width="130" alt="3D view of the DMX Pico V1.0"> | <img src="images/DMX-Mini-PoE_V1.0_3d.png" width="130" alt="3D view of the DMX Mini PoE V1.0"> |
+| Revision in this table | V1.0 | V1.0 |
+| Status | design | design |
+| DMX channels | 1 | 1 |
+| XLR sockets (female) | 1 × XLR3 | 1 × XLR3 and 1 × XLR5, in parallel |
+| DMX512, send or receive (selected by the firmware) | ✅ | ✅ |
+| Galvanic isolation of the DMX port | ✅ | ✅ |
+| Termination 120 ohm with a jumper | ✅ | ✅ |
+| Wi-Fi (2.4 GHz, through the ESP module) | ✅ | ✅ second connection |
+| Power supply through USB-C (5 V) | ✅ | ✅ |
+| Electronic fuse at the power input (current limit: design value, not measured) | ✅ about 1 A | ✅ about 2 A, one fuse each for USB-C and PoE |
+| Protection diode at the power input | ✅ USB-C | ✅ USB-C and PoE |
+| Firmware updates through the USB-C port | ✅ | ✅ |
+| Status LEDs that can be switched off | ✅ dimmable | ✅ dimmable, also the LED for the DMX channel and the LEDs of the RJ45 socket |
+| Push button | ✅ BOOT | ✅ BOOT |
+| Ethernet | ❌ | ✅ W5500, 10/100 Mbit/s |
+| Power over Ethernet (IEEE 802.3af) | ❌ | ✅ has priority over USB-C |
+| Test points | ❌ | ✅ 12 |
+| Firmware | ESPHome | ESPHome |
+| ESP module | ESP32-C3-MINI-1-N4, soldered | ESP32-S3-WROOM-1-N8, soldered |
+| Through-hole parts, soldered by hand | 3: XLR3 socket, jumper header, isolated DC/DC converter | 5: XLR3 socket, XLR5 socket, RJ45 socket, jumper header, isolated DC/DC converter |
+| Surface-mounted parts for machine assembly | 56 | 120 |
+| Mounting holes | 2 × M3 | 4 × M3 |
+| Size in mm | 45 × 50 | 86.5 × 64 |
+| Second DMX channel | ❌ | ❌ |
+| Relay, infrared, radio | ❌ | ❌ |
+| Enclosure | not yet available | not yet available |
+
+## Notes on the table
+
+- The values in the table are design values of revision V1.0. The current limits of the electronic fuses have not been measured on a board. Details are on the pages of the boards.
+- The DMX side is separated from the logic side by a copper-free band of 3.0 mm on all four copper layers. Only the transceiver ISO3088 and the isolated DC/DC converter B0505S-1WR3 cross this band; at their pins the distances are given by the parts.
+- The firmware needs the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521), which is not merged yet (see the section Firmware below).
+- The preview pictures are 3D views of revision V1.0, rendered from its Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
+
 ## Common properties
 
 - DMX512 port with the isolation circuit of the [IR-RF-Controller](../IR-RF-Controller/) from revision V2.6: transceiver ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 for the isolated supply, series resistors of 10 ohm and a protection diode PSM712 at the bus lines.
@@ -32,33 +69,6 @@ Variants marked "planned" have no folder in this repository yet. Their data can 
 - Supply through USB-C (5 V) with an electronic fuse TPS259470A. The PoE variants take 5 V from a PoE module (IEEE 802.3af); PoE has priority over USB-C.
 - 4 copper layers. All parts are on the top side. The surface-mounted parts are intended for machine assembly. The XLR sockets, the RJ45 socket of the PoE variants, the jumper header and the isolated DC/DC converter are through-hole parts and are soldered by hand.
 - The firmware is ESPHome. It needs the component `dmx` from an ESPHome pull request that is not merged yet (see below).
-
-## Features
-
-| Feature | Pico | Mini PoE |
-|---|:---:|:---:|
-| Status | design | design |
-| Revision in this table | V1.0 | V1.0 |
-| ESP module | ESP32-C3-MINI-1-N4 | ESP32-S3-WROOM-1-N8 |
-| Number of DMX channels | 1 | 1 |
-| XLR sockets (female) | XLR3 | XLR3 and XLR5 in parallel |
-| Board size (design values) | 45.0 × 50.0 mm | 86.5 × 64.0 mm |
-| Mounting holes | 2 × M3 | 4 × M3 |
-| DMX512, galvanically isolated, send or receive | ✅ | ✅ |
-| Termination 120 ohm with a jumper | ✅ | ✅ |
-| Wi-Fi (2.4 GHz, through the ESP module) | ✅ | ✅ second connection |
-| Power supply through USB-C (5 V) with electronic fuse | ✅ | ✅ |
-| Firmware updates through the USB-C port | ✅ | ✅ |
-| Status LED, dimmable by the firmware | ✅ | ✅ |
-| BOOT button | ✅ | ✅ |
-| LAN 10/100 Mbit/s (W5500) | ❌ | ✅ |
-| Power over Ethernet (IEEE 802.3af) | ❌ | ✅ |
-| LED for the DMX channel | ❌ | ✅ |
-| Test points | ❌ | ✅ 12 |
-| Second DMX channel | ❌ | ❌ |
-| Relay, infrared, radio | ❌ | ❌ |
-
-The values are design values. Details are on the pages of the boards.
 
 ## Revisions
 
@@ -108,6 +118,43 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 
 Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ordner. Ihre Daten können sich ändern, bevor ein Entwurf vorliegt.
 
+| | Pico | Mini PoE |
+|---|:---:|:---:|
+| Vorschau | <img src="images/DMX-Pico_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Pico V1.0"> | <img src="images/DMX-Mini-PoE_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Mini PoE V1.0"> |
+| Fassung in dieser Tabelle | V1.0 | V1.0 |
+| Status | Entwurf | Entwurf |
+| DMX-Kanäle | 1 | 1 |
+| XLR-Buchsen (weiblich) | 1 × XLR3 | 1 × XLR3 und 1 × XLR5, parallel |
+| DMX512, Senden oder Empfangen (von der Firmware gewählt) | ✅ | ✅ |
+| Galvanische Trennung des DMX-Anschlusses | ✅ | ✅ |
+| Abschluss 120 Ohm mit Steckbrücke | ✅ | ✅ |
+| WLAN (2,4 GHz, über das ESP-Modul) | ✅ | ✅ zweite Verbindung |
+| Stromversorgung über USB-C (5 V) | ✅ | ✅ |
+| Elektronische Sicherung am Versorgungseingang (Strombegrenzung: Auslegungswert, nicht gemessen) | ✅ etwa 1 A | ✅ etwa 2 A, je eine Sicherung für USB-C und PoE |
+| Schutzdiode am Versorgungseingang | ✅ USB-C | ✅ USB-C und PoE |
+| Firmware-Updates über den USB-C-Anschluss | ✅ | ✅ |
+| Abschaltbare Status-LEDs | ✅ dimmbar | ✅ dimmbar, auch die LED für den DMX-Kanal und die LEDs der RJ45-Buchse |
+| Taster | ✅ BOOT | ✅ BOOT |
+| Ethernet | ❌ | ✅ W5500, 10/100 Mbit/s |
+| Power over Ethernet (IEEE 802.3af) | ❌ | ✅ mit Vorrang vor USB-C |
+| Testpunkte | ❌ | ✅ 12 |
+| Firmware | ESPHome | ESPHome |
+| ESP-Modul | ESP32-C3-MINI-1-N4, aufgelötet | ESP32-S3-WROOM-1-N8, aufgelötet |
+| Bedrahtete Bauteile, von Hand gelötet | 3: XLR3-Buchse, Stiftleiste für die Steckbrücke, getrennter DC/DC-Wandler | 5: XLR3-Buchse, XLR5-Buchse, RJ45-Buchse, Stiftleiste für die Steckbrücke, getrennter DC/DC-Wandler |
+| Oberflächenmontierte Bauteile für die maschinelle Bestückung | 56 | 120 |
+| Befestigungslöcher | 2 × M3 | 4 × M3 |
+| Größe in mm | 45 × 50 | 86,5 × 64 |
+| Zweiter DMX-Kanal | ❌ | ❌ |
+| Relais, Infrarot, Funk | ❌ | ❌ |
+| Gehäuse | noch nicht verfügbar | noch nicht verfügbar |
+
+## Hinweise zur Tabelle
+
+- Die Werte in der Tabelle sind Auslegungswerte der Fassung V1.0. Die Strombegrenzung der elektronischen Sicherungen ist nicht an einer Platine gemessen. Einzelheiten stehen auf den Seiten der Platinen.
+- Die DMX-Seite ist von der Logikseite durch ein kupferfreies Band von 3,0 mm auf allen vier Kupferlagen getrennt. Nur der Baustein ISO3088 und der getrennte DC/DC-Wandler B0505S-1WR3 überbrücken dieses Band; an ihren Anschlüssen sind die Abstände durch die Bauteile vorgegeben.
+- Die Firmware braucht die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521), der noch nicht übernommen ist (siehe den Abschnitt Firmware weiter unten).
+- Die Vorschaubilder sind 3D-Ansichten der Fassung V1.0, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
+
 ## Gemeinsame Eigenschaften
 
 - DMX512-Anschluss mit der Trennschaltung des [IR-RF-Controllers](../IR-RF-Controller/README.md#deutsch) ab der Fassung V2.6: Baustein ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 für die getrennte Versorgung, Reihenwiderstände von 10 Ohm und eine Schutzdiode PSM712 an den Busleitungen.
@@ -118,33 +165,6 @@ Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ord
 - Versorgung über USB-C (5 V) mit einer elektronischen Sicherung TPS259470A. Die PoE-Varianten beziehen 5 V aus einem PoE-Modul (IEEE 802.3af); PoE hat Vorrang vor USB-C.
 - 4 Kupferlagen. Alle Bauteile liegen auf der Oberseite. Die oberflächenmontierten Bauteile sind für die maschinelle Bestückung vorgesehen. Die XLR-Buchsen, die RJ45-Buchse der PoE-Varianten, die Stiftleiste für die Steckbrücke und der getrennte DC/DC-Wandler sind bedrahtete Bauteile und werden von Hand gelötet.
 - Die Firmware ist ESPHome. Sie braucht die Komponente `dmx` aus einem ESPHome-Pull-Request, der noch nicht übernommen ist (siehe unten).
-
-## Funktionen
-
-| Funktion | Pico | Mini PoE |
-|---|:---:|:---:|
-| Status | Entwurf | Entwurf |
-| Fassung in dieser Tabelle | V1.0 | V1.0 |
-| ESP-Modul | ESP32-C3-MINI-1-N4 | ESP32-S3-WROOM-1-N8 |
-| Anzahl der DMX-Kanäle | 1 | 1 |
-| XLR-Buchsen (weiblich) | XLR3 | XLR3 und XLR5 parallel |
-| Platinengröße (Entwurfswerte) | 45,0 × 50,0 mm | 86,5 × 64,0 mm |
-| Befestigungslöcher | 2 × M3 | 4 × M3 |
-| DMX512, galvanisch getrennt, Senden oder Empfangen | ✅ | ✅ |
-| Abschluss 120 Ohm mit Steckbrücke | ✅ | ✅ |
-| WLAN (2,4 GHz, über das ESP-Modul) | ✅ | ✅ zweite Verbindung |
-| Stromversorgung über USB-C (5 V) mit elektronischer Sicherung | ✅ | ✅ |
-| Firmware-Updates über den USB-C-Anschluss | ✅ | ✅ |
-| Status-LED, von der Firmware dimmbar | ✅ | ✅ |
-| Taster BOOT | ✅ | ✅ |
-| LAN 10/100 Mbit/s (W5500) | ❌ | ✅ |
-| Power over Ethernet (IEEE 802.3af) | ❌ | ✅ |
-| LED für den DMX-Kanal | ❌ | ✅ |
-| Testpunkte | ❌ | ✅ 12 |
-| Zweiter DMX-Kanal | ❌ | ❌ |
-| Relais, Infrarot, Funk | ❌ | ❌ |
-
-Die Werte sind Entwurfswerte. Einzelheiten stehen auf den Seiten der Platinen.
 
 ## Fassungen
 
