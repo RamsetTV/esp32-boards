@@ -1,0 +1,168 @@
+# DMX
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+The DMX boards connect DMX512 lighting equipment to a network. They receive DMX512 or send it, as selected by the firmware. The DMX port is galvanically isolated from the rest of the board. The firmware is ESPHome. The boards are operated from Home Assistant.
+
+**Prototypes, work in progress.** The first release contains two boards: the [Mini PoE](Mini-PoE/) and the [Pico](Pico/). Both have the status design.
+
+## Variants
+
+All variants have one DMX channel with the exception of the Duo, which has two. The ESP module is soldered onto the board. The firmware is installed through the USB-C port of the board.
+
+| Variant | Short description | State |
+|---|---|---|
+| [Pico](Pico/) | smallest board: 1 DMX channel, one XLR3 socket, Wi-Fi, supply through USB-C, ESP32-C3 | Revision V1.0 with the status design. |
+| [Mini PoE](Mini-PoE/) | 1 DMX channel, XLR3 and XLR5 sockets in parallel, LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection, ESP32-S3 | Revision V1.0 with the status design. |
+| Nano USB-C | 1 DMX channel, one XLR3 socket, Wi-Fi, supply through USB-C, ESP32-C3 | planned |
+| Nano PoE | as Nano USB-C, additionally LAN with Power over Ethernet | planned |
+| Mini USB-C | as Mini PoE, without LAN and Power over Ethernet, supply through USB-C | planned |
+| Duo USB-C | 2 DMX channels with separate isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply through USB-C, ESP32-S3 | planned |
+| Duo PoE | as Duo USB-C, additionally LAN with Power over Ethernet | planned |
+
+Variants marked "planned" have no folder in this repository yet. Their data can change before a design exists.
+
+## Common properties
+
+- DMX512 port with the isolation circuit of the [IR-RF-Controller](../IR-RF-Controller/) from revision V2.6: transceiver ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 for the isolated supply, series resistors of 10 ohm and a protection diode PSM712 at the bus lines.
+- All XLR sockets are female.
+- Each DMX port can receive or send. The firmware selects the direction. After every start the port receives, and the driver is off.
+- The 120 ohm termination is set with a jumper and is not changed by the firmware.
+- ESP32-S3 (module ESP32-S3-WROOM-1-N8) or ESP32-C3 (module ESP32-C3-MINI-1-N4), soldered onto the board. Firmware updates are possible through the USB-C port of the board.
+- Supply through USB-C (5 V) with an electronic fuse TPS259470A. The PoE variants take 5 V from a PoE module (IEEE 802.3af); PoE has priority over USB-C.
+- 4 copper layers. All parts are on the top side. The surface-mounted parts are intended for machine assembly. The XLR sockets, the RJ45 socket of the PoE variants, the jumper header and the isolated DC/DC converter are through-hole parts and are soldered by hand.
+- The firmware is ESPHome. It needs the component `dmx` from an ESPHome pull request that is not merged yet (see below).
+
+## Features
+
+| Feature | Pico | Mini PoE |
+|---|:---:|:---:|
+| Status | design | design |
+| Revision in this table | V1.0 | V1.0 |
+| ESP module | ESP32-C3-MINI-1-N4 | ESP32-S3-WROOM-1-N8 |
+| Number of DMX channels | 1 | 1 |
+| XLR sockets (female) | XLR3 | XLR3 and XLR5 in parallel |
+| Board size (design values) | 45.0 × 50.0 mm | 86.5 × 64.0 mm |
+| Mounting holes | 2 × M3 | 4 × M3 |
+| DMX512, galvanically isolated, send or receive | ✅ | ✅ |
+| Termination 120 ohm with a jumper | ✅ | ✅ |
+| Wi-Fi (2.4 GHz, through the ESP module) | ✅ | ✅ second connection |
+| Power supply through USB-C (5 V) with electronic fuse | ✅ | ✅ |
+| Firmware updates through the USB-C port | ✅ | ✅ |
+| Status LED, dimmable by the firmware | ✅ | ✅ |
+| BOOT button | ✅ | ✅ |
+| LAN 10/100 Mbit/s (W5500) | ❌ | ✅ |
+| Power over Ethernet (IEEE 802.3af) | ❌ | ✅ |
+| LED for the DMX channel | ❌ | ✅ |
+| Test points | ❌ | ✅ 12 |
+| Second DMX channel | ❌ | ❌ |
+| Relay, infrared, radio | ❌ | ❌ |
+
+The values are design values. Details are on the pages of the boards.
+
+## Revisions
+
+| Board | Revision | Date | Status | Page |
+|---|---|---|---|---|
+| Pico | V1.0 | 2026-12-15 | design | [Pico V1.0](Pico/V1.0/README.md) |
+| Mini PoE | V1.0 | 2026-12-15 | design | [Mini PoE V1.0](Mini-PoE/V1.0/README.md) |
+
+Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers and the firmware with ready-made firmware images. Assembly drawing: (coming soon). Enclosure: not yet available.
+
+## Firmware
+
+The firmware of both boards is an ESPHome configuration. The DMX port uses the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521) ("[dmx] DMX Core functionality"). This pull request is not merged yet. ESPHome downloads the component during the compilation, fixed to one commit. The `firmware` folder of each revision describes the details, the licences and the ready-made firmware image for the first setup.
+
+Only one DMX controller may send on a DMX line. The transmitter of the board may be switched on only when no other controller is connected to the line. The termination is set only at the last device of a line.
+
+## Licence
+
+The files of the boards are licensed under CC BY-NC-SA 4.0. The licence text is in the file `LICENSE` in the root folder of the repository. The `firmware` folders contain ESPHome configurations. A firmware compiled from them contains the ESPHome runtime, so the GNU General Public License version 3 (GPLv3) applies to these folders. Each `firmware` folder contains its own `LICENSE` file. The ready-made firmware images also contain the library esp_dmx, which is licensed under the MIT licence; its licence text is in the file `LICENSE-esp_dmx` of each `firmware` folder.
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# DMX
+
+Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen DMX512 oder senden es, je nach Einstellung der Firmware. Der DMX-Anschluss ist vom Rest der Platine galvanisch getrennt. Die Firmware ist ESPHome. Die Platinen werden aus Home Assistant bedient.
+
+**Prototypen, Work in Progress.** Die erste Veröffentlichung enthält zwei Platinen: den [Mini PoE](Mini-PoE/README.md#deutsch) und den [Pico](Pico/README.md#deutsch). Beide haben den Status Entwurf.
+
+## Varianten
+
+Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Das ESP-Modul ist aufgelötet. Die Firmware wird über den USB-C-Anschluss der Platine aufgespielt.
+
+| Variante | Kurzbeschreibung | Stand |
+|---|---|---|
+| [Pico](Pico/README.md#deutsch) | kleinste Platine: 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung über USB-C, ESP32-C3 | Fassung V1.0 mit dem Status Entwurf. |
+| [Mini PoE](Mini-PoE/README.md#deutsch) | 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung, ESP32-S3 | Fassung V1.0 mit dem Status Entwurf. |
+| Nano USB-C | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung über USB-C, ESP32-C3 | geplant |
+| Nano PoE | wie Nano USB-C, zusätzlich LAN mit Power over Ethernet | geplant |
+| Mini USB-C | wie Mini PoE, ohne LAN und Power over Ethernet, Versorgung über USB-C | geplant |
+| Duo USB-C | 2 DMX-Kanäle mit getrennter Isolierung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung über USB-C, ESP32-S3 | geplant |
+| Duo PoE | wie Duo USB-C, zusätzlich LAN mit Power over Ethernet | geplant |
+
+Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ordner. Ihre Daten können sich ändern, bevor ein Entwurf vorliegt.
+
+## Gemeinsame Eigenschaften
+
+- DMX512-Anschluss mit der Trennschaltung des [IR-RF-Controllers](../IR-RF-Controller/README.md#deutsch) ab der Fassung V2.6: Baustein ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 für die getrennte Versorgung, Reihenwiderstände von 10 Ohm und eine Schutzdiode PSM712 an den Busleitungen.
+- Alle XLR-Buchsen sind weiblich.
+- Jeder DMX-Anschluss kann empfangen oder senden. Die Firmware wählt die Richtung. Nach jedem Start empfängt der Anschluss, und der Treiber ist aus.
+- Der Abschluss mit 120 Ohm wird mit einer Steckbrücke gesetzt und von der Firmware nicht verändert.
+- ESP32-S3 (Modul ESP32-S3-WROOM-1-N8) oder ESP32-C3 (Modul ESP32-C3-MINI-1-N4), auf die Platine gelötet. Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
+- Versorgung über USB-C (5 V) mit einer elektronischen Sicherung TPS259470A. Die PoE-Varianten beziehen 5 V aus einem PoE-Modul (IEEE 802.3af); PoE hat Vorrang vor USB-C.
+- 4 Kupferlagen. Alle Bauteile liegen auf der Oberseite. Die oberflächenmontierten Bauteile sind für die maschinelle Bestückung vorgesehen. Die XLR-Buchsen, die RJ45-Buchse der PoE-Varianten, die Stiftleiste für die Steckbrücke und der getrennte DC/DC-Wandler sind bedrahtete Bauteile und werden von Hand gelötet.
+- Die Firmware ist ESPHome. Sie braucht die Komponente `dmx` aus einem ESPHome-Pull-Request, der noch nicht übernommen ist (siehe unten).
+
+## Funktionen
+
+| Funktion | Pico | Mini PoE |
+|---|:---:|:---:|
+| Status | Entwurf | Entwurf |
+| Fassung in dieser Tabelle | V1.0 | V1.0 |
+| ESP-Modul | ESP32-C3-MINI-1-N4 | ESP32-S3-WROOM-1-N8 |
+| Anzahl der DMX-Kanäle | 1 | 1 |
+| XLR-Buchsen (weiblich) | XLR3 | XLR3 und XLR5 parallel |
+| Platinengröße (Entwurfswerte) | 45,0 × 50,0 mm | 86,5 × 64,0 mm |
+| Befestigungslöcher | 2 × M3 | 4 × M3 |
+| DMX512, galvanisch getrennt, Senden oder Empfangen | ✅ | ✅ |
+| Abschluss 120 Ohm mit Steckbrücke | ✅ | ✅ |
+| WLAN (2,4 GHz, über das ESP-Modul) | ✅ | ✅ zweite Verbindung |
+| Stromversorgung über USB-C (5 V) mit elektronischer Sicherung | ✅ | ✅ |
+| Firmware-Updates über den USB-C-Anschluss | ✅ | ✅ |
+| Status-LED, von der Firmware dimmbar | ✅ | ✅ |
+| Taster BOOT | ✅ | ✅ |
+| LAN 10/100 Mbit/s (W5500) | ❌ | ✅ |
+| Power over Ethernet (IEEE 802.3af) | ❌ | ✅ |
+| LED für den DMX-Kanal | ❌ | ✅ |
+| Testpunkte | ❌ | ✅ 12 |
+| Zweiter DMX-Kanal | ❌ | ❌ |
+| Relais, Infrarot, Funk | ❌ | ❌ |
+
+Die Werte sind Entwurfswerte. Einzelheiten stehen auf den Seiten der Platinen.
+
+## Fassungen
+
+| Platine | Fassung | Datum | Status | Seite |
+|---|---|---|---|---|
+| Pico | V1.0 | 15.12.2026 | Entwurf | [Pico V1.0](Pico/V1.0/README.md#deutsch) |
+| Mini PoE | V1.0 | 15.12.2026 | Entwurf | [Mini PoE V1.0](Mini-PoE/V1.0/README.md#deutsch) |
+
+Jeder Ordner einer Fassung enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Hersteller und die Firmware mit fertigen Firmware-Abbildern. Bestückungsplan: (folgt). Gehäuse: noch nicht verfügbar.
+
+## Firmware
+
+Die Firmware beider Platinen ist eine ESPHome-Konfiguration. Der DMX-Anschluss verwendet die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521) („[dmx] DMX Core functionality“). Dieser Pull Request ist noch nicht übernommen. ESPHome lädt die Komponente beim Übersetzen herunter, fest auf einen Commit eingestellt. Der Ordner `firmware` jeder Fassung beschreibt die Einzelheiten, die Lizenzen und das fertige Firmware-Abbild für die erste Einrichtung.
+
+Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden. Der Sender der Platine darf nur eingeschaltet werden, wenn kein anderes Steuergerät an der Leitung hängt. Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
+
+## Lizenz
+
+Die Dateien der Platinen stehen unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys. Die Ordner `firmware` enthalten ESPHome-Konfigurationen. Eine daraus übersetzte Firmware enthält die ESPHome-Laufzeit, deshalb gilt für diese Ordner die GNU General Public License Version 3 (GPLv3). Jeder Ordner `firmware` enthält eine eigene Datei `LICENSE`. Die fertigen Firmware-Abbilder enthalten außerdem die Bibliothek esp_dmx, die unter der MIT-Lizenz steht; ihr Lizenztext steht in der Datei `LICENSE-esp_dmx` jedes Ordners `firmware`.
+
+</details>
