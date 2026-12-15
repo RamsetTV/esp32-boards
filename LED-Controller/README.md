@@ -52,8 +52,8 @@ LED strips with 5 V can be used on the Mini V2.8, the Lite and the Max only with
 | Variant | Short description | State |
 |---|---|---|
 | [Lite Dev](Lite-Dev/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Superseded by the [Lite](Lite/); not recommended for new builds. V2.0 is partly verified in hardware and has known faults. V2.1 to V2.6 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
-| [Max Eco Dev](Max-Eco-Dev/) | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Deprecated, superseded by the [Max](Max/). Revision V2.6 with the status design. Not recommended for new builds. |
-| [Max Dev](Max-Dev/) | same as Max Eco Dev, with an additional input for an external 5 V supply | Deprecated, superseded by the [Max](Max/). Revision V2.6 with the status design. Not recommended for new builds. |
+| [Max Eco Dev](Max-Eco-Dev/) | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Deprecated, superseded by the [Max](Max/). Revisions V2.1 to V2.6, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
+| [Max Dev](Max-Dev/) | same as Max Eco Dev, with an additional input for an external 5 V supply | Deprecated, superseded by the [Max](Max/). Revisions V2.1 to V2.6, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
 | [Max Eco](Max-Eco/) | same as Max Eco Dev, with a soldered ESP32-S3 module | Deprecated, superseded by the [Max](Max/). Revision V2.6 with the status design. Not recommended for new builds. |
 
 | | Lite Dev | Max Eco Dev | Max Dev | Max Eco |
@@ -148,8 +148,8 @@ LED-Streifen mit 5 V lassen sich an der Mini V2.8, der Lite und der Max nur mit 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
 | [Lite Dev](Lite-Dev/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Lite](Lite/README.md#deutsch); für Neubauten nicht empfohlen. V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1 bis V2.6 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. |
-| [Max Eco Dev](Max-Eco-Dev/README.md#deutsch) | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Max](Max/README.md#deutsch). Fassung V2.6 mit dem Status Entwurf. Für Neubauten nicht empfohlen. |
-| [Max Dev](Max-Dev/README.md#deutsch) | wie Max Eco Dev, mit einem zusätzlichen Eingang für eine externe 5-V-Versorgung | Abgelöst durch die [Max](Max/README.md#deutsch). Fassung V2.6 mit dem Status Entwurf. Für Neubauten nicht empfohlen. |
+| [Max Eco Dev](Max-Eco-Dev/README.md#deutsch) | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Max](Max/README.md#deutsch). Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
+| [Max Dev](Max-Dev/README.md#deutsch) | wie Max Eco Dev, mit einem zusätzlichen Eingang für eine externe 5-V-Versorgung | Abgelöst durch die [Max](Max/README.md#deutsch). Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
 | [Max Eco](Max-Eco/README.md#deutsch) | wie Max Eco Dev, mit aufgelötetem ESP32-S3-Modul | Abgelöst durch die [Max](Max/README.md#deutsch). Fassung V2.6 mit dem Status Entwurf. Für Neubauten nicht empfohlen. |
 
 | | Lite Dev | Max Eco Dev | Max Dev | Max Eco |

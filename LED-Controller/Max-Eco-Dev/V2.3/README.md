@@ -1,0 +1,76 @@
+# LED-Controller Max Eco Dev V2.3
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design, deprecated.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Eco Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
+
+The text printed on the board and the schematic PDFs carry the earlier name "Max Eco". The name of this variant is now Max Eco Dev.
+
+<p>
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.3_top.png" alt="Top side of the bare board LED-Controller Max Eco Dev V2.3, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.3_bottom.png" alt="Bottom side of the bare board LED-Controller Max Eco Dev V2.3, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.3 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-22.
+
+## Changes from V2.2
+
+- The text printed on the board is larger and follows the same scheme as on the Lite Dev.
+- The outputs are also labelled on the bottom side.
+- A second row "+ D -" is printed above the output LEDs, because a fitted output terminal covers the row between terminal and fuse holder.
+
+The circuit and the parts are unchanged: the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.2.
+
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Max-Eco-Dev_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max-Eco-Dev_V2.3_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Max-Eco-Dev_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Max-Eco-Dev_V2.3_schematic_overview_A3.pdf)). The PDFs are in German. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Max Eco Dev V2.3
+
+**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Eco Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
+
+Der Aufdruck auf der Platine und die Schaltplan-PDF tragen den früheren Namen „Max Eco“. Der Name dieser Variante lautet jetzt Max Eco Dev.
+
+<p>
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.3_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max Eco Dev V2.3, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.3_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max Eco Dev V2.3, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.3 ist eine Fassung des [LED-Controllers Max Eco Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Datum der Fassung: 22.11.2026.
+
+## Änderungen gegenüber der V2.2
+
+- Die Beschriftung auf der Platine ist größer und folgt demselben Schema wie auf der Lite Dev.
+- Die Ausgänge sind zusätzlich auf der Unterseite beschriftet.
+- Eine zweite Zeile „+ D -“ steht über den Ausgangs-LEDs, weil eine bestückte Ausgangsklemme die Zeile zwischen Klemme und Sicherungshalter verdeckt.
+
+Schaltung und Bauteile sind unverändert: Die Netzliste in den Fertigungsdaten und die Bauteile in BOM und CPL stimmen mit denen der V2.2 überein.
+
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Max Eco Dev: [Bekannte Fehler der V2.1 bis V2.5](../README.md#deutsch).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Max-Eco-Dev_V2.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max-Eco-Dev_V2.3_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Max-Eco-Dev_V2.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Max-Eco-Dev_V2.3_schematic_overview_A3.pdf)). Die PDF sind in deutscher Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+
+</details>

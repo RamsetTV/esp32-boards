@@ -1,0 +1,72 @@
+# LED-Controller Max Dev V2.2
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design, deprecated.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
+
+The title printed on the board reads "LED Controller V2.2"; the schematic PDFs carry the earlier name "Max". The name of this variant is now Max Dev.
+
+<p>
+  <img src="../../images/LED-Controller-Max-Dev_V2.2_top.png" alt="Top side of the bare board LED-Controller Max Dev V2.2, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max-Dev_V2.2_bottom.png" alt="Bottom side of the bare board LED-Controller Max Dev V2.2, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.2 is a revision of the [LED-Controller Max Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-21.
+
+## Changes from V2.1
+
+- After a check against the datasheets, four points are corrected, in the same way as on the [Lite Dev V2.3](../../Lite-Dev/V2.3/README.md): the enable pin of U12 is connected to the output of the part, the inductor L2 has a higher saturation current (XAL5050-103MEC instead of SMNR5040-100MT), the Schottky diode D8 is a PMEG4030ER for 3 A instead of a B5819W, and the diode D11 replaces the resistor R57 in the speed signal line of the fan.
+- The diode D9 (from the external 5 V input J4 to the supply of the ESP32 module) is also a PMEG4030ER instead of a B5819W.
+- The fuse values for the inputs are printed next to F1 ("Fuse: J1 15A - J2 5A").
+
+Known faults of this revision that are corrected in a later revision concern the position of the microphone connectors and the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Max-Dev_V2.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max-Dev_V2.2_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Max-Dev_V2.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Max-Dev_V2.2_schematic_overview_A3.pdf)). The PDFs are in German. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Max Dev V2.2
+
+**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
+
+Der Titel auf der Platine lautet „LED Controller V2.2“; die Schaltplan-PDF tragen den früheren Namen „Max“. Der Name dieser Variante lautet jetzt Max Dev.
+
+<p>
+  <img src="../../images/LED-Controller-Max-Dev_V2.2_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max Dev V2.2, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max-Dev_V2.2_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max Dev V2.2, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.2 ist eine Fassung des [LED-Controllers Max Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Datum der Fassung: 21.11.2026.
+
+## Änderungen gegenüber der V2.1
+
+- Nach einer Prüfung gegen die Datenblätter sind vier Punkte korrigiert, auf dieselbe Weise wie auf der [Lite Dev V2.3](../../Lite-Dev/V2.3/README.md#deutsch): Der Freigabe-Pin von U12 ist mit dem Ausgang des Bauteils verbunden, die Spule L2 hat einen höheren Sättigungsstrom (XAL5050-103MEC statt SMNR5040-100MT), die Schottky-Diode D8 ist eine PMEG4030ER für 3 A statt einer B5819W, und die Diode D11 ersetzt den Widerstand R57 in der Leitung des Drehzahlsignals des Lüfters.
+- Die Diode D9 (vom externen 5-V-Eingang J4 zur Versorgung des ESP32-Moduls) ist ebenfalls eine PMEG4030ER statt einer B5819W.
+- Die Sicherungswerte für die Eingänge sind neben F1 aufgedruckt („Fuse: J1 15A - J2 5A“).
+
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen die Lage der Mikrofonanschlüsse und den Eingang für USB-C Power Delivery. Einzelheiten stehen auf der Seite der Max Dev: [Bekannte Fehler der V2.1 bis V2.5](../README.md#deutsch).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Max-Dev_V2.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max-Dev_V2.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Max-Dev_V2.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Max-Dev_V2.2_schematic_overview_A3.pdf)). Die PDF sind in deutscher Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+
+</details>

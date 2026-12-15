@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. First firmware folder of this variant. The pins are taken from the circuit of V2.6 and agree with the GPIO table printed on the board.
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pins are taken from the circuit of V2.6 and agree with the GPIO table printed on the board. The pin assignment is the same as in V2.1 to V2.5.
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -99,7 +99,7 @@ GPIO 5 and GPIO 15 are strapping pins of the ESP32. Their level at the start onl
 
 # Firmware für den LED-Controller Max Dev V2.6
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Es ist der erste Firmware-Ordner dieser Variante. Die Pins stammen aus der Schaltung der V2.6 und stimmen mit der GPIO-Tabelle auf der Platine überein.
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pins stammen aus der Schaltung der V2.6 und stimmen mit der GPIO-Tabelle auf der Platine überein. Die Pin-Belegung ist dieselbe wie in V2.1 bis V2.5.
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

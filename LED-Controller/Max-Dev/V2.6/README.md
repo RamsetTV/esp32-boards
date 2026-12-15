@@ -15,7 +15,7 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
-V2.6 is the first published revision of the [LED-Controller Max Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Earlier revisions were not published. Date of the revision: 2026-12-12.
+V2.6 is a revision of the [LED-Controller Max Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). The earlier revisions V2.1 to V2.5 are listed on the [page of the Max Dev](../README.md#revisions). Date of the revision: 2026-12-12.
 
 ## Changes in this revision
 
@@ -67,7 +67,7 @@ The revision has not been tested in hardware. This variant is not developed furt
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
-Die V2.6 ist die erste veröffentlichte Fassung des [LED-Controllers Max Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Frühere Fassungen wurden nicht veröffentlicht. Datum der Fassung: 12.12.2026.
+Die V2.6 ist eine Fassung des [LED-Controllers Max Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Die früheren Fassungen V2.1 bis V2.5 stehen auf der [Seite der Max Dev](../README.md#deutsch). Datum der Fassung: 12.12.2026.
 
 ## Änderungen in dieser Fassung
 
