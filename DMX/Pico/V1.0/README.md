@@ -15,6 +15,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/DMX-Pico_V1.0_top.png" alt="Top side of the bare board DMX Pico V1.0, rendered from the Gerber files" width="49%">
+  <img src="../../images/DMX-Pico_V1.0_bottom.png" alt="Bottom side of the bare board DMX Pico V1.0, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V1.0 is the first revision of the [DMX Pico](../README.md). Date of the revision: 2026-12-15. The board has one galvanically isolated DMX512 port with an XLR3 socket. It is supplied through USB-C and connects to the network through Wi-Fi. The ESP32-C3 module is soldered onto the board. The firmware is ESPHome.
 
 ## Technical data
@@ -111,6 +118,13 @@ All other GPIOs are not connected.
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/DMX-Pico_V1.0_top.png" alt="Oberseite der unbestückten Platine DMX Pico V1.0, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/DMX-Pico_V1.0_bottom.png" alt="Unterseite der unbestückten Platine DMX Pico V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V1.0 ist die erste Fassung des [DMX Pico](../README.md#deutsch). Datum der Fassung: 15.12.2026. Die Platine hat einen galvanisch getrennten DMX512-Anschluss mit einer XLR3-Buchse. Sie wird über USB-C versorgt und verbindet sich über WLAN mit dem Netzwerk. Das Modul ESP32-C3 ist auf die Platine gelötet. Die Firmware ist ESPHome.
 

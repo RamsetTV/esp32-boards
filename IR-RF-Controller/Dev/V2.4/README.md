@@ -6,6 +6,17 @@
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
 
+<img src="../../images/IR-RF-Controller-Dev_V2.4_3d.png" alt="3D view of the IR-RF-Controller Dev V2.4" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.4_3d_top.png" alt="Top side of the IR-RF-Controller Dev V2.4, 3D view" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.4_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Dev V2.4, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 <p>
   <img src="../../images/IR-RF-Controller-Dev_V2.4_top.png" alt="Top side of the bare board IR-RF-Controller Dev V2.4, rendered from the Gerber files" width="49%">
   <img src="../../images/IR-RF-Controller-Dev_V2.4_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V2.4, seen from below, rendered from the Gerber files" width="49%">
@@ -48,6 +59,17 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
+
+<img src="../../images/IR-RF-Controller-Dev_V2.4_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.4" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.4_3d_top.png" alt="Oberseite des IR-RF-Controllers Dev V2.4, 3D-Ansicht" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.4_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Dev V2.4, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 <p>
   <img src="../../images/IR-RF-Controller-Dev_V2.4_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.4, erzeugt aus den Gerber-Dateien" width="49%">

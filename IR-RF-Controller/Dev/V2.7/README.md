@@ -17,6 +17,13 @@ The text printed on the board and the manufacturing files carry the name "IR-RF-
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.7_top.png" alt="Top side of the bare board IR-RF-Controller Dev V2.7, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.7_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V2.7, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.7 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.6](../V2.6/README.md) and has the same functions: two separate DMX ports, radio modules for 433 MHz and 868 MHz, infrared transmitter and receiver, relay. Date of the revision: 2026-12-13.
 
 ## Changes from V2.6
@@ -67,6 +74,13 @@ Der Aufdruck auf der Platine und die Fertigungsdateien tragen den Namen „IR-RF
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.7_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.7, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.7_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.7 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.6](../V2.6/README.md#deutsch) auf und hat dieselben Funktionen: zwei getrennte DMX-Anschlüsse, Funkmodule für 433 MHz und 868 MHz, Infrarot-Sender und -Empfänger, Relais. Datum der Fassung: 13.12.2026.
 

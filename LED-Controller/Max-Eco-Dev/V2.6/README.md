@@ -15,6 +15,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.6_top.png" alt="Top side of the bare board LED-Controller Max Eco Dev V2.6, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.6_bottom.png" alt="Bottom side of the bare board LED-Controller Max Eco Dev V2.6, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.6 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). The earlier revisions V2.1 to V2.5 are listed on the [page of the Max Eco Dev](../README.md#revisions). Date of the revision: 2026-12-12.
 
 ## Changes in this revision
@@ -65,6 +72,13 @@ The revision has not been tested in hardware. This variant is not developed furt
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max Eco Dev V2.6, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max-Eco-Dev_V2.6_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max Eco Dev V2.6, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.6 ist eine Fassung des [LED-Controllers Max Eco Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Die früheren Fassungen V2.1 bis V2.5 stehen auf der [Seite der Max Eco Dev](../README.md#deutsch). Datum der Fassung: 12.12.2026.
 

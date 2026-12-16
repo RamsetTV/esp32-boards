@@ -15,6 +15,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Top side of the bare board IR-RF-Controller Pro V3.0, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Pro V3.0, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.6](../../Dev/V2.6/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
 
 ## Differences from V2.6
@@ -175,6 +182,13 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.0, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.6](../../Dev/V2.6/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
 

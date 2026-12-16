@@ -17,6 +17,13 @@ The text printed on the board and the manufacturing files carry the name "IR-RF-
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.4_top.png" alt="Top side of the bare board IR-RF-Controller Dev V1.4, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.4_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V1.4, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V1.4 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It is based on [V1.3](../V1.3/README.md). Date of the revision: 2026-12-13.
 
 ## Changes from V1.3
@@ -65,6 +72,13 @@ Der Aufdruck auf der Platine und die Fertigungsdateien tragen den Namen „IR-RF
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.4_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.4, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.4_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V1.4, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V1.4 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V1.3](../V1.3/README.md#deutsch) auf. Datum der Fassung: 13.12.2026.
 

@@ -10,6 +10,17 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 *Photo of revision V1.1 with the ESP32 module and the antennas.*
 
+<img src="../../images/IR-RF-Controller-Dev_V1.1_3d.png" alt="3D view of the IR-RF-Controller Dev V1.1" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_top.png" alt="Top side of the IR-RF-Controller Dev V1.1, 3D view" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Dev V1.1, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 <p>
   <img src="../../images/IR-RF-Controller-Dev_V1.1_top.png" alt="Top side of the bare board IR-RF-Controller Dev V1.1, rendered from the Gerber files" width="49%">
   <img src="../../images/IR-RF-Controller-Dev_V1.1_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V1.1, seen from below, rendered from the Gerber files" width="49%">
@@ -44,6 +55,17 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 <img src="../../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="640">
 
 *Foto der Fassung V1.1 mit dem ESP32-Modul und den Antennen.*
+
+<img src="../../images/IR-RF-Controller-Dev_V1.1_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V1.1" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_top.png" alt="Oberseite des IR-RF-Controllers Dev V1.1, 3D-Ansicht" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Dev V1.1, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 <p>
   <img src="../../images/IR-RF-Controller-Dev_V1.1_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.1, erzeugt aus den Gerber-Dateien" width="49%">

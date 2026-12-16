@@ -15,6 +15,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/LED-Controller-Max-Eco_V2.6_top.png" alt="Top side of the bare board LED-Controller Max Eco V2.6, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max-Eco_V2.6_bottom.png" alt="Bottom side of the bare board LED-Controller Max Eco V2.6, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.6 is the first published revision of the [LED-Controller Max Eco](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2) and an onboard USB-C port J3 for the firmware. Earlier revisions were not published. Date of the revision: 2026-12-12.
 
 ## Changes in this revision
@@ -64,6 +71,13 @@ The revision has not been tested in hardware. This variant is not developed furt
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Max-Eco_V2.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max Eco V2.6, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max-Eco_V2.6_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max Eco V2.6, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.6 ist die erste veröffentlichte Fassung des [LED-Controllers Max Eco](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2) und einem Onboard-USB-C-Anschluss J3 für die Firmware. Frühere Fassungen wurden nicht veröffentlicht. Datum der Fassung: 12.12.2026.
 

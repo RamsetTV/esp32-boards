@@ -4,6 +4,17 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<img src="../../images/LED-Controller-Nano_V2.3_3d.png" alt="3D view of the LED-Controller Nano V2.3" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.3_3d_top.png" alt="Top side of the LED-Controller Nano V2.3, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.3_3d_bottom.png" alt="Bottom side of the LED-Controller Nano V2.3, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 <p>
   <img src="../../images/LED-Controller-Nano_V2.3_top.png" alt="Top side of the bare board LED-Controller Nano V2.3, rendered from the Gerber files" width="49%">
   <img src="../../images/LED-Controller-Nano_V2.3_bottom.png" alt="Bottom side of the bare board LED-Controller Nano V2.3, seen from below, rendered from the Gerber files" width="49%">
@@ -39,6 +50,17 @@ The open points of the current revision V2.5 also apply to this revision: the sm
 # LED-Controller Nano V2.3
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<img src="../../images/LED-Controller-Nano_V2.3_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.3" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.3_3d_top.png" alt="Oberseite des LED-Controllers Nano V2.3, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.3_3d_bottom.png" alt="Unterseite des LED-Controllers Nano V2.3, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 <p>
   <img src="../../images/LED-Controller-Nano_V2.3_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.3, erzeugt aus den Gerber-Dateien" width="49%">

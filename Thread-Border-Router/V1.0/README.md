@@ -15,6 +15,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../images/Thread-Border-Router_V1.0_top.png" alt="Top side of the bare board Thread Border Router V1.0, rendered from the Gerber files" width="49%">
+  <img src="../images/Thread-Border-Router_V1.0_bottom.png" alt="Bottom side of the bare board Thread Border Router V1.0, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V1.0 is the first revision of the [Thread Border Router](../README.md). Date of the revision: 2026-12-12.
 
 ## Technical data
@@ -64,6 +71,13 @@ V1.0 is the first revision of the [Thread Border Router](../README.md). Date of 
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../images/Thread-Border-Router_V1.0_top.png" alt="Oberseite der unbestückten Platine Thread Border Router V1.0, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../images/Thread-Border-Router_V1.0_bottom.png" alt="Unterseite der unbestückten Platine Thread Border Router V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V1.0 ist die erste Fassung des [Thread Border Routers](../README.md#deutsch). Datum der Fassung: 12.12.2026.
 

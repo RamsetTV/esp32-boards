@@ -15,6 +15,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.6, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_bottom.png" alt="Bottom side of the bare board LED-Controller Lite Dev V2.6, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.6 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-12-12.
 
 ## Changes from V2.5
@@ -63,6 +70,13 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.6, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.6_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite Dev V2.6, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.6 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Datum der Fassung: 12.12.2026.
 

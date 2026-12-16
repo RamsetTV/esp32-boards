@@ -10,6 +10,17 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 *Assembly drawing of the design, top side. All parts are on the top side.*
 
+<img src="../../images/LED-Controller-Lite_V2.7_3d.png" alt="3D view of the LED-Controller Lite V2.7" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.7_3d_top.png" alt="Top side of the LED-Controller Lite V2.7, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.7_3d_bottom.png" alt="Bottom side of the LED-Controller Lite V2.7, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 <p>
   <img src="../../images/LED-Controller-Lite_V2.7_top.png" alt="Top side of the bare board LED-Controller Lite V2.7, rendered from the Gerber files" width="49%">
   <img src="../../images/LED-Controller-Lite_V2.7_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.7, seen from below, rendered from the Gerber files" width="49%">
@@ -105,6 +116,17 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 <img src="manufacturing/Assembly_LED-Controller-Lite_V2.7_top.png" alt="Bestückungsplan des LED-Controllers Lite, Fassung V2.7, Oberseite" width="640">
 
 *Bestückungsplan des Entwurfs, Oberseite. Alle Bauteile liegen auf der Oberseite.*
+
+<img src="../../images/LED-Controller-Lite_V2.7_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.7" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.7_3d_top.png" alt="Oberseite des LED-Controllers Lite V2.7, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.7_3d_bottom.png" alt="Unterseite des LED-Controllers Lite V2.7, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 <p>
   <img src="../../images/LED-Controller-Lite_V2.7_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.7, erzeugt aus den Gerber-Dateien" width="49%">

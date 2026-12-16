@@ -17,6 +17,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8_top.png" alt="Top side of the bare board LED-Controller Lite V2.8, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.8, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.8 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.7](../V2.7/README.md). Date of the revision: 2026-12-12.
 
 ## Changes from V2.7
@@ -79,6 +86,13 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.8, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.8, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.8 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.7](../V2.7/README.md#deutsch) auf. Datum der Fassung: 12.12.2026.
 

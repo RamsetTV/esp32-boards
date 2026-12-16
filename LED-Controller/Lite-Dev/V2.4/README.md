@@ -6,6 +6,17 @@
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
 
+<img src="../../images/LED-Controller-Lite-Dev_V2.4_3d.png" alt="3D view of the LED-Controller Lite Dev V2.4" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_top.png" alt="Top side of the LED-Controller Lite Dev V2.4, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_bottom.png" alt="Bottom side of the LED-Controller Lite Dev V2.4, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
 <p>
   <img src="../../images/LED-Controller-Lite-Dev_V2.4_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.4, rendered from the Gerber files" width="49%">
   <img src="../../images/LED-Controller-Lite-Dev_V2.4_bottom.png" alt="Bottom side of the bare board LED-Controller Lite Dev V2.4, seen from below, rendered from the Gerber files" width="49%">
@@ -45,6 +56,17 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 **Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.4_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.4" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_top.png" alt="Oberseite des LED-Controllers Lite Dev V2.4, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_bottom.png" alt="Unterseite des LED-Controllers Lite Dev V2.4, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 <p>
   <img src="../../images/LED-Controller-Lite-Dev_V2.4_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.4, erzeugt aus den Gerber-Dateien" width="49%">

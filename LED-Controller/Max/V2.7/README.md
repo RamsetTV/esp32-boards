@@ -17,6 +17,13 @@
 
 *Top side (left) and bottom side (right, seen from below), rendered in the same way.*
 
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7_top.png" alt="Top side of the bare board LED-Controller Max V2.7, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7_bottom.png" alt="Bottom side of the bare board LED-Controller Max V2.7, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
 V2.7 is the first published revision of the [LED-Controller Max](../README.md). It replaces the Max Dev and the Max Eco Dev with their plug-in ESP32 DevKit and the Max Eco. Date of the revision: 2026-12-12.
 
 ## Technical data
@@ -90,6 +97,13 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 </p>
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max V2.7, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Max](../README.md#deutsch). Sie ersetzt die Max Dev und die Max Eco Dev mit gestecktem ESP32 DevKit sowie die Max Eco. Datum der Fassung: 12.12.2026.
 
