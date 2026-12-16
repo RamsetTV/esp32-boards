@@ -12,27 +12,43 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 
 ## Features
 
-| Feature | | Note |
-|---|:---:|---|
-| Wi-Fi | ✅ | 2.4 GHz, provided by the soldered ESP32-S3 module |
-| Outputs for addressable LED strips | ✅ | 2 outputs, each with its own Mini blade fuse; data lines with level shifter |
-| Voltage, current and power measurement | ✅ | INA226 |
-| Temperature sensor | ✅ | on the board |
-| Microphone connector | ✅ | for an I2S microphone module (INMP441), for audio-reactive effects |
-| Motion sensor connector | ✅ | PIR sensor at pin header J11 |
-| Infrared receiver | ✅ | socket J4 for a plug-in receiver (TSOP4838), for a remote control |
-| Push button | ✅ | BOOT button, also used as the button for WLED; additional RESET button |
-| Expansion header | ✅ | J11: I2C, one GPIO, 3.3 V and 5 V |
-| Power supply 12–24 V | ✅ | from V2.8 (V2.1 to V2.6: 5–24 V); screw terminal and DC socket (5.5 × 2.1 mm, according to the part number), both with reverse polarity protection |
-| Fan connector | ❌ | |
-| Bluetooth | ❌ | WLED does not use it |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Radio 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrared transmitter | ❌ | |
-| Relay output | ❌ | |
-| Power supply via USB-C | ❌ | the onboard USB-C port is for firmware updates; it supplies only the control electronics and not the LED strips |
+| Feature | |
+|---|:---:|
+| Wi-Fi *1 | ✅ |
+| Outputs for addressable LED strips *2 | ✅ |
+| Voltage, current and power measurement *3 | ✅ |
+| Temperature sensor | ✅ |
+| Microphone connector *4 | ✅ |
+| Motion sensor connector *5 | ✅ |
+| Infrared receiver *6 | ✅ |
+| Push buttons *7 | ✅ |
+| Expansion header *8 | ✅ |
+| Power supply 12–24 V *9 | ✅ |
+| Status LEDs that can be dimmed and switched off *10 | ✅ |
+| Data outputs protected against overvoltage *11 | ✅ |
+| Fan connector | ❌ |
+| Bluetooth *12 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Radio 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrared transmitter | ❌ |
+| Relay output | ❌ |
+| Power supply via USB-C *13 | ❌ |
+
+<sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
+<sub>*2 Two outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter.</sub><br>
+<sub>*3 Supply voltage and total current at the input, measured with a measuring resistor and a measuring circuit that also reports the power.</sub><br>
+<sub>*4 Two socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
+<sub>*5 PIR motion sensor at the pin header J11.</sub><br>
+<sub>*6 Socket J4 for a plug-in infrared receiver (TSOP4838), for a remote control.</sub><br>
+<sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
+<sub>*8 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
+<sub>*9 12–24 V from V2.8 (V2.1 to V2.6: 5–24 V); screw terminal and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection; from V2.8 the DC socket has its own fuse.</sub><br>
+<sub>*10 From V2.8: the firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
+<sub>*11 From V2.8: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested.</sub><br>
+<sub>*12 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub><br>
+<sub>*13 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strips.</sub>
 
 Board size: 94 × 61 mm.
 
@@ -56,7 +72,7 @@ V2.8 is the current revision; the number V2.7 was not published. The open points
 
 No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
-Open points of the current revision V2.6:
+Open points of revision V2.6:
 
 - **Three places with a small distance between a track and a solder pad.** The distance is 4.3 to 5.0 mil (0.11 to 0.13 mm) at U11 pin 3, Q1 pin 9 and U3 pin 14. This is above the manufacturer's minimum of 3.5 mil (0.09 mm), and the design rule check reports no error.
 - **Name of the fuse holders in the placement file.** The fuse holders F1, F3 and F4 are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
@@ -84,7 +100,7 @@ All values in this section are calculated from the board data, the schematic and
 ## What has been tested
 
 - Nothing has been tested in hardware. All revisions have the status design.
-- Automatic checks of the current revision V2.6 (run on 2026-11-26): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (94 parts, no pin differences). A separate connection check found no open connection in the 56 nets that it checks (all nets except ground). There are no track ends without a connection.
+- Automatic checks of revision V2.6 (run on 2026-11-26): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (94 parts, no pin differences). A separate connection check found no open connection in the 56 nets that it checks (all nets except ground). There are no track ends without a connection.
 - The circuit of revision V2.2 was compared part by part with the circuit of the Lite Dev on 2026-11-22. The parts that differ from the Lite Dev were checked against the datasheets. No circuit fault was found.
 - The pin assignment of the integrated circuits and of the ESP32-S3 module was compared with the datasheets of the manufacturers on 2026-11-23 (revision V2.5). No wiring error was found.
 - Not checked: the voltage drop in the power path at a supply of 5 V and the heating in an enclosure. The current-carrying capacity of the copper areas was not recalculated. Electromagnetic compatibility was not examined.
@@ -92,14 +108,14 @@ All values in this section are calculated from the board data, the schematic and
 
 ## Firmware
 
-The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for all revisions. For this reason one pair of ready-made firmware images serves all revisions: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. The images have been compiled and have not been installed on a board yet. They are stored in the `firmware` folder of [V2.6](V2.6/firmware/README.md); the README of every other `firmware` folder links to them and lists their SHA256 values. Details are in the README of each `firmware` folder.
+The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for the revisions V2.1 to V2.6. For this reason one pair of ready-made firmware images serves these revisions: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. They are stored in the `firmware` folder of [V2.6](V2.6/firmware/README.md); the README of the `firmware` folders of V2.1 to V2.5 links to them and lists their SHA256 values. V2.8 has its own pair of images in its [`firmware`](V2.8/firmware/README.md) folder, because the firmware of V2.8 also sets the brightness of the status LEDs (GPIO 16). The images have been compiled and have not been installed on a board yet. Details are in the README of each `firmware` folder.
 
 ## Notes on the files
 
 - The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - The placement file (CPL) lists all 94 parts. The BOM lists 83 parts. The following 11 parts are missing in the BOM: the fuse holders F1, F3 and F4, the DC socket J2, the socket strips J8 and J9 for the microphone, the pin header J11, the output terminals J12 and J13, the slide switch SW1 and the push button SW2. The CPL file names these parts. All of them are through-hole parts, which are excluded from the BOM in the design.
-- Schematics as PDF exist for V2.1, V2.2 and V2.3. No schematic has been drawn yet for V2.4, V2.5 and V2.6. V2.4 and V2.6 do not change the circuit; they move connectors on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
-- The documents are currently in German.
+- Schematics as PDF exist for V2.1, V2.2, V2.3 and V2.8. No schematic has been drawn for V2.4, V2.5 and V2.6. V2.4 and V2.6 do not change the circuit; they move connectors on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
+- The documents of V2.1 to V2.6 are in German; the documents of V2.8 are in English.
 - Technical documentation: (coming soon)
 - 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
@@ -123,27 +139,43 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 
 ## Funktionen
 
-| Funktion | | Hinweis |
-|---|:---:|---|
-| WLAN | ✅ | 2,4 GHz, über das aufgelötete ESP32-S3-Modul |
-| Ausgänge für adressierbare LED-Streifen | ✅ | 2 Ausgänge, jeder mit eigener Mini-Flachsicherung; Datenleitungen mit Pegelwandler |
-| Messung von Spannung, Strom und Leistung | ✅ | INA226 |
-| Temperatursensor | ✅ | auf der Platine |
-| Mikrofonanschluss | ✅ | für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte |
-| Anschluss für Bewegungsmelder | ✅ | PIR-Sensor an der Stiftleiste J11 |
-| Infrarot-Empfänger | ✅ | Buchsenleiste J4 für einen gesteckten Empfänger (TSOP4838), für eine Fernbedienung |
-| Taster | ✅ | BOOT-Taster, zugleich Taster für WLED; zusätzlich ein RESET-Taster |
-| Erweiterungsanschluss | ✅ | J11: I2C, ein GPIO, 3,3 V und 5 V |
-| Stromversorgung 12–24 V | ✅ | ab V2.8 (V2.1 bis V2.6: 5–24 V); Schraubklemme und DC-Buchse (5,5 × 2,1 mm, laut Typenbezeichnung), beide mit Verpolungsschutz |
-| Lüfteranschluss | ❌ | |
-| Bluetooth | ❌ | WLED nutzt es nicht |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Funk 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrarot-Sender | ❌ | |
-| Relaisausgang | ❌ | |
-| Stromversorgung über USB-C | ❌ | der Onboard-USB-C-Anschluss dient für Firmware-Updates; er versorgt nur die Steuerelektronik und nicht die LED-Streifen |
+| Funktion | |
+|---|:---:|
+| WLAN *1 | ✅ |
+| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
+| Messung von Spannung, Strom und Leistung *3 | ✅ |
+| Temperatursensor | ✅ |
+| Mikrofonanschluss *4 | ✅ |
+| Anschluss für Bewegungsmelder *5 | ✅ |
+| Infrarot-Empfänger *6 | ✅ |
+| Taster *7 | ✅ |
+| Erweiterungsanschluss *8 | ✅ |
+| Stromversorgung 12–24 V *9 | ✅ |
+| Status-LEDs dimmbar und abschaltbar *10 | ✅ |
+| Datenausgänge gegen Überspannung geschützt *11 | ✅ |
+| Lüfteranschluss | ❌ |
+| Bluetooth *12 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Funk 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrarot-Sender | ❌ |
+| Relaisausgang | ❌ |
+| Stromversorgung über USB-C *13 | ❌ |
+
+<sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
+<sub>*2 Zwei Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand und einer Messschaltung, die auch die Leistung meldet.</sub><br>
+<sub>*4 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
+<sub>*5 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
+<sub>*6 Buchsenleiste J4 für einen gesteckten Infrarot-Empfänger (TSOP4838), für eine Fernbedienung.</sub><br>
+<sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
+<sub>*8 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
+<sub>*9 12–24 V ab V2.8 (V2.1 bis V2.6: 5–24 V); Schraubklemme und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz; ab V2.8 hat die DC-Buchse eine eigene Sicherung.</sub><br>
+<sub>*10 Ab V2.8: Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
+<sub>*11 Ab V2.8: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet.</sub><br>
+<sub>*12 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
+<sub>*13 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen.</sub>
 
 Größe der Platine: 94 × 61 mm.
 
@@ -167,7 +199,7 @@ V2.8 ist die aktuelle Fassung; die Nummer V2.7 wurde nicht veröffentlicht. Die 
 
 Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
-Offene Punkte der aktuellen Fassung V2.6:
+Offene Punkte der Fassung V2.6:
 
 - **Drei Stellen mit geringem Abstand zwischen einer Leiterbahn und einer Lötfläche.** Der Abstand beträgt 4,3 bis 5,0 mil (0,11 bis 0,13 mm) an U11 Pin 3, Q1 Pin 9 und U3 Pin 14. Das liegt über dem Mindestwert des Fertigers von 3,5 mil (0,09 mm), und die Prüfung der Entwurfsregeln meldet keinen Fehler.
 - **Name der Sicherungshalter in der Bestückungsdatei.** Die Sicherungshalter F1, F3 und F4 sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
@@ -195,7 +227,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 ## Was getestet ist
 
 - In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
-- Automatische Prüfungen der aktuellen Fassung V2.6 (ausgeführt am 26.11.2026): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (94 Bauteile, keine Abweichung bei den Anschlüssen). Eine eigene Verbindungsprüfung hat in den 56 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung.
+- Automatische Prüfungen der Fassung V2.6 (ausgeführt am 26.11.2026): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (94 Bauteile, keine Abweichung bei den Anschlüssen). Eine eigene Verbindungsprüfung hat in den 56 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung.
 - Die Schaltung der Fassung V2.2 wurde am 22.11.2026 Bauteil für Bauteil mit der Schaltung der Lite Dev verglichen. Die Bauteile, die von der Lite Dev abweichen, wurden gegen die Datenblätter geprüft. Dabei wurde kein Schaltungsfehler gefunden.
 - Die Anschlussbelegung der integrierten Schaltungen und des ESP32-S3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen (Fassung V2.5). Dabei wurde kein Verdrahtungsfehler gefunden.
 - Nicht geprüft: der Spannungsabfall im Leistungsweg bei einer Versorgung mit 5 V und die Erwärmung in einem Gehäuse. Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Die elektromagnetische Verträglichkeit wurde nicht untersucht.
@@ -203,14 +235,14 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Firmware
 
-Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images allen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Sie liegen im Ordner `firmware` der [V2.6](V2.6/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` verweist darauf und nennt ihre SHA256-Werte. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
+Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für die Fassungen V2.1 bis V2.6 gleich. Deshalb dient ein Paar fertiger Firmware-Images diesen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Sie liegen im Ordner `firmware` der [V2.6](V2.6/firmware/README.md#deutsch); die README der Ordner `firmware` der V2.1 bis V2.5 verweist darauf und nennt ihre SHA256-Werte. Die V2.8 hat ein eigenes Paar Images in ihrem Ordner [`firmware`](V2.8/firmware/README.md#deutsch), weil die Firmware der V2.8 zusätzlich die Helligkeit der Status-LEDs einstellt (GPIO 16). Die Images sind übersetzt und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 
 - Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die Bestückungsdatei (CPL) enthält alle 94 Bauteile. Die BOM enthält 83 Bauteile. Die folgenden 11 Bauteile fehlen in der BOM: die Sicherungshalter F1, F3 und F4, die DC-Buchse J2, die Buchsenleisten J8 und J9 für das Mikrofon, die Stiftleiste J11, die Ausgangsklemmen J12 und J13, der Schiebeschalter SW1 und der Taster SW2. Die CPL-Datei nennt diese Bauteile. Alle sind bedrahtete Bauteile, die im Entwurf von der BOM ausgenommen sind.
-- Schaltpläne als PDF gibt es für V2.1, V2.2 und V2.3. Für V2.4, V2.5 und V2.6 ist noch kein Schaltplan gezeichnet. V2.4 und V2.6 ändern die Schaltung nicht, sondern versetzen Anschlüsse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
-- Die Dokumente sind derzeit in deutscher Sprache.
+- Schaltpläne als PDF gibt es für V2.1, V2.2, V2.3 und V2.8. Für V2.4, V2.5 und V2.6 ist kein Schaltplan gezeichnet. V2.4 und V2.6 ändern die Schaltung nicht, sondern versetzen Anschlüsse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
+- Die Dokumente der V2.1 bis V2.6 sind in deutscher Sprache, die der V2.8 in englischer Sprache.
 - Technische Dokumentation: (folgt)
 - 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)

@@ -17,6 +17,7 @@ The board has two copper layers. All parts are on the top side.
 
 ## Notes for the order
 
+- **Copper weight: 1 oz (35 µm) on both layers.** The board is designed and checked for this copper weight, the standard option at JLCPCB ("Outer Copper Weight" 1 oz). With 2 oz copper the solder mask bridge of 0.165 mm at the shield of the USB-C socket J3 would be narrower than the minimum of 0.20 mm that JLCPCB states for 2 oz. The current values on the page of the board apply to 1 oz.
 - **Rotation:** the rotation values in both CPL files are taken unchanged from EasyEDA Pro. No correction for an assembly service is applied. In the placement preview of the assembly service, pin 1 or the cathode mark of every polarised part must be checked (diodes, LEDs, integrated circuits, transistors).
 - **Vias:** tented vias are selected for the order (vias covered with solder mask, option "Tented vias" at JLCPCB).
 - **Designators:** not every designator is printed on the board. The designators of resistors, capacitors, diodes, transistors, inductors and ferrite beads are not printed.
@@ -45,6 +46,7 @@ Die Platine hat zwei Kupferlagen. Alle Bauteile liegen auf der Oberseite.
 
 ## Hinweise für die Bestellung
 
+- **Kupferstärke: 1 oz (35 µm) auf beiden Lagen.** Die Platine ist für diese Kupferstärke ausgelegt und geprüft, die Standardoption bei JLCPCB („Outer Copper Weight“ 1 oz). Mit 2 oz wäre der Lötstoppsteg von 0,165 mm am Schirm der USB-C-Buchse J3 schmaler als das Minimum von 0,20 mm, das JLCPCB für 2 oz angibt. Die Stromwerte auf der Seite der Platine gelten für 1 oz.
 - **Drehung:** Die Drehwerte in beiden CPL-Dateien sind unverändert aus EasyEDA Pro übernommen. Eine Korrektur für einen Bestückungsdienst ist nicht eingetragen. In der Bestückungsvorschau des Bestückungsdienstes muss bei jedem gepolten Bauteil Pin 1 bzw. die Kathodenmarke geprüft werden (Dioden, LEDs, integrierte Schaltungen, Transistoren).
 - **Vias:** Für die Bestellung werden abgedeckte Vias gewählt (Vias mit Lötstopplack überdeckt, Option „Tented vias“ bei JLCPCB).
 - **Bezeichner:** Nicht alle Bezeichner sind auf der Platine gedruckt. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren, Spulen und Ferriten fehlen auf der Platine.

@@ -8,24 +8,41 @@ The DMX Mini PoE connects one DMX512 line to the network. The DMX port is galvan
 
 ## Features
 
-| Feature | | Note |
-|---|:---:|---|
-| DMX512, galvanically isolated | ✅ | ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 |
-| DMX: send or receive | ✅ | selected by the firmware; after every start the port receives |
-| XLR sockets | ✅ | XLR3 (NC3FAH1) and XLR5 (NC5FAH), both female, connected in parallel |
-| Termination 120 ohm | ✅ | jumper, not changed by the firmware |
-| LAN 10/100 Mbit/s | ✅ | W5500, RJ45 socket HY931147C |
-| Power over Ethernet | ✅ | IEEE 802.3af, module DP9900MTB-5V1.8A (SDAPO, output 5 V) |
-| Power supply through USB-C (5 V) | ✅ | electronic fuse TPS259470A; PoE has priority over USB-C |
-| Wi-Fi | ✅ | second connection through the ESP32-S3 module |
-| Firmware updates through the USB-C port | ✅ | |
-| Status LED and LED for the DMX channel | ✅ | dimmable by the firmware |
-| LEDs of the RJ45 socket | ✅ | dimmable as a pair |
-| BOOT button | ✅ | |
-| Test points | ✅ | 12 |
-| Second DMX channel | ❌ | |
-| Relay, infrared, radio | ❌ | |
-| Bluetooth | ❌ | the module has it, the firmware does not use it |
+| Feature | |
+|---|:---:|
+| DMX512, galvanically isolated *1 | ✅ |
+| DMX: sending or receiving *2 | ✅ |
+| XLR sockets *3 | ✅ |
+| Termination 120 ohm *4 | ✅ |
+| LAN *5 | ✅ |
+| Power over Ethernet *6 | ✅ |
+| Power supply through USB-C (5 V) *7 | ✅ |
+| Electronic fuses at the power inputs *8 | ✅ |
+| Surge protection at the power inputs *9 | ✅ |
+| ESD protection at the USB-C data lines | ✅ |
+| Wi-Fi *10 | ✅ |
+| Firmware updates through the USB-C port | ✅ |
+| Dimmable status LED and LED for the DMX channel | ✅ |
+| LEDs of the RJ45 socket *11 | ✅ |
+| BOOT button | ✅ |
+| Test points *12 | ✅ |
+| Second DMX channel | ❌ |
+| Relay, infrared, radio | ❌ |
+| Bluetooth *13 | ❌ |
+
+<sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
+<sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
+<sub>*3 One XLR3 socket and one XLR5 socket, both female, connected in parallel.</sub><br>
+<sub>*4 Set with a jumper; the firmware can neither read nor change it.</sub><br>
+<sub>*5 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
+<sub>*6 IEEE 802.3af through the RJ45 socket, PoE module with an output of 5 V; PoE has priority over USB-C, and the switch-over needs no firmware.</sub><br>
+<sub>*7 5 V without negotiation (5.1 kohm at the CC lines); USB Power Delivery is not supported.</sub><br>
+<sub>*8 One electronic fuse each for USB-C and PoE; each limits the current to about 2 A (design value, not measured), switches off at overvoltage and blocks reverse current into the source.</sub><br>
+<sub>*9 Protection diodes against voltage spikes at the USB-C input (designed for operation at 5 V) and at the input of the PoE module.</sub><br>
+<sub>*10 Wi-Fi of the ESP32-S3 module (2.4 GHz) as second connection in addition to LAN.</sub><br>
+<sub>*11 The LEDs show link and activity; the firmware dims them as a pair, with at least 5 % brightness.</sub><br>
+<sub>*12 12 test points for supplies and signals.</sub><br>
+<sub>*13 The ESP32-S3 module has Bluetooth; the firmware does not use it.</sub>
 
 ## Revisions
 
@@ -52,24 +69,41 @@ Der DMX Mini PoE verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 
 ## Funktionen
 
-| Funktion | | Hinweis |
-|---|:---:|---|
-| DMX512, galvanisch getrennt | ✅ | ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 |
-| DMX: Senden oder Empfangen | ✅ | von der Firmware gewählt; nach jedem Start empfängt der Anschluss |
-| XLR-Buchsen | ✅ | XLR3 (NC3FAH1) und XLR5 (NC5FAH), beide weiblich, parallel geschaltet |
-| Abschluss 120 Ohm | ✅ | Steckbrücke, von der Firmware nicht verändert |
-| LAN 10/100 Mbit/s | ✅ | W5500, RJ45-Buchse HY931147C |
-| Power over Ethernet | ✅ | IEEE 802.3af, Modul DP9900MTB-5V1.8A (SDAPO, Ausgang 5 V) |
-| Stromversorgung über USB-C (5 V) | ✅ | elektronische Sicherung TPS259470A; PoE hat Vorrang vor USB-C |
-| WLAN | ✅ | zweite Verbindung über das Modul ESP32-S3 |
-| Firmware-Updates über den USB-C-Anschluss | ✅ | |
-| Status-LED und LED für den DMX-Kanal | ✅ | von der Firmware dimmbar |
-| LEDs der RJ45-Buchse | ✅ | als Paar dimmbar |
-| Taster BOOT | ✅ | |
-| Testpunkte | ✅ | 12 |
-| Zweiter DMX-Kanal | ❌ | |
-| Relais, Infrarot, Funk | ❌ | |
-| Bluetooth | ❌ | das Modul hat es, die Firmware nutzt es nicht |
+| Funktion | |
+|---|:---:|
+| DMX512, galvanisch getrennt *1 | ✅ |
+| DMX: Senden oder Empfangen *2 | ✅ |
+| XLR-Buchsen *3 | ✅ |
+| Abschluss 120 Ohm *4 | ✅ |
+| LAN *5 | ✅ |
+| Power over Ethernet *6 | ✅ |
+| Stromversorgung über USB-C (5 V) *7 | ✅ |
+| Elektronische Sicherungen an den Versorgungseingängen *8 | ✅ |
+| Überspannungsschutz an den Versorgungseingängen *9 | ✅ |
+| ESD-Schutz an den USB-C-Datenleitungen | ✅ |
+| WLAN *10 | ✅ |
+| Firmware-Updates über den USB-C-Anschluss | ✅ |
+| Dimmbare Status-LED und LED für den DMX-Kanal | ✅ |
+| LEDs der RJ45-Buchse *11 | ✅ |
+| Taster BOOT | ✅ |
+| Testpunkte *12 | ✅ |
+| Zweiter DMX-Kanal | ❌ |
+| Relais, Infrarot, Funk | ❌ |
+| Bluetooth *13 | ❌ |
+
+<sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
+<sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
+<sub>*3 Eine XLR3-Buchse und eine XLR5-Buchse, beide weiblich, parallel geschaltet.</sub><br>
+<sub>*4 Mit einer Steckbrücke gesetzt; die Firmware kann ihn weder lesen noch ändern.</sub><br>
+<sub>*5 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
+<sub>*6 IEEE 802.3af über die RJ45-Buchse, PoE-Modul mit 5 V Ausgangsspannung; PoE hat Vorrang vor USB-C, die Umschaltung braucht keine Firmware.</sub><br>
+<sub>*7 5 V ohne Aushandlung (5,1 kOhm an den CC-Leitungen); USB Power Delivery wird nicht unterstützt.</sub><br>
+<sub>*8 Je eine elektronische Sicherung für USB-C und PoE; jede begrenzt den Strom auf etwa 2 A (Auslegungswert, nicht gemessen), schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.</sub><br>
+<sub>*9 Schutzdioden gegen Spannungsspitzen am USB-C-Eingang (ausgelegt für den Betrieb mit 5 V) und am Eingang des PoE-Moduls.</sub><br>
+<sub>*10 WLAN des ESP32-S3-Moduls (2,4 GHz) als zweite Verbindung neben LAN.</sub><br>
+<sub>*11 Die LEDs zeigen Verbindung und Aktivität; die Firmware dimmt sie als Paar, mit mindestens 5 % Helligkeit.</sub><br>
+<sub>*12 12 Testpunkte für Versorgungen und Signale.</sub><br>
+<sub>*13 Das ESP32-S3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub>
 
 ## Fassungen
 

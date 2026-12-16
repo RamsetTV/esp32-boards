@@ -27,30 +27,45 @@ Variants marked "planned" have no folder in this repository yet. Their data can 
 | Preview | <img src="images/DMX-Pico_V1.0_3d.png" width="130" alt="3D view of the DMX Pico V1.0"> | <img src="images/DMX-Mini-USB-C_V1.0_3d.png" width="130" alt="3D view of the DMX Mini USB-C V1.0"> | <img src="images/DMX-Mini-PoE_V1.0_3d.png" width="130" alt="3D view of the DMX Mini PoE V1.0"> |
 | Revision in this table | V1.0 | V1.0 | V1.0 |
 | Status | design | design | design |
+| ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
+| Firmware | ESPHome | ESPHome | ESPHome |
 | DMX channels | 1 | 1 | 1 |
-| XLR sockets (female) | 1 × XLR3 | 1 × XLR3 and 1 × XLR5, in parallel | 1 × XLR3 and 1 × XLR5, in parallel |
-| DMX512, send or receive (selected by the firmware) | ✅ | ✅ | ✅ |
-| Galvanic isolation of the DMX port | ✅ | ✅ | ✅ |
-| Termination 120 ohm with a jumper | ✅ | ✅ | ✅ |
-| Wi-Fi (2.4 GHz, through the ESP module) | ✅ | ✅ | ✅ second connection |
-| Power supply through USB-C (5 V) | ✅ | ✅ | ✅ |
-| Electronic fuse at the power input (current limit: design value, not measured) | ✅ about 1 A | ✅ about 1 A | ✅ about 2 A, one fuse each for USB-C and PoE |
-| Protection diode at the power input | ✅ USB-C | ✅ USB-C | ✅ USB-C and PoE |
-| Firmware updates through the USB-C port | ✅ | ✅ | ✅ |
-| Status LEDs that can be switched off | ✅ dimmable | ✅ dimmable, also the LED for the DMX channel | ✅ dimmable, also the LED for the DMX channel and the LEDs of the RJ45 socket |
-| Push button | ✅ BOOT | ✅ BOOT | ✅ BOOT |
-| Ethernet | ❌ | ❌ | ✅ W5500, 10/100 Mbit/s |
-| Power over Ethernet (IEEE 802.3af) | ❌ | ❌ | ✅ has priority over USB-C |
-| Test points | ❌ | ✅ 10 | ✅ 12 |
-| Firmware | ESPHome | ESPHome | ESPHome | ESPHome |
-| ESP module | ESP32-C3-MINI-1-N4, soldered | ESP32-S3-WROOM-1-N8, soldered | ESP32-S3-WROOM-1-N8, soldered |
-| Through-hole parts, soldered by hand | 3: XLR3 socket, jumper header, isolated DC/DC converter | 4: XLR3 socket, XLR5 socket, jumper header, isolated DC/DC converter | 5: XLR3 socket, XLR5 socket, RJ45 socket, jumper header, isolated DC/DC converter |
+| XLR sockets (female) | 1 × XLR3 | 1 × XLR3 and 1 × XLR5 *1 | 1 × XLR3 and 1 × XLR5 *1 |
+| Through-hole parts, soldered by hand *2 | 3 | 4 | 5 |
 | Surface-mounted parts for machine assembly | 56 | 57 | 120 |
 | Mounting holes | 2 × M3 | 3 × M3 | 4 × M3 |
 | Size in mm | 45 × 50 | 75.6 × 50 | 86.5 × 64 |
+| Enclosure | not yet available | not yet available | not yet available |
+| DMX512, sending or receiving *3 | ✅ | ✅ | ✅ |
+| Galvanic isolation of the DMX port *4 | ✅ | ✅ | ✅ |
+| Termination 120 ohm *5 | ✅ | ✅ | ✅ |
+| Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ *6 |
+| Power supply through USB-C (5 V) *7 | ✅ | ✅ | ✅ |
+| Electronic fuse at the power input *8 | ✅ | ✅ | ✅ |
+| Surge protection at the power input *9 | ✅ | ✅ | ✅ |
+| ESD protection at the USB-C data lines | ✅ | ✅ | ✅ |
+| Firmware updates through the USB-C port | ✅ | ✅ | ✅ |
+| Dimmable status LEDs *10 | ✅ | ✅ | ✅ |
+| BOOT button | ✅ | ✅ | ✅ |
+| Test points *11 | ❌ | ✅ | ✅ |
+| Ethernet *12 | ❌ | ❌ | ✅ |
+| Power over Ethernet *13 | ❌ | ❌ | ✅ |
 | Second DMX channel | ❌ | ❌ | ❌ |
 | Relay, infrared, radio | ❌ | ❌ | ❌ |
-| Enclosure | not yet available | not yet available | not yet available |
+
+<sub>*1 The XLR3 socket and the XLR5 socket are connected in parallel.</sub><br>
+<sub>*2 Pico: XLR3 socket, jumper header, isolated DC/DC converter. Mini USB-C: in addition the XLR5 socket. Mini PoE: in addition the XLR5 socket and the RJ45 socket.</sub><br>
+<sub>*3 The firmware selects the direction; after every start the port receives and its driver is off.</sub><br>
+<sub>*4 The DMX side has its own isolated 5 V supply; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
+<sub>*5 Set with a jumper; the firmware can neither read nor change it.</sub><br>
+<sub>*6 Mini PoE: Wi-Fi is the second connection in addition to LAN.</sub><br>
+<sub>*7 5 V without negotiation (5.1 kohm at the CC lines); USB Power Delivery is not supported.</sub><br>
+<sub>*8 Switches off at overvoltage and blocks reverse current into the source. Current limit about 1 A on the Pico and the Mini USB-C; on the Mini PoE one fuse each for USB-C and PoE with about 2 A each (design values, not measured).</sub><br>
+<sub>*9 Protection diode against voltage spikes at the USB-C input, designed for operation at 5 V; on the Mini PoE also at the input of the PoE module.</sub><br>
+<sub>*10 The firmware sets the brightness of the status LED. Mini USB-C and Mini PoE: also of the LED for the DMX channel. Mini PoE: also of the two LEDs of the RJ45 socket, as a pair and with at least 5 % brightness.</sub><br>
+<sub>*11 Mini USB-C: 10, Mini PoE: 12 test points for supplies and signals.</sub><br>
+<sub>*12 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
+<sub>*13 IEEE 802.3af; PoE has priority over USB-C, and the switch-over needs no firmware.</sub>
 
 ## Notes on the table
 
@@ -124,30 +139,45 @@ Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ord
 | Vorschau | <img src="images/DMX-Pico_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Pico V1.0"> | <img src="images/DMX-Mini-USB-C_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Mini USB-C V1.0"> | <img src="images/DMX-Mini-PoE_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Mini PoE V1.0"> |
 | Fassung in dieser Tabelle | V1.0 | V1.0 | V1.0 |
 | Status | Entwurf | Entwurf | Entwurf |
+| ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
+| Firmware | ESPHome | ESPHome | ESPHome |
 | DMX-Kanäle | 1 | 1 | 1 |
-| XLR-Buchsen (weiblich) | 1 × XLR3 | 1 × XLR3 und 1 × XLR5, parallel | 1 × XLR3 und 1 × XLR5, parallel |
-| DMX512, Senden oder Empfangen (von der Firmware gewählt) | ✅ | ✅ | ✅ |
-| Galvanische Trennung des DMX-Anschlusses | ✅ | ✅ | ✅ |
-| Abschluss 120 Ohm mit Steckbrücke | ✅ | ✅ | ✅ |
-| WLAN (2,4 GHz, über das ESP-Modul) | ✅ | ✅ | ✅ zweite Verbindung |
-| Stromversorgung über USB-C (5 V) | ✅ | ✅ | ✅ |
-| Elektronische Sicherung am Versorgungseingang (Strombegrenzung: Auslegungswert, nicht gemessen) | ✅ etwa 1 A | ✅ etwa 1 A | ✅ etwa 2 A, je eine Sicherung für USB-C und PoE |
-| Schutzdiode am Versorgungseingang | ✅ USB-C | ✅ USB-C | ✅ USB-C und PoE |
-| Firmware-Updates über den USB-C-Anschluss | ✅ | ✅ | ✅ |
-| Abschaltbare Status-LEDs | ✅ dimmbar | ✅ dimmbar, auch die LED für den DMX-Kanal | ✅ dimmbar, auch die LED für den DMX-Kanal und die LEDs der RJ45-Buchse |
-| Taster | ✅ BOOT | ✅ BOOT | ✅ BOOT |
-| Ethernet | ❌ | ❌ | ✅ W5500, 10/100 Mbit/s |
-| Power over Ethernet (IEEE 802.3af) | ❌ | ❌ | ✅ mit Vorrang vor USB-C |
-| Testpunkte | ❌ | ✅ 10 | ✅ 12 |
-| Firmware | ESPHome | ESPHome | ESPHome | ESPHome |
-| ESP-Modul | ESP32-C3-MINI-1-N4, aufgelötet | ESP32-S3-WROOM-1-N8, aufgelötet | ESP32-S3-WROOM-1-N8, aufgelötet |
-| Bedrahtete Bauteile, von Hand gelötet | 3: XLR3-Buchse, Stiftleiste für die Steckbrücke, getrennter DC/DC-Wandler | 4: XLR3-Buchse, XLR5-Buchse, Stiftleiste für die Steckbrücke, getrennter DC/DC-Wandler | 5: XLR3-Buchse, XLR5-Buchse, RJ45-Buchse, Stiftleiste für die Steckbrücke, getrennter DC/DC-Wandler |
+| XLR-Buchsen (weiblich) | 1 × XLR3 | 1 × XLR3 und 1 × XLR5 *1 | 1 × XLR3 und 1 × XLR5 *1 |
+| Bedrahtete Bauteile, von Hand gelötet *2 | 3 | 4 | 5 |
 | Oberflächenmontierte Bauteile für die maschinelle Bestückung | 56 | 57 | 120 |
 | Befestigungslöcher | 2 × M3 | 3 × M3 | 4 × M3 |
 | Größe in mm | 45 × 50 | 75,6 × 50 | 86,5 × 64 |
+| Gehäuse | noch nicht verfügbar | noch nicht verfügbar | noch nicht verfügbar |
+| DMX512, Senden oder Empfangen *3 | ✅ | ✅ | ✅ |
+| Galvanische Trennung des DMX-Anschlusses *4 | ✅ | ✅ | ✅ |
+| Abschluss 120 Ohm *5 | ✅ | ✅ | ✅ |
+| WLAN (2,4 GHz) | ✅ | ✅ | ✅ *6 |
+| Stromversorgung über USB-C (5 V) *7 | ✅ | ✅ | ✅ |
+| Elektronische Sicherung am Versorgungseingang *8 | ✅ | ✅ | ✅ |
+| Überspannungsschutz am Versorgungseingang *9 | ✅ | ✅ | ✅ |
+| ESD-Schutz an den USB-C-Datenleitungen | ✅ | ✅ | ✅ |
+| Firmware-Updates über den USB-C-Anschluss | ✅ | ✅ | ✅ |
+| Dimmbare Status-LEDs *10 | ✅ | ✅ | ✅ |
+| Taster BOOT | ✅ | ✅ | ✅ |
+| Testpunkte *11 | ❌ | ✅ | ✅ |
+| Ethernet *12 | ❌ | ❌ | ✅ |
+| Power over Ethernet *13 | ❌ | ❌ | ✅ |
 | Zweiter DMX-Kanal | ❌ | ❌ | ❌ |
 | Relais, Infrarot, Funk | ❌ | ❌ | ❌ |
-| Gehäuse | noch nicht verfügbar | noch nicht verfügbar | noch nicht verfügbar |
+
+<sub>*1 Die XLR3-Buchse und die XLR5-Buchse sind parallel geschaltet.</sub><br>
+<sub>*2 Pico: XLR3-Buchse, Stiftleiste für die Steckbrücke, getrennter DC/DC-Wandler. Mini USB-C: zusätzlich die XLR5-Buchse. Mini PoE: zusätzlich die XLR5-Buchse und die RJ45-Buchse.</sub><br>
+<sub>*3 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss, und sein Treiber ist aus.</sub><br>
+<sub>*4 Die DMX-Seite hat eine eigene, galvanisch getrennte 5-V-Versorgung; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
+<sub>*5 Mit einer Steckbrücke gesetzt; die Firmware kann ihn weder lesen noch ändern.</sub><br>
+<sub>*6 Mini PoE: WLAN ist die zweite Verbindung neben LAN.</sub><br>
+<sub>*7 5 V ohne Aushandlung (5,1 kOhm an den CC-Leitungen); USB Power Delivery wird nicht unterstützt.</sub><br>
+<sub>*8 Schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle. Strombegrenzung etwa 1 A beim Pico und beim Mini USB-C; beim Mini PoE je eine Sicherung für USB-C und PoE mit jeweils etwa 2 A (Auslegungswerte, nicht gemessen).</sub><br>
+<sub>*9 Schutzdiode gegen Spannungsspitzen am USB-C-Eingang, ausgelegt für den Betrieb mit 5 V; beim Mini PoE auch am Eingang des PoE-Moduls.</sub><br>
+<sub>*10 Die Firmware stellt die Helligkeit der Status-LED ein. Mini USB-C und Mini PoE: auch die der LED für den DMX-Kanal. Mini PoE: auch die der beiden LEDs der RJ45-Buchse, als Paar und mit mindestens 5 % Helligkeit.</sub><br>
+<sub>*11 Mini USB-C: 10, Mini PoE: 12 Testpunkte für Versorgungen und Signale.</sub><br>
+<sub>*12 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
+<sub>*13 IEEE 802.3af; PoE hat Vorrang vor USB-C, die Umschaltung braucht keine Firmware.</sub>
 
 ## Hinweise zur Tabelle
 

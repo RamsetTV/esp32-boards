@@ -16,27 +16,40 @@ Until 2026-12-10 the name of this variant was "Max". The schematic PDFs of V2.1 
 
 ## Features
 
-| Feature | | Note |
-|---|:---:|---|
-| Wi-Fi | ✅ | 2.4 GHz, provided by the ESP32 module |
-| Outputs for addressable LED strips | ✅ | 8 outputs, each with its own Mini blade fuse: outputs 1 to 4 with the supply voltage, outputs 5 to 8 with 5 V; data lines with level shifter |
-| Voltage, current and power measurement | ✅ | two INA226 (U5 at the measuring resistor RS1, U9 at the measuring resistor RS2 of the 5 V outputs); input voltage also through a voltage divider at GPIO 36 |
-| Temperature sensor | ✅ | on the board |
-| Fan connector | ✅ | PWM speed control and speed signal |
-| Microphone connector | ✅ | for an I2S microphone module (INMP441), for audio-reactive effects |
-| Motion sensor connector | ✅ | PIR sensor at pin header J11 |
-| Infrared receiver | ✅ | for a remote control |
-| Push button | ✅ | |
-| Expansion header | ✅ | J11: I2C, one GPIO, 3.3 V and 5 V |
-| Power supply 12–24 V | ✅ | XT60 connector and DC socket (5.5 × 2.1 mm, according to the part number), both with reverse polarity protection; in addition the terminal J4 for an external 5 V supply of the 5 V outputs, with reverse polarity and overvoltage protection |
-| Power supply via USB-C | ✅ | only V2.1 to V2.5: input for USB-C Power Delivery (20 V, or 12 V with the jumper JP1 closed), removed in V2.6; the USB port of the DevKit is for firmware updates only |
-| Bluetooth | ❌ | WLED does not use it |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Radio 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrared transmitter | ❌ | |
-| Relay output | ❌ | |
+| Feature | |
+|---|:---:|
+| Wi-Fi *1 | ✅ |
+| Outputs for addressable LED strips *2 | ✅ |
+| Voltage, current and power measurement *3 | ✅ |
+| Temperature sensor | ✅ |
+| Fan connector *4 | ✅ |
+| Microphone connector *5 | ✅ |
+| Motion sensor connector *6 | ✅ |
+| Infrared receiver | ✅ |
+| Push button | ✅ |
+| Expansion header *7 | ✅ |
+| Power supply 12–24 V *8 | ✅ |
+| Input for an external 5 V supply *9 | ✅ |
+| Power supply via USB-C *10 | ✅ |
+| Bluetooth *11 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Radio 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrared transmitter | ❌ |
+| Relay output | ❌ |
+
+<sub>*1 2.4 GHz Wi-Fi of the plug-in ESP32 DevKitC.</sub><br>
+<sub>*2 Eight outputs, each with its own blade fuse (type Mini): outputs 1 to 4 with the supply voltage, outputs 5 to 8 with 5 V; the data lines are driven by a level shifter.</sub><br>
+<sub>*3 Two measuring circuits for current, voltage and power: one at the input, one in the 5 V supply of the outputs 5 to 8; the ESP32 also measures the input voltage through a voltage divider.</sub><br>
+<sub>*4 Fan connector with PWM speed control and speed signal.</sub><br>
+<sub>*5 Socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
+<sub>*6 PIR motion sensor at the pin header J11.</sub><br>
+<sub>*7 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
+<sub>*8 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection.</sub><br>
+<sub>*9 Terminal J4 for an external 5 V supply of the outputs 5 to 8, with reverse polarity and overvoltage protection.</sub><br>
+<sub>*10 Only V2.1 to V2.5: input for USB-C Power Delivery (20 V, or 12 V with the jumper JP1 closed), removed in V2.6; the USB port of the DevKit is used for firmware updates only.</sub><br>
+<sub>*11 The ESP32 module has Bluetooth; WLED does not use it.</sub>
 
 A comparison with the other LED controllers is on the page [LED-Controller](../README.md).
 
@@ -110,27 +123,40 @@ Bis zum 10.12.2026 hieß diese Variante „Max“. Die Schaltplan-PDF der V2.1 b
 
 ## Funktionen
 
-| Funktion | | Hinweis |
-|---|:---:|---|
-| WLAN | ✅ | 2,4 GHz, über das ESP32-Modul |
-| Ausgänge für adressierbare LED-Streifen | ✅ | 8 Ausgänge, jeder mit eigener Mini-Flachsicherung: Ausgänge 1 bis 4 mit der Versorgungsspannung, Ausgänge 5 bis 8 mit 5 V; Datenleitungen mit Pegelwandler |
-| Messung von Spannung, Strom und Leistung | ✅ | zwei INA226 (U5 am Messwiderstand RS1, U9 am Messwiderstand RS2 der 5-V-Ausgänge); Eingangsspannung zusätzlich über einen Spannungsteiler an GPIO 36 |
-| Temperatursensor | ✅ | auf der Platine |
-| Lüfteranschluss | ✅ | PWM-Drehzahlregelung und Drehzahlsignal |
-| Mikrofonanschluss | ✅ | für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte |
-| Anschluss für Bewegungsmelder | ✅ | PIR-Sensor an der Stiftleiste J11 |
-| Infrarot-Empfänger | ✅ | für eine Fernbedienung |
-| Taster | ✅ | |
-| Erweiterungsanschluss | ✅ | J11: I2C, ein GPIO, 3,3 V und 5 V |
-| Stromversorgung 12–24 V | ✅ | XT60-Anschluss und DC-Buchse (5,5 × 2,1 mm, laut Typenbezeichnung), beide mit Verpolungsschutz; zusätzlich die Klemme J4 für eine externe 5-V-Versorgung der 5-V-Ausgänge, mit Verpolungs- und Überspannungsschutz |
-| Stromversorgung über USB-C | ✅ | nur V2.1 bis V2.5: Eingang für USB-C Power Delivery (20 V, oder 12 V mit geschlossenem Jumper JP1), in der V2.6 entfallen; der USB-Anschluss des DevKits dient nur für Firmware-Updates |
-| Bluetooth | ❌ | WLED nutzt es nicht |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Funk 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrarot-Sender | ❌ | |
-| Relaisausgang | ❌ | |
+| Funktion | |
+|---|:---:|
+| WLAN *1 | ✅ |
+| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
+| Messung von Spannung, Strom und Leistung *3 | ✅ |
+| Temperatursensor | ✅ |
+| Lüfteranschluss *4 | ✅ |
+| Mikrofonanschluss *5 | ✅ |
+| Anschluss für Bewegungsmelder *6 | ✅ |
+| Infrarot-Empfänger | ✅ |
+| Taster | ✅ |
+| Erweiterungsanschluss *7 | ✅ |
+| Stromversorgung 12–24 V *8 | ✅ |
+| Eingang für eine externe 5-V-Versorgung *9 | ✅ |
+| Stromversorgung über USB-C *10 | ✅ |
+| Bluetooth *11 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Funk 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrarot-Sender | ❌ |
+| Relaisausgang | ❌ |
+
+<sub>*1 WLAN mit 2,4 GHz über das gesteckte ESP32 DevKitC.</sub><br>
+<sub>*2 Acht Ausgänge, jeder mit eigener Flachsicherung (Typ Mini): Ausgänge 1 bis 4 mit der Versorgungsspannung, Ausgänge 5 bis 8 mit 5 V; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*3 Zwei Messschaltungen für Strom, Spannung und Leistung: eine am Eingang, eine in der 5-V-Versorgung der Ausgänge 5 bis 8; der ESP32 misst die Eingangsspannung zusätzlich über einen Spannungsteiler.</sub><br>
+<sub>*4 Lüfteranschluss mit PWM-Drehzahlregelung und Drehzahlsignal.</sub><br>
+<sub>*5 Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
+<sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
+<sub>*7 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
+<sub>*8 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz.</sub><br>
+<sub>*9 Klemme J4 für eine externe 5-V-Versorgung der Ausgänge 5 bis 8, mit Verpolungs- und Überspannungsschutz.</sub><br>
+<sub>*10 Nur V2.1 bis V2.5: Eingang für USB-C Power Delivery (20 V, oder 12 V mit geschlossenem Jumper JP1), in der V2.6 entfallen; der USB-Anschluss des DevKits dient nur für Firmware-Updates.</sub><br>
+<sub>*11 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
 Ein Vergleich mit den anderen LED-Controllern steht auf der Seite [LED-Controller](../README.md#deutsch).
 

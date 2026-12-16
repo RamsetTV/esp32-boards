@@ -8,23 +8,39 @@ The DMX Mini USB-C connects one DMX512 line to a Wi-Fi network. The DMX port is 
 
 ## Features
 
-| Feature | | Note |
-|---|:---:|---|
-| DMX512, galvanically isolated | ✅ | ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 |
-| DMX: send or receive | ✅ | selected by the firmware; after every start the port receives |
-| XLR sockets | ✅ | XLR3 (NC3FAH1) and XLR5 (NC5FAH), both female, connected in parallel |
-| Termination 120 ohm | ✅ | jumper, not changed by the firmware |
-| Wi-Fi | ✅ | through the ESP32-S3 module |
-| Power supply through USB-C (5 V) | ✅ | electronic fuse TPS259470A |
-| USB data to the ESP32-S3 | ✅ | native USB of the ESP32-S3 through the USB-C port |
-| Firmware updates through the USB-C port | ✅ | |
-| Status LED and LED for the DMX channel | ✅ | dimmable by the firmware |
-| BOOT button | ✅ | |
-| Test points | ✅ | 10 |
-| LAN, Power over Ethernet | ❌ | see the [DMX Mini PoE](../Mini-PoE/README.md) |
-| Second DMX channel | ❌ | |
-| Relay, infrared, radio | ❌ | |
-| Bluetooth | ❌ | the module has it, the firmware does not use it |
+| Feature | |
+|---|:---:|
+| DMX512, galvanically isolated *1 | ✅ |
+| DMX: sending or receiving *2 | ✅ |
+| XLR sockets *3 | ✅ |
+| Termination 120 ohm *4 | ✅ |
+| Wi-Fi *5 | ✅ |
+| Power supply through USB-C (5 V) *6 | ✅ |
+| Electronic fuse at the power input *7 | ✅ |
+| Surge protection at the power input *8 | ✅ |
+| ESD protection at the USB-C data lines | ✅ |
+| USB data to the ESP32-S3 *9 | ✅ |
+| Firmware updates through the USB-C port | ✅ |
+| Dimmable status LED and LED for the DMX channel | ✅ |
+| BOOT button | ✅ |
+| Test points *10 | ✅ |
+| LAN, Power over Ethernet *11 | ❌ |
+| Second DMX channel | ❌ |
+| Relay, infrared, radio | ❌ |
+| Bluetooth *12 | ❌ |
+
+<sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
+<sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
+<sub>*3 One XLR3 socket and one XLR5 socket, both female, connected in parallel.</sub><br>
+<sub>*4 Set with a jumper; the firmware can neither read nor change it.</sub><br>
+<sub>*5 2.4 GHz Wi-Fi of the ESP32-S3 module.</sub><br>
+<sub>*6 5 V without negotiation (5.1 kohm at the CC lines); USB Power Delivery is not supported.</sub><br>
+<sub>*7 Limits the current to about 1 A (design value, not measured), switches off at overvoltage and blocks reverse current into the source.</sub><br>
+<sub>*8 Protection diode against voltage spikes at the USB-C input, designed for operation at 5 V.</sub><br>
+<sub>*9 The data lines of the USB-C port are connected to the native USB interface of the ESP32-S3.</sub><br>
+<sub>*10 10 test points for supplies and signals.</sub><br>
+<sub>*11 LAN and Power over Ethernet: see the [DMX Mini PoE](../Mini-PoE/README.md).</sub><br>
+<sub>*12 The ESP32-S3 module has Bluetooth; the firmware does not use it.</sub>
 
 ## Revisions
 
@@ -51,23 +67,39 @@ Der DMX Mini USB-C verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschlu
 
 ## Funktionen
 
-| Funktion | | Hinweis |
-|---|:---:|---|
-| DMX512, galvanisch getrennt | ✅ | ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 |
-| DMX: Senden oder Empfangen | ✅ | von der Firmware gewählt; nach jedem Start empfängt der Anschluss |
-| XLR-Buchsen | ✅ | XLR3 (NC3FAH1) und XLR5 (NC5FAH), beide weiblich, parallel geschaltet |
-| Abschluss 120 Ohm | ✅ | Steckbrücke, von der Firmware nicht verändert |
-| WLAN | ✅ | über das Modul ESP32-S3 |
-| Stromversorgung über USB-C (5 V) | ✅ | elektronische Sicherung TPS259470A |
-| USB-Daten zum ESP32-S3 | ✅ | natives USB des ESP32-S3 über den USB-C-Anschluss |
-| Firmware-Updates über den USB-C-Anschluss | ✅ | |
-| Status-LED und LED für den DMX-Kanal | ✅ | von der Firmware dimmbar |
-| Taster BOOT | ✅ | |
-| Testpunkte | ✅ | 10 |
-| LAN, Power over Ethernet | ❌ | siehe den [DMX Mini PoE](../Mini-PoE/README.md#deutsch) |
-| Zweiter DMX-Kanal | ❌ | |
-| Relais, Infrarot, Funk | ❌ | |
-| Bluetooth | ❌ | das Modul hat es, die Firmware nutzt es nicht |
+| Funktion | |
+|---|:---:|
+| DMX512, galvanisch getrennt *1 | ✅ |
+| DMX: Senden oder Empfangen *2 | ✅ |
+| XLR-Buchsen *3 | ✅ |
+| Abschluss 120 Ohm *4 | ✅ |
+| WLAN *5 | ✅ |
+| Stromversorgung über USB-C (5 V) *6 | ✅ |
+| Elektronische Sicherung am Versorgungseingang *7 | ✅ |
+| Überspannungsschutz am Versorgungseingang *8 | ✅ |
+| ESD-Schutz an den USB-C-Datenleitungen | ✅ |
+| USB-Daten zum ESP32-S3 *9 | ✅ |
+| Firmware-Updates über den USB-C-Anschluss | ✅ |
+| Dimmbare Status-LED und LED für den DMX-Kanal | ✅ |
+| Taster BOOT | ✅ |
+| Testpunkte *10 | ✅ |
+| LAN, Power over Ethernet *11 | ❌ |
+| Zweiter DMX-Kanal | ❌ |
+| Relais, Infrarot, Funk | ❌ |
+| Bluetooth *12 | ❌ |
+
+<sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
+<sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
+<sub>*3 Eine XLR3-Buchse und eine XLR5-Buchse, beide weiblich, parallel geschaltet.</sub><br>
+<sub>*4 Mit einer Steckbrücke gesetzt; die Firmware kann ihn weder lesen noch ändern.</sub><br>
+<sub>*5 WLAN mit 2,4 GHz über das ESP32-S3-Modul.</sub><br>
+<sub>*6 5 V ohne Aushandlung (5,1 kOhm an den CC-Leitungen); USB Power Delivery wird nicht unterstützt.</sub><br>
+<sub>*7 Begrenzt den Strom auf etwa 1 A (Auslegungswert, nicht gemessen), schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.</sub><br>
+<sub>*8 Schutzdiode gegen Spannungsspitzen am USB-C-Eingang, ausgelegt für den Betrieb mit 5 V.</sub><br>
+<sub>*9 Die Datenleitungen des USB-C-Anschlusses sind mit der eingebauten USB-Schnittstelle des ESP32-S3 verbunden.</sub><br>
+<sub>*10 10 Testpunkte für Versorgungen und Signale.</sub><br>
+<sub>*11 LAN und Power over Ethernet: siehe den [DMX Mini PoE](../Mini-PoE/README.md#deutsch).</sub><br>
+<sub>*12 Das ESP32-S3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub>
 
 ## Fassungen
 

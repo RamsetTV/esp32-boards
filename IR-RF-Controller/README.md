@@ -2,9 +2,9 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.6), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (V3 Pro for short, revision V3.0) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
+The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.7), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (V3 Pro for short, revision V3.0) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
 
-**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/V2.6/README.md) contains the revisions V1.1 to V2.6 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/V3.0`](Pro/V3.0/README.md) contains the revision with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards, the schematic PDFs and the manufacturing files of the revisions V1.1 to V2.6 carry the name "IR-RF-Controller" without the addition "Dev".
+**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/V2.7/README.md) contains the revisions V1.1 to V2.7 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/V3.0`](Pro/V3.0/README.md) contains the revision with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards and the manufacturing files of the revisions V1.1 to V2.7, as well as the schematic PDFs of V1.1 to V2.6, carry the name "IR-RF-Controller" without the addition "Dev".
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="53%">
@@ -17,27 +17,27 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 ## Features
 
-| Feature | V1.1 to V2.5 | V2.6 | V3 Pro |
+| Feature | V1.1 to V2.5 | V2.6 and V2.7 | V3 Pro |
 |---|:---:|:---:|:---:|
-| ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
-| Wi-Fi (2.4 GHz, through the ESP32 module) | ✅ | ✅ | ✅ |
-| Bluetooth (through the ESP32 module; ESPHome can use it as a Bluetooth proxy) | ✅ | ✅ | ✅ |
-| Radio 433 MHz (CC1101 module with its own antenna connector) | ✅ | ✅ | ✅ |
-| Radio 868 MHz (second CC1101 module with its own antenna connector) | ✅ | ✅ | ✅ |
-| DMX512, galvanically isolated, XLR connectors | ✅ input and output; the board either sends or receives | ✅ separate ports DMX IN and DMX OUT, each with its own transceiver | ✅ same as V2.6 |
-| Switch for DMX: loop-through (THRU) or termination (TERM) | ❌ | ✅ | ✅ |
-| Infrared transmitter with infrared LEDs on the board | ✅ | ✅ four LEDs | ✅ four LEDs |
-| 3.5 mm socket for an external infrared transmitter | ✅ | ✅ with ESD protection diode | ✅ with ESD protection diode |
-| Infrared receiver (for learning the codes of remote controls) | ✅ | ✅ | ✅ |
-| Relay output: changeover contact (COM, NO, NC) on a 3-pin terminal, low voltage only | ✅ up to 24 V | ✅ printed on the board: max 30 V DC / 2 A | ✅ printed on the board: max 30 V DC / 2 A |
+| ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3, soldered |
+| 3.3 V supply of the board | linear regulator | switching regulator | switching regulator |
+| Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ |
+| Bluetooth *1 | ✅ | ✅ | ✅ |
+| Radio 433 MHz *2 | ✅ | ✅ | ✅ |
+| Radio 868 MHz *2 | ✅ | ✅ | ✅ |
+| DMX512, galvanically isolated *3 | ✅ | ✅ | ✅ |
+| Infrared transmitter *4 | ✅ | ✅ | ✅ |
+| 3.5 mm socket for an external infrared transmitter | ✅ | ✅ *5 | ✅ *5 |
+| Infrared receiver *6 | ✅ | ✅ | ✅ |
+| Relay output *7 | ✅ | ✅ | ✅ |
 | Push button | ✅ | ✅ | ✅ |
-| Expansion header J4 (3.3 V connector) | ✅ three GPIOs and 3.3 V | ✅ 3.3 V through a fuse, one output (TX), one input (EXT), ESD protection | ✅ 3.3 V through a fuse, UART (TX, RX), ESD protection |
-| Power supply via USB-C (5 V) | ✅ supply only | ✅ supply only, with fuse and protection diode; a supply of at least 5 V is required | ✅ with electronic fuse |
-| 3.3 V supply of the board | linear regulator AMS1117-3.3 | buck converter LMR51610 | buck converter SY8089 |
-| Firmware updates through USB | ✅ through the USB port of the DevKit | ✅ through the USB port of the DevKit | ✅ through the USB-C port of the board |
-| Measurement of the 5 V supply | ❌ | ✅ selected with jumper JP1 | ❌ |
-| LAN | ❌ | ❌ | ✅ 10/100 Mbit/s |
-| Power over Ethernet | ❌ | ❌ | ✅ IEEE 802.3af |
+| Expansion header (3.3 V) *8 | ✅ | ✅ | ✅ |
+| Power supply via USB-C (5 V) *9 | ✅ | ✅ | ✅ |
+| Firmware updates through USB *10 | ✅ | ✅ | ✅ |
+| Switch for DMX: loop-through (THRU) or termination (TERM) | ❌ | ✅ | ✅ |
+| Measurement of the 5 V supply *11 | ❌ | ✅ | ❌ |
+| LAN *12 | ❌ | ❌ | ✅ |
+| Power over Ethernet *13 | ❌ | ❌ | ✅ |
 | Thread | ❌ | ❌ | ❌ |
 | Outputs for addressable LED strips | ❌ | ❌ | ❌ |
 | Current and power measurement | ❌ | ❌ | ❌ |
@@ -47,7 +47,21 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 | Motion sensor connector | ❌ | ❌ | ❌ |
 | Power supply 12–24 V | ❌ | ❌ | ❌ |
 
-The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and notes are on the pages [V2.6](Dev/V2.6/README.md) and [V3 Pro](Pro/V3.0/README.md).
+<sub>*1 Bluetooth of the ESP32 module; ESPHome can use it as a Bluetooth proxy for Home Assistant.</sub><br>
+<sub>*2 One CC1101 radio module per frequency, each with its own antenna connector.</sub><br>
+<sub>*3 XLR connectors, galvanically isolated from the rest of the board. V1.1 to V2.5: one transceiver for input and output, the board either sends or receives. From V2.6: separate ports DMX IN and DMX OUT, each with its own transceiver.</sub><br>
+<sub>*4 Infrared LEDs on the board; from V2.6 four LEDs.</sub><br>
+<sub>*5 From V2.6 the socket is protected against electrostatic discharge (ESD).</sub><br>
+<sub>*6 For learning the codes of remote controls.</sub><br>
+<sub>*7 Changeover contact (COM, NO, NC) on a 3-pin terminal, for low voltage only. V1.1 to V2.5: up to 24 V. From V2.6, printed on the board: max 30 V DC / 2 A.</sub><br>
+<sub>*8 Pin header J4 for accessories with 3.3 V. V1.1 to V2.5: three GPIOs and 3.3 V. V2.6 and V2.7: 3.3 V through a resettable fuse (200 mA hold current), one output (TX), one input (EXT), ESD protection. V3 Pro: 3.3 V through a resettable fuse (200 mA hold current), UART (TX, RX), ESD protection.</sub><br>
+<sub>*9 V1.1 to V2.7: supply only, no data. V2.6 and V2.7: resettable fuse (2 A hold current) and a protection diode against voltage spikes; a supply of at least 5 V is required. V3 Pro: supply and USB data; electronic fuse that switches off at overvoltage and blocks reverse current into the source; protection diode against voltage spikes.</sub><br>
+<sub>*10 V1.1 to V2.7: through the USB port of the plug-in DevKit. V3 Pro: through the USB-C port of the board.</sub><br>
+<sub>*11 GPIO36 measures the 5 V supply through a voltage divider; the jumper JP1 selects between this measurement and an input on the expansion header.</sub><br>
+<sub>*12 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
+<sub>*13 IEEE 802.3af through the RJ45 socket; USB-C and PoE may be connected at the same time, PoE has priority.</sub>
+
+The values for V2.6, V2.7 and V3 Pro are design values. Connectors, pin assignment and notes are on the pages [V2.6](Dev/V2.6/README.md) and [V3 Pro](Pro/V3.0/README.md); V2.7 has the same circuit as V2.6.
 
 ## Revisions
 
@@ -100,9 +114,9 @@ The values for V2.6 and V3 Pro are design values. Connectors, pin assignment and
 
 # IR-RF-Controller
 
-Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. Das Modul ESP32 DevKitC (38 Pin) wird auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (kurz V3 Pro, Fassung V3.0) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
+Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. In der Variante IR-RF-Controller Dev (Fassungen V1.1 bis V2.7) wird das Modul ESP32 DevKitC (38 Pin) auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (kurz V3 Pro, Fassung V3.0) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
 
-**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/V2.6/README.md#deutsch) enthält die Fassungen V1.1 bis V2.6 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/V3.0`](Pro/V3.0/README.md#deutsch) enthält die Fassung mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen, die Schaltplan-PDF und die Fertigungsdateien der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
+**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/V2.7/README.md#deutsch) enthält die Fassungen V1.1 bis V2.7 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/V3.0`](Pro/V3.0/README.md#deutsch) enthält die Fassung mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen und die Fertigungsdateien der Fassungen V1.1 bis V2.7 sowie die Schaltplan-PDF der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="53%">
@@ -115,27 +129,27 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 
 ## Funktionen
 
-| Funktion | V1.1 bis V2.5 | V2.6 | V3 Pro |
+| Funktion | V1.1 bis V2.5 | V2.6 und V2.7 | V3 Pro |
 |---|:---:|:---:|:---:|
-| ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
-| WLAN (2,4 GHz, über das ESP32-Modul) | ✅ | ✅ | ✅ |
-| Bluetooth (über das ESP32-Modul; ESPHome kann es als Bluetooth-Proxy nutzen) | ✅ | ✅ | ✅ |
-| Funk 433 MHz (CC1101-Modul mit eigenem Antennenanschluss) | ✅ | ✅ | ✅ |
-| Funk 868 MHz (zweites CC1101-Modul mit eigenem Antennenanschluss) | ✅ | ✅ | ✅ |
-| DMX512, galvanisch getrennt, XLR-Anschlüsse | ✅ Eingang und Ausgang; die Platine sendet oder empfängt | ✅ getrennte Anschlüsse DMX IN und DMX OUT mit je einem eigenen Baustein | ✅ wie V2.6 |
-| Schalter für DMX: Durchschleifen (THRU) oder Abschluss (TERM) | ❌ | ✅ | ✅ |
-| Infrarot-Sender mit Infrarot-LEDs auf der Platine | ✅ | ✅ vier LEDs | ✅ vier LEDs |
-| 3,5-mm-Buchse für einen externen Infrarot-Sender | ✅ | ✅ mit ESD-Schutzdiode | ✅ mit ESD-Schutzdiode |
-| Infrarot-Empfänger (zum Anlernen der Codes von Fernbedienungen) | ✅ | ✅ | ✅ |
-| Relaisausgang: Wechselkontakt (COM, NO, NC) an einer 3-poligen Klemme, nur für Kleinspannung | ✅ bis 24 V | ✅ Aufdruck: max. 30 V DC / 2 A | ✅ Aufdruck: max. 30 V DC / 2 A |
+| ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3, aufgelötet |
+| 3,3-V-Versorgung der Platine | Linearregler | Schaltregler | Schaltregler |
+| WLAN (2,4 GHz) | ✅ | ✅ | ✅ |
+| Bluetooth *1 | ✅ | ✅ | ✅ |
+| Funk 433 MHz *2 | ✅ | ✅ | ✅ |
+| Funk 868 MHz *2 | ✅ | ✅ | ✅ |
+| DMX512, galvanisch getrennt *3 | ✅ | ✅ | ✅ |
+| Infrarot-Sender *4 | ✅ | ✅ | ✅ |
+| 3,5-mm-Buchse für einen externen Infrarot-Sender | ✅ | ✅ *5 | ✅ *5 |
+| Infrarot-Empfänger *6 | ✅ | ✅ | ✅ |
+| Relaisausgang *7 | ✅ | ✅ | ✅ |
 | Taster | ✅ | ✅ | ✅ |
-| Erweiterungsanschluss J4 (3,3-V-Anschluss) | ✅ drei GPIOs und 3,3 V | ✅ 3,3 V über eine Sicherung, ein Ausgang (TX), ein Eingang (EXT), ESD-Schutz | ✅ 3,3 V über eine Sicherung, UART (TX, RX), ESD-Schutz |
-| Stromversorgung über USB-C (5 V) | ✅ nur Versorgung | ✅ nur Versorgung, mit Sicherung und Schutzdiode; eine Versorgung von mindestens 5 V ist erforderlich | ✅ mit elektronischer Sicherung |
-| 3,3-V-Versorgung der Platine | Linearregler AMS1117-3.3 | Abwärtswandler LMR51610 | Abwärtswandler SY8089 |
-| Firmware-Updates über USB | ✅ über den USB-Anschluss des DevKits | ✅ über den USB-Anschluss des DevKits | ✅ über den USB-C-Anschluss der Platine |
-| Messung der 5-V-Versorgung | ❌ | ✅ wählbar über den Jumper JP1 | ❌ |
-| LAN | ❌ | ❌ | ✅ 10/100 Mbit/s |
-| Power over Ethernet | ❌ | ❌ | ✅ IEEE 802.3af |
+| Erweiterungsanschluss (3,3 V) *8 | ✅ | ✅ | ✅ |
+| Stromversorgung über USB-C (5 V) *9 | ✅ | ✅ | ✅ |
+| Firmware-Updates über USB *10 | ✅ | ✅ | ✅ |
+| Schalter für DMX: Durchschleifen (THRU) oder Abschluss (TERM) | ❌ | ✅ | ✅ |
+| Messung der 5-V-Versorgung *11 | ❌ | ✅ | ❌ |
+| LAN *12 | ❌ | ❌ | ✅ |
+| Power over Ethernet *13 | ❌ | ❌ | ✅ |
 | Thread | ❌ | ❌ | ❌ |
 | Ausgänge für adressierbare LED-Streifen | ❌ | ❌ | ❌ |
 | Messung von Strom und Leistung | ❌ | ❌ | ❌ |
@@ -145,7 +159,21 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 | Anschluss für Bewegungsmelder | ❌ | ❌ | ❌ |
 | Stromversorgung 12–24 V | ❌ | ❌ | ❌ |
 
-Die Werte für V2.6 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf den Seiten [V2.6](Dev/V2.6/README.md#deutsch) und [V3 Pro](Pro/V3.0/README.md#deutsch).
+<sub>*1 Bluetooth des ESP32-Moduls; ESPHome kann es als Bluetooth-Proxy für Home Assistant nutzen.</sub><br>
+<sub>*2 Ein Funkmodul CC1101 je Frequenz, jedes mit eigenem Antennenanschluss.</sub><br>
+<sub>*3 XLR-Anschlüsse, galvanisch vom Rest der Platine getrennt. V1.1 bis V2.5: ein Baustein für Eingang und Ausgang, die Platine sendet oder empfängt. Ab V2.6: getrennte Anschlüsse DMX IN und DMX OUT mit je einem eigenen Baustein.</sub><br>
+<sub>*4 Infrarot-LEDs auf der Platine; ab V2.6 vier LEDs.</sub><br>
+<sub>*5 Ab V2.6 ist die Buchse gegen elektrostatische Entladung (ESD) geschützt.</sub><br>
+<sub>*6 Zum Anlernen der Codes von Fernbedienungen.</sub><br>
+<sub>*7 Wechselkontakt (COM, NO, NC) an einer 3-poligen Klemme, nur für Kleinspannung. V1.1 bis V2.5: bis 24 V. Ab V2.6 Aufdruck auf der Platine: max. 30 V DC / 2 A.</sub><br>
+<sub>*8 Stiftleiste J4 für Zubehör mit 3,3 V. V1.1 bis V2.5: drei GPIOs und 3,3 V. V2.6 und V2.7: 3,3 V über eine rückstellende Sicherung (Haltestrom 200 mA), ein Ausgang (TX), ein Eingang (EXT), ESD-Schutz. V3 Pro: 3,3 V über eine rückstellende Sicherung (Haltestrom 200 mA), UART (TX, RX), ESD-Schutz.</sub><br>
+<sub>*9 V1.1 bis V2.7: nur Versorgung, keine Daten. V2.6 und V2.7: rückstellende Sicherung (Haltestrom 2 A) und eine Schutzdiode gegen Spannungsspitzen; eine Versorgung von mindestens 5 V ist erforderlich. V3 Pro: Versorgung und USB-Daten; elektronische Sicherung, die bei Überspannung abschaltet und Rückstrom in die Quelle sperrt; Schutzdiode gegen Spannungsspitzen.</sub><br>
+<sub>*10 V1.1 bis V2.7: über den USB-Anschluss des gesteckten DevKits. V3 Pro: über den USB-C-Anschluss der Platine.</sub><br>
+<sub>*11 GPIO36 misst die 5-V-Versorgung über einen Spannungsteiler; der Jumper JP1 wählt zwischen dieser Messung und einem Eingang am Erweiterungsanschluss.</sub><br>
+<sub>*12 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
+<sub>*13 IEEE 802.3af über die RJ45-Buchse; USB-C und PoE dürfen gleichzeitig angeschlossen sein, PoE hat Vorrang.</sub>
+
+Die Werte für V2.6, V2.7 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf den Seiten [V2.6](Dev/V2.6/README.md#deutsch) und [V3 Pro](Pro/V3.0/README.md#deutsch); die V2.7 hat dieselbe Schaltung wie die V2.6.
 
 ## Fassungen
 

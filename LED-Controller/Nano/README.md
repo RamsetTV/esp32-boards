@@ -12,27 +12,35 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 ## Features
 
-| Feature | | Note |
-|---|:---:|---|
-| Wi-Fi | ✅ | provided by the soldered ESP32-C3 module |
-| Outputs for addressable LED strips | ✅ | 1 output with a Mini blade fuse; data line with level shifter |
-| Push button | ✅ | BOOT button, also used as the button for WLED; the board has no reset button |
-| Power supply 5–24 V | ✅ | DC socket (5.5 × 2.1 mm, according to the part number) with reverse polarity protection |
-| Voltage, current and power measurement | ❌ | |
-| Temperature sensor | ❌ | |
-| Fan connector | ❌ | |
-| Microphone connector | ❌ | |
-| Motion sensor connector | ❌ | |
-| Infrared receiver | ❌ | |
-| Expansion header | ❌ | |
-| Bluetooth | ❌ | WLED does not use it |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Radio 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrared transmitter | ❌ | |
-| Relay output | ❌ | |
-| Power supply via USB-C | ❌ | the onboard USB-C port is for firmware updates; it supplies only the control electronics and not the LED strip |
+| Feature | |
+|---|:---:|
+| Wi-Fi *1 | ✅ |
+| Outputs for addressable LED strips *2 | ✅ |
+| Push button *3 | ✅ |
+| Power supply 5–24 V *4 | ✅ |
+| Voltage, current and power measurement | ❌ |
+| Temperature sensor | ❌ |
+| Fan connector | ❌ |
+| Microphone connector | ❌ |
+| Motion sensor connector | ❌ |
+| Infrared receiver | ❌ |
+| Expansion header | ❌ |
+| Status LEDs | ❌ |
+| Bluetooth *5 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Radio 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrared transmitter | ❌ |
+| Relay output | ❌ |
+| Power supply via USB-C *6 | ❌ |
+
+<sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
+<sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter.</sub><br>
+<sub>*3 BOOT button, also used as the button for WLED; the board has no reset button.</sub><br>
+<sub>*4 DC socket for plugs 5.5 × 2.1 mm (according to the part number) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
+<sub>*5 The ESP32-C3 module has Bluetooth; WLED does not use it.</sub><br>
+<sub>*6 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip.</sub>
 
 Board size: 45.7 × 36.8 mm.
 
@@ -55,7 +63,7 @@ V2.6 is the current revision. It differs from V2.5 only in the text printed on t
 
 No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
-Open points of the current revision V2.5:
+Open points of revision V2.5:
 
 - **Capacitor C7 is very close to U2.** The distance between the two parts is about 0.3 mm. The distance between their solder pads is 19.5 mil (0.5 mm). This is not a fault, but it leaves little room for soldering by hand.
 - **Name of U2 in the placement file.** The step-down converter U2 is the LMR51610YDBVR. The BOM and the schematic PDFs name this part. In the column "Device" of the placement file (CPL), U2 still has the name TPS560430XDBVR. This is the part of the first state of 2026-11-09. Both parts have the same pin assignment.
@@ -78,21 +86,21 @@ All values in this section are calculated from the board data, the schematic and
 ## What has been tested
 
 - Nothing has been tested in hardware. All revisions have the status design.
-- Automatic checks of the current revision V2.5 (last run on 2026-11-23): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (43 parts, 150 pins). A separate connection check found no open connection in the 24 nets that it checks (all nets except ground). There are no track ends without a connection, no vias in solder pads and no copper in the antenna zone.
+- Automatic checks of revision V2.5 (last run on 2026-11-23): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (43 parts, 150 pins). A separate connection check found no open connection in the 24 nets that it checks (all nets except ground). There are no track ends without a connection, no vias in solder pads and no copper in the antenna zone.
 - The pin assignment of the integrated circuits and of the ESP32-C3 module was compared with the datasheets of the manufacturers on 2026-11-23. No wiring error was found.
 - Not checked: the current-carrying capacity of the copper areas was not recalculated. Heating and electromagnetic compatibility were not examined.
 - These checks do not prove that the board works.
 
 ## Firmware
 
-The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for all revisions. For this reason one pair of ready-made firmware images serves all revisions: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. The images have been compiled and have not been installed on a board yet. They are stored in the `firmware` folder of [V2.5](V2.5/firmware/README.md); the README of every other `firmware` folder links to them and lists their SHA256 values. Details are in the README of each `firmware` folder.
+The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for all revisions. For this reason one pair of ready-made firmware images serves the revisions V2.1 to V2.5: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. They are stored in the `firmware` folder of [V2.5](V2.5/firmware/README.md); the README of the `firmware` folders of V2.1 to V2.4 links to them and lists their SHA256 values. V2.6 has its own pair of images with the same pin assignment in its [`firmware`](V2.6/firmware/README.md) folder; they were built again so that the name and the version match this revision. The images have been compiled and have not been installed on a board yet. Details are in the README of each `firmware` folder.
 
 ## Notes on the files
 
 - The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - The BOM and the placement file (CPL) contain all 43 parts.
-- Schematics as PDF exist for V2.1, V2.2 and V2.3. No schematic has been drawn yet for V2.4 and V2.5. V2.4 does not change the circuit; it moves the DC socket on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
-- The documents are currently in German.
+- Schematics as PDF exist for V2.1, V2.2, V2.3 and V2.6. No schematic has been drawn for V2.4 and V2.5. V2.4 does not change the circuit; it moves the DC socket on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
+- The documents of V2.1 to V2.5 are in German; the documents of V2.6 are in English.
 - Technical documentation: (coming soon)
 - 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
@@ -116,27 +124,35 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 ## Funktionen
 
-| Funktion | | Hinweis |
-|---|:---:|---|
-| WLAN | ✅ | über das aufgelötete ESP32-C3-Modul |
-| Ausgänge für adressierbare LED-Streifen | ✅ | 1 Ausgang mit Mini-Flachsicherung; Datenleitung mit Pegelwandler |
-| Taster | ✅ | BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster |
-| Stromversorgung 5–24 V | ✅ | DC-Buchse (5,5 × 2,1 mm, laut Typenbezeichnung) mit Verpolungsschutz |
-| Messung von Spannung, Strom und Leistung | ❌ | |
-| Temperatursensor | ❌ | |
-| Lüfteranschluss | ❌ | |
-| Mikrofonanschluss | ❌ | |
-| Anschluss für Bewegungsmelder | ❌ | |
-| Infrarot-Empfänger | ❌ | |
-| Erweiterungsanschluss | ❌ | |
-| Bluetooth | ❌ | WLED nutzt es nicht |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Funk 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrarot-Sender | ❌ | |
-| Relaisausgang | ❌ | |
-| Stromversorgung über USB-C | ❌ | der Onboard-USB-C-Anschluss dient für Firmware-Updates; er versorgt nur die Steuerelektronik und nicht den LED-Streifen |
+| Funktion | |
+|---|:---:|
+| WLAN *1 | ✅ |
+| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
+| Taster *3 | ✅ |
+| Stromversorgung 5–24 V *4 | ✅ |
+| Messung von Spannung, Strom und Leistung | ❌ |
+| Temperatursensor | ❌ |
+| Lüfteranschluss | ❌ |
+| Mikrofonanschluss | ❌ |
+| Anschluss für Bewegungsmelder | ❌ |
+| Infrarot-Empfänger | ❌ |
+| Erweiterungsanschluss | ❌ |
+| Status-LEDs | ❌ |
+| Bluetooth *5 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Funk 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrarot-Sender | ❌ |
+| Relaisausgang | ❌ |
+| Stromversorgung über USB-C *6 | ❌ |
+
+<sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
+<sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben.</sub><br>
+<sub>*3 BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster.</sub><br>
+<sub>*4 DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
+<sub>*5 Das ESP32-C3-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
+<sub>*6 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen.</sub>
 
 Größe der Platine: 45,7 × 36,8 mm.
 
@@ -159,7 +175,7 @@ V2.6 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.5 nur im Aufdru
 
 Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
-Offene Punkte der aktuellen Fassung V2.5:
+Offene Punkte der Fassung V2.5:
 
 - **Der Kondensator C7 liegt sehr nah an U2.** Der Abstand zwischen den beiden Bauteilen beträgt etwa 0,3 mm. Der Abstand zwischen ihren Lötflächen beträgt 19,5 mil (0,5 mm). Das ist kein Fehler, lässt aber wenig Platz für das Löten von Hand.
 - **Name von U2 in der Bestückungsdatei.** Der Abwärtswandler U2 ist der LMR51610YDBVR. Die BOM und die Schaltplan-PDFs nennen dieses Bauteil. In der Spalte „Device“ der Bestückungsdatei (CPL) trägt U2 noch den Namen TPS560430XDBVR. Das ist das Bauteil des ersten Stands vom 09.11.2026. Beide Bauteile haben dieselbe Anschlussbelegung.
@@ -182,21 +198,21 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 ## Was getestet ist
 
 - In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
-- Automatische Prüfungen der aktuellen Fassung V2.5 (zuletzt am 23.11.2026 ausgeführt): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (43 Bauteile, 150 Anschlüsse). Eine eigene Verbindungsprüfung hat in den 24 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung, keine Durchkontaktierungen in Lötflächen und kein Kupfer in der Antennenzone.
+- Automatische Prüfungen der Fassung V2.5 (zuletzt am 23.11.2026 ausgeführt): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (43 Bauteile, 150 Anschlüsse). Eine eigene Verbindungsprüfung hat in den 24 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung, keine Durchkontaktierungen in Lötflächen und kein Kupfer in der Antennenzone.
 - Die Anschlussbelegung der integrierten Schaltungen und des ESP32-C3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen. Dabei wurde kein Verdrahtungsfehler gefunden.
 - Nicht geprüft: Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Erwärmung und elektromagnetische Verträglichkeit wurden nicht untersucht.
 - Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 ## Firmware
 
-Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images allen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Sie liegen im Ordner `firmware` der [V2.5](V2.5/firmware/README.md#deutsch); die README jedes anderen Ordners `firmware` verweist darauf und nennt ihre SHA256-Werte. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
+Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images den Fassungen V2.1 bis V2.5: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Sie liegen im Ordner `firmware` der [V2.5](V2.5/firmware/README.md#deutsch); die README der Ordner `firmware` der V2.1 bis V2.4 verweist darauf und nennt ihre SHA256-Werte. Die V2.6 hat ein eigenes Paar Images mit derselben Pin-Belegung in ihrem Ordner [`firmware`](V2.6/firmware/README.md#deutsch); sie wurden neu gebaut, damit Name und Version zu dieser Fassung passen. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
 ## Hinweise zu den Dateien
 
 - Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die BOM und die Bestückungsdatei (CPL) enthalten alle 43 Bauteile.
-- Schaltpläne als PDF gibt es für V2.1, V2.2 und V2.3. Für V2.4 und V2.5 ist noch kein Schaltplan gezeichnet. V2.4 ändert die Schaltung nicht, sondern versetzt die DC-Buchse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
-- Die Dokumente sind derzeit in deutscher Sprache.
+- Schaltpläne als PDF gibt es für V2.1, V2.2, V2.3 und V2.6. Für V2.4 und V2.5 ist kein Schaltplan gezeichnet. V2.4 ändert die Schaltung nicht, sondern versetzt die DC-Buchse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
+- Die Dokumente der V2.1 bis V2.5 sind in deutscher Sprache, die der V2.6 in englischer Sprache.
 - Technische Dokumentation: (folgt)
 - 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)

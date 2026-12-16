@@ -24,28 +24,34 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | Preview | <img src="images/LED-Controller-Nano_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Nano V2.6"> | <img src="images/LED-Controller-Mini_V2.8_3d.png" width="130" alt="3D view of the LED-Controller Mini V2.8"> | <img src="images/LED-Controller-Lite_V2.8_3d.png" width="130" alt="3D view of the LED-Controller Lite V2.8"> | <img src="images/LED-Controller-Max_V2.7_3d.png" width="130" alt="3D view of the LED-Controller Max V2.7"> |
 | Revision in this table | V2.6 | V2.8 | V2.8 | V2.7 |
 | Status | design | design | design | design |
+| ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Outputs with the supply voltage | 1 | 2 | 4 | 8 |
-| Additional outputs with 5 V | ❌ | ❌ | ❌ | ❌ |
 | Supply voltage | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
-| LED strip voltage | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Maximum total current at the input (design values, not measured) | 5 A | 12 A | 12 A | 20 A (2 groups of 10 A) |
-| Separate 5 V supply for LED strips | ❌ | ❌ | ❌ | ❌ |
-| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
-| Voltage and current measurement | ❌ | ✅ | ✅ | ✅ 2 groups |
+| LED strip voltage | 5–24 V | 12–24 V *1 | 12–24 V *1 | 12–24 V *1 |
+| Maximum total current at the input *2 | 5 A | 12 A | 12 A | 20 A *3 |
+| USB-C port (firmware only, no supply) | onboard | onboard | onboard | onboard |
+| Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 100 × 100 |
+| Push button | ✅ | ✅ | ✅ | ✅ |
+| Voltage and current measurement | ❌ | ✅ | ✅ | ✅ *4 |
 | Temperature sensor | ❌ | ✅ | ✅ | ✅ |
-| Fan connector | ❌ | ❌ | ✅ | ✅ |
 | Microphone connector | ❌ | ✅ | ✅ | ✅ |
 | Infrared receiver | ❌ | ✅ | ✅ | ✅ |
-| Push button | ✅ | ✅ | ✅ | ✅ |
-| Status LEDs that can be switched off | ❌ | ✅ dimmable | ✅ dimmable | ✅ dimmable |
-| Protection stage in the data outputs | ❌ | ✅ | ✅ | ✅ |
-| Ethernet | ❌ | ❌ | ❌ | ✅ W5500 |
-| ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
-| USB-C port (firmware only, no supply) | onboard | onboard | onboard | onboard |
-| Copper weight for the order | 1 oz (35 µm) on the outer layers, 2 layers | 2 oz on all layers | 2 oz on all layers | 2 oz on all layers |
-| Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 100 × 100 |
+| Status LEDs that can be dimmed and switched off *5 | ❌ | ✅ | ✅ | ✅ |
+| Data outputs protected against overvoltage *6 | ❌ | ✅ | ✅ | ✅ |
+| Fan connector *7 | ❌ | ❌ | ✅ | ✅ |
+| Ethernet *8 | ❌ | ❌ | ❌ | ✅ |
+| Additional outputs with 5 V | ❌ | ❌ | ❌ | ❌ |
+| Separate 5 V supply for LED strips | ❌ | ❌ | ❌ | ❌ |
+| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 
-LED strips with 5 V can be used on the Mini V2.8, the Lite and the Max only with an external 5 V power supply for the strips. The data line and GND come from the board; the plus terminal of the output carries 12 to 24 V and stays unconnected.
+<sub>*1 LED strips with 5 V can be used only with an external 5 V power supply for the strips; the data line and GND come from the board, and the plus terminal of the output (12 to 24 V) stays unconnected.</sub><br>
+<sub>*2 Design values of the revision in the table, calculated for the copper weight that the README in the folder `manufacturing/` of this revision states; not measured on a board.</sub><br>
+<sub>*3 Two groups of four outputs with at most 10 A continuous each; in total 20 A continuous in a closed enclosure at a room temperature of 40 °C (22 A at 25 °C).</sub><br>
+<sub>*4 Two measurements of current and voltage, one for each group of four outputs.</sub><br>
+<sub>*5 The firmware sets the brightness of the status LEDs; the slide switch SW1 on the board switches them off.</sub><br>
+<sub>*6 Protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips. This has not been tested.</sub><br>
+<sub>*7 4-pin fan connector with its own 12 V supply, PWM speed control and speed signal; the firmware can switch the 12 V supply off.</sub><br>
+<sub>*8 Ethernet port with an RJ45 socket on the board, in addition to Wi-Fi.</sub>
 
 ## Superseded variants
 
@@ -61,29 +67,35 @@ LED strips with 5 V can be used on the Mini V2.8, the Lite and the Max only with
 | Preview | <img src="images/LED-Controller-Lite-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Lite Dev V2.6"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Eco Dev V2.6"> | <img src="images/LED-Controller-Max-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Dev V2.6"> | <img src="images/LED-Controller-Max-Eco_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Eco V2.6"> |
 | Revision in this table | V2.6 | V2.6 | V2.6 | V2.6 |
 | Status | design, superseded (**V2.0: hardware-verified revision (partly)**) | design, deprecated | design, deprecated | design, deprecated |
+| ESP module | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32-S3, soldered |
 | Outputs with the supply voltage | 4 | 4 | 4 | 4 |
-| Additional outputs with 5 V | ❌ | ✅ 4 | ✅ 4 | ✅ 4 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | LED strip voltage | 12–24 V | 12–24 V and 5 V | 12–24 V and 5 V | 12–24 V and 5 V |
-| Maximum total current at the input (design values, not measured) | 12 A | 12 A | 12 A | 12 A |
-| Separate 5 V supply for LED strips (current: design values, not measured) | ❌ | ✅ 4 A | ✅ 4 A, or 12 A with an external 5 V supply | ✅ 4 A |
-| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
-| Voltage and current measurement | ✅ | ✅ on input and 5 V | ✅ on input and 5 V | ✅ on input and 5 V |
+| Maximum total current at the input *1 | 12 A | 12 A | 12 A | 12 A |
+| USB-C port (firmware only, no supply) | on DevKit | on DevKit | on DevKit | onboard |
+| Size in mm | 94 × 94 | 139.7 × 94 | 139.7 × 94 | 139.7 × 94 |
+| Voltage and current measurement | ✅ | ✅ *2 | ✅ *2 | ✅ *2 |
 | Temperature sensor | ✅ | ✅ | ✅ | ✅ |
 | Fan connector | ✅ | ✅ | ✅ | ✅ |
 | Microphone connector | ✅ | ✅ | ✅ | ✅ |
 | Infrared receiver | ✅ | ✅ | ✅ | ✅ |
 | Push button | ✅ | ✅ | ✅ | ✅ |
-| Status LEDs that can be switched off | ✅ | ✅ | ✅ | ✅ |
-| ESP module | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32-S3, soldered |
-| USB-C port (firmware only, no supply) | on DevKit | on DevKit | on DevKit | onboard |
-| Size in mm | 94 × 94 | 139.7 × 94 | 139.7 × 94 | 139.7 × 94 |
+| Status LEDs that can be switched off | ✅ | ✅ *3 | ✅ *3 | ✅ |
+| Additional outputs with 5 V *4 | ❌ | ✅ | ✅ | ✅ |
+| Separate 5 V supply for LED strips | ❌ | ✅ *5 | ✅ *6 | ✅ *5 |
+| Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
+
+<sub>*1 Design values of revision V2.6, calculated and not measured on a board.</sub><br>
+<sub>*2 Two measurements of current and voltage: one at the input and one in the 5 V supply of the outputs 5 to 8.</sub><br>
+<sub>*3 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
+<sub>*4 Four outputs (5 to 8) with 5 V, each with its own blade fuse (type Mini).</sub><br>
+<sub>*5 5 V converter on the board for the outputs 5 to 8, 4 A (design value, not measured).</sub><br>
+<sub>*6 5 V converter on the board, 4 A, or 12 A with an external 5 V supply at the terminal J4 (design values, not measured).</sub>
 
 ## Notes on the tables
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6, the Mini V2.8, the Lite V2.8 and the Max V2.7 apply to the copper weight in the row "Copper weight for the order".
+- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6, the Mini V2.8, the Lite V2.8 and the Max V2.7 apply to the copper weight that the README in the folder `manufacturing/` of each revision states together with the other order settings.
 - The preview pictures are 3D views of these revisions, rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
-- Mini V2.8, Lite V2.8 and Max V2.7 have a protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips. This has not been tested.
 
 ## Licence
 
@@ -120,28 +132,34 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | Vorschau | <img src="images/LED-Controller-Nano_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Nano V2.6"> | <img src="images/LED-Controller-Mini_V2.8_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Mini V2.8"> | <img src="images/LED-Controller-Lite_V2.8_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Lite V2.8"> | <img src="images/LED-Controller-Max_V2.7_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max V2.7"> |
 | Fassung in dieser Tabelle | V2.6 | V2.8 | V2.8 | V2.7 |
 | Status | Entwurf | Entwurf | Entwurf | Entwurf |
+| ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 8 |
-| Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ❌ |
 | Versorgungsspannung | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Spannung der LED-Streifen | 5–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Höchster Gesamtstrom am Eingang (Auslegungswerte, nicht gemessen) | 5 A | 12 A | 12 A | 20 A (2 Gruppen zu 10 A) |
-| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ | ❌ |
-| Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
-| Spannungs- und Strommessung | ❌ | ✅ | ✅ | ✅ 2 Gruppen |
+| Spannung der LED-Streifen | 5–24 V | 12–24 V *1 | 12–24 V *1 | 12–24 V *1 |
+| Höchster Gesamtstrom am Eingang *2 | 5 A | 12 A | 12 A | 20 A *3 |
+| USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard | onboard |
+| Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 100 × 100 |
+| Taster | ✅ | ✅ | ✅ | ✅ |
+| Spannungs- und Strommessung | ❌ | ✅ | ✅ | ✅ *4 |
 | Temperatursensor | ❌ | ✅ | ✅ | ✅ |
-| Lüfteranschluss | ❌ | ❌ | ✅ | ✅ |
 | Mikrofonanschluss | ❌ | ✅ | ✅ | ✅ |
 | Infrarot-Empfänger | ❌ | ✅ | ✅ | ✅ |
-| Taster | ✅ | ✅ | ✅ | ✅ |
-| Abschaltbare Status-LEDs | ❌ | ✅ dimmbar | ✅ dimmbar | ✅ dimmbar |
-| Schutzstufe in den Datenausgängen | ❌ | ✅ | ✅ | ✅ |
-| Ethernet | ❌ | ❌ | ❌ | ✅ W5500 |
-| ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
-| USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard | onboard |
-| Kupferstärke für die Bestellung | 1 oz (35 µm) auf den Außenlagen, 2 Lagen | 2 oz auf allen Lagen | 2 oz auf allen Lagen | 2 oz auf allen Lagen |
-| Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 100 × 100 |
+| Status-LEDs dimmbar und abschaltbar *5 | ❌ | ✅ | ✅ | ✅ |
+| Datenausgänge gegen Überspannung geschützt *6 | ❌ | ✅ | ✅ | ✅ |
+| Lüfteranschluss *7 | ❌ | ❌ | ✅ | ✅ |
+| Ethernet *8 | ❌ | ❌ | ❌ | ✅ |
+| Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ❌ |
+| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ | ❌ |
+| Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 
-LED-Streifen mit 5 V lassen sich an der Mini V2.8, der Lite und der Max nur mit einem externen 5-V-Netzteil für die Streifen betreiben. Datenleitung und GND kommen von der Platine; die Plusklemme des Ausgangs führt 12 bis 24 V und bleibt unbeschaltet.
+<sub>*1 LED-Streifen mit 5 V lassen sich nur mit einem externen 5-V-Netzteil für die Streifen betreiben; Datenleitung und GND kommen von der Platine, die Plusklemme des Ausgangs (12 bis 24 V) bleibt unbeschaltet.</sub><br>
+<sub>*2 Auslegungswerte der Fassung in der Tabelle, berechnet für die Kupferstärke, die die README im Ordner `manufacturing/` dieser Fassung nennt; nicht an einer Platine gemessen.</sub><br>
+<sub>*3 Zwei Gruppen zu je vier Ausgängen mit jeweils höchstens 10 A Dauerstrom; insgesamt 20 A Dauerstrom in einem geschlossenen Gehäuse bei 40 °C Raumtemperatur (22 A bei 25 °C).</sub><br>
+<sub>*4 Zwei Messungen von Strom und Spannung, eine für jede Gruppe von vier Ausgängen.</sub><br>
+<sub>*5 Die Firmware stellt die Helligkeit der Status-LEDs ein; der Schiebeschalter SW1 auf der Platine schaltet sie ab.</sub><br>
+<sub>*6 Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus. Das ist nicht getestet.</sub><br>
+<sub>*7 4-poliger Lüfteranschluss mit eigener 12-V-Versorgung, PWM-Drehzahlregelung und Drehzahlsignal; die Firmware kann die 12-V-Versorgung abschalten.</sub><br>
+<sub>*8 Ethernet-Anschluss mit RJ45-Buchse auf der Platine, zusätzlich zum WLAN.</sub>
 
 ## Abgelöste Varianten
 
@@ -157,29 +175,35 @@ LED-Streifen mit 5 V lassen sich an der Mini V2.8, der Lite und der Max nur mit 
 | Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.6"> | <img src="images/LED-Controller-Max-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Dev V2.6"> | <img src="images/LED-Controller-Max-Eco_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Eco V2.6"> |
 | Fassung in dieser Tabelle | V2.6 | V2.6 | V2.6 | V2.6 |
 | Status | Entwurf, abgelöst (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, abgelöst | Entwurf, abgelöst | Entwurf, abgelöst |
+| ESP-Modul | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32-S3, aufgelötet |
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 | 4 |
-| Zusätzliche Ausgänge mit 5 V | ❌ | ✅ 4 | ✅ 4 | ✅ 4 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | Spannung der LED-Streifen | 12–24 V | 12–24 V und 5 V | 12–24 V und 5 V | 12–24 V und 5 V |
-| Höchster Gesamtstrom am Eingang (Auslegungswerte, nicht gemessen) | 12 A | 12 A | 12 A | 12 A |
-| Eigene 5-V-Versorgung für LED-Streifen (Strom: Auslegungswerte, nicht gemessen) | ❌ | ✅ 4 A | ✅ 4 A, oder 12 A mit einer externen 5-V-Versorgung | ✅ 4 A |
-| Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
-| Spannungs- und Strommessung | ✅ | ✅ am Eingang und an 5 V | ✅ am Eingang und an 5 V | ✅ am Eingang und an 5 V |
+| Höchster Gesamtstrom am Eingang *1 | 12 A | 12 A | 12 A | 12 A |
+| USB-C-Anschluss (nur Firmware, keine Versorgung) | auf dem DevKit | auf dem DevKit | auf dem DevKit | onboard |
+| Größe in mm | 94 × 94 | 139,7 × 94 | 139,7 × 94 | 139,7 × 94 |
+| Spannungs- und Strommessung | ✅ | ✅ *2 | ✅ *2 | ✅ *2 |
 | Temperatursensor | ✅ | ✅ | ✅ | ✅ |
 | Lüfteranschluss | ✅ | ✅ | ✅ | ✅ |
 | Mikrofonanschluss | ✅ | ✅ | ✅ | ✅ |
 | Infrarot-Empfänger | ✅ | ✅ | ✅ | ✅ |
 | Taster | ✅ | ✅ | ✅ | ✅ |
-| Abschaltbare Status-LEDs | ✅ | ✅ | ✅ | ✅ |
-| ESP-Modul | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32-S3, aufgelötet |
-| USB-C-Anschluss (nur Firmware, keine Versorgung) | auf dem DevKit | auf dem DevKit | auf dem DevKit | onboard |
-| Größe in mm | 94 × 94 | 139,7 × 94 | 139,7 × 94 | 139,7 × 94 |
+| Abschaltbare Status-LEDs | ✅ | ✅ *3 | ✅ *3 | ✅ |
+| Zusätzliche Ausgänge mit 5 V *4 | ❌ | ✅ | ✅ | ✅ |
+| Eigene 5-V-Versorgung für LED-Streifen | ❌ | ✅ *5 | ✅ *6 | ✅ *5 |
+| Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
+
+<sub>*1 Auslegungswerte der Fassung V2.6, berechnet und nicht an einer Platine gemessen.</sub><br>
+<sub>*2 Zwei Messungen von Strom und Spannung: eine am Eingang und eine in der 5-V-Versorgung der Ausgänge 5 bis 8.</sub><br>
+<sub>*3 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
+<sub>*4 Vier Ausgänge (5 bis 8) mit 5 V, jeder mit eigener Flachsicherung (Typ Mini).</sub><br>
+<sub>*5 5-V-Wandler auf der Platine für die Ausgänge 5 bis 8, 4 A (Auslegungswert, nicht gemessen).</sub><br>
+<sub>*6 5-V-Wandler auf der Platine, 4 A, oder 12 A mit einer externen 5-V-Versorgung an der Klemme J4 (Auslegungswerte, nicht gemessen).</sub>
 
 ## Hinweise zu den Tabellen
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte der Nano V2.6, der Mini V2.8, der Lite V2.8 und der Max V2.7 gelten für die Kupferstärke in der Zeile „Kupferstärke für die Bestellung“.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte der Nano V2.6, der Mini V2.8, der Lite V2.8 und der Max V2.7 gelten für die Kupferstärke, die die README im Ordner `manufacturing/` der jeweiligen Fassung zusammen mit den übrigen Bestelleinstellungen nennt.
 - Die Vorschaubilder sind 3D-Ansichten dieser Fassungen, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
-- Mini V2.8, Lite V2.8 und Max V2.7 haben in jedem Datenausgang eine Schutzstufe; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus. Das ist nicht getestet.
 
 ## Lizenz
 

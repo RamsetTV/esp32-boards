@@ -4,7 +4,7 @@
 
 The LED-Controller Lite controls up to four addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1-N8R2) is soldered onto the board, and the firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature. It is the successor of the [LED-Controller Lite Dev](../Lite-Dev/README.md) with a plug-in ESP32 DevKit.
 
-The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0 to V2.5, formerly "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
+The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0 to V2.6; V2.0 to V2.5 were formerly called "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
 
 **Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7 and V2.8 have the status design.
 
@@ -14,29 +14,44 @@ The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, t
 
 ## Features
 
-| Feature | | Note |
-|---|:---:|---|
-| Wi-Fi | ✅ | 2.4 GHz, provided by the soldered ESP32-S3 module |
-| Outputs for addressable LED strips | ✅ | 4 outputs, each with its own Mini blade fuse; data lines with level shifter |
-| Voltage, current and power measurement | ✅ | INA226 at the input; the input voltage is also measured by the ESP32-S3 |
-| Temperature sensor | ✅ | on the board |
-| Fan connector | ✅ | own 12 V supply, PWM speed control and tacho signal; the supply can be switched off by the firmware |
-| Microphone connector | ✅ | for an I2S microphone module (INMP441), for audio-reactive effects |
-| Motion sensor connector | ✅ | PIR sensor at pin header J11 |
-| Infrared receiver | ✅ | for a remote control |
-| Push buttons | ✅ | BOOT button, also used as the button for WLED, and RESET button |
-| Expansion header | ✅ | J11: I2C, one GPIO, 3.3 V and 5 V |
-| Status LEDs that can be dimmed and switched off | ✅ | brightness set by the firmware, slide switch SW1 switches them off |
-| Power supply 12–24 V | ✅ | XT60 connector and DC socket, both with reverse polarity protection |
-| Onboard USB-C port | ✅ | for the firmware; it supplies only the control electronics and not the LED strips |
-| Bluetooth | ❌ | WLED does not use it |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Radio 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrared transmitter | ❌ | |
-| Relay output | ❌ | |
-| Power supply via USB-C Power Delivery | ❌ | |
+| Feature | |
+|---|:---:|
+| Wi-Fi *1 | ✅ |
+| Outputs for addressable LED strips *2 | ✅ |
+| Voltage, current and power measurement *3 | ✅ |
+| Temperature sensor | ✅ |
+| Fan connector *4 | ✅ |
+| Microphone connector *5 | ✅ |
+| Motion sensor connector *6 | ✅ |
+| Infrared receiver | ✅ |
+| Push buttons *7 | ✅ |
+| Expansion header *8 | ✅ |
+| Status LEDs that can be dimmed and switched off *9 | ✅ |
+| Data outputs protected against overvoltage *10 | ✅ |
+| Power supply 12–24 V *11 | ✅ |
+| Onboard USB-C port *12 | ✅ |
+| Bluetooth *13 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Radio 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrared transmitter | ❌ |
+| Relay output | ❌ |
+| Power supply via USB-C Power Delivery | ❌ |
+
+<sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
+<sub>*2 Four outputs, each with its own blade fuse (type Mini, 7.5 A); printed on the board: at most 5 A per output and 12 A in total; the data lines are driven by a level shifter.</sub><br>
+<sub>*3 Supply voltage and total current at the input, measured with a 1 mΩ measuring resistor and a measuring circuit that also reports the power; the ESP32-S3 also measures the input voltage.</sub><br>
+<sub>*4 4-pin fan connector with its own 12 V supply, PWM speed control and speed signal; the firmware can switch the 12 V supply off; the jumper JP3 selects a 4-pin or a 3-pin fan.</sub><br>
+<sub>*5 Two socket strips for an I2S microphone module (INMP441), with a filter in its 3.3 V line, for audio-reactive effects in WLED.</sub><br>
+<sub>*6 PIR motion sensor at the pin header J11 (printed: 5 V, IO15, GND).</sub><br>
+<sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
+<sub>*8 Pin header J11 with 3.3 V, GND, I2C (SDA, SCL), IO15 and 5 V.</sub><br>
+<sub>*9 The firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
+<sub>*10 From V2.8: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested.</sub><br>
+<sub>*11 XT60 connector and DC socket, both with reverse polarity protection and their own fuse (printed: 15 A for the XT60 connector, 5 A for the DC socket).</sub><br>
+<sub>*12 USB-C port for installing the firmware; it supplies only the control electronics and not the LED strips.</sub><br>
+<sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
 Board size: 94 × 94 mm.
 
@@ -69,7 +84,7 @@ The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../../RE
 
 Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V. Die Firmware ist WLED. Das ESP32-S3-Modul (ESP32-S3-WROOM-1-N8R2) ist auf die Platine gelötet, und die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur. Sie ist der Nachfolger des [LED-Controllers Lite Dev](../Lite-Dev/README.md#deutsch) mit gestecktem ESP32 DevKit.
 
-Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.5, früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
+Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.6; V2.0 bis V2.5 hießen früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
 
 **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7 und V2.8 haben den Status Entwurf.
 
@@ -79,29 +94,44 @@ Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, d
 
 ## Funktionen
 
-| Funktion | | Hinweis |
-|---|:---:|---|
-| WLAN | ✅ | 2,4 GHz, über das aufgelötete ESP32-S3-Modul |
-| Ausgänge für adressierbare LED-Streifen | ✅ | 4 Ausgänge, jeder mit eigener Mini-Flachsicherung; Datenleitungen mit Pegelwandler |
-| Messung von Spannung, Strom und Leistung | ✅ | INA226 am Eingang; die Eingangsspannung misst zusätzlich der ESP32-S3 |
-| Temperatursensor | ✅ | auf der Platine |
-| Lüfteranschluss | ✅ | eigene 12-V-Versorgung, PWM-Drehzahlregelung und Tachosignal; die Versorgung lässt sich per Firmware abschalten |
-| Mikrofonanschluss | ✅ | für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte |
-| Anschluss für Bewegungsmelder | ✅ | PIR-Sensor an der Stiftleiste J11 |
-| Infrarot-Empfänger | ✅ | für eine Fernbedienung |
-| Taster | ✅ | BOOT-Taster, auch als Taster für WLED verwendet, und RESET-Taster |
-| Erweiterungsanschluss | ✅ | J11: I2C, ein GPIO, 3,3 V und 5 V |
-| Status-LEDs dimmbar und abschaltbar | ✅ | Helligkeit per Firmware, der Schiebeschalter SW1 schaltet sie ab |
-| Stromversorgung 12–24 V | ✅ | XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz |
-| Onboard-USB-C-Anschluss | ✅ | für die Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen |
-| Bluetooth | ❌ | WLED nutzt es nicht |
-| LAN / PoE | ❌ | |
-| Thread | ❌ | |
-| Funk 433 / 868 MHz | ❌ | |
-| DMX512 | ❌ | |
-| Infrarot-Sender | ❌ | |
-| Relaisausgang | ❌ | |
-| Stromversorgung über USB-C Power Delivery | ❌ | |
+| Funktion | |
+|---|:---:|
+| WLAN *1 | ✅ |
+| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
+| Messung von Spannung, Strom und Leistung *3 | ✅ |
+| Temperatursensor | ✅ |
+| Lüfteranschluss *4 | ✅ |
+| Mikrofonanschluss *5 | ✅ |
+| Anschluss für Bewegungsmelder *6 | ✅ |
+| Infrarot-Empfänger | ✅ |
+| Taster *7 | ✅ |
+| Erweiterungsanschluss *8 | ✅ |
+| Status-LEDs dimmbar und abschaltbar *9 | ✅ |
+| Datenausgänge gegen Überspannung geschützt *10 | ✅ |
+| Stromversorgung 12–24 V *11 | ✅ |
+| Onboard-USB-C-Anschluss *12 | ✅ |
+| Bluetooth *13 | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Funk 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrarot-Sender | ❌ |
+| Relaisausgang | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ |
+
+<sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
+<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini, 7,5 A); Aufdruck auf der Platine: höchstens 5 A je Ausgang und 12 A insgesamt; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand von 1 mΩ und einer Messschaltung, die auch die Leistung meldet; der ESP32-S3 misst die Eingangsspannung zusätzlich.</sub><br>
+<sub>*4 4-poliger Lüfteranschluss mit eigener 12-V-Versorgung, PWM-Drehzahlregelung und Drehzahlsignal; die Firmware kann die 12-V-Versorgung abschalten; der Jumper JP3 wählt einen 4-poligen oder einen 3-poligen Lüfter.</sub><br>
+<sub>*5 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), mit einem Filter in seiner 3,3-V-Leitung, für musikgesteuerte Effekte in WLED.</sub><br>
+<sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11 (Aufdruck: 5 V, IO15, GND).</sub><br>
+<sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
+<sub>*8 Stiftleiste J11 mit 3,3 V, GND, I2C (SDA, SCL), IO15 und 5 V.</sub><br>
+<sub>*9 Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
+<sub>*10 Ab V2.8: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet.</sub><br>
+<sub>*11 XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz und eigener Sicherung (Aufdruck: 15 A für den XT60-Anschluss, 5 A für die DC-Buchse).</sub><br>
+<sub>*12 USB-C-Anschluss zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen.</sub><br>
+<sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
 Größe der Platine: 94 × 94 mm.
 
