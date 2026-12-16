@@ -1,0 +1,220 @@
+# DMX Nano USB-C V1.0
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<img src="../../images/DMX-Nano-USB-C_V1.0_3d.png" alt="3D view of the DMX Nano USB-C V1.0" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/DMX-Nano-USB-C_V1.0_3d_top.png" alt="Top side of the DMX Nano USB-C V1.0, 3D view" width="49%">
+  <img src="../../images/DMX-Nano-USB-C_V1.0_3d_bottom.png" alt="Bottom side of the DMX Nano USB-C V1.0, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/DMX-Nano-USB-C_V1.0_top.png" alt="Top side of the bare board DMX Nano USB-C V1.0, rendered from the Gerber files" width="49%">
+  <img src="../../images/DMX-Nano-USB-C_V1.0_bottom.png" alt="Bottom side of the bare board DMX Nano USB-C V1.0, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V1.0 is the first revision of the [DMX Nano USB-C](../README.md). Date of the revision: 2026-12-16. The board connects one galvanically isolated DMX512 port with an XLR3 socket to a Wi-Fi network. It is supplied through USB-C; the same port carries the USB data of the ESP32-C3. The ESP32-C3 module is soldered onto the board. The firmware is ESPHome. The board is very similar to the [DMX Pico](../../Pico/README.md): circuit, parts and pin assignment are the same; in addition it has 10 test points, a second LED for the DMX channel (GPIO5) and a third mounting hole, and it is 5 mm wider.
+
+## Technical data
+
+| Item | Value |
+|---|---|
+| ESP module | ESP32-C3-MINI-1-N4 (4 MB flash), soldered; the antenna is at the right edge of the board, and the area around it is free of copper on all layers |
+| PCB | 50.0 × 50.0 mm, corners with a radius of 2 mm, 4 copper layers (outer layers 1 oz; standard 0.5 oz inner layers with the JLC stackup JLC04161H-7628 are sufficient), all parts on the top side, 3 mounting holes M3 |
+| Number of parts | 61 parts and 10 test points (71 positions). 58 surface-mounted parts are intended for machine assembly, including the USB-C socket J1. 3 through-hole parts are soldered by hand: J2, JP1 and U12. |
+| Power supply | 5 V through USB-C (J1) |
+| USB | USB-C J1 at the front edge, data lines connected to the native USB of the ESP32-C3 (GPIO18, GPIO19), ESD protection device SRV05-4 |
+| DMX512 | one port with the transceiver ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 (5.0 V) for the isolated side, series resistors of 10 ohm, protection diode PSM712 |
+| Socket for DMX | XLR3 NC3FAH1 (J2), female, at the front edge |
+| Termination | 120 ohm (two resistors of 240 ohm), connected with the jumper JP1 |
+| 3.3 V supply | buck converter SY8089 |
+
+## Power supply
+
+- The board is supplied through USB-C with 5 V. The CC lines have 5.1 kohm resistors; the board takes 5 V without negotiation. The USB-C input is intended for 5 V only; USB Power Delivery is not supported. The protection diode SMAJ15CA is designed for operation at 5 V.
+- The input has a protection diode SMAJ15CA, an ESD protection device SRV05-4 at the data lines and an electronic fuse TPS259470A. The fuse switches off at overvoltage and blocks reverse current into the source. It limits the current to about 1 A (resistor R6 with 3.3 kohm).
+- A buck converter SY8089 generates the 3.3 V of the board.
+- Current from USB-C, calculated with the maximum values of the datasheets: up to 0.48 A continuously (Wi-Fi transmitting all the time, DMX sending into a terminated line), short peaks up to 0.72 A in the worst case (short circuit on the DMX line). A USB 2.0 port is specified for 500 mA; the board requests only the standard current (5.1 kohm at the CC lines).
+
+## Connectors and controls
+
+| Designator | Type | Function |
+|---|---|---|
+| J1 | USB-C | Power supply 5 V and USB data of the ESP32-C3 (firmware, log) |
+| J2 | XLR3, female | DMX (pin 1 GND, pin 2 B or Data −, pin 3 A or Data +) |
+| JP1 | pin header, 2 pins | Termination 120 ohm (jumper set = termination on) |
+| SW1 | push button | BOOT (GPIO9) |
+| LED1 | LED | Status LED STAT |
+| LED2 | LED | DMX LED CH1 |
+| TP1, TP2, TP4, TP5, TP6, TP8 to TP12 | test points | Measuring points for supplies and signals: 3V3, ESP32-C3 EN, TXD0, GND, 5 V, RXD0, DMX A, DMX B, isolated GND, isolated 5 V. The numbers TP3 and TP7 are not used; the other numbers are the same as on the DMX Mini PoE and the DMX Mini USB-C. |
+
+Only the designators of connectors, jumpers, push buttons, integrated circuits and LEDs are printed on the board. The designators of resistors, capacitors, diodes, inductors and the test points are not printed. Assembly drawing with all designators: (coming soon).
+
+## DMX
+
+- Transceiver U11 (ISO3088). The driver enable and the receiver enable are connected and are driven by GPIO0. A pull-down resistor of 10 kohm keeps the driver off until the firmware runs, so the port receives after every start.
+- The isolated supply comes from the DC/DC converter U12 (B0505S-1WR3) through the linear regulator U13 (TLV76750). Three resistors of 750 ohm are the minimum load of the converter.
+- The bus lines A and B go through resistors of 10 ohm to the socket J2, which has a protection diode PSM712.
+- The isolation barrier between the logic side and the DMX side is a free band in the copper layers. The DC/DC converter and the ISO3088 cross it. All parts of the DMX side are at the same positions as on the DMX Pico.
+- All three mounting holes are connected to GND of the logic side; none of them is on the DMX side.
+- **Known limit of the design:** in a permanent short circuit between A and B while the board is sending, the ISO3088 limits the current and switches off thermally. In the worst case the series resistors of 10 ohm (rated 0.33 W) are loaded above their rated power. This is to be measured on the first sample.
+- Only one DMX controller may send on a DMX line. The termination is set only at the last device of a line.
+
+## Pin assignment (ESP32-C3)
+
+| GPIO | Function | Note |
+|---|---|---|
+| 0 | DMX direction (DE and /RE of the ISO3088) | pull-down 10 kohm; low = receive, high = send |
+| 1 | DMX RX (ISO3088 pin R) | pull-up 10 kohm |
+| 2 | DMX TX (ISO3088 pin D) | strapping pin, pull-up 10 kohm |
+| 3 | Status LED STAT | |
+| 5 | DMX LED CH1 | |
+| 8 | not used | strapping pin, pull-up 10 kohm |
+| 9 | BOOT button SW1 | strapping pin, pull-up 10 kohm |
+| 18, 19 | USB D−, D+ | USB-C J1 |
+| 20, 21 | UART0 RXD0, TXD0 | test points, not used by the firmware |
+
+All other GPIOs (4, 6, 7, 10) are not connected. The assignment is the same as on the DMX Pico, with the LED CH1 and the test points of UART0 in addition.
+
+## Notes for the firmware
+
+- **Download mode through USB-C:** needed only if the computer cannot connect over USB. The BOOT button SW1 is held while the USB cable is plugged in. This procedure is derived from the circuit.
+- **Start-up messages:** at every start the ROM loader writes messages to the test point of GPIO21 (TXD0, 115200 baud).
+- **Wi-Fi:** the board has no LAN. The ready-made firmware image opens the setup access point "DMX Nano USB-C Setup" at the first start and whenever the board has had no Wi-Fi connection for 90 seconds. The [README of the firmware](firmware/README.md) describes the procedure.
+- **ESPHome:** the configuration is in the folder `firmware`. It needs the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521), which is not merged yet. The [README of the firmware](firmware/README.md) describes the details.
+
+## Open points
+
+- Enclosure: not yet available.
+- Assembly drawing: (coming soon).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`DMX-Nano-USB-C_V1.0_schematic_sheets_A4.pdf`](schematic/DMX-Nano-USB-C_V1.0_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`DMX-Nano-USB-C_V1.0_schematic_overview_A3.pdf`](schematic/DMX-Nano-USB-C_V1.0_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, the parts that are soldered by hand and the options for the order, see the [README](manufacturing/README.md). Assembly drawing: (coming soon) |
+| [`firmware/`](firmware/README.md) | ESPHome configuration, configuration for the first setup without key and ready-made firmware images (`factory` for the first installation through USB, `ota` for updates), licence files |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# DMX Nano USB-C V1.0
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<img src="../../images/DMX-Nano-USB-C_V1.0_3d.png" alt="3D-Ansicht des DMX Nano USB-C V1.0" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/DMX-Nano-USB-C_V1.0_3d_top.png" alt="Oberseite des DMX Nano USB-C V1.0, 3D-Ansicht" width="49%">
+  <img src="../../images/DMX-Nano-USB-C_V1.0_3d_bottom.png" alt="Unterseite des DMX Nano USB-C V1.0, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/DMX-Nano-USB-C_V1.0_top.png" alt="Oberseite der unbestückten Platine DMX Nano USB-C V1.0, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/DMX-Nano-USB-C_V1.0_bottom.png" alt="Unterseite der unbestückten Platine DMX Nano USB-C V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V1.0 ist die erste Fassung des [DMX Nano USB-C](../README.md#deutsch). Datum der Fassung: 16.12.2026. Die Platine verbindet einen galvanisch getrennten DMX512-Anschluss mit einer XLR3-Buchse mit einem WLAN. Sie wird über USB-C versorgt; derselbe Anschluss führt die USB-Daten des ESP32-C3. Das Modul ESP32-C3 ist auf die Platine gelötet. Die Firmware ist ESPHome. Die Platine ist dem [DMX Pico](../../Pico/README.md#deutsch) sehr ähnlich: Schaltung, Bauteile und Pin-Belegung sind gleich; zusätzlich hat sie 10 Testpunkte, eine zweite LED für den DMX-Kanal (GPIO5) und ein drittes Befestigungsloch, und sie ist 5 mm breiter.
+
+## Technische Daten
+
+| Merkmal | Wert |
+|---|---|
+| ESP-Modul | ESP32-C3-MINI-1-N4 (4 MB Flash), aufgelötet; die Antenne liegt am rechten Rand der Platine, die Fläche darum ist auf allen Lagen frei von Kupfer |
+| Leiterplatte | 50,0 × 50,0 mm, Ecken mit 2 mm Radius, 4 Kupferlagen (Außenlagen 1 oz; Innenlagen mit dem Standard 0,5 oz und dem JLC-Lagenaufbau JLC04161H-7628 reichen), alle Bauteile auf der Oberseite, 3 Befestigungslöcher M3 |
+| Anzahl der Bauteile | 61 Bauteile und 10 Testpunkte (71 Positionen). 58 oberflächenmontierte Bauteile sind für die maschinelle Bestückung vorgesehen, darunter die USB-C-Buchse J1. 3 bedrahtete Bauteile werden von Hand gelötet: J2, JP1 und U12. |
+| Stromversorgung | 5 V über USB-C (J1) |
+| USB | USB-C J1 an der Vorderkante, Datenleitungen am nativen USB des ESP32-C3 (GPIO18, GPIO19), ESD-Schutzbaustein SRV05-4 |
+| DMX512 | ein Anschluss mit dem Baustein ISO3088, getrenntem DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 (5,0 V) für die getrennte Seite, Reihenwiderständen von 10 Ohm und Schutzdiode PSM712 |
+| Buchse für DMX | XLR3 NC3FAH1 (J2), weiblich, an der Vorderkante |
+| Abschluss | 120 Ohm (zwei Widerstände von 240 Ohm), zugeschaltet mit der Steckbrücke JP1 |
+| 3,3-V-Versorgung | Abwärtswandler SY8089 |
+
+## Stromversorgung
+
+- Die Platine wird über USB-C mit 5 V versorgt. An den CC-Leitungen liegen Widerstände von 5,1 kOhm; die Platine nimmt 5 V ohne Aushandlung. Der USB-C-Eingang ist nur für 5 V vorgesehen; USB Power Delivery wird nicht unterstützt. Die Schutzdiode SMAJ15CA ist für den Betrieb mit 5 V ausgelegt.
+- Der Eingang hat eine Schutzdiode SMAJ15CA, an den Datenleitungen einen ESD-Schutzbaustein SRV05-4 und eine elektronische Sicherung TPS259470A. Die Sicherung schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle. Sie begrenzt den Strom auf etwa 1 A (Widerstand R6 mit 3,3 kOhm).
+- Ein Abwärtswandler SY8089 erzeugt die 3,3 V der Platine.
+- Strom aus USB-C, gerechnet mit den Höchstwerten der Datenblätter: bis 0,48 A dauernd (WLAN sendet ununterbrochen, DMX sendet in eine abgeschlossene Leitung), kurze Spitzen bis 0,72 A im ungünstigsten Fall (Kurzschluss auf der DMX-Leitung). Ein USB-2.0-Anschluss ist für 500 mA ausgelegt; die Platine fordert nur den Standardstrom an (5,1 kOhm an den CC-Leitungen).
+
+## Anschlüsse und Bedienelemente
+
+| Bezeichner | Art | Funktion |
+|---|---|---|
+| J1 | USB-C | Stromversorgung 5 V und USB-Daten des ESP32-C3 (Firmware, Protokoll) |
+| J2 | XLR3, weiblich | DMX (Stift 1 GND, Stift 2 B bzw. Data −, Stift 3 A bzw. Data +) |
+| JP1 | Stiftleiste, 2 Pin | Abschluss 120 Ohm (Steckbrücke gesetzt = Abschluss ein) |
+| SW1 | Taster | BOOT (GPIO9) |
+| LED1 | LED | Status-LED STAT |
+| LED2 | LED | DMX-LED CH1 |
+| TP1, TP2, TP4, TP5, TP6, TP8 bis TP12 | Testpunkte | Messpunkte für Versorgungen und Signale: 3V3, EN des ESP32-C3, TXD0, GND, 5 V, RXD0, DMX A, DMX B, getrenntes GND, getrennte 5 V. Die Nummern TP3 und TP7 sind nicht belegt; die übrigen Nummern sind dieselben wie beim DMX Mini PoE und beim DMX Mini USB-C. |
+
+Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, integrierten Schaltungen und LEDs gedruckt. Die Bezeichner der Widerstände, Kondensatoren, Dioden, Spulen und der Testpunkte fehlen auf der Platine. Bestückungsplan mit allen Bezeichnern: (folgt).
+
+## DMX
+
+- Baustein U11 (ISO3088). Treiberfreigabe und Empfängerfreigabe sind verbunden und werden von GPIO0 gesteuert. Ein Pull-down-Widerstand von 10 kOhm hält den Treiber aus, bis die Firmware läuft; der Anschluss empfängt also nach jedem Start.
+- Die getrennte Versorgung kommt aus dem DC/DC-Wandler U12 (B0505S-1WR3) über den Linearregler U13 (TLV76750). Drei Widerstände von 750 Ohm sind die Mindestlast des Wandlers.
+- Die Busleitungen A und B führen über Widerstände von 10 Ohm zur Buchse J2, die eine Schutzdiode PSM712 hat.
+- Die Trennstrecke zwischen der Logikseite und der DMX-Seite ist ein freies Band in den Kupferlagen. Der DC/DC-Wandler und der ISO3088 überbrücken es. Alle Bauteile der DMX-Seite liegen an denselben Stellen wie beim DMX Pico.
+- Alle drei Befestigungslöcher sind mit GND der Logikseite verbunden; keines liegt auf der DMX-Seite.
+- **Bekannte Grenze des Entwurfs:** Bei einem Dauerkurzschluss zwischen A und B während des Sendens begrenzt der ISO3088 den Strom und schaltet thermisch ab. Im ungünstigsten Fall werden die Längswiderstände von 10 Ohm (0,33 W) über ihrer Nennleistung belastet. Dies ist am ersten Muster zu messen.
+- Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden. Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
+
+## Pin-Belegung (ESP32-C3)
+
+| GPIO | Funktion | Hinweis |
+|---|---|---|
+| 0 | DMX-Richtung (DE und /RE des ISO3088) | Pull-down 10 kOhm; Low = Empfangen, High = Senden |
+| 1 | DMX RX (ISO3088 Pin R) | Pull-up 10 kOhm |
+| 2 | DMX TX (ISO3088 Pin D) | Strapping-Pin, Pull-up 10 kOhm |
+| 3 | Status-LED STAT | |
+| 5 | DMX-LED CH1 | |
+| 8 | nicht verwendet | Strapping-Pin, Pull-up 10 kOhm |
+| 9 | Taster BOOT SW1 | Strapping-Pin, Pull-up 10 kOhm |
+| 18, 19 | USB D−, D+ | USB-C J1 |
+| 20, 21 | UART0 RXD0, TXD0 | Testpunkte, von der Firmware nicht verwendet |
+
+Alle anderen GPIOs (4, 6, 7, 10) sind nicht angeschlossen. Die Belegung ist dieselbe wie beim DMX Pico, dazu kommen die LED CH1 und die Testpunkte von UART0.
+
+## Hinweise für die Firmware
+
+- **Download-Modus über USB-C:** nur nötig, wenn der Computer keine Verbindung über USB herstellen kann. Der Taster BOOT (SW1) wird gedrückt gehalten, während das USB-Kabel eingesteckt wird. Dieser Ablauf ist aus der Schaltung abgeleitet.
+- **Startmeldungen:** Bei jedem Start schreibt der ROM-Lader Meldungen auf den Testpunkt von GPIO21 (TXD0, 115200 Baud).
+- **WLAN:** Die Platine hat kein LAN. Das fertige Firmware-Abbild öffnet den Einrichtungs-Zugangspunkt „DMX Nano USB-C Setup“ beim ersten Start und immer dann, wenn die Platine 90 Sekunden lang keine WLAN-Verbindung hatte. Die [README der Firmware](firmware/README.md#deutsch) beschreibt den Ablauf.
+- **ESPHome:** Die Konfiguration liegt im Ordner `firmware`. Sie braucht die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521), der noch nicht übernommen ist. Die [README der Firmware](firmware/README.md#deutsch) beschreibt die Einzelheiten.
+
+## Offene Punkte
+
+- Gehäuse: noch nicht verfügbar.
+- Bestückungsplan: (folgt).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`DMX-Nano-USB-C_V1.0_schematic_sheets_A4.pdf`](schematic/DMX-Nano-USB-C_V1.0_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`DMX-Nano-USB-C_V1.0_schematic_overview_A3.pdf`](schematic/DMX-Nano-USB-C_V1.0_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, die von Hand zu lötenden Bauteile und die Optionen für die Bestellung, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: (folgt) |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration, Konfiguration für die erste Einrichtung ohne Schlüssel und fertige Firmware-Abbilder (`factory` für die erste Installation über USB, `ota` für Updates), Lizenzdateien |
+
+</details>
