@@ -22,11 +22,11 @@
 
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
 
-Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.6](../../Dev/V2.6/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
+Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.7](../../Dev/V2.7/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
 
-## Differences from V2.6
+## Differences from V2.7
 
-| Item | V2.6 | V3 Pro |
+| Item | V2.7 | V3 Pro |
 |---|---|---|
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
@@ -48,7 +48,7 @@ Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.
 | PoE | module DP9900MTB-5V1.8A (IEEE 802.3af, output 5 V) |
 | Radio | two modules E07-400MM10S (433 MHz) and E07-900MM10S (868 MHz) with CC1101, one SMA antenna connector each |
 | Infrared | four infrared LEDs on the board (two IR333-A, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
-| DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.6 |
+| DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.7 |
 | Relay | SRD-05VDC-SL-C, changeover contact on a 3-pin terminal; printed on the board: "Relay: max 30 V DC / 2 A" |
 
 ## Power supply
@@ -74,7 +74,7 @@ Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.
 | J12 | RJ45 | LAN and PoE (printed "LAN / PoE") |
 | SW1 | push button | Push button for the firmware (printed "Button") |
 | SW2 | push button | BOOT (GPIO0) |
-| SW3 | slide switch | DMX: TERM or THRU, as on V2.6 |
+| SW3 | slide switch | DMX: TERM or THRU, as on V2.7 |
 | LED1 | LED | Power LED (PWR), can be switched off through GPIO48 |
 | LED5, LED6 | LED | Status LEDs S1 and S2 |
 | TP1 to TP19 | test points | Measuring points for signals and supplies |
@@ -97,7 +97,7 @@ The ESD protection on J4 is an SRV05-4 device.
 
 ## DMX
 
-The DMX part has the same design as on V2.6: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.6](../../Dev/V2.6/README.md#dmx).
+The DMX part has the same design as on V2.7: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.7](../../Dev/V2.6/README.md#dmx).
 
 In the THRU position both transceivers are connected to the same line. There is no hardware lock. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT transmitter" must stay off.
 
@@ -190,11 +190,11 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
-Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.6](../../Dev/V2.6/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
+Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.7](../../Dev/V2.7/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
 
-## Unterschiede zur V2.6
+## Unterschiede zur V2.7
 
-| Merkmal | V2.6 | V3 Pro |
+| Merkmal | V2.7 | V3 Pro |
 |---|---|---|
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
 | LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
@@ -216,7 +216,7 @@ Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../READM
 | PoE | Modul DP9900MTB-5V1.8A (IEEE 802.3af, Ausgang 5 V) |
 | Funk | zwei Module E07-400MM10S (433 MHz) und E07-900MM10S (868 MHz) mit CC1101, je ein SMA-Antennenanschluss |
 | Infrarot | vier Infrarot-LEDs auf der Platine (zwei IR333-A, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
-| DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.6 |
+| DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.7 |
 | Relais | SRD-05VDC-SL-C, Wechselkontakt an einer 3-poligen Klemme; Aufdruck „Relay: max 30 V DC / 2 A“ |
 
 ## Stromversorgung
@@ -242,7 +242,7 @@ Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../READM
 | J12 | RJ45 | LAN und PoE (Aufdruck „LAN / PoE“) |
 | SW1 | Taster | Taster für die Firmware (Aufdruck „Button“) |
 | SW2 | Taster | BOOT (GPIO0) |
-| SW3 | Schiebeschalter | DMX: TERM oder THRU, wie bei der V2.6 |
+| SW3 | Schiebeschalter | DMX: TERM oder THRU, wie bei der V2.7 |
 | LED1 | LED | Betriebs-LED (PWR), über GPIO48 abschaltbar |
 | LED5, LED6 | LED | Status-LEDs S1 und S2 |
 | TP1 bis TP19 | Testpunkte | Messpunkte für Signale und Versorgungen |
@@ -265,7 +265,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 
 ## DMX
 
-Der DMX-Teil ist wie bei der V2.6 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.6](../../Dev/V2.6/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.7 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.7](../../Dev/V2.7/README.md#deutsch).
 
 In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT transmitter“ dann aus bleiben.
 
