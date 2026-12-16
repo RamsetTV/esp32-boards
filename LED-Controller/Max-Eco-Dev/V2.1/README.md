@@ -33,7 +33,7 @@ V2.1 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug
 
 The first state V2.0 is not published.
 
-Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Files
 

@@ -43,7 +43,7 @@ The images were compiled from the files in this folder with WLED 16.0.1 (build e
 
 The firmware is installed through the USB port of the ESP32 DevKitC.
 
-**V2.1:** the part U12 does not block reverse current (see [Known issues of V2.1 to V2.5](../../README.md#known-issues-of-v21-to-v25)). USB must be disconnected before the 12 to 24 V supply is switched off.
+**V2.1:** the part U12 does not block reverse current (see [Known issues of V2.1 to V2.5](../../README.md#known-issues)). USB must be disconnected before the 12 to 24 V supply is switched off.
 
 1. The ESP32 DevKitC is connected to the computer with a USB cable.
 2. The file `LED-Controller-Max-Dev_V2.1_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32 write-flash 0x0 LED-Controller-Max-Dev_V2.1_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.

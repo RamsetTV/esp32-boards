@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: hardware-verified revision (partly), superseded.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
+**Status: hardware-verified revision (partly), superseded.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
 

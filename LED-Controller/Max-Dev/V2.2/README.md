@@ -32,7 +32,7 @@ V2.2 is a revision of the [LED-Controller Max Dev](../README.md) with a plug-in 
 - The diode D9 (from the external 5 V input J4 to the supply of the ESP32 module) is also a PMEG4030ER instead of a B5819W.
 - The fuse values for the inputs are printed next to F1 ("Fuse: J1 15A - J2 5A").
 
-Known faults of this revision that are corrected in a later revision concern the position of the microphone connectors and the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+Known faults of this revision that are corrected in a later revision concern the position of the microphone connectors and the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Files
 

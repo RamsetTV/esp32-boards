@@ -65,7 +65,9 @@ A comparison with the other LED controllers is on the page [LED-Controller](../R
 
 The revisions V2.1 to V2.6 with a plug-in ESP32 DevKit are superseded by the [Max](../Max/README.md). They are not developed further and are not recommended for new builds. There is no enclosure for this variant.
 
-## Known issues of V2.1 to V2.5
+## Known Issues
+
+### V2.1 to V2.5
 
 Faults that are corrected in a later revision:
 
@@ -169,7 +171,9 @@ Ein Vergleich mit den anderen LED-Controllern steht auf der Seite [LED-Controlle
 
 Die Fassungen V2.1 bis V2.6 mit gestecktem ESP32 DevKit werden durch die [Max](../Max/README.md#deutsch) abgelöst. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Für diese Variante gibt es kein Gehäuse.
 
-## Bekannte Fehler der V2.1 bis V2.5
+## Bekannte Fehler
+
+### V2.1 bis V2.5
 
 Fehler, die in einer späteren Fassung korrigiert sind:
 

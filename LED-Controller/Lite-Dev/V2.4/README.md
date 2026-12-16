@@ -30,7 +30,7 @@ V2.4 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in
 
 - The XT60 connector J1 and the DC socket J2 are moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it). The manufacturing data of [V2.3](../V2.3/README.md) in this repository already contain this change. Apart from the revision number in the title printed on the board, the manufacturing data of V2.3 and V2.4 are the same.
 
-A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues).
 
 ## Circuit
 

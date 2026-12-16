@@ -80,7 +80,7 @@ The files were compiled with ESPHome 2026.11.1.
 - **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
 - **Log:** the log is output through the network (ESPHome, Home Assistant) and on the USB port of the DevKitC (115200 baud). The USB port can be used only while the DevKit is not plugged into the board, because the relay K1 stands in front of it.
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3 (GPIO22). A resistor of 4.7 kΩ between J4 pin 3 and J4 pin 1 (3.3 V) is needed, or a sensor module with this resistor. The option is not active in the configuration.
-- **DMX transceiver ISO3082 (V1.1 to V1.3):** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s (see the known issues of V1.1 on the [page of the IR-RF-Controller](../../../README.md#known-issues-of-v11)). V2.0 uses the ISO3088.
+- **DMX transceiver ISO3082 (V1.1 to V1.3):** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s (see the known issues of V1.1 on the [page of the IR-RF-Controller](../../../README.md#known-issues)). V2.0 uses the ISO3088.
 - The names of the entities are in English (section [Changes](#changes)).
 
 ## Pin assignment

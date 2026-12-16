@@ -31,7 +31,7 @@ V2.2 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug
 - After a check against the datasheets, four points are corrected, in the same way as on the [Lite Dev V2.3](../../Lite-Dev/V2.3/README.md): the enable pin of U12 is connected to the output of the part, the inductor L2 has a higher saturation current (XAL5050-103MEC instead of SMNR5040-100MT), the Schottky diode D8 is a PMEG4030ER for 3 A instead of a B5819W, and the diode D11 replaces the resistor R57 in the speed signal line of the fan.
 - The fuse values for the inputs are printed next to F1 ("Fuse: J1 15A - J2 5A").
 
-A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Files
 

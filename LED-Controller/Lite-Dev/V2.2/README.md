@@ -31,7 +31,7 @@ V2.2 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in
 - The text printed on the board is larger.
 - The outputs are also labelled on the bottom side.
 
-Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues).
 
 ## Circuit
 

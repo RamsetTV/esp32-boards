@@ -81,7 +81,9 @@ The values for V2.6, V2.7 and V3 Pro are design values. Connectors, pin assignme
 | [V2.7](Dev/V2.7/README.md) | 2026-12-13 | design | manufacturing data, firmware, enclosure, schematic | larger copper-free zone below the antenna, also for a DevKitC with the wide module; smaller solder mask openings at the USB-C socket; larger pads at J1 and SW2; one ground track of the DMX part wider |
 | [V3 Pro](Pro/V3.0/README.md) (V3.0) | 2026-12-06 | design | schematic, manufacturing data, firmware | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6; see the page of the revision |
 
-## Known issues of V1.1
+## Known Issues
+
+### V1.1
 
 - **R7 at the socket for an external infrared transmitter (V1.1 to V1.3)** is loaded beyond its rating of 0.1 W when the board transmits with an external transmitter at this socket and a duty cycle of 50 %: about 0.30 W on V1.1 (22 Ω) and about 0.12 W on V1.2 and V1.3 (56 Ω). On V1.1 the socket is therefore used only for short transmissions, or R7 is replaced with a resistor of 56 Ω, size 0603, rated 0.25 W. On V1.2 and V1.3 a duty cycle of 25 % is sufficient (about 0.06 W). Corrected from V2.0 (56 Ω, 0.25 W).
 - **DMX transceiver ISO3082:** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s. In all tests so far, with short cables, it sent and received without errors. From V2.0 the design uses the ISO3088.
@@ -193,7 +195,9 @@ Die Werte für V2.6, V2.7 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegu
 | [V2.7](Dev/V2.7/README.md#deutsch) | 13.12.2026 | Entwurf | Fertigungsdaten, Firmware, Gehäuse, Schaltplan | größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; kleinere Lötstopplack-Öffnungen an der USB-C-Buchse; größere Pads an J1 und SW2; eine Masseleitung des DMX-Teils breiter |
 | [V3 Pro](Pro/V3.0/README.md#deutsch) (V3.0) | 06.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware | Variante mit aufgelötetem ESP32-S3, LAN und PoE; DMX-Teil wie V2.6; siehe Seite der Fassung |
 
-## Bekannte Fehler der V1.1
+## Bekannte Fehler
+
+### V1.1
 
 - **R7 an der Buchse für einen externen Infrarot-Sender (V1.1 bis V1.3)** wird über seine Belastbarkeit von 0,1 W hinaus belastet, wenn die Platine mit einem externen Sender an dieser Buchse und einem Tastverhältnis von 50 % sendet: etwa 0,30 W auf der V1.1 (22 Ω) und etwa 0,12 W auf der V1.2 und V1.3 (56 Ω). Auf der V1.1 wird die Buchse deshalb nur für kurze Sendungen verwendet, oder R7 wird durch einen Widerstand mit 56 Ω, Bauform 0603, 0,25 W ersetzt. Auf der V1.2 und V1.3 genügt ein Tastverhältnis von 25 % (etwa 0,06 W). Ab V2.0 korrigiert (56 Ω, 0,25 W).
 - **DMX-Baustein ISO3082:** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s. In allen bisherigen Tests mit kurzen Leitungen hat er fehlerfrei gesendet und empfangen. Ab V2.0 verwendet der Entwurf den ISO3088.

@@ -33,7 +33,7 @@ V2.1 is a revision of the [LED-Controller Max Dev](../README.md) with a plug-in 
 
 The first state V2.0 is not published.
 
-Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diodes D8 and D9, the fan jumper JP3, the position of the microphone connectors and the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diodes D8 and D9, the fan jumper JP3, the position of the microphone connectors and the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Files
 

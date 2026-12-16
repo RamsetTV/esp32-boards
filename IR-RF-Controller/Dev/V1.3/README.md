@@ -31,7 +31,7 @@ V1.3 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 - The text printed on the board is larger.
 - The pin names of the ESP32 module are printed on the board.
 
-Known faults of this revision that are corrected in a later revision concern the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues-of-v11).
+Known faults of this revision that are corrected in a later revision concern the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues).
 
 ## Circuit
 

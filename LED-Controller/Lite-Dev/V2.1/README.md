@@ -32,7 +32,7 @@ V2.1 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in
 - The capacitor C34 (100 nF) is moved directly to the input of the 5 V converter U10.
 - The fuse holders F1 and F3 to F6 are the part XF-506P (LCSC C492610) instead of XF-505P. Both types have the same pin pattern. In the placement file (CPL), the columns "Device" and "Footprint" still show the name XF-505P.
 
-Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues).
 
 ## Files
 

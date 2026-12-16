@@ -34,7 +34,7 @@ V1.4 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 - Larger pads at the plated holes of the 3.5 mm socket J7, so that the annular ring is at least 0.254 mm. The pads at the shield of the USB-C socket J1 are unchanged (annular ring 0.1998 mm): larger pads would make the solder mask bridges to the neighbouring GND pads of J1 narrower than 0.10 mm.
 - The circuit, the parts and their positions are the same as in V1.3. All designators are printed on the board.
 
-The known faults of V1.1 to V1.3 that are corrected in later revisions also apply to V1.4: the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues-of-v11).
+The known faults of V1.1 to V1.3 that are corrected in later revisions also apply to V1.4: the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues).
 
 ## Circuit
 

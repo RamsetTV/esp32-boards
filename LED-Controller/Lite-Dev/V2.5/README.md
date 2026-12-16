@@ -30,7 +30,7 @@ V2.5 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in
 
 - The microphone connectors and the fan connector are moved away from the ESP32 module, so that a round microphone module fits next to the module.
 
-The limits that apply to all revisions (temperature sensor, protective resistors R47 to R50, fuses) are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+The limits that apply to all revisions (temperature sensor, protective resistors R47 to R50, fuses) are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues).
 
 ## Circuit
 

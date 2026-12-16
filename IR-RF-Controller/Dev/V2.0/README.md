@@ -34,7 +34,7 @@ V2.0 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 - A minimum load is added for the isolated DC/DC converter.
 - The power LED is dimmed: R3 is changed from 1 kΩ to 22 kΩ.
 
-A known fault of this revision that is corrected in a later revision concerns the power LED, which cannot be switched off. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues-of-v11).
+A known fault of this revision that is corrected in a later revision concerns the power LED, which cannot be switched off. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues).
 
 ## Files
 

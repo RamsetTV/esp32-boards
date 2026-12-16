@@ -68,7 +68,9 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Max Dev, Max
 
 The revisions V2.0 to V2.6 with a plug-in ESP32 DevKit are superseded by the [Lite](../Lite/README.md). They are not developed further and are not recommended for new builds.
 
-## Known issues of V2.0
+## Known Issues
+
+### V2.0
 
 Faults that are corrected in a later revision:
 
@@ -186,7 +188,9 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Max Dev, M
 
 Die Fassungen V2.0 bis V2.6 mit gestecktem ESP32 DevKit werden durch die [Lite](../Lite/README.md#deutsch) abgelöst. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen.
 
-## Bekannte Fehler der V2.0
+## Bekannte Fehler
+
+### V2.0
 
 Fehler, die in einer späteren Fassung korrigiert sind:
 

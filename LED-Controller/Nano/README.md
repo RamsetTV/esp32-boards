@@ -59,11 +59,11 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 
 V2.6 is the current revision. It differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
 
-## Known issues
+## Known Issues
 
 No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
-Open points of revision V2.5:
+### V2.5
 
 - **Capacitor C7 is very close to U2.** The distance between the two parts is about 0.3 mm. The distance between their solder pads is 19.5 mil (0.5 mm). This is not a fault, but it leaves little room for soldering by hand.
 - **Name of U2 in the placement file.** The step-down converter U2 is the LMR51610YDBVR. The BOM and the schematic PDFs name this part. In the column "Device" of the placement file (CPL), U2 still has the name TPS560430XDBVR. This is the part of the first state of 2026-11-09. Both parts have the same pin assignment.
@@ -171,11 +171,11 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 
 V2.6 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
 
-## Bekannte Punkte
+## Bekannte Fehler
 
 Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
-Offene Punkte der Fassung V2.5:
+### V2.5
 
 - **Der Kondensator C7 liegt sehr nah an U2.** Der Abstand zwischen den beiden Bauteilen beträgt etwa 0,3 mm. Der Abstand zwischen ihren Lötflächen beträgt 19,5 mil (0,5 mm). Das ist kein Fehler, lässt aber wenig Platz für das Löten von Hand.
 - **Name von U2 in der Bestückungsdatei.** Der Abwärtswandler U2 ist der LMR51610YDBVR. Die BOM und die Schaltplan-PDFs nennen dieses Bauteil. In der Spalte „Device“ der Bestückungsdatei (CPL) trägt U2 noch den Namen TPS560430XDBVR. Das ist das Bauteil des ersten Stands vom 09.11.2026. Beide Bauteile haben dieselbe Anschlussbelegung.

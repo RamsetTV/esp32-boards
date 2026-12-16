@@ -32,7 +32,7 @@ V2.5 is a revision of the [LED-Controller Max Dev](../README.md) with a plug-in 
 
 The circuit and the parts are unchanged: the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.4.
 
-A known fault of this revision that is corrected in a later revision concerns the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+A known fault of this revision that is corrected in a later revision concerns the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Circuit
 

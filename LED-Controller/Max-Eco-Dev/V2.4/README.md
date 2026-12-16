@@ -32,7 +32,7 @@ V2.4 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug
 
 The circuit and the parts are unchanged: the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.3.
 
-A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Circuit
 

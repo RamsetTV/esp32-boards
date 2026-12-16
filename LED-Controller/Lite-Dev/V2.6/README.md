@@ -38,7 +38,7 @@ The board has a voltage divider for the input voltage on GPIO 36 (R8 100 kΩ, R9
 
 ## Circuit
 
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in [V2.5](../V2.5/README.md). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Lite Dev: [Known issues of V2.0](../README.md#known-issues-of-v20).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in [V2.5](../V2.5/README.md). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Lite Dev: [Known issues of V2.0](../README.md#known-issues).
 
 ## Files
 

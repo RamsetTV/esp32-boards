@@ -68,11 +68,11 @@ A comparison with the other LED controllers (Nano, Lite, Max, Lite Dev, Max Dev,
 
 V2.8 is the current revision; the number V2.7 was not published. The open points of V2.8 are listed on the [page of V2.8](V2.8/README.md#open-points). The sections "Known issues" and "What has been tested" below describe V2.6.
 
-## Known issues
+## Known Issues
 
 No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
-Open points of revision V2.6:
+### V2.6
 
 - **Three places with a small distance between a track and a solder pad.** The distance is 4.3 to 5.0 mil (0.11 to 0.13 mm) at U11 pin 3, Q1 pin 9 and U3 pin 14. This is above the manufacturer's minimum of 3.5 mil (0.09 mm), and the design rule check reports no error.
 - **Name of the fuse holders in the placement file.** The fuse holders F1, F3 and F4 are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
@@ -195,11 +195,11 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Max, Lite Dev, Max De
 
 V2.8 ist die aktuelle Fassung; die Nummer V2.7 wurde nicht veröffentlicht. Die offenen Punkte der V2.8 stehen auf der [Seite der V2.8](V2.8/README.md#deutsch). Die Abschnitte „Bekannte Punkte“ und „Was getestet ist“ unten beschreiben die V2.6.
 
-## Bekannte Punkte
+## Bekannte Fehler
 
 Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
-Offene Punkte der Fassung V2.6:
+### V2.6
 
 - **Drei Stellen mit geringem Abstand zwischen einer Leiterbahn und einer Lötfläche.** Der Abstand beträgt 4,3 bis 5,0 mil (0,11 bis 0,13 mm) an U11 Pin 3, Q1 Pin 9 und U3 Pin 14. Das liegt über dem Mindestwert des Fertigers von 3,5 mil (0,09 mm), und die Prüfung der Entwurfsregeln meldet keinen Fehler.
 - **Name der Sicherungshalter in der Bestückungsdatei.** Die Sicherungshalter F1, F3 und F4 sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.

@@ -32,7 +32,7 @@ V2.5 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug
 
 The circuit and the parts are unchanged: the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.4.
 
-The limits that apply to all revisions are listed on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues-of-v21-to-v25).
+The limits that apply to all revisions are listed on the page of the Max Eco Dev: [Known issues of V2.1 to V2.5](../README.md#known-issues).
 
 ## Circuit
 
