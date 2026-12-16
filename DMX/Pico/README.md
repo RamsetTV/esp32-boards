@@ -10,25 +10,25 @@ The DMX Pico is the smallest board of the [DMX family](../README.md). It connect
 
 | Feature | |
 |---|:---:|
-| DMX512, galvanically isolated *1 | ✅ |
-| DMX: sending or receiving *2 | ✅ |
-| XLR socket *3 | ✅ |
-| Termination 120 ohm *4 | ✅ |
-| Power supply through USB-C (5 V) *5 | ✅ |
-| Electronic fuse at the power input *6 | ✅ |
-| Surge protection at the power input *7 | ✅ |
+| DMX512, galvanically isolated <sub><sup>*1</sup></sub> | ✅ |
+| DMX: sending or receiving <sub><sup>*2</sup></sub> | ✅ |
+| XLR socket <sub><sup>*3</sup></sub> | ✅ |
+| Termination 120 ohm <sub><sup>*4</sup></sub> | ✅ |
+| Power supply through USB-C (5 V) <sub><sup>*5</sup></sub> | ✅ |
+| Electronic fuse at the power input <sub><sup>*6</sup></sub> | ✅ |
+| Surge protection at the power input <sub><sup>*7</sup></sub> | ✅ |
 | ESD protection at the USB-C data lines | ✅ |
-| Wi-Fi *8 | ✅ |
+| Wi-Fi <sub><sup>*8</sup></sub> | ✅ |
 | Firmware updates through the USB-C port | ✅ |
 | Dimmable status LED | ✅ |
 | BOOT button | ✅ |
 | LAN | ❌ |
 | Power over Ethernet | ❌ |
-| LED for the DMX channel *9 | ❌ |
+| LED for the DMX channel <sub><sup>*9</sup></sub> | ❌ |
 | Test points | ❌ |
 | Second DMX channel | ❌ |
 | Relay, infrared, radio | ❌ |
-| Bluetooth *10 | ❌ |
+| Bluetooth <sub><sup>*10</sup></sub> | ❌ |
 
 <sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
@@ -68,25 +68,25 @@ Der DMX Pico ist die kleinste Platine der [DMX-Familie](../README.md#deutsch). E
 
 | Funktion | |
 |---|:---:|
-| DMX512, galvanisch getrennt *1 | ✅ |
-| DMX: Senden oder Empfangen *2 | ✅ |
-| XLR-Buchse *3 | ✅ |
-| Abschluss 120 Ohm *4 | ✅ |
-| Stromversorgung über USB-C (5 V) *5 | ✅ |
-| Elektronische Sicherung am Versorgungseingang *6 | ✅ |
-| Überspannungsschutz am Versorgungseingang *7 | ✅ |
+| DMX512, galvanisch getrennt <sub><sup>*1</sup></sub> | ✅ |
+| DMX: Senden oder Empfangen <sub><sup>*2</sup></sub> | ✅ |
+| XLR-Buchse <sub><sup>*3</sup></sub> | ✅ |
+| Abschluss 120 Ohm <sub><sup>*4</sup></sub> | ✅ |
+| Stromversorgung über USB-C (5 V) <sub><sup>*5</sup></sub> | ✅ |
+| Elektronische Sicherung am Versorgungseingang <sub><sup>*6</sup></sub> | ✅ |
+| Überspannungsschutz am Versorgungseingang <sub><sup>*7</sup></sub> | ✅ |
 | ESD-Schutz an den USB-C-Datenleitungen | ✅ |
-| WLAN *8 | ✅ |
+| WLAN <sub><sup>*8</sup></sub> | ✅ |
 | Firmware-Updates über den USB-C-Anschluss | ✅ |
 | Dimmbare Status-LED | ✅ |
 | Taster BOOT | ✅ |
 | LAN | ❌ |
 | Power over Ethernet | ❌ |
-| LED für den DMX-Kanal *9 | ❌ |
+| LED für den DMX-Kanal <sub><sup>*9</sup></sub> | ❌ |
 | Testpunkte | ❌ |
 | Zweiter DMX-Kanal | ❌ |
 | Relais, Infrarot, Funk | ❌ |
-| Bluetooth *10 | ❌ |
+| Bluetooth <sub><sup>*10</sup></sub> | ❌ |
 
 <sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>

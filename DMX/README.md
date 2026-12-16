@@ -30,26 +30,26 @@ Variants marked "planned" have no folder in this repository yet. Their data can 
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Firmware | ESPHome | ESPHome | ESPHome |
 | DMX channels | 1 | 1 | 1 |
-| XLR sockets (female) | 1 × XLR3 | 1 × XLR3 and 1 × XLR5 *1 | 1 × XLR3 and 1 × XLR5 *1 |
-| Through-hole parts, soldered by hand *2 | 3 | 4 | 5 |
+| XLR sockets (female) | 1 × XLR3 | 1 × XLR3 and 1 × XLR5 <sub><sup>*1</sup></sub> | 1 × XLR3 and 1 × XLR5 <sub><sup>*1</sup></sub> |
+| Through-hole parts, soldered by hand <sub><sup>*2</sup></sub> | 3 | 4 | 5 |
 | Surface-mounted parts for machine assembly | 56 | 57 | 120 |
 | Mounting holes | 2 × M3 | 3 × M3 | 4 × M3 |
 | Size in mm | 45 × 50 | 75.6 × 50 | 86.5 × 64 |
 | Enclosure | not yet available | not yet available | not yet available |
-| DMX512, sending or receiving *3 | ✅ | ✅ | ✅ |
-| Galvanic isolation of the DMX port *4 | ✅ | ✅ | ✅ |
-| Termination 120 ohm *5 | ✅ | ✅ | ✅ |
-| Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ *6 |
-| Power supply through USB-C (5 V) *7 | ✅ | ✅ | ✅ |
-| Electronic fuse at the power input *8 | ✅ | ✅ | ✅ |
-| Surge protection at the power input *9 | ✅ | ✅ | ✅ |
+| DMX512, sending or receiving <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ |
+| Galvanic isolation of the DMX port <sub><sup>*4</sup></sub> | ✅ | ✅ | ✅ |
+| Termination 120 ohm <sub><sup>*5</sup></sub> | ✅ | ✅ | ✅ |
+| Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ <sub><sup>*6</sup></sub> |
+| Power supply through USB-C (5 V) <sub><sup>*7</sup></sub> | ✅ | ✅ | ✅ |
+| Electronic fuse at the power input <sub><sup>*8</sup></sub> | ✅ | ✅ | ✅ |
+| Surge protection at the power input <sub><sup>*9</sup></sub> | ✅ | ✅ | ✅ |
 | ESD protection at the USB-C data lines | ✅ | ✅ | ✅ |
 | Firmware updates through the USB-C port | ✅ | ✅ | ✅ |
-| Dimmable status LEDs *10 | ✅ | ✅ | ✅ |
+| Dimmable status LEDs <sub><sup>*10</sup></sub> | ✅ | ✅ | ✅ |
 | BOOT button | ✅ | ✅ | ✅ |
-| Test points *11 | ❌ | ✅ | ✅ |
-| Ethernet *12 | ❌ | ❌ | ✅ |
-| Power over Ethernet *13 | ❌ | ❌ | ✅ |
+| Test points <sub><sup>*11</sup></sub> | ❌ | ✅ | ✅ |
+| Ethernet <sub><sup>*12</sup></sub> | ❌ | ❌ | ✅ |
+| Power over Ethernet <sub><sup>*13</sup></sub> | ❌ | ❌ | ✅ |
 | Second DMX channel | ❌ | ❌ | ❌ |
 | Relay, infrared, radio | ❌ | ❌ | ❌ |
 
@@ -142,26 +142,26 @@ Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ord
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Firmware | ESPHome | ESPHome | ESPHome |
 | DMX-Kanäle | 1 | 1 | 1 |
-| XLR-Buchsen (weiblich) | 1 × XLR3 | 1 × XLR3 und 1 × XLR5 *1 | 1 × XLR3 und 1 × XLR5 *1 |
-| Bedrahtete Bauteile, von Hand gelötet *2 | 3 | 4 | 5 |
+| XLR-Buchsen (weiblich) | 1 × XLR3 | 1 × XLR3 und 1 × XLR5 <sub><sup>*1</sup></sub> | 1 × XLR3 und 1 × XLR5 <sub><sup>*1</sup></sub> |
+| Bedrahtete Bauteile, von Hand gelötet <sub><sup>*2</sup></sub> | 3 | 4 | 5 |
 | Oberflächenmontierte Bauteile für die maschinelle Bestückung | 56 | 57 | 120 |
 | Befestigungslöcher | 2 × M3 | 3 × M3 | 4 × M3 |
 | Größe in mm | 45 × 50 | 75,6 × 50 | 86,5 × 64 |
 | Gehäuse | noch nicht verfügbar | noch nicht verfügbar | noch nicht verfügbar |
-| DMX512, Senden oder Empfangen *3 | ✅ | ✅ | ✅ |
-| Galvanische Trennung des DMX-Anschlusses *4 | ✅ | ✅ | ✅ |
-| Abschluss 120 Ohm *5 | ✅ | ✅ | ✅ |
-| WLAN (2,4 GHz) | ✅ | ✅ | ✅ *6 |
-| Stromversorgung über USB-C (5 V) *7 | ✅ | ✅ | ✅ |
-| Elektronische Sicherung am Versorgungseingang *8 | ✅ | ✅ | ✅ |
-| Überspannungsschutz am Versorgungseingang *9 | ✅ | ✅ | ✅ |
+| DMX512, Senden oder Empfangen <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ |
+| Galvanische Trennung des DMX-Anschlusses <sub><sup>*4</sup></sub> | ✅ | ✅ | ✅ |
+| Abschluss 120 Ohm <sub><sup>*5</sup></sub> | ✅ | ✅ | ✅ |
+| WLAN (2,4 GHz) | ✅ | ✅ | ✅ <sub><sup>*6</sup></sub> |
+| Stromversorgung über USB-C (5 V) <sub><sup>*7</sup></sub> | ✅ | ✅ | ✅ |
+| Elektronische Sicherung am Versorgungseingang <sub><sup>*8</sup></sub> | ✅ | ✅ | ✅ |
+| Überspannungsschutz am Versorgungseingang <sub><sup>*9</sup></sub> | ✅ | ✅ | ✅ |
 | ESD-Schutz an den USB-C-Datenleitungen | ✅ | ✅ | ✅ |
 | Firmware-Updates über den USB-C-Anschluss | ✅ | ✅ | ✅ |
-| Dimmbare Status-LEDs *10 | ✅ | ✅ | ✅ |
+| Dimmbare Status-LEDs <sub><sup>*10</sup></sub> | ✅ | ✅ | ✅ |
 | Taster BOOT | ✅ | ✅ | ✅ |
-| Testpunkte *11 | ❌ | ✅ | ✅ |
-| Ethernet *12 | ❌ | ❌ | ✅ |
-| Power over Ethernet *13 | ❌ | ❌ | ✅ |
+| Testpunkte <sub><sup>*11</sup></sub> | ❌ | ✅ | ✅ |
+| Ethernet <sub><sup>*12</sup></sub> | ❌ | ❌ | ✅ |
+| Power over Ethernet <sub><sup>*13</sup></sub> | ❌ | ❌ | ✅ |
 | Zweiter DMX-Kanal | ❌ | ❌ | ❌ |
 | Relais, Infrarot, Funk | ❌ | ❌ | ❌ |
 

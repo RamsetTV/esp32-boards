@@ -18,20 +18,20 @@ Until 2026-12-10 the name of this variant was "Max". The schematic PDFs of V2.1 
 
 | Feature | |
 |---|:---:|
-| Wi-Fi *1 | ✅ |
-| Outputs for addressable LED strips *2 | ✅ |
-| Voltage, current and power measurement *3 | ✅ |
+| Wi-Fi <sub><sup>*1</sup></sub> | ✅ |
+| Outputs for addressable LED strips <sub><sup>*2</sup></sub> | ✅ |
+| Voltage, current and power measurement <sub><sup>*3</sup></sub> | ✅ |
 | Temperature sensor | ✅ |
-| Fan connector *4 | ✅ |
-| Microphone connector *5 | ✅ |
-| Motion sensor connector *6 | ✅ |
+| Fan connector <sub><sup>*4</sup></sub> | ✅ |
+| Microphone connector <sub><sup>*5</sup></sub> | ✅ |
+| Motion sensor connector <sub><sup>*6</sup></sub> | ✅ |
 | Infrared receiver | ✅ |
 | Push button | ✅ |
-| Expansion header *7 | ✅ |
-| Power supply 12–24 V *8 | ✅ |
-| Input for an external 5 V supply *9 | ✅ |
-| Power supply via USB-C *10 | ✅ |
-| Bluetooth *11 | ❌ |
+| Expansion header <sub><sup>*7</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*8</sup></sub> | ✅ |
+| Input for an external 5 V supply <sub><sup>*9</sup></sub> | ✅ |
+| Power supply via USB-C <sub><sup>*10</sup></sub> | ✅ |
+| Bluetooth <sub><sup>*11</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
@@ -125,20 +125,20 @@ Bis zum 10.12.2026 hieß diese Variante „Max“. Die Schaltplan-PDF der V2.1 b
 
 | Funktion | |
 |---|:---:|
-| WLAN *1 | ✅ |
-| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
-| Messung von Spannung, Strom und Leistung *3 | ✅ |
+| WLAN <sub><sup>*1</sup></sub> | ✅ |
+| Ausgänge für adressierbare LED-Streifen <sub><sup>*2</sup></sub> | ✅ |
+| Messung von Spannung, Strom und Leistung <sub><sup>*3</sup></sub> | ✅ |
 | Temperatursensor | ✅ |
-| Lüfteranschluss *4 | ✅ |
-| Mikrofonanschluss *5 | ✅ |
-| Anschluss für Bewegungsmelder *6 | ✅ |
+| Lüfteranschluss <sub><sup>*4</sup></sub> | ✅ |
+| Mikrofonanschluss <sub><sup>*5</sup></sub> | ✅ |
+| Anschluss für Bewegungsmelder <sub><sup>*6</sup></sub> | ✅ |
 | Infrarot-Empfänger | ✅ |
 | Taster | ✅ |
-| Erweiterungsanschluss *7 | ✅ |
-| Stromversorgung 12–24 V *8 | ✅ |
-| Eingang für eine externe 5-V-Versorgung *9 | ✅ |
-| Stromversorgung über USB-C *10 | ✅ |
-| Bluetooth *11 | ❌ |
+| Erweiterungsanschluss <sub><sup>*7</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*8</sup></sub> | ✅ |
+| Eingang für eine externe 5-V-Versorgung <sub><sup>*9</sup></sub> | ✅ |
+| Stromversorgung über USB-C <sub><sup>*10</sup></sub> | ✅ |
+| Bluetooth <sub><sup>*11</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |

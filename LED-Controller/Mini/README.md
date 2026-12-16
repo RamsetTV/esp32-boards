@@ -14,27 +14,27 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 
 | Feature | |
 |---|:---:|
-| Wi-Fi *1 | ✅ |
-| Outputs for addressable LED strips *2 | ✅ |
-| Voltage, current and power measurement *3 | ✅ |
+| Wi-Fi <sub><sup>*1</sup></sub> | ✅ |
+| Outputs for addressable LED strips <sub><sup>*2</sup></sub> | ✅ |
+| Voltage, current and power measurement <sub><sup>*3</sup></sub> | ✅ |
 | Temperature sensor | ✅ |
-| Microphone connector *4 | ✅ |
-| Motion sensor connector *5 | ✅ |
-| Infrared receiver *6 | ✅ |
-| Push buttons *7 | ✅ |
-| Expansion header *8 | ✅ |
-| Power supply 12–24 V *9 | ✅ |
-| Status LEDs that can be dimmed and switched off *10 | ✅ |
-| Data outputs protected against overvoltage *11 | ✅ |
+| Microphone connector <sub><sup>*4</sup></sub> | ✅ |
+| Motion sensor connector <sub><sup>*5</sup></sub> | ✅ |
+| Infrared receiver <sub><sup>*6</sup></sub> | ✅ |
+| Push buttons <sub><sup>*7</sup></sub> | ✅ |
+| Expansion header <sub><sup>*8</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*9</sup></sub> | ✅ |
+| Status LEDs that can be dimmed and switched off <sub><sup>*10</sup></sub> | ✅ |
+| Data outputs protected against overvoltage <sub><sup>*11</sup></sub> | ✅ |
 | Fan connector | ❌ |
-| Bluetooth *12 | ❌ |
+| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrared transmitter | ❌ |
 | Relay output | ❌ |
-| Power supply via USB-C *13 | ❌ |
+| Power supply via USB-C <sub><sup>*13</sup></sub> | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
 <sub>*2 Two outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter.</sub><br>
@@ -141,27 +141,27 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 
 | Funktion | |
 |---|:---:|
-| WLAN *1 | ✅ |
-| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
-| Messung von Spannung, Strom und Leistung *3 | ✅ |
+| WLAN <sub><sup>*1</sup></sub> | ✅ |
+| Ausgänge für adressierbare LED-Streifen <sub><sup>*2</sup></sub> | ✅ |
+| Messung von Spannung, Strom und Leistung <sub><sup>*3</sup></sub> | ✅ |
 | Temperatursensor | ✅ |
-| Mikrofonanschluss *4 | ✅ |
-| Anschluss für Bewegungsmelder *5 | ✅ |
-| Infrarot-Empfänger *6 | ✅ |
-| Taster *7 | ✅ |
-| Erweiterungsanschluss *8 | ✅ |
-| Stromversorgung 12–24 V *9 | ✅ |
-| Status-LEDs dimmbar und abschaltbar *10 | ✅ |
-| Datenausgänge gegen Überspannung geschützt *11 | ✅ |
+| Mikrofonanschluss <sub><sup>*4</sup></sub> | ✅ |
+| Anschluss für Bewegungsmelder <sub><sup>*5</sup></sub> | ✅ |
+| Infrarot-Empfänger <sub><sup>*6</sup></sub> | ✅ |
+| Taster <sub><sup>*7</sup></sub> | ✅ |
+| Erweiterungsanschluss <sub><sup>*8</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*9</sup></sub> | ✅ |
+| Status-LEDs dimmbar und abschaltbar <sub><sup>*10</sup></sub> | ✅ |
+| Datenausgänge gegen Überspannung geschützt <sub><sup>*11</sup></sub> | ✅ |
 | Lüfteranschluss | ❌ |
-| Bluetooth *12 | ❌ |
+| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrarot-Sender | ❌ |
 | Relaisausgang | ❌ |
-| Stromversorgung über USB-C *13 | ❌ |
+| Stromversorgung über USB-C <sub><sup>*13</sup></sub> | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
 <sub>*2 Zwei Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>

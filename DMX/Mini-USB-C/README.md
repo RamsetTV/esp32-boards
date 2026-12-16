@@ -10,24 +10,24 @@ The DMX Mini USB-C connects one DMX512 line to a Wi-Fi network. The DMX port is 
 
 | Feature | |
 |---|:---:|
-| DMX512, galvanically isolated *1 | ✅ |
-| DMX: sending or receiving *2 | ✅ |
-| XLR sockets *3 | ✅ |
-| Termination 120 ohm *4 | ✅ |
-| Wi-Fi *5 | ✅ |
-| Power supply through USB-C (5 V) *6 | ✅ |
-| Electronic fuse at the power input *7 | ✅ |
-| Surge protection at the power input *8 | ✅ |
+| DMX512, galvanically isolated <sub><sup>*1</sup></sub> | ✅ |
+| DMX: sending or receiving <sub><sup>*2</sup></sub> | ✅ |
+| XLR sockets <sub><sup>*3</sup></sub> | ✅ |
+| Termination 120 ohm <sub><sup>*4</sup></sub> | ✅ |
+| Wi-Fi <sub><sup>*5</sup></sub> | ✅ |
+| Power supply through USB-C (5 V) <sub><sup>*6</sup></sub> | ✅ |
+| Electronic fuse at the power input <sub><sup>*7</sup></sub> | ✅ |
+| Surge protection at the power input <sub><sup>*8</sup></sub> | ✅ |
 | ESD protection at the USB-C data lines | ✅ |
-| USB data to the ESP32-S3 *9 | ✅ |
+| USB data to the ESP32-S3 <sub><sup>*9</sup></sub> | ✅ |
 | Firmware updates through the USB-C port | ✅ |
 | Dimmable status LED and LED for the DMX channel | ✅ |
 | BOOT button | ✅ |
-| Test points *10 | ✅ |
-| LAN, Power over Ethernet *11 | ❌ |
+| Test points <sub><sup>*10</sup></sub> | ✅ |
+| LAN, Power over Ethernet <sub><sup>*11</sup></sub> | ❌ |
 | Second DMX channel | ❌ |
 | Relay, infrared, radio | ❌ |
-| Bluetooth *12 | ❌ |
+| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
 
 <sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
@@ -69,24 +69,24 @@ Der DMX Mini USB-C verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschlu
 
 | Funktion | |
 |---|:---:|
-| DMX512, galvanisch getrennt *1 | ✅ |
-| DMX: Senden oder Empfangen *2 | ✅ |
-| XLR-Buchsen *3 | ✅ |
-| Abschluss 120 Ohm *4 | ✅ |
-| WLAN *5 | ✅ |
-| Stromversorgung über USB-C (5 V) *6 | ✅ |
-| Elektronische Sicherung am Versorgungseingang *7 | ✅ |
-| Überspannungsschutz am Versorgungseingang *8 | ✅ |
+| DMX512, galvanisch getrennt <sub><sup>*1</sup></sub> | ✅ |
+| DMX: Senden oder Empfangen <sub><sup>*2</sup></sub> | ✅ |
+| XLR-Buchsen <sub><sup>*3</sup></sub> | ✅ |
+| Abschluss 120 Ohm <sub><sup>*4</sup></sub> | ✅ |
+| WLAN <sub><sup>*5</sup></sub> | ✅ |
+| Stromversorgung über USB-C (5 V) <sub><sup>*6</sup></sub> | ✅ |
+| Elektronische Sicherung am Versorgungseingang <sub><sup>*7</sup></sub> | ✅ |
+| Überspannungsschutz am Versorgungseingang <sub><sup>*8</sup></sub> | ✅ |
 | ESD-Schutz an den USB-C-Datenleitungen | ✅ |
-| USB-Daten zum ESP32-S3 *9 | ✅ |
+| USB-Daten zum ESP32-S3 <sub><sup>*9</sup></sub> | ✅ |
 | Firmware-Updates über den USB-C-Anschluss | ✅ |
 | Dimmbare Status-LED und LED für den DMX-Kanal | ✅ |
 | Taster BOOT | ✅ |
-| Testpunkte *10 | ✅ |
-| LAN, Power over Ethernet *11 | ❌ |
+| Testpunkte <sub><sup>*10</sup></sub> | ✅ |
+| LAN, Power over Ethernet <sub><sup>*11</sup></sub> | ❌ |
 | Zweiter DMX-Kanal | ❌ |
 | Relais, Infrarot, Funk | ❌ |
-| Bluetooth *12 | ❌ |
+| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
 
 <sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>

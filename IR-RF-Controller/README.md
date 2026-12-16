@@ -22,22 +22,22 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3, soldered |
 | 3.3 V supply of the board | linear regulator | switching regulator | switching regulator |
 | Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ |
-| Bluetooth *1 | ✅ | ✅ | ✅ |
-| Radio 433 MHz *2 | ✅ | ✅ | ✅ |
-| Radio 868 MHz *2 | ✅ | ✅ | ✅ |
-| DMX512, galvanically isolated *3 | ✅ | ✅ | ✅ |
-| Infrared transmitter *4 | ✅ | ✅ | ✅ |
-| 3.5 mm socket for an external infrared transmitter | ✅ | ✅ *5 | ✅ *5 |
-| Infrared receiver *6 | ✅ | ✅ | ✅ |
-| Relay output *7 | ✅ | ✅ | ✅ |
+| Bluetooth <sub><sup>*1</sup></sub> | ✅ | ✅ | ✅ |
+| Radio 433 MHz <sub><sup>*2</sup></sub> | ✅ | ✅ | ✅ |
+| Radio 868 MHz <sub><sup>*2</sup></sub> | ✅ | ✅ | ✅ |
+| DMX512, galvanically isolated <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ |
+| Infrared transmitter <sub><sup>*4</sup></sub> | ✅ | ✅ | ✅ |
+| 3.5 mm socket for an external infrared transmitter | ✅ | ✅ <sub><sup>*5</sup></sub> | ✅ <sub><sup>*5</sup></sub> |
+| Infrared receiver <sub><sup>*6</sup></sub> | ✅ | ✅ | ✅ |
+| Relay output <sub><sup>*7</sup></sub> | ✅ | ✅ | ✅ |
 | Push button | ✅ | ✅ | ✅ |
-| Expansion header (3.3 V) *8 | ✅ | ✅ | ✅ |
-| Power supply via USB-C (5 V) *9 | ✅ | ✅ | ✅ |
-| Firmware updates through USB *10 | ✅ | ✅ | ✅ |
+| Expansion header (3.3 V) <sub><sup>*8</sup></sub> | ✅ | ✅ | ✅ |
+| Power supply via USB-C (5 V) <sub><sup>*9</sup></sub> | ✅ | ✅ | ✅ |
+| Firmware updates through USB <sub><sup>*10</sup></sub> | ✅ | ✅ | ✅ |
 | Switch for DMX: loop-through (THRU) or termination (TERM) | ❌ | ✅ | ✅ |
-| Measurement of the 5 V supply *11 | ❌ | ✅ | ❌ |
-| LAN *12 | ❌ | ❌ | ✅ |
-| Power over Ethernet *13 | ❌ | ❌ | ✅ |
+| Measurement of the 5 V supply <sub><sup>*11</sup></sub> | ❌ | ✅ | ❌ |
+| LAN <sub><sup>*12</sup></sub> | ❌ | ❌ | ✅ |
+| Power over Ethernet <sub><sup>*13</sup></sub> | ❌ | ❌ | ✅ |
 | Thread | ❌ | ❌ | ❌ |
 | Outputs for addressable LED strips | ❌ | ❌ | ❌ |
 | Current and power measurement | ❌ | ❌ | ❌ |
@@ -134,22 +134,22 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3, aufgelötet |
 | 3,3-V-Versorgung der Platine | Linearregler | Schaltregler | Schaltregler |
 | WLAN (2,4 GHz) | ✅ | ✅ | ✅ |
-| Bluetooth *1 | ✅ | ✅ | ✅ |
-| Funk 433 MHz *2 | ✅ | ✅ | ✅ |
-| Funk 868 MHz *2 | ✅ | ✅ | ✅ |
-| DMX512, galvanisch getrennt *3 | ✅ | ✅ | ✅ |
-| Infrarot-Sender *4 | ✅ | ✅ | ✅ |
-| 3,5-mm-Buchse für einen externen Infrarot-Sender | ✅ | ✅ *5 | ✅ *5 |
-| Infrarot-Empfänger *6 | ✅ | ✅ | ✅ |
-| Relaisausgang *7 | ✅ | ✅ | ✅ |
+| Bluetooth <sub><sup>*1</sup></sub> | ✅ | ✅ | ✅ |
+| Funk 433 MHz <sub><sup>*2</sup></sub> | ✅ | ✅ | ✅ |
+| Funk 868 MHz <sub><sup>*2</sup></sub> | ✅ | ✅ | ✅ |
+| DMX512, galvanisch getrennt <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ |
+| Infrarot-Sender <sub><sup>*4</sup></sub> | ✅ | ✅ | ✅ |
+| 3,5-mm-Buchse für einen externen Infrarot-Sender | ✅ | ✅ <sub><sup>*5</sup></sub> | ✅ <sub><sup>*5</sup></sub> |
+| Infrarot-Empfänger <sub><sup>*6</sup></sub> | ✅ | ✅ | ✅ |
+| Relaisausgang <sub><sup>*7</sup></sub> | ✅ | ✅ | ✅ |
 | Taster | ✅ | ✅ | ✅ |
-| Erweiterungsanschluss (3,3 V) *8 | ✅ | ✅ | ✅ |
-| Stromversorgung über USB-C (5 V) *9 | ✅ | ✅ | ✅ |
-| Firmware-Updates über USB *10 | ✅ | ✅ | ✅ |
+| Erweiterungsanschluss (3,3 V) <sub><sup>*8</sup></sub> | ✅ | ✅ | ✅ |
+| Stromversorgung über USB-C (5 V) <sub><sup>*9</sup></sub> | ✅ | ✅ | ✅ |
+| Firmware-Updates über USB <sub><sup>*10</sup></sub> | ✅ | ✅ | ✅ |
 | Schalter für DMX: Durchschleifen (THRU) oder Abschluss (TERM) | ❌ | ✅ | ✅ |
-| Messung der 5-V-Versorgung *11 | ❌ | ✅ | ❌ |
-| LAN *12 | ❌ | ❌ | ✅ |
-| Power over Ethernet *13 | ❌ | ❌ | ✅ |
+| Messung der 5-V-Versorgung <sub><sup>*11</sup></sub> | ❌ | ✅ | ❌ |
+| LAN <sub><sup>*12</sup></sub> | ❌ | ❌ | ✅ |
+| Power over Ethernet <sub><sup>*13</sup></sub> | ❌ | ❌ | ✅ |
 | Thread | ❌ | ❌ | ❌ |
 | Ausgänge für adressierbare LED-Streifen | ❌ | ❌ | ❌ |
 | Messung von Strom und Leistung | ❌ | ❌ | ❌ |

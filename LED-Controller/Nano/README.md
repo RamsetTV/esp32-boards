@@ -14,10 +14,10 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 | Feature | |
 |---|:---:|
-| Wi-Fi *1 | ✅ |
-| Outputs for addressable LED strips *2 | ✅ |
-| Push button *3 | ✅ |
-| Power supply 5–24 V *4 | ✅ |
+| Wi-Fi <sub><sup>*1</sup></sub> | ✅ |
+| Outputs for addressable LED strips <sub><sup>*2</sup></sub> | ✅ |
+| Push button <sub><sup>*3</sup></sub> | ✅ |
+| Power supply 5–24 V <sub><sup>*4</sup></sub> | ✅ |
 | Voltage, current and power measurement | ❌ |
 | Temperature sensor | ❌ |
 | Fan connector | ❌ |
@@ -26,14 +26,14 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 | Infrared receiver | ❌ |
 | Expansion header | ❌ |
 | Status LEDs | ❌ |
-| Bluetooth *5 | ❌ |
+| Bluetooth <sub><sup>*5</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrared transmitter | ❌ |
 | Relay output | ❌ |
-| Power supply via USB-C *6 | ❌ |
+| Power supply via USB-C <sub><sup>*6</sup></sub> | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
 <sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter.</sub><br>
@@ -126,10 +126,10 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 | Funktion | |
 |---|:---:|
-| WLAN *1 | ✅ |
-| Ausgänge für adressierbare LED-Streifen *2 | ✅ |
-| Taster *3 | ✅ |
-| Stromversorgung 5–24 V *4 | ✅ |
+| WLAN <sub><sup>*1</sup></sub> | ✅ |
+| Ausgänge für adressierbare LED-Streifen <sub><sup>*2</sup></sub> | ✅ |
+| Taster <sub><sup>*3</sup></sub> | ✅ |
+| Stromversorgung 5–24 V <sub><sup>*4</sup></sub> | ✅ |
 | Messung von Spannung, Strom und Leistung | ❌ |
 | Temperatursensor | ❌ |
 | Lüfteranschluss | ❌ |
@@ -138,14 +138,14 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 | Infrarot-Empfänger | ❌ |
 | Erweiterungsanschluss | ❌ |
 | Status-LEDs | ❌ |
-| Bluetooth *5 | ❌ |
+| Bluetooth <sub><sup>*5</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrarot-Sender | ❌ |
 | Relaisausgang | ❌ |
-| Stromversorgung über USB-C *6 | ❌ |
+| Stromversorgung über USB-C <sub><sup>*6</sup></sub> | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
 <sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben.</sub><br>

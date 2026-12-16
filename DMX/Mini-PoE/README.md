@@ -10,25 +10,25 @@ The DMX Mini PoE connects one DMX512 line to the network. The DMX port is galvan
 
 | Feature | |
 |---|:---:|
-| DMX512, galvanically isolated *1 | ✅ |
-| DMX: sending or receiving *2 | ✅ |
-| XLR sockets *3 | ✅ |
-| Termination 120 ohm *4 | ✅ |
-| LAN *5 | ✅ |
-| Power over Ethernet *6 | ✅ |
-| Power supply through USB-C (5 V) *7 | ✅ |
-| Electronic fuses at the power inputs *8 | ✅ |
-| Surge protection at the power inputs *9 | ✅ |
+| DMX512, galvanically isolated <sub><sup>*1</sup></sub> | ✅ |
+| DMX: sending or receiving <sub><sup>*2</sup></sub> | ✅ |
+| XLR sockets <sub><sup>*3</sup></sub> | ✅ |
+| Termination 120 ohm <sub><sup>*4</sup></sub> | ✅ |
+| LAN <sub><sup>*5</sup></sub> | ✅ |
+| Power over Ethernet <sub><sup>*6</sup></sub> | ✅ |
+| Power supply through USB-C (5 V) <sub><sup>*7</sup></sub> | ✅ |
+| Electronic fuses at the power inputs <sub><sup>*8</sup></sub> | ✅ |
+| Surge protection at the power inputs <sub><sup>*9</sup></sub> | ✅ |
 | ESD protection at the USB-C data lines | ✅ |
-| Wi-Fi *10 | ✅ |
+| Wi-Fi <sub><sup>*10</sup></sub> | ✅ |
 | Firmware updates through the USB-C port | ✅ |
 | Dimmable status LED and LED for the DMX channel | ✅ |
-| LEDs of the RJ45 socket *11 | ✅ |
+| LEDs of the RJ45 socket <sub><sup>*11</sup></sub> | ✅ |
 | BOOT button | ✅ |
-| Test points *12 | ✅ |
+| Test points <sub><sup>*12</sup></sub> | ✅ |
 | Second DMX channel | ❌ |
 | Relay, infrared, radio | ❌ |
-| Bluetooth *13 | ❌ |
+| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
 
 <sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
@@ -71,25 +71,25 @@ Der DMX Mini PoE verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 
 | Funktion | |
 |---|:---:|
-| DMX512, galvanisch getrennt *1 | ✅ |
-| DMX: Senden oder Empfangen *2 | ✅ |
-| XLR-Buchsen *3 | ✅ |
-| Abschluss 120 Ohm *4 | ✅ |
-| LAN *5 | ✅ |
-| Power over Ethernet *6 | ✅ |
-| Stromversorgung über USB-C (5 V) *7 | ✅ |
-| Elektronische Sicherungen an den Versorgungseingängen *8 | ✅ |
-| Überspannungsschutz an den Versorgungseingängen *9 | ✅ |
+| DMX512, galvanisch getrennt <sub><sup>*1</sup></sub> | ✅ |
+| DMX: Senden oder Empfangen <sub><sup>*2</sup></sub> | ✅ |
+| XLR-Buchsen <sub><sup>*3</sup></sub> | ✅ |
+| Abschluss 120 Ohm <sub><sup>*4</sup></sub> | ✅ |
+| LAN <sub><sup>*5</sup></sub> | ✅ |
+| Power over Ethernet <sub><sup>*6</sup></sub> | ✅ |
+| Stromversorgung über USB-C (5 V) <sub><sup>*7</sup></sub> | ✅ |
+| Elektronische Sicherungen an den Versorgungseingängen <sub><sup>*8</sup></sub> | ✅ |
+| Überspannungsschutz an den Versorgungseingängen <sub><sup>*9</sup></sub> | ✅ |
 | ESD-Schutz an den USB-C-Datenleitungen | ✅ |
-| WLAN *10 | ✅ |
+| WLAN <sub><sup>*10</sup></sub> | ✅ |
 | Firmware-Updates über den USB-C-Anschluss | ✅ |
 | Dimmbare Status-LED und LED für den DMX-Kanal | ✅ |
-| LEDs der RJ45-Buchse *11 | ✅ |
+| LEDs der RJ45-Buchse <sub><sup>*11</sup></sub> | ✅ |
 | Taster BOOT | ✅ |
-| Testpunkte *12 | ✅ |
+| Testpunkte <sub><sup>*12</sup></sub> | ✅ |
 | Zweiter DMX-Kanal | ❌ |
 | Relais, Infrarot, Funk | ❌ |
-| Bluetooth *13 | ❌ |
+| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
 
 <sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
