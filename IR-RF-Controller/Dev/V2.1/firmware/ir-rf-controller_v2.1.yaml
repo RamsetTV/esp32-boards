@@ -669,11 +669,38 @@ globals:
     type: bool
     restore_value: false
     initial_value: 'false'
+  # Radio coordination (see the comment above the section "cc1101"): start time in ms of the running 433 MHz /
+  # 868 MHz transmission, 0 = not transmitting. A value older than 30 s counts as finished.
+  - id: rf433_tx_start
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: rf868_tx_start
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
 
 # ---------------------------------------------------------------------
 #  Scripts
 # ---------------------------------------------------------------------
 script:
+  # Puts both radio modules back to receive 10 ms after the last running transmission has ended. While a module
+  # transmits, the receiver of the other one is idle (see the comment above the section "cc1101"). A transmission
+  # that starts within the 10 ms stops this script.
+  - id: rf_restore_rx
+    mode: restart
+    then:
+      - delay: 10ms
+      - if:
+          condition:
+            lambda: |-
+              const uint32_t now = millis();
+              return (id(rf433_tx_start) == 0 || now - id(rf433_tx_start) >= 30000) &&
+                     (id(rf868_tx_start) == 0 || now - id(rf868_tx_start) >= 30000);
+          then:
+            - cc1101.begin_rx: cc433
+            - cc1101.begin_rx: cc868
+
   - id: warmup
     mode: restart
     then:
@@ -838,15 +865,25 @@ spi:
   miso_pin: GPIO19
   mosi_pin: GPIO23
 
+# Radio coordination of the two modules (the second harmonic of 433.92 MHz is 867.84 MHz, inside the 868 MHz
+# receive band, and the two antennas are close together):
+#  - While one module transmits, the receiver of the other module is set to idle, so that it reports nothing
+#    to Home Assistant. Transmissions are never delayed, dropped or interrupted: a transmitter that is
+#    requested while the other one is on air starts immediately, as before.
+#  - Both modules return to receive 10 ms after the last running transmission has ended (script rf_restore_rx).
+# output_power: 10 dBm is the default of the ESPHome component and the maximum of the E07 modules. A lower value
+# (for example 5 or 0) reduces the range, the coupling into the other module and the harmonics.
 cc1101:
   - id: cc433
     cs_pin: GPIO5
     frequency: 433.92MHz
     modulation_type: ASK/OOK
+    output_power: 10          # dBm, see the comment above
   - id: cc868
     cs_pin: GPIO21
     frequency: 868.30MHz
     modulation_type: ASK/OOK
+    output_power: 10          # dBm, see the comment above
 
 # RMT memory of the ESP32: 8 blocks of 64 symbols for ALL transmitters and receivers.
 # 6 channels here -> 64 symbols per channel, IR receive 128 = 7 blocks in total.
@@ -864,18 +901,38 @@ remote_transmitter:
     non_blocking: true
     rmt_symbols: 64
     on_transmit:
+      - script.stop: rf_restore_rx
+      # The other transmitter is not on air: its module is receiving and is set to idle. A module that transmits
+      # is never touched, and this frame is sent immediately in every case.
+      - if:
+          condition:
+            lambda: "return id(rf868_tx_start) == 0 || millis() - id(rf868_tx_start) >= 30000;"
+          then:
+            - cc1101.set_idle: cc868
+      - lambda: "id(rf433_tx_start) = millis() + 1;"
       - cc1101.begin_tx: cc433
     on_complete:
-      - cc1101.begin_rx: cc433
+      - lambda: "id(rf433_tx_start) = 0;"
+      - script.execute: rf_restore_rx
   - id: rf868_tx
     pin: GPIO25              # GDO0 868
     carrier_duty_percent: 100%
     non_blocking: true
     rmt_symbols: 64
     on_transmit:
+      - script.stop: rf_restore_rx
+      # The other transmitter is not on air: its module is receiving and is set to idle. A module that transmits
+      # is never touched, and this frame is sent immediately in every case.
+      - if:
+          condition:
+            lambda: "return id(rf433_tx_start) == 0 || millis() - id(rf433_tx_start) >= 30000;"
+          then:
+            - cc1101.set_idle: cc433
+      - lambda: "id(rf868_tx_start) = millis() + 1;"
       - cc1101.begin_tx: cc868
     on_complete:
-      - cc1101.begin_rx: cc868
+      - lambda: "id(rf868_tx_start) = 0;"
+      - script.execute: rf_restore_rx
 
 remote_receiver:
   - id: ir_rx
