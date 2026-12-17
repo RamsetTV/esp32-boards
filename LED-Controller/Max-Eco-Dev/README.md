@@ -28,15 +28,17 @@ Until 2026-12-10 the name of this variant was "Max Eco". The schematic PDFs of V
 | Infrared receiver | ✅ |
 | Push button | ✅ |
 | Expansion header <sub><sup>*7</sup></sub> | ✅ |
-| Power supply 12–24 V <sub><sup>*8</sup></sub> | ✅ |
-| Bluetooth <sub><sup>*9</sup></sub> | ❌ |
+| Status LEDs that can be switched off <sub><sup>*8</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*9</sup></sub> | ✅ |
+| Data outputs protected against overvoltage | ❌ |
+| Bluetooth <sub><sup>*10</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrared transmitter | ❌ |
 | Relay output | ❌ |
-| Power supply via USB-C <sub><sup>*10</sup></sub> | ❌ |
+| Power supply via USB-C Power Delivery <sub><sup>*11</sup></sub> | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the plug-in ESP32 DevKitC.</sub><br>
 <sub>*2 Eight outputs, each with its own blade fuse (type Mini): outputs 1 to 4 with the supply voltage, outputs 5 to 8 with 5 V; the data lines are driven by a level shifter.</sub><br>
@@ -45,11 +47,14 @@ Until 2026-12-10 the name of this variant was "Max Eco". The schematic PDFs of V
 <sub>*5 Socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
 <sub>*6 PIR motion sensor at the pin header J11.</sub><br>
 <sub>*7 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
-<sub>*8 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection.</sub><br>
-<sub>*9 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
-<sub>*10 The USB port of the DevKit is used for firmware updates only; it does not supply the board.</sub>
+<sub>*8 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
+<sub>*9 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection.</sub><br>
+<sub>*10 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
+<sub>*11 The USB port of the DevKit is used for firmware updates only; it does not supply the board.</sub>
 
-A comparison with the other LED controllers is on the page [LED-Controller](../README.md).
+Board size: 139.7 × 94 mm.
+
+A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Max Dev and Max Eco) is on the page [LED-Controller](../README.md).
 
 ## Revisions
 
@@ -134,15 +139,17 @@ Bis zum 10.12.2026 hieß diese Variante „Max Eco“. Die Schaltplan-PDF der V2
 | Infrarot-Empfänger | ✅ |
 | Taster | ✅ |
 | Erweiterungsanschluss <sub><sup>*7</sup></sub> | ✅ |
-| Stromversorgung 12–24 V <sub><sup>*8</sup></sub> | ✅ |
-| Bluetooth <sub><sup>*9</sup></sub> | ❌ |
+| Abschaltbare Status-LEDs <sub><sup>*8</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*9</sup></sub> | ✅ |
+| Datenausgänge gegen Überspannung geschützt | ❌ |
+| Bluetooth <sub><sup>*10</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrarot-Sender | ❌ |
 | Relaisausgang | ❌ |
-| Stromversorgung über USB-C <sub><sup>*10</sup></sub> | ❌ |
+| Stromversorgung über USB-C Power Delivery <sub><sup>*11</sup></sub> | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das gesteckte ESP32 DevKitC.</sub><br>
 <sub>*2 Acht Ausgänge, jeder mit eigener Flachsicherung (Typ Mini): Ausgänge 1 bis 4 mit der Versorgungsspannung, Ausgänge 5 bis 8 mit 5 V; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
@@ -151,11 +158,14 @@ Bis zum 10.12.2026 hieß diese Variante „Max Eco“. Die Schaltplan-PDF der V2
 <sub>*5 Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
 <sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
 <sub>*7 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
-<sub>*8 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz.</sub><br>
-<sub>*9 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
-<sub>*10 Der USB-Anschluss des DevKits dient nur für Firmware-Updates; er versorgt die Platine nicht.</sub>
+<sub>*8 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
+<sub>*9 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz.</sub><br>
+<sub>*10 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
+<sub>*11 Der USB-Anschluss des DevKits dient nur für Firmware-Updates; er versorgt die Platine nicht.</sub>
 
-Ein Vergleich mit den anderen LED-Controllern steht auf der Seite [LED-Controller](../README.md#deutsch).
+Größe der Platine: 139,7 × 94 mm.
+
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, Max Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 

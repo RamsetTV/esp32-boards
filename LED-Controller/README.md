@@ -32,14 +32,14 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | USB-C port (firmware only, no supply) | onboard | onboard | onboard | onboard |
 | Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 100 × 100 |
 | Push button | ✅ | ✅ | ✅ | ✅ |
-| Voltage and current measurement | ❌ | ✅ | ✅ | ✅ <sub><sup>*4</sup></sub> |
+| Voltage, current and power measurement | ❌ | ✅ | ✅ | ✅ <sub><sup>*4</sup></sub> |
 | Temperature sensor | ❌ | ✅ | ✅ | ✅ |
 | Microphone connector | ❌ | ✅ | ✅ | ✅ |
 | Infrared receiver | ❌ | ✅ | ✅ | ✅ |
 | Status LEDs that can be dimmed and switched off <sub><sup>*5</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Data outputs protected against overvoltage <sub><sup>*6</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Fan connector <sub><sup>*7</sup></sub> | ❌ | ❌ | ✅ | ✅ |
-| Ethernet <sub><sup>*8</sup></sub> | ❌ | ❌ | ❌ | ✅ |
+| LAN <sub><sup>*8</sup></sub> | ❌ | ❌ | ❌ | ✅ |
 | Additional outputs with 5 V | ❌ | ❌ | ❌ | ❌ |
 | Separate 5 V supply for LED strips | ❌ | ❌ | ❌ | ❌ |
 | Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
@@ -74,15 +74,17 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | Maximum total current at the input <sub><sup>*1</sup></sub> | 12 A | 12 A | 12 A | 12 A |
 | USB-C port (firmware only, no supply) | on DevKit | on DevKit | on DevKit | onboard |
 | Size in mm | 94 × 94 | 139.7 × 94 | 139.7 × 94 | 139.7 × 94 |
-| Voltage and current measurement | ✅ | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> |
+| Push button | ✅ | ✅ | ✅ | ✅ |
+| Voltage, current and power measurement | ✅ | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> |
 | Temperature sensor | ✅ | ✅ | ✅ | ✅ |
-| Fan connector | ✅ | ✅ | ✅ | ✅ |
 | Microphone connector | ✅ | ✅ | ✅ | ✅ |
 | Infrared receiver | ✅ | ✅ | ✅ | ✅ |
-| Push button | ✅ | ✅ | ✅ | ✅ |
-| Status LEDs that can be switched off | ✅ | ✅ <sub><sup>*3</sup></sub> | ✅ <sub><sup>*3</sup></sub> | ✅ |
+| Status LEDs that can be switched off <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ | ✅ |
+| Fan connector | ✅ | ✅ | ✅ | ✅ |
 | Additional outputs with 5 V <sub><sup>*4</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Separate 5 V supply for LED strips | ❌ | ✅ <sub><sup>*5</sup></sub> | ✅ <sub><sup>*6</sup></sub> | ✅ <sub><sup>*5</sup></sub> |
+| Data outputs protected against overvoltage | ❌ | ❌ | ❌ | ❌ |
+| LAN | ❌ | ❌ | ❌ | ❌ |
 | Power supply via USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 
 <sub>*1 Design values of revision V2.6, calculated and not measured on a board.</sub><br>
@@ -140,17 +142,17 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard | onboard |
 | Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 100 × 100 |
 | Taster | ✅ | ✅ | ✅ | ✅ |
-| Spannungs- und Strommessung | ❌ | ✅ | ✅ | ✅ <sub><sup>*4</sup></sub> |
+| Messung von Spannung, Strom und Leistung | ❌ | ✅ | ✅ | ✅ <sub><sup>*4</sup></sub> |
 | Temperatursensor | ❌ | ✅ | ✅ | ✅ |
 | Mikrofonanschluss | ❌ | ✅ | ✅ | ✅ |
 | Infrarot-Empfänger | ❌ | ✅ | ✅ | ✅ |
 | Status-LEDs dimmbar und abschaltbar <sub><sup>*5</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Datenausgänge gegen Überspannung geschützt <sub><sup>*6</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Lüfteranschluss <sub><sup>*7</sup></sub> | ❌ | ❌ | ✅ | ✅ |
-| Ethernet <sub><sup>*8</sup></sub> | ❌ | ❌ | ❌ | ✅ |
+| LAN <sub><sup>*8</sup></sub> | ❌ | ❌ | ❌ | ✅ |
 | Zusätzliche Ausgänge mit 5 V | ❌ | ❌ | ❌ | ❌ |
 | Eigene 5-V-Versorgung für LED-Streifen | ❌ | ❌ | ❌ | ❌ |
-| Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 
 <sub>*1 LED-Streifen mit 5 V lassen sich nur mit einem externen 5-V-Netzteil für die Streifen betreiben; Datenleitung und GND kommen von der Platine, die Plusklemme des Ausgangs (12 bis 24 V) bleibt unbeschaltet.</sub><br>
 <sub>*2 Auslegungswerte der Fassung in der Tabelle, berechnet für die Kupferstärke, die die README im Ordner `manufacturing/` dieser Fassung nennt; nicht an einer Platine gemessen.</sub><br>
@@ -182,16 +184,18 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | Höchster Gesamtstrom am Eingang <sub><sup>*1</sup></sub> | 12 A | 12 A | 12 A | 12 A |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | auf dem DevKit | auf dem DevKit | auf dem DevKit | onboard |
 | Größe in mm | 94 × 94 | 139,7 × 94 | 139,7 × 94 | 139,7 × 94 |
-| Spannungs- und Strommessung | ✅ | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> |
+| Taster | ✅ | ✅ | ✅ | ✅ |
+| Messung von Spannung, Strom und Leistung | ✅ | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> | ✅ <sub><sup>*2</sup></sub> |
 | Temperatursensor | ✅ | ✅ | ✅ | ✅ |
-| Lüfteranschluss | ✅ | ✅ | ✅ | ✅ |
 | Mikrofonanschluss | ✅ | ✅ | ✅ | ✅ |
 | Infrarot-Empfänger | ✅ | ✅ | ✅ | ✅ |
-| Taster | ✅ | ✅ | ✅ | ✅ |
-| Abschaltbare Status-LEDs | ✅ | ✅ <sub><sup>*3</sup></sub> | ✅ <sub><sup>*3</sup></sub> | ✅ |
+| Abschaltbare Status-LEDs <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ | ✅ |
+| Lüfteranschluss | ✅ | ✅ | ✅ | ✅ |
 | Zusätzliche Ausgänge mit 5 V <sub><sup>*4</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Eigene 5-V-Versorgung für LED-Streifen | ❌ | ✅ <sub><sup>*5</sup></sub> | ✅ <sub><sup>*6</sup></sub> | ✅ <sub><sup>*5</sup></sub> |
-| Versorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
+| Datenausgänge gegen Überspannung geschützt | ❌ | ❌ | ❌ | ❌ |
+| LAN | ❌ | ❌ | ❌ | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ | ❌ | ❌ | ❌ |
 
 <sub>*1 Auslegungswerte der Fassung V2.6, berechnet und nicht an einer Platine gemessen.</sub><br>
 <sub>*2 Zwei Messungen von Strom und Spannung: eine am Eingang und eine in der 5-V-Versorgung der Ausgänge 5 bis 8.</sub><br>

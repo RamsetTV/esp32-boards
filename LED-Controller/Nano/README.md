@@ -18,6 +18,7 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 | Outputs for addressable LED strips <sub><sup>*2</sup></sub> | ✅ |
 | Push button <sub><sup>*3</sup></sub> | ✅ |
 | Power supply 5–24 V <sub><sup>*4</sup></sub> | ✅ |
+| Onboard USB-C port <sub><sup>*5</sup></sub> | ✅ |
 | Voltage, current and power measurement | ❌ |
 | Temperature sensor | ❌ |
 | Fan connector | ❌ |
@@ -26,21 +27,22 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 | Infrared receiver | ❌ |
 | Expansion header | ❌ |
 | Status LEDs | ❌ |
-| Bluetooth <sub><sup>*5</sup></sub> | ❌ |
+| Data outputs protected against overvoltage | ❌ |
+| Bluetooth <sub><sup>*6</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrared transmitter | ❌ |
 | Relay output | ❌ |
-| Power supply via USB-C <sub><sup>*6</sup></sub> | ❌ |
+| Power supply via USB-C Power Delivery | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
 <sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter.</sub><br>
 <sub>*3 BOOT button, also used as the button for WLED; the board has no reset button.</sub><br>
 <sub>*4 DC socket for plugs 5.5 × 2.1 mm (according to the part number) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
-<sub>*5 The ESP32-C3 module has Bluetooth; WLED does not use it.</sub><br>
-<sub>*6 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip.</sub>
+<sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip.</sub><br>
+<sub>*6 The ESP32-C3 module has Bluetooth; WLED does not use it.</sub>
 
 Board size: 45.7 × 36.8 mm.
 
@@ -50,12 +52,12 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md) | 2026-11-10 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
-| [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images | correction after a check against the datasheets: inductor L1 with a higher saturation current |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | text printed on the board changed to the scheme of the Lite Dev: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
-| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
-| [V2.6](V2.6/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic | text printed on the board in English; designators of resistors, capacitors, diodes, transistors and inductors no longer printed; larger pads at the DC socket J1 and at the shield of the USB-C socket J3 |
+| [V2.1](V2.1/README.md) | 2026-11-10 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
+| [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | correction after a check against the datasheets: inductor L1 with a higher saturation current |
+| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | text printed on the board changed to the scheme of the Lite Dev: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
+| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
+| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
+| [V2.6](V2.6/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | text printed on the board in English; designators of resistors, capacitors, diodes, transistors and inductors no longer printed; larger pads at the DC socket J1 and at the shield of the USB-C socket J3 |
 
 V2.6 is the current revision. It differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
 
@@ -130,6 +132,7 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 | Ausgänge für adressierbare LED-Streifen <sub><sup>*2</sup></sub> | ✅ |
 | Taster <sub><sup>*3</sup></sub> | ✅ |
 | Stromversorgung 5–24 V <sub><sup>*4</sup></sub> | ✅ |
+| Onboard-USB-C-Anschluss <sub><sup>*5</sup></sub> | ✅ |
 | Messung von Spannung, Strom und Leistung | ❌ |
 | Temperatursensor | ❌ |
 | Lüfteranschluss | ❌ |
@@ -138,21 +141,22 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 | Infrarot-Empfänger | ❌ |
 | Erweiterungsanschluss | ❌ |
 | Status-LEDs | ❌ |
-| Bluetooth <sub><sup>*5</sup></sub> | ❌ |
+| Datenausgänge gegen Überspannung geschützt | ❌ |
+| Bluetooth <sub><sup>*6</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrarot-Sender | ❌ |
 | Relaisausgang | ❌ |
-| Stromversorgung über USB-C <sub><sup>*6</sup></sub> | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
 <sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben.</sub><br>
 <sub>*3 BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster.</sub><br>
 <sub>*4 DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
-<sub>*5 Das ESP32-C3-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
-<sub>*6 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen.</sub>
+<sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen.</sub><br>
+<sub>*6 Das ESP32-C3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
 Größe der Platine: 45,7 × 36,8 mm.
 
@@ -162,12 +166,12 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md#deutsch) | 10.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
-| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Beschriftung auf der Platine an das Schema der Lite Dev angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | Aufdruck auf der Platine englisch; Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen nicht mehr gedruckt; größere Pads an der DC-Buchse J1 und an der Abschirmung der USB-C-Buchse J3 |
+| [V2.1](V2.1/README.md#deutsch) | 10.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
+| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Beschriftung auf der Platine an das Schema der Lite Dev angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Aufdruck auf der Platine englisch; Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen nicht mehr gedruckt; größere Pads an der DC-Buchse J1 und an der Abschirmung der USB-C-Buchse J3 |
 
 V2.6 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
 

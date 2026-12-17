@@ -2,9 +2,9 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite Dev V2.0](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall. Until 2026-11-25 the name of the board was "Light". The file names in this folder still use this name.
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite Dev V2.0](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall. Until 2026-11-25 the name of the board was "Light".
 
-**Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print.
+**Prototype, work in progress.** The base and the flat lid in this folder are verified by a print in ASA on a board of revision V2.0. They fit this board revision. The lid for a fan and the plug have the status design.
 
 ## Parts
 
@@ -32,12 +32,12 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 
 | File | Print status |
 |---|---|
-| `lite_dev_boden.stl` | Design |
-| `lite_dev_deckel_flach.stl` | Design |
+| `lite_dev_boden.stl` | Verified by one print in ASA on a board of revision V2.0. Result: it fits this board revision. |
+| `lite_dev_deckel_flach.stl` | Verified by one print in ASA on a board of revision V2.0. Result: it fits this board revision. |
 | `lite_dev_deckel_luefter.stl` | Design |
 | `lite_dev_stopfen.stl` | Design |
 
-No file in this folder is verified by a print.
+The base and the flat lid fit a board of this revision. This does not mean that they are free of faults. The lid for a fan and the plug are not verified by a print.
 
 ## Printing
 
@@ -96,7 +96,7 @@ The source file contains further parts. This folder contains no print files for 
 
 ## Known limitations
 
-- No file in this folder is verified by a print.
+- Only the base and the flat lid are verified by a print on a board of this revision. The lid for a fan and the plug are not verified by a print.
 - The heights of the components are taken from the datasheets. They were not measured on a board.
 - No test results have been recorded for the lid for a fan with a fan installed.
 
@@ -117,9 +117,9 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 
 # Gehäuse für den LED-Controller Lite Dev V2.0
 
-Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite Dev V2.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“. Die Dateinamen in diesem Ordner verwenden noch diesen Namen.
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite Dev V2.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“.
 
-**Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+**Prototyp, Work in Progress.** Der Boden und der flache Deckel in diesem Ordner sind durch einen Druck in ASA an einer Platine der Fassung V2.0 geprüft. Sie passen zu dieser Fassung der Platine. Der Deckel für einen Lüfter und der Blindstopfen haben den Status Entwurf.
 
 ## Teile
 
@@ -147,12 +147,12 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 
 | Datei | Druckstand |
 |---|---|
-| `lite_dev_boden.stl` | Entwurf |
-| `lite_dev_deckel_flach.stl` | Entwurf |
+| `lite_dev_boden.stl` | Durch einen Druck in ASA auf einer Platine der Fassung V2.0 geprüft. Ergebnis: Er passt zu dieser Fassung der Platine. |
+| `lite_dev_deckel_flach.stl` | Durch einen Druck in ASA auf einer Platine der Fassung V2.0 geprüft. Ergebnis: Er passt zu dieser Fassung der Platine. |
 | `lite_dev_deckel_luefter.stl` | Entwurf |
 | `lite_dev_stopfen.stl` | Entwurf |
 
-Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+Der Boden und der flache Deckel passen zu einer Platine dieser Fassung. Das bedeutet nicht, dass sie fehlerfrei sind. Der Deckel für einen Lüfter und der Blindstopfen sind nicht durch einen Druck geprüft.
 
 ## Drucken
 
@@ -211,7 +211,7 @@ Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Dru
 
 ## Bekannte Grenzen
 
-- Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+- Nur der Boden und der flache Deckel sind durch einen Druck an einer Platine dieser Fassung geprüft. Der Deckel für einen Lüfter und der Blindstopfen sind nicht durch einen Druck geprüft.
 - Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen.
 - Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
 

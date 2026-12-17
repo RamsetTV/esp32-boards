@@ -23,18 +23,19 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 | Infrared receiver <sub><sup>*6</sup></sub> | ✅ |
 | Push buttons <sub><sup>*7</sup></sub> | ✅ |
 | Expansion header <sub><sup>*8</sup></sub> | ✅ |
-| Power supply 12–24 V <sub><sup>*9</sup></sub> | ✅ |
-| Status LEDs that can be dimmed and switched off <sub><sup>*10</sup></sub> | ✅ |
-| Data outputs protected against overvoltage <sub><sup>*11</sup></sub> | ✅ |
+| Status LEDs that can be dimmed and switched off <sub><sup>*9</sup></sub> | ✅ |
+| Data outputs protected against overvoltage <sub><sup>*10</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*11</sup></sub> | ✅ |
+| Onboard USB-C port <sub><sup>*12</sup></sub> | ✅ |
 | Fan connector | ❌ |
-| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
+| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrared transmitter | ❌ |
 | Relay output | ❌ |
-| Power supply via USB-C <sub><sup>*13</sup></sub> | ❌ |
+| Power supply via USB-C Power Delivery | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
 <sub>*2 Two outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter.</sub><br>
@@ -44,11 +45,11 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 <sub>*6 Socket J4 for a plug-in infrared receiver (TSOP4838), for a remote control.</sub><br>
 <sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
 <sub>*8 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
-<sub>*9 12–24 V from V2.8 (V2.1 to V2.6: 5–24 V); screw terminal and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection; from V2.8 the DC socket has its own fuse.</sub><br>
-<sub>*10 From V2.8: the firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
-<sub>*11 From V2.8: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested.</sub><br>
-<sub>*12 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub><br>
-<sub>*13 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strips.</sub>
+<sub>*9 From V2.8: the firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
+<sub>*10 From V2.8: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested.</sub><br>
+<sub>*11 12–24 V from V2.8 (V2.1 to V2.6: 5–24 V); screw terminal and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection; from V2.8 the DC socket has its own fuse.</sub><br>
+<sub>*12 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strips.</sub><br>
+<sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
 Board size: 94 × 61 mm.
 
@@ -58,13 +59,13 @@ A comparison with the other LED controllers (Nano, Lite, Max, Lite Dev, Max Dev,
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md) | 2026-11-08 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | oldest revision that is available: the first state (V2.0) with the corrections of the same day (separate measuring lines from the INA226 to the measuring resistor; capacitor C34 directly at the input of the 5 V converter) |
-| [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images | resistor R25 changed from 24 kΩ to 24.9 kΩ (5 V supply of the control electronics at 5.0 V instead of 5.17 V); 240 vias removed from the power areas; text printed on the board changed to the scheme of the Lite Dev (larger text, fuse values printed, outputs also labelled on the bottom side) |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | DC socket moved outward by 1.25 mm, so that its front face is level with the outer side of the enclosure wall |
-| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
-| [V2.6](V2.6/README.md) | 2026-11-26 | design | manufacturing data, firmware settings and firmware images | microphone connectors moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11 |
-| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic | supply voltage 12 to 24 V only; switching regulator LMR51610 for the 3.3 V supply instead of the linear regulator; own fuse for the DC socket; level shifter SN74AHCT540 and a protection stage in each data output; status LEDs dimmable by the firmware; copper weight 2 oz on all layers; text printed on the board in English |
+| [V2.1](V2.1/README.md) | 2026-11-08 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | oldest revision that is available: the first state (V2.0) with the corrections of the same day (separate measuring lines from the INA226 to the measuring resistor; capacitor C34 directly at the input of the 5 V converter) |
+| [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current |
+| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | resistor R25 changed from 24 kΩ to 24.9 kΩ (5 V supply of the control electronics at 5.0 V instead of 5.17 V); 240 vias removed from the power areas; text printed on the board changed to the scheme of the Lite Dev (larger text, fuse values printed, outputs also labelled on the bottom side) |
+| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 1.25 mm, so that its front face is level with the outer side of the enclosure wall |
+| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
+| [V2.6](V2.6/README.md) | 2026-11-26 | design | manufacturing data, firmware settings and firmware images, enclosure | microphone connectors moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11 |
+| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | supply voltage 12 to 24 V only; switching regulator LMR51610 for the 3.3 V supply instead of the linear regulator; own fuse for the DC socket; level shifter SN74AHCT540 and a protection stage in each data output; status LEDs dimmable by the firmware; copper weight 2 oz on all layers; text printed on the board in English |
 
 V2.8 is the current revision; the number V2.7 was not published. The open points of V2.8 are listed on the [page of V2.8](V2.8/README.md#open-points). The sections "Known issues" and "What has been tested" below describe V2.6.
 
@@ -150,18 +151,19 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 | Infrarot-Empfänger <sub><sup>*6</sup></sub> | ✅ |
 | Taster <sub><sup>*7</sup></sub> | ✅ |
 | Erweiterungsanschluss <sub><sup>*8</sup></sub> | ✅ |
-| Stromversorgung 12–24 V <sub><sup>*9</sup></sub> | ✅ |
-| Status-LEDs dimmbar und abschaltbar <sub><sup>*10</sup></sub> | ✅ |
-| Datenausgänge gegen Überspannung geschützt <sub><sup>*11</sup></sub> | ✅ |
+| Status-LEDs dimmbar und abschaltbar <sub><sup>*9</sup></sub> | ✅ |
+| Datenausgänge gegen Überspannung geschützt <sub><sup>*10</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*11</sup></sub> | ✅ |
+| Onboard-USB-C-Anschluss <sub><sup>*12</sup></sub> | ✅ |
 | Lüfteranschluss | ❌ |
-| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
+| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrarot-Sender | ❌ |
 | Relaisausgang | ❌ |
-| Stromversorgung über USB-C <sub><sup>*13</sup></sub> | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
 <sub>*2 Zwei Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
@@ -171,11 +173,11 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 <sub>*6 Buchsenleiste J4 für einen gesteckten Infrarot-Empfänger (TSOP4838), für eine Fernbedienung.</sub><br>
 <sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
 <sub>*8 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
-<sub>*9 12–24 V ab V2.8 (V2.1 bis V2.6: 5–24 V); Schraubklemme und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz; ab V2.8 hat die DC-Buchse eine eigene Sicherung.</sub><br>
-<sub>*10 Ab V2.8: Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
-<sub>*11 Ab V2.8: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet.</sub><br>
-<sub>*12 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
-<sub>*13 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen.</sub>
+<sub>*9 Ab V2.8: Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
+<sub>*10 Ab V2.8: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet.</sub><br>
+<sub>*11 12–24 V ab V2.8 (V2.1 bis V2.6: 5–24 V); Schraubklemme und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz; ab V2.8 hat die DC-Buchse eine eigene Sicherung.</sub><br>
+<sub>*12 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen.</sub><br>
+<sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
 Größe der Platine: 94 × 61 mm.
 
@@ -185,13 +187,13 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Max, Lite Dev, Max De
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
-| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite Dev angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.6](V2.6/README.md#deutsch) | 26.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
-| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | Versorgungsspannung nur noch 12 bis 24 V; Schaltregler LMR51610 für die 3,3-V-Versorgung anstelle des Linearreglers; eigene Sicherung für die DC-Buchse; Pegelwandler SN74AHCT540 und eine Schutzstufe in jedem Datenausgang; Status-LEDs von der Firmware dimmbar; Kupferstärke 2 oz auf allen Lagen; Aufdruck auf der Platine englisch |
+| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
+| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite Dev angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.6](V2.6/README.md#deutsch) | 26.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
+| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Versorgungsspannung nur noch 12 bis 24 V; Schaltregler LMR51610 für die 3,3-V-Versorgung anstelle des Linearreglers; eigene Sicherung für die DC-Buchse; Pegelwandler SN74AHCT540 und eine Schutzstufe in jedem Datenausgang; Status-LEDs von der Firmware dimmbar; Kupferstärke 2 oz auf allen Lagen; Aufdruck auf der Platine englisch |
 
 V2.8 ist die aktuelle Fassung; die Nummer V2.7 wurde nicht veröffentlicht. Die offenen Punkte der V2.8 stehen auf der [Seite der V2.8](V2.8/README.md#deutsch). Die Abschnitte „Bekannte Punkte“ und „Was getestet ist“ unten beschreiben die V2.6.
 

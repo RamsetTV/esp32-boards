@@ -12,9 +12,11 @@ The Thread Border Router is a board that connects a Thread network with the home
 
 ## Revisions
 
-| Revision | Status | Page |
-|---|---|---|
-| V1.0 | Alpha, in development (design) | [V1.0](V1.0/README.md) |
+| Revision | Date | Status | Available here |
+|---|---|---|---|
+| [V1.0](V1.0/README.md) | 2026-12-12 | design (alpha, in development) | manufacturing data for JLCPCB and for other manufacturers, schematic; assembly drawing (coming soon); no firmware and no enclosure yet |
+
+Board size: 82.6 × 58.4 mm.
 
 ## Licence
 
@@ -39,9 +41,11 @@ Der Thread Border Router ist eine Platine, die ein Thread-Netz über Ethernet od
 
 ## Fassungen
 
-| Fassung | Status | Seite |
-|---|---|---|
-| V1.0 | Alpha, in Entwicklung (Entwurf) | [V1.0](V1.0/README.md#deutsch) |
+| Fassung | Datum | Status | Hier vorhanden |
+|---|---|---|---|
+| [V1.0](V1.0/README.md#deutsch) | 12.12.2026 | Entwurf (Alpha, in Entwicklung) | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan; Bestückungsplan (folgt); noch keine Firmware und kein Gehäuse |
+
+Größe der Platine: 82,6 × 58,4 mm.
 
 ## Lizenz
 

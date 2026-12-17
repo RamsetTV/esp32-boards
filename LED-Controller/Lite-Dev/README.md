@@ -28,26 +28,29 @@ Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was 
 | Infrared receiver | ✅ |
 | Push button | ✅ |
 | Expansion header <sub><sup>*7</sup></sub> | ✅ |
-| Power supply 12–24 V <sub><sup>*8</sup></sub> | ✅ |
-| Bluetooth <sub><sup>*9</sup></sub> | ❌ |
+| Status LEDs that can be switched off <sub><sup>*8</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*9</sup></sub> | ✅ |
+| Data outputs protected against overvoltage | ❌ |
+| Bluetooth <sub><sup>*10</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Radio 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrared transmitter | ❌ |
 | Relay output | ❌ |
-| Power supply via USB-C <sub><sup>*10</sup></sub> | ❌ |
+| Power supply via USB-C Power Delivery <sub><sup>*11</sup></sub> | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the plug-in ESP32 DevKitC.</sub><br>
 <sub>*2 Four outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter with a 330 Ω protective resistor in each line.</sub><br>
-<sub>*3 Supply voltage and total current at the input, measured with a measuring resistor and a measuring circuit that also reports the power; on V2.0 the displayed current is too high (see "Known issues of V2.0").</sub><br>
+<sub>*3 Supply voltage and total current at the input, measured with a measuring resistor and a measuring circuit that also reports the power; on V2.0 the displayed current is too high (see "Known Issues", V2.0).</sub><br>
 <sub>*4 Fan connector with PWM speed control and speed signal.</sub><br>
 <sub>*5 Socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
 <sub>*6 PIR motion sensor at the pin header J11.</sub><br>
 <sub>*7 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
-<sub>*8 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection; with the DC socket a fuse of 5 A or less is used in F1.</sub><br>
-<sub>*9 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
-<sub>*10 The USB port of the DevKit is used for firmware updates only; it does not supply the board.</sub>
+<sub>*8 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
+<sub>*9 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection; with the DC socket a fuse of 5 A or less is used in F1.</sub><br>
+<sub>*10 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
+<sub>*11 The USB port of the DevKit is used for firmware updates only; it does not supply the board.</sub>
 
 Board size: 94 × 94 mm.
 
@@ -57,13 +60,13 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Max Dev, Max
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [**V2.0**](V2.0/README.md) | 2026-11-02 | **hardware-verified revision (partly)**, superseded | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | first revision; see "Known issues of V2.0" |
-| [V2.1](V2.1/README.md) | 2026-11-08 | design, superseded | schematic, manufacturing data, firmware settings and firmware images | current measurement: separate measuring lines from the INA226 to the measuring resistor; capacitor C34 moved directly to the input of the 5 V converter U10; fuse holders XF-506P instead of XF-505P |
-| [V2.2](V2.2/README.md) | 2026-11-18 | design, superseded | manufacturing data, firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side |
-| [V2.3](V2.3/README.md) | 2026-11-21 | design, superseded | schematic, manufacturing data, firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diode D8 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for both inputs; in the manufacturing data in this repository, the XT60 connector and the DC socket are already at the positions of V2.4 |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design, superseded | manufacturing data, firmware settings and firmware images | XT60 connector and DC socket moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it, already contained in the manufacturing data of V2.3 in this repository) |
-| [V2.5](V2.5/README.md) | 2026-11-26 | design, superseded | manufacturing data, firmware settings and firmware images | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
-| [V2.6](V2.6/README.md) | 2026-12-12 | design, superseded | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic | larger copper-free zone below the antenna, also for a DevKitC with the wide module; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the DC socket J2; text printed on the board in English |
+| [**V2.0**](V2.0/README.md) | 2026-11-02 | **hardware-verified revision (partly)**, superseded | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | first revision; see "Known issues of V2.0" |
+| [V2.1](V2.1/README.md) | 2026-11-08 | design, superseded | schematic, manufacturing data, firmware settings and firmware images, enclosure | current measurement: separate measuring lines from the INA226 to the measuring resistor; capacitor C34 moved directly to the input of the 5 V converter U10; fuse holders XF-506P instead of XF-505P |
+| [V2.2](V2.2/README.md) | 2026-11-18 | design, superseded | manufacturing data, firmware settings and firmware images, enclosure | larger text printed on the board; outputs also labelled on the bottom side |
+| [V2.3](V2.3/README.md) | 2026-11-21 | design, superseded | schematic, manufacturing data, firmware settings and firmware images, enclosure | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diode D8 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for both inputs; in the manufacturing data in this repository, the XT60 connector and the DC socket are already at the positions of V2.4 |
+| [V2.4](V2.4/README.md) | 2026-11-22 | design, superseded | manufacturing data, firmware settings and firmware images, enclosure | XT60 connector and DC socket moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it, already contained in the manufacturing data of V2.3 in this repository) |
+| [V2.5](V2.5/README.md) | 2026-11-26 | design, superseded | manufacturing data, firmware settings and firmware images, enclosure | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
+| [V2.6](V2.6/README.md) | 2026-12-12 | design, superseded | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna, also for a DevKitC with the wide module; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the DC socket J2; text printed on the board in English |
 | [Lite V2.7](../Lite/V2.7/README.md) | 2026-12-08 | design | see the page [Lite](../Lite/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit; newest revision: [V2.8](../Lite/V2.8/README.md) |
 
 The revisions V2.0 to V2.6 with a plug-in ESP32 DevKit are superseded by the [Lite](../Lite/README.md). They are not developed further and are not recommended for new builds.
@@ -98,6 +101,7 @@ Note on the revisions V2.1 to V2.5:
 - The revision has been operated with WLED 16.0.1 and one 24 V LED strip at output 1.
 - The current measurement was compared with a multimeter at two operating points (see above).
 - The temperature sensor works with the firmware patch.
+- The base, the flat lid and the plug of the enclosure for V2.0 were printed in ASA. They fit the board.
 - No test results have been recorded yet for outputs 2 to 4, the fan connector, the microphone connector and the connector for the motion sensor.
 
 ## Firmware
@@ -148,26 +152,29 @@ Bis zum 25.11.2026 hieß die Platine „Light“, bis zum 10.12.2026 „Lite“.
 | Infrarot-Empfänger | ✅ |
 | Taster | ✅ |
 | Erweiterungsanschluss <sub><sup>*7</sup></sub> | ✅ |
-| Stromversorgung 12–24 V <sub><sup>*8</sup></sub> | ✅ |
-| Bluetooth <sub><sup>*9</sup></sub> | ❌ |
+| Abschaltbare Status-LEDs <sub><sup>*8</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*9</sup></sub> | ✅ |
+| Datenausgänge gegen Überspannung geschützt | ❌ |
+| Bluetooth <sub><sup>*10</sup></sub> | ❌ |
 | LAN / PoE | ❌ |
 | Thread | ❌ |
 | Funk 433 / 868 MHz | ❌ |
 | DMX512 | ❌ |
 | Infrarot-Sender | ❌ |
 | Relaisausgang | ❌ |
-| Stromversorgung über USB-C <sub><sup>*10</sup></sub> | ❌ |
+| Stromversorgung über USB-C Power Delivery <sub><sup>*11</sup></sub> | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das gesteckte ESP32 DevKitC.</sub><br>
 <sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben, mit einem Schutzwiderstand von 330 Ω in jeder Leitung.</sub><br>
-<sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand und einer Messschaltung, die auch die Leistung meldet; bei der V2.0 ist der angezeigte Strom zu hoch (siehe „Bekannte Fehler der V2.0“).</sub><br>
+<sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand und einer Messschaltung, die auch die Leistung meldet; bei der V2.0 ist der angezeigte Strom zu hoch (siehe „Bekannte Fehler“, V2.0).</sub><br>
 <sub>*4 Lüfteranschluss mit PWM-Drehzahlregelung und Drehzahlsignal.</sub><br>
 <sub>*5 Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
 <sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
 <sub>*7 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
-<sub>*8 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz; bei Versorgung über die DC-Buchse wird in F1 eine Sicherung mit 5 A oder weniger verwendet.</sub><br>
-<sub>*9 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
-<sub>*10 Der USB-Anschluss des DevKits dient nur für Firmware-Updates; er versorgt die Platine nicht.</sub>
+<sub>*8 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
+<sub>*9 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz; bei Versorgung über die DC-Buchse wird in F1 eine Sicherung mit 5 A oder weniger verwendet.</sub><br>
+<sub>*10 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
+<sub>*11 Der USB-Anschluss des DevKits dient nur für Firmware-Updates; er versorgt die Platine nicht.</sub>
 
 Größe der Platine: 94 × 94 mm.
 
@@ -177,13 +184,13 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Max Dev, M
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [**V2.0**](V2.0/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)**, abgelöst | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | erste Fassung; siehe „Bekannte Fehler der V2.0“ |
-| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Strommessung: eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt an den Eingang des 5-V-Wandlers U10 versetzt; Sicherungshalter XF-506P statt XF-505P |
-| [V2.2](V2.2/README.md#deutsch) | 18.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet |
-| [V2.3](V2.3/README.md#deutsch) | 21.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Diode D8 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für beide Eingänge aufgedruckt; in den Fertigungsdaten in diesem Repository liegen XT60-Anschluss und DC-Buchse bereits an den Stellen der V2.4 |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter, bereits in den Fertigungsdaten der V2.3 in diesem Repository enthalten) |
-| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, abgelöst | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an der DC-Buchse J2; Aufdruck auf der Platine englisch |
+| [**V2.0**](V2.0/README.md#deutsch) | 02.11.2026 | **in Hardware geprüfte Fassung (teilweise)**, abgelöst | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | erste Fassung; siehe „Bekannte Fehler der V2.0“ |
+| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Strommessung: eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt an den Eingang des 5-V-Wandlers U10 versetzt; Sicherungshalter XF-506P statt XF-505P |
+| [V2.2](V2.2/README.md#deutsch) | 18.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet |
+| [V2.3](V2.3/README.md#deutsch) | 21.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Diode D8 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für beide Eingänge aufgedruckt; in den Fertigungsdaten in diesem Repository liegen XT60-Anschluss und DC-Buchse bereits an den Stellen der V2.4 |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter, bereits in den Fertigungsdaten der V2.3 in diesem Repository enthalten) |
+| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, abgelöst | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, abgelöst | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an der DC-Buchse J2; Aufdruck auf der Platine englisch |
 | [Lite V2.7](../Lite/V2.7/README.md#deutsch) | 08.12.2026 | Entwurf | siehe die Seite [Lite](../Lite/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits; neueste Fassung: [V2.8](../Lite/V2.8/README.md#deutsch) |
 
 Die Fassungen V2.0 bis V2.6 mit gestecktem ESP32 DevKit werden durch die [Lite](../Lite/README.md#deutsch) abgelöst. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen.
@@ -218,6 +225,7 @@ Hinweis zu den Fassungen V2.1 bis V2.5:
 - Die Fassung wurde mit WLED 16.0.1 und einem 24-V-LED-Streifen an Ausgang 1 betrieben.
 - Die Strommessung wurde an zwei Betriebspunkten mit einem Multimeter verglichen (siehe oben).
 - Der Temperatursensor funktioniert mit dem Firmware-Patch.
+- Der Boden, der flache Deckel und der Blindstopfen des Gehäuses für V2.0 wurden in ASA gedruckt. Sie passen zur Platine.
 - Für die Ausgänge 2 bis 4, den Lüfteranschluss, den Mikrofonanschluss und den Anschluss für den Bewegungsmelder sind noch keine Testergebnisse festgehalten.
 
 ## Firmware

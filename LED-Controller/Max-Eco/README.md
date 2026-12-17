@@ -10,6 +10,50 @@
 
 The LED-Controller Max Eco is the Max Eco Dev with a soldered ESP32-S3 module and an onboard USB-C port for the firmware instead of the plug-in DevKit: four outputs with the supply voltage (12 to 24 V) and four outputs with 5 V.
 
+## Features
+
+| Feature | |
+|---|:---:|
+| Wi-Fi <sub><sup>*1</sup></sub> | ✅ |
+| Outputs for addressable LED strips <sub><sup>*2</sup></sub> | ✅ |
+| Voltage, current and power measurement <sub><sup>*3</sup></sub> | ✅ |
+| Temperature sensor | ✅ |
+| Fan connector <sub><sup>*4</sup></sub> | ✅ |
+| Microphone connector <sub><sup>*5</sup></sub> | ✅ |
+| Motion sensor connector <sub><sup>*6</sup></sub> | ✅ |
+| Infrared receiver | ✅ |
+| Push buttons <sub><sup>*7</sup></sub> | ✅ |
+| Expansion header <sub><sup>*8</sup></sub> | ✅ |
+| Status LEDs that can be switched off <sub><sup>*9</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*10</sup></sub> | ✅ |
+| Onboard USB-C port <sub><sup>*11</sup></sub> | ✅ |
+| Data outputs protected against overvoltage | ❌ |
+| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Radio 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrared transmitter | ❌ |
+| Relay output | ❌ |
+| Power supply via USB-C Power Delivery | ❌ |
+
+<sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
+<sub>*2 Eight outputs, each with its own blade fuse (type Mini): outputs 1 to 4 with the supply voltage, outputs 5 to 8 with 5 V; the data lines are driven by a level shifter.</sub><br>
+<sub>*3 Two measuring circuits for current, voltage and power: one at the input, one in the 5 V supply of the outputs 5 to 8; the ESP32-S3 also measures the input voltage through a voltage divider.</sub><br>
+<sub>*4 Fan connector with PWM speed control and speed signal.</sub><br>
+<sub>*5 Socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
+<sub>*6 PIR motion sensor at the pin header J11.</sub><br>
+<sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
+<sub>*8 Pin header J11 with I2C and one GPIO (IO15).</sub><br>
+<sub>*9 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
+<sub>*10 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection.</sub><br>
+<sub>*11 USB-C port J3 for installing the firmware; it does not supply the LED strips.</sub><br>
+<sub>*12 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
+
+Board size: 139.7 × 94 mm.
+
+A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Max Dev and Max Eco Dev) is on the page [LED-Controller](../README.md).
+
 ## Revisions
 
 | Revision | Date | Status | Available here |
@@ -38,6 +82,50 @@ The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
 *Fassung V2.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 Der LED-Controller Max Eco ist die Max Eco Dev mit aufgelötetem Modul ESP32-S3 und einem Onboard-USB-C-Anschluss für die Firmware anstelle des gesteckten DevKits: vier Ausgänge mit der Versorgungsspannung (12 bis 24 V) und vier Ausgänge mit 5 V.
+
+## Funktionen
+
+| Funktion | |
+|---|:---:|
+| WLAN <sub><sup>*1</sup></sub> | ✅ |
+| Ausgänge für adressierbare LED-Streifen <sub><sup>*2</sup></sub> | ✅ |
+| Messung von Spannung, Strom und Leistung <sub><sup>*3</sup></sub> | ✅ |
+| Temperatursensor | ✅ |
+| Lüfteranschluss <sub><sup>*4</sup></sub> | ✅ |
+| Mikrofonanschluss <sub><sup>*5</sup></sub> | ✅ |
+| Anschluss für Bewegungsmelder <sub><sup>*6</sup></sub> | ✅ |
+| Infrarot-Empfänger | ✅ |
+| Taster <sub><sup>*7</sup></sub> | ✅ |
+| Erweiterungsanschluss <sub><sup>*8</sup></sub> | ✅ |
+| Abschaltbare Status-LEDs <sub><sup>*9</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*10</sup></sub> | ✅ |
+| Onboard-USB-C-Anschluss <sub><sup>*11</sup></sub> | ✅ |
+| Datenausgänge gegen Überspannung geschützt | ❌ |
+| Bluetooth <sub><sup>*12</sup></sub> | ❌ |
+| LAN / PoE | ❌ |
+| Thread | ❌ |
+| Funk 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrarot-Sender | ❌ |
+| Relaisausgang | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ |
+
+<sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
+<sub>*2 Acht Ausgänge, jeder mit eigener Flachsicherung (Typ Mini): Ausgänge 1 bis 4 mit der Versorgungsspannung, Ausgänge 5 bis 8 mit 5 V; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*3 Zwei Messschaltungen für Strom, Spannung und Leistung: eine am Eingang, eine in der 5-V-Versorgung der Ausgänge 5 bis 8; der ESP32-S3 misst die Eingangsspannung zusätzlich über einen Spannungsteiler.</sub><br>
+<sub>*4 Lüfteranschluss mit PWM-Drehzahlregelung und Drehzahlsignal.</sub><br>
+<sub>*5 Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
+<sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
+<sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
+<sub>*8 Stiftleiste J11 mit I2C und einem GPIO (IO15).</sub><br>
+<sub>*9 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
+<sub>*10 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz.</sub><br>
+<sub>*11 USB-C-Anschluss J3 zur Installation der Firmware; er versorgt die LED-Streifen nicht.</sub><br>
+<sub>*12 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
+
+Größe der Platine: 139,7 × 94 mm.
+
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, Max Dev und Max Eco Dev) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 

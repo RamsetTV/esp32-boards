@@ -12,6 +12,53 @@ The LED-Controller Max controls up to eight addressable LED strips with a supply
 
 The Max replaces the [Max Dev](../Max-Dev/README.md) and the [Max Eco Dev](../Max-Eco-Dev/README.md) with their plug-in ESP32 DevKit and the [Max Eco](../Max-Eco/README.md). Unlike these, the Max has no outputs with 5 V. LED strips with 5 V need an external 5 V power supply; the data line and GND come from the board.
 
+## Features
+
+| Feature | |
+|---|:---:|
+| Wi-Fi <sub><sup>*1</sup></sub> | ✅ |
+| Outputs for addressable LED strips <sub><sup>*2</sup></sub> | ✅ |
+| Voltage, current and power measurement <sub><sup>*3</sup></sub> | ✅ |
+| Temperature sensor | ✅ |
+| Fan connector <sub><sup>*4</sup></sub> | ✅ |
+| Microphone connector <sub><sup>*5</sup></sub> | ✅ |
+| Motion sensor connector <sub><sup>*6</sup></sub> | ✅ |
+| Infrared receiver | ✅ |
+| Push buttons <sub><sup>*7</sup></sub> | ✅ |
+| Expansion header <sub><sup>*8</sup></sub> | ✅ |
+| Status LEDs that can be dimmed and switched off <sub><sup>*9</sup></sub> | ✅ |
+| Data outputs protected against overvoltage <sub><sup>*10</sup></sub> | ✅ |
+| Power supply 12–24 V <sub><sup>*11</sup></sub> | ✅ |
+| Onboard USB-C port <sub><sup>*12</sup></sub> | ✅ |
+| LAN <sub><sup>*13</sup></sub> | ✅ |
+| Bluetooth <sub><sup>*14</sup></sub> | ❌ |
+| Power over Ethernet | ❌ |
+| Thread | ❌ |
+| Radio 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrared transmitter | ❌ |
+| Relay output | ❌ |
+| Power supply via USB-C Power Delivery | ❌ |
+
+<sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
+<sub>*2 Eight outputs in two groups of four, all with the supply voltage; each output has its own blade fuse (type Mini, 7.5 A), each group has its own fuse (15 A); the data lines are driven by a level shifter.</sub><br>
+<sub>*3 Two measuring circuits for current, voltage and power, one for each group of four outputs, each with a 1 mΩ measuring resistor; the ESP32-S3 also measures the input voltage.</sub><br>
+<sub>*4 4-pin fan connector with its own 12 V supply, PWM speed control and speed signal; the firmware can switch the 12 V supply off; the jumper JP3 selects a 4-pin or a 3-pin fan.</sub><br>
+<sub>*5 Two socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
+<sub>*6 PIR motion sensor at the pin header J11.</sub><br>
+<sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
+<sub>*8 Pin header J11 with I2C and one GPIO (IO15).</sub><br>
+<sub>*9 The firmware sets the brightness of the status LEDs and of the LEDs of the RJ45 socket; the slide switch SW1 switches the status LEDs off.</sub><br>
+<sub>*10 Protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips. This has not been tested.</sub><br>
+<sub>*11 XT60 connector, screw terminal and DC socket, with reverse polarity protection; the DC socket has its own fuse (5 A).</sub><br>
+<sub>*12 USB-C port for installing the firmware; it does not supply the LED strips.</sub><br>
+<sub>*13 Ethernet port (W5500) with an RJ45 socket on the board, in addition to Wi-Fi.</sub><br>
+<sub>*14 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
+
+Board size: 100 × 100 mm.
+
+A comparison with the other LED controllers (Nano, Mini, Lite, Lite Dev, Max Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
+
 ## Revisions
 
 | Revision | Date | Status | Available here |
@@ -42,6 +89,53 @@ The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../../RE
 Der LED-Controller Max steuert bis zu acht adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-S3 ist auf die Platine gelötet; die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt. Die Platine hat einen Ethernet-Anschluss (W5500), zwei Strommessungen (eine je Gruppe aus vier Ausgängen), einen Temperatursensor, eine 12-V-Lüfterversorgung, Anschlüsse für ein Mikrofon und einen Bewegungsmelder und einen Infrarot-Empfänger. Die Platine ist 100 × 100 mm groß.
 
 Die Max ersetzt die [Max Dev](../Max-Dev/README.md#deutsch) und die [Max Eco Dev](../Max-Eco-Dev/README.md#deutsch) mit gestecktem ESP32 DevKit sowie die [Max Eco](../Max-Eco/README.md#deutsch). Anders als diese hat die Max keine Ausgänge mit 5 V. LED-Streifen mit 5 V brauchen ein externes 5-V-Netzteil; Datenleitung und GND kommen von der Platine.
+
+## Funktionen
+
+| Funktion | |
+|---|:---:|
+| WLAN <sub><sup>*1</sup></sub> | ✅ |
+| Ausgänge für adressierbare LED-Streifen <sub><sup>*2</sup></sub> | ✅ |
+| Messung von Spannung, Strom und Leistung <sub><sup>*3</sup></sub> | ✅ |
+| Temperatursensor | ✅ |
+| Lüfteranschluss <sub><sup>*4</sup></sub> | ✅ |
+| Mikrofonanschluss <sub><sup>*5</sup></sub> | ✅ |
+| Anschluss für Bewegungsmelder <sub><sup>*6</sup></sub> | ✅ |
+| Infrarot-Empfänger | ✅ |
+| Taster <sub><sup>*7</sup></sub> | ✅ |
+| Erweiterungsanschluss <sub><sup>*8</sup></sub> | ✅ |
+| Status-LEDs dimmbar und abschaltbar <sub><sup>*9</sup></sub> | ✅ |
+| Datenausgänge gegen Überspannung geschützt <sub><sup>*10</sup></sub> | ✅ |
+| Stromversorgung 12–24 V <sub><sup>*11</sup></sub> | ✅ |
+| Onboard-USB-C-Anschluss <sub><sup>*12</sup></sub> | ✅ |
+| LAN <sub><sup>*13</sup></sub> | ✅ |
+| Bluetooth <sub><sup>*14</sup></sub> | ❌ |
+| Power over Ethernet | ❌ |
+| Thread | ❌ |
+| Funk 433 / 868 MHz | ❌ |
+| DMX512 | ❌ |
+| Infrarot-Sender | ❌ |
+| Relaisausgang | ❌ |
+| Stromversorgung über USB-C Power Delivery | ❌ |
+
+<sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
+<sub>*2 Acht Ausgänge in zwei Gruppen zu je vier, alle mit der Versorgungsspannung; jeder Ausgang hat eine eigene Flachsicherung (Typ Mini, 7,5 A), jede Gruppe eine eigene Sicherung (15 A); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*3 Zwei Messschaltungen für Strom, Spannung und Leistung, eine je Gruppe aus vier Ausgängen, jede mit einem Messwiderstand von 1 mΩ; der ESP32-S3 misst zusätzlich die Eingangsspannung.</sub><br>
+<sub>*4 4-poliger Lüfteranschluss mit eigener 12-V-Versorgung, PWM-Drehzahlregelung und Drehzahlsignal; die Firmware kann die 12-V-Versorgung abschalten; der Jumper JP3 wählt einen 4-poligen oder einen 3-poligen Lüfter.</sub><br>
+<sub>*5 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
+<sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
+<sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
+<sub>*8 Stiftleiste J11 mit I2C und einem GPIO (IO15).</sub><br>
+<sub>*9 Die Firmware stellt die Helligkeit der Status-LEDs und der LEDs der RJ45-Buchse ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab.</sub><br>
+<sub>*10 Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus. Das ist nicht getestet.</sub><br>
+<sub>*11 XT60-Anschluss, Schraubklemme und DC-Buchse, mit Verpolungsschutz; die DC-Buchse hat eine eigene Sicherung (5 A).</sub><br>
+<sub>*12 USB-C-Anschluss zur Installation der Firmware; er versorgt die LED-Streifen nicht.</sub><br>
+<sub>*13 Ethernet-Anschluss (W5500) mit RJ45-Buchse auf der Platine, zusätzlich zum WLAN.</sub><br>
+<sub>*14 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
+
+Größe der Platine: 100 × 100 mm.
+
+Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Lite Dev, Max Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
 
 ## Fassungen
 
