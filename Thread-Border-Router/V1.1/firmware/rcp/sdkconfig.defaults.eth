@@ -1,0 +1,2 @@
+# RCP for the Ethernet build: no external coexistence (Wi-Fi of the ESP32-S3 is off)
+CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE=n
