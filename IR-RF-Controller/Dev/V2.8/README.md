@@ -1,0 +1,114 @@
+# IR-RF-Controller Dev V2.8
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<img src="../../images/IR-RF-Controller-Dev_V2.8_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_3d_top.png" alt="Top side of the IR-RF-Controller Dev V2.8, 3D view" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Dev V2.8, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_top.png" alt="Top side of the bare board IR-RF-Controller Dev V2.8, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V2.8, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.8 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.7](../V2.7/README.md) and has the same functions: two separate DMX ports, radio modules for 433 MHz and 868 MHz, infrared transmitter and receiver, relay. Date of the revision: 2026-12-17.
+
+## Changes from V2.7
+
+- **Radio modules:** the tracks for 3.3 V, MISO, GDO0, GDO2 and the infrared signal no longer run on the top side below the two radio modules U3 and U4, as the datasheet of the modules requires. Only short stubs at the pads remain there; the tracks that cannot be avoided run on the bottom side. For this the 868 MHz module U4 sits 0.254 mm lower. Every ground pin of the modules has a ground via within 1 mm, with additional rows of ground vias along both antenna feed lines and between the modules. An additional ground via sits between the antenna pin of U3 and the GDO2 pin of U4.
+- **868 MHz module U4:** own footprint with the pad size from the datasheet.
+- **Supply of the 433 MHz module U3:** additional 10 µF capacitor C33.
+- **Supply of the DMX side:** filter in front of the DC/DC converter U6 as recommended in its datasheet: inductor L2 (6.8 µH) in the 5 V supply of U6, and a capacitor C34 (270 pF, 2 kV, size 1812) between the ground of the board and the isolated DMX ground. The gap between the pads of C34 is 3.2 mm.
+- **USB-C socket J1:** the rear slots of the shield are 1.40 mm long, with larger pads.
+- **Infrared LEDs LED2 and LED3:** the anode pad is square.
+- **Silk screen:** one font for all texts (Fira Sans Condensed Bold, upper case), title block "IR-RF-CONTROLLER" / "DEV V2.8" at the bottom left.
+- The pin assignment of the ESP32 is unchanged.
+
+## Technical data
+
+The technical data, the connectors, the pin assignment and the notes for the firmware of [V2.6](../V2.6/README.md#technical-data) apply, with the changes listed above.
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). Compared with V2.7 the circuit has the filter at the DC/DC converter U6 (L2, C34) and the capacitor C33 at the 433 MHz module.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Dev_V2.8_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.8_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Dev_V2.8_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.8_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing with all designators: [`Assembly_IR-RF-Controller-Dev_V2.8_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Dev_V2.8_top.pdf) |
+| [`firmware/`](firmware/README.md) | ESPHome configuration; the firmware compiles but has not been run on this board revision (copy of the firmware of V2.6, same pin assignment) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# IR-RF-Controller Dev V2.8
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<img src="../../images/IR-RF-Controller-Dev_V2.8_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_3d_top.png" alt="Oberseite des IR-RF-Controllers Dev V2.8, 3D-Ansicht" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Dev V2.8, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.8, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Dev_V2.8_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V2.8, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.8 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.7](../V2.7/README.md#deutsch) auf und hat dieselben Funktionen: zwei getrennte DMX-Anschlüsse, Funkmodule für 433 MHz und 868 MHz, Infrarot-Sender und -Empfänger, Relais. Datum der Fassung: 17.12.2026.
+
+## Änderungen gegenüber der V2.7
+
+- **Funkmodule:** Die Leiterbahnen für 3,3 V, MISO, GDO0, GDO2 und das Infrarotsignal verlaufen auf der Oberseite nicht mehr unter den beiden Funkmodulen U3 und U4, wie es das Datenblatt der Module verlangt. Dort bleiben nur kurze Stiche an den Pads; die Bahnen, die sich nicht vermeiden lassen, verlaufen auf der Unterseite. Dafür sitzt das 868-MHz-Modul U4 0,254 mm tiefer. Jeder Massepin der Module hat ein Masse-Via im Abstand von höchstens 1 mm, dazu kommen Reihen von Masse-Vias entlang beider Antennenzuleitungen und zwischen den Modulen. Ein zusätzliches Masse-Via sitzt zwischen dem Antennenpin von U3 und dem GDO2-Pin von U4.
+- **868-MHz-Modul U4:** eigener Footprint mit der Padgröße aus dem Datenblatt.
+- **Versorgung des 433-MHz-Moduls U3:** zusätzlicher Kondensator C33 mit 10 µF.
+- **Versorgung der DMX-Seite:** Filter vor dem DC/DC-Wandler U6 nach der Empfehlung seines Datenblatts: Drossel L2 (6,8 µH) in der 5-V-Versorgung von U6 und ein Kondensator C34 (270 pF, 2 kV, Bauform 1812) zwischen der Masse der Platine und der isolierten DMX-Masse. Der Spalt zwischen den Pads von C34 beträgt 3,2 mm.
+- **USB-C-Buchse J1:** Die hinteren Schlitze der Abschirmung sind 1,40 mm lang, mit größeren Pads.
+- **Infrarot-LEDs LED2 und LED3:** Das Anodenpad ist eckig.
+- **Bestückungsdruck:** eine Schrift für alle Texte (Fira Sans Condensed Bold, Großbuchstaben), Titelblock „IR-RF-CONTROLLER“ / „DEV V2.8“ links unten.
+- Die Pin-Belegung des ESP32 ist unverändert.
+
+## Technische Daten
+
+Die technischen Daten, die Anschlüsse, die Pin-Belegung und die Hinweise für die Firmware der [V2.6](../V2.6/README.md#deutsch) gelten, mit den oben genannten Änderungen.
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Gegenüber der V2.7 hat die Schaltung den Filter am DC/DC-Wandler U6 (L2, C34) und den Kondensator C33 am 433-MHz-Modul.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Dev_V2.8_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.8_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Dev_V2.8_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.8_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Dev_V2.8_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Dev_V2.8_top.pdf) |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration; die Firmware lässt sich übersetzen, wurde aber auf dieser Fassung der Platine nicht ausgeführt (Kopie der Firmware der V2.6, dieselbe Pin-Belegung) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
