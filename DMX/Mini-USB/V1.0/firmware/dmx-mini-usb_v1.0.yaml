@@ -1,0 +1,329 @@
+# =====================================================================
+#  DMX Mini USB V1.0 - ESPHome configuration
+#  Board: DMX Mini USB V1.0, ESP32-S3-WROOM-1-N8 soldered on the board, Wi-Fi only (no LAN),
+#  supply and data through USB-C
+#  Framework: ESP-IDF. Compiled with ESPHome 2026.12.0b4.
+#
+#  Status: Design. The pin assignment is taken from the design of revision V1.0.
+#
+#  Functions:
+#   - One isolated DMX port (ISO3088, XLR3 and XLR5 in parallel). The port either receives or transmits;
+#     the direction is set by the firmware through the DE line (GPIO21). After every start the port receives.
+#     The switch "DMX transmitter" changes it to transmit.
+#   - DMX IN: the value of one selectable channel and the state of the signal are reported to Home Assistant.
+#   - DMX OUT: four dimmable channels as lights (example; start channel in "substitutions").
+#   - Network through Wi-Fi only. The USB-C port carries the supply, the log and the Wi-Fi setup (Improv).
+#   - Status LED STAT and DMX LED CH1. Both can be dimmed.
+#   - The termination (120 ohm) is set with jumper JP1. The firmware cannot read or change it.
+#
+#  DMX component: "dmx" from the open ESPHome pull request #23521 (author KoenBreeman), loaded as external
+#  component and fixed to one commit (see "external_components"). It uses the library esp_dmx.
+#
+#  Pin assignment (ESP32-S3-WROOM-1-N8 module U9; net names as in the schematic):
+#
+#   GPIO | Module pin | Net         | Function
+#   -----+------------+-------------+-----------------------------------------------------------------
+#     0  | 27         | BOOT        | BOOT button SW1, pull-up R22. Strapping pin. Not used.
+#     1  | 39         | DMX_RX      | DMX receive data (U11 pin R), pull-up R46 10 k
+#     2  | 38         | DMX_TX      | DMX transmit data (U11 pin D)
+#    16  | 9          | LED_STAT    | Status LED STAT (LED1, R43 1 kohm to the LED, LED to GND)
+#    19  | 13         | USB_DN      | USB D- (USB-C J1)
+#    20  | 14         | USB_DP      | USB D+ (USB-C J1)
+#    21  | 23         | DMX_DE      | DMX driver enable (U11 pins DE and /RE), pull-down R45 10 k.
+#        |            |             | Low = receive (after every start), high = transmit.
+#    47  | 24         | LED_CH1     | DMX LED CH1 (LED2, R44 1 kohm to the LED, LED to GND)
+#    43  | 37 (TXD0)  | U0TX        | UART0 TX, test pad. Boot messages of the ROM (115200 baud). Not used.
+#    44  | 36 (RXD0)  | U0RX        | UART0 RX, test pad. Not used.
+#
+#  All other GPIOs are not connected.
+#  GPIO47 requires a module with quad flash and without octal PSRAM (ESP32-S3-WROOM-1-N8 as on the board).
+# =====================================================================
+
+substitutions:
+  name: dmx-mini-usb
+  friendly_name: DMX Mini USB
+  # ---- DMX -------------------------------------------------------------
+  # UART of the DMX port (the logger uses the USB port of the ESP32-S3, not a UART)
+  dmx_uart_num: "1"
+  # DMX IN: channel that is reported after the first start (changeable in Home Assistant, "DMX IN channel")
+  dmx_in_ch: "1"
+  # DMX OUT: channels of the four example lights. They have to be adapted to the connected device.
+  dmx_out_ch1: "1"
+  dmx_out_ch2: "2"
+  dmx_out_ch3: "3"
+  dmx_out_ch4: "4"
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: esp32-boards.dmx-mini-usb
+    version: "1.0"
+
+esp32:
+  board: esp32-s3-devkitc-1          # module ESP32-S3-WROOM-1-N8 (8 MB flash, no PSRAM)
+  flash_size: 8MB
+  framework:
+    type: esp-idf
+
+external_components:
+  # DMX: component "dmx" of ESPHome pull request #23521 (branch dmx-core of KoenBreeman/ESPHome_fork),
+  # fixed to one commit. The pull request also changes the component "uart", which "dmx" needs.
+  - source: github://KoenBreeman/ESPHome_fork@c3f867583da1f37d1c1bf1ecd1fdf863885e7350
+    components: [dmx, uart]
+
+# The log goes to the USB-C socket (USB_SERIAL_JTAG) and through the network.
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+    encryption: {}          # uses the same key as the API
+    # The main loop stops during an update and no DMX frames are sent. The transmitter is switched off first,
+    # so that the line is released.
+    on_begin:
+      - switch.turn_off: dmx_transmitter
+
+# ---------------------------------------------------------------------
+#  Network: Wi-Fi only
+# ---------------------------------------------------------------------
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# Wi-Fi setup through the USB-C port (Improv, for example with https://web.esphome.io)
+improv_serial:
+
+# ---------------------------------------------------------------------
+#  DMX port
+# ---------------------------------------------------------------------
+# The hub is declared as receiver; this is the state after every start. The switch "DMX transmitter"
+# changes it to transmit at run time (set_mode). The direction of the transceiver is set by the
+# firmware through GPIO21 (output dmx_de), not by the UART: while the port receives, the driver of U11
+# stays off.
+dmx:
+  id: dmx_bus
+  mode: rx
+  uart_num: ${dmx_uart_num}
+  tx_pin: GPIO2
+  rx_pin: GPIO1
+  # Without a frame for 2 s the DMX IN sensors report -1 (signal lost).
+  timeout: 2s
+
+# ---------------------------------------------------------------------
+#  Outputs
+# ---------------------------------------------------------------------
+output:
+  # DMX driver enable (U11 DE and /RE). R45 (10 k) holds it low during reset = receive.
+  # Only the switch "DMX transmitter" controls it.
+  - platform: gpio
+    id: dmx_de
+    pin: GPIO21
+
+  # Status LED STAT. It shows problems of the device (see "light" below). Its brightness is limited
+  # with the number "Status LED brightness".
+  - platform: ledc
+    id: led_stat_output
+    pin: GPIO16
+    frequency: 1000Hz
+  # DMX LED CH1. On = DMX signal received or transmitter on (script update_dmx_led).
+  - platform: ledc
+    id: led_dmx_output
+    pin: GPIO47
+    frequency: 1000Hz
+
+  # ---- DMX OUT channels (level 0..1 = DMX value 0..255). Sent only while "DMX transmitter" is on. ----
+  - platform: template
+    id: dmx_out_1
+    type: float
+    write_action:
+      - lambda: "id(dmx_bus)->set_slot_level(${dmx_out_ch1}, state);"
+  - platform: template
+    id: dmx_out_2
+    type: float
+    write_action:
+      - lambda: "id(dmx_bus)->set_slot_level(${dmx_out_ch2}, state);"
+  - platform: template
+    id: dmx_out_3
+    type: float
+    write_action:
+      - lambda: "id(dmx_bus)->set_slot_level(${dmx_out_ch3}, state);"
+  - platform: template
+    id: dmx_out_4
+    type: float
+    write_action:
+      - lambda: "id(dmx_bus)->set_slot_level(${dmx_out_ch4}, state);"
+
+# ---------------------------------------------------------------------
+#  DMX direction
+# ---------------------------------------------------------------------
+switch:
+  # Off after every start; it is not restored after a restart.
+  # On: driver of U11 on, the board sends the DMX OUT values as DMX controller (every 25 ms).
+  # Off: the frame that is going out is finished, then the driver is switched off and the port receives.
+  # Only one DMX controller may transmit on a DMX line.
+  - platform: template
+    name: "DMX transmitter"
+    id: dmx_transmitter
+    icon: mdi:export
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - output.turn_on: dmx_de
+      - lambda: |-
+          // The received values are not valid while the port transmits.
+          id(dmx_in_value).publish_state(NAN);
+          id(dmx_in_probe).publish_state(NAN);
+          id(dmx_bus)->set_mode(dmx::DMXMode::DMX_MODE_TX);
+      - script.execute: update_dmx_led
+    turn_off_action:
+      - lambda: |-
+          id(dmx_bus)->set_mode(dmx::DMXMode::DMX_MODE_RX);
+          dmx_wait_sent(${dmx_uart_num}, pdMS_TO_TICKS(30));
+      - output.turn_off: dmx_de
+      - script.execute: update_dmx_led
+
+# ---------------------------------------------------------------------
+#  Settings (in Home Assistant under "Configuration" of the device)
+# ---------------------------------------------------------------------
+number:
+  # DMX IN: channel that is reported as "DMX IN value"
+  - platform: template
+    name: "DMX IN channel"
+    id: dmx_in_channel
+    icon: mdi:numeric
+    entity_category: config
+    min_value: 1
+    max_value: 512
+    step: 1
+    mode: box
+    initial_value: ${dmx_in_ch}
+    restore_value: true
+    optimistic: true
+
+  # ---- Brightness of the LEDs ----
+  # Upper limit of the PWM level of STAT. It applies to the status indication and to manual switching.
+  - platform: template
+    name: "Status LED brightness"
+    id: led_stat_brightness
+    icon: mdi:brightness-6
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 100
+    restore_value: true
+    optimistic: true
+    on_value:
+      - output.set_max_power:
+          id: led_stat_output
+          max_power: !lambda "return x / 100.0f;"
+      # Apply the new limit at once if the LED is on.
+      - lambda: "if (id(led_stat).current_values.is_on()) id(led_stat_output).turn_on();"
+  - platform: template
+    name: "DMX LED brightness"
+    id: led_dmx_brightness
+    icon: mdi:brightness-6
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 100
+    restore_value: true
+    optimistic: true
+    on_value:
+      - output.set_max_power:
+          id: led_dmx_output
+          max_power: !lambda "return x / 100.0f;"
+      - script.execute: update_dmx_led
+
+light:
+  # Status LED STAT: blinks on network or API problems and on warnings, off = everything in order.
+  # While no problem is shown, it can be switched like a normal light.
+  - platform: status_led
+    name: "Status LED"
+    id: led_stat
+    output: led_stat_output
+    restore_mode: ALWAYS_OFF
+  # ---- DMX OUT (example: four dimmer channels, see "substitutions") ----
+  - platform: monochromatic
+    name: "DMX OUT channel ${dmx_out_ch1}"
+    output: dmx_out_1
+    gamma_correct: 0
+    default_transition_length: 0.5s
+    restore_mode: ALWAYS_OFF
+  - platform: monochromatic
+    name: "DMX OUT channel ${dmx_out_ch2}"
+    output: dmx_out_2
+    gamma_correct: 0
+    default_transition_length: 0.5s
+    restore_mode: ALWAYS_OFF
+  - platform: monochromatic
+    name: "DMX OUT channel ${dmx_out_ch3}"
+    output: dmx_out_3
+    gamma_correct: 0
+    default_transition_length: 0.5s
+    restore_mode: ALWAYS_OFF
+  - platform: monochromatic
+    name: "DMX OUT channel ${dmx_out_ch4}"
+    output: dmx_out_4
+    gamma_correct: 0
+    default_transition_length: 0.5s
+    restore_mode: ALWAYS_OFF
+
+# ---------------------------------------------------------------------
+#  Sensors
+# ---------------------------------------------------------------------
+sensor:
+  - platform: uptime
+    name: "Uptime"
+
+  # ---- DMX IN (only while "DMX transmitter" is off) ----
+  # Value 0..255 of the channel set in "DMX IN channel". -1 = no DMX frame for 2 s,
+  # unknown = channel not received yet or port transmits.
+  - platform: dmx
+    dmx_id: dmx_bus
+    channel_id: dmx_in_channel
+    name: "DMX IN value"
+    id: dmx_in_value
+  # Channel 1, only used for the signal detection below.
+  - platform: dmx
+    dmx_id: dmx_bus
+    channel: 1
+    id: dmx_in_probe
+    internal: true
+
+binary_sensor:
+  # On = DMX frames are received (at most 2 s since the last frame).
+  - platform: template
+    name: "DMX IN signal"
+    id: dmx_in_signal
+    icon: mdi:import
+    lambda: |-
+      const float v = id(dmx_in_probe).state;
+      return !std::isnan(v) && v >= 0.0f;
+    on_state:
+      - script.execute: update_dmx_led
+
+script:
+  # DMX LED CH1: on while DMX frames are received or while the transmitter is on.
+  - id: update_dmx_led
+    mode: restart
+    then:
+      - if:
+          condition:
+            or:
+              - switch.is_on: dmx_transmitter
+              - binary_sensor.is_on: dmx_in_signal
+          then:
+            - output.turn_on: led_dmx_output
+          else:
+            - output.turn_off: led_dmx_output

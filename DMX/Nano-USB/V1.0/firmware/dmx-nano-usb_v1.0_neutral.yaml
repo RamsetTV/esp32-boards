@@ -1,0 +1,34 @@
+# =====================================================================
+#  DMX Nano USB V1.0 - configuration for the ready-made firmware image
+#  This file takes over dmx-nano-usb_v1.0.yaml completely and changes only the items below.
+#
+#  First start: the board opens the access point "DMX Nano USB Setup" without a password. Connect to it, the
+#  setup page opens (captive portal), select the Wi-Fi network and enter its password. Alternatively the
+#  Wi-Fi network is set up through the USB-C port (Improv, for example with https://web.esphome.io).
+#  The board stores the data and connects. Home Assistant then finds the board and sets the encryption key
+#  of the API when the board is added. The image accepts OTA updates without a key (see "ota" below), and
+#  the setup page of the access point also accepts a firmware file. Right after the first setup, replace
+#  the image with a configuration that has its own key.
+#
+#  ESPHome also reads secrets.yaml for this file, because the included file refers to it.
+# =====================================================================
+
+packages:
+  board: !include dmx-nano-usb_v1.0.yaml
+
+api:
+  encryption:
+    key: !remove
+
+# The API key is set by Home Assistant at runtime; OTA cannot take it over at build time. The neutral image
+# therefore accepts OTA updates without a key. After the board has been added, replace the image with a
+# configuration that has its own key (USB or OTA).
+ota:
+  - id: !extend ota_esphome
+    encryption: !remove
+
+wifi:
+  ssid: !remove
+  password: !remove
+  ap:
+    password: !remove
