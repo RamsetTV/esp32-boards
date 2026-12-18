@@ -4,12 +4,14 @@
 // Further values of part for preview and checks are listed at the end of the file.
 // Board V1.x (V1.1 .. V1.4): "base" + "lid".  Board V2.0 (never built): "lid_v2" + "led_sleeve".
 // Board V2.1 .. V2.5: "base_v21" + "lid_v21" (IR receiver top left, all four IR LEDs horizontal in one row, no upright LED).
-// Board V2.6 and V2.7: "base_v21" + "lid_v26" (as V2.5, plus shafts in the lid down to the switch SW2 and the jumper JP1).
+// Board V2.6 .. V2.8: "base_v21" + "lid_v26" (as V2.5, plus shafts in the lid down to the switch SW2 and the jumper JP1).
 // Board V3.0-Pro: "base_v3" + "lid_v3" + two plungers "plunger" (RJ45 in the right wall, shafts over SW3 and J4).
 // With revision = "V2.5" (default, see below) these parts match board V2.5: USB-C socket 10 mm long and jack socket PJ-3200 (collar 3.0 mm), both flush with the
 // outer wall face; antenna sockets with a 17 mm threaded section, secured with a nut on the outside.
 // Finger notch above the PUSH tab of DMX OUT, wall window for the horizontal IR LEDs (V1.x),
 // base walls under all cutouts, blanking plug for the J4 cutout.
+// From board V2.1 (parts base_v21 / lid_v21 / lid_v26 / base_v3 / lid_v3) both XLR sockets are screwed to the front
+// wall as Neutrik intends (library module xp_*, see "XLR sockets screwed to the front wall" below); V1.x and V2.0 unchanged.
 // Low heat (~1 W: ESP32, B0505S, AMS1117, relay coil) -> a few slots are sufficient.
 // Antennas are outside (SMA) and the lid is plastic -> WLAN/BLE are not shielded.
 include <gehaeuse_lib.scad>
@@ -148,6 +150,30 @@ supports = concat(
 // Board V2.3 and later: the USB-C rib sits directly behind the wall (the plug stays outside), top of the socket 3.31 mm
 // (boards V2.1 / V2.2 keep the V1.x rib: same socket type at the same position)
 supports_v21 = f_usb_old ? supports : [for (i = [0 : len(supports) - 1]) i == 4 ? ribs("L", 48.26, [0], support_wall, 6.2, 3.31 + support_gap)[0] : supports[i]];
+// ---- XLR sockets screwed to the front wall (boards V2.1 and later; library module xp_*) ----
+// The front wall is the front panel (2.0 mm in front of the flange, gap 0.2 mm), each socket is held by an A-SCREW-1-8
+// (PLASTITE 2.9 x 8) through the panel into its ear:
+//   DMX OUT J10 NC3FAH1, axis x = 19.05, flange 4.885 mm behind the board edge: block from the inner wall face to the panel,
+//       pocket in front of it (nose, plug and PUSH tab sit in it), finger notch above the tab through the lid; one screw into
+//       the top left ear (the bottom right ear lies below the nose 2.6 mm above the board: no panel possible there).
+//   DMX IN J9 NC3MAAH, axis x = 46.23, flange at the board edge: pad 0.4 mm on the inside of the wall, pocket 0.6 mm on the
+//       outside; two screws - top left through the hood, bottom right through the base wall (pad also in the base).
+// The axis height is 12.5 mm (dimension drawings; the V1.x parts keep their 12 mm openings).
+// Supports on top and behind (supports / supports_v21) unchanged.
+xlr_panel = [["fah",  xlr_f[0], cs_xlr_flange, xlr_f[0] - 14.0, xlr_f[0] + 13.3],    // block ends 1.2 mm before the J9 flange
+             ["maah", xlr_m[0], xlr_m[1],      xlr_m[0] - 14.0, xlr_m[0] + 14.0]];
+// The V2.x / V3 lists are built from the V1.x lists; their XLR entries (round openings at 19.3 / 46.05, axis 12, notch) are
+// replaced here - filtered at the point of use so that the entry indices used above (5, 6) stay unchanged.
+function without_xlr_opening(l) = [for (o = l) if (!(o[0] == "B" && len(o) > 4 && o[4] == "round")) o];
+function with_xp_base_walls(l) = concat([for (m = l) if (!(m[0] == "B" && len(m) > 4 && is_list(m[4]) && m[4][0] == "round")) m], xp_base_walls(xlr_panel));
+module base_part_xp(base_wall_list) {
+  difference() {
+    union() { base(tabs, with_xp_base_walls(base_wall_list)); xp_base_add(xlr_panel); }
+    xp_base_cuts(xlr_panel);
+    recess_audio_jack();
+  }
+}
+
 // Recess on the outside around the jack hole: only for boards V2.1 .. V2.3 (PJ-320A, collar 2.0 mm, ending 0.6 mm inside the wall).
 // From V2.4 the PJ-3200 is fitted; its 3.0 mm collar ends flush with the outer wall face -> depth 0 = no recess.
 // [diameter, depth]; set by the revision switch revision.
@@ -155,7 +181,7 @@ recess = [9.5, f_pj320 ? 0.6 : 0.0];
 module recess_audio_jack() {
   if (recess[1] > 0) translate([-c - t - 0.01, audio_jack_v21[0], z_pcb_top + audio_jack_v21[2]]) rotate([0, 90, 0]) cylinder(d = recess[0], h = recess[1] + 0.01, $fn = 96);
 }
-module base_part_v21() { difference() { base(tabs, base_walls_v21); recess_audio_jack(); } }
+module base_part_v21() { base_part_xp(base_walls_v21); }
 
 holes = [
   [20.2, 57.15, 2.6], [31.35, 40.85, 2.0], [31.35, 43.25, 2.0],  // LEDs PWR / S1 / S2
@@ -199,12 +225,12 @@ base_walls_v21   = concat(without_window(f_sma_short ? base_walls_f(audio_jack_v
                       [["T", tsop_v21[0], tsop_v21[1], wall_to]]);
 
 module lid_part_v21() {
-  hood(H, openings_v21, holes,
+  hood(H, without_xlr_opening(openings_v21), holes,
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
        wall_slots = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 30, 88, 4, 22], ["B", 84, 91, 2, 10]],
-       label = [], notches = notches, supports = supports_v21) {
-    union() {}                                  // no additions
-    recess_audio_jack();                             // recess around the jack (only V2.1 .. V2.3, see recess)
+       label = [], notches = [], supports = supports_v21) {
+    xp_hood_add(xlr_panel, H);                    // XLR: block / pad up to the panel
+    union() { recess_audio_jack(); xp_hood_cuts(xlr_panel, H); }   // recess around the jack (only V2.1 .. V2.3, see recess); XLR pockets
   }
 }
 
@@ -228,11 +254,11 @@ module jp1_wall_thin_() { translate([80, 20, z_pcb_top - 1]) cube([92.8 - 80, 25
 wall_slots_v26 = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 40, 88, 4, 22], ["B", 84, 91, 2, 10]];
 
 module lid_part_v26() {
-  hood(H, openings_v21, holes,
+  hood(H, without_xlr_opening(openings_v21), holes,
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
-       wall_slots = wall_slots_v26, label = [], notches = notches, supports = supports_v21) {
-    union() { shaft_wall(shaft_sw2, H); difference() { shaft_wall(shaft_jp1, H); jp1_wall_thin_(); } }
-    union() { recess_audio_jack(); shaft_hole(shaft_sw2, H); shaft_hole(shaft_jp1, H); }
+       wall_slots = wall_slots_v26, label = [], notches = [], supports = supports_v21) {
+    union() { shaft_wall(shaft_sw2, H); difference() { shaft_wall(shaft_jp1, H); jp1_wall_thin_(); } xp_hood_add(xlr_panel, H); }
+    union() { recess_audio_jack(); shaft_hole(shaft_sw2, H); shaft_hole(shaft_jp1, H); xp_hood_cuts(xlr_panel, H); }
   }
 }
 // Envelope bodies V2.6 (checks only): SW2 body + knob, JP1 header + jumper (with grip tab up to 14 mm), J4 header + Dupont plugs
@@ -286,14 +312,14 @@ base_walls_v3   = concat(without_j4(base_walls_v21), [["R", rj45_v3[0] - rj45_v3
                                              ["step", [[rj45_v3[0] - 4.0, rj45_v3[0] + 4.0, -4.0]]]]]);
 wall_slots_v3 = [["T", 3, 25, 10, 24], ["T", 60, 91, 10, 24], ["R", 9, 21, 4, 22], ["R", 59, 88, 4, 22], ["B", 84, 91, 2, 10]];
 module v3_check() { assert(revision == "V2.5" || revision == "V2.6", "V3.0-Pro uses the V2.5 left wall: leave revision at V2.5"); }
-module base_part_v3() { v3_check(); difference() { base(tabs, base_walls_v3); recess_audio_jack(); } }
+module base_part_v3() { v3_check(); base_part_xp(base_walls_v3); }
 module lid_part_v3() {
   v3_check();
-  hood(H, openings_v3, concat(holes, [[boot_v3[0], boot_v3[1], 5.4]]),
+  hood(H, without_xlr_opening(openings_v3), concat(holes, [[boot_v3[0], boot_v3[1], 5.4]]),
        lid_slots = [[14, 29.5, 36, 39], [20, 44, 30, 52]],
-       wall_slots = wall_slots_v3, label = [], notches = notches, supports = supports_v21) {
-    union() { shaft_wall(shaft_sw2, H); shaft_wall(shaft_j4, H); }
-    union() { recess_audio_jack(); shaft_hole(shaft_sw2, H); shaft_hole(shaft_j4, H); }
+       wall_slots = wall_slots_v3, label = [], notches = [], supports = supports_v21) {
+    union() { shaft_wall(shaft_sw2, H); shaft_wall(shaft_j4, H); xp_hood_add(xlr_panel, H); }
+    union() { recess_audio_jack(); shaft_hole(shaft_sw2, H); shaft_hole(shaft_j4, H); xp_hood_cuts(xlr_panel, H); }
   }
 }
 // Envelope bodies V3.0-Pro (checks only, datasheet maximum values)

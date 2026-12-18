@@ -49,6 +49,7 @@ The DMX Mini LAN connects one DMX512 line to the network. The DMX port is galvan
 | Revision | Date | Status | Content |
 |---|---|---|---|
 | [V1.0](V1.0/README.md) | 2026-12-15 | design | manufacturing data for JLCPCB and for other manufacturers, firmware configuration and firmware images, schematic; assembly drawing (coming soon); enclosure (3D-printed, design) |
+| [V1.1](V1.1/README.md) | 2026-12-18 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
 ## Licence
 
@@ -110,6 +111,7 @@ Der DMX Mini LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 | Fassung | Datum | Status | Inhalt |
 |---|---|---|---|
 | [V1.0](V1.0/README.md#deutsch) | 15.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Bestückungsplan (folgt); Gehäuse (3D-Druck, Entwurf) |
+| [V1.1](V1.1/README.md#deutsch) | 18.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 
 ## Lizenz
 

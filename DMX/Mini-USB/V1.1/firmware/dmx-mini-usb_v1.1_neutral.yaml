@@ -1,0 +1,37 @@
+# =====================================================================
+#  DMX Mini USB V1.1 - configuration for the ready-made firmware image
+#  This file takes over dmx-mini-usb_v1.1.yaml completely and changes only the items below.
+#
+#  First start: the image contains no Wi-Fi network. The board opens its own setup network
+#  ("dmx-mini-usb"); the captive portal there is used to enter the Wi-Fi network. Alternatively the
+#  Wi-Fi network can be set up through the USB-C port (Improv, for example with https://web.esphome.io).
+#  Home Assistant finds the board and sets the encryption key of the API when the board is added. The
+#  image accepts OTA updates without a key (see "ota" below). Right after the first setup, replace the
+#  image with a configuration that has its own key.
+#
+#  ESPHome also reads secrets.yaml for this file, because the included file refers to it.
+# =====================================================================
+
+packages:
+  board: !include dmx-mini-usb_v1.1.yaml
+
+api:
+  encryption:
+    key: !remove
+
+# The API key is set by Home Assistant at runtime; OTA cannot take it over at build time. The neutral image
+# therefore accepts OTA updates without a key. After the board has been added, replace the image with a
+# configuration that has its own key (USB or OTA).
+ota:
+  - id: !extend ota_esphome
+    encryption: !remove
+
+# No Wi-Fi network in the image. A network set up through Improv or the captive portal is stored on the
+# board. Without a stored network the board opens the open setup network named above.
+wifi:
+  ssid: !remove
+  password: !remove
+  ap:
+    ssid: "dmx-mini-usb"
+
+captive_portal:

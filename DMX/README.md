@@ -14,8 +14,8 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 
 | Variant | Short description | State |
 |---|---|---|
-| [Nano USB](Nano-USB/) | 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole | Revision V1.0 with the status design. |
-| [Mini USB](Mini-USB/) | 1 DMX channel, XLR3 and XLR5 sockets in parallel, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.0 with the status design. |
+| [Nano USB](Nano-USB/) | 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole | Revision V1.1 with the status design. |
+| [Mini USB](Mini-USB/) | 1 DMX channel, XLR3 and XLR5 sockets in parallel, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.1 with the status design. |
 | Duo USB | 2 DMX channels with separate isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply through USB-C, ESP32-S3 | planned |
 
 ### LAN
@@ -23,25 +23,25 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 | Variant | Short description | State |
 |---|---|---|
 | Nano LAN | as Nano USB, additionally LAN with Power over Ethernet | planned |
-| [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.0 with the status design. |
+| [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.1 with the status design. |
 | Duo LAN | as Duo USB, additionally LAN with Power over Ethernet | planned |
 
 Variants marked "planned" have no folder in this repository yet. Their data can change before a design exists.
 
 | | Nano USB | Mini USB | Mini LAN |
 |---|:---:|:---:|:---:|
-| Preview | <img src="images/DMX-Nano-USB_V1.0_3d.png" width="130" alt="3D view of the DMX Nano USB V1.0"> | <img src="images/DMX-Mini-USB_V1.0_3d.png" width="130" alt="3D view of the DMX Mini USB V1.0"> | <img src="images/DMX-Mini-LAN_V1.0_3d.png" width="130" alt="3D view of the DMX Mini LAN V1.0"> |
-| Revision in this table | V1.0 | V1.0 | V1.0 |
+| Preview | <img src="images/DMX-Nano-USB_V1.1_3d.png" width="130" alt="3D view of the DMX Nano USB V1.1"> | <img src="images/DMX-Mini-USB_V1.1_3d.png" width="130" alt="3D view of the DMX Mini USB V1.1"> | <img src="images/DMX-Mini-LAN_V1.1_3d.png" width="130" alt="3D view of the DMX Mini LAN V1.1"> |
+| Revision in this table | V1.1 | V1.1 | V1.1 |
 | Status | design | design | design |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Firmware | ESPHome | ESPHome | ESPHome |
 | DMX channels | 1 | 1 | 1 |
 | XLR sockets (female) | 1 × XLR3 | 1 × XLR3 and 1 × XLR5 <sub><sup>*1</sup></sub> | 1 × XLR3 and 1 × XLR5 <sub><sup>*1</sup></sub> |
 | Through-hole parts, soldered by hand <sub><sup>*2</sup></sub> | 3 | 4 | 5 |
-| Surface-mounted parts for machine assembly | 58 | 57 | 120 |
+| Surface-mounted parts for machine assembly | 61 | 60 | 129 |
 | Mounting holes | 3 × M3 | 3 × M3 | 4 × M3 |
 | Size in mm | 50 × 50 | 75.6 × 50 | 86.5 × 64 |
-| Enclosure | not yet available | not yet available | not yet available |
+| Enclosure | 3D-printed (design) | 3D-printed (design) | 3D-printed (design) |
 | DMX512, sending or receiving <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ |
 | Galvanic isolation of the DMX port <sub><sup>*4</sup></sub> | ✅ | ✅ | ✅ |
 | Termination 120 ohm <sub><sup>*5</sup></sub> | ✅ | ✅ | ✅ |
@@ -75,15 +75,15 @@ Variants marked "planned" have no folder in this repository yet. Their data can 
 
 ## Notes on the table
 
-- The values in the table are design values of revision V1.0. The current limits of the electronic fuses have not been measured on a board. Details are on the pages of the boards.
+- The values in the table are design values of revision V1.1. The current limits of the electronic fuses have not been measured on a board. Details are on the pages of the boards.
 - The Nano USB is the smallest board of the family. In addition to the basic circuit it has 10 test points, an LED for the DMX channel and a third mounting hole.
 - The DMX side is separated from the logic side by a copper-free band of 3.0 mm on all four copper layers. Only the transceiver ISO3088 and the isolated DC/DC converter B0505S-1WR3 cross this band; at their pins the distances are given by the parts.
 - The firmware needs the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521), which is not merged yet (see the section Firmware below).
-- The preview pictures are 3D views of revision V1.0, rendered from its Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
+- The preview pictures are 3D views of revision V1.1, rendered from its Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
 
 ## Common properties
 
-- DMX512 port with the isolation circuit of the [IR-RF-Controller](../IR-RF-Controller/) from revision V2.6: transceiver ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 for the isolated supply, series resistors of 10 ohm and a protection diode PSM712 at the bus lines.
+- DMX512 port with the isolation circuit of the [IR-RF-Controller](../IR-RF-Controller/) from revision V2.6: transceiver ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 for the isolated supply, series resistors of 4.7 ohm (10 ohm in the revisions V1.0) and a protection diode PSM712 at the bus lines. From revision V1.1, the supply of the isolated DC/DC converter has a filter.
 - All XLR sockets are female.
 - Each DMX port can receive or send. The firmware selects the direction. After every start the port receives, and the driver is off.
 - The 120 ohm termination is set with a jumper and is not changed by the firmware.
@@ -97,10 +97,13 @@ Variants marked "planned" have no folder in this repository yet. Their data can 
 | Board | Revision | Date | Status | Page |
 |---|---|---|---|---|
 | Nano USB | V1.0 | 2026-12-16 | design | [Nano USB V1.0](Nano-USB/V1.0/README.md) |
+| Nano USB | V1.1 | 2026-12-18 | design | [Nano USB V1.1](Nano-USB/V1.1/README.md) |
 | Mini USB | V1.0 | 2026-12-16 | design | [Mini USB V1.0](Mini-USB/V1.0/README.md) |
+| Mini USB | V1.1 | 2026-12-18 | design | [Mini USB V1.1](Mini-USB/V1.1/README.md) |
 | Mini LAN | V1.0 | 2026-12-15 | design | [Mini LAN V1.0](Mini-LAN/V1.0/README.md) |
+| Mini LAN | V1.1 | 2026-12-18 | design | [Mini LAN V1.1](Mini-LAN/V1.1/README.md) |
 
-Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers and the firmware with ready-made firmware images. Assembly drawing: (coming soon). Enclosure: not yet available.
+Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers and the firmware with ready-made firmware images. Assembly drawing: in the folder `manufacturing` from V1.1; for V1.0 (coming soon). Enclosure: 3D-printed design in the folder `enclosure`.
 
 ## Firmware
 
@@ -133,8 +136,8 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Nano USB](Nano-USB/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, eine LED für den DMX-Kanal und ein drittes Befestigungsloch | Fassung V1.0 mit dem Status Entwurf. |
-| [Mini USB](Mini-USB/README.md#deutsch) | 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.0 mit dem Status Entwurf. |
+| [Nano USB](Nano-USB/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, eine LED für den DMX-Kanal und ein drittes Befestigungsloch | Fassung V1.1 mit dem Status Entwurf. |
+| [Mini USB](Mini-USB/README.md#deutsch) | 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.1 mit dem Status Entwurf. |
 | Duo USB | 2 DMX-Kanäle mit getrennter Isolierung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung über USB-C, ESP32-S3 | geplant |
 
 ### LAN
@@ -142,25 +145,25 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
 | Nano LAN | wie Nano USB, zusätzlich LAN mit Power over Ethernet | geplant |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.0 mit dem Status Entwurf. |
+| [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.1 mit dem Status Entwurf. |
 | Duo LAN | wie Duo USB, zusätzlich LAN mit Power over Ethernet | geplant |
 
 Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ordner. Ihre Daten können sich ändern, bevor ein Entwurf vorliegt.
 
 | | Nano USB | Mini USB | Mini LAN |
 |---|:---:|:---:|:---:|
-| Vorschau | <img src="images/DMX-Nano-USB_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Nano USB V1.0"> | <img src="images/DMX-Mini-USB_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Mini USB V1.0"> | <img src="images/DMX-Mini-LAN_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Mini LAN V1.0"> |
-| Fassung in dieser Tabelle | V1.0 | V1.0 | V1.0 |
+| Vorschau | <img src="images/DMX-Nano-USB_V1.1_3d.png" width="130" alt="3D-Ansicht des DMX Nano USB V1.1"> | <img src="images/DMX-Mini-USB_V1.1_3d.png" width="130" alt="3D-Ansicht des DMX Mini USB V1.1"> | <img src="images/DMX-Mini-LAN_V1.1_3d.png" width="130" alt="3D-Ansicht des DMX Mini LAN V1.1"> |
+| Fassung in dieser Tabelle | V1.1 | V1.1 | V1.1 |
 | Status | Entwurf | Entwurf | Entwurf |
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Firmware | ESPHome | ESPHome | ESPHome |
 | DMX-Kanäle | 1 | 1 | 1 |
 | XLR-Buchsen (weiblich) | 1 × XLR3 | 1 × XLR3 und 1 × XLR5 <sub><sup>*1</sup></sub> | 1 × XLR3 und 1 × XLR5 <sub><sup>*1</sup></sub> |
 | Bedrahtete Bauteile, von Hand gelötet <sub><sup>*2</sup></sub> | 3 | 4 | 5 |
-| Oberflächenmontierte Bauteile für die maschinelle Bestückung | 58 | 57 | 120 |
+| Oberflächenmontierte Bauteile für die maschinelle Bestückung | 61 | 60 | 129 |
 | Befestigungslöcher | 3 × M3 | 3 × M3 | 4 × M3 |
 | Größe in mm | 50 × 50 | 75,6 × 50 | 86,5 × 64 |
-| Gehäuse | noch nicht verfügbar | noch nicht verfügbar | noch nicht verfügbar |
+| Gehäuse | 3D-Druck (Entwurf) | 3D-Druck (Entwurf) | 3D-Druck (Entwurf) |
 | DMX512, Senden oder Empfangen <sub><sup>*3</sup></sub> | ✅ | ✅ | ✅ |
 | Galvanische Trennung des DMX-Anschlusses <sub><sup>*4</sup></sub> | ✅ | ✅ | ✅ |
 | Abschluss 120 Ohm <sub><sup>*5</sup></sub> | ✅ | ✅ | ✅ |
@@ -194,15 +197,15 @@ Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ord
 
 ## Hinweise zur Tabelle
 
-- Die Werte in der Tabelle sind Auslegungswerte der Fassung V1.0. Die Strombegrenzung der elektronischen Sicherungen ist nicht an einer Platine gemessen. Einzelheiten stehen auf den Seiten der Platinen.
+- Die Werte in der Tabelle sind Auslegungswerte der Fassung V1.1. Die Strombegrenzung der elektronischen Sicherungen ist nicht an einer Platine gemessen. Einzelheiten stehen auf den Seiten der Platinen.
 - Der Nano USB ist die kleinste Platine der Familie. Zusätzlich zur Grundschaltung hat er 10 Testpunkte, eine LED für den DMX-Kanal und ein drittes Befestigungsloch.
 - Die DMX-Seite ist von der Logikseite durch ein kupferfreies Band von 3,0 mm auf allen vier Kupferlagen getrennt. Nur der Baustein ISO3088 und der getrennte DC/DC-Wandler B0505S-1WR3 überbrücken dieses Band; an ihren Anschlüssen sind die Abstände durch die Bauteile vorgegeben.
 - Die Firmware braucht die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521), der noch nicht übernommen ist (siehe den Abschnitt Firmware weiter unten).
-- Die Vorschaubilder sind 3D-Ansichten der Fassung V1.0, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
+- Die Vorschaubilder sind 3D-Ansichten der Fassung V1.1, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
 
 ## Gemeinsame Eigenschaften
 
-- DMX512-Anschluss mit der Trennschaltung des [IR-RF-Controllers](../IR-RF-Controller/README.md#deutsch) ab der Fassung V2.6: Baustein ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 für die getrennte Versorgung, Reihenwiderstände von 10 Ohm und eine Schutzdiode PSM712 an den Busleitungen.
+- DMX512-Anschluss mit der Trennschaltung des [IR-RF-Controllers](../IR-RF-Controller/README.md#deutsch) ab der Fassung V2.6: Baustein ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 für die getrennte Versorgung, Reihenwiderstände von 4,7 Ohm (10 Ohm in den Fassungen V1.0) und eine Schutzdiode PSM712 an den Busleitungen. Ab der Fassung V1.1 hat die Versorgung des getrennten DC/DC-Wandlers ein Filter.
 - Alle XLR-Buchsen sind weiblich.
 - Jeder DMX-Anschluss kann empfangen oder senden. Die Firmware wählt die Richtung. Nach jedem Start empfängt der Anschluss, und der Treiber ist aus.
 - Der Abschluss mit 120 Ohm wird mit einer Steckbrücke gesetzt und von der Firmware nicht verändert.
@@ -216,10 +219,13 @@ Varianten mit dem Stand „geplant“ haben in diesem Repository noch keinen Ord
 | Platine | Fassung | Datum | Status | Seite |
 |---|---|---|---|---|
 | Nano USB | V1.0 | 16.12.2026 | Entwurf | [Nano USB V1.0](Nano-USB/V1.0/README.md#deutsch) |
+| Nano USB | V1.1 | 18.12.2026 | Entwurf | [Nano USB V1.1](Nano-USB/V1.1/README.md#deutsch) |
 | Mini USB | V1.0 | 16.12.2026 | Entwurf | [Mini USB V1.0](Mini-USB/V1.0/README.md#deutsch) |
+| Mini USB | V1.1 | 18.12.2026 | Entwurf | [Mini USB V1.1](Mini-USB/V1.1/README.md#deutsch) |
 | Mini LAN | V1.0 | 15.12.2026 | Entwurf | [Mini LAN V1.0](Mini-LAN/V1.0/README.md#deutsch) |
+| Mini LAN | V1.1 | 18.12.2026 | Entwurf | [Mini LAN V1.1](Mini-LAN/V1.1/README.md#deutsch) |
 
-Jeder Ordner einer Fassung enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Hersteller und die Firmware mit fertigen Firmware-Abbildern. Bestückungsplan: (folgt). Gehäuse: noch nicht verfügbar.
+Jeder Ordner einer Fassung enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Hersteller und die Firmware mit fertigen Firmware-Abbildern. Bestückungsplan: ab V1.1 im Ordner `manufacturing`; für V1.0 (folgt). Gehäuse: 3D-Druck-Entwurf im Ordner `enclosure`.
 
 ## Firmware
 

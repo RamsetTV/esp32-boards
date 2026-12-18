@@ -2,16 +2,18 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [IR-RF-Controller Dev V2.8](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [IR-RF-Controller Dev V2.8](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. Three further screws Neutrik A-SCREW-1-8 fasten the two XLR connectors to the front wall. The base has four tabs for mounting on a wall.
 
 **Prototype, work in progress.** All files in this folder have the status design, like the board revision they belong to. They are not verified by a print in their current state.
+
+**Change of 2026-12-18:** the XLR connectors are now screwed to the front wall, which is their front panel. The openings of the XLR connectors were moved to the axes of the dimension drawings (0.25 mm and 0.18 mm sideways, 0.5 mm upwards).
 
 ## Parts
 
 | File | Quantity | Purpose |
 |---|---|---|
-| `irrf_base_v25.stl` | 1 | Base. The board lies on its four spacers. |
-| `irrf_lid.stl` | 1 | Lid with the screw posts, the support ribs and the openings. |
+| `irrf_base_v25.stl` | 1 | Base. The board lies on its four spacers. Its front wall carries the lower part of the panel of DMX IN. |
+| `irrf_lid.stl` | 1 | Lid with the screw posts, the XLR front panels, the support ribs and the openings. |
 | `irrf_plunger.stl` | 1 | Button extension. A pin through a hole in the lid that presses the push button of the board. |
 | `irrf_plug.stl` | 1 (optional) | Plug. Closes the opening for pin header J4 in the wall when J4 is not used. |
 
@@ -41,8 +43,9 @@ No file in this folder is verified by a print.
 ## Properties of the lid
 
 - **Support ribs:** ribs reach from the lid down to the two XLR connectors, the USB-C port and the 3.5 mm socket. Behind each XLR connector there is also a stop plate with a thickness of 4.2 mm. The supports take up the forces that occur when a plug is inserted. The screw terminal of the relay and the antenna connectors have no supports.
-- **XLR connectors:** their dimensions were taken from the dimension drawings of the manufacturer, with an accuracy of about ±0.2 mm. The check on a board V1.1 confirmed them. That check was made on V1.1 and not on a board of this revision. According to the manufacturing data, the position and the footprint of the XLR connectors on this revision are the same as on V1.1.
-- **Release lever of DMX OUT:** the wall and the top of the lid are open above the lever over a width of 18 mm.
+- **XLR connectors:** their dimensions were taken from the dimension drawings of the manufacturer, with an accuracy of about ±0.2 mm. The stop plates and the ribs were confirmed on a board V1.1. That check was made on V1.1 and not on a board of this revision. According to the manufacturing data, the position and the footprint of the XLR connectors on this revision are the same as on V1.1. The front panels were also checked against the 3D models of the manufacturer (connectors, inserted plugs, pressed release lever, screws, screwdriver, finger on the lever): no body touches the enclosure.
+- **XLR front panels:** the front wall is the front panel of both XLR connectors, as in the rear mounting of the manufacturer (Neutrik): in front of the flange the wall is 2.0 mm thick, with a gap of 0.2 mm to the flange. The slot in the panel around the front of each connector has a diameter of 22.6 mm (Neutrik panel cutout: at least 22 mm); it is open downwards, because the lid is put on from above. The axis of the connectors is 12.5 mm above the board. DMX OUT (J10, NC3FAH1): the flange lies 4.885 mm behind the edge of the board. A block from the lid fills the space between the wall and the panel, and in front of the panel the wall has a pocket of 24 mm for the plug, 5.5 mm deep. One screw goes into the upper left ear. The lower right ear lies 2.6 mm above the board below the front of the connector; a panel there would have to pass through the front of the connector when the lid is put on from above, so this ear stays free. DMX IN (J9, NC3MAAH): the flange lies at the edge of the board. The wall has a pad of 0.4 mm on the inside and a pocket of 0.6 mm on the outside. Two screws: the upper left one through the lid, the lower right one through the wall of the base, which carries the lower part of the pad. Screws: Neutrik A-SCREW-1-8 (PLASTITE 2.9 × 8 mm, the mounting screw that Neutrik names for these connectors) from the front through holes of 3.2 mm into the ears, where they cut their thread; a common alternative is a tapping screw DIN 7981 ST2.9 × 9.5 with pan head. The screws are only tightened until the head rests on the panel. Tightened further, they would pull the flange across the gap of 0.2 mm against the panel and load the solder joints of the connector.
+- **Release lever of DMX OUT:** the lever lies free at the front, in the pocket in front of the panel, 1.1 mm behind the outer face of the wall. It does not protrude from the enclosure. Above the lever the pocket and the top of the lid are open from 6.2 mm left to 9 mm right of the axis of the connector, so that a finger reaches the lever from the front and from above. A gap of 11 mm in the panel leaves room for the arm of the lever.
 
 ## Printing
 
@@ -62,7 +65,10 @@ No file in this folder is verified by a print.
 3. If the plug is used, it is inserted from the inside into the opening of the lid. Its collar rests against the inner side of the wall.
 4. The lid is placed over the board from above.
 5. Four socket head cap screws M3 × 16 (ISO 4762) are screwed from below through the base and the board into the screw posts of the lid. The screw posts are the columns in the lid above the four mounting holes of the board. They have a core hole of 2.7 mm, and the screws cut their own thread. The screw heads lie in the recesses of the base.
-6. The assembled enclosure is fastened to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They have countersinks for countersunk screws with a diameter of 4 mm.
+6. The XLR connectors are screwed to the front wall from the front: one screw A-SCREW-1-8 (or DIN 7981 ST2.9 × 9.5) into the upper left ear of DMX OUT (J10), two screws into the upper left and the lower right ear of DMX IN (J9). The screws are only tightened until the head rests on the panel.
+7. The assembled enclosure is fastened to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They have countersinks for countersunk screws with a diameter of 4 mm.
+
+To open the enclosure, the three XLR screws are removed first, then the screws M3 × 16 from below.
 
 ## Operation with the lid mounted
 
@@ -75,7 +81,7 @@ No file in this folder is verified by a print.
 
 ## OpenSCAD source files
 
-`irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.6. The source file also contains the parts for the other board revisions of the IR-RF-Controller. They are not needed for this revision.
+`irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. The source file also contains the parts for the other board revisions of the IR-RF-Controller. They are not needed for this revision.
 
 The variable `part` at the top of the file selects the part. The variable `revision` keeps its default value `"V2.5"` for this revision, because the left wall of the base is the same as for the board V2.5.
 
@@ -108,7 +114,8 @@ The source file contains one further part. This folder contains no print file fo
 - No file in this folder is verified by a print.
 - The dimensions of the parts are taken from the board data and the datasheets. They were not measured on a board. The axis of the antenna connectors was measured on a board V1.1.
 - One wall tab of the base is located directly below the antenna connectors.
-- The screws cut their own thread in the screw posts of the lid.
+- The screws M3 × 16 cut their own thread in the screw posts of the lid, the XLR screws in the ears of the connectors.
+- The XLR front panels with the screws are not verified by a print. Neutrik gives no panel thickness for these connectors; the 2.0 mm are derived from the travel of the release lever and the length of the screw.
 
 ## Licence
 
@@ -127,16 +134,18 @@ The page [`enclosure/`](../../../enclosure/README.md) of the board family lists 
 
 # Gehäuse für den IR-RF-Controller Dev V2.8
 
-Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [IR-RF-Controller Dev V2.8](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [IR-RF-Controller Dev V2.8](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Drei weitere Schrauben Neutrik A-SCREW-1-8 halten die beiden XLR-Anschlüsse an der Frontwand. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind in ihrem jetzigen Stand nicht durch einen Druck geprüft.
+
+**Änderung vom 2026-12-18:** Die XLR-Anschlüsse sind jetzt an die Frontwand geschraubt, die ihre Frontplatte ist. Die Öffnungen der XLR-Anschlüsse wurden auf die Achsen der Maßzeichnungen verschoben (0,25 mm und 0,18 mm seitlich, 0,5 mm nach oben).
 
 ## Teile
 
 | Datei | Anzahl | Verwendung |
 |---|---|---|
-| `irrf_base_v25.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. |
-| `irrf_lid.stl` | 1 | Deckel mit den Schraubdomen, den Stützrippen und den Öffnungen. |
+| `irrf_base_v25.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. Seine Frontwand trägt den unteren Teil der Frontplatte von DMX IN. |
+| `irrf_lid.stl` | 1 | Deckel mit den Schraubdomen, den XLR-Frontplatten, den Stützrippen und den Öffnungen. |
 | `irrf_plunger.stl` | 1 | Tasterverlängerung. Ein Stift durch ein Loch im Deckel, der den Taster der Platine drückt. |
 | `irrf_plug.stl` | 1 (wahlweise) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J4 in der Wand, wenn J4 nicht benutzt wird. |
 
@@ -166,8 +175,9 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 ## Eigenschaften des Deckels
 
 - **Stützrippen:** Rippen reichen vom Deckel bis auf die beiden XLR-Anschlüsse, die USB-C-Buchse und die 3,5-mm-Buchse. Hinter jedem XLR-Anschluss befindet sich zusätzlich eine 4,2 mm dicke Anschlagplatte. Die Stützen nehmen die Kräfte auf, die beim Einstecken eines Steckers entstehen. Die Schraubklemme des Relais und die Antennenanschlüsse haben keine Stützen.
-- **XLR-Anschlüsse:** Ihre Maße stammen aus den Maßzeichnungen des Herstellers, mit einer Genauigkeit von etwa ±0,2 mm. Die Prüfung an einer Platine V1.1 hat sie bestätigt. Diese Prüfung wurde an der V1.1 und nicht an einer Platine dieser Fassung gemacht. Laut Fertigungsdaten sind Lage und Bauform der XLR-Anschlüsse bei dieser Fassung dieselben wie bei der V1.1.
-- **Entriegelungshebel von DMX OUT:** Die Wand und die Deckelfläche sind über dem Hebel auf einer Breite von 18 mm offen.
+- **XLR-Anschlüsse:** Ihre Maße stammen aus den Maßzeichnungen des Herstellers, mit einer Genauigkeit von etwa ±0,2 mm. Anschlagplatten und Rippen wurden an einer Platine V1.1 bestätigt. Diese Prüfung wurde an der V1.1 und nicht an einer Platine dieser Fassung gemacht. Laut Fertigungsdaten sind Lage und Bauform der XLR-Anschlüsse bei dieser Fassung dieselben wie bei der V1.1. Die Frontplatten wurden zusätzlich gegen die 3D-Modelle des Herstellers geprüft (Anschlüsse, gesteckte Stecker, gedrückter Entriegelungshebel, Schrauben, Schraubendreher, Finger auf dem Hebel): kein Körper berührt das Gehäuse.
+- **XLR-Frontplatten:** Die Frontwand ist die Frontplatte beider XLR-Anschlüsse, wie beim Einbau von hinten nach Hersteller (Neutrik): vor dem Flansch ist die Wand 2,0 mm dick, mit 0,2 mm Spalt zum Flansch. Der Schlitz in der Frontplatte um die Front jedes Anschlusses hat 22,6 mm Durchmesser (Neutrik-Frontplattenausschnitt: mindestens 22 mm); er ist nach unten offen, weil der Deckel von oben aufgesetzt wird. Die Achse der Anschlüsse liegt 12,5 mm über der Platine. DMX OUT (J10, NC3FAH1): Der Flansch liegt 4,885 mm hinter der Platinenkante. Ein Block vom Deckel füllt den Raum zwischen Wand und Frontplatte, vor der Frontplatte hat die Wand eine Tasche von 24 mm für den Stecker, 5,5 mm tief. Eine Schraube geht in das linke obere Ohr. Das rechte untere Ohr liegt 2,6 mm über der Platine unter der Front des Anschlusses; eine Frontplatte dort müsste beim Aufsetzen des Deckels von oben durch die Front des Anschlusses, dieses Ohr bleibt deshalb frei. DMX IN (J9, NC3MAAH): Der Flansch liegt an der Platinenkante. Die Wand hat innen ein Polster von 0,4 mm und außen eine Tasche von 0,6 mm. Zwei Schrauben: die linke obere durch den Deckel, die rechte untere durch die Wand des Bodens, die den unteren Teil des Polsters trägt. Schrauben: Neutrik A-SCREW-1-8 (PLASTITE 2,9 × 8 mm, die Befestigungsschraube, die Neutrik für diese Anschlüsse nennt) von vorn durch Löcher von 3,2 mm in die Ohren, wo sie ihr Gewinde schneiden; eine übliche Alternative ist eine Blechschraube DIN 7981 ST2,9 × 9,5 mit Linsenkopf. Die Schrauben werden nur angelegt, bis der Kopf auf der Frontplatte aufliegt, nicht festgezogen. Weiter angezogen, zögen sie den Flansch über den Spalt von 0,2 mm an die Frontplatte und belasteten die Lötstellen des Anschlusses.
+- **Entriegelungshebel von DMX OUT:** Der Hebel liegt vorn frei in der Tasche vor der Frontplatte, 1,1 mm hinter der Außenfläche der Wand. Er steht nicht über das Gehäuse hinaus. Über dem Hebel sind Tasche und Deckel von 6,2 mm links bis 9 mm rechts der Achse des Anschlusses offen, damit ein Finger den Hebel von vorn und von oben erreicht. Ein Spalt von 11 mm in der Frontplatte lässt dem Arm des Hebels Platz.
 
 ## Drucken
 
@@ -187,7 +197,10 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 3. Wenn der Blindstopfen verwendet wird, wird er von innen in die Öffnung des Deckels gesteckt. Sein Kragen liegt innen an der Wand an.
 4. Der Deckel wird von oben über die Platine gesetzt.
 5. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) werden von unten durch den Boden und die Platine in die Schraubdome des Deckels gedreht. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
-6. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
+6. Die XLR-Anschlüsse werden von vorn an die Frontwand geschraubt: eine Schraube A-SCREW-1-8 (oder DIN 7981 ST2,9 × 9,5) in das linke obere Ohr von DMX OUT (J10), zwei Schrauben in das linke obere und das rechte untere Ohr von DMX IN (J9). Die Schrauben werden nur angelegt, bis der Kopf auf der Frontplatte aufliegt, nicht festgezogen.
+7. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
+
+Zum Öffnen werden zuerst die drei XLR-Schrauben gelöst, dann die Schrauben M3 × 16 von unten.
 
 ## Bedienung bei montiertem Deckel
 
@@ -200,7 +213,7 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
 ## OpenSCAD-Quelldateien
 
-`irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.6. Die Quelldatei enthält auch die Teile für die anderen Fassungen des IR-RF-Controllers. Sie werden für diese Fassung nicht gebraucht.
+`irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Die Quelldatei enthält auch die Teile für die anderen Fassungen des IR-RF-Controllers. Sie werden für diese Fassung nicht gebraucht.
 
 Die Variable `part` am Anfang der Datei wählt das Teil. Die Variable `revision` behält für diese Fassung ihren Vorgabewert `"V2.5"`, weil die linke Wand des Bodens dieselbe ist wie für die Platine V2.5.
 
@@ -233,7 +246,8 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 - Die Maße der Teile stammen aus den Platinendaten und den Datenblättern. Sie wurden nicht an einer Platine gemessen. Die Achse der Antennenanschlüsse wurde an einer Platine V1.1 gemessen.
 - Eine Wandlasche des Bodens befindet sich direkt unter den Antennenanschlüssen.
-- Die Schrauben schneiden ihr Gewinde selbst in die Schraubdome des Deckels.
+- Die Schrauben M3 × 16 schneiden ihr Gewinde selbst in die Schraubdome des Deckels, die XLR-Schrauben in die Ohren der Anschlüsse.
+- Die XLR-Frontplatten mit den Schrauben sind nicht durch einen Druck geprüft. Neutrik nennt für diese Anschlüsse keine Frontplattenstärke; die 2,0 mm sind aus dem Weg des Entriegelungshebels und der Länge der Schraube abgeleitet.
 
 ## Lizenz
 

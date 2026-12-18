@@ -1,4 +1,5 @@
-// Enclosure for the DMX boards DMX Nano USB, DMX Mini USB and DMX Mini LAN, board revision V1.0 (switch: board)
+// Enclosure for the DMX boards DMX Nano USB, DMX Mini USB and DMX Mini LAN (board revisions V1.0 and V1.1) and DMX Nano LAN
+// (board revision V1.0) (switch: board; the records of V1.0 and V1.1 are the same except the Mini LAN shaft -> "mini_lan_v11")
 // part = "base" (base) | "lid" (hood) | "plunger" (button plunger) | "light_pipe" (optional) | "all" (everything, preview)
 // Usage: openscad -o dmx_mini_lan_lid.stl -D "part=\"lid\"" -D "board=\"mini_lan\"" dmx_gehaeuse.scad
 // Further values of part for preview and checks are listed at the end of the file.
@@ -10,19 +11,19 @@
 // Construction (shared library gehaeuse_lib.scad, same scheme as the enclosure of the IR-RF-Controller):
 //  - base with standoffs, hood with screw bosses; M3 x 16 socket head cap screws from below, heads recessed in the base
 //  - base walls under all wall openings (cover the board underside and the solder joints)
-//  - XLR sockets: screwed to the front wall and supported by the hood on all sides (see "XLR sockets" below), the hood is fitted
-//    from above
+//  - XLR sockets: the front wall is the front panel, each socket is screwed to it as Neutrik intends (library module xp_*, see
+//    "XLR sockets" below) and supported by the hood on top and behind; the hood is fitted from above
 //  - every connector (XLR, RJ45, USB-C) is supported from the lid on its top and behind its rear face; the supports come from the
 //    library by connector type (cs_xlr_fah, cs_rj45_hy931147c, cs_usbc_hx_l10), a further board gets them automatically
 //  - button plunger, light wells above the status LEDs, shaft above the termination jumper
 //
-// A further board (e.g. a Nano LAN) is added as one more record in the section "Board records" and one entry in the list
-// "boards" below it; no other change is needed.
+// A further board is added as one more record in the section "Board records" and one entry in the list "boards" below it;
+// no other change is needed.
 // The library exists with German and with English identifiers. This file uses only names that both variants share and
 // calls the library modules with positional arguments, so it builds with either variant.
 
 part  = "all";
-board = "nano_usb";     // "nano_usb" | "mini_usb" | "mini_lan"
+board = "nano_usb";     // "nano_usb" | "mini_usb" | "mini_lan" | "mini_lan_v11" | "nano_lan"
 
 // ---------------- Board records ----------------
 // One record per board: list of [key, value]. Keys a board does not need are left out.
@@ -38,6 +39,8 @@ board = "nano_usb";     // "nano_usb" | "mini_usb" | "mini_lan"
 //               the left enclosure wall is that side of the shaft)
 //   button      BOOT button [x, y]
 //   leds        status LEDs [[x, y], ...]
+//   led_bore    (optional) bore of the light wells, default led_bore_d (for LEDs closer than 6 mm to each other)
+//   light_pipe  (optional) light pipe [stem diameter, foot diameter], default [2.8, 4.4]
 //   lid_slots   ventilation slots in the lid [x0, y0, x1, y1] (slots run in y direction, 2 mm wide, 4 mm pitch)
 //   wall_slots  ventilation slots in the walls [side, from, to, z0, z1] (heights above the board)
 //   parts       envelope boxes of tall parts [x0, x1, y0, y1, z0, z1] (z above the board top side) - checks and preview only
@@ -113,7 +116,45 @@ mini_lan = [
               [64.15, 69.45, 22.62, 26.18, 0, 2.4]]],   // D2
 ];
 
-boards = [["nano_usb", nano_usb], ["mini_usb", mini_usb], ["mini_lan", mini_lan]];   // a further board: one more entry here
+// DMX Mini LAN V1.1: as V1.0, only the shaft above JP1 ends higher over C48 (1.6 mm below the shaft corner)
+mini_lan_v11 = [for (e = mini_lan) e[0] == "shaft" ? ["shaft", [13.96, 29.73, 23.04, 36.27, 1.6, 1.5, [[21.7, 35.85, 25.5, 38.2, 1.9]]]] : e];
+
+// DMX Nano LAN V1.0: XLR3 (J2) and RJ45 (J4) on the bottom edge, USB-C (J1) on the top edge.
+// Positions from the placement plan of the board (manufacturing data not yet exported -> check against the placement list).
+// ESP32-C3 module in the top right corner, antenna x 62.2 .. 67.63 / y 46.0 .. 59.2: no metal screw (mounting hole, wall tab)
+// closer than 15 mm to it, no lid slot, rib or post above or below it; the right wall stands about 1.2 mm in front of the module,
+// as on the other DMX enclosures (the top wall 4.4 mm).
+// The two LEDs are only 2.9 mm apart: bores d 1.9 (web 1.0 mm between the two wells) and a thinner light pipe.
+nano_lan = [
+  ["size",   [68.2, 63.0]],
+  ["holes",  [[3.3, 59.7], [27.4, 59.7], [64.5, 16.5]]],
+  ["posts",  [[3.0, 3.0, 5], [22.5, 3.0, 5], [44.0, 3.0, 5], [65.5, 3.0, 5], [50.0, 61.0, 5]]],
+  ["tabs",   [["L", 10], ["L", 53], ["R", 8], ["T", 40]]],   // no tab on the right next to the antenna
+  ["xlr",    [[12.6, -0.8, 21.6]]],                       // no leg on the right of J2: the RJ45 socket follows directly
+  ["usb",    ["T", 12.0]],
+  ["rj45",   [33.7, 24.2, 42.0]],
+  // JP1 at 3.4 / 33.0 (pins 3.4 / 31.73 and 3.4 / 34.27); recess above the transceiver U11 (2.65 mm high, same place as on the
+  // Nano USB: leads from y 34.95)
+  ["shaft",  [-0.6, 28.46, 6.67, 37.54, 1.6, 1.5, [[6.4, 34.6, 8.5, 39.4, 3.1]]]],
+  ["button", [40.4, 50.4]],
+  ["leds",   [[3.2, 43.4], [3.2, 46.3]]],
+  ["led_bore",   1.9],
+  ["light_pipe", [1.6, 2.6]],
+  ["lid_slots",  [[31, 35, 41, 45], [47, 7, 60, 26], [51, 47, 61, 58]]],   // above W5500, PoE module, ESP32-C3 (not above the antenna)
+  ["wall_slots", [["R", 8, 28, 4, 16], ["T", 44, 60, 4, 16], ["L", 7, 24, 4, 16], ["B", 46, 66, 4, 16]]],
+  ["parts",  [[2.15, 4.65, 30.46, 35.54, 0, 11.0],      // JP1 with jumper
+              [19.32, 26.75, 34.13, 46.32, 0, 10.16],   // U12 DC/DC converter (SIP-4)
+              [6.85, 17.15, 34.95, 45.25, 0, 2.65],     // U11 transceiver (with leads)
+              [51.03, 67.63, 46.0, 59.2, 0, 2.4],       // U9 ESP32-C3-MINI-1
+              [46.59, 60.49, 5.45, 26.65, 0, 13.4],     // U7 PoE module
+              [24.38, 30.98, 49.24, 55.84, 0, 7.7],     // C13
+              [52.7, 59.3, 35.3, 41.9, 0, 7.7],         // C8
+              [31.6, 35.6, 56.6, 60.6, 0, 3.0],         // L1
+              [39.35, 43.95, 22.59, 26.21, 0, 2.4],     // D2
+              [17.5, 20.1, 55.76, 60.06, 0, 2.4]]],     // D1
+];
+
+boards = [["nano_usb", nano_usb], ["mini_usb", mini_usb], ["mini_lan", mini_lan], ["mini_lan_v11", mini_lan_v11], ["nano_lan", nano_lan]];   // a further board: one more entry here
 sel  = [for (b = boards) if (b[0] == board) b[1]];
 assert(len(sel) == 1, str("board: one of ", [for (b = boards) b[0]]));
 data = sel[0];
@@ -140,56 +181,27 @@ button = field("button");
 leds   = field("leds");
 parts  = field("parts");
 
-H = 29;            // inner height above the board: XLR flange 25.3 mm, release tab 29.2 mm (it lies in the wall notch)
+H = 29;            // inner height above the board: XLR flange 25.3 mm, release tab 29.13 mm (it lies in the finger notch)
 wall_to = -0.3;    // base walls: top edge relative to the board top side
 
 // ---------------- XLR sockets (Neutrik NC3FAH1 and NC5FAH, same housing) ----------------
-// Dimensions from the Neutrik dimension drawings (vector drawings, approx. +-0.2 mm):
-//   axis 12.5 mm above the board; flange front face 4.885 mm BEHIND the board edge (pin 1 lies 12.7 mm behind the flange
-//   front face); flange 25.3 x 25.3 mm, 3.9 mm thick; nose d 21.9 mm, 2.7 mm in front of the flange; rear face 19.5 mm
-//   behind the flange front face; curved roof, apex 24.9 mm above the board; release tab ("PUSH") 5.8 .. 6.9 mm in front
-//   of the flange, 10 mm wide, top edge 29.2 mm above the board, its lever passes through the top of the flange.
-// The flange lies 4.885 mm behind the board edge, inside the enclosure. The hood holds the socket like a front panel:
-//   - flange block: the front wall is thickened on the inside up to the flange front face (pull on the plug); its slot around
-//     the nose is the panel cutout (Neutrik: d >= 22)
-//   - one M3 screw through the front wall into the top left flange ear (see "Mounting screw")
-//   - stop plate behind the rear face (insertion force) and a rib on the roof apex (lever forces upwards): library cs_xlr_fah
-//   - the slot around the nose is open downwards, so the hood is fitted from above
-// The plug passes through a round wall opening; the wall and the lid are open above the release tab.
-xlr_axis      = 12.5;
+// Dimensions from the Neutrik drawings and 3D models: axis 12.5 mm above the board; flange front face 4.885 mm BEHIND the board
+// edge (pin 1 lies 12.7 mm behind it); flange 25.3 x 25.3 mm; nose d 21.6 mm, 2.7 mm in front of the flange; rear face 19.5 mm
+// behind the flange front face; curved roof, apex 24.9 mm above the board; release tab ("PUSH") 5.8 .. 6.6 mm in front of the
+// flange, 10 mm wide, 22.65 .. 29.13 mm above the board, pressed towards the flange (about 3 mm travel).
+// The front wall is the front panel (library module xp_*): in front of the flange it is 2.0 mm thick (gap 0.2 mm); in front of
+// it a pocket reaches back to the panel, the nose stands 0.5 mm out of the panel, the release tab lies in the pocket and is
+// pressed from the front or from above (finger notch through the lid). One A-SCREW-1-8 (PLASTITE 2.9 x 8) from the front through
+// the panel into the top left ear; the bottom right ear lies below the nose 2.6 mm above the board, it stays free.
+// Supports: stop plate behind the rear face and a rib on the roof apex (library cs_xlr_fah).
+xlr_axis      = xp_axis;         // 12.5
 xlr_flange    = cs_xlr_flange;   // y of the flange front face (4.885, library)
 xlr_depth     = cs_xlr_depth;    // rear face behind the flange front face (19.5)
-xlr_roof      = cs_xlr_roof;     // roof apex above the board (24.9)
-xlr_open_d    = 24;      // wall opening for the plug
-xlr_cradle_d  = 24.6;    // recess in the base wall below the opening
-xlr_slot_d    = 22.6;    // slot in the flange block around the nose
-xlr_front_gap = 0.2;     // clearance flange block -> flange front face
-xlr_notch_l   = 6.2;     // finger clearance above the release tab (tab 10 mm wide): from axis - 6.2 (screw head on the left) ...
-xlr_notch_r   = 9.0;     // ... to axis + 9.0
-xlr_notch_to  = 3.6;     // the notch reaches this far behind the inner wall face (the lid is open there as well)
-xlr_lever_w   = 11;      // gap in the flange block for the lever of the release tab (tab 10 mm wide)
-
-// Mounting screw: the flange has two ears with d 3.2 holes on a diagonal, 19.8 x 19.8 mm (Neutrik panel cutout: d 22 + 2 x d 3.2).
-// Seen from the front the ears sit top left (axis - 9.9 / + 9.9) and bottom right (axis + 9.9 / - 9.9). The ears are 4.5 mm thick
-// (flange plate 3.8 mm; measured in the vector drawing). The top left ear is screwed to the front wall: M3 x 16 socket head cap
-// screw from the front through the wall and the flange block, through the ear, into a boss of the hood behind the ear (core hole
-// 2.7 mm, thread-forming as in the screw bosses). The boss hangs from the lid and is joined over the top of the flange to the
-// flange block, so the ear is clamped between block and boss. The bottom right ear lies 2.6 mm above the board behind the
-// socket body and the contact carrier: neither a nut nor a boss fits behind it, it stays free.
-xlr_ear       = [-9.9, 9.9];   // screwed ear relative to the axis [x, z]
-xlr_ear_t     = 4.5;           // ear thickness from the flange front face
-xlr_ear_d     = 5.4;           // ring around the ear hole
-xlr_screw_d   = 3.2;           // clearance hole in wall and flange block
-xlr_core_d    = screw_core;    // core hole in the boss (library value 2.7 mm)
-xlr_cbore_d   = 5.8;           // counterbore for the screw head (d 5.5), flat seat also on the rounded corner
-xlr_cbore_t   = 1.5;           // its depth -> head seat 1.3 mm behind the outer wall face
-xlr_screw_l   = 16;            // M3 x 16, the same screw as for the board
-xlr_boss_gap  = 0.2;           // clearance boss -> back face of the ear
-xlr_boss_w    = 6.0;           // boss width
-xlr_boss_l    = 6.4;           // boss depth (core hole 0.5 mm shorter)
-xlr_body_r    = 11.3;          // the boss keeps this distance from the socket axis (round body d 21.9 + 0.35 mm)
-xlr_flange_h  = 25.3;          // flange top above the board
-xlr_boss_z    = cs_bottom(xlr_flange_h, H);   // the boss passes over the flange top: bottom edge on a layer boundary (25.6, gap 0.3)
+xlr_open_d    = xp_open_d;       // plug opening / pocket (24)
+xlr_slot_d    = xp_slot_d;       // slot in the panel around the nose (22.6)
+xlr_ear       = [-xp_ear, xp_ear];   // screwed ear relative to the axis [x, z]
+// sockets for the library module: [type, axis, flange front face, block from, block to]
+xp_list = [for (x = xlr) ["fah", x[0], cs_xlr_flange, x[1], x[2]]];
 
 // ---------------- USB-C socket HX TYPE-C 16P L10.0 ----------------
 // Metal shell 8.94 x 3.26 mm, 10 mm long, top face 3.31 mm above the board. Its front ends 2.79 mm beyond the board edge
@@ -208,7 +220,7 @@ rj45_latch_to = -4.0;    // ... down to this height relative to the board top si
 button_h      = 1.5;     // TS-1187A: actuator top above the board
 button_hole_d = 5.4;     // lid hole for the plunger (d 5.0)
 led_h         = 1.1;     // LED 0805: top above the board
-led_bore_d    = 3.2;     // light well: bore through lid and tube
+led_bore_d    = is_num(field("led_bore")) ? field("led_bore") : 3.2;   // light well: bore through lid and tube
 led_tube_d    = 5.2;     // outer diameter of the tube
 led_tube_to   = 2.6;     // the tube ends this far above the board
 
@@ -217,17 +229,13 @@ usb_u0 = len(usb) > 0 ? usb[1] - usb_w / 2 : 0;
 usb_u1 = len(usb) > 0 ? usb[1] + usb_w / 2 : 0;
 
 openings = concat(
-  [for (x = xlr) ["B", x[0], xlr_open_d, xlr_axis, "round"]],
   len(usb) > 0 ? [[usb[0], usb_u0, usb_u1, usb_top]] : [],
   len(rj45) > 0 ? [["B", rj45[1], rj45[2], rj45_top]] : []);
 
-// Finger clearance above the release tab: open from 4 mm above the axis to beyond the lid edge
-notches = [for (x = xlr) ["B", x[0] - xlr_notch_l, x[0] + xlr_notch_r, xlr_axis + 4, xlr_notch_to]];
-
-// Base walls [side, from, to, top edge relative to the board top side]. The recesses below the XLR openings and below the
-// RJ45 latch are cut in base_part(). The RJ45 wall starts 0.4 mm before its cutout and overlaps the wall of the XLR next to it.
+// Base walls [side, from, to, top edge relative to the board top side]. XLR: with round recess (library xp_mauern); the recess
+// below the RJ45 latch is cut in base_part(). The RJ45 wall starts 0.4 mm before its cutout and overlaps the wall of the XLR next to it.
 base_walls = concat(
-  [for (x = xlr) ["B", x[0] - xlr_open_d / 2, x[0] + xlr_open_d / 2, xlr_axis - 7]],
+  xp_mauern(xp_list),
   len(usb) > 0 ? [[usb[0], usb_u0, usb_u1, wall_to]] : [],
   len(rj45) > 0 ? [["B", rj45[1] - 0.4, rj45[2], wall_to]] : []);
 
@@ -247,50 +255,10 @@ supports = concat(
 holes = len(button) > 0 ? [[button[0], button[1], button_hole_d]] : [];
 
 // ---------------- Hood additions ----------------
-// Flange block of one XLR socket x = [axis, from, to]: fills the space between the inner wall face and the flange front face,
-// from 0.3 mm above the board up to the lid. Slot around the nose, open downwards; gap for the lever of the release tab.
-module flange_block(x) {
-  y1 = xlr_flange - xlr_front_gap;
-  intersection() {
-    translate([0, y1, 0]) rotate([90, 0, 0]) linear_extrude(y1 + c + 0.2) difference() {
-      translate([x[1], z_pcb_top + 0.3]) square([x[2] - x[1], H - 0.3 + 0.01]);
-      hull() {
-        translate([x[0], z_pcb_top + xlr_axis]) circle(d = xlr_slot_d, $fn = 120);
-        translate([x[0] - xlr_slot_d / 2, z_pcb_top]) square([xlr_slot_d, 1]);
-      }
-      translate([x[0] - xlr_lever_w / 2, z_pcb_top + xlr_axis]) square([xlr_lever_w, H]);
-    }
-    translate([0, 0, z_pcb_top]) linear_extrude(H + 0.01) offset(delta = 0.2) cavity2d();   // 0.2 mm into the wall
-  }
-}
-
-// Screw boss behind the top left ear of one XLR socket x = [axis, from, to], joined over the flange top to the flange block
-xlr_boss_y = xlr_flange + xlr_ear_t + xlr_boss_gap;     // front face of the boss
-function ear_x(x) = x[0] + xlr_ear[0];
-ear_z = xlr_axis + xlr_ear[1];
-module xlr_boss(x) {
-  y0 = xlr_flange - xlr_front_gap - 0.5;               // 0.5 mm into the flange block
-  difference() {
-    intersection() {
-      union() {
-        translate([ear_x(x) - xlr_boss_w / 2, xlr_boss_y, z_pcb_top + ear_z - xlr_boss_w / 2]) cube([xlr_boss_w, xlr_boss_l, H - ear_z + xlr_boss_w / 2 + 0.01]);
-        translate([ear_x(x) - xlr_boss_w / 2, y0, z_pcb_top + xlr_boss_z]) cube([xlr_boss_w, xlr_boss_y + xlr_boss_l - y0, H - xlr_boss_z + 0.01]);
-      }
-      translate([0, 0, z_pcb_top]) linear_extrude(H + 0.01) offset(delta = 0.2) cavity2d();   // 0.2 mm into the wall
-    }
-    translate([x[0], 0, z_pcb_top + xlr_axis]) rotate([-90, 0, 0]) cylinder(r = xlr_body_r, h = 40, $fn = 120);
-  }
-}
-module xlr_screw_holes(x) {
-  translate([ear_x(x), 0, z_pcb_top + ear_z]) rotate([-90, 0, 0]) {
-    translate([0, 0, -c - t - 1]) cylinder(d = xlr_cbore_d, h = xlr_cbore_t + 1, $fn = 40);
-    translate([0, 0, -c - t - 1]) cylinder(d = xlr_screw_d, h = c + t + 1 + xlr_flange, $fn = 32);
-    translate([0, 0, xlr_flange]) cylinder(d = xlr_core_d, h = xlr_boss_y + xlr_boss_l - 0.5 - xlr_flange, $fn = 32);
-  }
-}
-// head seat and screw tip (y), for the feature list
-xlr_head_y = -c - t + xlr_cbore_t;
-xlr_tip_y  = xlr_head_y + xlr_screw_l;
+// XLR: block between inner wall face and panel, pocket, slot, screw hole - library xp_hood_add / xp_hood_cuts
+// XLR screw: head seat on the panel front face, tip in the ear (feature list)
+xlr_head_y = xp_front(xp_list[0]);
+xlr_tip_y  = xlr_head_y + xp_screw_l;
 
 // Shaft from the lid down to the jumper (same construction as the shaft of the library):
 //   s = [x0, y0, x1, y1, wall, bottom, recesses]
@@ -327,22 +295,20 @@ module led_bores() {
 module base_part() {
   difference() {
     base(tabs, base_walls);
-    // round recess below each XLR opening
-    for (x = xlr) translate([x[0], -c - t - 1, z_pcb_top + xlr_axis]) rotate([-90, 0, 0]) cylinder(d = xlr_cradle_d, h = t + 2, $fn = 120);
     // lowered wall below the latch of the RJ45 plug
     if (len(rj45) > 0) translate([rj45[0] - rj45_latch_w / 2, -c - t - 1, z_pcb_top + rj45_latch_to]) cube([rj45_latch_w, t + 2, 20]);
   }
 }
 
 module lid_part() {
-  hood(H, openings, holes, field("lid_slots"), field("wall_slots"), [], 0, notches, [], supports) {
+  hood(H, openings, holes, field("lid_slots"), field("wall_slots"), [], 0, [], [], supports) {
     union() {
-      for (x = xlr) { flange_block(x); xlr_boss(x); }
+      xp_hood_add(xp_list, H);
       if (len(shaft) > 0) shaft_walls(shaft);
       led_tubes();
     }
     union() {
-      for (x = xlr) xlr_screw_holes(x);
+      xp_hood_cuts(xp_list, H);
       if (len(shaft) > 0) shaft_opening(shaft);
       led_bores();
     }
@@ -366,9 +332,10 @@ module plunger_part() {
 // Light pipe (optional, clear filament): stands in the light well, the foot below the tube keeps it from falling out.
 // Its top is flush with the lid when it stands 0.2 mm above the LED.
 light_pipe_len = H + top_t - led_h - 0.2;
+light_pipe_d   = len(field("light_pipe")) == 2 ? field("light_pipe") : [2.8, 4.4];   // [stem, foot]
 module light_pipe_part() {
-  cylinder(d = 2.8, h = light_pipe_len, $fn = 32);
-  cylinder(d = 4.4, h = 1.0, $fn = 32);
+  cylinder(d = light_pipe_d[0], h = light_pipe_len, $fn = 32);
+  cylinder(d = light_pipe_d[1], h = 1.0, $fn = 32);
 }
 
 if (part == "base")       base_part();
@@ -383,11 +350,11 @@ module light_pipes_() { for (p = leds) translate([p[0], p[1], z_pcb_top + led_h 
 module pcb_body_()    { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, BX, BY, R); }
 module q_(x0, x1, y0, y1, z0, z1) { translate([x0, y0, z_pcb_top + z0]) cube([x1 - x0, y1 - y0, z1 - z0]); }
 
-// Envelope bodies of the connectors per dimension drawing (nominal size)
+// Envelope bodies of the connectors per dimension drawing and Neutrik 3D model (nominal size)
 module xlr_() {
   for (x = xlr) {
     translate([x[0], 0, z_pcb_top + xlr_axis]) rotate([-90, 0, 0]) {
-      translate([0, 0, xlr_flange - 2.7]) cylinder(d = 21.9, h = 2.71, $fn = 96);            // nose in front of the flange
+      translate([0, 0, xlr_flange - 2.7]) cylinder(d = 21.6, h = 2.71, $fn = 96);            // nose in front of the flange
       translate([0, 0, xlr_flange]) cylinder(d = 21.9, h = 17.5, $fn = 96);                  // round body
       intersection() {                                                                         // curved roof up to the rear face
         translate([0, 0, xlr_flange + 3.9]) cylinder(r = 12.4, h = xlr_depth - 3.9, $fn = 120);
@@ -395,10 +362,12 @@ module xlr_() {
       }
     }
     q_(x[0] - 12.8, x[0] + 12.5, xlr_flange, xlr_flange + 3.9, 0, 25.3);                     // flange (full square)
-    for (s = [1, -1]) translate([x[0] + s * xlr_ear[0], xlr_flange, z_pcb_top + xlr_axis + s * xlr_ear[1]]) rotate([-90, 0, 0])
-      cylinder(d = xlr_ear_d, h = xlr_ear_t, $fn = 40);                                       // the two ears, 4.5 mm thick
-    q_(x[0] - 5.0, x[0] + 5.0, xlr_flange - 6.9, xlr_flange - 5.8, 22.4, 29.3);              // release tab in front of the socket
-    q_(x[0] - 5.0, x[0] + 5.0, xlr_flange - 6.9, xlr_flange, 22.3, 23.7);                    // its lever up to the flange
+    for (s = [1, -1]) translate([x[0] + s * xlr_ear[0], xlr_flange, z_pcb_top + xlr_axis + s * xlr_ear[1]]) rotate([-90, 0, 0]) {
+      cylinder(d = 5.4, h = 4.5, $fn = 40);                                                   // ear plate 4.5 mm
+      cylinder(d = 5.16, h = 6.5, $fn = 40);                                                  // and its tube up to 6.5 mm
+    }
+    q_(x[0] - 5.0, x[0] + 5.0, xlr_flange - 6.6, xlr_flange - 5.8, 22.65, 29.13);            // release tab in front of the socket
+    q_(x[0] - 2.47, x[0] + 2.47, xlr_flange - 6.6, xlr_flange, 22.43, 23.45);                // its arm up to the flange
   }
 }
 module usb_() {
@@ -428,9 +397,11 @@ module access_() {
   if (len(usb) > 0 && usb[0] == "B") q_(usb[1] - 6.175, usb[1] + 6.175, -25, -c - t - 0.05, -1.57, 4.93);
   if (len(usb) > 0 && usb[0] == "T") q_(usb[1] - 6.175, usb[1] + 6.175, BY + c + t + 0.05, BY + 25, -1.57, 4.93);
   if (len(parts) > 0) q_(parts[0][0] - 0.3, parts[0][1] + 0.3, parts[0][2] - 0.3, parts[0][3] + 0.3, 0, H + top_t + 5);
-  // XLR screw: head (d 5.5 x 3) and shank (d 3.0) up to the flange front face; the part in the ear and the boss is not checked
-  for (x = xlr) translate([ear_x(x), 0, z_pcb_top + ear_z]) rotate([-90, 0, 0]) {
-    translate([0, 0, xlr_head_y - 3]) cylinder(d = 5.5, h = 3, $fn = 40);
+  // XLR screw (A-SCREW-1-8, DIN 7981 ST2.9 x 9.5 as the larger head): head d 5.6 x 2.4 in front of the panel and screwdriver
+  // d 5.0 in front of it, shank d 3.0 up to the flange front face; the part in the ear is not checked
+  for (x = xlr) translate([x[0] + xlr_ear[0], 0, z_pcb_top + xlr_axis + xlr_ear[1]]) rotate([-90, 0, 0]) {
+    translate([0, 0, xlr_head_y - 2.4]) cylinder(d = 5.6, h = 2.4, $fn = 40);
+    translate([0, 0, -25]) cylinder(d = 5.0, h = xlr_head_y - 2.4 + 25, $fn = 40);
     translate([0, 0, xlr_head_y - 0.01]) cylinder(d = 3.0, h = xlr_flange - xlr_head_y, $fn = 32);
   }
 }
@@ -451,7 +422,6 @@ if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGree
 if (part == "data") echo(BX = BX, BY = BY, H = H, c = c, t = t, top_t = top_t, base_t = base_t, z_pcb_top = z_pcb_top, holes = MH, posts = posts,
                          xlr = xlr, xlr_axis = xlr_axis, xlr_flange = xlr_flange, xlr_open_d = xlr_open_d, xlr_slot_d = xlr_slot_d,
                          usb = usb, usb_w = usb_w, usb_top = usb_top, rj45 = rj45, rj45_top = rj45_top, shaft = shaft, button = button,
-                         button_hole_d = button_hole_d, leds = leds, led_bore_d = led_bore_d, led_tube_d = led_tube_d, led_tube_to = led_tube_to,
+                         button_hole_d = button_hole_d, leds = leds, led_bore_d = led_bore_d, light_pipe_d = light_pipe_d, led_tube_d = led_tube_d, led_tube_to = led_tube_to,
                          openings = openings, supports = supports, lid_slots = field("lid_slots"), wall_slots = field("wall_slots"),
-                         xlr_ear = xlr_ear, xlr_ear_t = xlr_ear_t, xlr_boss_y = xlr_boss_y, xlr_boss_l = xlr_boss_l, xlr_head_y = xlr_head_y,
-                         xlr_tip_y = xlr_tip_y, xlr_core_end = xlr_boss_y + xlr_boss_l - 0.5, notch = [xlr_notch_l, xlr_notch_r]);
+                         xlr_ear = xlr_ear, xlr_panel = [xp_panel, xp_gap], xlr_head_y = xlr_head_y, xlr_tip_y = xlr_tip_y, notch = xp_notch);

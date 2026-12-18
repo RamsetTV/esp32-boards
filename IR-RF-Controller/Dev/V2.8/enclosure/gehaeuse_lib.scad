@@ -1,6 +1,6 @@
-// Shared enclosure library for the LED-Controller V2 Lite Dev, Mini, Nano and the IR-RF-Controller.
+// Shared enclosure library for the LED-Controller V2 Lite, Mini, Nano, the IR-RF-Controller and the DMX boards.
 // Rectangular boards (Mini, Nano): the device file sets BX, BY, R, MH (and SUPPORT_POSTS if needed) AFTER the include.
-// Lite Dev / IR-RF board: 93.98 x 93.98 mm, corner radius 3.05 mm, 4 mounting holes (same positions on both boards).
+// Lite / IR-RF board: 93.98 x 93.98 mm, corner radius 3.05 mm, 4 mounting holes (same positions on both boards).
 // Coordinates are board coordinates in mm (origin bottom left, outputs / XLR at the bottom edge).
 //
 // Structure: base (flat plate, standoffs, mounting tabs) + hood (walls and lid).
@@ -9,7 +9,7 @@
 // Printing: base flat; hood upside down (lid face on the print bed), without supports.
 $fn = 48;
 
-B      = 93.98;   // board size Lite Dev / IR-RF (square)
+B      = 93.98;   // board size Lite / IR-RF (square)
 BX     = B;       // board width (x) - device files for rectangular boards override BX and BY
 BY     = B;       // board height (y)
 R      = 3.05;    // board corner radius
@@ -377,6 +377,188 @@ module support_block(e, Hin) {
 }
 // Ribs across the wall: one at centre + a for each a in offsets
 function ribs(side, centre, offsets, d0, d1, h, thickness = support_thickness) = [for (a = offsets) [side, centre + a - thickness / 2, centre + a + thickness / 2, d0, d1, h]];
+
+// ---------- Connector supports by connector type ----------
+// A connector is pushed inwards when a plug is inserted and levered when the cable is pulled or bent. The supports below
+// take these forces into the enclosure instead of the solder joints: ribs from the lid onto the TOP of the connector and a
+// block from the lid down BEHIND its rear face. The functions return support entries for hood(..., supports = ...)
+// (see support_block): an enclosure only names the connector type, its side and position, everything else follows from the
+// manufacturer's drawing values stored here. All supports hang from the lid and run vertically: no undercuts (the hood is
+// fitted from above) and, with the hood printed upside down, no overhangs (no support structures needed).
+// The ribs above a connector are joined to the block behind it and, where they start at the wall, to the wall: the block
+// does not hang freely from the 2 mm lid but forms a stiff frame with ribs, wall and lid.
+//
+// Print accuracy: the slicer rounds every face parallel to the print bed to a layer boundary. The bottom face of a support
+// is therefore placed on a layer boundary, counted from the screw bosses (they hold the hood on the board). The printed gap
+// above a connector is then the model gap: between cs_gap_z and cs_gap_z + one layer (0.20 .. 0.40 mm, mostly 0.25 .. 0.30).
+// The gap behind a rear face is horizontal and not rounded by the slicer: cs_gap_xy.
+cs_layer   = 0.2;     // layer height of the print profile
+cs_layer_1 = 0.25;    // first layer height of the print profile
+cs_gap_z   = 0.2;     // smallest gap above a connector top
+cs_gap_xy  = 0.25;    // gap behind a rear face
+cs_rib     = 2.4;     // rib width
+
+// Printed height of a face at height p above the print bed: the slicer keeps a layer if its middle lies inside the part
+function cs_snap(p) = cs_layer_1 + cs_layer * (ceil((p - cs_layer_1) / cs_layer + 0.5 - 1e-6) - 1);
+// Bottom edge of a support above the board top side, over something whose top is 'top' mm above the board
+// (Hin = inner height of the hood): the lowest layer boundary with at least 'gap' clearance
+function cs_bottom(top, Hin, gap = cs_gap_z) =
+  let(r = cs_snap(Hin + top_t) - cs_layer_1)
+  r - cs_layer * floor((r - top - gap) / cs_layer + 1e-6);
+
+// Generic: ribs on top + blocks behind
+//   side, centre  board edge of the connector ("B"/"T"/"L"/"R") and its centre along that edge
+//   ribs          [[u0, u1], ...] rib positions across the connector, relative to the centre
+//   runs          [[d0, d1, top], ...] the ribs run from d0 to d1 (distance from the board edge inwards; d0 = support_wall:
+//                 joined to the wall); top = highest point of the connector below this run
+//   blocks        [[d0, d1, u0, u1, top], ...] blocks from the lid down, behind the rear face (u relative to the centre);
+//                 top = highest thing below the block (a lower part of the connector or the parts behind it on the board)
+function cs_generic(side, centre, ribs, runs, blocks, Hin) = concat(
+  [for (r = ribs, s = runs) [side, centre + r[0], centre + r[1], s[0], s[1], cs_bottom(s[2], Hin)]],
+  [for (b = blocks) [side, centre + b[2], centre + b[3], b[0], b[1], cs_bottom(b[4], Hin)]]);
+
+// XLR socket Neutrik NC3FAH / NC3FAH1 / NC5FAH / NC5FAH1 (horizontal PCB mount, same housing; drawings NC5FAH1 20003668,
+// NC3FAH1), "rear mounting": the flange lies behind the front panel.
+//   axis 12.5 above the board; flange front face cs_xlr_flange behind the board edge (footprint); rear face 19.5 mm behind the
+//   flange front face; curved roof, apex 24.9 mm above the board; the rear face is flat only in the roof part (18.5 .. 24.9),
+//   below it the contact carrier is set back.
+//   Top: one rib on the roof apex (starts 4.7 mm behind the flange front face: the release lever passes the flange top).
+//   Behind: stop plate 12 mm wide (roof width), 4.2 mm thick, down to 19.0 mm (0.5 mm into the flat rear face), gap 0.3 mm
+//   (value of the printed and fitted IR-RF enclosure).
+//   The flange itself (pull on the plug) is held by the front wall of the enclosure; that part depends on the enclosure.
+cs_xlr_flange = 4.885;   // flange front face behind the board edge
+cs_xlr_depth  = 19.5;    // rear face behind the flange front face
+cs_xlr_roof   = 24.9;    // roof apex above the board
+cs_xlr_gap    = 0.3;     // gap behind the rear face
+function cs_xlr_fah(side, axis, Hin) = let(rear = cs_xlr_flange + cs_xlr_depth + cs_xlr_gap) concat(
+  cs_generic(side, axis, [[-cs_rib / 2, cs_rib / 2]], [[cs_xlr_flange + 4.7, rear + 0.1, cs_xlr_roof]], [], Hin),
+  [[side, axis - 6.0, axis + 6.0, rear, rear + 4.2, 19.0]]);
+
+// ---------- XLR sockets screwed to the enclosure wall like a front panel ----------
+// Neutrik XLR sockets for horizontal PCB mounting, chassis shape A, "rear mounting": NC3FAH / NC3FAH1 / NC5FAH / NC5FAH1
+// (female, PUSH release tab) and NC3MAAH (male). Same flange on all of them: 25.3 x 25.3, two ears on a diagonal 19.8 x 19.8
+// (seen from the front top left and bottom right), panel cutout d >= 22 + 2 x d 3.2 (drawings NC5FAH1 20003668, ST-NC3FAH1,
+// ST-NC3MAAH). Mounting screw Neutrik A-SCREW-1-8 (PLASTITE 2.9 x 8, pan head d 5.0) from the front through the panel into the
+// ear (ear hole d 2.35; the ear is 6.5 mm deep incl. its rear tube on the NC3FAH1, 6.3 mm on the NC3MAAH - Neutrik 3D models).
+// Common alternative: DIN 7981 ST2.9 x 9.5 pan head tapping screw (head d 5.6).
+// The enclosure wall is the front panel: xp_panel thick, xp_gap in front of the flange front face.
+//  - flange behind the board edge (NC3FAH: 4.885 mm): the hood carries a block from the inner wall face to the panel. In front of
+//    the panel a pocket reaches back from the outer wall face; nose, plug and release tab sit in the pocket, the tab can be pressed
+//    from the front and from above (finger notch through the lid).
+//  - flange at the board edge (NC3MAAH): the wall gets a pad on the inside (up to the panel) and a shallow pocket on the outside.
+// Screws: top left ear through the hood. Bottom right ear only if the panel lies in front of the board edge (NC3MAAH): through the
+// base wall. With the flange behind the board edge the bottom right ear sits 2.6 mm above the board below the nose; no part
+// fitted from above (hood) or below (base) can carry panel material there -> one screw (top left).
+// Joint base / hood: unchanged scheme - below the socket axis the hood is open over the width of the plug opening, the base wall
+// (xp_base_walls) closes it up to axis - 7 with a round recess; the pad of the NC3MAAH is split the same way.
+//   xs = [[type "fah" | "maah", axis u, flange front face d behind the board edge, block from u, block to u], ...]   (side "B")
+xp_axis     = 12.5;    // socket axis above the board
+xp_panel    = 2.0;     // panel thickness in front of the flange
+xp_gap      = 0.2;     // gap panel -> flange front face (screw: only snug)
+xp_open_d   = 24;      // plug opening / pocket around the plug
+xp_slot_d   = 22.6;    // slot in the panel around the nose (Neutrik: cutout d >= 22; nose d 21.6)
+xp_cradle_d = 24.6;    // recess in the base wall below the opening
+xp_wall_top = -7;      // base wall top edge relative to the axis
+xp_ear      = 9.9;     // ear centres axis +- 9.9 / +- 9.9 (diagonal 19.8 x 19.8)
+xp_hole_d   = 3.2;     // clearance hole in the panel (Neutrik panel cutout)
+xp_head_d   = 6.2;     // pocket around the screw head (A-SCREW-1-8 d 5.0, DIN 7981 ST2.9 d 5.6)
+xp_lever_w  = 11;      // NC3FAH: gap in the panel above the nose for the arm of the release tab (tab 10 mm wide)
+xp_notch    = [6.2, 9.0, 4.0];   // NC3FAH: finger notch above the tab: axis - 6.2 .. axis + 9.0, from axis + 4 through the lid
+xp_screw_l  = 8;       // A-SCREW-1-8: length under the head
+
+function xp_back(x)  = x[2] - xp_gap;                 // rear face of the panel (d)
+function xp_front(x) = x[2] - xp_gap - xp_panel;      // front face of the panel = bottom of the pocket = screw head seat (d)
+function xp_lower_ear(x) = xp_back(x) <= 0;              // bottom right ear can be screwed (panel in front of the board edge)
+function xp_base_walls(xs) = [for (x = xs) ["B", x[1] - xp_open_d / 2, x[1] + xp_open_d / 2, xp_axis + xp_wall_top, ["round", x[1], xp_cradle_d, xp_axis]]];
+
+// U-shaped opening in wall view (circle, open downwards)
+module xp_u2d(u, d) {
+  hull() { translate([u, z_pcb_top + xp_axis]) circle(d = d, $fn = 120); translate([u - d / 2, base_t - 1]) square([d, 1]); }
+}
+// Profile in wall view (u, z) swept along d from d0 to d1 (side B)
+module xp_y(d0, d1) { translate([0, d1, 0]) rotate([90, 0, 0]) linear_extrude(d1 - d0) children(); }
+
+module xp_hood_add(xs, Hin) {
+  for (x = xs) intersection() {
+    translate([x[3], -c - 0.2, z_pcb_top + 0.3]) cube([x[4] - x[3], xp_back(x) + c + 0.2, Hin - 0.3 + 0.01]);
+    translate([0, 0, z_pcb_top]) linear_extrude(Hin + 0.01) offset(delta = 0.2) cavity2d();   // 0.2 mm into the wall
+  }
+}
+module xp_hood_cuts(xs, Hin) {
+  for (x = xs) {
+    a = x[1]; za = z_pcb_top + xp_axis;
+    // pocket in front of the panel
+    xp_y(-c - t - 1, xp_front(x)) {
+      xp_u2d(a, xp_open_d);
+      hull() { translate([a, za]) circle(d = xp_open_d, $fn = 120); translate([a - xp_ear, za + xp_ear]) circle(d = xp_head_d, $fn = 48); }
+      if (xp_lower_ear(x)) translate([a + xp_ear, za - xp_ear]) circle(d = xp_head_d, $fn = 48);
+      if (x[0] == "fah") translate([a - xp_notch[0], za + xp_notch[2]]) square([xp_notch[0] + xp_notch[1], Hin + 20]);
+    }
+    // joint to the base: open below the axis over the width of the plug opening, through wall and pad
+    xp_y(-c - t - 1, min(xp_back(x), -0.2) + 0.01) translate([a - xp_open_d / 2, base_t - 1]) square([xp_open_d, za - base_t + 1]);
+    // panel: slot around the nose, open downwards
+    xp_y(-c - t - 1, xp_back(x) + 1) xp_u2d(a, xp_slot_d);
+    // NC3FAH: gap for the arm of the release tab (up to the lid inner face)
+    if (x[0] == "fah") xp_y(xp_front(x) - 0.01, xp_back(x) + 1) translate([a - xp_lever_w / 2, za]) square([xp_lever_w, Hin - xp_axis]);
+    // screw holes
+    xp_y(-c - t - 1, xp_back(x) + 0.5) {
+      translate([a - xp_ear, za + xp_ear]) circle(d = xp_hole_d, $fn = 32);
+      if (xp_lower_ear(x)) translate([a + xp_ear, za - xp_ear]) circle(d = xp_hole_d, $fn = 32);
+    }
+  }
+}
+// NC3MAAH: pad on the inside of the base wall (up to the panel) for the bottom right ear
+module xp_base_add(xs) {
+  for (x = xs) if (xp_lower_ear(x)) xp_y(-c - 0.01, xp_back(x)) difference() {
+    translate([x[1] - xp_open_d / 2 + sp, base_t - 0.01]) square([xp_open_d - 2 * sp, z_pcb_top + xp_axis + xp_wall_top - base_t + 0.01]);
+    translate([x[1], z_pcb_top + xp_axis]) circle(d = xp_slot_d, $fn = 120);
+  }
+}
+module xp_base_cuts(xs) {
+  for (x = xs) if (xp_lower_ear(x)) {
+    za = z_pcb_top + xp_axis;
+    xp_y(-c - t - 1, xp_front(x)) translate([x[1] + xp_ear, za - xp_ear]) circle(d = xp_head_d, $fn = 48);
+    xp_y(-c - t - 1, xp_back(x) + 0.5) translate([x[1] + xp_ear, za - xp_ear]) circle(d = xp_hole_d, $fn = 32);
+    // NC3MAAH: small nub on the flange front face beside the bottom right ear (Neutrik 3D model: axis + 8.2 .. 8.4 /
+    // - 9.8 .. - 10.3, 0.3 mm in front of the flange) -> relief in the pad
+    if (x[0] == "maah") xp_y(-c - 0.01, xp_back(x) + 0.01) translate([x[1] + 7.7, za - 10.9]) square([1.2, 1.6]);
+  }
+}
+
+// RJ45 socket HanRun HY931147C (with magnetics, LEDs, shielded; datasheet REV.A/1):
+//   body 16.00 wide, 13.95 high (max), 21.60 long (max); front face 0.15 behind the board edge (footprint);
+//   flat top over the whole length; flat rear face from the board up to the top;
+//   two shield springs on the top near the front: 1.3 .. 4.6 mm beside the centre, up to 6.7 mm behind the front face,
+//   up to 15.21 + 0.5 mm high; side springs up to 17.98 + 0.5 mm wide (beside the body, not touched).
+//   Top: two ribs 5.1 .. 7.5 mm beside the centre (clear of the top springs); in the spring zone they stay above the springs
+//   and are joined there to the wall above the cutout.
+//   Behind: block over the whole body width, 3 mm thick, down to just above the parts behind (behind = their height;
+//   default 2.45 = SMA / SMB diode, maximum height 2.44).
+cs_rj45_front  = 0.15;
+cs_rj45_rear   = 0.15 + 21.60;
+cs_rj45_top    = 13.95;
+cs_rj45_spring = [0.15 + 6.7 + 0.5, 15.21 + 0.5];   // spring zone: up to this depth (incl. 0.5 mm margin), spring height
+function cs_rj45_hy931147c(side, centre, Hin, behind = 2.45) = let(rb = cs_rj45_rear + cs_gap_xy, re = rb + 3.0)
+  cs_generic(side, centre, [[-7.5, -5.1], [5.1, 7.5]],
+             [[support_wall, cs_rj45_spring[0], cs_rj45_spring[1]], [cs_rj45_spring[0], re, cs_rj45_top]],
+             [[rb, re, -8.0, 8.0, behind]], Hin);
+
+// USB-C socket HX TYPE-C 16P L10.0 (Hanxia, LCSC C41427495), SMD, top mount:
+//   metal shell 8.94 wide, 3.26 +-0.05 high (top 3.31 above the board), 10.0 long; front cs_usbc_front from the board edge
+//   (footprint, negative = beyond the edge); rear face 7.21 behind the edge; flat top about 5.7 mm wide (rounded sides).
+//   The SMD pins leave the rear face at the bottom and lie on pads up to 0.59 mm behind it.
+//   Top: one rib 5 mm wide on the flat top from the wall to the rear block.
+//   Behind: blocks over the shell width, stepped by the parts behind it on the board:
+//   behind = [[depth, height of the highest part below], ...] from the rear face backwards; the default fits the DMX boards
+//   (1.3 mm over the pin pads and 0603 resistors, max. 0.55 mm, then 1.6 mm over a SOT-23-6, 1.55 mm).
+cs_usbc_front = -2.79;
+cs_usbc_rear  = 7.21;
+cs_usbc_top   = 3.31;
+function cs_depth(steps, i) = i <= 0 ? 0 : cs_depth(steps, i - 1) + steps[i - 1][0];   // sum of the first i depths
+function cs_usbc_hx_l10(side, centre, Hin, behind = [[1.3, 0.55], [1.6, 1.55]]) =
+  let(rb = cs_usbc_rear + cs_gap_xy)
+  cs_generic(side, centre, [[-2.5, 2.5]], [[support_wall, rb + cs_depth(behind, len(behind)), cs_usbc_top]],
+             [for (i = [0 : len(behind) - 1]) [rb + cs_depth(behind, i), rb + cs_depth(behind, i + 1), -4.47, 4.47, behind[i][1]]], Hin);
 
 // Shoulder width of a single hole [centre, diameter, axis height, shoulder]: one number (same on both sides) or [left, right]
 function shoulder_l(k) = len(k) > 3 ? (is_list(k[3]) ? k[3][0] : k[3]) : 0;
