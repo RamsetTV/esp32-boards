@@ -1,0 +1,176 @@
+# LED-Controller Lite V2.8.1
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Lite_V2.8.1_3d.png" alt="3D view of the LED-Controller Lite V2.8.1" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.1_3d_top.png" alt="Top side of the LED-Controller Lite V2.8.1, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.1_3d_bottom.png" alt="Bottom side of the LED-Controller Lite V2.8.1, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.1_top.png" alt="Top side of the bare board LED-Controller Lite V2.8.1, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.1_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.8.1, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.8.1 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8](../V2.8/README.md). Date of the revision: 2026-12-19.
+
+## Changes from V2.8
+
+- ESD protection diodes sit directly at the four output terminals, so that a discharge at a terminal is diverted over a short path. <sub><sup>*1</sup></sub>
+- Damping resistors of 33 ohm in the four data outputs instead of 0 ohm. They slow the edges of the data signals and reduce radiated interference. <sub><sup>*2</sup></sub>
+- Ferrite bead in the supply of the fan regulator, to keep its switching noise away from the input rail. <sub><sup>*3</sup></sub>
+- The area in front of the antenna of the ESP32 module, on the side opposite the feed point, is free of copper, parts and holes on all layers over a width of 15 mm (before: about 1.4 mm). For this the mounting hole next to the microphone connector moves from 62.48 / 90.17 mm to 64.57 / 81.64 mm, and three small parts and four signal lines move.
+- Additional ground vias along the board edge and around the antenna of the ESP32 module. <sub><sup>*4</sup></sub>
+- The footprint of the current-measuring shunt follows the land pattern of the manufacturer, and the sense lines of the current measurement are connected at the inner edges of the pads (four-wire measurement). <sub><sup>*5</sup></sub>
+- A 100 nF capacitor at the output of the reverse-polarity controller in addition to the existing ones.
+- The power-good pin of the regulator is tied to ground, as the manufacturer recommends for an unused pin.
+- The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8 at a load of 1 A on the 5 V rail.
+- The protection diode against overvoltage at the supply is replaced by a type with a higher pulse rating, with new pads. <sub><sup>*6</sup></sub>
+- Lower on-resistance of the switching transistor Q1 of the reverse-polarity protection at the input J1 and a larger capacitor at its gate. The turn-on behaviour of the transistor must be measured on the first build. <sub><sup>*7</sup></sub>
+- The main fuse F1 stays 15 A. The fuse holder (XF-506P) is rated 15 A per contact, so with a 15 A fuse it runs at its limit; at the design current of 12 A it is loaded to 80 %.
+- The tracks from the DC socket J2 are wider (60 to 100 mil instead of 50 mil).
+- Adjustments for the manufacture with 2 oz copper: the land pattern of the USB-C socket J3 follows the datasheet, and at J3 and at several small parts the solder mask openings of the pads are no longer enlarged. Between pads of different nets the solder mask bridges are now at least 0.22 mm wide on the whole board (before: 0.12 mm at J3; JLCPCB states a minimum of 0.20 mm for 2 oz copper).
+- Electrolytic capacitors with a longer rated life (5000 h) at the inputs of the regulators. <sub><sup>*8</sup></sub>
+- Firmware: the Wi-Fi transmit power stays at the default of the firmware (19.5 dBm). A build switch `WLED_TX_POWER` is added; a lower value is intended only after a measurement of the signal strength on the first build. <sub><sup>*9</sup></sub>
+- Lettering on the board in upper case letters with a new font and a new title block ("LED-CONTROLLER" and "LITE V2.8.1"). <sub><sup>*10</sup></sub>
+- The 5 V pin (pin 6) of the pin header J11 may supply external devices with at most 0.5 A in total.
+
+<sub>*1 The path from the terminal to the diode is 6.5, 8.0, 6.5 and 6.5 mm for the four outputs (measured from the centre of the terminal pad to the centre of the diode); before it was 35.2, 19.6, 25.9 and 11.1 mm.</sub><br>
+<sub>*2 Edge time about 33 to 51 ns (calculated). A clock line of an SPI-type LED strip should stay below about 5 MHz. Resistors R47 to R50.</sub><br>
+<sub>*3 Ferrite bead Sunlord UPZ2012U221-3R0TF (C56066, 3 A, 40 mΩ) between the input rail and the regulator input. The ground path of the input capacitor cannot be made shorter without leaving the layout recommendation of the regulator manufacturer.</sub><br>
+<sub>*4 46 more ground vias than in the previous revision.</sub><br>
+<sub>*5 The measurement of the current must be compared with a multimeter on the first build.</sub><br>
+<sub>*6 Diode 5.0SMDJ26A (BORN, C910143) instead of the earlier one; the clamping voltage stays suitable for the 24 V supply and the rated voltage of the regulator.</sub><br>
+<sub>*7 Transistor BSC028N06LS3 G (C534316); gate capacitor from 100 nF to 220 nF (C64705).</sub><br>
+<sub>*8 Type EEEFT1H331GP (C542207).</sub><br>
+<sub>*9 The switch is a patch (`tx_power_default.patch`) and a line `-D WLED_TX_POWER=WIFI_POWER_17dBm` in `platformio_override.ini`; without the line the default applies.</sub><br>
+<sub>*10 Font Fira Sans Condensed Bold, 59 mil. For lack of space three labels are smaller: REVERSED 42 mil, BUTTON/BOOT 45 mil and the line OUTPUT 1-4 57 mil.</sub>
+
+## Technical data
+
+The technical data of [V2.8](../V2.8/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
+- The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
+- The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
+- The enclosures of V2.7 and V2.8 do not fit this revision, because one mounting hole has moved (see above). The enclosure for this revision is in [`enclosure/`](enclosure/README.md); its screw dome sits at the new hole. The connectors and the outline are unchanged. It is a design and not verified by a print.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Lite_V2.8.1_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.8.1_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Lite_V2.8.1_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.8.1_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Lite_V2.8.1_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite V2.8.1
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Lite_V2.8.1_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.1" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.1_3d_top.png" alt="Oberseite des LED-Controllers Lite V2.8.1, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.1_3d_bottom.png" alt="Unterseite des LED-Controllers Lite V2.8.1, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.8.1, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.1_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.8.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.8.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
+
+## Änderungen gegenüber der V2.8
+
+- ESD-Schutzdioden sitzen unmittelbar an den vier Ausgangsklemmen, damit eine Entladung über einen kurzen Weg abgeleitet wird. <sub><sup>*1</sup></sub>
+- Dämpfungswiderstände von 33 Ohm in den vier Datenausgängen statt 0 Ohm. Sie verlangsamen die Flanken der Datensignale und verringern Störabstrahlung. <sub><sup>*2</sup></sub>
+- Ferrit in der Versorgung des Lüfterreglers, damit dessen Schaltstörungen von der Eingangsschiene fernbleiben. <sub><sup>*3</sup></sub>
+- Der Bereich vor der Antenne des ESP32-Moduls, auf der dem Speisepunkt gegenüberliegenden Seite, ist auf allen Lagen auf 15 mm Breite frei von Kupfer, Bauteilen und Löchern (vorher: etwa 1,4 mm). Dafür rückt das Befestigungsloch neben dem Mikrofonanschluss von 62,48 / 90,17 mm nach 64,57 / 81,64 mm, und drei kleine Bauteile und vier Signalleitungen werden verlegt.
+- Zusätzliche Masse-Vias am Platinenrand und rund um die Antenne des ESP32-Moduls. <sub><sup>*4</sup></sub>
+- Der Footprint des Messwiderstands für die Strommessung folgt dem Landmuster des Herstellers, und die Messleitungen der Strommessung sind an den inneren Padkanten angeschlossen (Vierleitermessung). <sub><sup>*5</sup></sub>
+- Ein Kondensator 100 nF am Ausgang des Verpolschutz-Controllers zusätzlich zu den vorhandenen.
+- Der Power-Good-Pin des Reglers liegt auf Masse, wie der Hersteller es für einen unbenutzten Pin empfiehlt.
+- Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.
+- Die Schutzdiode gegen Überspannung an der Versorgung ist durch einen Typ mit höherer Impulsleistung ersetzt, mit neuen Pads. <sub><sup>*6</sup></sub>
+- Geringerer Durchlasswiderstand des Schalttransistors Q1 im Verpolschutz am Eingang J1 und ein größerer Kondensator an seinem Gate. Das Einschaltverhalten des Transistors ist am ersten Aufbau zu messen. <sub><sup>*7</sup></sub>
+- Die Hauptsicherung F1 bleibt bei 15 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; mit einer 15-A-Sicherung läuft er also an seiner Grenze. Beim Auslegungsstrom von 12 A ist er zu 80 % belastet.
+- Die Leiterbahnen von der DC-Buchse J2 sind breiter (60 bis 100 mil statt 50 mil).
+- Anpassungen für die Fertigung mit 2 oz Kupfer: Das Landmuster der USB-C-Buchse J3 folgt dem Datenblatt, und an J3 und an einigen kleinen Bauteilen sind die Lötstopplack-Öffnungen der Pads nicht mehr vergrößert. Zwischen Pads verschiedener Netze sind die Lötstopplack-Stege jetzt auf der ganzen Platine mindestens 0,22 mm breit (vorher 0,12 mm an J3; JLCPCB nennt für 2 oz Kupfer mindestens 0,20 mm).
+- Elektrolytkondensatoren mit längerer Nennlebensdauer (5000 h) an den Reglereingängen. <sub><sup>*8</sup></sub>
+- Firmware: Die WLAN-Sendeleistung bleibt beim Standardwert der Firmware (19,5 dBm). Ein Build-Schalter `WLED_TX_POWER` kommt hinzu; ein niedrigerer Wert ist nur nach einer Messung der Signalstärke am ersten Aufbau vorgesehen. <sub><sup>*9</sup></sub>
+- Beschriftung auf der Platine in Großbuchstaben mit neuer Schrift und neuem Titelblock („LED-CONTROLLER“ und „LITE V2.8.1“). <sub><sup>*10</sup></sub>
+- Pin 6 (5 V) der Stiftleiste J11 darf fremde Geräte mit insgesamt höchstens 0,5 A versorgen.
+
+<sub>*1 Der Weg von der Klemme zur Diode beträgt 6,5, 8,0, 6,5 und 6,5 mm für die vier Ausgänge (gemessen von der Mitte des Klemmenpads bis zur Mitte der Diode); vorher waren es 35,2, 19,6, 25,9 und 11,1 mm.</sub><br>
+<sub>*2 Flankenzeit etwa 33 bis 51 ns (gerechnet). Eine Taktleitung eines LED-Streifens vom SPI-Typ sollte unter etwa 5 MHz bleiben. Widerstände R47 bis R50.</sub><br>
+<sub>*3 Ferrit Sunlord UPZ2012U221-3R0TF (C56066, 3 A, 40 mΩ) zwischen Eingangsschiene und Reglereingang. Der Massepfad des Eingangskondensators lässt sich nicht verkürzen, ohne die Layout-Empfehlung des Reglerherstellers zu verlassen.</sub><br>
+<sub>*4 46 Masse-Vias mehr als in der vorigen Fassung.</sub><br>
+<sub>*5 Die Strommessung ist am ersten Aufbau mit einem Multimeter zu vergleichen.</sub><br>
+<sub>*6 Diode 5.0SMDJ26A (BORN, C910143) statt der bisherigen; die Klemmspannung bleibt für die 24-V-Versorgung und die Nennspannung des Reglers geeignet.</sub><br>
+<sub>*7 Transistor BSC028N06LS3 G (C534316); Gate-Kondensator von 100 nF auf 220 nF (C64705).</sub><br>
+<sub>*8 Typ EEEFT1H331GP (C542207).</sub><br>
+<sub>*9 Der Schalter besteht aus einem Patch (`tx_power_default.patch`) und einer Zeile `-D WLED_TX_POWER=WIFI_POWER_17dBm` in `platformio_override.ini`; ohne die Zeile gilt der Standardwert.</sub><br>
+<sub>*10 Schrift Fira Sans Condensed Bold, 59 mil. Aus Platzgründen sind drei Beschriftungen kleiner: REVERSED 42 mil, BUTTON/BOOT 45 mil und die Zeile OUTPUT 1-4 57 mil.</sub>
+
+## Technische Daten
+
+Es gelten die technischen Daten der [V2.8](../V2.8/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
+- Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
+- Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
+- Die Gehäuse der V2.7 und der V2.8 passen nicht zu dieser Fassung, weil ein Befestigungsloch versetzt ist (siehe oben). Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); sein Schraubendom sitzt am neuen Loch. Die Anschlüsse und der Umriss sind unverändert. Es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Lite_V2.8.1_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.8.1_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Lite_V2.8.1_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.8.1_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Lite_V2.8.1_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
