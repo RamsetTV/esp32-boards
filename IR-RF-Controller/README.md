@@ -19,6 +19,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 | Feature | V1.1 to V2.5 | V2.6 to V2.8 | V3 Pro |
 |---|:---:|:---:|:---:|
+| Preview <sub><sup>*14</sup></sub> | <img src="images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.5"> | <img src="images/IR-RF-Controller-Dev_V2.8_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8"> | <img src="images/IR-RF-Controller-Pro_V3.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3, soldered |
 | 3.3 V supply of the board | linear regulator | switching regulator | switching regulator |
 | Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ |
@@ -59,7 +60,8 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 <sub>*10 V1.1 to V2.8: through the USB port of the plug-in DevKit. V3 Pro: through the USB-C port of the board.</sub><br>
 <sub>*11 GPIO36 measures the 5 V supply through a voltage divider; the jumper JP1 selects between this measurement and an input on the expansion header.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
-<sub>*13 IEEE 802.3af through the RJ45 socket; USB-C and PoE may be connected at the same time, PoE has priority.</sub>
+<sub>*13 IEEE 802.3af through the RJ45 socket; USB-C and PoE may be connected at the same time, PoE has priority.</sub><br>
+<sub>*14 3D view of the newest revision of each column: V2.5, V2.8 and V3.1 (design). The other revisions of a column may look different; their pictures are on the pages of these revisions.</sub>
 
 Board size: 94 × 94 mm (all revisions).
 
@@ -137,6 +139,7 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 
 | Funktion | V1.1 bis V2.5 | V2.6 bis V2.8 | V3 Pro |
 |---|:---:|:---:|:---:|
+| Vorschau <sub><sup>*14</sup></sub> | <img src="images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.5"> | <img src="images/IR-RF-Controller-Dev_V2.8_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8"> | <img src="images/IR-RF-Controller-Pro_V3.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3, aufgelötet |
 | 3,3-V-Versorgung der Platine | Linearregler | Schaltregler | Schaltregler |
 | WLAN (2,4 GHz) | ✅ | ✅ | ✅ |
@@ -177,7 +180,8 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 <sub>*10 V1.1 bis V2.8: über den USB-Anschluss des gesteckten DevKits. V3 Pro: über den USB-C-Anschluss der Platine.</sub><br>
 <sub>*11 GPIO36 misst die 5-V-Versorgung über einen Spannungsteiler; der Jumper JP1 wählt zwischen dieser Messung und einem Eingang am Erweiterungsanschluss.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
-<sub>*13 IEEE 802.3af über die RJ45-Buchse; USB-C und PoE dürfen gleichzeitig angeschlossen sein, PoE hat Vorrang.</sub>
+<sub>*13 IEEE 802.3af über die RJ45-Buchse; USB-C und PoE dürfen gleichzeitig angeschlossen sein, PoE hat Vorrang.</sub><br>
+<sub>*14 3D-Ansicht der neuesten Fassung jeder Spalte: V2.5, V2.8 und V3.1 (Entwurf). Die anderen Fassungen einer Spalte können abweichen; ihre Bilder stehen auf den Seiten dieser Fassungen.</sub>
 
 Größe der Platine: 94 × 94 mm (alle Fassungen).
 
