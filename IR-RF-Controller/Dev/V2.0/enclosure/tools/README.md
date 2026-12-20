@@ -42,6 +42,42 @@ The soldering jig `irrf_ir_led_solder_jig_v20.stl` is generated with `-D "part=\
 
 The bosses have the same diameter and position as the screw posts of the enclosure lid. The jig was checked in the model against the socket J2 of the DevKit (Dev boards) and the parts near the top edge of the Pro boards. It is recommended to solder the infrared LEDs before a DevKit is plugged in.
 
+## How to use
+
+The overview image shows the steps in sequence; the individual images follow below.
+
+![Overview of all steps](tools_howto.png)
+
+**1. The two tools.** The bending block forms the leads of one LED, the soldering jig holds all 3 horizontal LEDs while they are soldered. The jig of this revision has a recess for the infrared receiver U5 between two LEDs.
+
+![The two tools](howto_1_tools.png)
+
+**2a. Bending, inserting the LED.** The LED lies in the groove of the block with the rear face of the flange against the stop. The long lead (anode) lies on the side marked "A".
+
+![LED in the bending block before bending](howto_2a_bend_before.png)
+
+**2b. Bending, pressing down.** Both leads are pressed over the edge into the two channels. The bend lies 3 mm from the flange.
+
+![LED in the bending block after bending](howto_2b_bend_after.png)
+
+**3. Inserting.** The bent LEDs are inserted from the top side. The anode (long lead) goes into the square pad, the flange lies flat on the board and the LED points out over the board edge.
+
+![Bent LEDs inserted in the board](howto_3_insert.png)
+
+**4. Placing the jig.** The soldering jig is lowered over the LEDs from above. Its two bosses sit on the two upper mounting holes and are held by two screws M3 x 8 from the bottom side of the board.
+
+![Soldering jig above the board with the two screws](howto_4_jig.png)
+
+**5. Soldering.** The board is turned over, so that the LEDs rest in the slots of the jig. The leads are soldered on the bottom side and then trimmed.
+
+![Board turned over, LEDs resting in the slots, soldering](howto_5_solder.png)
+
+**6. Result.** All LEDs point in the same direction and protrude equally. The tips lie 1.9 mm beyond the outer face of the wall of the enclosure.
+
+![Result with the enclosure wall and top view](howto_6_result.png)
+
+The images are rendered from the 3D models. The board and the enclosure wall are simplified.
+
 ## Printing
 
 - Material PETG or ASA, layer height 0.2 mm, no supports.
@@ -54,6 +90,30 @@ The bosses have the same diameter and position as the screw posts of the enclosu
 
 - Soldering jig against the board, the LEDs (nominal dimensions and largest datasheet dimensions, bend position ±0.3 mm), the receiver U5, the socket J2, a plugged DevKit, the parts C28, R44 and U12 of the Pro boards and the screw heads: no overlap.
 - Bent LEDs (nominal and largest dimensions) against the base and the lid of the enclosure of this revision: no overlap.
+
+## Anleitung
+
+Das Übersichtsbild zeigt die Schritte in der Reihenfolge, die Einzelbilder folgen darunter. Die Beschriftung der Bilder ist englisch.
+
+![Übersicht aller Schritte](tools_howto.png)
+
+**1. Die beiden Werkzeuge.** Der Biegeblock formt die Beine einer LED, die Einlötlehre hält beim Löten alle 3 liegenden LEDs. Die Lehre dieser Fassung hat zwischen zwei LEDs eine Aussparung für den Infrarot-Empfänger U5.
+
+**2a. Biegen, LED einlegen.** Die LED liegt mit der Rückseite des Kragens am Anschlag in der Mulde des Blocks. Das lange Bein (Anode) liegt auf der mit „A“ markierten Seite.
+
+
+**2b. Biegen, herunterdrücken.** Beide Beine werden über die Kante in die zwei Rillen gedrückt. Die Biegung liegt 3 mm vom Kragen entfernt.
+
+**3. Einsetzen.** Die gebogenen LEDs werden von der Bestückungsseite eingesteckt. Die Anode (langes Bein) kommt in das eckige Pad, der Kragen liegt flach auf der Platine und die LED zeigt über die Platinenkante hinaus.
+
+**4. Lehre aufsetzen.** Die Einlötlehre wird von oben über die LEDs gesenkt. Ihre beiden Dome sitzen auf den zwei oberen Befestigungslöchern und werden von unten mit zwei Schrauben M3 x 8 gehalten.
+
+**5. Löten.** Die Platine wird umgedreht, sodass die LEDs in den Schlitzen der Lehre anliegen. Die Beine werden auf der Unterseite verlötet und anschließend gekürzt.
+
+**6. Ergebnis.** Alle LEDs zeigen in dieselbe Richtung und stehen gleich weit heraus. Die Spitzen liegen 1,9 mm außerhalb der Außenfläche der Gehäusewand.
+
+
+Die Bilder sind aus den 3D-Modellen gerendert. Platine und Gehäusewand sind vereinfacht dargestellt.
 
 ## Licence
 
