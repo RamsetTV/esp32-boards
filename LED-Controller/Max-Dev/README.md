@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Deprecated – superseded by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
+**Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
 <img src="../images/LED-Controller-Max-Dev_V2.6_3d.png" alt="3D view of the LED-Controller Max Dev V2.6" width="640">
 
@@ -62,15 +62,15 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Ma
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md) | 2026-11-08 | design, deprecated | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | oldest published revision: the first state (V2.0) with separate measuring lines from both INA226 to their measuring resistors and the capacitor C34 directly at the input of the 5 V converter U10 |
-| [V2.2](V2.2/README.md) | 2026-11-21 | design, deprecated | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diodes D8 and D9 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for the inputs |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design, deprecated | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side; second row "+ D -" above the output LEDs; fuse text also names the USB-C input J3 |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design, deprecated | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | XT60 connector and DC socket moved toward the board edge |
-| [V2.5](V2.5/README.md) | 2026-11-26 | design, deprecated | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | microphone connectors moved 5.08 mm away from the top edge, so that a round microphone module fits on the board |
-| [V2.6](V2.6/README.md) | 2026-12-12 | design, deprecated | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the plated holes and slots; text printed on the board in English; input for USB-C Power Delivery removed |
+| [V2.1](V2.1/README.md) | 2026-11-08 | design, discontinued | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | oldest published revision: the first state (V2.0) with separate measuring lines from both INA226 to their measuring resistors and the capacitor C34 directly at the input of the 5 V converter U10 |
+| [V2.2](V2.2/README.md) | 2026-11-21 | design, discontinued | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diodes D8 and D9 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for the inputs |
+| [V2.3](V2.3/README.md) | 2026-11-22 | design, discontinued | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side; second row "+ D -" above the output LEDs; fuse text also names the USB-C input J3 |
+| [V2.4](V2.4/README.md) | 2026-11-22 | design, discontinued | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | XT60 connector and DC socket moved toward the board edge |
+| [V2.5](V2.5/README.md) | 2026-11-26 | design, discontinued | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | microphone connectors moved 5.08 mm away from the top edge, so that a round microphone module fits on the board |
+| [V2.6](V2.6/README.md) | 2026-12-12 | design, discontinued | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the plated holes and slots; text printed on the board in English; input for USB-C Power Delivery removed |
 | [Max V2.7](../Max/V2.7/README.md) | 2026-12-12 | design | see the page [Max](../Max/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit |
 
-The revisions V2.1 to V2.6 with a plug-in ESP32 DevKit are superseded by the [Max](../Max/README.md). They are not developed further and are not recommended for new builds. There is no enclosure for this variant.
+The revisions V2.1 to V2.6 with a plug-in ESP32 DevKit are discontinued and replaced by the [Max](../Max/README.md). They are not developed further and are not recommended for new builds. There is no enclosure for this variant.
 
 ## Known Issues
 
@@ -116,7 +116,7 @@ The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
 
 # LED-Controller Max Dev
 
-**Abgelöst durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+**Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
 
 <img src="../images/LED-Controller-Max-Dev_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Dev V2.6" width="640">
 
@@ -176,15 +176,15 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, 
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | älteste veröffentlichte Fassung: der erste Stand (V2.0) mit eigenen Messleitungen von beiden INA226 zu ihren Messwiderständen und dem Kondensator C34 direkt am Eingang des 5-V-Wandlers U10 |
-| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Dioden D8 und D9 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für die Eingänge aufgedruckt |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf, abgelöst | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet; zweite Zeile „+ D -“ über den Ausgangs-LEDs; Sicherungstext nennt auch den USB-C-Eingang J3 |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, abgelöst | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse zum Platinenrand hin versetzt |
-| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, abgelöst | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 5,08 mm von der oberen Kante weg versetzt, sodass ein rundes Mikrofonmodul auf die Platine passt |
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, abgelöst | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an den durchkontaktierten Bohrungen und Schlitzen; Aufdruck auf der Platine englisch; Eingang für USB-C Power Delivery entfallen |
+| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, eingestellt | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | älteste veröffentlichte Fassung: der erste Stand (V2.0) mit eigenen Messleitungen von beiden INA226 zu ihren Messwiderständen und dem Kondensator C34 direkt am Eingang des 5-V-Wandlers U10 |
+| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf, eingestellt | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Dioden D8 und D9 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für die Eingänge aufgedruckt |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf, eingestellt | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet; zweite Zeile „+ D -“ über den Ausgangs-LEDs; Sicherungstext nennt auch den USB-C-Eingang J3 |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, eingestellt | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse zum Platinenrand hin versetzt |
+| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, eingestellt | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 5,08 mm von der oberen Kante weg versetzt, sodass ein rundes Mikrofonmodul auf die Platine passt |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, eingestellt | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an den durchkontaktierten Bohrungen und Schlitzen; Aufdruck auf der Platine englisch; Eingang für USB-C Power Delivery entfallen |
 | [Max V2.7](../Max/V2.7/README.md#deutsch) | 12.12.2026 | Entwurf | siehe die Seite [Max](../Max/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
 
-Die Fassungen V2.1 bis V2.6 mit gestecktem ESP32 DevKit werden durch die [Max](../Max/README.md#deutsch) abgelöst. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Für diese Variante gibt es kein Gehäuse.
+Die Fassungen V2.1 bis V2.6 mit gestecktem ESP32 DevKit sind eingestellt und werden durch die [Max](../Max/README.md#deutsch) ersetzt. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Für diese Variante gibt es kein Gehäuse.
 
 ## Bekannte Fehler
 

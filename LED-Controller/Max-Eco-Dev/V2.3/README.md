@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design, deprecated.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Eco Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
+**Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Eco Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
 
 The text printed on the board and the schematic PDFs carry the earlier name "Max Eco". The name of this variant is now Max Eco Dev.
 
@@ -53,7 +53,7 @@ A known fault of this revision that is corrected in a later revision concerns th
 
 # LED-Controller Max Eco Dev V2.3
 
-**Status: Entwurf, abgelöst.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Eco Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
+**Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Eco Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
 
 Der Aufdruck auf der Platine und die Schaltplan-PDF tragen den früheren Namen „Max Eco“. Der Name dieser Variante lautet jetzt Max Eco Dev.
 

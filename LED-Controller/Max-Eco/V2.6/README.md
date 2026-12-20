@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Deprecated – superseded by the [Max V2.7](../../Max/V2.7/README.md).** Status: design. This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
+**Discontinued, replaced by the [Max V2.7](../../Max/V2.7/README.md).** Status: design. This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
 <img src="../../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D view of the LED-Controller Max Eco V2.6" width="640">
 
@@ -59,7 +59,7 @@ The revision has not been tested in hardware. This variant is not developed furt
 
 # LED-Controller Max Eco V2.6
 
-**Abgelöst durch die [Max V2.7](../../Max/V2.7/README.md#deutsch).** Status: Entwurf. Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+**Eingestellt, ersetzt durch die [Max V2.7](../../Max/V2.7/README.md#deutsch).** Status: Entwurf. Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
 
 <img src="../../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco V2.6" width="640">
 

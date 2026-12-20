@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: hardware-verified revision (partly), superseded.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
+**Status: hardware-verified revision (partly), discontinued.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
 
@@ -44,7 +44,7 @@ V2.0 is the first revision of the [LED-Controller Lite Dev](../README.md) with a
 
 # LED-Controller Lite Dev V2.0
 
-**Status: in Hardware geprüfte Fassung (teilweise), abgelöst.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch), [Was auf der V2.0 getestet ist](../README.md#deutsch). Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
+**Status: in Hardware geprüfte Fassung (teilweise), eingestellt.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch), [Was auf der V2.0 getestet ist](../README.md#deutsch). Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
 

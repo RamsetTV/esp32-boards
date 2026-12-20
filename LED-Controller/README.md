@@ -8,7 +8,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 
 **Prototypes, work in progress.** Only the Lite Dev has a revision that is verified in hardware (V2.0, partly). All other variants and revisions have the status design and have not been tested in hardware.
 
-The variants with a soldered ESP module are developed further: Nano, Mini, Lite and Max. The Lite Dev is superseded by the [Lite](Lite/). The Max Dev, the Max Eco Dev and the Max Eco are deprecated and superseded by the [Max](Max/). The files of the superseded variants stay online, but they are not recommended for new builds.
+The variants with a soldered ESP module are developed further: Nano, Mini, Lite and Max. The Lite Dev is discontinued and replaced by the [Lite](Lite/). The Max Dev, the Max Eco Dev and the Max Eco are discontinued and replaced by the [Max](Max/). The files of the discontinued variants stay online, but they are not recommended for new builds.
 
 ## Variants that are developed further
 
@@ -54,20 +54,20 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 <sub>*8 Ethernet port with an RJ45 socket on the board, in addition to Wi-Fi.</sub><br>
 <sub>*9 On the Lite V2.8.1, the area in front of the antenna of the ESP module is free of copper, parts and holes on all layers and 15 mm wide.</sub>
 
-## Superseded variants
+## Discontinued variants
 
 | Variant | Short description | State |
 |---|---|---|
-| [Lite Dev](Lite-Dev/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Superseded by the [Lite](Lite/); not recommended for new builds. V2.0 is partly verified in hardware and has known faults. V2.1 to V2.6 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
-| [Max Eco Dev](Max-Eco-Dev/) | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Deprecated, superseded by the [Max](Max/). Revisions V2.1 to V2.6, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
-| [Max Dev](Max-Dev/) | same as Max Eco Dev, with an additional input for an external 5 V supply | Deprecated, superseded by the [Max](Max/). Revisions V2.1 to V2.6, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
-| [Max Eco](Max-Eco/) | same as Max Eco Dev, with a soldered ESP32-S3 module | Deprecated, superseded by the [Max](Max/). Revision V2.6 with the status design. Not recommended for new builds. |
+| [Lite Dev](Lite-Dev/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued, replaced by the [Lite](Lite/); not recommended for new builds. V2.0 is partly verified in hardware and has known faults. V2.1 to V2.6 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
+| [Max Eco Dev](Max-Eco-Dev/) | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued, replaced by the [Max](Max/). Revisions V2.1 to V2.6, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
+| [Max Dev](Max-Dev/) | same as Max Eco Dev, with an additional input for an external 5 V supply | Discontinued, replaced by the [Max](Max/). Revisions V2.1 to V2.6, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
+| [Max Eco](Max-Eco/) | same as Max Eco Dev, with a soldered ESP32-S3 module | Discontinued, replaced by the [Max](Max/). Revision V2.6 with the status design. Not recommended for new builds. |
 
 | | Lite Dev | Max Eco Dev | Max Dev | Max Eco |
 |---|:---:|:---:|:---:|:---:|
 | Preview | <img src="images/LED-Controller-Lite-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Lite Dev V2.6"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Eco Dev V2.6"> | <img src="images/LED-Controller-Max-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Dev V2.6"> | <img src="images/LED-Controller-Max-Eco_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Eco V2.6"> |
 | Revision in this table | V2.6 | V2.6 | V2.6 | V2.6 |
-| Status | design, superseded (**V2.0: hardware-verified revision (partly)**) | design, deprecated | design, deprecated | design, deprecated |
+| Status | design, discontinued (**V2.0: hardware-verified revision (partly)**) | design, discontinued | design, discontinued | design, discontinued |
 | ESP module | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32-S3, soldered |
 | Outputs with the supply voltage | 4 | 4 | 4 | 4 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
@@ -119,7 +119,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 
 **Prototypen, Work in Progress.** Nur die Lite Dev hat eine Fassung, die in Hardware geprüft ist (V2.0, teilweise). Alle anderen Varianten und Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
 
-Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, Lite und Max. Die Lite Dev ist durch die [Lite](Lite/README.md#deutsch) abgelöst. Max Dev, Max Eco Dev und Max Eco sind abgelöst durch die [Max](Max/README.md#deutsch). Die Dateien der abgelösten Varianten bleiben online, werden aber für Neubauten nicht empfohlen.
+Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, Lite und Max. Die Lite Dev ist eingestellt und durch die [Lite](Lite/README.md#deutsch) ersetzt. Max Dev, Max Eco Dev und Max Eco sind eingestellt und durch die [Max](Max/README.md#deutsch) ersetzt. Die Dateien der eingestellten Varianten bleiben online, werden aber für Neubauten nicht empfohlen.
 
 ## Varianten, die weiterentwickelt werden
 
@@ -165,20 +165,20 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 <sub>*8 Ethernet-Anschluss mit RJ45-Buchse auf der Platine, zusätzlich zum WLAN.</sub><br>
 <sub>*9 Bei der Lite V2.8.1 ist der Bereich vor der Antenne des ESP-Moduls auf allen Lagen frei von Kupfer, Bauteilen und Löchern und 15 mm breit.</sub>
 
-## Abgelöste Varianten
+## Eingestellte Varianten
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Lite Dev](Lite-Dev/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Lite](Lite/README.md#deutsch); für Neubauten nicht empfohlen. V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1 bis V2.6 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. |
-| [Max Eco Dev](Max-Eco-Dev/README.md#deutsch) | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Abgelöst durch die [Max](Max/README.md#deutsch). Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
-| [Max Dev](Max-Dev/README.md#deutsch) | wie Max Eco Dev, mit einem zusätzlichen Eingang für eine externe 5-V-Versorgung | Abgelöst durch die [Max](Max/README.md#deutsch). Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
-| [Max Eco](Max-Eco/README.md#deutsch) | wie Max Eco Dev, mit aufgelötetem ESP32-S3-Modul | Abgelöst durch die [Max](Max/README.md#deutsch). Fassung V2.6 mit dem Status Entwurf. Für Neubauten nicht empfohlen. |
+| [Lite Dev](Lite-Dev/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt, ersetzt durch die [Lite](Lite/README.md#deutsch); für Neubauten nicht empfohlen. V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1 bis V2.6 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. |
+| [Max Eco Dev](Max-Eco-Dev/README.md#deutsch) | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt, ersetzt durch die [Max](Max/README.md#deutsch). Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
+| [Max Dev](Max-Dev/README.md#deutsch) | wie Max Eco Dev, mit einem zusätzlichen Eingang für eine externe 5-V-Versorgung | Eingestellt, ersetzt durch die [Max](Max/README.md#deutsch). Fassungen V2.1 bis V2.6, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
+| [Max Eco](Max-Eco/README.md#deutsch) | wie Max Eco Dev, mit aufgelötetem ESP32-S3-Modul | Eingestellt, ersetzt durch die [Max](Max/README.md#deutsch). Fassung V2.6 mit dem Status Entwurf. Für Neubauten nicht empfohlen. |
 
 | | Lite Dev | Max Eco Dev | Max Dev | Max Eco |
 |---|:---:|:---:|:---:|:---:|
 | Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.6"> | <img src="images/LED-Controller-Max-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Dev V2.6"> | <img src="images/LED-Controller-Max-Eco_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Eco V2.6"> |
 | Fassung in dieser Tabelle | V2.6 | V2.6 | V2.6 | V2.6 |
-| Status | Entwurf, abgelöst (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, abgelöst | Entwurf, abgelöst | Entwurf, abgelöst |
+| Status | Entwurf, eingestellt (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, eingestellt | Entwurf, eingestellt | Entwurf, eingestellt |
 | ESP-Modul | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32-S3, aufgelötet |
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 | 4 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |

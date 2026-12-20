@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Deprecated – superseded by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
+**Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
 <img src="../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D view of the LED-Controller Max Eco V2.6" width="640">
 
@@ -58,7 +58,7 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Ma
 
 | Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V2.6](V2.6/README.md) | 2026-12-12 | design, deprecated | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) |
+| [V2.6](V2.6/README.md) | 2026-12-12 | design, discontinued | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) |
 
 V2.6 is the only published revision. There is no enclosure for this variant.
 
@@ -75,7 +75,7 @@ The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
 
 # LED-Controller Max Eco
 
-**Abgelöst durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+**Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
 
 <img src="../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco V2.6" width="640">
 
@@ -131,7 +131,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, 
 
 | Fassung | Datum | Status | Hier vorhanden |
 |---|---|---|---|
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, abgelöst | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, eingestellt | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) |
 
 Die V2.6 ist die einzige veröffentlichte Fassung. Für diese Variante gibt es kein Gehäuse.
 

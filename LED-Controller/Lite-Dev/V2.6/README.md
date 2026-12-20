@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is superseded by the [Lite](../../Lite/README.md).
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is discontinued and replaced by the [Lite](../../Lite/README.md).
 
 <img src="../../images/LED-Controller-Lite-Dev_V2.6_3d.png" alt="3D view of the LED-Controller Lite Dev V2.6" width="640">
 
@@ -58,7 +58,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Lite Dev V2.6
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist durch die [Lite](../../Lite/README.md#deutsch) abgelöst.
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist eingestellt und durch die [Lite](../../Lite/README.md#deutsch) ersetzt.
 
 <img src="../../images/LED-Controller-Lite-Dev_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6" width="640">
 
