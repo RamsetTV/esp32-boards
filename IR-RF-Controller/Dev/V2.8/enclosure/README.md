@@ -117,6 +117,10 @@ The source file contains one further part. This folder contains no print file fo
 - The screws M3 × 16 cut their own thread in the screw posts of the lid, the XLR screws in the ears of the connectors.
 - The XLR front panels with the screws are not verified by a print. Neutrik gives no panel thickness for these connectors; the 2.0 mm are derived from the travel of the release lever and the length of the screw.
 
+## Tools
+
+The folder [`tools/`](tools/README.md) contains a bending block and a soldering jig for the horizontal infrared LEDs of this board revision. The bending block forms the leads of every LED with the same distance between the LED and the bend. The soldering jig holds all horizontal infrared LEDs at the same height and in the same direction while they are soldered.
+
 ## Licence
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
@@ -248,6 +252,10 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 - Eine Wandlasche des Bodens befindet sich direkt unter den Antennenanschlüssen.
 - Die Schrauben M3 × 16 schneiden ihr Gewinde selbst in die Schraubdome des Deckels, die XLR-Schrauben in die Ohren der Anschlüsse.
 - Die XLR-Frontplatten mit den Schrauben sind nicht durch einen Druck geprüft. Neutrik nennt für diese Anschlüsse keine Frontplattenstärke; die 2,0 mm sind aus dem Weg des Entriegelungshebels und der Länge der Schraube abgeleitet.
+
+## Werkzeuge
+
+Der Ordner [`tools/`](tools/README.md) enthält einen Biegeblock und eine Einlötlehre für die liegenden Infrarot-LEDs dieser Fassung der Platine. Der Biegeblock biegt die Beine jeder LED mit demselben Abstand zwischen LED und Biegung. Die Einlötlehre hält beim Löten alle liegenden Infrarot-LEDs in derselben Höhe und Richtung.
 
 ## Lizenz
 

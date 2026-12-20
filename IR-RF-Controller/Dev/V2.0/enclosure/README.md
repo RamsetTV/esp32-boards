@@ -116,6 +116,10 @@ The source file contains one further part. This folder contains no print file fo
 - One wall tab of the base is located directly below the antenna connectors.
 - The screws cut their own thread in the screw posts of the lid.
 
+## Tools
+
+The folder [`tools/`](tools/README.md) contains a bending block and a soldering jig for the horizontal infrared LEDs of this board revision. The bending block forms the leads of every LED with the same distance between the LED and the bend. The soldering jig holds all horizontal infrared LEDs at the same height and in the same direction while they are soldered.
+
 ## Licence
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
@@ -246,6 +250,10 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 - Bei dieser Platine liegen die drei liegenden Infrarot-LEDs (LED2, LED3, LED4) 4,06 mm weiter innen auf der Platine als bei der V1.3 (y = 86,36 mm statt 90,42 mm). Ob die Kuppen dieser LEDs das Fenster in der oberen Wand erreichen, wurde nicht an einer Platine geprüft.
 - Eine Wandlasche des Bodens befindet sich direkt unter den Antennenanschlüssen.
 - Die Schrauben schneiden ihr Gewinde selbst in die Schraubdome des Deckels.
+
+## Werkzeuge
+
+Der Ordner [`tools/`](tools/README.md) enthält einen Biegeblock und eine Einlötlehre für die liegenden Infrarot-LEDs dieser Fassung der Platine. Der Biegeblock biegt die Beine jeder LED mit demselben Abstand zwischen LED und Biegung. Die Einlötlehre hält beim Löten alle liegenden Infrarot-LEDs in derselben Höhe und Richtung.
 
 ## Lizenz
 
