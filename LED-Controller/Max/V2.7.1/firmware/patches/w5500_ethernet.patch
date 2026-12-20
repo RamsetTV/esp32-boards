@@ -1,0 +1,2268 @@
+Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
+Modified by RamsetTV. Date of the modification: 2026-12-09.
+Change: Wired network through a W5500 SPI Ethernet controller (build flags WLED_USE_ETHERNET and WLED_USE_W5500). Wi-Fi stays available.
+Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder). The files esp_eth_mac_w5500.c, esp_eth_phy_w5500.c and w5500.h in the folder wled00/src/dependencies/w5500 are taken from ESP-IDF v4.4.8 and are licensed under the Apache License 2.0 (file LICENSE-ESP-IDF.txt in the same folder).
+
+diff --git a/wled00/bus_wrapper.h b/wled00/bus_wrapper.h
+index 15b5b0a..90dcd64 100644
+--- a/wled00/bus_wrapper.h
++++ b/wled00/bus_wrapper.h
+@@ -304,7 +304,7 @@
+ #endif
+ 
+ //APA102
+-#ifdef WLED_USE_ETHERNET
++#if defined(WLED_USE_ETHERNET) && !defined(WLED_USE_W5500)  // with the W5500 the SPI3 host belongs to the Ethernet chip
+ // fix for #2542 (by @BlackBird77)
+ #define B_HS_DOT_3 NeoPixelBus<DotStarBgrFeature, DotStarEsp32HspiHzMethod> //hardware HSPI (was DotStarEsp32DmaHspi5MhzMethod in NPB @ 2.6.9)
+ #else
+@@ -321,7 +321,7 @@
+ #define B_SS_LPO_3 NeoPixelBus<Lpd6803GrbFeature, Lpd6803Method>
+ 
+ //WS2801
+-#ifdef WLED_USE_ETHERNET
++#if defined(WLED_USE_ETHERNET) && !defined(WLED_USE_W5500)
+ #define B_HS_WS1_3 NeoPixelBus<NeoRbgFeature, Ws2801MethodBase<TwoWireHspiImple<SpiSpeedHz>>>
+ #else
+ #define B_HS_WS1_3 NeoPixelBus<NeoRbgFeature, Ws2801SpiHzMethod>
+diff --git a/wled00/cfg.cpp b/wled00/cfg.cpp
+index 2e458e7..aa3250a 100644
+--- a/wled00/cfg.cpp
++++ b/wled00/cfg.cpp
+@@ -918,6 +918,11 @@ void serializeConfig(JsonObject root) {
+   ethernet["type"] = ethernetType;
+   if (ethernetType != WLED_ETH_NONE && ethernetType < WLED_NUM_ETH_TYPES) {
+     JsonArray pins = ethernet.createNestedArray("pin");
++#ifdef WLED_USE_W5500
++    if (ethernetType == WLED_ETH_W5500) {
++      if (W5500Eth.isStarted()) for (unsigned p=0; p<WLED_W5500_PIN_COUNT; p++) if (w5500_pins[p] >= 0) pins.add(w5500_pins[p]);
++    } else {
++#endif
+     for (unsigned p=0; p<WLED_ETH_RSVD_PINS_COUNT; p++) pins.add(esp32_nonconfigurable_ethernet_pins[p].pin);
+     if (ethernetBoards[ethernetType].eth_power>=0)     pins.add(ethernetBoards[ethernetType].eth_power);
+     if (ethernetBoards[ethernetType].eth_mdc>=0)       pins.add(ethernetBoards[ethernetType].eth_mdc);
+@@ -934,6 +939,9 @@ void serializeConfig(JsonObject root) {
+         pins.add(17);
+         break;
+     }
++#ifdef WLED_USE_W5500
++    }
++#endif
+   }
+ #endif
+ 
+diff --git a/wled00/const.h b/wled00/const.h
+index 04ff8de..d2ef761 100644
+--- a/wled00/const.h
++++ b/wled00/const.h
+@@ -395,7 +395,17 @@ static_assert(WLED_MAX_BUSSES <= 32, "WLED_MAX_BUSSES exceeds hard limit");
+ #define BTN_TYPE_TOUCH_SWITCH     9
+ 
+ //Ethernet board types
+-#define WLED_NUM_ETH_TYPES        16
++#ifdef WLED_USE_W5500
++  #ifndef WLED_USE_ETHERNET
++    #error "WLED_USE_W5500 requires WLED_USE_ETHERNET"
++  #endif
++  #ifndef ARDUINO_ARCH_ESP32
++    #error "WLED_USE_W5500 is only available on ESP32"
++  #endif
++  #define WLED_NUM_ETH_TYPES      17
++#else
++  #define WLED_NUM_ETH_TYPES      16
++#endif
+ 
+ 
+ #define WLED_ETH_NONE              0
+@@ -414,6 +424,58 @@ static_assert(WLED_MAX_BUSSES <= 32, "WLED_MAX_BUSSES exceeds hard limit");
+ #define WLED_ETH_GLEDOPTO         13
+ #define WLED_ETH_QUINLED_V4_UNOQUAD  14
+ #define WLED_ETH_QUINLED_V4_OCTA     15
++#define WLED_ETH_W5500               16  // W5500 SPI Ethernet module, pins and SPI clock from build flags (only with WLED_USE_W5500)
++
++#ifdef WLED_USE_W5500
++// SPI Ethernet W5500: pins and bus settings are set at build time (-D W5500_SCK=... etc., GPIO number, -1 = not connected).
++// The default values below are placeholders for a breadboard test and must be checked against the real wiring.
++#ifndef W5500_SCK
++  #define W5500_SCK            12
++#endif
++#ifndef W5500_MISO
++  #define W5500_MISO           13
++#endif
++#ifndef W5500_MOSI
++  #define W5500_MOSI           11
++#endif
++#ifndef W5500_CS
++  #define W5500_CS             10
++#endif
++#ifndef W5500_INT
++  #define W5500_INT            14   // interrupt output of the W5500 (active low), required
++#endif
++#ifndef W5500_RST
++  #define W5500_RST            -1   // reset input of the W5500, -1 = not connected (software reset only)
++#endif
++#ifndef W5500_SPI_CLOCK_MHZ
++  #define W5500_SPI_CLOCK_MHZ  20
++#endif
++#ifndef W5500_RESET_LOW_US
++  #define W5500_RESET_LOW_US    2000   // RSTn low time in microseconds (datasheet W5500 v1.1.0, 5.5.1: at least 500)
++#endif
++#if W5500_RESET_LOW_US < 500
++  #error W5500_RESET_LOW_US must be at least 500 (W5500 datasheet v1.1.0, 5.5.1, RSTn low time)
++#endif
++#ifndef W5500_RESET_WAIT_MS
++  #define W5500_RESET_WAIT_MS    2      // wait after RSTn goes high (datasheet: PLL lock at most 1 ms)
++#endif
++#ifndef W5500_READY_TIMEOUT_MS
++  #define W5500_READY_TIMEOUT_MS 100    // maximum time to wait until the version register answers
++#endif
++#if W5500_SPI_CLOCK_MHZ > 26
++  #warning W5500_SPI_CLOCK_MHZ above 26: SPI pins routed through the GPIO matrix support at most 26 MHz in full duplex (ESP-IDF 4.4.8 SPI master)
++#endif
++
++#ifndef W5500_SPI_HOST
++  #define W5500_SPI_HOST       SPI3_HOST   // ESP32-S3: not the host of flash / PSRAM (SPI0/1) and not SPI2, which the global Arduino SPI object uses (SPI.begin() with SPI pins of the settings page)
++#endif
++#ifndef W5500_RX_TASK_STACK
++  #define W5500_RX_TASK_STACK  4096
++#endif
++#ifndef W5500_RX_TASK_PRIO
++  #define W5500_RX_TASK_PRIO   15
++#endif
++#endif
+ 
+ 
+ //Hue error codes
+diff --git a/wled00/data/settings_wifi.htm b/wled00/data/settings_wifi.htm
+index d06d501..ff8e334 100644
+--- a/wled00/data/settings_wifi.htm
++++ b/wled00/data/settings_wifi.htm
+@@ -241,6 +241,7 @@ Static subnet mask:<br>
+ 			<option value="3">WESP32</option>
+ 			<option value="1">WT32-ETH01</option>
+ 			<option value="13">Gledopto</option>
++			<option value="16" id="ethw">W5500 (build flags)</option>
+ 		</select><br><br>
+ 	</div>
+ 	<div class="sec">
+diff --git a/wled00/network.cpp b/wled00/network.cpp
+index 606fa65..c53f0c3 100644
+--- a/wled00/network.cpp
++++ b/wled00/network.cpp
+@@ -1,6 +1,9 @@
+ #include "wled.h"
+ #include "fcn_declare.h"
+ #include "wled_ethernet.h"
++#ifdef WLED_USE_W5500
++#include "w5500_eth.h"
++#endif
+ 
+ 
+ #if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_ETHERNET)
+@@ -175,8 +178,66 @@ const ethernet_settings ethernetBoards[] = {
+     ETH_PHY_LAN8720,     // eth_type
+     ETH_CLOCK_GPIO0_IN   // eth_clk_mode
+   },
++
++#ifdef WLED_USE_W5500
++ // WLED_ETH_W5500 (16) - W5500 SPI Ethernet module. The RMII settings of this table do not apply, the pins and the
++ // SPI clock come from the build flags (see const.h); the entry only keeps the table size in line with WLED_NUM_ETH_TYPES.
++  {
++    0,                   // eth_address
++    -1,                  // eth_power
++    -1,                  // eth_mdc
++    -1,                  // eth_mdio
++    ETH_PHY_LAN8720,     // eth_type
++    ETH_CLOCK_GPIO0_IN   // eth_clk_mode
++  },
++#endif
+ };
+ 
++#ifdef WLED_USE_W5500
++// SCK, MOSI, MISO, CS, INT, RST (-1 = not connected)
++const int8_t w5500_pins[WLED_W5500_PIN_COUNT] = { W5500_SCK, W5500_MOSI, W5500_MISO, W5500_CS, W5500_INT, W5500_RST };
++
++// Starts the W5500. Pins are allocated here and released again if the module does not start.
++static bool initW5500()
++{
++  // pins must be usable GPIOs of this chip (flash, PSRAM and USB pins are refused); the pin manager would accept any pin for Ethernet
++  const bool pinIsOutput[WLED_W5500_PIN_COUNT] = { true, true, false, true, false, true };
++  for (unsigned i = 0; i < WLED_W5500_PIN_COUNT; i++) {
++    if (w5500_pins[i] >= 0 && !PinManager::isPinOk(w5500_pins[i], pinIsOutput[i])) {
++      DEBUG_PRINTF_P(PSTR("initE: W5500 pin %d is not usable\n"), (int)w5500_pins[i]);
++      return false;
++    }
++  }
++  if (w5500_pins[4] < 0) return false;   // INT is required
++  managed_pin_type pinsToAllocate[WLED_W5500_PIN_COUNT] = {
++    { (int8_t)W5500_SCK,  true  },
++    { (int8_t)W5500_MOSI, true  },
++    { (int8_t)W5500_MISO, false },
++    { (int8_t)W5500_CS,   true  },
++    { (int8_t)W5500_INT,  false },
++    { (int8_t)W5500_RST,  true  },   // optional, -1 = no-op
++  };
++  if (!PinManager::allocateMultiplePins(pinsToAllocate, WLED_W5500_PIN_COUNT, PinOwner::Ethernet)) {
++    DEBUG_PRINTLN(F("initE: Failed to allocate W5500 pins"));
++    return false;
++  }
++
++  bool started;
++  // https://github.com/wled/WLED/issues/5247 (static address as for the other Ethernet types)
++  if (multiWiFi[0].staticIP != (uint32_t)0x00000000 && multiWiFi[0].staticGW != (uint32_t)0x00000000) {
++    started = W5500Eth.begin(multiWiFi[0].staticIP, multiWiFi[0].staticGW, multiWiFi[0].staticSN, dnsAddress);
++  } else {
++    started = W5500Eth.begin(IPAddress((uint32_t)0), IPAddress((uint32_t)0), IPAddress((uint32_t)0), IPAddress((uint32_t)0));
++  }
++  if (!started) {
++    DEBUG_PRINTLN(F("initE: W5500 not started"));
++    PinManager::deallocateMultiplePins(pinsToAllocate, WLED_W5500_PIN_COUNT, PinOwner::Ethernet);
++    return false;
++  }
++  return true;
++}
++#endif
++
+ // sanity checks for ethernet config table and WLED_ETH_DEFAULT
+ static_assert((sizeof(ethernetBoards)/sizeof(ethernetBoards[0])) == WLED_NUM_ETH_TYPES, "WLED_NUM_ETH_TYPES does not match size of ethernetBoards[] table.");
+ #ifdef WLED_ETH_DEFAULT
+@@ -201,6 +262,15 @@ bool initEthernet()
+ 
+   DEBUG_PRINTF_P(PSTR("initE: Attempting ETH config: %d\n"), ethernetType);
+ 
++#ifdef WLED_USE_W5500
++  if (ethernetType == WLED_ETH_W5500) {
++    if (!initW5500()) return false;
++    successfullyConfiguredEthernet = true;
++    DEBUG_PRINTLN(F("initE: *** W5500 Ethernet successfully configured! ***"));
++    return true;
++  }
++#endif
++
+   // Ethernet initialization should only succeed once -- else reboot required
+   ethernet_settings es = ethernetBoards[ethernetType];
+   managed_pin_type pinsToAllocate[10] = {
+@@ -481,6 +551,9 @@ void WiFiEvent(WiFiEvent_t event)
+     case ARDUINO_EVENT_ETH_CONNECTED:
+       {
+       DEBUG_PRINTLN(F("ETH-E: Connected"));
++      #ifdef WLED_USE_W5500
++      W5500Eth.wledSawLink = true;
++      #endif
+       if (!apActive) {
+         WiFi.disconnect(true); // disable WiFi entirely
+       }
+diff --git a/wled00/src/dependencies/network/Network.cpp b/wled00/src/dependencies/network/Network.cpp
+index dbc2707..ab431ed 100644
+--- a/wled00/src/dependencies/network/Network.cpp
++++ b/wled00/src/dependencies/network/Network.cpp
+@@ -1,4 +1,7 @@
+ #include "Network.h"
++#if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_W5500)
++#include "../../../w5500_eth.h"
++#endif
+ 
+ IPAddress NetworkClass::localIP()
+ {
+@@ -8,6 +11,12 @@ IPAddress NetworkClass::localIP()
+   if (localIP[0] != 0) {
+     return localIP;
+   }
++#endif
++#if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_W5500)
++  localIP = W5500Eth.linkUp() ? W5500Eth.localIP() : IPAddress();
++  if (localIP[0] != 0) {
++    return localIP;
++  }
+ #endif
+   localIP = WiFi.localIP();
+   if (localIP[0] != 0) {
+@@ -23,6 +32,11 @@ IPAddress NetworkClass::subnetMask()
+   if (ETH.localIP()[0] != 0) {
+     return ETH.subnetMask();
+   }
++#endif
++#if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_W5500)
++  if (W5500Eth.linkUp() && W5500Eth.localIP()[0] != 0) {
++    return W5500Eth.subnetMask();
++  }
+ #endif
+   if (WiFi.localIP()[0] != 0) {
+     return WiFi.subnetMask();
+@@ -36,6 +50,11 @@ IPAddress NetworkClass::gatewayIP()
+   if (ETH.localIP()[0] != 0) {
+       return ETH.gatewayIP();
+   }
++#endif
++#if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_W5500)
++  if (W5500Eth.linkUp() && W5500Eth.localIP()[0] != 0) {
++      return W5500Eth.gatewayIP();
++  }
+ #endif
+   if (WiFi.localIP()[0] != 0) {
+       return WiFi.gatewayIP();
+@@ -45,6 +64,12 @@ IPAddress NetworkClass::gatewayIP()
+ 
+ void NetworkClass::localMAC(uint8_t* MAC)
+ {
++#if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_W5500)
++  if (W5500Eth.isStarted()) {
++    W5500Eth.macAddress(MAC);
++    return;
++  }
++#endif
+ #if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_ETHERNET)
+   // ETH.macAddress(MAC); // Does not work because of missing ETHClass:: in ETH.ccp
+ 
+@@ -78,6 +103,11 @@ bool NetworkClass::isConnected()
+ 
+ bool NetworkClass::isEthernet()
+ {
++#if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_W5500)
++  if (W5500Eth.isStarted()) {
++    return (W5500Eth.localIP()[0] != 0) && W5500Eth.linkUp();
++  }
++#endif
+ #if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_ETHERNET)
+   return (ETH.localIP()[0] != 0) && ETH.linkUp();
+ #endif
+diff --git a/wled00/src/dependencies/w5500/LICENSE-ESP-IDF.txt b/wled00/src/dependencies/w5500/LICENSE-ESP-IDF.txt
+new file mode 100644
+index 0000000..d645695
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/LICENSE-ESP-IDF.txt
+@@ -0,0 +1,202 @@
++
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS
++
++   APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "[]"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++   Copyright [yyyy] [name of copyright owner]
++
++   Licensed under the Apache License, Version 2.0 (the "License");
++   you may not use this file except in compliance with the License.
++   You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++   Unless required by applicable law or agreed to in writing, software
++   distributed under the License is distributed on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++   See the License for the specific language governing permissions and
++   limitations under the License.
+diff --git a/wled00/src/dependencies/w5500/README.txt b/wled00/src/dependencies/w5500/README.txt
+new file mode 100644
+index 0000000..5929c16
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/README.txt
+@@ -0,0 +1,12 @@
++W5500 SPI Ethernet driver for the ESP32 (used by wled00/w5500_eth.cpp, build flag WLED_USE_W5500)
++
++esp_eth_mac_w5500.c, esp_eth_phy_w5500.c, w5500.h
++  Source: ESP-IDF v4.4.8, https://github.com/espressif/esp-idf/tree/v4.4.8/components/esp_eth/src
++  Copyright Espressif Systems (Shanghai) PTE LTD, Apache License 2.0 (LICENSE-ESP-IDF.txt, header of each file).
++  Changed: one block added after the license header of the two .c files (define of CONFIG_ETH_SPI_ETHERNET_W5500, reason
++  given in the comment there). Nothing else is changed.
++  Why these files are here: the precompiled library libesp_eth.a of the Arduino core 2.0.18 (ESP-IDF 4.4.8) does not contain
++  the W5500 driver.
++
++w5500_glue.c, w5500_glue.h
++  Part of WLED. Wrappers that make the driver functions usable from C++ and a read of the chip version register.
+diff --git a/wled00/src/dependencies/w5500/esp_eth_mac_w5500.c b/wled00/src/dependencies/w5500/esp_eth_mac_w5500.c
+new file mode 100644
+index 0000000..0c1a77d
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/esp_eth_mac_w5500.c
+@@ -0,0 +1,817 @@
++// Copyright 2020 Espressif Systems (Shanghai) PTE LTD
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++//
++// Source: ESP-IDF v4.4.8, components/esp_eth/src/esp_eth_mac_w5500.c
++// Modification for WLED: the following define is added, because the precompiled
++// Arduino core 2.0.18 is configured without CONFIG_ETH_SPI_ETHERNET_W5500, so the W5500
++// declarations in esp_eth_mac.h / esp_eth_phy.h are otherwise hidden. Nothing else is changed.
++#ifndef CONFIG_ETH_SPI_ETHERNET_W5500
++#define CONFIG_ETH_SPI_ETHERNET_W5500 1
++#endif
++#include <string.h>
++#include <stdlib.h>
++#include <sys/cdefs.h>
++#include "driver/gpio.h"
++#include "driver/spi_master.h"
++#include "esp_attr.h"
++#include "esp_log.h"
++#include "esp_check.h"
++#include "esp_eth.h"
++#include "esp_system.h"
++#include "esp_intr_alloc.h"
++#include "esp_heap_caps.h"
++#include "esp_rom_gpio.h"
++#include "freertos/FreeRTOS.h"
++#include "freertos/task.h"
++#include "freertos/semphr.h"
++#include "hal/cpu_hal.h"
++#include "w5500.h"
++#include "sdkconfig.h"
++
++static const char *TAG = "w5500.mac";
++
++#define W5500_SPI_LOCK_TIMEOUT_MS (50)
++#define W5500_TX_MEM_SIZE (0x4000)
++#define W5500_RX_MEM_SIZE (0x4000)
++#define W5500_ETH_MAC_RX_BUF_SIZE_AUTO (0)
++
++typedef struct {
++    uint32_t offset;
++    uint32_t copy_len;
++    uint32_t rx_len;
++    uint32_t remain;
++}__attribute__((packed)) emac_w5500_auto_buf_info_t;
++
++typedef struct {
++    esp_eth_mac_t parent;
++    esp_eth_mediator_t *eth;
++    spi_device_handle_t spi_hdl;
++    SemaphoreHandle_t spi_lock;
++    TaskHandle_t rx_task_hdl;
++    uint32_t sw_reset_timeout_ms;
++    int int_gpio_num;
++    uint8_t addr[6];
++    bool packets_remain;
++    uint8_t *rx_buffer;
++} emac_w5500_t;
++
++static inline bool w5500_lock(emac_w5500_t *emac)
++{
++    return xSemaphoreTake(emac->spi_lock, pdMS_TO_TICKS(W5500_SPI_LOCK_TIMEOUT_MS)) == pdTRUE;
++}
++
++static inline bool w5500_unlock(emac_w5500_t *emac)
++{
++    return xSemaphoreGive(emac->spi_lock) == pdTRUE;
++}
++
++static esp_err_t w5500_write(emac_w5500_t *emac, uint32_t address, const void *value, uint32_t len)
++{
++    esp_err_t ret = ESP_OK;
++
++    spi_transaction_t trans = {
++        .cmd = (address >> W5500_ADDR_OFFSET),
++        .addr = ((address & 0xFFFF) | (W5500_ACCESS_MODE_WRITE << W5500_RWB_OFFSET) | W5500_SPI_OP_MODE_VDM),
++        .length = 8 * len,
++        .tx_buffer = value
++    };
++    if (w5500_lock(emac)) {
++        if (spi_device_polling_transmit(emac->spi_hdl, &trans) != ESP_OK) {
++            ESP_LOGE(TAG, "%s(%d): spi transmit failed", __FUNCTION__, __LINE__);
++            ret = ESP_FAIL;
++        }
++        w5500_unlock(emac);
++    } else {
++        ret = ESP_ERR_TIMEOUT;
++    }
++    return ret;
++}
++
++static esp_err_t w5500_read(emac_w5500_t *emac, uint32_t address, void *value, uint32_t len)
++{
++    esp_err_t ret = ESP_OK;
++
++    spi_transaction_t trans = {
++        .flags = len <= 4 ? SPI_TRANS_USE_RXDATA : 0, // use direct reads for registers to prevent overwrites by 4-byte boundary writes
++        .cmd = (address >> W5500_ADDR_OFFSET),
++        .addr = ((address & 0xFFFF) | (W5500_ACCESS_MODE_READ << W5500_RWB_OFFSET) | W5500_SPI_OP_MODE_VDM),
++        .length = 8 * len,
++        .rx_buffer = value
++    };
++    if (w5500_lock(emac)) {
++        if (spi_device_polling_transmit(emac->spi_hdl, &trans) != ESP_OK) {
++            ESP_LOGE(TAG, "%s(%d): spi transmit failed", __FUNCTION__, __LINE__);
++            ret = ESP_FAIL;
++        }
++        w5500_unlock(emac);
++    } else {
++        ret = ESP_ERR_TIMEOUT;
++    }
++    if ((trans.flags&SPI_TRANS_USE_RXDATA) && len <= 4) {
++        memcpy(value, trans.rx_data, len);  // copy register values to output
++    }
++    return ret;
++}
++
++static esp_err_t w5500_send_command(emac_w5500_t *emac, uint8_t command, uint32_t timeout_ms)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_CR(0), &command, sizeof(command)), err, TAG, "write SCR failed");
++    // after W5500 accepts the command, the command register will be cleared automatically
++    uint32_t to = 0;
++    for (to = 0; to < timeout_ms / 10; to++) {
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_CR(0), &command, sizeof(command)), err, TAG, "read SCR failed");
++        if (!command) {
++            break;
++        }
++        vTaskDelay(pdMS_TO_TICKS(10));
++    }
++    ESP_GOTO_ON_FALSE(to < timeout_ms / 10, ESP_ERR_TIMEOUT, err, TAG, "send command timeout");
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_get_tx_free_size(emac_w5500_t *emac, uint16_t *size)
++{
++    esp_err_t ret = ESP_OK;
++    uint16_t free0, free1 = 0;
++    // read TX_FSR register more than once, until we get the same value
++    // this is a trick because we might be interrupted between reading the high/low part of the TX_FSR register (16 bits in length)
++    do {
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_TX_FSR(0), &free0, sizeof(free0)), err, TAG, "read TX FSR failed");
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_TX_FSR(0), &free1, sizeof(free1)), err, TAG, "read TX FSR failed");
++    } while (free0 != free1);
++
++    *size = __builtin_bswap16(free0);
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_get_rx_received_size(emac_w5500_t *emac, uint16_t *size)
++{
++    esp_err_t ret = ESP_OK;
++    uint16_t received0, received1 = 0;
++    do {
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_RX_RSR(0), &received0, sizeof(received0)), err, TAG, "read RX RSR failed");
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_RX_RSR(0), &received1, sizeof(received1)), err, TAG, "read RX RSR failed");
++    } while (received0 != received1);
++    *size = __builtin_bswap16(received0);
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_write_buffer(emac_w5500_t *emac, const void *buffer, uint32_t len, uint16_t offset)
++{
++    esp_err_t ret = ESP_OK;
++    uint32_t remain = len;
++    const uint8_t *buf = buffer;
++    offset %= W5500_TX_MEM_SIZE;
++    if (offset + len > W5500_TX_MEM_SIZE) {
++        remain = (offset + len) % W5500_TX_MEM_SIZE;
++        len = W5500_TX_MEM_SIZE - offset;
++        ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_MEM_SOCK_TX(0, offset), buf, len), err, TAG, "write TX buffer failed");
++        offset += len;
++        buf += len;
++    }
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_MEM_SOCK_TX(0, offset), buf, remain), err, TAG, "write TX buffer failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_read_buffer(emac_w5500_t *emac, void *buffer, uint32_t len, uint16_t offset)
++{
++    esp_err_t ret = ESP_OK;
++    uint32_t remain = len;
++    uint8_t *buf = buffer;
++    offset %= W5500_RX_MEM_SIZE;
++    if (offset + len > W5500_RX_MEM_SIZE) {
++        remain = (offset + len) % W5500_RX_MEM_SIZE;
++        len = W5500_RX_MEM_SIZE - offset;
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_MEM_SOCK_RX(0, offset), buf, len), err, TAG, "read RX buffer failed");
++        offset += len;
++        buf += len;
++    }
++    ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_MEM_SOCK_RX(0, offset), buf, remain), err, TAG, "read RX buffer failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_set_mac_addr(emac_w5500_t *emac)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_MAC, emac->addr, 6), err, TAG, "write MAC address register failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_reset(emac_w5500_t *emac)
++{
++    esp_err_t ret = ESP_OK;
++    /* software reset */
++    uint8_t mr = W5500_MR_RST; // Set RST bit (auto clear)
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_MR, &mr, sizeof(mr)), err, TAG, "write MR failed");
++    uint32_t to = 0;
++    for (to = 0; to < emac->sw_reset_timeout_ms / 10; to++) {
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_MR, &mr, sizeof(mr)), err, TAG, "read MR failed");
++        if (!(mr & W5500_MR_RST)) {
++            break;
++        }
++        vTaskDelay(pdMS_TO_TICKS(10));
++    }
++    ESP_GOTO_ON_FALSE(to < emac->sw_reset_timeout_ms / 10, ESP_ERR_TIMEOUT, err, TAG, "reset timeout");
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_verify_id(emac_w5500_t *emac)
++{
++    esp_err_t ret = ESP_OK;
++    uint8_t version = 0;
++    ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_VERSIONR, &version, sizeof(version)), err, TAG, "read VERSIONR failed");
++    // W5500 doesn't have chip ID, we just print the version number instead
++    ESP_LOGI(TAG, "version=%x", version);
++
++err:
++    return ret;
++}
++
++static esp_err_t w5500_setup_default(emac_w5500_t *emac)
++{
++    esp_err_t ret = ESP_OK;
++    uint8_t reg_value = 16;
++
++    // Only SOCK0 can be used as MAC RAW mode, so we give the whole buffer (16KB TX and 16KB RX) to SOCK0
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_RXBUF_SIZE(0), &reg_value, sizeof(reg_value)), err, TAG, "set rx buffer size failed");
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_TXBUF_SIZE(0), &reg_value, sizeof(reg_value)), err, TAG, "set tx buffer size failed");
++    reg_value = 0;
++    for (int i = 1; i < 8; i++) {
++        ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_RXBUF_SIZE(i), &reg_value, sizeof(reg_value)), err, TAG, "set rx buffer size failed");
++        ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_TXBUF_SIZE(i), &reg_value, sizeof(reg_value)), err, TAG, "set tx buffer size failed");
++    }
++
++    /* Enable ping block, disable PPPoE, WOL */
++    reg_value = W5500_MR_PB;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_MR, &reg_value, sizeof(reg_value)), err, TAG, "write MR failed");
++    /* Disable interrupt for all sockets by default */
++    reg_value = 0;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SIMR, &reg_value, sizeof(reg_value)), err, TAG, "write SIMR failed");
++    /* Enable MAC RAW mode for SOCK0, enable MAC filter, no blocking broadcast and multicast */
++    reg_value = W5500_SMR_MAC_RAW | W5500_SMR_MAC_FILTER;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_MR(0), &reg_value, sizeof(reg_value)), err, TAG, "write SMR failed");
++    /* Enable receive event for SOCK0 */
++    reg_value = W5500_SIR_RECV;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_IMR(0), &reg_value, sizeof(reg_value)), err, TAG, "write SOCK0 IMR failed");
++    /* Set the interrupt re-assert level to maximum (~1.5ms) to lower the chances of missing it */
++    uint16_t int_level = __builtin_bswap16(0xFFFF);
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_INTLEVEL, &int_level, sizeof(int_level)), err, TAG, "write INTLEVEL failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_start(esp_eth_mac_t *mac)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    uint8_t reg_value = 0;
++    /* open SOCK0 */
++    ESP_GOTO_ON_ERROR(w5500_send_command(emac, W5500_SCR_OPEN, 100), err, TAG, "issue OPEN command failed");
++    /* enable interrupt for SOCK0 */
++    reg_value = W5500_SIMR_SOCK0;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SIMR, &reg_value, sizeof(reg_value)), err, TAG, "write SIMR failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_stop(esp_eth_mac_t *mac)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    uint8_t reg_value = 0;
++    /* disable interrupt */
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SIMR, &reg_value, sizeof(reg_value)), err, TAG, "write SIMR failed");
++    /* close SOCK0 */
++    ESP_GOTO_ON_ERROR(w5500_send_command(emac, W5500_SCR_CLOSE, 100), err, TAG, "issue CLOSE command failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_set_mediator(esp_eth_mac_t *mac, esp_eth_mediator_t *eth)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_FALSE(eth, ESP_ERR_INVALID_ARG, err, TAG, "can't set mac's mediator to null");
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    emac->eth = eth;
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_write_phy_reg(esp_eth_mac_t *mac, uint32_t phy_addr, uint32_t phy_reg, uint32_t reg_value)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    // PHY register and MAC registers are mixed together in W5500
++    // The only PHY register is PHYCFGR
++    ESP_GOTO_ON_FALSE(phy_reg == W5500_REG_PHYCFGR, ESP_FAIL, err, TAG, "wrong PHY register");
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_PHYCFGR, &reg_value, sizeof(uint8_t)), err, TAG, "write PHY register failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_read_phy_reg(esp_eth_mac_t *mac, uint32_t phy_addr, uint32_t phy_reg, uint32_t *reg_value)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_FALSE(reg_value, ESP_ERR_INVALID_ARG, err, TAG, "can't set reg_value to null");
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    // PHY register and MAC registers are mixed together in W5500
++    // The only PHY register is PHYCFGR
++    ESP_GOTO_ON_FALSE(phy_reg == W5500_REG_PHYCFGR, ESP_FAIL, err, TAG, "wrong PHY register");
++    ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_PHYCFGR, reg_value, sizeof(uint8_t)), err, TAG, "read PHY register failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_set_addr(esp_eth_mac_t *mac, uint8_t *addr)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_FALSE(addr, ESP_ERR_INVALID_ARG, err, TAG, "invalid argument");
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    memcpy(emac->addr, addr, 6);
++    ESP_GOTO_ON_ERROR(w5500_set_mac_addr(emac), err, TAG, "set mac address failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_get_addr(esp_eth_mac_t *mac, uint8_t *addr)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_FALSE(addr, ESP_ERR_INVALID_ARG, err, TAG, "invalid argument");
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    memcpy(addr, emac->addr, 6);
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_set_link(esp_eth_mac_t *mac, eth_link_t link)
++{
++    esp_err_t ret = ESP_OK;
++    switch (link) {
++    case ETH_LINK_UP:
++        ESP_LOGD(TAG, "link is up");
++        ESP_GOTO_ON_ERROR(mac->start(mac), err, TAG, "w5500 start failed");
++        break;
++    case ETH_LINK_DOWN:
++        ESP_LOGD(TAG, "link is down");
++        ESP_GOTO_ON_ERROR(mac->stop(mac), err, TAG, "w5500 stop failed");
++        break;
++    default:
++        ESP_GOTO_ON_FALSE(false, ESP_ERR_INVALID_ARG, err, TAG, "unknown link status");
++        break;
++    }
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_set_speed(esp_eth_mac_t *mac, eth_speed_t speed)
++{
++    esp_err_t ret = ESP_OK;
++    switch (speed) {
++    case ETH_SPEED_10M:
++        ESP_LOGD(TAG, "working in 10Mbps");
++        break;
++    case ETH_SPEED_100M:
++        ESP_LOGD(TAG, "working in 100Mbps");
++        break;
++    default:
++        ESP_GOTO_ON_FALSE(false, ESP_ERR_INVALID_ARG, err, TAG, "unknown speed");
++        break;
++    }
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_set_duplex(esp_eth_mac_t *mac, eth_duplex_t duplex)
++{
++    esp_err_t ret = ESP_OK;
++    switch (duplex) {
++    case ETH_DUPLEX_HALF:
++        ESP_LOGD(TAG, "working in half duplex");
++        break;
++    case ETH_DUPLEX_FULL:
++        ESP_LOGD(TAG, "working in full duplex");
++        break;
++    default:
++        ESP_GOTO_ON_FALSE(false, ESP_ERR_INVALID_ARG, err, TAG, "unknown duplex");
++        break;
++    }
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_set_promiscuous(esp_eth_mac_t *mac, bool enable)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    uint8_t smr = 0;
++    ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_MR(0), &smr, sizeof(smr)), err, TAG, "read SMR failed");
++    if (enable) {
++        smr &= ~W5500_SMR_MAC_FILTER;
++    } else {
++        smr |= W5500_SMR_MAC_FILTER;
++    }
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_MR(0), &smr, sizeof(smr)), err, TAG, "write SMR failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_enable_flow_ctrl(esp_eth_mac_t *mac, bool enable)
++{
++    /* w5500 doesn't support flow control function, so accept any value */
++    return ESP_ERR_NOT_SUPPORTED;
++}
++
++static esp_err_t emac_w5500_set_peer_pause_ability(esp_eth_mac_t *mac, uint32_t ability)
++{
++    /* w5500 doesn't suppport PAUSE function, so accept any value */
++    return ESP_ERR_NOT_SUPPORTED;
++}
++
++static inline bool is_w5500_sane_for_rxtx(emac_w5500_t *emac)
++{
++    uint8_t phycfg;
++    /* phy is ok for rx and tx operations if bits RST and LNK are set (no link down, no reset) */
++    if (w5500_read(emac, W5500_REG_PHYCFGR, &phycfg, 1) == ESP_OK && (phycfg & 0x8001)) {
++        return true;
++    }
++   return false;
++}
++
++static esp_err_t emac_w5500_transmit(esp_eth_mac_t *mac, uint8_t *buf, uint32_t length)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    uint16_t offset = 0;
++
++    ESP_GOTO_ON_FALSE(length <= ETH_MAX_PACKET_SIZE, ESP_ERR_INVALID_ARG, err,
++                        TAG, "frame size is too big (actual %u, maximum %u)", length, ETH_MAX_PACKET_SIZE);
++    // check if there're free memory to store this packet
++    uint16_t free_size = 0;
++    ESP_GOTO_ON_ERROR(w5500_get_tx_free_size(emac, &free_size), err, TAG, "get free size failed");
++    ESP_GOTO_ON_FALSE(length <= free_size, ESP_ERR_NO_MEM, err, TAG, "free size (%d) < send length (%d)", length, free_size);
++    // get current write pointer
++    ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_TX_WR(0), &offset, sizeof(offset)), err, TAG, "read TX WR failed");
++    offset = __builtin_bswap16(offset);
++    // copy data to tx memory
++    ESP_GOTO_ON_ERROR(w5500_write_buffer(emac, buf, length, offset), err, TAG, "write frame failed");
++    // update write pointer
++    offset += length;
++    offset = __builtin_bswap16(offset);
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_TX_WR(0), &offset, sizeof(offset)), err, TAG, "write TX WR failed");
++    // issue SEND command
++    ESP_GOTO_ON_ERROR(w5500_send_command(emac, W5500_SCR_SEND, 100), err, TAG, "issue SEND command failed");
++
++    // pooling the TX done event
++    int retry = 0;
++    uint8_t status = 0;
++    while (!(status & W5500_SIR_SEND)) {
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_IR(0), &status, sizeof(status)), err, TAG, "read SOCK0 IR failed");
++        if ((retry++ > 3 && !is_w5500_sane_for_rxtx(emac)) || retry > 10) {
++            return ESP_FAIL;
++        }
++    }
++    // clear the event bit
++    status  = W5500_SIR_SEND;
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_IR(0), &status, sizeof(status)), err, TAG, "write SOCK0 IR failed");
++
++err:
++    return ret;
++}
++
++static esp_err_t emac_w5500_alloc_recv_buf(emac_w5500_t *emac, uint8_t **buf, uint32_t *length)
++{
++    esp_err_t ret = ESP_OK;
++    uint16_t offset = 0;
++    uint16_t rx_len = 0;
++    uint32_t copy_len = 0;
++    uint16_t remain_bytes = 0;
++    *buf = NULL;
++
++    w5500_get_rx_received_size(emac, &remain_bytes);
++    if (remain_bytes) {
++        // get current read pointer
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_RX_RD(0), &offset, sizeof(offset)), err, TAG, "read RX RD failed");
++        offset = __builtin_bswap16(offset);
++        // read head
++        ESP_GOTO_ON_ERROR(w5500_read_buffer(emac, &rx_len, sizeof(rx_len), offset), err, TAG, "read frame header failed");
++        rx_len = __builtin_bswap16(rx_len) - 2; // data size includes 2 bytes of header
++        // frames larger than expected will be truncated
++        copy_len = rx_len > *length ? *length : rx_len;
++        // runt frames are not forwarded by W5500 (tested on target), but check the length anyway since it could be corrupted at SPI bus
++        ESP_GOTO_ON_FALSE(copy_len >= ETH_MIN_PACKET_SIZE - ETH_CRC_LEN, ESP_ERR_INVALID_SIZE, err, TAG, "invalid frame length %u", copy_len);
++        *buf = malloc(copy_len);
++        if (*buf != NULL) {
++            emac_w5500_auto_buf_info_t *buff_info = (emac_w5500_auto_buf_info_t *)*buf;
++            buff_info->offset = offset;
++            buff_info->copy_len = copy_len;
++            buff_info->rx_len = rx_len;
++            buff_info->remain = remain_bytes;
++        } else {
++            ret = ESP_ERR_NO_MEM;
++            goto err;
++        }
++    }
++err:
++    *length = rx_len;
++    return ret;
++}
++
++static esp_err_t emac_w5500_receive(esp_eth_mac_t *mac, uint8_t *buf, uint32_t *length)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    uint16_t offset = 0;
++    uint16_t rx_len = 0;
++    uint16_t copy_len = 0;
++    uint16_t remain_bytes = 0;
++    emac->packets_remain = false;
++
++    if (*length != W5500_ETH_MAC_RX_BUF_SIZE_AUTO) {
++        w5500_get_rx_received_size(emac, &remain_bytes);
++        if (remain_bytes) {
++            // get current read pointer
++            ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_RX_RD(0), &offset, sizeof(offset)), err, TAG, "read RX RD failed");
++            offset = __builtin_bswap16(offset);
++            // read head first
++            ESP_GOTO_ON_ERROR(w5500_read_buffer(emac, &rx_len, sizeof(rx_len), offset), err, TAG, "read frame header failed");
++            rx_len = __builtin_bswap16(rx_len) - 2; // data size includes 2 bytes of header
++            // frames larger than expected will be truncated
++            copy_len = rx_len > *length ? *length : rx_len;
++        } else {
++            // silently return when no frame is waiting
++            goto err;
++        }
++    } else {
++        emac_w5500_auto_buf_info_t *buff_info = (emac_w5500_auto_buf_info_t *)buf;
++        offset = buff_info->offset;
++        copy_len = buff_info->copy_len;
++        rx_len = buff_info->rx_len;
++        remain_bytes = buff_info->remain;
++    }
++    // 2 bytes of header
++    offset += 2;
++    // read the payload
++    ESP_GOTO_ON_ERROR(w5500_read_buffer(emac, emac->rx_buffer, copy_len, offset), err, TAG, "read payload failed, len=%d, offset=%d", rx_len, offset);
++    memcpy(buf, emac->rx_buffer, copy_len);
++    offset += rx_len;
++    // update read pointer
++    offset = __builtin_bswap16(offset);
++    ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_RX_RD(0), &offset, sizeof(offset)), err, TAG, "write RX RD failed");
++    /* issue RECV command */
++    ESP_GOTO_ON_ERROR(w5500_send_command(emac, W5500_SCR_RECV, 100), err, TAG, "issue RECV command failed");
++    // check if there're more data need to process
++    remain_bytes -= rx_len + 2;
++    emac->packets_remain = remain_bytes > 0;
++
++    *length = copy_len;
++    return ret;
++err:
++    *length = 0;
++    return ret;
++}
++
++static esp_err_t emac_w5500_flush_recv_frame(emac_w5500_t *emac)
++{
++    esp_err_t ret = ESP_OK;
++    uint16_t offset = 0;
++    uint16_t rx_len = 0;
++    uint16_t remain_bytes = 0;
++    emac->packets_remain = false;
++
++    w5500_get_rx_received_size(emac, &remain_bytes);
++    if (remain_bytes) {
++        // get current read pointer
++        ESP_GOTO_ON_ERROR(w5500_read(emac, W5500_REG_SOCK_RX_RD(0), &offset, sizeof(offset)), err, TAG, "read RX RD failed");
++        offset = __builtin_bswap16(offset);
++        // read head first
++        ESP_GOTO_ON_ERROR(w5500_read_buffer(emac, &rx_len, sizeof(rx_len), offset), err, TAG, "read frame header failed");
++        // update read pointer
++        rx_len = __builtin_bswap16(rx_len);
++        offset += rx_len;
++        offset = __builtin_bswap16(offset);
++        ESP_GOTO_ON_ERROR(w5500_write(emac, W5500_REG_SOCK_RX_RD(0), &offset, sizeof(offset)), err, TAG, "write RX RD failed");
++        /* issue RECV command */
++        ESP_GOTO_ON_ERROR(w5500_send_command(emac, W5500_SCR_RECV, 100), err, TAG, "issue RECV command failed");
++        // check if there're more data need to process
++        remain_bytes -= rx_len;
++        emac->packets_remain = remain_bytes > 0;
++    }
++err:
++    return ret;
++}
++
++IRAM_ATTR static void w5500_isr_handler(void *arg)
++{
++    emac_w5500_t *emac = (emac_w5500_t *)arg;
++    BaseType_t high_task_wakeup = pdFALSE;
++    /* notify w5500 task */
++    vTaskNotifyGiveFromISR(emac->rx_task_hdl, &high_task_wakeup);
++    if (high_task_wakeup != pdFALSE) {
++        portYIELD_FROM_ISR();
++    }
++}
++
++static void emac_w5500_task(void *arg)
++{
++    emac_w5500_t *emac = (emac_w5500_t *)arg;
++    uint8_t status = 0;
++    uint8_t *buffer = NULL;
++    uint32_t frame_len = 0;
++    uint32_t buf_len = 0;
++    esp_err_t ret;
++    while (1) {
++        /* check if the task receives any notification */
++        if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(1000)) == 0 &&    // if no notification ...
++            gpio_get_level(emac->int_gpio_num) != 0) {               // ...and no interrupt asserted
++            continue;                                                // -> just continue to check again
++        }
++        /* read interrupt status */
++        w5500_read(emac, W5500_REG_SOCK_IR(0), &status, sizeof(status));
++        /* packet received */
++        if (status & W5500_SIR_RECV) {
++            status = W5500_SIR_RECV;
++            /* clear interrupt status */
++            w5500_write(emac, W5500_REG_SOCK_IR(0), &status, sizeof(status));
++            do {
++                /* define max expected frame len */
++                frame_len = ETH_MAX_PACKET_SIZE;
++                if ((ret = emac_w5500_alloc_recv_buf(emac, &buffer, &frame_len)) == ESP_OK) {
++                    if (buffer != NULL) {
++                        /* we have memory to receive the frame of maximal size previously defined */
++                        buf_len = W5500_ETH_MAC_RX_BUF_SIZE_AUTO;
++                        if (emac->parent.receive(&emac->parent, buffer, &buf_len) == ESP_OK) {
++                            if (buf_len == 0) {
++                                free(buffer);
++                            } else if (frame_len > buf_len) {
++                                ESP_LOGE(TAG, "received frame was truncated");
++                                free(buffer);
++                            } else {
++                                ESP_LOGD(TAG, "receive len=%u", buf_len);
++                                /* pass the buffer to stack (e.g. TCP/IP layer) */
++                                emac->eth->stack_input(emac->eth, buffer, buf_len);
++                            }
++                        } else {
++                            ESP_LOGE(TAG, "frame read from module failed");
++                            free(buffer);
++                        }
++                    } else if (frame_len) {
++                        ESP_LOGE(TAG, "invalid combination of frame_len(%u) and buffer pointer(%p)", frame_len, buffer);
++                    }
++                } else if (ret == ESP_ERR_NO_MEM) {
++                    ESP_LOGE(TAG, "no mem for receive buffer");
++                    emac_w5500_flush_recv_frame(emac);
++                } else {
++                    ESP_LOGE(TAG, "unexpected error 0x%x", ret);
++                }
++            } while (emac->packets_remain);
++        }
++    }
++    vTaskDelete(NULL);
++}
++
++static esp_err_t emac_w5500_init(esp_eth_mac_t *mac)
++{
++    esp_err_t ret = ESP_OK;
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    esp_eth_mediator_t *eth = emac->eth;
++    esp_rom_gpio_pad_select_gpio(emac->int_gpio_num);
++    gpio_set_direction(emac->int_gpio_num, GPIO_MODE_INPUT);
++    gpio_set_pull_mode(emac->int_gpio_num, GPIO_PULLUP_ONLY);
++    gpio_set_intr_type(emac->int_gpio_num, GPIO_INTR_NEGEDGE); // active low
++    gpio_intr_enable(emac->int_gpio_num);
++    gpio_isr_handler_add(emac->int_gpio_num, w5500_isr_handler, emac);
++    ESP_GOTO_ON_ERROR(eth->on_state_changed(eth, ETH_STATE_LLINIT, NULL), err, TAG, "lowlevel init failed");
++    /* reset w5500 */
++    ESP_GOTO_ON_ERROR(w5500_reset(emac), err, TAG, "reset w5500 failed");
++    /* verify chip id */
++    ESP_GOTO_ON_ERROR(w5500_verify_id(emac), err, TAG, "vefiry chip ID failed");
++    /* default setup of internal registers */
++    ESP_GOTO_ON_ERROR(w5500_setup_default(emac), err, TAG, "w5500 default setup failed");
++    return ESP_OK;
++err:
++    gpio_isr_handler_remove(emac->int_gpio_num);
++    gpio_reset_pin(emac->int_gpio_num);
++    eth->on_state_changed(eth, ETH_STATE_DEINIT, NULL);
++    return ret;
++}
++
++static esp_err_t emac_w5500_deinit(esp_eth_mac_t *mac)
++{
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    esp_eth_mediator_t *eth = emac->eth;
++    mac->stop(mac);
++    gpio_isr_handler_remove(emac->int_gpio_num);
++    gpio_reset_pin(emac->int_gpio_num);
++    eth->on_state_changed(eth, ETH_STATE_DEINIT, NULL);
++    return ESP_OK;
++}
++
++static esp_err_t emac_w5500_del(esp_eth_mac_t *mac)
++{
++    emac_w5500_t *emac = __containerof(mac, emac_w5500_t, parent);
++    vTaskDelete(emac->rx_task_hdl);
++    vSemaphoreDelete(emac->spi_lock);
++    heap_caps_free(emac->rx_buffer);
++    free(emac);
++    return ESP_OK;
++}
++
++esp_eth_mac_t *esp_eth_mac_new_w5500(const eth_w5500_config_t *w5500_config, const eth_mac_config_t *mac_config)
++{
++    esp_eth_mac_t *ret = NULL;
++    emac_w5500_t *emac = NULL;
++    ESP_GOTO_ON_FALSE(w5500_config && mac_config, NULL, err, TAG, "invalid argument");
++    emac = calloc(1, sizeof(emac_w5500_t));
++    ESP_GOTO_ON_FALSE(emac, NULL, err, TAG, "no mem for MAC instance");
++    /* w5500 driver is interrupt driven */
++    ESP_GOTO_ON_FALSE(w5500_config->int_gpio_num >= 0, NULL, err, TAG, "invalid interrupt gpio number");
++    /* bind methods and attributes */
++    emac->sw_reset_timeout_ms = mac_config->sw_reset_timeout_ms;
++    emac->int_gpio_num = w5500_config->int_gpio_num;
++    emac->spi_hdl = w5500_config->spi_hdl;
++    emac->parent.set_mediator = emac_w5500_set_mediator;
++    emac->parent.init = emac_w5500_init;
++    emac->parent.deinit = emac_w5500_deinit;
++    emac->parent.start = emac_w5500_start;
++    emac->parent.stop = emac_w5500_stop;
++    emac->parent.del = emac_w5500_del;
++    emac->parent.write_phy_reg = emac_w5500_write_phy_reg;
++    emac->parent.read_phy_reg = emac_w5500_read_phy_reg;
++    emac->parent.set_addr = emac_w5500_set_addr;
++    emac->parent.get_addr = emac_w5500_get_addr;
++    emac->parent.set_speed = emac_w5500_set_speed;
++    emac->parent.set_duplex = emac_w5500_set_duplex;
++    emac->parent.set_link = emac_w5500_set_link;
++    emac->parent.set_promiscuous = emac_w5500_set_promiscuous;
++    emac->parent.set_peer_pause_ability = emac_w5500_set_peer_pause_ability;
++    emac->parent.enable_flow_ctrl = emac_w5500_enable_flow_ctrl;
++    emac->parent.transmit = emac_w5500_transmit;
++    emac->parent.receive = emac_w5500_receive;
++    /* create mutex */
++    emac->spi_lock = xSemaphoreCreateMutex();
++    ESP_GOTO_ON_FALSE(emac->spi_lock, NULL, err, TAG, "create lock failed");
++    /* create w5500 task */
++    BaseType_t core_num = tskNO_AFFINITY;
++    if (mac_config->flags & ETH_MAC_FLAG_PIN_TO_CORE) {
++        core_num = cpu_hal_get_core_id();
++    }
++    BaseType_t xReturned = xTaskCreatePinnedToCore(emac_w5500_task, "w5500_tsk", mac_config->rx_task_stack_size, emac,
++                           mac_config->rx_task_prio, &emac->rx_task_hdl, core_num);
++    ESP_GOTO_ON_FALSE(xReturned == pdPASS, NULL, err, TAG, "create w5500 task failed");
++
++    emac->rx_buffer = heap_caps_malloc(ETH_MAX_PACKET_SIZE, MALLOC_CAP_DMA);
++    ESP_GOTO_ON_FALSE(emac->rx_buffer, NULL, err, TAG, "RX buffer allocation failed");
++
++    return &(emac->parent);
++
++err:
++    if (emac) {
++        if (emac->rx_task_hdl) {
++            vTaskDelete(emac->rx_task_hdl);
++        }
++        if (emac->spi_lock) {
++            vSemaphoreDelete(emac->spi_lock);
++        }
++        heap_caps_free(emac->rx_buffer);
++        free(emac);
++    }
++    return ret;
++}
+diff --git a/wled00/src/dependencies/w5500/esp_eth_phy_w5500.c b/wled00/src/dependencies/w5500/esp_eth_phy_w5500.c
+new file mode 100644
+index 0000000..b2858f9
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/esp_eth_phy_w5500.c
+@@ -0,0 +1,263 @@
++// Copyright 2020 Espressif Systems (Shanghai) PTE LTD
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++//
++// Source: ESP-IDF v4.4.8, components/esp_eth/src/esp_eth_phy_w5500.c
++// Modification for WLED: the following define is added, because the precompiled
++// Arduino core 2.0.18 is configured without CONFIG_ETH_SPI_ETHERNET_W5500, so the W5500
++// declarations in esp_eth_mac.h / esp_eth_phy.h are otherwise hidden. Nothing else is changed.
++#ifndef CONFIG_ETH_SPI_ETHERNET_W5500
++#define CONFIG_ETH_SPI_ETHERNET_W5500 1
++#endif
++#include <string.h>
++#include <stdlib.h>
++#include <sys/cdefs.h>
++#include "esp_log.h"
++#include "esp_check.h"
++#include "esp_eth.h"
++#include "freertos/FreeRTOS.h"
++#include "freertos/task.h"
++#include "driver/gpio.h"
++#include "esp_rom_gpio.h"
++#include "esp_rom_sys.h"
++#include "w5500.h"
++
++static const char *TAG = "w5500.phy";
++
++/***************Vendor Specific Register***************/
++/**
++ * @brief PHYCFGR(PHY Configuration Register)
++ *
++ */
++typedef union {
++    struct {
++        uint8_t link: 1;   /*!< Link status */
++        uint8_t speed: 1;  /*!< Speed status */
++        uint8_t duplex: 1; /*!< Duplex status */
++        uint8_t opmode: 3; /*!< Operation mode */
++        uint8_t opsel: 1;  /*!< Operation select */
++        uint8_t reset: 1;  /*!< Reset, when this bit is '0', PHY will get reset */
++    };
++    uint8_t val;
++} phycfg_reg_t;
++
++
++typedef struct {
++    esp_eth_phy_t parent;
++    esp_eth_mediator_t *eth;
++    int addr;
++    uint32_t reset_timeout_ms;
++    uint32_t autonego_timeout_ms;
++    eth_link_t link_status;
++    int reset_gpio_num;
++} phy_w5500_t;
++
++static esp_err_t w5500_update_link_duplex_speed(phy_w5500_t *w5500)
++{
++    esp_err_t ret = ESP_OK;
++    esp_eth_mediator_t *eth = w5500->eth;
++    eth_speed_t speed = ETH_SPEED_10M;
++    eth_duplex_t duplex = ETH_DUPLEX_HALF;
++    phycfg_reg_t phycfg;
++
++    ESP_GOTO_ON_ERROR(eth->phy_reg_read(eth, w5500->addr, W5500_REG_PHYCFGR, (uint32_t *) & (phycfg.val)), err, TAG, "read PHYCFG failed");
++    eth_link_t link = phycfg.link ? ETH_LINK_UP : ETH_LINK_DOWN;
++    /* check if link status changed */
++    if (w5500->link_status != link) {
++        /* when link up, read negotiation result */
++        if (link == ETH_LINK_UP) {
++            if (phycfg.speed) {
++                speed = ETH_SPEED_100M;
++            } else {
++                speed = ETH_SPEED_10M;
++            }
++            if (phycfg.duplex) {
++                duplex = ETH_DUPLEX_FULL;
++            } else {
++                duplex = ETH_DUPLEX_HALF;
++            }
++            ESP_GOTO_ON_ERROR(eth->on_state_changed(eth, ETH_STATE_SPEED, (void *)speed), err, TAG, "change speed failed");
++            ESP_GOTO_ON_ERROR(eth->on_state_changed(eth, ETH_STATE_DUPLEX, (void *)duplex), err, TAG, "change duplex failed");
++        }
++        ESP_GOTO_ON_ERROR(eth->on_state_changed(eth, ETH_STATE_LINK, (void *)link), err, TAG, "change link failed");
++        w5500->link_status = link;
++    }
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_set_mediator(esp_eth_phy_t *phy, esp_eth_mediator_t *eth)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_FALSE(eth, ESP_ERR_INVALID_ARG, err, TAG, "can't set mediator to null");
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    w5500->eth = eth;
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_get_link(esp_eth_phy_t *phy)
++{
++    esp_err_t ret = ESP_OK;
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    /* Updata information about link, speed, duplex */
++    ESP_GOTO_ON_ERROR(w5500_update_link_duplex_speed(w5500), err, TAG, "update link duplex speed failed");
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_reset(esp_eth_phy_t *phy)
++{
++    esp_err_t ret = ESP_OK;
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    w5500->link_status = ETH_LINK_DOWN;
++    esp_eth_mediator_t *eth = w5500->eth;
++    phycfg_reg_t phycfg;
++    ESP_GOTO_ON_ERROR(eth->phy_reg_read(eth, w5500->addr, W5500_REG_PHYCFGR, (uint32_t *) & (phycfg.val)), err, TAG, "read PHYCFG failed");
++    phycfg.reset = 0; // set to '0' will reset internal PHY
++    ESP_GOTO_ON_ERROR(eth->phy_reg_write(eth, w5500->addr, W5500_REG_PHYCFGR, phycfg.val), err, TAG, "write PHYCFG failed");
++    vTaskDelay(pdMS_TO_TICKS(10));
++    phycfg.reset = 1; // set to '1' after reset
++    ESP_GOTO_ON_ERROR(eth->phy_reg_write(eth, w5500->addr, W5500_REG_PHYCFGR, phycfg.val), err, TAG, "write PHYCFG failed");
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_reset_hw(esp_eth_phy_t *phy)
++{
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    // set reset_gpio_num to a negative value can skip hardware reset phy chip
++    if (w5500->reset_gpio_num >= 0) {
++        esp_rom_gpio_pad_select_gpio(w5500->reset_gpio_num);
++        gpio_set_direction(w5500->reset_gpio_num, GPIO_MODE_OUTPUT);
++        gpio_set_level(w5500->reset_gpio_num, 0);
++        esp_rom_delay_us(100); // insert min input assert time
++        gpio_set_level(w5500->reset_gpio_num, 1);
++    }
++    return ESP_OK;
++}
++
++static esp_err_t w5500_negotiate(esp_eth_phy_t *phy)
++{
++    esp_err_t ret = ESP_OK;
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    esp_eth_mediator_t *eth = w5500->eth;
++    /* in case any link status has changed, let's assume we're in link down status */
++    w5500->link_status = ETH_LINK_DOWN;
++    phycfg_reg_t phycfg;
++    ESP_GOTO_ON_ERROR(eth->phy_reg_read(eth, w5500->addr, W5500_REG_PHYCFGR, (uint32_t *) & (phycfg.val)), err, TAG, "read PHYCFG failed");
++    phycfg.opsel = 1;  // PHY working mode configured by register
++    phycfg.opmode = 7; // all capable, auto-negotiation enabled
++    ESP_GOTO_ON_ERROR(eth->phy_reg_write(eth, w5500->addr, W5500_REG_PHYCFGR, phycfg.val), err, TAG, "write PHYCFG failed");
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_pwrctl(esp_eth_phy_t *phy, bool enable)
++{
++    // power control is not supported for W5500 internal PHY
++    return ESP_OK;
++}
++
++static esp_err_t w5500_set_addr(esp_eth_phy_t *phy, uint32_t addr)
++{
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    w5500->addr = addr;
++    return ESP_OK;
++}
++
++static esp_err_t w5500_get_addr(esp_eth_phy_t *phy, uint32_t *addr)
++{
++    esp_err_t ret = ESP_OK;
++    ESP_GOTO_ON_FALSE(addr, ESP_ERR_INVALID_ARG, err, TAG, "addr can't be null");
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    *addr = w5500->addr;
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_del(esp_eth_phy_t *phy)
++{
++    phy_w5500_t *w5500 = __containerof(phy, phy_w5500_t, parent);
++    free(w5500);
++    return ESP_OK;
++}
++
++static esp_err_t w5500_advertise_pause_ability(esp_eth_phy_t *phy, uint32_t ability)
++{
++    // pause ability advertisement is not supported for W5500 internal PHY
++    return ESP_OK;
++}
++
++static esp_err_t w5500_loopback(esp_eth_phy_t *phy, bool enable)
++{
++    // Loopback is not supported for W5500 internal PHY
++    return ESP_ERR_NOT_SUPPORTED;
++}
++
++static esp_err_t w5500_init(esp_eth_phy_t *phy)
++{
++    esp_err_t ret = ESP_OK;
++    /* Power on Ethernet PHY */
++    ESP_GOTO_ON_ERROR(w5500_pwrctl(phy, true), err, TAG, "power control failed");
++    /* Reset Ethernet PHY */
++    ESP_GOTO_ON_ERROR(w5500_reset(phy), err, TAG, "reset failed");
++    return ESP_OK;
++err:
++    return ret;
++}
++
++static esp_err_t w5500_deinit(esp_eth_phy_t *phy)
++{
++    esp_err_t ret = ESP_OK;
++    /* Power off Ethernet PHY */
++    ESP_GOTO_ON_ERROR(w5500_pwrctl(phy, false), err, TAG, "power control failed");
++    return ESP_OK;
++err:
++    return ret;
++}
++
++esp_eth_phy_t *esp_eth_phy_new_w5500(const eth_phy_config_t *config)
++{
++    esp_eth_phy_t *ret = NULL;
++    ESP_GOTO_ON_FALSE(config, NULL, err, TAG, "invalid arguments");
++    phy_w5500_t *w5500 = calloc(1, sizeof(phy_w5500_t));
++    ESP_GOTO_ON_FALSE(w5500, NULL, err, TAG, "no mem for PHY instance");
++    w5500->addr = config->phy_addr;
++    w5500->reset_timeout_ms = config->reset_timeout_ms;
++    w5500->reset_gpio_num = config->reset_gpio_num;
++    w5500->link_status = ETH_LINK_DOWN;
++    w5500->autonego_timeout_ms = config->autonego_timeout_ms;
++    w5500->parent.reset = w5500_reset;
++    w5500->parent.reset_hw = w5500_reset_hw;
++    w5500->parent.init = w5500_init;
++    w5500->parent.deinit = w5500_deinit;
++    w5500->parent.set_mediator = w5500_set_mediator;
++    w5500->parent.negotiate = w5500_negotiate;
++    w5500->parent.get_link = w5500_get_link;
++    w5500->parent.pwrctl = w5500_pwrctl;
++    w5500->parent.get_addr = w5500_get_addr;
++    w5500->parent.set_addr = w5500_set_addr;
++    w5500->parent.advertise_pause_ability = w5500_advertise_pause_ability;
++    w5500->parent.loopback = w5500_loopback;
++    w5500->parent.del = w5500_del;
++    return &(w5500->parent);
++err:
++    return ret;
++}
+diff --git a/wled00/src/dependencies/w5500/w5500.h b/wled00/src/dependencies/w5500/w5500.h
+new file mode 100644
+index 0000000..4460f7a
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/w5500.h
+@@ -0,0 +1,77 @@
++// Copyright 2020 Espressif Systems (Shanghai) PTE LTD
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++#define W5500_ADDR_OFFSET (16) // Address length
++#define W5500_BSB_OFFSET  (3)  // Block Select Bits offset
++#define W5500_RWB_OFFSET  (2)  // Read Write Bits offset
++
++#define W5500_BSB_COM_REG        (0x00)    // Common Register
++#define W5500_BSB_SOCK_REG(s)    ((s)*4+1) // Socket Register
++#define W5500_BSB_SOCK_TX_BUF(s) ((s)*4+2) // Socket TX Buffer
++#define W5500_BSB_SOCK_RX_BUF(s) ((s)*4+3) // Socket RX Buffer
++
++#define W5500_ACCESS_MODE_READ  (0) // Read Mode
++#define W5500_ACCESS_MODE_WRITE (1) // Write Mode
++
++#define W5500_SPI_OP_MODE_VDM   (0x00) // Variable Data Length Mode (SPI frame is controlled by CS line)
++#define W5500_SPI_OP_MODE_FDM_1 (0x01) // Fixed Data Length Mode, 1 Byte Length
++#define W5500_SPI_OP_MODE_FDM_2 (0x02) // Fixed Data Length Mode, 2 Bytes Length
++#define W5500_SPI_OP_MODE_FDM_4 (0x03) // Fixed Data Length Mode, 4 Bytes Length
++
++#define W5500_MAKE_MAP(offset, bsb) ((offset) << W5500_ADDR_OFFSET | (bsb) << W5500_BSB_OFFSET)
++
++#define W5500_REG_MR        W5500_MAKE_MAP(0x0000, W5500_BSB_COM_REG) // Mode
++#define W5500_REG_MAC       W5500_MAKE_MAP(0x0009, W5500_BSB_COM_REG) // MAC Address
++#define W5500_REG_INTLEVEL  W5500_MAKE_MAP(0x0013, W5500_BSB_COM_REG) // Interrupt Level Timeout
++#define W5500_REG_IR        W5500_MAKE_MAP(0x0015, W5500_BSB_COM_REG) // Interrupt
++#define W5500_REG_IMR       W5500_MAKE_MAP(0x0016, W5500_BSB_COM_REG) // Interrupt Mask
++#define W5500_REG_SIR       W5500_MAKE_MAP(0x0017, W5500_BSB_COM_REG) // Socket Interrupt
++#define W5500_REG_SIMR      W5500_MAKE_MAP(0x0018, W5500_BSB_COM_REG) // Socket Interrupt Mask
++#define W5500_REG_RTR       W5500_MAKE_MAP(0x0019, W5500_BSB_COM_REG) // Retry Time
++#define W5500_REG_RCR       W5500_MAKE_MAP(0x001B, W5500_BSB_COM_REG) // Retry Count
++#define W5500_REG_PHYCFGR   W5500_MAKE_MAP(0x002E, W5500_BSB_COM_REG) // PHY Configuration
++#define W5500_REG_VERSIONR  W5500_MAKE_MAP(0x0039, W5500_BSB_COM_REG) // Chip version
++
++#define W5500_REG_SOCK_MR(s)         W5500_MAKE_MAP(0x0000, W5500_BSB_SOCK_REG(s)) // Socket Mode
++#define W5500_REG_SOCK_CR(s)         W5500_MAKE_MAP(0x0001, W5500_BSB_SOCK_REG(s)) // Socket Command
++#define W5500_REG_SOCK_IR(s)         W5500_MAKE_MAP(0x0002, W5500_BSB_SOCK_REG(s)) // Socket Interrupt
++#define W5500_REG_SOCK_SR(s)         W5500_MAKE_MAP(0x0004, W5500_BSB_SOCK_REG(s)) // Socket Status
++#define W5500_REG_SOCK_RXBUF_SIZE(s) W5500_MAKE_MAP(0x001E, W5500_BSB_SOCK_REG(s)) // Socket Receive Buffer Size
++#define W5500_REG_SOCK_TXBUF_SIZE(s) W5500_MAKE_MAP(0x001F, W5500_BSB_SOCK_REG(s)) // Socket Transmit Buffer Size
++#define W5500_REG_SOCK_TX_FSR(s)     W5500_MAKE_MAP(0x0020, W5500_BSB_SOCK_REG(s)) // Socket TX Free Size
++#define W5500_REG_SOCK_TX_RD(s)      W5500_MAKE_MAP(0x0022, W5500_BSB_SOCK_REG(s)) // Socket TX Read Pointer
++#define W5500_REG_SOCK_TX_WR(s)      W5500_MAKE_MAP(0x0024, W5500_BSB_SOCK_REG(s)) // Socket TX Write Pointer
++#define W5500_REG_SOCK_RX_RSR(s)     W5500_MAKE_MAP(0x0026, W5500_BSB_SOCK_REG(s)) // Socket RX Received Size
++#define W5500_REG_SOCK_RX_RD(s)      W5500_MAKE_MAP(0x0028, W5500_BSB_SOCK_REG(s)) // Socket RX Read Pointer
++#define W5500_REG_SOCK_RX_WR(s)      W5500_MAKE_MAP(0x002A, W5500_BSB_SOCK_REG(s)) // Socket RX Write Pointer
++#define W5500_REG_SOCK_IMR(s)        W5500_MAKE_MAP(0x002C, W5500_BSB_SOCK_REG(s)) // Socket Interrupt Mask
++
++#define W5500_MEM_SOCK_TX(s,addr) W5500_MAKE_MAP(addr, W5500_BSB_SOCK_TX_BUF(s)) // Socket TX buffer address
++#define W5500_MEM_SOCK_RX(s,addr) W5500_MAKE_MAP(addr, W5500_BSB_SOCK_RX_BUF(s)) // Socket RX buffer address
++
++#define W5500_MR_RST (1<<7) // Software reset
++#define W5500_MR_PB  (1<<4) // Ping block (block the response to a ping request)
++
++#define W5500_SIMR_SOCK0 (1<<0) // Socket 0 interrupt
++
++#define W5500_SMR_MAC_RAW    (1<<2) // MAC RAW mode
++#define W5500_SMR_MAC_FILTER (1<<7) // MAC filter
++
++#define W5500_SCR_OPEN  (0x01) // Open command
++#define W5500_SCR_CLOSE (0x10) // Close command
++#define W5500_SCR_SEND  (0x20) // Send command
++#define W5500_SCR_RECV  (0x40) // Recv command
++
++#define W5500_SIR_RECV (1<<2)  // Receive done
++#define W5500_SIR_SEND (1<<4)  // Send done
+diff --git a/wled00/src/dependencies/w5500/w5500_glue.c b/wled00/src/dependencies/w5500/w5500_glue.c
+new file mode 100644
+index 0000000..fe3f67c
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/w5500_glue.c
+@@ -0,0 +1,40 @@
++// Copyright (c) 2026 RamsetTV
++// Licensed under the EUPL-1.2 (the licence of WLED). Part of the W5500 Ethernet support for WLED 16.0.1.
++//
++// Glue between WLED and the ESP-IDF W5500 driver, see w5500_glue.h.
++// The register map and the SPI frame format are taken from w5500.h (ESP-IDF v4.4.8, Apache-2.0).
++#ifndef CONFIG_ETH_SPI_ETHERNET_W5500
++#define CONFIG_ETH_SPI_ETHERNET_W5500 1
++#endif
++#include <string.h>
++#include "esp_eth.h"
++#include "driver/spi_master.h"
++#include "w5500.h"
++#include "w5500_glue.h"
++
++esp_eth_mac_t *w5500_glue_new_mac(spi_device_handle_t spi, int int_gpio_num, const eth_mac_config_t *mac_config)
++{
++    eth_w5500_config_t cfg = ETH_W5500_DEFAULT_CONFIG(spi);
++    cfg.int_gpio_num = int_gpio_num;
++    return esp_eth_mac_new_w5500(&cfg, mac_config);
++}
++
++esp_eth_phy_t *w5500_glue_new_phy(const eth_phy_config_t *phy_config)
++{
++    return esp_eth_phy_new_w5500(phy_config);
++}
++
++esp_err_t w5500_glue_read_version(spi_device_handle_t spi, uint8_t *version)
++{
++    spi_transaction_t trans;
++    memset(&trans, 0, sizeof(trans));
++    // same frame as w5500_read() of the driver for a one byte register: 16 bit address phase (sent as "command"),
++    // 8 bit control phase (sent as "address"), variable data length mode
++    trans.flags = SPI_TRANS_USE_RXDATA;
++    trans.cmd = (W5500_REG_VERSIONR >> W5500_ADDR_OFFSET);
++    trans.addr = ((W5500_REG_VERSIONR & 0xFFFF) | (W5500_ACCESS_MODE_READ << W5500_RWB_OFFSET) | W5500_SPI_OP_MODE_VDM);
++    trans.length = 8;
++    esp_err_t err = spi_device_polling_transmit(spi, &trans);
++    if (err == ESP_OK && version) *version = trans.rx_data[0];
++    return err;
++}
+diff --git a/wled00/src/dependencies/w5500/w5500_glue.h b/wled00/src/dependencies/w5500/w5500_glue.h
+new file mode 100644
+index 0000000..9019d2b
+--- /dev/null
++++ b/wled00/src/dependencies/w5500/w5500_glue.h
+@@ -0,0 +1,37 @@
++// Copyright (c) 2026 RamsetTV
++// Licensed under the EUPL-1.2 (the licence of WLED). Part of the W5500 Ethernet support for WLED 16.0.1.
++
++/*
++ * Glue between WLED and the ESP-IDF W5500 driver (esp_eth_mac_w5500.c, esp_eth_phy_w5500.c).
++ *
++ * The precompiled Arduino core 2.0.18 is built without CONFIG_ETH_SPI_ETHERNET_W5500, so the declarations of the
++ * W5500 driver are hidden in esp_eth_mac.h and esp_eth_phy.h. These C wrappers are compiled with the option set and
++ * give the C++ code of WLED access to the driver.
++ */
++#ifndef W5500_GLUE_H
++#define W5500_GLUE_H
++
++#include "esp_eth.h"
++#include "driver/spi_master.h"
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++// Creates the MAC object (also starts the receive task of the driver). Returns NULL on error.
++esp_eth_mac_t *w5500_glue_new_mac(spi_device_handle_t spi, int int_gpio_num, const eth_mac_config_t *mac_config);
++
++// Creates the PHY object. Returns NULL on error.
++esp_eth_phy_t *w5500_glue_new_phy(const eth_phy_config_t *phy_config);
++
++// Reads the chip version register of the W5500 (value 0x04 for a W5500) over the given SPI device.
++// Returns ESP_OK if the transfer worked; the value read is stored in *version.
++esp_err_t w5500_glue_read_version(spi_device_handle_t spi, uint8_t *version);
++
++#define W5500_CHIP_VERSION 0x04
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
+diff --git a/wled00/w5500_eth.cpp b/wled00/w5500_eth.cpp
+new file mode 100644
+index 0000000..d449923
+--- /dev/null
++++ b/wled00/w5500_eth.cpp
+@@ -0,0 +1,280 @@
++// Copyright (c) 2026 RamsetTV
++// Licensed under the EUPL-1.2 (the licence of WLED). Part of the W5500 Ethernet support for WLED 16.0.1.
++
++#include "wled.h"
++#include "w5500_eth.h"
++
++#ifdef WLED_USE_W5500
++
++#include <WiFi.h>
++#include "esp_system.h"
++#include "esp_eth_netif_glue.h"
++#include "driver/gpio.h"
++#include "src/dependencies/w5500/w5500_glue.h"
++
++bool tcpipInit();   // Arduino core (WiFiGeneric.cpp): esp_netif_init() and start of the network event task, safe to call repeatedly
++
++W5500Class W5500Eth;
++
++// Events of the ESP-IDF Ethernet driver reach this function through the Arduino event system
++// (WiFiGeneric forwards ETH_EVENT / IP_EVENT_ETH_GOT_IP). Runs in the Arduino event task.
++void W5500Class::onEvent(arduino_event_t *event)
++{
++  switch (event->event_id) {
++    case ARDUINO_EVENT_ETH_CONNECTED:
++      W5500Eth._linkUp = true;
++      break;
++    case ARDUINO_EVENT_ETH_DISCONNECTED:
++    case ARDUINO_EVENT_ETH_STOP:
++      W5500Eth._linkUp = false;
++      W5500Eth.wledSawLink = false;
++      break;
++    case ARDUINO_EVENT_ETH_GOT_IP:
++      // new or changed address (first lease, new lease after a link loss with another address):
++      // announce the interfaces (mDNS, UDP listeners, multicast membership) again on the new address
++      if (event->event_info.got_ip.ip_changed) interfacesInited = false;
++      break;
++    default:
++      break;
++  }
++}
++
++bool W5500Class::getIpInfo(esp_netif_ip_info_t &info)
++{
++  if (!_netif) return false;
++  return esp_netif_get_ip_info(_netif, &info) == ESP_OK;
++}
++
++IPAddress W5500Class::localIP()
++{
++  esp_netif_ip_info_t info;
++  if (!getIpInfo(info)) return IPAddress();
++  return IPAddress(info.ip.addr);
++}
++
++IPAddress W5500Class::subnetMask()
++{
++  esp_netif_ip_info_t info;
++  if (!getIpInfo(info)) return IPAddress();
++  return IPAddress(info.netmask.addr);
++}
++
++IPAddress W5500Class::gatewayIP()
++{
++  esp_netif_ip_info_t info;
++  if (!getIpInfo(info)) return IPAddress();
++  return IPAddress(info.gw.addr);
++}
++
++void W5500Class::macAddress(uint8_t *mac)
++{
++  memcpy(mac, _addr, 6);
++}
++
++// Releases everything in the reverse order of creation. Safe to call at any stage of begin().
++void W5500Class::release()
++{
++  _linkUp = false;
++  if (_eth) esp_eth_stop(_eth);                         // result ignored: fails if not started
++  if (_glue) { esp_eth_del_netif_glue(_glue); _glue = nullptr; }   // must happen before uninstall (reference count)
++  if (_eth) {
++    esp_eth_driver_uninstall(_eth);                     // also calls deinit of PHY and MAC
++    _eth = nullptr;
++  } else if (_mac) {
++    // driver not installed: the MAC may still own the interrupt handler, remove it before the MAC is freed
++    gpio_isr_handler_remove((gpio_num_t)W5500_INT);
++  }
++  if (_mac) { _mac->del(_mac); _mac = nullptr; }        // uninstall does not free MAC and PHY (ESP-IDF 4.4.8)
++  if (_phy) { _phy->del(_phy); _phy = nullptr; }
++  if (_netif) { esp_netif_destroy(_netif); _netif = nullptr; }
++  if (_spi) { spi_bus_remove_device(_spi); _spi = nullptr; }
++  if (_busInit) { spi_bus_free((spi_host_device_t)W5500_SPI_HOST); _busInit = false; }
++}
++
++bool W5500Class::begin(IPAddress ip, IPAddress gateway, IPAddress subnet, IPAddress dns)
++{
++  if (_netif) return true;   // already running
++
++  if (W5500_INT < 0 || W5500_CS < 0 || W5500_SCK < 0 || W5500_MOSI < 0 || W5500_MISO < 0) {
++    DEBUG_PRINTLN(F("W5500: pins SCK, MOSI, MISO, CS and INT must be set"));
++    return false;
++  }
++  if (!tcpipInit()) {
++    DEBUG_PRINTLN(F("W5500: network stack init failed"));
++    return false;
++  }
++
++  // 1. hardware reset (datasheet W5500 v1.1.0, 5.5.1: RSTn low at least 500 us (TRC), PLL lock at most 1 ms (TPL) after
++  //    the release; readiness is checked in step 3 by reading the version register, with a time limit)
++  if (W5500_RST >= 0) {
++    pinMode(W5500_RST, OUTPUT);
++    digitalWrite(W5500_RST, LOW);
++    delayMicroseconds(W5500_RESET_LOW_US);
++    digitalWrite(W5500_RST, HIGH);
++    delay(W5500_RESET_WAIT_MS);
++  }
++
++  // 2. SPI bus and device (own host, not the one of flash / PSRAM)
++  spi_bus_config_t bus;
++  memset(&bus, 0, sizeof(bus));
++  bus.mosi_io_num = W5500_MOSI;
++  bus.miso_io_num = W5500_MISO;
++  bus.sclk_io_num = W5500_SCK;
++  bus.quadwp_io_num = -1;
++  bus.quadhd_io_num = -1;
++  esp_err_t err = spi_bus_initialize((spi_host_device_t)W5500_SPI_HOST, &bus, SPI_DMA_CH_AUTO);
++  if (err != ESP_OK) {
++    DEBUG_PRINTF_P(PSTR("W5500: spi_bus_initialize failed (0x%x)\n"), (int)err);
++    return false;
++  }
++  _busInit = true;
++
++  spi_device_interface_config_t dev;
++  memset(&dev, 0, sizeof(dev));
++  dev.command_bits = 16;   // address phase of the W5500 SPI frame
++  dev.address_bits = 8;    // control phase of the W5500 SPI frame
++  dev.mode = 0;
++  dev.clock_speed_hz = (int)(W5500_SPI_CLOCK_MHZ) * 1000 * 1000;
++  dev.spics_io_num = W5500_CS;
++  dev.queue_size = 20;
++  err = spi_bus_add_device((spi_host_device_t)W5500_SPI_HOST, &dev, &_spi);
++  if (err != ESP_OK) {
++    DEBUG_PRINTF_P(PSTR("W5500: spi_bus_add_device failed (0x%x)\n"), (int)err);
++    _spi = nullptr;
++    release();
++    return false;
++  }
++
++  // 3. is a W5500 connected? The version register of the chip always reads 0x04 (datasheet 4.1, VERSIONR).
++  //    Three reads in a row, so that an open MISO line cannot pass the test by chance.
++  //    The chip may need a little longer after the reset: retry for up to W5500_READY_TIMEOUT_MS.
++  uint8_t version = 0;
++  const unsigned long readyStart = millis();
++  while (true) {
++    int good = 0;
++    for (int i = 0; i < 3; i++) {
++      err = w5500_glue_read_version(_spi, &version);
++      if (err != ESP_OK || version != W5500_CHIP_VERSION) break;
++      good++;
++    }
++    if (good == 3) break;
++    if (millis() - readyStart >= W5500_READY_TIMEOUT_MS) break;
++    delay(5);
++  }
++  if (err != ESP_OK || version != W5500_CHIP_VERSION) {
++    DEBUG_PRINTF_P(PSTR("W5500: no chip found (SPI result 0x%x, version register 0x%02x)\n"), (int)err, (int)version);
++    release();
++    return false;
++  }
++
++  // 4. interrupt service for the INT pin of the driver (same flags as attachInterrupt() of the Arduino core; if the
++  //    service already exists the call returns ESP_ERR_INVALID_STATE, which is fine)
++  err = gpio_install_isr_service(0);
++  if (err != ESP_OK && err != ESP_ERR_INVALID_STATE) {
++    DEBUG_PRINTF_P(PSTR("W5500: gpio_install_isr_service failed (0x%x)\n"), (int)err);
++    release();
++    return false;
++  }
++
++  // 5. network interface with the standard Ethernet settings, host name before the first DHCP request
++  esp_netif_config_t netifCfg = ESP_NETIF_DEFAULT_ETH();
++  _netif = esp_netif_new(&netifCfg);
++  if (!_netif) {
++    DEBUG_PRINTLN(F("W5500: esp_netif_new failed"));
++    release();
++    return false;
++  }
++  char hostname[64] = {'\0'};
++  getWLEDhostname(hostname, sizeof(hostname), true);
++  esp_netif_set_hostname(_netif, hostname);
++
++  // 6. MAC (the W5500 module has no address of its own, the one of the ESP32 for Ethernet is used) and PHY
++  eth_mac_config_t macCfg = ETH_MAC_DEFAULT_CONFIG();
++  macCfg.rx_task_stack_size = W5500_RX_TASK_STACK;
++  macCfg.rx_task_prio = W5500_RX_TASK_PRIO;
++  eth_phy_config_t phyCfg = ETH_PHY_DEFAULT_CONFIG();
++  phyCfg.reset_gpio_num = -1;   // the reset pin is handled above (the default of the driver would pulse GPIO 5, for only 100 us)
++  _mac = w5500_glue_new_mac(_spi, W5500_INT, &macCfg);
++  _phy = w5500_glue_new_phy(&phyCfg);
++  if (!_mac || !_phy) {
++    DEBUG_PRINTLN(F("W5500: creating MAC / PHY failed"));
++    release();
++    return false;
++  }
++  esp_eth_config_t ethCfg = ETH_DEFAULT_CONFIG(_mac, _phy);
++  err = esp_eth_driver_install(&ethCfg, &_eth);
++  if (err != ESP_OK) {
++    DEBUG_PRINTF_P(PSTR("W5500: esp_eth_driver_install failed (0x%x)\n"), (int)err);
++    _eth = nullptr;
++    release();
++    return false;
++  }
++  esp_read_mac(_addr, ESP_MAC_ETH);
++  err = esp_eth_ioctl(_eth, ETH_CMD_S_MAC_ADDR, _addr);
++  if (err != ESP_OK) {
++    DEBUG_PRINTF_P(PSTR("W5500: setting the MAC address failed (0x%x)\n"), (int)err);
++    release();
++    return false;
++  }
++
++  // 7. connect driver and network interface, register the event hook, start
++  _glue = esp_eth_new_netif_glue(_eth);
++  if (!_glue || esp_netif_attach(_netif, _glue) != ESP_OK) {
++    DEBUG_PRINTLN(F("W5500: attaching the network interface failed"));
++    release();
++    return false;
++  }
++  if (!_eventsRegistered) {
++    WiFi.onEvent(W5500Class::onEvent, ARDUINO_EVENT_ETH_CONNECTED);
++    WiFi.onEvent(W5500Class::onEvent, ARDUINO_EVENT_ETH_DISCONNECTED);
++    WiFi.onEvent(W5500Class::onEvent, ARDUINO_EVENT_ETH_STOP);
++    WiFi.onEvent(W5500Class::onEvent, ARDUINO_EVENT_ETH_GOT_IP);
++    _eventsRegistered = true;
++  }
++  // The driver switches the MAC filter of the W5500 on (Sn_MR bit MFEN, esp_eth_mac_w5500.c w5500_setup_default): then only
++  // broadcast and frames to the own address are received and multicast (mDNS, E1.31 multicast, IGMP queries) is lost.
++  // ETH_CMD_S_PROMISCUOUS clears that bit (emac_w5500_set_promiscuous); lwIP drops frames that are not for it.
++  bool promiscuous = true;
++  err = esp_eth_ioctl(_eth, ETH_CMD_S_PROMISCUOUS, &promiscuous);
++  if (err != ESP_OK) {
++    DEBUG_PRINTF_P(PSTR("W5500: switching off the MAC filter failed (0x%x)\n"), (int)err);
++    release();
++    return false;
++  }
++
++  // static address, set before the start: DHCP is only started at the link-up event while the DHCP client status is not 'stopped'
++  // (esp_netif_handlers.c, esp_netif_action_connected) and the address is taken over when the link comes up
++  if ((uint32_t)ip != 0 && (uint32_t)gateway != 0) {
++    esp_err_t e = esp_netif_dhcpc_stop(_netif);
++    if (e != ESP_OK && e != ESP_ERR_ESP_NETIF_DHCP_ALREADY_STOPPED) {
++      DEBUG_PRINTF_P(PSTR("W5500: DHCP client could not be stopped (0x%x)\n"), (int)e);
++    } else {
++      esp_netif_ip_info_t info;
++      info.ip.addr = (uint32_t)ip;
++      info.gw.addr = (uint32_t)gateway;
++      info.netmask.addr = (uint32_t)subnet;
++      if (esp_netif_set_ip_info(_netif, &info) != ESP_OK) {
++        DEBUG_PRINTLN(F("W5500: static address could not be set"));
++      }
++      if ((uint32_t)dns != 0) {
++        esp_netif_dns_info_t d;
++        memset(&d, 0, sizeof(d));
++        d.ip.type = ESP_IPADDR_TYPE_V4;
++        d.ip.u_addr.ip4.addr = (uint32_t)dns;
++        esp_netif_set_dns_info(_netif, ESP_NETIF_DNS_MAIN, &d);
++      }
++    }
++  }
++
++  err = esp_eth_start(_eth);
++  if (err != ESP_OK) {
++    DEBUG_PRINTF_P(PSTR("W5500: esp_eth_start failed (0x%x)\n"), (int)err);
++    release();
++    return false;
++  }
++
++  DEBUG_PRINTF_P(PSTR("W5500: started, MAC %02x:%02x:%02x:%02x:%02x:%02x\n"), MAC2STR(_addr));
++  return true;
++}
++
++#endif // WLED_USE_W5500
+diff --git a/wled00/w5500_eth.h b/wled00/w5500_eth.h
+new file mode 100644
+index 0000000..21c62e5
+--- /dev/null
++++ b/wled00/w5500_eth.h
+@@ -0,0 +1,66 @@
++// Copyright (c) 2026 RamsetTV
++// Licensed under the EUPL-1.2 (the licence of WLED). Part of the W5500 Ethernet support for WLED 16.0.1.
++
++#ifndef WLED_W5500_ETH_H
++#define WLED_W5500_ETH_H
++
++/*
++ * Wired network over a W5500 SPI Ethernet controller (ESP32-S3 and other ESP32 types without internal EMAC).
++ *
++ * Built on the Ethernet driver of ESP-IDF (esp_eth + esp_netif). The Arduino class "ETH" of core 2.0.x can only
++ * drive the internal EMAC with a RMII PHY, so this class takes its place for the W5500. The link and IP events
++ * are the same ARDUINO_EVENT_ETH_* events that the EMAC Ethernet of WLED already uses (WiFiEvent() in network.cpp).
++ *
++ * Pins and bus settings come from build flags, see const.h (W5500_SCK, W5500_MISO, W5500_MOSI, W5500_CS, W5500_INT,
++ * W5500_RST, W5500_SPI_CLOCK_MHZ, W5500_SPI_HOST).
++ */
++
++#ifdef WLED_USE_W5500
++
++#include <Arduino.h>
++#if !CONFIG_IDF_TARGET_ESP32S3
++  #error "WLED_USE_W5500 is only prepared for the ESP32-S3 (SPI host choice, see const.h). Check W5500_SPI_HOST for other chips."
++#endif
++#include <IPAddress.h>
++#include "esp_eth.h"
++#include "esp_netif.h"
++#include "driver/spi_master.h"
++
++class W5500Class {
++public:
++  // Starts the controller. The static address is used if ip and gateway are not 0, otherwise DHCP.
++  // Returns false (and releases all resources) if the module does not answer or the driver fails.
++  bool begin(IPAddress ip, IPAddress gateway, IPAddress subnet, IPAddress dns);
++
++  bool isStarted() const { return _netif != nullptr; }
++  bool linkUp() const { return _linkUp; }
++  IPAddress localIP();
++  IPAddress subnetMask();
++  IPAddress gatewayIP();
++  void macAddress(uint8_t *mac);   // 6 bytes
++
++private:
++  void release();
++  bool getIpInfo(esp_netif_ip_info_t &info);
++
++  spi_device_handle_t _spi = nullptr;
++  bool _busInit = false;
++  esp_netif_t *_netif = nullptr;
++  esp_eth_mac_t *_mac = nullptr;
++  esp_eth_phy_t *_phy = nullptr;
++  esp_eth_handle_t _eth = nullptr;
++  esp_eth_netif_glue_handle_t _glue = nullptr;
++  uint8_t _addr[6] = {0, 0, 0, 0, 0, 0};
++  volatile bool _linkUp = false;
++public:
++  volatile bool wledSawLink = false;   // WLED's WiFiEvent() has handled the current link-up event (see handleConnection())
++private:
++  bool _eventsRegistered = false;
++
++  static void onEvent(arduino_event_t *event);
++};
++
++extern W5500Class W5500Eth;
++
++#endif // WLED_W5500
++#endif
+diff --git a/wled00/wled.cpp b/wled00/wled.cpp
+index 308c939..035e020 100644
+--- a/wled00/wled.cpp
++++ b/wled00/wled.cpp
+@@ -1,6 +1,9 @@
+ #define WLED_DEFINE_GLOBAL_VARS //only in one source file, wled.cpp!
+ #include "wled.h"
+ #include "wled_ethernet.h"
++#ifdef WLED_USE_W5500
++#include "w5500_eth.h"
++#endif
+ #include "ota_update.h"
+ #ifdef WLED_ENABLE_AOTA
+   #define NO_OTA_PORT
+@@ -903,6 +906,16 @@ void WLED::handleConnection()
+     return;
+   }
+ 
++#ifdef WLED_USE_W5500
++  // W5500 link came up before WLED's event handler was registered (the W5500 starts while the configuration is loaded):
++  // do what WiFiEvent() does for ARDUINO_EVENT_ETH_CONNECTED
++  if (W5500Eth.linkUp() && !W5500Eth.wledSawLink) {
++    W5500Eth.wledSawLink = true;
++    DEBUG_PRINTLN(F("ETH-E: Connected (missed event)"));
++    if (!apActive) WiFi.disconnect(true);
++  }
++#endif
++
+   byte stac = 0;
+   if (apActive) {
+ #ifdef ESP8266
+diff --git a/wled00/wled_ethernet.h b/wled00/wled_ethernet.h
+index 6b8f0ba..ac57849 100644
+--- a/wled00/wled_ethernet.h
++++ b/wled00/wled_ethernet.h
+@@ -30,6 +30,13 @@ extern const ethernet_settings ethernetBoards[];
+ 
+ #define WLED_ETH_RSVD_PINS_COUNT 6
+ extern const managed_pin_type esp32_nonconfigurable_ethernet_pins[WLED_ETH_RSVD_PINS_COUNT];
++
++#ifdef WLED_USE_W5500
++// pins of the W5500 SPI Ethernet module (type WLED_ETH_W5500): SCK, MOSI, MISO, CS, INT, RST (-1 = not connected)
++#define WLED_W5500_PIN_COUNT 6
++extern const int8_t w5500_pins[WLED_W5500_PIN_COUNT];
++#include "w5500_eth.h"
++#endif
+ #endif
+ 
+ #endif
+\ No newline at end of file
+diff --git a/wled00/xml.cpp b/wled00/xml.cpp
+index 03d4cd1..66ff86b 100644
+--- a/wled00/xml.cpp
++++ b/wled00/xml.cpp
+@@ -134,6 +134,17 @@ static void appendGPIOinfo(Print& settingsScript)
+   #if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_ETHERNET)
+   if (ethernetType != WLED_ETH_NONE && ethernetType < WLED_NUM_ETH_TYPES) {
+     if (!firstPin) settingsScript.print(',');
++    #ifdef WLED_USE_W5500
++    if (ethernetType == WLED_ETH_W5500) {
++      bool firstW5500Pin = true;
++      for (unsigned p=0; p<WLED_W5500_PIN_COUNT; p++) {
++        if (w5500_pins[p] < 0 || !W5500Eth.isStarted()) continue;
++        if (!firstW5500Pin) settingsScript.print(',');
++        settingsScript.print(w5500_pins[p]);
++        firstW5500Pin = false;
++      }
++    } else {
++    #endif
+     for (unsigned p=0; p<WLED_ETH_RSVD_PINS_COUNT; p++) { settingsScript.printf("%d,",esp32_nonconfigurable_ethernet_pins[p].pin); }
+     if (ethernetBoards[ethernetType].eth_power >= 0)    { settingsScript.printf("%d,",ethernetBoards[ethernetType].eth_power); }
+     if (ethernetBoards[ethernetType].eth_mdc >= 0)      { settingsScript.printf("%d,",ethernetBoards[ethernetType].eth_mdc); }
+@@ -150,6 +161,9 @@ static void appendGPIOinfo(Print& settingsScript)
+         settingsScript.print(17);
+         break;
+     }
++    #ifdef WLED_USE_W5500
++    }
++    #endif
+   }
+   #endif
+   settingsScript.print(F("];")); // rsvd
+@@ -290,6 +304,9 @@ void getSettingsJS(byte subPage, Print& settingsScript)
+ 
+     #if defined(ARDUINO_ARCH_ESP32) && defined(WLED_USE_ETHERNET)
+     printSetFormValue(settingsScript,PSTR("ETH"),ethernetType);
++    #ifndef WLED_USE_W5500
++    settingsScript.print(F("gId('ethw').remove();")); // W5500 entry only if compiled in
++    #endif
+     #else
+     //hide ethernet setting if not compiled in
+     settingsScript.print(F("gId('ethd').style.display='none';"));

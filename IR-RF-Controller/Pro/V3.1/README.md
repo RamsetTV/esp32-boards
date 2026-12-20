@@ -39,6 +39,7 @@ Pro V3.1 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.
 
 | Item | V2.8 | V3 Pro |
 |---|---|---|
+| Preview | <img src="../../images/IR-RF-Controller-Dev_V2.8_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8"> | <img src="../../images/IR-RF-Controller-Pro_V3.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
 | Power over Ethernet | no | IEEE 802.3af |
@@ -218,6 +219,7 @@ Die Pro V3.1 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../READM
 
 | Merkmal | V2.8 | V3 Pro |
 |---|---|---|
+| Vorschau | <img src="../../images/IR-RF-Controller-Dev_V2.8_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8"> | <img src="../../images/IR-RF-Controller-Pro_V3.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
 | LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
 | Power over Ethernet | nein | IEEE 802.3af |
