@@ -6,11 +6,11 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 
 The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0 to V2.6; V2.0 to V2.5 were formerly called "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
 
-**Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8 and V2.8.1 have the status design.
+**Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8, V2.8.1 and V2.8.2 have the status design.
 
-<img src="../images/LED-Controller-Lite_V2.8.1_3d.png" alt="3D view of the LED-Controller Lite V2.8.1" width="640">
+<img src="../images/LED-Controller-Lite_V2.8.2_3d.png" alt="3D view of the LED-Controller Lite V2.8.2" width="640">
 
-*Revision V2.8.1 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.8.2 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 ## Features
 
@@ -40,7 +40,7 @@ The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, t
 | Power supply via USB-C Power Delivery | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
-<sub>*2 Four outputs, each with its own blade fuse (type Mini, 7.5 A); printed on the board: at most 5 A per output and 12 A in total; the data lines are driven by a level shifter.</sub><br>
+<sub>*2 Four outputs, each with its own blade fuse (type Mini, 7.5 A); printed on the board: at most 5 A per output and 10 A in total (up to V2.8.1: 12 A in total); calculated continuous rating from V2.8.2: 10 A in total, 11 A with the fan lid; the data lines are driven by a level shifter.</sub><br>
 <sub>*3 Supply voltage and total current at the input, measured with a 1 mΩ measuring resistor and a measuring circuit that also reports the power; the ESP32-S3 also measures the input voltage.</sub><br>
 <sub>*4 4-pin fan connector with its own 12 V supply, PWM speed control and speed signal; the firmware can switch the 12 V supply off; the jumper JP3 selects a 4-pin or a 3-pin fan.</sub><br>
 <sub>*5 Two socket strips for an I2S microphone module (INMP441), with a filter in its 3.3 V line, for audio-reactive effects in WLED.</sub><br>
@@ -64,6 +64,7 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 | [V2.7](V2.7/README.md) | 2026-12-08 | design | schematic, manufacturing data, assembly drawing, firmware settings and firmware image, enclosure | first published revision of the Lite |
 | [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | protection stage in each data output with the inverting level shifter SN74AHCT540; transistor Q11 for 60 V; footprint of the push buttons SW2 and SW3 with the pins 3 and 4 at GND; larger pads at J1, J2, J3, J10 and JP3; copper weight 2 oz on all layers; name "Lite" printed on the board |
 | [V2.8.1](V2.8.1/README.md) | 2026-12-19 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | ESD protection diodes directly at the output terminals; damping resistors of 33 ohm in the data outputs; ferrite bead in the supply of the fan regulator; area in front of the antenna widened to 15 mm (one mounting hole moved); more ground vias; four-wire current measurement; thermal pad of the regulator per land pattern; new lettering |
+| [V2.8.2](V2.8.2/README.md) | 2026-12-20 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | 5 V supply diodes with lower losses; X7R capacitors; proven fuse holder footprint; solder paste on the current-sense shunt; discharge resistor at the USB supply line; USB-C rear slots per datasheet; new current ratings (10 A in total, 11 A with the fan lid) |
 
 ## Notes on the files
 
@@ -87,11 +88,11 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.6; V2.0 bis V2.5 hießen früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
 
-**Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8 und V2.8.1 haben den Status Entwurf.
+**Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1 und V2.8.2 haben den Status Entwurf.
 
-<img src="../images/LED-Controller-Lite_V2.8.1_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.1" width="640">
+<img src="../images/LED-Controller-Lite_V2.8.2_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.2" width="640">
 
-*Fassung V2.8.1 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.8.2 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 ## Funktionen
 
@@ -121,7 +122,7 @@ Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, d
 | Stromversorgung über USB-C Power Delivery | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
-<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini, 7,5 A); Aufdruck auf der Platine: höchstens 5 A je Ausgang und 12 A insgesamt; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini, 7,5 A); Aufdruck auf der Platine: höchstens 5 A je Ausgang und 10 A insgesamt (bis V2.8.1: 12 A insgesamt); gerechneter Dauerwert ab V2.8.2: 10 A insgesamt, 11 A mit Lüfterdeckel; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
 <sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand von 1 mΩ und einer Messschaltung, die auch die Leistung meldet; der ESP32-S3 misst die Eingangsspannung zusätzlich.</sub><br>
 <sub>*4 4-poliger Lüfteranschluss mit eigener 12-V-Versorgung, PWM-Drehzahlregelung und Drehzahlsignal; die Firmware kann die 12-V-Versorgung abschalten; der Jumper JP3 wählt einen 4-poligen oder einen 3-poligen Lüfter.</sub><br>
 <sub>*5 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), mit einem Filter in seiner 3,3-V-Leitung, für musikgesteuerte Effekte in WLED.</sub><br>
@@ -145,6 +146,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 | [V2.7](V2.7/README.md#deutsch) | 08.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Bestückungsplan, Firmware-Einstellungen und Firmware-Image, Gehäuse | erste veröffentlichte Fassung der Lite |
 | [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Schutzstufe in jedem Datenausgang mit dem invertierenden Pegelwandler SN74AHCT540; Transistor Q11 für 60 V; Footprint der Taster SW2 und SW3 mit den Pins 3 und 4 an GND; größere Pads an J1, J2, J3, J10 und JP3; Kupferstärke 2 oz auf allen Lagen; Name „Lite“ auf der Platine gedruckt |
 | [V2.8.1](V2.8.1/README.md#deutsch) | 19.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | ESD-Schutzdioden unmittelbar an den Ausgangsklemmen; Dämpfungswiderstände von 33 Ohm in den Datenausgängen; Ferrit in der Versorgung des Lüfterreglers; Bereich vor der Antenne auf 15 mm verbreitert (ein Befestigungsloch versetzt); mehr Masse-Vias; Vierleitermessung des Stroms; Wärmepad des Reglers nach Landmuster; neue Beschriftung |
+| [V2.8.2](V2.8.2/README.md#deutsch) | 20.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | 5-V-Versorgungsdioden mit geringeren Verlusten; X7R-Kondensatoren; bewährter Footprint der Sicherungshalter; Lotpaste auf dem Strommesswiderstand; Ableitwiderstand an der USB-Versorgung; hintere USB-C-Schlitze nach Datenblatt; neue Stromwerte (10 A gesamt, 11 A mit Lüfterdeckel) |
 
 ## Hinweise zu den Dateien
 
