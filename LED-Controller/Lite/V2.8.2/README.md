@@ -1,0 +1,148 @@
+# LED-Controller Lite V2.8.2
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Lite_V2.8.2_3d.png" alt="3D view of the LED-Controller Lite V2.8.2" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.2_3d_top.png" alt="Top side of the LED-Controller Lite V2.8.2, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.2_3d_bottom.png" alt="Bottom side of the LED-Controller Lite V2.8.2, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.2_top.png" alt="Top side of the bare board LED-Controller Lite V2.8.2, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.2_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.8.2, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.8.2 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.1](../V2.8.1/README.md). Date of the revision: 2026-12-20.
+
+## Changes from V2.8.1
+
+- 5 V supply diodes with lower losses and copper areas for cooling (D4, D12). <sub><sup>*1</sup></sub>
+- X7R capacitors instead of X5R. <sub><sup>*2</sup></sub>
+- Proven fuse holder footprint for F1 to F6; the fuse holder part (XF-506P, C492610) stays the same. The printed frame of the fuse holders follows the real body of the holder (14.80 × 4.80 mm, pin row off-centre), so the holder fits the frame in one direction only; the side with the bracket marks is the wide side.
+- Several small parts moved by up to 0.2 mm to keep the assembly spacing of the manufacturer.
+- The current-sense shunt gets solder paste on its pads, and the sense lines of the current measurement are routed again.
+- The USB supply line VBUS has a discharge resistor of 1 kΩ (R101), so that the open USB socket does not charge up through the reverse current of D4.
+- The rear mounting slots of the USB-C socket J3 are 1.40 mm long, as in the land pattern of the manufacturer.
+- New current ratings, see "Ratings". The text on the board reads "MAX. 10A TOTAL" and, at pin 6 of J11, "5V 0.4A".
+
+<sub>*1 Schottky diodes MBR230LSFT1G (C126673) in SOD-123FL instead of the earlier ones, cathode at pin 1. The three capacitors C58 to C60 at the 12 V output of the fan regulator are now 10 µF 50 V in 1206 and are placed again, directly at the 12 V line.</sub><br>
+<sub>*2 10 µF 50 V 1206 (C89632) at the input voltage, 1 µF 25 V (C29936), 22 µF 10 V (C907991), 10 µF 16 V (C95841) and 10 µF 6.3 V (C3039698), each in the same size as before. A larger size does not fit at any of these places without moving other parts.</sub>
+
+## Ratings
+
+Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output; 11 A with the fan lid. J11 pin 6 (5 V) supplies at most 0.4 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+
+## Technical data
+
+The technical data of [V2.8.1](../V2.8.1/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
+- The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
+- The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
+- The enclosure is the one of V2.8.1 (outline, mounting holes and connectors are unchanged; the new parts are at most 1.8 mm high). It is in [`enclosure/`](enclosure/README.md) as a copy. It is a design and not verified by a print.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Lite_V2.8.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.8.2_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Lite_V2.8.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.8.2_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Lite_V2.8.2_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite V2.8.2
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Lite_V2.8.2_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.2" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.2_3d_top.png" alt="Oberseite des LED-Controllers Lite V2.8.2, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.2_3d_bottom.png" alt="Unterseite des LED-Controllers Lite V2.8.2, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.2_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.8.2, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.2_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.8.2, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.8.2 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8.1](../V2.8.1/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+
+## Änderungen gegenüber der V2.8.1
+
+- 5-V-Versorgungsdioden mit geringeren Verlusten und Kupferflächen zur Kühlung (D4, D12). <sub><sup>*1</sup></sub>
+- X7R-Kondensatoren statt X5R. <sub><sup>*2</sup></sub>
+- Bewährter Footprint der Sicherungshalter F1 bis F6; das Halter-Teil (XF-506P, C492610) bleibt gleich. Der aufgedruckte Rahmen der Sicherungshalter folgt dem echten Körper des Halters (14,80 × 4,80 mm, Stiftreihe außermittig); der Halter passt deshalb nur in einer Richtung in den Rahmen, die Seite mit den Klammermarken ist die breite Seite.
+- Mehrere kleine Bauteile sind um bis zu 0,2 mm verschoben, damit der Bestückungsabstand des Herstellers eingehalten ist.
+- Der Strommesswiderstand bekommt Lotpaste auf seinen Pads, und die Messleitungen der Strommessung sind neu verlegt.
+- Die USB-Versorgung VBUS hat einen Ableitwiderstand von 1 kΩ (R101), damit sich die offene USB-Buchse nicht über den Sperrstrom von D4 auflädt.
+- Die hinteren Befestigungsschlitze der USB-C-Buchse J3 sind 1,40 mm lang, wie im Landmuster des Herstellers.
+- Neue Stromwerte, siehe „Belastbarkeit“. Der Aufdruck lautet „MAX. 10A TOTAL“ und an Pin 6 von J11 „5V 0.4A“.
+
+<sub>*1 Schottky-Dioden MBR230LSFT1G (C126673) in SOD-123FL statt der bisherigen, Kathode an Pin 1. Die drei Kondensatoren C58 bis C60 am 12-V-Ausgang des Lüfterreglers sind jetzt 10 µF 50 V in 1206 und neu platziert, direkt an der 12-V-Leitung.</sub><br>
+<sub>*2 10 µF 50 V 1206 (C89632) an der Eingangsspannung, 1 µF 25 V (C29936), 22 µF 10 V (C907991), 10 µF 16 V (C95841) und 10 µF 6,3 V (C3039698), jeweils in derselben Bauform wie bisher. Eine größere Bauform passt an keinem dieser Plätze, ohne andere Bauteile zu verschieben.</sub>
+
+## Belastbarkeit
+
+Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang; 11 A mit Lüfterdeckel. J11 Pin 6 (5 V) liefert höchstens 0,4 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+
+## Technische Daten
+
+Es gelten die technischen Daten der [V2.8.1](../V2.8.1/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
+- Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
+- Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
+- Das Gehäuse ist das der V2.8.1 (Umriss, Befestigungslöcher und Anschlüsse sind unverändert; die neuen Bauteile sind höchstens 1,8 mm hoch). Es liegt als Kopie in [`enclosure/`](enclosure/README.md#deutsch). Es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Lite_V2.8.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.8.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Lite_V2.8.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.8.2_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Lite_V2.8.2_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
