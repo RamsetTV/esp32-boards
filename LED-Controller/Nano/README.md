@@ -2,11 +2,11 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The LED-Controller Nano controls one addressable LED strip with a supply voltage of 5 to 24 V. The firmware is WLED. The ESP32-C3 module (ESP32-C3-MINI-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The Nano is the smallest LED controller. It has no measurement of voltage, current or temperature and no status LEDs.
+The LED-Controller Nano controls one addressable LED strip with a supply voltage of 12 to 24 V (revisions V2.1 to V2.6: 5 to 24 V). The firmware is WLED. The ESP32-C3 module (ESP32-C3-MINI-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The Nano is the smallest LED controller. It has no measurement of voltage, current or temperature and no status LEDs.
 
-<img src="../images/LED-Controller-Nano_V2.6_3d.png" alt="3D view of the LED-Controller Nano V2.6" width="480">
+<img src="../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D view of the LED-Controller Nano V2.6.1" width="480">
 
-*Revision V2.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.6.1 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 **Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
 
@@ -38,7 +38,7 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 | Power supply via USB-C Power Delivery | ❌ |
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
-<sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter.</sub><br>
+<sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter. From V2.6.1: calculated continuous rating 3 A (printed: "Output - max. 3A"); data line to the first LED at most about 1.5 m.</sub><br>
 <sub>*3 BOOT button, also used as the button for WLED; the board has no reset button.</sub><br>
 <sub>*4 DC socket for plugs 5.5 × 2.1 mm (according to the part number) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
 <sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip.</sub><br>
@@ -58,8 +58,9 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 | [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
 | [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
 | [V2.6](V2.6/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | text printed on the board in English; designators of resistors, capacitors, diodes, transistors and inductors no longer printed; larger pads at the DC socket J1 and at the shield of the USB-C socket J3 |
+| [V2.6.1](V2.6.1/README.md) | 2026-12-20 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | supply voltage 12 to 24 V; ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X); X7R capacitors; discharge resistor at the USB supply line; data output protected against a short circuit to GND; proven fuse holder footprint; antenna keep-out zone added (6.8 mm wide); new current rating (3 A) |
 
-V2.6 is the current revision. It differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
+V2.6.1 is the current revision. Its changes are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6 differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
 
 ## Known Issues
 
@@ -102,7 +103,7 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 - The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - The BOM and the placement file (CPL) contain all 43 parts.
 - Schematics as PDF exist for V2.1, V2.2, V2.3 and V2.6. No schematic has been drawn for V2.4 and V2.5. V2.4 does not change the circuit; it moves the DC socket on the board. V2.5 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
-- The documents of V2.1 to V2.5 are in German; the documents of V2.6 are in English.
+- The documents of V2.1 to V2.5 are in German; the documents of V2.6 and V2.6.1 are in English.
 - Technical documentation: (coming soon)
 - 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
@@ -116,11 +117,11 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 # LED-Controller Nano
 
-Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Versorgungsspannung von 5 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-C3 (ESP32-C3-MINI-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Der Nano ist der kleinste LED-Controller. Er hat keine Messung von Spannung, Strom oder Temperatur und keine Status-LEDs.
+Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V (Fassungen V2.1 bis V2.6: 5 bis 24 V). Die Firmware ist WLED. Das Modul ESP32-C3 (ESP32-C3-MINI-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Der Nano ist der kleinste LED-Controller. Er hat keine Messung von Spannung, Strom oder Temperatur und keine Status-LEDs.
 
-<img src="../images/LED-Controller-Nano_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6" width="480">
+<img src="../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.1" width="480">
 
-*Fassung V2.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.6.1 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 
@@ -152,7 +153,7 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 | Stromversorgung über USB-C Power Delivery | ❌ |
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
-<sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben.</sub><br>
+<sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben. Ab V2.6.1: gerechneter Dauerwert 3 A (Aufdruck „Output - max. 3A“); Datenleitung bis zur ersten LED höchstens etwa 1,5 m.</sub><br>
 <sub>*3 BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster.</sub><br>
 <sub>*4 DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
 <sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen.</sub><br>
@@ -172,8 +173,9 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 | [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
 | [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Aufdruck auf der Platine englisch; Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen nicht mehr gedruckt; größere Pads an der DC-Buchse J1 und an der Abschirmung der USB-C-Buchse J3 |
+| [V2.6.1](V2.6.1/README.md#deutsch) | 20.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Versorgungsspannung 12 bis 24 V; ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X); X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; Datenausgang gegen Kurzschluss nach GND geschützt; bewährter Footprint des Sicherungshalters; Antennen-Sperrzone ergänzt (6,8 mm breit); neuer Stromwert (3 A) |
 
-V2.6 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
+V2.6.1 ist die aktuelle Fassung. Ihre Änderungen stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6 unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
 
 ## Bekannte Fehler
 
@@ -216,7 +218,7 @@ Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit
 - Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die BOM und die Bestückungsdatei (CPL) enthalten alle 43 Bauteile.
 - Schaltpläne als PDF gibt es für V2.1, V2.2, V2.3 und V2.6. Für V2.4 und V2.5 ist kein Schaltplan gezeichnet. V2.4 ändert die Schaltung nicht, sondern versetzt die DC-Buchse auf der Platine. V2.5 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
-- Die Dokumente der V2.1 bis V2.5 sind in deutscher Sprache, die der V2.6 in englischer Sprache.
+- Die Dokumente der V2.1 bis V2.5 sind in deutscher Sprache, die der V2.6 und der V2.6.1 in englischer Sprache.
 - Technische Dokumentation: (folgt)
 - 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)
