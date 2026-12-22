@@ -1,0 +1,148 @@
+# LED-Controller Max V2.7.2
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Max_V2.7.2_3d.png" alt="3D view of the LED-Controller Max V2.7.2" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.2_3d_top.png" alt="Top side of the LED-Controller Max V2.7.2, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.2_3d_bottom.png" alt="Bottom side of the LED-Controller Max V2.7.2, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.2_top.png" alt="Top side of the bare board LED-Controller Max V2.7.2, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.2_bottom.png" alt="Bottom side of the bare board LED-Controller Max V2.7.2, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.7.2 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7.1](../V2.7.1/README.md). Date of the revision: 2026-12-21.
+
+## Changes from V2.7.1
+
+- The footprint of the fuse holders F1, F1b and F3 to F11 has slots 0.60 mm wide instead of 0.50 mm. The hole positions are unchanged. The printed frame follows the real body of the holder, so the holder fits the frame in one direction only. The part stays the XF-506P. <sub><sup>*1</sup></sub>
+- The rear slots of the USB-C socket J20 are now 1.40 mm long, as in the land pattern of the manufacturer.
+- A resistor of 1 kΩ (R136) discharges the VBUS pin of the USB-C socket when no cable is plugged in.
+- All traces run at 0°, 45° or 90°.
+- Most empty copper areas are filled: additional ground areas on the inner layer under the module, additional vias on the outer layers. <sub><sup>*2</sup></sub>
+- A current note "5V 0.3A" is printed next to pin 6 of J11.
+- Several small parts moved by up to 0.7 mm to keep the assembly spacing of the manufacturer. The terminal blocks J16 to J19 moved by 0.05 mm.
+- Lettering on the board: "MAX V2.7.2".
+
+<sub>*1 Holder body 14.80 × 4.80 mm after the datasheet of the XF-506P (LCSC C492610); the pin row lies 2.75 mm from one long edge and 2.05 mm from the other. The side with the bracket marks is the wide side of the holder. Turned by 180°, the holder stands over the frame and can touch a neighbouring part.</sub><br>
+<sub>*2 The board has 393 ground vias (V2.7.1: 360). Counted on the Gerber files of this revision.</sub>
+
+## Currents
+
+The current limits of [V2.7.1](../V2.7.1/README.md#currents) stay unchanged: each group of four outputs at most 10 A continuous, in total at most 15.5 A with the flat lid and at most 19 A with the fan lid and a running fan, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured.
+
+## Technical data
+
+The technical data of [V2.7.1](../V2.7.1/README.md#technical-data) apply, with the changes listed above. The pin assignment is the same as in V2.7.1. It is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment). GPIO 35 drives LED output 8. For this reason the module must have quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection stage and the entry into the download mode.
+- The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter, the turn-on of the reverse-polarity protection, the crosstalk into the microphone and the temperatures of the board at the current limits. Without a cable at J20 the voltage at VBUS falls to 0 V within a few milliseconds.
+- One fuse holder should be test-fitted before soldering.
+- The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Max_V2.7.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max_V2.7.2_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Max_V2.7.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Max_V2.7.2_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Max_V2.7.2_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings, patches and ready-made firmware images (copy of V2.7.1, same pins) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Max V2.7.2
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Max_V2.7.2_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.2" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.2_3d_top.png" alt="Oberseite des LED-Controllers Max V2.7.2, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.2_3d_bottom.png" alt="Unterseite des LED-Controllers Max V2.7.2, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.2_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max V2.7.2, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.2_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max V2.7.2, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.7.2 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7.1](../V2.7.1/README.md#deutsch) auf. Datum der Fassung: 21.12.2026.
+
+## Änderungen gegenüber der V2.7.1
+
+- Der Footprint der Sicherungshalter F1, F1b und F3 bis F11 hat 0,60 mm breite Schlitze statt 0,50 mm. Die Lochlage bleibt gleich. Der aufgedruckte Rahmen folgt dem echten Körper des Halters; der Halter passt deshalb nur in einer Richtung in den Rahmen. Das Teil bleibt der XF-506P. <sub><sup>*1</sup></sub>
+- Die hinteren Schlitze der USB-C-Buchse J20 sind jetzt 1,40 mm lang, wie im Landmuster des Herstellers.
+- Ein Widerstand von 1 kΩ (R136) entlädt den VBUS-Anschluss der USB-C-Buchse, wenn kein Kabel steckt.
+- Alle Leiterbahnen verlaufen unter 0°, 45° oder 90°.
+- Die meisten leeren Kupferflächen sind gefüllt: zusätzliche Masseflächen auf der Innenlage unter dem Modul, zusätzliche Vias auf den Außenlagen. <sub><sup>*2</sup></sub>
+- Neben Pin 6 von J11 steht die Stromangabe „5V 0.3A“.
+- Mehrere kleine Bauteile sind um bis zu 0,7 mm verschoben, damit der Bestückungsabstand des Herstellers eingehalten ist. Die Klemmen J16 bis J19 sind um 0,05 mm verschoben.
+- Beschriftung auf der Platine: „MAX V2.7.2“.
+
+<sub>*1 Körper des Halters 14,80 × 4,80 mm nach dem Datenblatt des XF-506P (LCSC C492610); die Stiftreihe liegt 2,75 mm von der einen und 2,05 mm von der anderen Längskante. Die Seite mit den Klammermarken ist die breite Seite des Halters. Um 180° gedreht steht der Halter über den Rahmen hinaus und kann ein Nachbarteil berühren.</sub><br>
+<sub>*2 Die Platine hat 393 Masse-Vias (V2.7.1: 360). Gezählt an den Gerber-Dateien dieser Fassung.</sub>
+
+## Ströme
+
+Die Stromgrenzen der [V2.7.1](../V2.7.1/README.md#deutsch) gelten unverändert: jede Gruppe aus vier Ausgängen höchstens 10 A Dauerstrom, insgesamt höchstens 15,5 A mit flachem Deckel und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
+
+## Technische Daten
+
+Es gelten die technischen Daten der [V2.7.1](../V2.7.1/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist dieselbe wie in der V2.7.1. Sie ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch). GPIO 35 steuert den LED-Ausgang 8. Das Modul muss deshalb Quad-PSRAM haben (N8R2); ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
+- Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen. Ohne Kabel an J20 fällt die Spannung an VBUS innerhalb weniger Millisekunden auf 0 V.
+- Ein Sicherungshalter sollte vor dem Löten probegesteckt werden.
+- Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Max_V2.7.2_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max_V2.7.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Max_V2.7.2_schematic_overview_A3.pdf`](schematic/LED-Controller-Max_V2.7.2_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Max_V2.7.2_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen, Patches und fertige Firmware-Images (Kopie der V2.7.1, gleiche Pins) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
