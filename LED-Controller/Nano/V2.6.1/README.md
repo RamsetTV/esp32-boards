@@ -1,0 +1,134 @@
+# LED-Controller Nano V2.6.1
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<img src="../../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D view of the LED-Controller Nano V2.6.1" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_top.png" alt="Top side of the LED-Controller Nano V2.6.1, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_bottom.png" alt="Bottom side of the LED-Controller Nano V2.6.1, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.6.1_top.png" alt="Top side of the bare board LED-Controller Nano V2.6.1, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.6.1_bottom.png" alt="Bottom side of the bare board LED-Controller Nano V2.6.1, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1-H4X). It is based on [V2.6](../V2.6/README.md). Date of the revision: 2026-12-20.
+
+## Changes from V2.6
+
+- Supply voltage 12 to 24 V (before: 5 to 24 V). <sub><sup>*4</sup></sub>
+- ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X, up to 105 °C). <sub><sup>*1</sup></sub>
+- X7R capacitors instead of X5R. <sub><sup>*2</sup></sub>
+- The USB supply line VBUS has a discharge resistor of 1 kΩ (R12), so that the open USB socket does not charge up through the reverse current of the diode D3.
+- The data output is protected against a short circuit to GND: the series resistor R5 is 1 kΩ instead of 33 Ω. <sub><sup>*3</sup></sub>
+- Proven fuse holder footprint for F1; the fuse holder part (XF-506P, C492610) stays the same. The printed frame of the fuse holders follows the real body of the holder (14.80 × 4.80 mm, pin row off-centre), so the holder fits the frame in one direction only; the side with the bracket marks is the wide side.
+- Several small parts moved by up to 0.2 mm to keep the assembly spacing of the manufacturer.
+- Antenna keep-out zone added (6.8 mm wide, all layers).
+- The rear mounting slots of the USB-C socket J3 are 1.40 mm long, as in the land pattern of the manufacturer. Smaller solder mask openings at J3 (at least 0.20 mm between pads of different nets).
+- All tracks run at 0, 45 or 90 degrees.
+- Logo and octopus on the bottom side, a small octopus on the top side. The text outside the board outline is removed.
+- The fuse holder F1, the DC socket J1 and the output terminal J2 are soldered by hand and are not in the JLCPCB assembly files.
+- New current ratings, see "Ratings". The text on the board reads "Output - max. 3A" and "12-24V".
+
+<sub>*1 C41349510 instead of the ESP32-C3-MINI-1-N4. The module has chip revision v1.1; whether the WLED image starts on it is not yet tested (see the [README of the firmware](firmware/README.md)).</sub><br>
+<sub>*2 10 µF 50 V 1206 (C89632) at the input, 22 µF 10 V (C907991), 1 µF 50 V (C5199872), 1 µF 25 V (C29936), 10 µF 16 V (C95841) and 10 µF 6.3 V (C3039698). The 100 nF capacitor now sits at the place closest to the supply pin of the module.</sub><br>
+<sub>*3 With 1 kΩ a short circuit of the data line to GND loads the level shifter with about 5 mA. The edges become slower; the data line to the first LED should be at most about 1.5 m long.</sub><br>
+<sub>*4 The ratings of the board are calculated for 12 to 24 V. LED strips with 5 V can be used only with an external 5 V power supply for the strips.</sub>
+
+## Ratings
+
+Input 12–24 V. Calculated continuous output current (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 3 A, with a 5 A fuse. Semiconductors keep 15 K below their limit, the fuse follows the manufacturer's derating. Keep the data line to the first LED at most about 1.5 m long.
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the changes listed above. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, with the overview page as the last page ([`LED-Controller-Nano_V2.6.1_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.6.1_schematic_sheets_A4.pdf)), and the overview page in A3 ([`LED-Controller-Nano_V2.6.1_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.6.1_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Nano_V2.6.1_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Nano V2.6.1
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<img src="../../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.1" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_top.png" alt="Oberseite des LED-Controllers Nano V2.6.1, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_bottom.png" alt="Unterseite des LED-Controllers Nano V2.6.1, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Nano_V2.6.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.6.1, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Nano_V2.6.1_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Nano V2.6.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1-H4X). Sie baut auf der [V2.6](../V2.6/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+
+## Änderungen gegenüber der V2.6
+
+- Versorgungsspannung 12 bis 24 V (bisher: 5 bis 24 V). <sub><sup>*4</sup></sub>
+- ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X, bis 105 °C). <sub><sup>*1</sup></sub>
+- X7R-Kondensatoren statt X5R. <sub><sup>*2</sup></sub>
+- Die USB-Versorgung VBUS hat einen Ableitwiderstand von 1 kΩ (R12), damit sich die offene USB-Buchse nicht über den Sperrstrom der Diode D3 auflädt.
+- Der Datenausgang ist gegen einen Kurzschluss nach GND geschützt: der Vorwiderstand R5 hat 1 kΩ statt 33 Ω. <sub><sup>*3</sup></sub>
+- Bewährter Footprint des Sicherungshalters F1; das Halter-Teil (XF-506P, C492610) bleibt gleich. Der aufgedruckte Rahmen der Sicherungshalter folgt dem echten Körper des Halters (14,80 × 4,80 mm, Stiftreihe außermittig); der Halter passt deshalb nur in einer Richtung in den Rahmen, die Seite mit den Klammermarken ist die breite Seite.
+- Mehrere kleine Bauteile sind um bis zu 0,2 mm verschoben, damit der Bestückungsabstand des Herstellers eingehalten ist.
+- Antennen-Sperrzone ergänzt (6,8 mm breit, alle Lagen).
+- Die hinteren Befestigungsschlitze der USB-C-Buchse J3 sind 1,40 mm lang, wie im Landmuster des Herstellers. Kleinere Lötstopp-Öffnungen an J3 (mindestens 0,20 mm zwischen Pads verschiedener Netze).
+- Alle Leiterbahnen verlaufen unter 0, 45 oder 90 Grad.
+- Logo und Oktopus auf der Unterseite, ein kleiner Oktopus auf der Oberseite. Der Text außerhalb des Platinenumrisses ist entfernt.
+- Der Sicherungshalter F1, die DC-Buchse J1 und die Ausgangsklemme J2 werden von Hand gelötet und stehen nicht in den JLCPCB-Bestückungsdateien.
+- Neue Stromwerte, siehe „Belastbarkeit“. Der Aufdruck lautet „Output - max. 3A“ und „12-24V“.
+
+<sub>*1 C41349510 statt ESP32-C3-MINI-1-N4. Das Modul hat die Chip-Revision v1.1; ob das WLED-Image darauf startet, ist noch nicht getestet (siehe die [README der Firmware](firmware/README.md#deutsch)).</sub><br>
+<sub>*2 10 µF 50 V 1206 (C89632) am Eingang, 22 µF 10 V (C907991), 1 µF 50 V (C5199872), 1 µF 25 V (C29936), 10 µF 16 V (C95841) und 10 µF 6,3 V (C3039698). Der 100-nF-Kondensator sitzt jetzt am Platz, der dem Versorgungspin des Moduls am nächsten liegt.</sub><br>
+<sub>*3 Mit 1 kΩ belastet ein Kurzschluss der Datenleitung nach GND den Pegelwandler mit etwa 5 mA. Die Flanken werden langsamer; die Datenleitung bis zur ersten LED sollte höchstens etwa 1,5 m lang sein.</sub><br>
+<sub>*4 Die Werte der Platine sind für 12 bis 24 V gerechnet. LED-Streifen mit 5 V lassen sich nur mit einem externen 5-V-Netzteil für die Streifen betreiben.</sub>
+
+## Belastbarkeit
+
+Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 3 A, Sicherung 5 A. Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherung folgt dem Derating des Herstellers. Die Datenleitung bis zur ersten LED höchstens etwa 1,5 m lang.
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6](../V2.6/README.md#deutsch) mit den oben genannten Änderungen. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, mit der Gesamtseite als letzter Seite ([`LED-Controller-Nano_V2.6.1_schematic_sheets_A4.pdf`](schematic/LED-Controller-Nano_V2.6.1_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 ([`LED-Controller-Nano_V2.6.1_schematic_overview_A3.pdf`](schematic/LED-Controller-Nano_V2.6.1_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Nano_V2.6.1_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
