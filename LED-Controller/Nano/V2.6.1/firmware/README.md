@@ -88,7 +88,7 @@ GPIO 9 is a strapping pin of the ESP32-C3 and is used here as the BOOT button. G
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den LED-Controller Nano V2.6
+# Firmware für den LED-Controller Nano V2.6.1
 
 Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.5. Die Images wurden neu übersetzt, damit Name und Version zu dieser Fassung passen.
 

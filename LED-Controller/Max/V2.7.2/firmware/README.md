@@ -117,7 +117,7 @@ GPIO 0, 3 and 46 are strapping pins of the ESP32-S3. GPIO 0 is the BOOT button. 
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den LED-Controller Max V2.7.1
+# Firmware für den LED-Controller Max V2.7.2
 
 Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.7. Die Build-Einstellungen sind die der V2.7; neu ist der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“). Die LED-Ausgänge 7 und 8 haben den Vorwiderstand jetzt an der Quelle; das ändert keinen Pin.
 

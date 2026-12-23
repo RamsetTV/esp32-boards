@@ -111,7 +111,7 @@ GPIO 0 and GPIO 46 are strapping pins of the ESP32-S3. The resistor R80 keeps GP
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Firmware für den LED-Controller Lite V2.8.1
+# Firmware für den LED-Controller Lite V2.8.2
 
 Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pins und die Polarität der LED-Ausgänge sind dieselben wie bei V2.8. Die Build-Einstellungen sind die der V2.8; neu ist der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“).
 
