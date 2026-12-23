@@ -36,7 +36,7 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 | `irrf_base_v25.stl` | Design |
 | `irrf_lid.stl` | Design |
 | `irrf_plunger.stl` | Design |
-| `irrf_plug.stl` | Design. A test print of an earlier state in PLA was not used. The current state has not been printed. |
+| `irrf_plug.stl` | Design. A test print of an earlier state in PLA was not used. |
 
 No file in this folder is verified by a print.
 
@@ -172,7 +172,7 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 | `irrf_base_v25.stl` | Entwurf |
 | `irrf_lid.stl` | Entwurf |
 | `irrf_plunger.stl` | Entwurf |
-| `irrf_plug.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. Der jetzige Stand wurde nicht gedruckt. |
+| `irrf_plug.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. |
 
 Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 

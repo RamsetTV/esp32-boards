@@ -33,7 +33,7 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 | `irrf_boden.stl` | Verified by one print in ASA on a board of revision V1.1. Result: it fits this board revision. |
 | `irrf_deckel.stl` | Verified by one print in ASA on a board of revision V1.1. Result: it fits this board revision. |
 | `irrf_stoessel.stl` | Design |
-| `irrf_stopfen.stl` | Design. A test print of an earlier state in PLA was not used. The current state has not been printed. |
+| `irrf_stopfen.stl` | Design. A test print of an earlier state in PLA was not used. |
 
 The base and the lid fit a board of this revision. This does not mean that they are free of faults. The button extension and the plug are not verified by a print.
 
@@ -165,7 +165,7 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 | `irrf_boden.stl` | Durch einen Druck in ASA auf einer Platine der Fassung V1.1 geprüft. Ergebnis: Sie passt zu dieser Fassung der Platine. |
 | `irrf_deckel.stl` | Durch einen Druck in ASA auf einer Platine der Fassung V1.1 geprüft. Ergebnis: Sie passt zu dieser Fassung der Platine. |
 | `irrf_stoessel.stl` | Entwurf |
-| `irrf_stopfen.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. Der jetzige Stand wurde nicht gedruckt. |
+| `irrf_stopfen.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. |
 
 Der Boden und der Deckel passen zu einer Platine dieser Fassung. Das bedeutet nicht, dass sie fehlerfrei sind. Die Tasterverlängerung und der Blindstopfen sind nicht durch einen Druck geprüft.
 

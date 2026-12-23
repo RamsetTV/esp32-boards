@@ -4,7 +4,7 @@
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [USB-C Guard 60 ECO V1.0](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. The parts snap together; no screws are needed.
 
-**Status: design.** The enclosure has not been printed. It was only checked on the computer, with the 3D model.
+**Status: design.** The enclosure was only checked on the computer, with the 3D model.
 
 <img src="USB-C-Guard-60-ECO_V1.0_enclosure_3d.png" alt="Exploded view of the enclosure for the USB-C Guard 60 ECO V1.0" width="640">
 
@@ -89,7 +89,7 @@ openscad -o guard60_eco_lid.stl -D "part=\"lid\"" guard60_eco.scad
 
 ## Known limitations
 
-- The enclosure has not been printed. The fit of the snap connection and of the collar is not confirmed.
+- The fit of the snap connection and of the collar is not confirmed.
 - The dimensions of the parts are taken from the board data and the datasheets. They were not measured on a board.
 - The part bodies are taken from the design data and the datasheets, not from the 3D export of the finished board.
 - The cable must not be pulled sideways. Forces above the value stated for the collar act on the solder joints of the plug.
@@ -110,7 +110,7 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [USB-C Guard 60 ECO V1.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Boden und Deckel rasten ineinander; Schrauben sind nicht nötig.
 
-**Status: Entwurf.** Das Gehäuse wurde noch nicht gedruckt. Es ist nur am Computer geprüft, mit dem 3D-Modell.
+**Status: Entwurf.** Das Gehäuse ist nur am Computer geprüft, mit dem 3D-Modell.
 
 <img src="USB-C-Guard-60-ECO_V1.0_enclosure_3d.png" alt="Explosionsansicht des Gehäuses für den USB-C Guard 60 ECO V1.0" width="640">
 
@@ -195,7 +195,7 @@ openscad -o guard60_eco_lid.stl -D "part=\"lid\"" guard60_eco.scad
 
 ## Bekannte Einschränkungen
 
-- Das Gehäuse wurde noch nicht gedruckt. Der Sitz der Rastverbindung und des Kragens ist nicht bestätigt.
+- Der Sitz der Rastverbindung und des Kragens ist nicht bestätigt.
 - Die Maße der Bauteile stammen aus den Platinendaten und den Datenblättern. Sie wurden nicht an einer Platine gemessen.
 - Die Bauteilkörper stammen aus den Plandaten und den Datenblättern, nicht aus dem 3D-Export der fertigen Platine.
 - Am Kabel darf nicht seitlich gezogen werden. Kräfte über dem für den Kragen genannten Wert wirken auf die Lötstellen des Steckers.

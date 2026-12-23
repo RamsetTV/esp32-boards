@@ -34,7 +34,7 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 | `irrf_boden.stl` | Design. Identical to the file for V1.1, which is verified by one print in ASA on a board of revision V1.1. Not verified on a board of this revision. |
 | `irrf_deckel.stl` | Design. Identical to the file for V1.1, which is verified by one print in ASA on a board of revision V1.1. Not verified on a board of this revision. |
 | `irrf_stoessel.stl` | Design |
-| `irrf_stopfen.stl` | Design. A test print of an earlier state in PLA was not used. The current state has not been printed. |
+| `irrf_stopfen.stl` | Design. A test print of an earlier state in PLA was not used. |
 
 The files are identical to the files for V1.1. The print was made on a board V1.1. The files are not checked on a board of this revision. The button extension and the plug are not verified by a print.
 
@@ -167,7 +167,7 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 | `irrf_boden.stl` | Entwurf. Identisch mit der Datei für V1.1, die durch einen Druck in ASA auf einer Platine der Fassung V1.1 geprüft ist. Nicht an einer Platine dieser Fassung geprüft. |
 | `irrf_deckel.stl` | Entwurf. Identisch mit der Datei für V1.1, die durch einen Druck in ASA auf einer Platine der Fassung V1.1 geprüft ist. Nicht an einer Platine dieser Fassung geprüft. |
 | `irrf_stoessel.stl` | Entwurf |
-| `irrf_stopfen.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. Der jetzige Stand wurde nicht gedruckt. |
+| `irrf_stopfen.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. |
 
 Die Dateien sind dieselben wie für V1.1. Der Druck wurde an einer Platine V1.1 gemacht. Die Dateien sind nicht an einer Platine dieser Fassung geprüft. Die Tasterverlängerung und der Blindstopfen sind nicht durch einen Druck geprüft.
 

@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Newer revision: [V2.7.3](../V2.7.3/README.md).** It contains a diode with lower losses in the USB supply. On V2.7.2 no device should be connected to pin 6 of J11 while the board is supplied over USB only, because the diode D12 then has no thermal reserve. The 19 A apply only while the fan is running; the firmware of this folder does not react to a stopped fan. The firmware of V2.7.3 monitors the fan and also fits V2.7.2 (same pins).
+
 <!-- checks -->
 ## Checks
 
@@ -101,6 +103,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # LED-Controller Max V2.7.2
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Neuere Fassung: [V2.7.3](../V2.7.3/README.md#deutsch).** Sie enthält eine Diode mit geringeren Verlusten in der USB-Versorgung. Bei der V2.7.2 sollte kein Gerät an Pin 6 von J11 angeschlossen sein, solange die Platine nur über USB versorgt wird, weil die Diode D12 dann keine Wärmereserve hat. Die 19 A gelten nur bei laufendem Lüfter; die Firmware dieses Ordners reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.7.3 überwacht den Lüfter und passt auch zur V2.7.2 (gleiche Pins).
 
 <!-- checks -->
 ## Prüfungen

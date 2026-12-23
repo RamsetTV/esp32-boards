@@ -4,7 +4,7 @@
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [USB-C Guard 100 V1.0](../README.md). The enclosure consists of a base, a lid and 3 clips. The board lies between the base and the lid. The parts snap together and the clips hold the heatsink; no screws are needed.
 
-**Status: design.** The enclosure has not been printed. It was only checked on the computer, with the 3D model.
+**Status: design.** The enclosure was only checked on the computer, with the 3D model.
 
 <img src="USB-C-Guard-100_V1.0_enclosure_3d.png" alt="Exploded view of the enclosure for the USB-C Guard 100 V1.0" width="640">
 
@@ -109,7 +109,7 @@ openscad -o guard100_clip.stl -D "part=\"clip\"" guard100.scad
 
 ## Known limitations
 
-- The enclosure has not been printed. The fit of the snap connection and of the collar is not confirmed.
+- The fit of the snap connection and of the collar is not confirmed.
 - The dimensions of the parts are taken from the board data and the datasheets. They were not measured on a board.
 - The part bodies are taken from the design data and the datasheets, not from the 3D export of the finished board.
 - The Guard with its heatsink is heavy for a plug. It should rest on a surface. On a device with a low USB-C port it only fits with the heatsink facing upwards.
@@ -131,7 +131,7 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [USB-C Guard 100 V1.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden, einem Deckel und 3 Klammern. Die Platine liegt zwischen Boden und Deckel. Boden und Deckel rasten ineinander, die Klammern halten den Kühlkörper; Schrauben sind nicht nötig.
 
-**Status: Entwurf.** Das Gehäuse wurde noch nicht gedruckt. Es ist nur am Computer geprüft, mit dem 3D-Modell.
+**Status: Entwurf.** Das Gehäuse ist nur am Computer geprüft, mit dem 3D-Modell.
 
 <img src="USB-C-Guard-100_V1.0_enclosure_3d.png" alt="Explosionsansicht des Gehäuses für den USB-C Guard 100 V1.0" width="640">
 
@@ -236,7 +236,7 @@ openscad -o guard100_clip.stl -D "part=\"clip\"" guard100.scad
 
 ## Bekannte Einschränkungen
 
-- Das Gehäuse wurde noch nicht gedruckt. Der Sitz der Rastverbindung und des Kragens ist nicht bestätigt.
+- Der Sitz der Rastverbindung und des Kragens ist nicht bestätigt.
 - Die Maße der Bauteile stammen aus den Platinendaten und den Datenblättern. Sie wurden nicht an einer Platine gemessen.
 - Die Bauteilkörper stammen aus den Plandaten und den Datenblättern, nicht aus dem 3D-Export der fertigen Platine.
 - Der Guard mit Kühlkörper ist schwer für einen Stecker. Er sollte aufliegen. An einem Gerät mit niedrig liegender USB-C-Buchse passt er nur mit dem Kühlkörper nach oben.

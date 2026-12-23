@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Newer revision: [V2.8.4](../V2.8.4/README.md).** It adds blocking diodes for the status LEDs of the outputs. The 11 A named below require the fan lid and a running fan; the firmware of this folder does not react to a stopped fan. The firmware of V2.8.4 monitors the fan and also fits V2.8.3 (same pins).
+
 <!-- checks -->
 ## Checks
 
@@ -99,6 +101,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # LED-Controller Lite V2.8.3
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Neuere Fassung: [V2.8.4](../V2.8.4/README.md#deutsch).** Sie ergänzt Sperrdioden für die Kontroll-LEDs der Ausgänge. Die unten genannten 11 A setzen den Lüfterdeckel und einen laufenden Lüfter voraus; die Firmware dieses Ordners reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.8.4 überwacht den Lüfter und passt auch zur V2.8.3 (gleiche Pins).
 
 <!-- checks -->
 ## Prüfungen

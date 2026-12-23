@@ -25,7 +25,7 @@
 <sub>*3 Operated with WLED 16.0.1 and one 24 V LED strip at output 1; there are no results for outputs 2 to 4 and for the fan, microphone and motion sensor connectors.</sub><br>
 <sub>*4 Only the input current was compared with a multimeter at two operating points (about 0.3 A and 2 A); without correction the current measurement of the board shows values that are too high.</sub><br>
 <sub>*5 Measured only with the sensor on the board at low load (about 7 W): at most 26.5 °C; not measured at high load.</sub><br>
-<sub>*6 The base and the flat lid are printed and fit; the lid for a fan has not been printed.</sub>
+<sub>*6 The base and the flat lid are printed and fit; the lid for a fan is a design.</sub>
 <!-- /checks -->
 
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
@@ -91,7 +91,7 @@ V2.0 is the first revision of the [LED-Controller Lite Dev](../README.md) with a
 <sub>*3 Mit WLED 16.0.1 und einem 24-V-LED-Streifen an Ausgang 1 betrieben; für die Ausgänge 2 bis 4, den Lüfter-, den Mikrofon- und den Bewegungsmelder-Anschluss liegen keine Ergebnisse vor.</sub><br>
 <sub>*4 Nur der Eingangsstrom ist an zwei Betriebspunkten (etwa 0,3 A und 2 A) mit einem Multimeter verglichen; die Strommessung der Platine zeigt ohne Korrektur zu hohe Werte.</sub><br>
 <sub>*5 Nur mit dem Sensor der Platine bei kleiner Last (etwa 7 W) gemessen: höchstens 26,5 °C; unter hoher Last ist nicht gemessen.</sub><br>
-<sub>*6 Boden und flacher Deckel sind gedruckt und passen; der Deckel für einen Lüfter ist nicht gedruckt.</sub>
+<sub>*6 Boden und flacher Deckel sind gedruckt und passen; der Deckel für einen Lüfter ist ein Entwurf.</sub>
 <!-- /checks -->
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.

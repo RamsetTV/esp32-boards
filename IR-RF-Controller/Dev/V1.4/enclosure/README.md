@@ -32,7 +32,7 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 | `irrf_base.stl` | Design. Same geometry as the file for V1.1, which is verified by one print in ASA on a board of revision V1.1. Not verified on a board of this revision. |
 | `irrf_lid.stl` | Design. Same geometry as the file for V1.1, which is verified by one print in ASA on a board of revision V1.1. Not verified on a board of this revision. |
 | `irrf_plunger.stl` | Design |
-| `irrf_plug.stl` | Design. A test print of an earlier state in PLA was not used. The current state has not been printed. |
+| `irrf_plug.stl` | Design. A test print of an earlier state in PLA was not used. |
 
 The files have the same geometry as the files for V1.1. The print was made on a board V1.1. The files are not checked on a board of this revision. The button extension and the plug are not verified by a print.
 
@@ -163,7 +163,7 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 | `irrf_base.stl` | Entwurf. Dieselbe Geometrie wie die Datei für V1.1, die durch einen Druck in ASA auf einer Platine der Fassung V1.1 geprüft ist. Nicht an einer Platine dieser Fassung geprüft. |
 | `irrf_lid.stl` | Entwurf. Dieselbe Geometrie wie die Datei für V1.1, die durch einen Druck in ASA auf einer Platine der Fassung V1.1 geprüft ist. Nicht an einer Platine dieser Fassung geprüft. |
 | `irrf_plunger.stl` | Entwurf |
-| `irrf_plug.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. Der jetzige Stand wurde nicht gedruckt. |
+| `irrf_plug.stl` | Entwurf. Ein Testdruck eines früheren Stands in PLA wurde nicht verwendet. |
 
 Die Dateien haben dieselbe Geometrie wie die Dateien für V1.1. Der Druck wurde an einer Platine V1.1 gemacht. Die Dateien sind nicht an einer Platine dieser Fassung geprüft. Die Tasterverlängerung und der Blindstopfen sind nicht durch einen Druck geprüft.
 

@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Newer revision: [V2.6.2](../V2.6.2/README.md).** Only the text printed on the board differs.
+
 <!-- checks -->
 ## Checks
 
@@ -95,6 +97,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # LED-Controller Nano V2.6.1
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Neuere Fassung: [V2.6.2](../V2.6.2/README.md#deutsch).** Nur der Aufdruck ist geändert.
 
 <!-- checks -->
 ## Prüfungen

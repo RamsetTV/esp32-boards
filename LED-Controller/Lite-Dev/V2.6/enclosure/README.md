@@ -95,9 +95,9 @@ The lids are generated in the orientation for printing.
 
 The source file contains further parts. This folder contains no print files for them:
 
-- **Light guides** for the holes above the LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`). In the current model the stem of the light guide has a diameter of 2.7 mm and the holes in the lid have a diameter of 2.6 mm. The light guides have not been printed.
-- **Draft of a lid with a closed operating side** (`"lid_flat_v2"`, `"base_v2"`, `"slider"`, `"button"`). A printed slider and a printed push button operate the slide switch and the push button of the board. Two dimensions of this draft are assumed and not measured. The draft has not been printed.
-- **Base variant for mounting behind the cover frame of a flush-mounted socket outlet** (`"base_socket"`). Its dimensions apply to one specific cover frame. The current state has not been printed.
+- **Light guides** for the holes above the LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`). In the current model the stem of the light guide has a diameter of 2.7 mm and the holes in the lid have a diameter of 2.6 mm.
+- **Draft of a lid with a closed operating side** (`"lid_flat_v2"`, `"base_v2"`, `"slider"`, `"button"`). A printed slider and a printed push button operate the slide switch and the push button of the board. Two dimensions of this draft are assumed and not measured.
+- **Base variant for mounting behind the cover frame of a flush-mounted socket outlet** (`"base_socket"`). Its dimensions apply to one specific cover frame.
 
 ## Known limitations
 
@@ -215,9 +215,9 @@ Die Deckel werden in der Lage für den Druck erzeugt.
 
 Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Druckdateien:
 
-- **Lichtleiter** für die Löcher über den LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`). Im jetzigen Modell hat der Schaft des Lichtleiters einen Durchmesser von 2,7 mm, und die Löcher im Deckel haben einen Durchmesser von 2,6 mm. Die Lichtleiter sind nicht gedruckt.
-- **Entwurf eines Deckels mit geschlossener Bedienseite** (`"lid_flat_v2"`, `"base_v2"`, `"slider"`, `"button"`). Ein gedruckter Schieber und ein gedruckter Druckknopf betätigen den Schiebeschalter und den Taster der Platine. Zwei Maße dieses Entwurfs sind angenommen und nicht gemessen. Der Entwurf ist nicht gedruckt.
-- **Boden-Variante für die Montage hinter dem Abdeckrahmen einer Unterputz-Steckdose** (`"base_socket"`). Ihre Maße gelten für einen bestimmten Abdeckrahmen. Der jetzige Stand ist nicht gedruckt.
+- **Lichtleiter** für die Löcher über den LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`). Im jetzigen Modell hat der Schaft des Lichtleiters einen Durchmesser von 2,7 mm, und die Löcher im Deckel haben einen Durchmesser von 2,6 mm.
+- **Entwurf eines Deckels mit geschlossener Bedienseite** (`"lid_flat_v2"`, `"base_v2"`, `"slider"`, `"button"`). Ein gedruckter Schieber und ein gedruckter Druckknopf betätigen den Schiebeschalter und den Taster der Platine. Zwei Maße dieses Entwurfs sind angenommen und nicht gemessen.
+- **Boden-Variante für die Montage hinter dem Abdeckrahmen einer Unterputz-Steckdose** (`"base_socket"`). Ihre Maße gelten für einen bestimmten Abdeckrahmen.
 
 ## Bekannte Grenzen
 

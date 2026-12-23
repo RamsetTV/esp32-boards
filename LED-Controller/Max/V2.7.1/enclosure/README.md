@@ -106,7 +106,7 @@ The lids are generated in the orientation for printing. The source file also con
 - The heights of the components are taken from the datasheets. They were not measured on this board. The room above the fan header J10 (17 mm) and above the microphone module (14 mm) is taken from measurements on a built LED-Controller Lite Dev with the same parts.
 - The height of a Mini blade fuse in its holder is taken from the common length of these fuses (16.3 mm). It was not measured.
 - No test results have been recorded for the lid for a fan with a fan installed.
-- The positions of the parts that are moved on V2.7.1 are taken from the layout plan of this revision. They are checked against the final manufacturing data of V2.7.1 (pick-and-place file, bill of materials and Gerber files): with the flat lid and with the lid for a fan no part touches the enclosure (calculated, not printed).
+- The positions of the parts that are moved on V2.7.1 are taken from the layout plan of this revision. They are checked against the final manufacturing data of V2.7.1 (pick-and-place file, bill of materials and Gerber files): with the flat lid and with the lid for a fan no part touches the enclosure (calculated).
 
 ## Licence
 
@@ -225,7 +225,7 @@ Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält au
 - Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an dieser Platine gemessen. Der Platz über dem Lüfteranschluss J10 (17 mm) und über dem Mikrofonmodul (14 mm) ist aus Messungen an einer gebauten LED-Controller Lite Dev mit denselben Bauteilen abgeleitet.
 - Die Höhe einer Mini-Flachsicherung in ihrem Halter ist aus der üblichen Länge dieser Sicherungen (16,3 mm) abgeleitet. Sie wurde nicht gemessen.
 - Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
-- Die Lage der Bauteile, die auf der V2.7.1 versetzt wurden, stammt aus dem Layoutplan dieser Fassung. Sie ist gegen die endgültigen Fertigungsdaten der V2.7.1 (Bestückungsdatei, Stückliste und Gerber-Dateien) geprüft: Mit dem flachen Deckel und mit dem Deckel für einen Lüfter berührt kein Bauteil das Gehäuse (gerechnet, nicht gedruckt).
+- Die Lage der Bauteile, die auf der V2.7.1 versetzt wurden, stammt aus dem Layoutplan dieser Fassung. Sie ist gegen die endgültigen Fertigungsdaten der V2.7.1 (Bestückungsdatei, Stückliste und Gerber-Dateien) geprüft: Mit dem flachen Deckel und mit dem Deckel für einen Lüfter berührt kein Bauteil das Gehäuse (gerechnet).
 
 ## Lizenz
 

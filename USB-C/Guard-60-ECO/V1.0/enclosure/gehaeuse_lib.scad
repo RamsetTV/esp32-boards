@@ -351,18 +351,18 @@ module hood(Hin, openings = [], holes = [], lid_slots = [], wall_slots = [], lab
     for (w = wall_slots) wall_slot(w);
     if ($children > 1) children(1);            // 2nd child: additional cutouts (also through the additions)
     for (l = label) translate([l[1], l[2], Ht - 0.6]) linear_extrude(1)
-      text(l[0], size = l[3], font = "Calibri:style=Bold", halign = "center", valign = "center");
+      text(l[0], size = l[3], font = "Fira Sans Condensed:style=Bold", halign = "center", valign = "center");
   }
 }
 
 // ---------- Markings (engraved text, e.g. "ISO" at a DMX socket, jumper or switch positions at a shaft) ----------
 // Always engraved, never raised: nothing stands out of a face that a plug, the print bed or the other enclosure half meets.
-// Printable values as the former lid labels (Calibri Bold, 3.0 .. 3.6 mm, 0.6 mm deep, printed in November 2026):
+// Printable values as the former lid labels (Fira Sans Condensed Bold, 3.0 .. 3.6 mm, 0.6 mm deep, printed in November 2026):
 //   size at least marking_min (3.0 mm: capitals 2.7 mm high, strokes about 0.5 mm wide), depth marking_depth.
 //   Lid: the hood is printed upside down, the lid face lies on the print bed - the letters stay open in the first layers.
 //   Wall: the wall stands upright in print - each letter is a shallow pocket in a vertical face (0.6 mm overhang at its top
 //   edge, no support needed).
-marking_font  = "Calibri:style=Bold";
+marking_font  = "Fira Sans Condensed:style=Bold";   // SIL Open Font License 1.1; must be installed for all users or in OPENSCAD_FONT_PATH
 marking_depth = 0.6;
 marking_min   = 3.0;
 
