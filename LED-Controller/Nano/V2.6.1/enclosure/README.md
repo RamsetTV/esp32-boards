@@ -9,6 +9,10 @@ This folder contains the print files, the source files and the description for t
 
 **Prototype, work in progress.** All files in this folder have the status design, like the board revision they belong to. They are not verified by a print. Their dimensions are taken from the manufacturing data of the board and from the datasheets of the parts.
 
+<img src="LED-Controller-Nano_V2.6.1_enclosure_3d.png" alt="Exploded view of the enclosure parts for the LED-Controller Nano V2.6.1" width="640">
+
+*Exploded view: lid, base and small parts, rendered from the print files of this folder. The board is not shown; the small parts lie next to the enclosure.*
+
 ## Parts
 
 | File | Quantity | Purpose |
@@ -99,11 +103,15 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Gehäuse für den LED-Controller Nano V2.6
+# Gehäuse für den LED-Controller Nano V2.6.1
 
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Nano V2.6](../README.md#deutsch). Das Gehäuse besteht aus einem Boden, einem Deckel und einer Tasterverlängerung. Die Platine liegt zwischen Boden und Deckel. Die Platine hat zwei Befestigungslöcher in gegenüberliegenden Ecken. Zwei Schrauben halten Boden, Platine und Deckel zusammen. In den beiden anderen Ecken liegt die Platine auf Stützpfosten des Bodens auf. Der Boden hat zwei Laschen für die Befestigung an einer Wand.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind nicht durch einen Druck geprüft. Ihre Maße stammen aus den Fertigungsdaten der Platine und aus den Datenblättern der Bauteile.
+
+<img src="LED-Controller-Nano_V2.6.1_enclosure_3d.png" alt="Explosionsansicht der Gehäuseteile für LED-Controller Nano V2.6.1" width="640">
+
+*Explosionsansicht: Deckel, Boden und Kleinteile, gerendert aus den Druckdateien dieses Ordners. Die Platine ist nicht dargestellt; die Kleinteile liegen neben dem Gehäuse.*
 
 ## Teile
 

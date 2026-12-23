@@ -4,6 +4,24 @@
 
 **Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ❌ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ❌ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
+<!-- /checks -->
+
 The title printed on the board reads "LED Controller V2.4"; the earlier name of this variant is "Max". The name is now Max Dev.
 
 <img src="../../images/LED-Controller-Max-Dev_V2.4_3d.png" alt="3D view of the LED-Controller Max Dev V2.4" width="640">
@@ -55,6 +73,24 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 # LED-Controller Max Dev V2.4
 
 **Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ❌ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ❌ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
+<!-- /checks -->
 
 Der Titel auf der Platine lautet „LED Controller V2.4“; der frühere Name dieser Variante ist „Max“. Der Name lautet jetzt Max Dev.
 

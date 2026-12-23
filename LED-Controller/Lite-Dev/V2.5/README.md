@@ -4,6 +4,24 @@
 
 **Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ❌ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ❌ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
+<!-- /checks -->
+
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Lite". The name of this variant is now Lite Dev.
 
 <img src="../../images/LED-Controller-Lite-Dev_V2.5_3d.png" alt="3D view of the LED-Controller Lite Dev V2.5" width="640">
@@ -54,6 +72,24 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 # LED-Controller Lite Dev V2.5
 
 **Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ❌ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ❌ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
+<!-- /checks -->
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Lite“. Der Name dieser Variante lautet jetzt Lite Dev.
 

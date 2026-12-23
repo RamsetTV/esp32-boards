@@ -4,6 +4,24 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
+<!-- /checks -->
+
 **Note on the placement file (2026-12-23):** Until 2026-12-23, the placement file (CPL) for JLCPCB of this revision contained a wrong rotation of the input capacitors C8 and C9 (90° instead of 270°). Assembled with that file, the two capacitors would probably have been placed with reversed polarity and could be destroyed when the supply is switched on. The file in this folder is corrected. Files downloaded before 2026-12-23 must not be used for an order; [V2.8.3](../V2.8.3/README.md) or the corrected file is to be used instead.
 
 **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
@@ -95,6 +113,24 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # LED-Controller Lite V2.8.1
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
+<!-- /checks -->
 
 **Hinweis zur Bestückungsdatei (23.12.2026):** Bis zum 23.12.2026 enthielt die Bestückungsdatei (CPL) für JLCPCB dieser Fassung eine falsche Drehung der Eingangskondensatoren C8 und C9 (90° statt 270°). Mit dieser Datei wären die beiden Kondensatoren voraussichtlich verpolt bestückt worden und könnten beim Einschalten der Versorgung zerstört werden. Die Datei in diesem Ordner ist berichtigt. Vor dem 23.12.2026 heruntergeladene Dateien dürfen nicht für eine Bestellung verwendet werden; zu verwenden ist die [V2.8.3](../V2.8.3/README.md#deutsch) oder die berichtigte Datei.
 

@@ -4,6 +4,30 @@
 
 **Status: hardware-verified revision (partly), discontinued.** The known issues of V2.0 and the functions that have been tested are listed on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues), [What has been tested on V2.0](../README.md#what-has-been-tested-on-v20). The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ✅ |
+| Schematic / PCB cross-check <sub><sup>*1</sup></sub> | ⚠️ | Firmware test <sub><sup>*3</sup></sub> | ⚠️ |
+| Datasheet check <sub><sup>*2</sup></sub> | ⚠️ | Voltage / current measurement <sub><sup>*4</sup></sub> | ⚠️ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement <sub><sup>*5</sup></sub> | ⚠️ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check <sub><sup>*6</sup></sub> | ⚠️ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 Compared without deviation before the last layout change; after that, the netlist of the manufacturing data was checked pin by pin.</sub><br>
+<sub>*2 Checked afterwards; the deviations found are listed in the known issues and are corrected in newer revisions.</sub><br>
+<sub>*3 Operated with WLED 16.0.1 and one 24 V LED strip at output 1; there are no results for outputs 2 to 4 and for the fan, microphone and motion sensor connectors.</sub><br>
+<sub>*4 Only the input current was compared with a multimeter at two operating points (about 0.3 A and 2 A); without correction the current measurement of the board shows values that are too high.</sub><br>
+<sub>*5 Measured only with the sensor on the board at low load (about 7 W): at most 26.5 °C; not measured at high load.</sub><br>
+<sub>*6 The base and the flat lid are printed and fit; the lid for a fan has not been printed.</sub>
+<!-- /checks -->
+
 The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
 
 <img src="../../images/LED-Controller-Lite-Dev_V2.0_3d.png" alt="3D view of the LED-Controller Lite Dev V2.0" width="640">
@@ -45,6 +69,30 @@ V2.0 is the first revision of the [LED-Controller Lite Dev](../README.md) with a
 # LED-Controller Lite Dev V2.0
 
 **Status: in Hardware geprüfte Fassung (teilweise), eingestellt.** Die bekannten Fehler der V2.0 und die getesteten Funktionen stehen auf der Seite der Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch), [Was auf der V2.0 getestet ist](../README.md#deutsch). Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ✅ |
+| Gegenprüfung Schaltplan / Platine <sub><sup>*1</sup></sub> | ⚠️ | Firmwaretest <sub><sup>*3</sup></sub> | ⚠️ |
+| Datenblattkontrolle <sub><sup>*2</sup></sub> | ⚠️ | Messung Spannungen / Ströme <sub><sup>*4</sup></sub> | ⚠️ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur <sub><sup>*5</sup></sub> | ⚠️ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung <sub><sup>*6</sup></sub> | ⚠️ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Vor der letzten Layoutänderung ohne Abweichung verglichen; danach wurde die Netzliste der Fertigungsdaten Pin für Pin geprüft.</sub><br>
+<sub>*2 Nachträglich geprüft; die gefundenen Abweichungen stehen unter den bekannten Fehlern und sind in neueren Fassungen berichtigt.</sub><br>
+<sub>*3 Mit WLED 16.0.1 und einem 24-V-LED-Streifen an Ausgang 1 betrieben; für die Ausgänge 2 bis 4, den Lüfter-, den Mikrofon- und den Bewegungsmelder-Anschluss liegen keine Ergebnisse vor.</sub><br>
+<sub>*4 Nur der Eingangsstrom ist an zwei Betriebspunkten (etwa 0,3 A und 2 A) mit einem Multimeter verglichen; die Strommessung der Platine zeigt ohne Korrektur zu hohe Werte.</sub><br>
+<sub>*5 Nur mit dem Sensor der Platine bei kleiner Last (etwa 7 W) gemessen: höchstens 26,5 °C; unter hoher Last ist nicht gemessen.</sub><br>
+<sub>*6 Boden und flacher Deckel sind gedruckt und passen; der Deckel für einen Lüfter ist nicht gedruckt.</sub>
+<!-- /checks -->
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
 

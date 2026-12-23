@@ -4,6 +4,24 @@
 
 **Status: alpha, in development.** This board is a design, and no firmware exists for it yet. The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ❌ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ❌ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ❌ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
+<!-- /checks -->
+
 <img src="../images/Thread-Border-Router_V1.0_3d.png" alt="3D view of the Thread Border Router V1.0" width="640">
 
 *3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
@@ -60,6 +78,24 @@ V1.0 is the first revision of the [Thread Border Router](../README.md). Date of 
 # Thread Border Router V1.0
 
 **Status: Alpha, in Entwicklung.** Diese Platine ist ein Entwurf, und für sie gibt es noch keine Firmware. Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ❌ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ❌ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ❌ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
+<!-- /checks -->
 
 <img src="../images/Thread-Border-Router_V1.0_3d.png" alt="3D-Ansicht des Thread Border Routers V1.0" width="640">
 

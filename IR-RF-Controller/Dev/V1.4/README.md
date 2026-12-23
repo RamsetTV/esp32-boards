@@ -4,6 +4,25 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built <sub><sup>*1</sup></sub> | ⚠️ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 Image of V1.1; the pin assignment of V1.4 is the same.</sub>
+<!-- /checks -->
+
 The text printed on the board and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
 
 <img src="../../images/IR-RF-Controller-Dev_V1.4_3d.png" alt="3D view of the IR-RF-Controller Dev V1.4" width="640">
@@ -59,6 +78,25 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # IR-RF-Controller Dev V1.4
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt <sub><sup>*1</sup></sub> | ⚠️ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Image der V1.1; die Pinbelegung der V1.4 ist gleich.</sub>
+<!-- /checks -->
 
 Der Aufdruck auf der Platine und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante ist jetzt IR-RF-Controller Dev.
 

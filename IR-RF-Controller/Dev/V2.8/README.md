@@ -4,6 +4,25 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built <sub><sup>*1</sup></sub> | ⚠️ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub><br>
+<sub>*1 The image was built for revision V2.6 and also applies to this revision.</sub>
+<!-- /checks -->
+
 <img src="../../images/IR-RF-Controller-Dev_V2.8_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8" width="640">
 
 *3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
@@ -62,6 +81,25 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 # IR-RF-Controller Dev V2.8
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt <sub><sup>*1</sup></sub> | ⚠️ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub><br>
+<sub>*1 Das Image wurde für die Fassung V2.6 gebaut und gilt auch für diese Fassung.</sub>
+<!-- /checks -->
 
 <img src="../../images/IR-RF-Controller-Dev_V2.8_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8" width="640">
 

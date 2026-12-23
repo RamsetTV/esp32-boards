@@ -4,6 +4,27 @@
 
 **Discontinued, replaced by the [Max V2.7](../../Max/V2.7/README.md).** Status: design. This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check <sub><sup>*3</sup></sub> | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 Checked on an earlier state of the board; the corrections made afterwards have not been checked completely.</sub><br>
+<sub>*2 Calculated for an earlier state; at continuous full load some parts exceed their limit.</sub><br>
+<sub>*3 There is no enclosure for this revision.</sub>
+<!-- /checks -->
+
 <img src="../../images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" alt="3D view of the LED-Controller Max Eco Dev V2.6" width="640">
 
 *3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
@@ -61,6 +82,27 @@ The revision has not been tested in hardware. This variant is not developed furt
 # LED-Controller Max Eco Dev V2.6
 
 **Eingestellt, ersetzt durch die [Max V2.7](../../Max/V2.7/README.md#deutsch).** Status: Entwurf. Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse <sub><sup>*3</sup></sub> | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Geprüft an einem früheren Stand der Platine; die danach ausgeführten Korrekturen sind nicht vollständig nachgeprüft.</sub><br>
+<sub>*2 Gerechnet für einen früheren Stand; bei dauernder Volllast liegen einzelne Bauteile über ihrer Grenze.</sub><br>
+<sub>*3 Für diese Fassung gibt es kein Gehäuse.</sub>
+<!-- /checks -->
 
 <img src="../../images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.6" width="640">
 

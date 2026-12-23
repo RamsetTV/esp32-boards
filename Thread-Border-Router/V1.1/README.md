@@ -4,6 +4,26 @@
 
 **Status: alpha, in development.** This board is a design. The firmware in [`firmware/`](firmware/README.md) is built, but it has not run on this board or on any other hardware. The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ✅ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 Checked; the capacitance at the USB input (22 µF) exceeds the USB limit of 10 µF and is still open.</sub><br>
+<sub>*2 Calculated; several ceramic capacitors and the PoE module exceed the temperature limit used in the calculation with 45 °C air inside.</sub>
+<!-- /checks -->
+
 <img src="../images/Thread-Border-Router_V1.1_3d.png" alt="3D view of the Thread Border Router V1.1" width="640">
 
 *3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
@@ -86,6 +106,26 @@ V1.1 is a revision of the [Thread Border Router](../README.md). It is based on [
 # Thread Border Router V1.1
 
 **Status: Alpha, in Entwicklung.** Diese Platine ist ein Entwurf. Die Firmware in [`firmware/`](firmware/README.md#deutsch) ist gebaut, lief aber weder auf dieser Platine noch auf anderer Hardware. Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ✅ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Geprüft; offen ist die Kapazität am USB-Eingang (22 µF), die über der USB-Vorgabe von 10 µF liegt.</sub><br>
+<sub>*2 Gerechnet; mehrere Keramikkondensatoren und das PoE-Modul liegen bei 45 °C Innenluft über der angesetzten Temperaturgrenze.</sub>
+<!-- /checks -->
 
 <img src="../images/Thread-Border-Router_V1.1_3d.png" alt="3D-Ansicht des Thread Border Routers V1.1" width="640">
 

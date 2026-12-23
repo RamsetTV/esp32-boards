@@ -4,6 +4,28 @@
 
 **Status: hardware-verified revision (partly).** The known issues of V1.1 and the functions that have been tested are listed on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues), [What has been tested on V1.1](../../README.md#what-has-been-tested-on-v11).
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ✅ |
+| Schematic / PCB cross-check <sub><sup>*1</sup></sub> | ⚠️ | Firmware test <sub><sup>*3</sup></sub> | ⚠️ |
+| Datasheet check <sub><sup>*2</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check <sub><sup>*4</sup></sub> | ⚠️ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 Compared without deviation before the last layout change; after that, the netlist of the manufacturing data was checked pin by pin.</sub><br>
+<sub>*2 Checked afterwards; the deviations found (among others R7 and the DMX transceiver) are listed in the known issues and are corrected in newer revisions.</sub><br>
+<sub>*3 Operated with ESPHome, using radio, infrared and DMX; the ready-made image in this folder has not yet run on a board.</sub><br>
+<sub>*4 The base and the lid are printed and fit; the current state of the button extension and of the plug has not been verified by a print.</sub>
+<!-- /checks -->
+
 The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
 
 <img src="../../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="640">
@@ -49,6 +71,28 @@ V1.1 is the first revision of the [IR-RF-Controller Dev](../../README.md) with a
 # IR-RF-Controller Dev V1.1
 
 **Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler der V1.1 und die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../../README.md#deutsch), [Was auf der V1.1 getestet ist](../../README.md#deutsch).
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ✅ |
+| Gegenprüfung Schaltplan / Platine <sub><sup>*1</sup></sub> | ⚠️ | Firmwaretest <sub><sup>*3</sup></sub> | ⚠️ |
+| Datenblattkontrolle <sub><sup>*2</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung <sub><sup>*4</sup></sub> | ⚠️ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Vor der letzten Layoutänderung ohne Abweichung verglichen; danach wurde die Netzliste der Fertigungsdaten Pin für Pin geprüft.</sub><br>
+<sub>*2 Nachträglich geprüft; die gefundenen Abweichungen (unter anderem R7 und der DMX-Treiber) stehen unter den bekannten Fehlern und sind in neueren Fassungen berichtigt.</sub><br>
+<sub>*3 Mit ESPHome betrieben, dabei Funk, Infrarot und DMX benutzt; das fertige Image in diesem Ordner lief noch nicht auf einer Platine.</sub><br>
+<sub>*4 Boden und Deckel sind gedruckt und passen; Tasterverlängerung und Stopfen sind im aktuellen Stand nicht durch einen Druck geprüft.</sub>
+<!-- /checks -->
 
 Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
 

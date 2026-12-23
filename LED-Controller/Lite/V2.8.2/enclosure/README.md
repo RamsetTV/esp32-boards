@@ -129,7 +129,7 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 <details>
 <summary><b>Deutsch</b></summary>
 
-# Gehäuse für den LED-Controller Lite V2.8.1
+# Gehäuse für den LED-Controller Lite V2.8.2
 
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite V2.8.1](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 

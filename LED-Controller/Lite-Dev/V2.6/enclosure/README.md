@@ -6,6 +6,10 @@ This folder contains the print files, the source files and the description for t
 
 **Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print.
 
+<img src="LED-Controller-Lite-Dev_V2.6_enclosure_3d.png" alt="Exploded view of the enclosure parts for the LED-Controller Lite Dev V2.6" width="640">
+
+*Exploded view: lid, base and small parts, rendered from the print files of this folder. The board is not shown; the small parts lie next to the enclosure.*
+
 ## Parts
 
 | File | Quantity | Purpose |
@@ -121,6 +125,10 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite Dev V2.6](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+<img src="LED-Controller-Lite-Dev_V2.6_enclosure_3d.png" alt="Explosionsansicht der Gehäuseteile für LED-Controller Lite Dev V2.6" width="640">
+
+*Explosionsansicht: Deckel, Boden und Kleinteile, gerendert aus den Druckdateien dieses Ordners. Die Platine ist nicht dargestellt; die Kleinteile liegen neben dem Gehäuse.*
 
 ## Teile
 
