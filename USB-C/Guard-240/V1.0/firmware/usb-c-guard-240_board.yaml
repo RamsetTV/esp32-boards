@@ -1,0 +1,105 @@
+# =====================================================================
+#  USB-C Guard 240 V1.0 (USB PD up to 48 V EPR, 5 A) - ESPHome configuration of the board (without network data and keys)
+#
+#  This file is not compiled on its own. It is included by:
+#    usb-c-guard-240.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
+#    usb-c-guard-240_neutral.yaml  ready-made firmware image, contains no network data and no key
+#  Functions, pin assignment and entities are in usb-c-guard_common.yaml. This file contains the values of the board.
+#
+#  Hardware: shunt RS1 2 mohm, dividers 1 Mohm / 39 kohm, switch 2 x BSC040N10NS5 with VOM1271T and fast switch-off Q4,
+#  comparator U5 TPS3700 (R24 1 Mohm / R25 7.5 kohm)
+#
+#  Continuous current: the board with its heatsink is designed for 5 A. The temperature limits below are deliberately strict
+#  until the plug connections were measured on a built board. With them the output is calculated to switch off at about
+#  4.0 ... 4.4 A continuous current at 25 degree C (see t_self).
+#
+#  Status: design. The board has not been built. The firmware is compiled and simulated, NOT tested on real hardware.
+#  All limits are calculated and have to be checked on the first board.
+#  "Source" names the design document in which the value was decided or calculated.
+# =====================================================================
+
+substitutions:
+  name: usb-c-guard-240
+  friendly_name: USB-C Guard 240
+  project: usb-c-guard-240
+  board_version: "1.0"
+  # I2C bus: R18 / R19 4.7 kohm
+  i2c_frequency: 400kHz
+  # ADC range of the voltage dividers. auto: about 20 mV (side without voltage) up to 2 V (52 V) at the pin.
+  adc_attenuation: auto
+  adc_samples: "1"
+  # Status LED: LED1 with R13 10 kohm: about 0.15 mA at 100 %
+  led_max_power: 100%
+  led_brightness: "100"       # %, first start; adjustable in Home Assistant, 0 = LED off
+
+packages:
+  common: !include usb-c-guard_common.yaml
+
+usbc_guard:
+  limits:
+    # ---- Voltage ----
+    # Divider: (1 Mohm + 39 kohm) / 39 kohm, R3-R6 in the schematic
+    divider: 26.641
+    # A side above 3.0 V carries voltage, below 0.52 V it is without voltage. The Guard 60 uses 0.55 V. With the 39 kohm
+    # divider the ADC error is +-0.27 V, so 0.52 V keep the true value below 0.8 V (vSafe0V of USB PD). Calculated here.
+    v_present: 3.0
+    v_dead: 0.52
+    # Switching on only up to 22.0 V. Source: 5 A design 4 (21 V at 5 A: 16 % reserve in the safe operating area).
+    # A running contract may go up to 48 V afterwards.
+    v_on_max: 22.0
+    # Slow overvoltage switch-off by the ADC (both sides, 300 ms). Calculated here: ADC +-0.93 V and divider 1.9 % give a true
+    # value of 51.1 ... 54.9 V, above 50.9 V (highest voltage of a 48 V source) and below 56 V (comparator U5).
+    v_over_adc: 53.0
+    # Overvoltage in hardware, INA237 register BOVL = 4100h, side A. Source: concept 1.1, above 50.9 V
+    # In addition the comparator U5 switches off both sides at 52.35 ... 56.04 V without the firmware.
+    v_trip: 52.0
+    # ---- Current ----
+    # Shunt RS1, bill of materials: 2 mohm (C710257). Range +-40.96 mV = +-20.5 A
+    shunt_ohm: 0.002
+    # Off above 5.25 A for longer than 1 s. The 5 A design names no value. 5.25 A is the value of the earlier 5 A release of
+    # the firmware design; a true current of 5.0 A is read as at most 5.13 A.
+    i_limit: 5.25
+    # Short circuit in hardware, +-16 mV, registers SOVL = 3200h / SUVL = CE00h. Source: concept 2, 5 A design 4
+    i_trip: 8.0
+    # ---- Temperature ----
+    # Estimated temperature of the plug connections. Off at 70 degree C = connector limit 85 degree C - 15 K. Source: 5 A
+    # design 3. Warning and on-again value as Guard 60.
+    t_warn: 66.0
+    t_off: 70.0
+    t_back: 64.0
+    # Self-heating of the plug contact above the pads. 1.2 K/A^2 (30 K at 5 A) is the strict value: the mating side takes no
+    # heat. The 5 A design uses 0.6 K/A^2: the mating side takes half of the heat. With 0.6 the calculated limit is 4.9 ... 5.4 A,
+    # but a hot mating side could then reach 87 degree C, more than the 85 degree C of the connector. Change this value only
+    # after a measurement on a built board.
+    t_self: 1.2
+    # The INA237 current can be a little too low. Value of the Guard 60
+    i_factor: 1.025
+    # Sensor RT1 watches the plug J2, the chip temperature of the INA237 watches the receptacle J1. Source: 5 A design 3.
+    # k0 / k1: highest value over all corners of its thermal model, with and without heatsink. Calculated here, coarse model.
+    ntc_line1: {k0: 0.0, k1: 0.06}
+    ntc_line2: {k0: 0.0, k1: 0.06}
+    ntc_vref: 3.3
+    ntc_error: 4.5
+    chip_mode: always         # one of the two sensors missing: output off
+    chip_line: {k0: 0.0, k1: 0.15}
+    chip_error: 2.0
+    # Below about 0 degree C the NTC is outside its measuring range. As long as the chip is colder than 15 degree C as well,
+    # its temperature takes over with this line for the plug J2. Highest value without heatsink.
+    cold_line: {k0: 0.0, k1: 0.66}
+    # INA237 TEMP_LIMIT, switch-off in hardware: at most 75 degree C (2580h, value of the Guard 60)
+    t_chip_trip: 75.0
+    # Behind this limit the connector stays below t_hw = 85 degree C (rating of the connectors). The limit falls with the
+    # current: 85 - chip_error - k0 - (t_self + k1) x (1.025 x I)^2, 75 degree C without load, 43 at 5.25 A. It stays
+    # above the temperature at which the rule above switches off, so it only acts if this rule fails. Calculated.
+    t_hw: 85.0
+    # INA237 conversion: shunt 4120 us, bus 280 us, temperature 150 us, no average. With 1052 us a short circuit at 48 V could
+    # be switched off during the discharge of the source capacitors (up to 190 A at 28 V, outside the safe operating area of
+    # the MOSFETs). With 4120 us all calculated cases up to 4700 uF are inside. Overvoltage is not affected, the comparator
+    # U5 is faster.
+    adc_config: 0xF7D0
+    # Switch-on check: 200 ms with fast conversion of the shunt voltage (280 us, register AAE8h). A short circuit that exists
+    # before switching on is found while the soft start still limits the current. Calculated: load of the MOSFETs about 30 ... 90 %
+    # of the value without the check. With a source above about 13 V it can still be outside the safe operating area.
+    on_check: 200
+    # ---- Not used on this board ----
+    drop_ohm: 0.0

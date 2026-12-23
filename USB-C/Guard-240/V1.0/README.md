@@ -1,0 +1,286 @@
+# USB-C Guard 240 V1.0
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Firmware built <sub><sup>*4</sup></sub> | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 The circuit and the pin assignment of the semiconductors and connectors are checked against the datasheets. Not all resistors and capacitors have been checked individually.</sub><br>
+<sub>*2 Calculated with a simplified model, not measured. A continuous current of 5 A is not assured: according to the calculation the firmware switches off at about 4.0 to 4.4 A at 25 °C ambient temperature.</sub><br>
+<sub>*3 Checked with the 3D model: no contact between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
+<sub>*4 Compiled and simulated on a computer, not checked on hardware.</sub>
+<!-- /checks -->
+
+<img src="../../images/USB-C-Guard-240_V1.0_3d.png" alt="3D view of the USB-C Guard 240 V1.0" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/USB-C-Guard-240_V1.0_3d_top.png" alt="Top side of the USB-C Guard 240 V1.0, 3D view" width="49%">
+  <img src="../../images/USB-C-Guard-240_V1.0_3d_bottom.png" alt="Bottom side of the USB-C Guard 240 V1.0, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/USB-C-Guard-240_V1.0_top.png" alt="Top side of the bare board USB-C Guard 240 V1.0, rendered from the Gerber files" width="49%">
+  <img src="../../images/USB-C-Guard-240_V1.0_bottom.png" alt="Bottom side of the bare board USB-C Guard 240 V1.0, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
+
+V1.0 is the first revision of the [USB-C Guard 240](../README.md). The USB-C Guard 240 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 48 V and 5 A (240 W), the Extended Power Range (EPR). The USB data lines including the USB 3 pairs are passed through. The board needs a heatsink.
+
+## Technical data
+
+| Item | Value |
+|---|---|
+| Voltage | up to 48 V (EPR), negotiated by the power supply and the device |
+| Largest current | 5 A (design value, not measured) |
+| Continuous current | 4.0 to 4.4 A, calculated, not measured; the conditions are in the section "Current and temperature" |
+| USB data | 5 Gbit/s (USB 3.2 Gen 1), design target, not measured; all USB 3 pairs, D+/D− and SBU are passed through |
+| Additional voltage drop | about 0.26 V at 5 A (calculated) |
+| Switch | two MOSFETs BSC040N10NS5 (100 V) in series with opposite directions, isolated gate driver VOM1271T, additional fast turn-off |
+| Measurement | INA237 with a measuring resistor of 2 mΩ; voltage on both sides |
+| ESP module | ESP32-C3-MINI-1-H4X (4 MB flash, −40 to 105 °C), soldered |
+| Supply of the electronics | from the side that carries voltage; converter LMR36506 for 3.3 V |
+| PCB | 80 × 30 mm, 1.0 mm thick, 4 copper layers, controlled impedance with the stackup JLC04101H-3313, filled and capped vias under the two MOSFETs, all parts on the top side; the bottom side carries the heatsink; the antenna of the ESP module extends beyond the long edge |
+| Number of parts | 72 surface-mounted parts and 9 bare copper pads (6 for programming, 3 for measuring) |
+| Enclosure | 86.4 × 40.2 × 31.1 mm without the plug, with heatsink |
+| Heatsink | 25 × 80 × 20 mm with a cutout at the antenna, on the bottom side, with a soft thermal pad of 1.0 mm; it must be insulated from the board |
+
+## Current and temperature
+
+The board with its heatsink of 25 × 80 × 20 mm is designed for 5 A, but a continuous current of 5 A is not assured. The temperature limits of the firmware are strict until the connectors have been measured on a real board. According to the calculation the output switches off at a continuous current of about 4.0 to 4.4 A at an ambient temperature of 25 °C; in a warm room, with a hot device or a hot power supply at the connector the limit is lower. The thermal calculation of the board alone, without this limit of the firmware, gives 5 A up to about 34 °C in the enclosure and up to about 24 °C under unfavourable conditions; it assumes that the other side takes half of the heat of the contacts. The board is not intended for operation without the heatsink. **These values are calculated, not measured.** More than 3 A also requires a USB-C cable rated for 5 A (with an e-marker).
+
+A temperature sensor at the plug J2 and the chip temperature of the measuring device next to the receptacle J1 monitor the two connectors. The firmware is designed to switch off before 70 °C is reached at a connector.
+
+## Protective functions
+
+| Event | Reaction (design values, not measured) |
+|---|---|
+| Overcurrent | more than 5.25 A for longer than 1 s: shutdown by the firmware |
+| Short circuit | from 8 A in either direction: the INA237 switches off through a hardware line and stores the fault; the firmware sets the limit at the start |
+| Overvoltage, first stage | 52.0 V: INA237, through the same hardware line |
+| Overvoltage, second stage | 52.35 to 56.04 V (calculated, including tolerances): TPS3700, independent of the firmware |
+| Overheating | shutdown by the firmware before 70 °C at a connector |
+| Restart or failure of the firmware | the output is off |
+
+The Guard does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
+
+## Notes on operation
+
+- **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V. After that the devices can negotiate a higher voltage up to 48 V.
+- **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 13 V are present. The switch can be damaged in this case and may then no longer disconnect (calculated).
+- **Unplugging:** at voltages up to 48 V it is recommended to switch the Guard off in Home Assistant before unplugging. The contacts are then separated without load current, which reduces their wear. The Guard can nevertheless be unplugged at any time, like any other USB-C connection.
+- **Heatsink:** the board needs the heatsink. The heatsink must not touch the copper of the board; the thermal pad has a slot above the USB pairs. The Guard with its heatsink should rest on a surface, so that its weight does not hang on the plug.
+- **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable, about 0.26 V at 5 A (calculated). Short cables are recommended for high currents.
+
+## Connectors and controls
+
+| Designator | Type | Function |
+|---|---|---|
+| J1 | USB-C receptacle Hirose CX90B2-24P | side A, input or output |
+| J2 | USB-C plug GCT USB4155-03-C | side B, input or output |
+| LED1 | LED | status |
+| TP1 to TP6 | programming pads | GND, 3V3, EN, IO9, RX, TX, pitch 2.54 mm, on the top side |
+| TP7 to TP9 | measuring pads | gate, common source of the MOSFETs, supply of the converter |
+
+Only the designators of connectors, integrated circuits, measuring pads and the LED are printed on the board, as far as there is space. The programming pads carry their function. The assembly drawing contains all designators.
+
+## Pin assignment (ESP32-C3)
+
+| GPIO | Function | Note |
+|---|---|---|
+| 0 | Voltage on side A | voltage divider, ADC input |
+| 1 | Voltage on side B | voltage divider, ADC input |
+| 2 | not used | strapping pin, pull-up 10 kΩ |
+| 3 | Shutdown signal | input, low = the hardware has switched off |
+| 4 | Temperature sensor at J2 | ADC input |
+| 5 | Status LED | dimmable (PWM) |
+| 8 | not used | strapping pin, pull-up 10 kΩ |
+| 9 | Programming pad IO9 | strapping pin, pull-up 10 kΩ; low at the start = download mode |
+| 10 | Gate driver | high = output on; a pull-down resistor keeps the output off |
+| 18, 19 | I²C data, clock | measuring device INA237, address 0x40 |
+| 20, 21 | UART0 RX, TX | programming pads |
+
+All other GPIOs are not connected.
+
+## Open points
+
+- No value on this page has been measured. On the first build the temperatures of both connectors under load, the shutdown times, the accuracy of the measurement, the USB data rate and the Wi-Fi range are to be checked.
+- Firmware: compiled and simulated on a computer; it has not run on a board yet. The functions described here require it.
+- Enclosure: 3D-printed, status design, not verified by a print.
+- The heatsink with its cutout and pockets is not a stock part; it has to be milled.
+- At the time of the design JLCPCB had no stock of the plug J2. Its availability is to be checked before an order is placed.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([PDF](schematic/USB-C-Guard-240_V1.0_schematic_sheets_A4.pdf)) and the overview in A3 with all parts arranged as on the board ([PDF](schematic/USB-C-Guard-240_V1.0_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers and the options for the order, see the [README](manufacturing/README.md). Assembly drawing: [PDF](manufacturing/Assembly_USB-C-Guard-240_V1.0_top.pdf) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files of the 3D-printed enclosure |
+| [`firmware/`](firmware/README.md) | ESPHome configuration, own component and ready-made firmware images |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# USB-C Guard 240 V1.0
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Firmware erstellt <sub><sup>*4</sup></sub> | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Schaltung und Pinbelegung der Halbleiter und Steckverbinder sind gegen die Datenblätter geprüft. Widerstände und Kondensatoren sind nicht alle einzeln geprüft.</sub><br>
+<sub>*2 Mit einem vereinfachten Modell gerechnet, nicht gemessen. Ein Dauerstrom von 5 A ist nicht zugesichert: Die Firmware schaltet rechnerisch bei etwa 4,0 bis 4,4 A und 25 °C Umgebungstemperatur ab.</sub><br>
+<sub>*3 Am 3D-Modell geprüft: keine Berührung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Entwurfsdaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
+<sub>*4 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
+<!-- /checks -->
+
+<img src="../../images/USB-C-Guard-240_V1.0_3d.png" alt="3D-Ansicht des USB-C Guard 240 V1.0" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/USB-C-Guard-240_V1.0_3d_top.png" alt="Oberseite des USB-C Guard 240 V1.0, 3D-Ansicht" width="49%">
+  <img src="../../images/USB-C-Guard-240_V1.0_3d_bottom.png" alt="Unterseite des USB-C Guard 240 V1.0, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/USB-C-Guard-240_V1.0_top.png" alt="Oberseite der unbestückten Platine USB-C Guard 240 V1.0, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/USB-C-Guard-240_V1.0_bottom.png" alt="Unterseite der unbestückten Platine USB-C Guard 240 V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
+
+Die V1.0 ist die erste Fassung des [USB-C Guard 240](../README.md#deutsch). Der USB-C Guard 240 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 48 V und 5 A (240 W), den erweiterten Leistungsbereich EPR, ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht einen Kühlkörper.
+
+## Technische Daten
+
+| Merkmal | Wert |
+|---|---|
+| Spannung | bis 48 V (EPR), ausgehandelt von Netzteil und Gerät |
+| Größter Strom | 5 A (Entwurfswert, nicht gemessen) |
+| Dauerstrom | 4,0 bis 4,4 A, gerechnet, nicht gemessen; die Bedingungen stehen im Abschnitt „Strom und Temperatur“ |
+| USB-Daten | 5 Gbit/s (USB 3.2 Gen 1), Entwurfsziel, nicht gemessen; alle USB-3-Paare, D+/D− und SBU werden durchgeleitet |
+| Zusätzlicher Spannungsabfall | etwa 0,26 V bei 5 A (gerechnet) |
+| Schalter | zwei gegensinnig in Reihe geschaltete MOSFETs BSC040N10NS5 (100 V), getrennter Gate-Treiber VOM1271T, zusätzliche schnelle Abschaltung |
+| Messung | INA237 mit einem Messwiderstand von 2 mΩ; Spannung auf beiden Seiten |
+| ESP-Modul | ESP32-C3-MINI-1-H4X (4 MB Flash, −40 bis 105 °C), aufgelötet |
+| Versorgung der Elektronik | aus der Seite, die Spannung führt; Wandler LMR36506 für 3,3 V |
+| Leiterplatte | 80 × 30 mm, 1,0 mm dick, 4 Kupferlagen, kontrollierte Impedanz mit dem Lagenaufbau JLC04101H-3313, gefüllte und verschlossene Vias unter den beiden MOSFETs, alle Bauteile auf der Oberseite; die Unterseite trägt den Kühlkörper; die Antenne des ESP-Moduls steht über die Längskante hinaus |
+| Anzahl der Bauteile | 72 oberflächenmontierte Bauteile und 9 blanke Kupferflächen (6 zum Programmieren, 3 zum Messen) |
+| Gehäuse | 86,4 × 40,2 × 31,1 mm ohne den Stecker, mit Kühlkörper |
+| Kühlkörper | 25 × 80 × 20 mm mit einer Aussparung an der Antenne, auf der Unterseite, mit einem weichen Wärmeleitpad von 1,0 mm; er muss von der Platine isoliert sein |
+
+## Strom und Temperatur
+
+Die Platine ist mit ihrem Kühlkörper von 25 × 80 × 20 mm für 5 A ausgelegt; ein Dauerstrom von 5 A ist aber nicht zugesichert. Die Temperaturgrenzen der Firmware sind streng, bis die Steckverbinder an einer echten Platine gemessen sind. Nach der Rechnung schaltet der Ausgang bei einem Dauerstrom von etwa 4,0 bis 4,4 A und einer Umgebungstemperatur von 25 °C ab; in einem warmen Raum, mit einem heißen Gerät oder einem heißen Netzteil am Steckverbinder liegt die Grenze niedriger. Die Wärmerechnung der Platine allein, ohne diese Grenze der Firmware, ergibt 5 A bis etwa 34 °C im Gehäuse und bis etwa 24 °C unter ungünstigen Bedingungen; sie nimmt an, dass die Gegenseite die Hälfte der Kontaktwärme abführt. Die Platine ist nicht für den Betrieb ohne Kühlkörper vorgesehen. **Diese Werte sind gerechnet, nicht gemessen.** Mehr als 3 A erfordern außerdem ein USB-C-Kabel für 5 A (mit E-Marker).
+
+Ein Temperatursensor am Stecker J2 und die Chiptemperatur des Messbausteins neben der Buchse J1 überwachen die beiden Steckverbinder. Die Firmware soll abschalten, bevor an einem Steckverbinder 70 °C erreicht sind.
+
+## Schutzfunktionen
+
+| Ereignis | Reaktion (Entwurfswerte, nicht gemessen) |
+|---|---|
+| Überstrom | mehr als 5,25 A länger als 1 s: Abschaltung durch die Firmware |
+| Kurzschluss | ab 8 A in beiden Richtungen: Der INA237 schaltet über eine Hardware-Leitung ab und speichert die Störung; die Firmware stellt den Grenzwert beim Start ein |
+| Überspannung, erste Stufe | 52,0 V: INA237, über dieselbe Hardware-Leitung |
+| Überspannung, zweite Stufe | 52,35 bis 56,04 V (gerechnet, mit Toleranzen): TPS3700, unabhängig von der Firmware |
+| Übertemperatur | Abschaltung durch die Firmware vor 70 °C an einem Steckverbinder |
+| Neustart oder Ausfall der Firmware | der Ausgang ist aus |
+
+Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
+
+## Hinweise zum Betrieb
+
+- **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt. Danach können die Geräte eine höhere Spannung bis 48 V aushandeln.
+- **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 13 V anliegen. Der Schalter kann dabei beschädigt werden und trennt dann möglicherweise nicht mehr (gerechnet).
+- **Abziehen:** Bei Spannungen bis 48 V ist es empfehlenswert, den Guard vor dem Abziehen in Home Assistant auszuschalten. Die Kontakte werden dann ohne Laststrom getrennt; das schont sie. Der Guard kann trotzdem jederzeit abgezogen werden, wie jede andere USB-C-Verbindung.
+- **Kühlkörper:** Die Platine braucht den Kühlkörper. Der Kühlkörper darf das Kupfer der Platine nicht berühren; das Wärmeleitpad hat einen Schlitz über den USB-Paaren. Der Guard mit seinem Kühlkörper sollte auf einer Fläche aufliegen, damit sein Gewicht nicht am Stecker hängt.
+- **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,26 V bei 5 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
+
+## Anschlüsse und Bedienelemente
+
+| Bezeichner | Art | Funktion |
+|---|---|---|
+| J1 | USB-C-Buchse Hirose CX90B2-24P | Seite A, Ein- oder Ausgang |
+| J2 | USB-C-Stecker GCT USB4155-03-C | Seite B, Ein- oder Ausgang |
+| LED1 | LED | Status |
+| TP1 bis TP6 | Programmierflächen | GND, 3V3, EN, IO9, RX, TX, Raster 2,54 mm, auf der Oberseite |
+| TP7 bis TP9 | Messflächen | Gate, gemeinsame Source der MOSFETs, Versorgung des Wandlers |
+
+Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Schaltungen, der Messflächen und der LED gedruckt, soweit Platz vorhanden ist. Die Programmierflächen tragen ihre Funktion. Der Bestückungsplan enthält alle Bezeichner.
+
+## Pin-Belegung (ESP32-C3)
+
+| GPIO | Funktion | Hinweis |
+|---|---|---|
+| 0 | Spannung Seite A | Spannungsteiler, ADC-Eingang |
+| 1 | Spannung Seite B | Spannungsteiler, ADC-Eingang |
+| 2 | nicht verwendet | Strapping-Pin, Pull-up 10 kΩ |
+| 3 | Abschaltsignal | Eingang, Low = die Hardware hat abgeschaltet |
+| 4 | Temperatursensor an J2 | ADC-Eingang |
+| 5 | Status-LED | dimmbar (PWM) |
+| 8 | nicht verwendet | Strapping-Pin, Pull-up 10 kΩ |
+| 9 | Programmierfläche IO9 | Strapping-Pin, Pull-up 10 kΩ; Low beim Start = Download-Modus |
+| 10 | Gate-Treiber | High = Ausgang ein; ein Pull-down-Widerstand hält den Ausgang aus |
+| 18, 19 | I²C Daten, Takt | Messbaustein INA237, Adresse 0x40 |
+| 20, 21 | UART0 RX, TX | Programmierflächen |
+
+Alle anderen GPIOs sind nicht angeschlossen.
+
+## Offene Punkte
+
+- Kein Wert auf dieser Seite ist gemessen. Am ersten Aufbau sind die Temperaturen beider Steckverbinder unter Last, die Abschaltzeiten, die Genauigkeit der Messung, die USB-Datenrate und die WLAN-Reichweite zu prüfen.
+- Firmware: übersetzt und am Rechner simuliert; sie lief noch auf keiner Platine. Die hier beschriebenen Funktionen setzen sie voraus.
+- Gehäuse: 3D-Druck, Status Entwurf, nicht durch einen Druck bestätigt.
+- Der Kühlkörper mit Aussparung und Taschen ist kein Lagerteil; er muss gefräst werden.
+- Der Stecker J2 war zum Zeitpunkt des Entwurfs bei JLCPCB nicht auf Lager. Die Verfügbarkeit ist vor einer Bestellung zu prüfen.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([PDF](schematic/USB-C-Guard-240_V1.0_schematic_sheets_A4.pdf)) und die Übersicht in A3 mit allen Teilen in der Anordnung der Platine ([PDF](schematic/USB-C-Guard-240_V1.0_schematic_overview_A3.pdf)). Die PDF sind auf Englisch. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, Stückliste und Bestückungsliste für JLCPCB und für andere Fertiger sowie die Optionen für die Bestellung, siehe [README](manufacturing/README.md#deutsch). Bestückungsplan: [PDF](manufacturing/Assembly_USB-C-Guard-240_V1.0_top.pdf) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien des 3D-gedruckten Gehäuses |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration, eigene Komponente und fertige Firmware-Images |
+
+</details>
