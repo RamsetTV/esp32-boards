@@ -1,0 +1,198 @@
+# LED-Controller Max V2.7.3
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ✅ | | |
+| Firmware built <sub><sup>*4</sup></sub> | ⚠️ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
+<sub>*2 Checked with the Gerber files of V2.7.2. Since then the diode D12 with one via, seven trace ends and the printed text have changed.</sub><br>
+<sub>*3 Calculated for V2.7.1 and carried over; the influence of the changes is only estimated.</sub><br>
+<sub>*4 Images built for this revision and checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
+<!-- /checks -->
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Max_V2.7.3_3d.png" alt="3D view of the LED-Controller Max V2.7.3" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.3_3d_top.png" alt="Top side of the LED-Controller Max V2.7.3, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.3_3d_bottom.png" alt="Bottom side of the LED-Controller Max V2.7.3, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.3_top.png" alt="Top side of the bare board LED-Controller Max V2.7.3, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.3_bottom.png" alt="Bottom side of the bare board LED-Controller Max V2.7.3, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.7.3 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7.2](../V2.7.2/README.md). Date of the revision: 2026-12-23.
+
+## Changes from V2.7.2
+
+- The diode D12 between the USB supply and the 5 V rail is a MBR230LSFT1G (C126673, SOD-123FL) instead of a B5819W, like D13 on this board and like the corresponding diodes on the Mini and the Lite. <sub><sup>*1</sup></sub>
+- Seven trace ends without function are removed.
+- The firmware monitors the fan and limits the total current, see "Currents".
+- All text printed on the board uses the freely licensed font Fira Sans Condensed (SIL Open Font License 1.1) in upper case letters. <sub><sup>*2</sup></sub>
+- The new revision number is printed on the board.
+
+All other parts, the current paths and the outline are the same as in V2.7.2. The [changes of V2.7.2](../V2.7.2/README.md#changes-from-v271) apply.
+
+<sub>*1 Calculated for supply over USB only, with 0.3 A at pin 6 of J11 and a local board temperature of 53.5 °C (assumed): about 87 °C at the diode (limit with 15 K reserve: 110 °C). With the earlier part the calculation gives about 114 °C.</sub><br>
+<sub>*2 In the files of earlier revisions the designators contain letter outlines of a font that is not freely licensed. Font size 59 mil, some labels are smaller. Several designators, among them SW1, JP3, F9, F16, F19 and LED8 to LED13, now stand next to their part.</sub>
+
+## Currents
+
+The current limits of [V2.7.1](../V2.7.1/README.md#currents) stay unchanged: each group of four outputs at most 10 A continuous, in total at most 15.5 A with the flat lid and at most 19 A with the fan lid and a running fan, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured.
+
+**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it by reducing the brightness: to 19 A while the fan runs at full speed and its speed signal is plausible, in all other cases to 15.5 A. The lower value therefore also applies without a fan, with a fan without a speed signal and after a fan failure. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan". The brightness is also reduced if the board becomes too warm. Details are in the [README of the firmware](firmware/README.md#functions). The function has been tested with a model on a computer, not on hardware. It does not replace the fuses.
+
+**USB-C port J20:** it is intended only for installing the firmware. The capacitance at the port is about 45 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
+
+## Technical data
+
+The technical data of [V2.7.1](../V2.7.1/README.md#technical-data) apply, with the [changes of V2.7.2](../V2.7.2/README.md#changes-from-v271) and the changes listed above. The pin assignment is the same as in V2.7.1. It is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment). GPIO 35 drives LED output 8. For this reason the module must have quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection stage and the entry into the download mode.
+- The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter, the turn-on of the reverse-polarity protection, the crosstalk into the microphone and the temperatures of the board at the current limits. Without a cable at J20 the voltage at VBUS falls to 0 V within a few milliseconds.
+- One fuse holder should be test-fitted before soldering.
+- The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Max_V2.7.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max_V2.7.3_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Max_V2.7.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Max_V2.7.3_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Max_V2.7.3_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings, patches and ready-made firmware images, new: fan monitoring with current limit |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Max V2.7.3
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ✅ | | |
+| Firmware erstellt <sub><sup>*4</sup></sub> | ⚠️ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
+<sub>*2 Geprüft mit den Gerber-Dateien der V2.7.2. Seither sind die Diode D12 mit einem Via, sieben Bahnenden und der Aufdruck geändert.</sub><br>
+<sub>*3 Gerechnet für die V2.7.1 und übernommen; der Einfluss der Änderungen ist nur abgeschätzt.</sub><br>
+<sub>*4 Images für diese Fassung gebaut und auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>
+<!-- /checks -->
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Max_V2.7.3_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.3" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.3_3d_top.png" alt="Oberseite des LED-Controllers Max V2.7.3, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.3_3d_bottom.png" alt="Unterseite des LED-Controllers Max V2.7.3, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.3_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max V2.7.3, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.3_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max V2.7.3, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.7.3 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7.2](../V2.7.2/README.md#deutsch) auf. Datum der Fassung: 23.12.2026.
+
+## Änderungen gegenüber der V2.7.2
+
+- Die Diode D12 zwischen der USB-Versorgung und der 5-V-Schiene ist eine MBR230LSFT1G (C126673, SOD-123FL) statt einer B5819W, wie D13 auf dieser Platine und wie die entsprechenden Dioden beim Mini und bei der Lite. <sub><sup>*1</sup></sub>
+- Sieben Bahnenden ohne Funktion sind entfernt.
+- Die Firmware überwacht den Lüfter und begrenzt den Gesamtstrom, siehe „Ströme“.
+- Der gesamte Aufdruck verwendet die frei lizenzierte Schrift Fira Sans Condensed (SIL Open Font License 1.1) in Großbuchstaben. <sub><sup>*2</sup></sub>
+- Die neue Fassungsnummer ist auf der Platine gedruckt.
+
+Alle übrigen Bauteile, die Strompfade und der Umriss sind dieselben wie bei der V2.7.2. Es gelten die [Änderungen der V2.7.2](../V2.7.2/README.md#deutsch).
+
+<sub>*1 Gerechnet für die Versorgung nur über USB, mit 0,3 A an Pin 6 von J11 und 53,5 °C örtlicher Platinentemperatur (angenommen): rund 87 °C an der Diode (Grenze mit 15 K Reserve: 110 °C). Mit dem früheren Teil ergibt die Rechnung rund 114 °C.</sub><br>
+<sub>*2 In den Dateien der früheren Fassungen enthalten die Bezeichner Buchstabenumrisse einer Schrift, die nicht frei lizenziert ist. Schriftgröße 59 mil, einige Beschriftungen sind kleiner. Mehrere Bezeichner, darunter SW1, JP3, F9, F16, F19 und LED8 bis LED13, stehen jetzt neben ihrem Bauteil.</sub>
+
+## Ströme
+
+Die Stromgrenzen der [V2.7.1](../V2.7.1/README.md#deutsch) gelten unverändert: jede Gruppe aus vier Ausgängen höchstens 10 A Dauerstrom, insgesamt höchstens 15,5 A mit flachem Deckel und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
+
+**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit: auf 19 A, solange der Lüfter mit voller Drehzahl läuft und sein Drehzahlsignal plausibel ist, in allen anderen Fällen auf 15,5 A. Der niedrigere Wert gilt deshalb auch ohne Lüfter, bei einem Lüfter ohne Drehzahlsignal und nach einem Lüfterausfall. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt. Die Helligkeit wird auch gesenkt, wenn die Platine zu warm wird. Einzelheiten stehen in der [README der Firmware](firmware/README.md#deutsch). Die Funktion ist mit einem Modell am Computer getestet, nicht auf Hardware. Sie ersetzt die Sicherungen nicht.
+
+**USB-C-Anschluss J20:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 45 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
+
+## Technische Daten
+
+Es gelten die technischen Daten der [V2.7.1](../V2.7.1/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist dieselbe wie in der V2.7.1. Sie ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch). GPIO 35 steuert den LED-Ausgang 8. Das Modul muss deshalb Quad-PSRAM haben (N8R2); ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
+- Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen. Ohne Kabel an J20 fällt die Spannung an VBUS innerhalb weniger Millisekunden auf 0 V.
+- Ein Sicherungshalter sollte vor dem Löten probegesteckt werden.
+- Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Max_V2.7.3_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max_V2.7.3_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Max_V2.7.3_schematic_overview_A3.pdf`](schematic/LED-Controller-Max_V2.7.3_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Max_V2.7.3_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen, Patches und fertige Firmware-Images, neu: Lüfterüberwachung mit Strombegrenzung |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
