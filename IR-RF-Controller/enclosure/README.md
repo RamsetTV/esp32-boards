@@ -22,7 +22,11 @@ Each revision of the [IR-RF-Controller](../README.md) has its own folder `enclos
 | V2.5 | [`Dev/V2.5/enclosure/`](../Dev/V2.5/enclosure/README.md) | design | Longer antenna connectors, fastened with a nut. |
 | V2.6 | [`Dev/V2.6/enclosure/`](../Dev/V2.6/enclosure/README.md) | design | Lid with shafts above the slide switch SW2 and the jumper JP1. |
 | V2.7 | [`Dev/V2.7/enclosure/`](../Dev/V2.7/enclosure/README.md) | design | Same geometry as for V2.6; English file names and English values of the variable `part`. |
-| V3 Pro | [`Pro/V3.0/enclosure/`](../Pro/V3.0/enclosure/README.md) | design | RJ45 socket, shaft above J4, second button extension. |
+| V2.8 | [`Dev/V2.8/enclosure/`](../Dev/V2.8/enclosure/README.md) | design | Connectors at the same positions as on V2.6 and V2.7; the XLR connectors are screwed to the front wall. |
+| V2.8.1 | [`Dev/V2.8.1/enclosure/`](../Dev/V2.8.1/enclosure/README.md) | design | Same files as V2.8. |
+| V3 Pro (V3.0) | [`Pro/V3.0/enclosure/`](../Pro/V3.0/enclosure/README.md) | design | RJ45 socket, shaft above J4, second button extension. |
+| V3 Pro (V3.1) | [`Pro/V3.1/enclosure/`](../Pro/V3.1/enclosure/README.md) | design | As for V3.0; the XLR connectors are screwed to the front wall. |
+| V3 Pro (V3.1.1) | [`Pro/V3.1.1/enclosure/`](../Pro/V3.1.1/enclosure/README.md) | design | As for V3.1, with the markings of the board (DMX ports marked ISO); to be printed in ASA or ABS. |
 
 ## Licence
 
@@ -57,7 +61,11 @@ Jede Fassung des [IR-RF-Controller](../README.md#deutsch) hat einen eigenen Ordn
 | V2.5 | [`Dev/V2.5/enclosure/`](../Dev/V2.5/enclosure/README.md#deutsch) | Entwurf | Längere Antennenanschlüsse, mit einer Mutter befestigt. |
 | V2.6 | [`Dev/V2.6/enclosure/`](../Dev/V2.6/enclosure/README.md#deutsch) | Entwurf | Deckel mit Schächten über dem Schiebeschalter SW2 und der Steckbrücke JP1. |
 | V2.7 | [`Dev/V2.7/enclosure/`](../Dev/V2.7/enclosure/README.md#deutsch) | Entwurf | Dieselbe Geometrie wie für V2.6; englische Dateinamen und englische Werte der Variablen `part`. |
-| V3 Pro | [`Pro/V3.0/enclosure/`](../Pro/V3.0/enclosure/README.md#deutsch) | Entwurf | RJ45-Buchse, Schacht über J4, zweite Tasterverlängerung. |
+| V2.8 | [`Dev/V2.8/enclosure/`](../Dev/V2.8/enclosure/README.md#deutsch) | Entwurf | Anschlüsse an denselben Stellen wie auf der V2.6 und V2.7; die XLR-Verbinder sind mit der Frontwand verschraubt. |
+| V2.8.1 | [`Dev/V2.8.1/enclosure/`](../Dev/V2.8.1/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8. |
+| V3 Pro (V3.0) | [`Pro/V3.0/enclosure/`](../Pro/V3.0/enclosure/README.md#deutsch) | Entwurf | RJ45-Buchse, Schacht über J4, zweite Tasterverlängerung. |
+| V3 Pro (V3.1) | [`Pro/V3.1/enclosure/`](../Pro/V3.1/enclosure/README.md#deutsch) | Entwurf | Wie für V3.0; die XLR-Verbinder sind mit der Frontwand verschraubt. |
+| V3 Pro (V3.1.1) | [`Pro/V3.1.1/enclosure/`](../Pro/V3.1.1/enclosure/README.md#deutsch) | Entwurf | Wie für V3.1, mit der Beschriftung der Platine (DMX-Anschlüsse mit ISO gekennzeichnet); zu drucken in ASA oder ABS. |
 
 ## Lizenz
 
