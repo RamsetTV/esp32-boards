@@ -21,6 +21,9 @@
 #     is off after every start; the switch "DMX OUT transmitter" turns it on.
 #   - DMX IN (isolated, ISO3088 U8, connector J9): receive only (own component dmx512_rx). The
 #     received values are reported as sensors. They do not switch any output.
+#   - Loss of Home Assistant: DMX OUT continues to send. After the hold time (15 min, adjustable) the fog is switched off,
+#     all DMX OUT channels are set to 0 and sending continues (package dmx_haltezeit.yaml). The fog is limited by
+#     fog_watchdog on the board, with and without Home Assistant. No restart because of a missing connection.
 #   - Relay (potential-free contact, extra-low voltage only), push button, power LED and two status
 #     LEDs. All three LEDs can be dimmed by the ESP32.
 #   - Measurement of the 5 V supply (jumper JP1 in position 2-3).
@@ -100,6 +103,17 @@ substitutions:
   # ---- DMX IN ---------------------------------------------------------
   # Channel of the received universe that is reported as the sensor "DMX IN channel".
   dmx_in_ch: "1"
+  # ---- DMX OUT without Home Assistant ---------------------------------
+  # Minutes until all channels are set to 0 (0 = keep the last values). Value for the first installation; afterwards the
+  # number "DMX hold time without Home Assistant" applies, which is stored on the board.
+  dmx_hold_min: "15"
+
+packages:
+  # DMX OUT without Home Assistant: hold the last values, set all channels to 0 after the hold time.
+  # The fog switch, the effects and the speeds follow in the script "dmx_hold_expired" below.
+  dmx_hold: !include
+    file: dmx_haltezeit.yaml
+    vars: {hold_min: "${dmx_hold_min}", ha_client: "Home Assistant", dmx_buses: "id(dmx_bus)", keep_lights: "id(power_led), id(led_s1), id(led_s2)"}
 
 esphome:
   name: ${name}
@@ -147,6 +161,8 @@ logger:
 
 # The keys and the network data are added by the file that includes this one.
 api:
+  # No restart without a connection (default of ESPHome: 15min). A restart would switch the DMX OUT transmitter off.
+  reboot_timeout: 0s
 
 ota:
   - platform: esphome
@@ -166,6 +182,8 @@ ota:
       - switch.turn_off: dmx_out_sender
 
 wifi:
+  # No restart without a Wi-Fi connection (default of ESPHome: 15min). The firmware keeps trying to connect.
+  reboot_timeout: 0s
   ap:
     ssid: "IR-RF-Controller Setup"
 
@@ -308,7 +326,8 @@ switch:
     name: "Fog"
     id: fog
     icon: mdi:weather-fog
-    optimistic: true
+    # Not optimistic: the actions below report the state. With "optimistic" a blocked start would be shown as on, and a
+    # change of the fog density would then switch the fog on without fog_watchdog.
     restore_mode: ALWAYS_OFF
     turn_on_action:
       - if:
@@ -336,9 +355,11 @@ switch:
                         float p = id(fog_density).state;
                         if (p < 1) p = 1;
                         return (31.0f + (255.0f - 31.0f) * (p - 1.0f) / 99.0f) / 255.0f;
+            - switch.template.publish: { id: fog, state: true }
     turn_off_action:
       - script.stop: fog_watchdog
       - output.set_level: { id: dmx_fog, level: 0 }
+      - switch.template.publish: { id: fog, state: false }
 
   # DMX OUT driver (U7). Off after every start; it is not restored after a restart.
   # Switch it on only with SW2 in position TERM. In position THRU, U7 is on the same line as the
@@ -560,7 +581,7 @@ light:
     restore_mode: RESTORE_DEFAULT_ON
     default_transition_length: 0s
     icon: mdi:led-on
-  # Status LED S1: blinks on Wi-Fi or API problems and on warnings, off = everything in order.
+  # Status LED S1: blinks on network problems, on warnings and while Home Assistant is not connected, off = everything in order.
   # While no problem is shown, it can be switched like a normal light.
   - platform: status_led
     name: "Status LED S1"
@@ -766,6 +787,20 @@ script:
           format: "Fog switched off automatically after the maximum time"
       - switch.turn_off: fog
 
+  # DMX OUT without Home Assistant (package dmx_haltezeit.yaml): actions when the hold time has expired. The fog switch is
+  # switched off and stays off when Home Assistant connects again. The effects and speeds follow, so that Home Assistant
+  # shows what is sent. The package then switches the lights of the fog machine off and sets all channels to 0.
+  - id: !extend dmx_hold_expired
+    then:
+      - script.stop: fog_burst
+      - switch.turn_off: fog
+      - select.set_index: { id: fx_a, index: 0 }
+      - select.set_index: { id: fx_b, index: 0 }
+      - select.set_index: { id: fx_ab, index: 0 }
+      - number.set: { id: spd_a, value: 0 }
+      - number.set: { id: spd_b, value: 0 }
+      - number.set: { id: spd_ab, value: 0 }
+
   # Switches the DMX OUT driver off: fog off, all channels 0, 0.2 s of frames with these values,
   # then driver enable low.
   - id: dmx_transmitter_off
@@ -830,6 +865,20 @@ script:
                 char b[48];
                 snprintf(b, sizeof(b), "Slot %d is empty - learn a code first", slot);
                 id(ir_status).publish_state(b);
+
+# Second safety of the fog, independent of Home Assistant: fog on DMX OUT is allowed only while fog_watchdog runs.
+# Otherwise the fog is switched off within one second. fog_watchdog itself is not changed by this.
+interval:
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: "return (id(dmx_bus)->get_tx_channel(${ch_fog}) > 0 || id(fog).state) && !id(fog_watchdog).is_running();"
+          then:
+            - logger.log:
+                level: WARN
+                format: "Fog without the maximum time: switched off"
+            - switch.turn_off: fog
 
 # ---------------------------------------------------------------------
 #  Push button (GPIO39, external pull-up R13 and C13 100 nF, pressed = low)
