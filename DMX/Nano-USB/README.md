@@ -14,6 +14,7 @@ The DMX Nano USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 | DMX: sending or receiving <sub><sup>*2</sup></sub> | ✅ |
 | XLR socket <sub><sup>*3</sup></sub> | ✅ |
 | Termination 120 ohm <sub><sup>*4</sup></sub> | ✅ |
+| Short-circuit detection on the DMX line <sub><sup>*14</sup></sub> | ✅ |
 | Wi-Fi <sub><sup>*5</sup></sub> | ✅ |
 | Power supply through USB-C (5 V) <sub><sup>*6</sup></sub> | ✅ |
 | Electronic fuse at the power input <sub><sup>*7</sup></sub> | ✅ |
@@ -42,7 +43,8 @@ The DMX Nano USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 <sub>*10 10 test points for supplies and signals.</sub><br>
 <sub>*11 XLR3 and XLR5 sockets: see the [DMX Mini USB](../Mini-USB/README.md).</sub><br>
 <sub>*12 LAN and Power over Ethernet: see the [DMX Mini LAN](../Mini-LAN/README.md).</sub><br>
-<sub>*13 The ESP32-C3 module has Bluetooth; the firmware does not use it.</sub>
+<sub>*13 The ESP32-C3 module has Bluetooth; the firmware does not use it.</sub><br>
+<sub>*14 The board measures the current of the DMX side while sending. On a short circuit or a wiring fault the firmware switches the driver off, reports a fault and tries again every 30 seconds (design values, not measured). From V1.2.</sub>
 
 ## Revisions
 
@@ -50,6 +52,9 @@ The DMX Nano USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 |---|---|---|---|
 | [V1.0](V1.0/README.md) | 2026-12-16 | design | manufacturing data for JLCPCB and for other manufacturers, firmware configuration and firmware images, schematic; assembly drawing (coming soon); enclosure (3D-printed, design) |
 | [V1.1](V1.1/README.md) | 2026-12-18 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.2](V1.2/README.md) | 2026-12-22 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+
+V1.2 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.2/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -76,6 +81,7 @@ Der DMX Nano USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 | DMX: Senden oder Empfangen <sub><sup>*2</sup></sub> | ✅ |
 | XLR-Buchse <sub><sup>*3</sup></sub> | ✅ |
 | Abschluss 120 Ohm <sub><sup>*4</sup></sub> | ✅ |
+| Kurzschluss-Erkennung an der DMX-Leitung <sub><sup>*14</sup></sub> | ✅ |
 | WLAN <sub><sup>*5</sup></sub> | ✅ |
 | Stromversorgung über USB-C (5 V) <sub><sup>*6</sup></sub> | ✅ |
 | Elektronische Sicherung am Versorgungseingang <sub><sup>*7</sup></sub> | ✅ |
@@ -104,7 +110,8 @@ Der DMX Nano USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 <sub>*10 10 Testpunkte für Versorgungen und Signale.</sub><br>
 <sub>*11 XLR3- und XLR5-Buchse: siehe den [DMX Mini USB](../Mini-USB/README.md#deutsch).</sub><br>
 <sub>*12 LAN und Power over Ethernet: siehe den [DMX Mini LAN](../Mini-LAN/README.md#deutsch).</sub><br>
-<sub>*13 Das ESP32-C3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub>
+<sub>*13 Das ESP32-C3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub><br>
+<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut (Auslegungswerte, nicht gemessen). Ab der V1.2.</sub>
 
 ## Fassungen
 
@@ -112,6 +119,9 @@ Der DMX Nano USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 |---|---|---|---|
 | [V1.0](V1.0/README.md#deutsch) | 16.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Bestückungsplan (folgt); Gehäuse (3D-Druck, Entwurf) |
 | [V1.1](V1.1/README.md#deutsch) | 18.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.2](V1.2/README.md#deutsch) | 22.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+
+Die V1.2 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.2/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 

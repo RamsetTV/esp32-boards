@@ -20,6 +20,7 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 | Electronic fuses at the power inputs <sub><sup>*8</sup></sub> | ✅ |
 | Surge protection at the power inputs <sub><sup>*9</sup></sub> | ✅ |
 | ESD protection at the USB-C data lines | ✅ |
+| Short-circuit detection on the DMX line <sub><sup>*14</sup></sub> | ✅ |
 | Wi-Fi <sub><sup>*10</sup></sub> | ✅ |
 | Firmware updates through the USB-C port | ✅ |
 | Dimmable status LED and LED for the DMX channel | ✅ |
@@ -30,7 +31,7 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 | Relay, infrared, radio | ❌ |
 | Bluetooth <sub><sup>*13</sup></sub> | ❌ |
 
-<sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
+<sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage.</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
 <sub>*3 One XLR3 socket, female.</sub><br>
 <sub>*4 Set with a jumper; the firmware can neither read nor change it.</sub><br>
@@ -39,16 +40,20 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 <sub>*7 5 V without negotiation (5.1 kohm at the CC lines); USB Power Delivery is not supported.</sub><br>
 <sub>*8 One electronic fuse each for USB-C and PoE; each limits the current to about 2 A (design value, not measured), switches off at overvoltage and blocks reverse current into the source.</sub><br>
 <sub>*9 Protection diodes against voltage spikes at the USB-C input (designed for operation at 5 V) and at the input of the PoE module.</sub><br>
-<sub>*10 Wi-Fi of the ESP32-C3 module (2.4 GHz) as second connection in addition to LAN.</sub><br>
+<sub>*10 Wi-Fi of the ESP32-C3 module (2.4 GHz) as second connection in addition to LAN; from V1.1 the firmware switches it off while the LAN is connected.</sub><br>
 <sub>*11 The LEDs show link and activity; the firmware dims them as a pair, with at least 5 % brightness.</sub><br>
 <sub>*12 10 test points for supplies and signals.</sub><br>
-<sub>*13 The ESP32-C3 module has Bluetooth; the firmware does not use it.</sub>
+<sub>*13 The ESP32-C3 module has Bluetooth; the firmware does not use it.</sub><br>
+<sub>*14 The board measures the current of the DMX side while sending. On a short circuit or a wiring fault the firmware switches the driver off, reports a fault and tries again every 30 seconds (design values, not measured). From V1.1.</sub>
 
 ## Revisions
 
 | Revision | Date | Status | Content |
 |---|---|---|---|
 | [V1.0](V1.0/README.md) | 2026-12-19 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.1](V1.1/README.md) | 2026-12-22 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+
+V1.1 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.1/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -81,6 +86,7 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 | Elektronische Sicherungen an den Versorgungseingängen <sub><sup>*8</sup></sub> | ✅ |
 | Überspannungsschutz an den Versorgungseingängen <sub><sup>*9</sup></sub> | ✅ |
 | ESD-Schutz an den USB-C-Datenleitungen | ✅ |
+| Kurzschluss-Erkennung an der DMX-Leitung <sub><sup>*14</sup></sub> | ✅ |
 | WLAN <sub><sup>*10</sup></sub> | ✅ |
 | Firmware-Updates über den USB-C-Anschluss | ✅ |
 | Dimmbare Status-LED und LED für den DMX-Kanal | ✅ |
@@ -91,7 +97,7 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 | Relais, Infrarot, Funk | ❌ |
 | Bluetooth <sub><sup>*13</sup></sub> | ❌ |
 
-<sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
+<sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
 <sub>*3 Eine XLR3-Buchse, weiblich.</sub><br>
 <sub>*4 Mit einer Steckbrücke gesetzt; die Firmware kann ihn weder lesen noch ändern.</sub><br>
@@ -100,16 +106,20 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 <sub>*7 5 V ohne Aushandlung (5,1 kOhm an den CC-Leitungen); USB Power Delivery wird nicht unterstützt.</sub><br>
 <sub>*8 Je eine elektronische Sicherung für USB-C und PoE; jede begrenzt den Strom auf etwa 2 A (Auslegungswert, nicht gemessen), schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.</sub><br>
 <sub>*9 Schutzdioden gegen Spannungsspitzen am USB-C-Eingang (ausgelegt für den Betrieb mit 5 V) und am Eingang des PoE-Moduls.</sub><br>
-<sub>*10 WLAN des ESP32-C3-Moduls (2,4 GHz) als zweite Verbindung neben LAN.</sub><br>
+<sub>*10 WLAN des ESP32-C3-Moduls (2,4 GHz) als zweite Verbindung neben LAN; ab der V1.1 schaltet die Firmware es aus, solange das LAN verbunden ist.</sub><br>
 <sub>*11 Die LEDs zeigen Verbindung und Aktivität; die Firmware dimmt sie als Paar, mit mindestens 5 % Helligkeit.</sub><br>
 <sub>*12 10 Testpunkte für Versorgungen und Signale.</sub><br>
-<sub>*13 Das ESP32-C3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub>
+<sub>*13 Das ESP32-C3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub><br>
+<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut (Auslegungswerte, nicht gemessen). Ab der V1.1.</sub>
 
 ## Fassungen
 
 | Fassung | Datum | Status | Inhalt |
 |---|---|---|---|
 | [V1.0](V1.0/README.md#deutsch) | 19.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.1](V1.1/README.md#deutsch) | 22.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+
+Die V1.1 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.1/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 

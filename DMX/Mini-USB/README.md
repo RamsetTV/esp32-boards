@@ -14,6 +14,7 @@ The DMX Mini USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 | DMX: sending or receiving <sub><sup>*2</sup></sub> | ✅ |
 | XLR sockets <sub><sup>*3</sup></sub> | ✅ |
 | Termination 120 ohm <sub><sup>*4</sup></sub> | ✅ |
+| Short-circuit detection on the DMX line <sub><sup>*13</sup></sub> | ✅ |
 | Wi-Fi <sub><sup>*5</sup></sub> | ✅ |
 | Power supply through USB-C (5 V) <sub><sup>*6</sup></sub> | ✅ |
 | Electronic fuse at the power input <sub><sup>*7</sup></sub> | ✅ |
@@ -29,7 +30,7 @@ The DMX Mini USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 | Relay, infrared, radio | ❌ |
 | Bluetooth <sub><sup>*12</sup></sub> | ❌ |
 
-<sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage at each socket.</sub><br>
+<sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage (up to V1.1: one at each socket).</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
 <sub>*3 One XLR3 socket and one XLR5 socket, both female, connected in parallel.</sub><br>
 <sub>*4 Set with a jumper; the firmware can neither read nor change it.</sub><br>
@@ -40,7 +41,8 @@ The DMX Mini USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 <sub>*9 The data lines of the USB-C port are connected to the native USB interface of the ESP32-S3.</sub><br>
 <sub>*10 10 test points for supplies and signals.</sub><br>
 <sub>*11 LAN and Power over Ethernet: see the [DMX Mini LAN](../Mini-LAN/README.md).</sub><br>
-<sub>*12 The ESP32-S3 module has Bluetooth; the firmware does not use it.</sub>
+<sub>*12 The ESP32-S3 module has Bluetooth; the firmware does not use it.</sub><br>
+<sub>*13 The board measures the current of the DMX side while sending. On a short circuit or a wiring fault the firmware switches the driver off, reports a fault and tries again every 30 seconds (design values, not measured). From V1.2.</sub>
 
 ## Revisions
 
@@ -48,6 +50,9 @@ The DMX Mini USB connects one DMX512 line to a Wi-Fi network. The DMX port is ga
 |---|---|---|---|
 | [V1.0](V1.0/README.md) | 2026-12-16 | design | manufacturing data for JLCPCB and for other manufacturers, firmware configuration and firmware images, schematic; assembly drawing (coming soon); enclosure (3D-printed, design) |
 | [V1.1](V1.1/README.md) | 2026-12-18 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.2](V1.2/README.md) | 2026-12-22 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+
+V1.2 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.2/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -74,6 +79,7 @@ Der DMX Mini USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 | DMX: Senden oder Empfangen <sub><sup>*2</sup></sub> | ✅ |
 | XLR-Buchsen <sub><sup>*3</sup></sub> | ✅ |
 | Abschluss 120 Ohm <sub><sup>*4</sup></sub> | ✅ |
+| Kurzschluss-Erkennung an der DMX-Leitung <sub><sup>*13</sup></sub> | ✅ |
 | WLAN <sub><sup>*5</sup></sub> | ✅ |
 | Stromversorgung über USB-C (5 V) <sub><sup>*6</sup></sub> | ✅ |
 | Elektronische Sicherung am Versorgungseingang <sub><sup>*7</sup></sub> | ✅ |
@@ -89,7 +95,7 @@ Der DMX Mini USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 | Relais, Infrarot, Funk | ❌ |
 | Bluetooth <sub><sup>*12</sup></sub> | ❌ |
 
-<sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und an jeder Buchse eine Schutzdiode gegen Überspannung.</sub><br>
+<sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und eine Schutzdiode gegen Überspannung (bis V1.1: eine an jeder Buchse).</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
 <sub>*3 Eine XLR3-Buchse und eine XLR5-Buchse, beide weiblich, parallel geschaltet.</sub><br>
 <sub>*4 Mit einer Steckbrücke gesetzt; die Firmware kann ihn weder lesen noch ändern.</sub><br>
@@ -100,7 +106,8 @@ Der DMX Mini USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 <sub>*9 Die Datenleitungen des USB-C-Anschlusses sind mit der eingebauten USB-Schnittstelle des ESP32-S3 verbunden.</sub><br>
 <sub>*10 10 Testpunkte für Versorgungen und Signale.</sub><br>
 <sub>*11 LAN und Power over Ethernet: siehe den [DMX Mini LAN](../Mini-LAN/README.md#deutsch).</sub><br>
-<sub>*12 Das ESP32-S3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub>
+<sub>*12 Das ESP32-S3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub><br>
+<sub>*13 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut (Auslegungswerte, nicht gemessen). Ab der V1.2.</sub>
 
 ## Fassungen
 
@@ -108,6 +115,9 @@ Der DMX Mini USB verbindet eine DMX512-Leitung mit einem WLAN. Der DMX-Anschluss
 |---|---|---|---|
 | [V1.0](V1.0/README.md#deutsch) | 16.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Bestückungsplan (folgt); Gehäuse (3D-Druck, Entwurf) |
 | [V1.1](V1.1/README.md#deutsch) | 18.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.2](V1.2/README.md#deutsch) | 22.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+
+Die V1.2 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.2/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 
