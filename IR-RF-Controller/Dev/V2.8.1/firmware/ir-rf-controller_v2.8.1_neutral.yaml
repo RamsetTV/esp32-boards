@@ -1,0 +1,20 @@
+# =====================================================================
+#  IR-RF-Controller Dev V2.8.1 - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
+#
+#  First start: the board opens the access point "IR-RF-Controller Setup" without a password. Connect to it,
+#  the setup page opens (captive portal), select the Wi-Fi network and enter its password. The board stores the
+#  data and connects. Home Assistant then finds the board and sets the encryption key of the API when the
+#  board is added. The image accepts OTA updates without a key, and the setup page of the access point also
+#  accepts a firmware file. Right after the first setup, replace the image with ir-rf-controller_v2.8.1.yaml
+#  and an own key.
+#  The serial setup (Improv over USB) is not possible on this board, because the logger has no UART
+#  (header J4 pin 3 = UART0 TX).
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller_v2.8.1_board.yaml
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}

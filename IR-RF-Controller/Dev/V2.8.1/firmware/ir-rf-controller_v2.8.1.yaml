@@ -1,0 +1,26 @@
+# =====================================================================
+#  IR-RF-Controller Dev V2.8.1 - own configuration
+#  Adds the Wi-Fi data and the keys to ir-rf-controller_v2.8.1_board.yaml, which contains all functions of the board.
+#  The values come from the file secrets.yaml in this folder (template: secrets.yaml.example).
+#
+#  Own changes can be added here as well, for example another DMX start address:
+#    substitutions:
+#      ch_fog: "11"
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller_v2.8.1_board.yaml
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - id: !extend ota_esphome
+    encryption: {}          # uses the same key as the API
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    password: !secret ap_password
