@@ -1,0 +1,198 @@
+# LED-Controller Lite V2.8.4
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware built <sub><sup>*5</sup></sub> | ⚠️ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 The parts are the same as in V2.8.2 and were checked there; the new diodes D5 to D8 are the same part as D13 to D16. The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked without deviation.</sub><br>
+<sub>*2 Checked with the Gerber files of V2.8.2. Since then the four diodes D5 to D8 with their traces and the printed text have changed.</sub><br>
+<sub>*3 Calculated for V2.8.2, not measured; the current paths are the same: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
+<sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.4 are the same, and the new diodes D5 to D8 are about 1 mm high.</sub><br>
+<sub>*5 Images built for this revision and checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
+<!-- /checks -->
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Lite_V2.8.4_3d.png" alt="3D view of the LED-Controller Lite V2.8.4" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.4_3d_top.png" alt="Top side of the LED-Controller Lite V2.8.4, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.4_3d_bottom.png" alt="Bottom side of the LED-Controller Lite V2.8.4, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.4_top.png" alt="Top side of the bare board LED-Controller Lite V2.8.4, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.4_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.8.4, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.8.4 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.3](../V2.8.3/README.md). Date of the revision: 2026-12-23.
+
+## Changes from V2.8.3
+
+- Each status LED of the outputs (LED8 to LED11) has its own blocking diode (D5 to D8, 1N4148WS). <sub><sup>*1</sup></sub>
+- The firmware monitors the fan and limits the total current, see "Ratings".
+- All text printed on the board uses the freely licensed font Fira Sans Condensed (SIL Open Font License 1.1) in upper case letters. <sub><sup>*2</sup></sub>
+- The new revision number is printed on the board.
+
+All other parts, the current paths, the holes and the outline are the same as in V2.8.3. The [changes of V2.8.3](../V2.8.3/README.md#changes-from-v282) apply. The board has 200 parts (V2.8.3: 196).
+
+<sub>*1 Up to V2.8.3 the cathodes of these LEDs are connected directly. If the status LEDs are switched off and one output has no voltage (for example with its fuse removed), the LED of this output receives a reverse voltage above its limit of 5 V; the current is at most 0.8 mA (calculated). The Mini (from V2.8) and the Max already have such diodes.</sub><br>
+<sub>*2 In the files of earlier revisions the designators contain letter outlines of a font that is not freely licensed. Font size 59 mil, some labels are smaller. The designators LED8, LED9 and LED10 are moved.</sub>
+
+## Ratings
+
+Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output; 11 A with the fan lid and a running fan. J11 pin 6 (5 V) supplies at most 0.4 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+
+**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it by reducing the brightness: to 11 A while the fan runs at full speed and its speed signal is plausible, in all other cases to 10 A. The lower value therefore also applies without a fan, with a fan without a speed signal and after a fan failure. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan". The brightness is also reduced if the board becomes too warm. Details are in the [README of the firmware](firmware/README.md#functions). The function has been tested with a model on a computer, not on hardware. It does not replace the fuses.
+
+**USB-C port J3:** it is intended only for installing the firmware. The capacitance at the port is about 57 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
+
+## Technical data
+
+The technical data of [V2.8.1](../V2.8.1/README.md#technical-data) apply, with the [changes of V2.8.2](../V2.8.2/README.md#changes-from-v281). The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
+- The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
+- The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
+- The enclosure is the one of V2.8.1 (outline, mounting holes and connectors are unchanged; the parts added since then are at most 1.8 mm high). It is in [`enclosure/`](enclosure/README.md) as a copy. It is a design and not verified by a print.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Lite_V2.8.4_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.8.4_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Lite_V2.8.4_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.8.4_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Lite_V2.8.4_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Lite V2.8.4
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware erstellt <sub><sup>*5</sup></sub> | ⚠️ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Die Bauteile sind dieselben wie bei der V2.8.2 und dort geprüft; die neuen Dioden D5 bis D8 sind das gleiche Teil wie D13 bis D16. Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind ohne Abweichung geprüft.</sub><br>
+<sub>*2 Geprüft mit den Gerber-Dateien der V2.8.2. Seither sind die vier Dioden D5 bis D8 mit ihren Bahnen und der Aufdruck geändert.</sub><br>
+<sub>*3 Gerechnet für die V2.8.2, nicht gemessen; die Strompfade sind gleich: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
+<sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.4 sind gleich, und die neuen Dioden D5 bis D8 sind etwa 1 mm hoch.</sub><br>
+<sub>*5 Images für diese Fassung gebaut und auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>
+<!-- /checks -->
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Lite_V2.8.4_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.4" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.4_3d_top.png" alt="Oberseite des LED-Controllers Lite V2.8.4, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.4_3d_bottom.png" alt="Unterseite des LED-Controllers Lite V2.8.4, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Lite_V2.8.4_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.8.4, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Lite_V2.8.4_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.8.4, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.8.4 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8.3](../V2.8.3/README.md#deutsch) auf. Datum der Fassung: 23.12.2026.
+
+## Änderungen gegenüber der V2.8.3
+
+- Jede Kontroll-LED der Ausgänge (LED8 bis LED11) hat eine eigene Sperrdiode (D5 bis D8, 1N4148WS). <sub><sup>*1</sup></sub>
+- Die Firmware überwacht den Lüfter und begrenzt den Gesamtstrom, siehe „Belastbarkeit“.
+- Der gesamte Aufdruck verwendet die frei lizenzierte Schrift Fira Sans Condensed (SIL Open Font License 1.1) in Großbuchstaben. <sub><sup>*2</sup></sub>
+- Die neue Fassungsnummer ist auf der Platine gedruckt.
+
+Alle übrigen Bauteile, die Strompfade, die Bohrungen und der Umriss sind dieselben wie bei der V2.8.3. Es gelten die [Änderungen der V2.8.3](../V2.8.3/README.md#deutsch). Die Platine hat 200 Bauteile (V2.8.3: 196).
+
+<sub>*1 Bis zur V2.8.3 sind die Kathoden dieser LEDs unmittelbar verbunden. Sind die Kontroll-LEDs ausgeschaltet und ist ein Ausgang spannungslos (zum Beispiel bei gezogener Sicherung), liegt an der LED dieses Ausgangs eine Sperrspannung über ihrer Grenze von 5 V; der Strom beträgt höchstens 0,8 mA (gerechnet). Der Mini (ab V2.8) und die Max haben solche Dioden bereits.</sub><br>
+<sub>*2 In den Dateien der früheren Fassungen enthalten die Bezeichner Buchstabenumrisse einer Schrift, die nicht frei lizenziert ist. Schriftgröße 59 mil, einige Beschriftungen sind kleiner. Die Bezeichner LED8, LED9 und LED10 sind versetzt.</sub>
+
+## Belastbarkeit
+
+Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang; 11 A mit Lüfterdeckel und laufendem Lüfter. J11 Pin 6 (5 V) liefert höchstens 0,4 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+
+**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit: auf 11 A, solange der Lüfter mit voller Drehzahl läuft und sein Drehzahlsignal plausibel ist, in allen anderen Fällen auf 10 A. Der niedrigere Wert gilt deshalb auch ohne Lüfter, bei einem Lüfter ohne Drehzahlsignal und nach einem Lüfterausfall. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt. Die Helligkeit wird auch gesenkt, wenn die Platine zu warm wird. Einzelheiten stehen in der [README der Firmware](firmware/README.md#deutsch). Die Funktion ist mit einem Modell am Computer getestet, nicht auf Hardware. Sie ersetzt die Sicherungen nicht.
+
+**USB-C-Anschluss J3:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 57 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
+
+## Technische Daten
+
+Es gelten die technischen Daten der [V2.8.1](../V2.8.1/README.md#deutsch) mit den [Änderungen der V2.8.2](../V2.8.2/README.md#deutsch). Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
+- Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
+- Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
+- Das Gehäuse ist das der V2.8.1 (Umriss, Befestigungslöcher und Anschlüsse sind unverändert; die seither neuen Bauteile sind höchstens 1,8 mm hoch). Es liegt als Kopie in [`enclosure/`](enclosure/README.md#deutsch). Es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Lite_V2.8.4_schematic_sheets_A4.pdf`](schematic/LED-Controller-Lite_V2.8.4_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Lite_V2.8.4_schematic_overview_A3.pdf`](schematic/LED-Controller-Lite_V2.8.4_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Lite_V2.8.4_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
