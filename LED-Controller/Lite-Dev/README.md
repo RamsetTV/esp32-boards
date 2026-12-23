@@ -2,6 +2,8 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
+> **⚠️ Do not build this board any more. The current version is the [Lite](../Lite/README.md).** On revision V2.6 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured. The older revisions have not been checked for this fault.
+
 The LED-Controller Lite Dev controls up to four addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32 DevKitC module (38 pins) is a plug-in module on socket strips. The board measures the supply voltage, the current and the temperature.
 
 Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was "Lite". Since 2026-12-10 the addition "Dev" marks the variant with a plug-in ESP32 DevKit; the variant with a soldered ESP32-S3 module is the [Lite](../Lite/README.md) (formerly "Lite S3"). Older files, the schematics, the manufacturing data and the text printed on the board still use the earlier names: "Light" up to V2.4 and "Lite" on V2.5.
@@ -125,6 +127,8 @@ Every revision folder contains a `firmware` folder with the WLED build settings 
 <summary><b>Deutsch</b></summary>
 
 # LED-Controller Lite Dev
+
+> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../Lite/README.md#deutsch).** Bei der Fassung V2.6 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. Die älteren Fassungen sind auf diesen Fehler nicht geprüft.
 
 Der LED-Controller Lite Dev steuert bis zu vier adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V. Die Firmware ist WLED. Das Modul ESP32 DevKitC (38 Pin) wird auf Buchsenleisten der Platine gesteckt. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur.
 

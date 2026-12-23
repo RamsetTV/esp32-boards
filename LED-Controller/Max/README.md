@@ -2,11 +2,11 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Prototype, work in progress.** The Max has not been tested in hardware. Revisions V2.7, V2.7.1 and V2.7.2 have the status design.
+**Prototype, work in progress.** The Max has not been tested in hardware. Revisions V2.7, V2.7.1, V2.7.2 and V2.7.3 have the status design.
 
-<img src="../images/LED-Controller-Max_V2.7.2_3d.png" alt="3D view of the LED-Controller Max V2.7.2" width="640">
+<img src="../images/LED-Controller-Max_V2.7.3_3d.png" alt="3D view of the LED-Controller Max V2.7.3" width="640">
 
-*Revision V2.7.2 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.7.3 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 The LED-Controller Max controls up to eight addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32-S3 module is soldered onto the board; the firmware is installed through the onboard USB-C port. The board has an Ethernet port (W5500), two current measurements (one for each group of four outputs), a temperature sensor, a 12 V fan supply, connectors for a microphone and a motion sensor and an infrared receiver. The board size is 100 × 100 mm.
 
@@ -66,6 +66,7 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Lite Dev, Max Dev
 | [V2.7](V2.7/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) |
 | [V2.7.1](V2.7.1/README.md) | 2026-12-20 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic |
 | [V2.7.2](V2.7.2/README.md) | 2026-12-21 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.7.1), enclosure, schematic |
+| [V2.7.3](V2.7.3/README.md) | 2026-12-23 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.7.2), schematic |
 
 V2.7 is the first published revision. The number continues the numbering of the Max Dev.
 
@@ -82,11 +83,11 @@ The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../../RE
 
 # LED-Controller Max
 
-**Prototyp, Work in Progress.** Die Max ist nicht in Hardware getestet. Die Fassungen V2.7, V2.7.1 und V2.7.2 haben den Status Entwurf.
+**Prototyp, Work in Progress.** Die Max ist nicht in Hardware getestet. Die Fassungen V2.7, V2.7.1, V2.7.2 und V2.7.3 haben den Status Entwurf.
 
-<img src="../images/LED-Controller-Max_V2.7.2_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.2" width="640">
+<img src="../images/LED-Controller-Max_V2.7.3_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.3" width="640">
 
-*Fassung V2.7.2 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.7.3 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 Der LED-Controller Max steuert bis zu acht adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V. Die Firmware ist WLED. Das Modul ESP32-S3 ist auf die Platine gelötet; die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt. Die Platine hat einen Ethernet-Anschluss (W5500), zwei Strommessungen (eine je Gruppe aus vier Ausgängen), einen Temperatursensor, eine 12-V-Lüfterversorgung, Anschlüsse für ein Mikrofon und einen Bewegungsmelder und einen Infrarot-Empfänger. Die Platine ist 100 × 100 mm groß.
 
@@ -146,6 +147,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Lite Dev, Max D
 | [V2.7](V2.7/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) |
 | [V2.7.1](V2.7.1/README.md#deutsch) | 20.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan |
 | [V2.7.2](V2.7.2/README.md#deutsch) | 21.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.7.1), Gehäuse, Schaltplan |
+| [V2.7.3](V2.7.3/README.md#deutsch) | 23.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.7.2), Schaltplan |
 
 Die V2.7 ist die erste veröffentlichte Fassung. Die Nummer setzt die Zählung der Max Dev fort.
 

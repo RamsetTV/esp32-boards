@@ -2,6 +2,8 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
+> **⚠️ Do not build this board any more. The current version is the [Max](../Max/README.md).** On revision V2.6 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured. The older revisions have not been checked for this fault.
+
 **Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
 <img src="../images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" alt="3D view of the LED-Controller Max Eco Dev V2.6" width="640">
@@ -112,6 +114,8 @@ The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
 <summary><b>Deutsch</b></summary>
 
 # LED-Controller Max Eco Dev
+
+> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** Bei der Fassung V2.6 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. Die älteren Fassungen sind auf diesen Fehler nicht geprüft.
 
 **Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
 
