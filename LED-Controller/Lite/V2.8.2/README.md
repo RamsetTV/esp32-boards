@@ -4,6 +4,31 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*3</sup></sub> | ✅ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware built <sub><sup>*5</sup></sub> | ⚠️ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
+<sub>*2 All messages of the check have been evaluated; none of them requires a change to the board.</sub><br>
+<sub>*3 Calculated, not measured: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
+<sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.2 are the same.</sub><br>
+<sub>*5 Image of V2.8.1; the pin assignment of V2.8.2 is the same.</sub>
+<!-- /checks -->
+
+**Note on the placement file (2026-12-23):** Until 2026-12-23, the placement file (CPL) for JLCPCB of this revision contained a wrong rotation of the input capacitors C8 and C9 (90° instead of 270°). Assembled with that file, the two capacitors would probably have been placed with reversed polarity and could be destroyed when the supply is switched on. The file in this folder is corrected. Files downloaded before 2026-12-23 must not be used for an order; [V2.8.3](../V2.8.3/README.md) or the corrected file is to be used instead.
+
 **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
 
 <img src="../../images/LED-Controller-Lite_V2.8.2_3d.png" alt="3D view of the LED-Controller Lite V2.8.2" width="640">
@@ -79,6 +104,31 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # LED-Controller Lite V2.8.2
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ✅ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware erstellt <sub><sup>*5</sup></sub> | ⚠️ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
+<sub>*2 Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine.</sub><br>
+<sub>*3 Gerechnet, nicht gemessen: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
+<sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.2 sind gleich.</sub><br>
+<sub>*5 Image der V2.8.1; die Pinbelegung der V2.8.2 ist gleich.</sub>
+<!-- /checks -->
+
+**Hinweis zur Bestückungsdatei (23.12.2026):** Bis zum 23.12.2026 enthielt die Bestückungsdatei (CPL) für JLCPCB dieser Fassung eine falsche Drehung der Eingangskondensatoren C8 und C9 (90° statt 270°). Mit dieser Datei wären die beiden Kondensatoren voraussichtlich verpolt bestückt worden und könnten beim Einschalten der Versorgung zerstört werden. Die Datei in diesem Ordner ist berichtigt. Vor dem 23.12.2026 heruntergeladene Dateien dürfen nicht für eine Bestellung verwendet werden; zu verwenden ist die [V2.8.3](../V2.8.3/README.md#deutsch) oder die berichtigte Datei.
 
 **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
 
