@@ -1,0 +1,28 @@
+# =====================================================================
+#  USB-C Guard 60 ECO V1.0 (USB 2.0, USB PD up to 20 V, 3 A) - own configuration
+#  Adds the Wi-Fi data and the keys to usb-c-guard-60-eco_board.yaml.
+#  The values come from the file secrets.yaml in this folder (template: secrets.yaml.example).
+#
+#  Status: compiled, not tested on real hardware.
+#
+#  Own changes can be added here as well, for example another name:
+#    substitutions:
+#      friendly_name: Desk charger
+# =====================================================================
+
+packages:
+  board: !include usb-c-guard-60-eco_board.yaml
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - id: !extend ota_esphome
+    encryption: {}          # uses the same key as the API
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    password: !secret ap_password

@@ -1,0 +1,22 @@
+# =====================================================================
+#  USB-C Guard 60 ECO V1.0 (USB 2.0, USB PD up to 20 V, 3 A) - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
+#
+#  First start: the board opens the access point "USB-C Guard 60 ECO Setup" without a password. Connect to it, the setup page
+#  opens (captive portal), select the Wi-Fi network and enter its password. The access point is only available for
+#  5 min after plugging in; after that, unplug the board and plug it in again.
+#  The image accepts OTA updates without a key. Right after the first setup, replace it with usb-c-guard-60-eco.yaml
+#  and an own key.
+#
+#  Status: compiled, not tested on real hardware.
+# =====================================================================
+
+packages:
+  board: !include usb-c-guard-60-eco_board.yaml
+
+esphome:
+  name_add_mac_suffix: true   # several boards with the same image in one network
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}
