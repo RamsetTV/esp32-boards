@@ -1,38 +1,17 @@
 # =====================================================================
-#  IR-RF-Controller V2.1 - configuration for the ready-made firmware image
-#  Boards: IR-RF-Controller V2.1, V2.2, V2.3, V2.4 and V2.5.
-#  This file takes over ir-rf-controller_v2.1.yaml completely and changes only the items below.
+#  IR-RF-Controller V2.1 - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
 #
 #  First start: the board opens the access point "IR-RF-Controller Setup" without a password. Connect to it,
-#  the setup page opens (captive portal), select the Wi-Fi network and enter its password. The board stores the
-#  data and connects. Home Assistant then finds the board and sets the encryption key of the API when the
-#  board is added. The image accepts OTA updates without a key (see "ota" below), and the setup page of the
-#  access point also accepts a firmware file. Right after the first setup, replace the image with a
-#  configuration that has its own key.
-#
-#  ESPHome also reads secrets.yaml for this file, because the included file refers to it.
+#  the setup page opens (captive portal), select the Wi-Fi network and enter its password. The board stores the data and connects.
+#  Home Assistant then finds the board and sets the encryption key of the API when the board is added.
+#  The image accepts OTA updates without a key, and the setup page of the access point also accepts a firmware
+#  file. Right after the first setup, replace the image with ir-rf-controller_v2.1.yaml and an own key.
 # =====================================================================
 
 packages:
-  board: !include ir-rf-controller_v2.1.yaml
+  board: !include ir-rf-controller_v2.1_board.yaml
 
-esphome:
-  project:
-    name: esp32-boards.ir-rf-controller
-
+# Home Assistant sets the key at runtime.
 api:
-  encryption:
-    key: !remove
-
-# The API key is set by Home Assistant at runtime; OTA cannot take it over at build time. The neutral image
-# therefore accepts OTA updates without a key. After the board has been added, replace the image with a
-# configuration that has its own key (USB or OTA).
-ota:
-  - id: !extend ota_esphome
-    encryption: !remove
-
-wifi:
-  ssid: !remove
-  password: !remove
-  ap:
-    password: !remove
+  encryption: {}

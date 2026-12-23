@@ -8,7 +8,14 @@
 #include <driver/uart.h>
 #include <hal/gpio_ll.h>
 #include <hal/uart_ll.h>
+// ESP-IDF 5.x: soc/uart_periph.h; ESP-IDF 6.x: moved to hal/uart_periph.h (component esp_hal_uart)
+#if __has_include(<soc/uart_periph.h>)
 #include <soc/uart_periph.h>
+#elif __has_include(<hal/uart_periph.h>)
+#include <hal/uart_periph.h>
+#else
+#error "uart_periph.h not found (neither soc/ nor hal/)"
+#endif
 
 namespace esphome {
 namespace dmx512_rx {

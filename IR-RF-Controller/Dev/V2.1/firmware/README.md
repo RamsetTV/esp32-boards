@@ -4,7 +4,7 @@
 
 This folder contains the ESPHome configuration for the revisions V2.1, V2.2, V2.3, V2.4 and V2.5. These revisions have the same pin assignment of the ESP32 (comparison of the netlists in the manufacturing data).
 
-**Status:** this revision has the status design. The configuration is derived from the configuration of revision [V2.6](../../V2.6/firmware/README.md) and adapted to the pin assignment of these revisions. The firmware compiles with ESPHome 2026.11.1. It has not been run on these board revisions.
+**Status:** this revision has the status design. The configuration is derived from the configuration of revision [V2.6](../../V2.6/firmware/README.md) and adapted to the pin assignment of these revisions. The configuration passes the check `esphome config`. The ready-made image was compiled with ESPHome 2026.12.2. It has not been run on these board revisions.
 
 **Licence:** a firmware compiled from these files contains the C++ runtime of ESPHome, which is licensed under the GNU General Public License version 3 (GPLv3). The files in this folder are therefore licensed under the **GPLv3** (see [`LICENSE`](LICENSE) in this folder). The licence of the boards (CC BY-NC-SA 4.0) does not apply to this folder.
 
@@ -12,17 +12,24 @@ This folder contains the ESPHome configuration for the revisions V2.1, V2.2, V2.
 
 | File | Use |
 |---|---|
-| `ir-rf-controller_v2.1.yaml` | ESPHome configuration for the revisions V2.1, V2.2, V2.3, V2.4 and V2.5 |
-| `ir-rf-controller_v2.1_neutral.yaml` | Configuration for the first setup. It takes over `ir-rf-controller_v2.1.yaml` and removes the network data and the encryption key. |
+| `ir-rf-controller_v2.1_board.yaml` | All functions of the board (configuration for the revisions V2.1, V2.2, V2.3, V2.4 and V2.5), without network data and keys. It is included by the next two files. |
+| `ir-rf-controller_v2.1.yaml` | Own configuration: adds the network data and the keys from `secrets.yaml` |
+| `ir-rf-controller_v2.1_neutral.yaml` | Configuration of the ready-made firmware image, without network data and keys. It does not need the file `secrets.yaml`. |
+| `components/ir_tx_limit/` | Own ESPHome component: limit of the infrared send time |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.12.2_factory.bin` | Ready-made firmware image for the first installation through USB (compiled from `ir-rf-controller_v2.1_neutral.yaml`) |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.12.2_ota.bin` | The same firmware as file for an OTA update |
+| `SHA256SUMS` | Checksums of the two image files |
+| `LICENSE-esp-idf` | Licence text of ESP-IDF (Apache License 2.0), which is contained in the firmware images |
+| `LICENSE-esp_dmx` | Licence text of the DMX library esp_dmx (MIT), which is contained in the firmware images |
 
-DMX uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome downloads it during the compilation, fixed to one commit (entry `external_components` in the YAML file).
+DMX uses the component `dmx` of the open ESPHome pull request [esphome/esphome#23521](https://github.com/esphome/esphome/pull/23521) with the library [esp_dmx](https://github.com/KoenBreeman/esp_dmx). ESPHome downloads both during the compilation, the component fixed to one commit (entry `external_components` in the YAML file).
 
 ## Functions
 
 - Radio modules for 433 MHz and 868 MHz (CC1101): sending and receiving, learning and playback from Home Assistant (component `ir_rf_proxy`, marked as experimental by ESPHome).
 - Coordination of the two radio modules: while one module transmits, the receiver of the other module is briefly set to idle, so that it reports no codes caused by crosstalk (the second harmonic of 433.92 MHz is 867.84 MHz). Transmissions are not delayed or dropped. Both modules return to receive 10 ms after the last running transmission has ended. The transmit power of both modules is set explicitly to 10 dBm (`output_power`, the previous default and the maximum of the E07 modules); a lower value reduces the range, the coupling and the harmonics.
-- Infrared transmitter and receiver, 12 memory slots for codes that are learned on the board.
+- Infrared transmitter and receiver, 12 memory slots for codes that are learned on the board. The send time is limited (section "Operation").
 - DMX: Example with 13 channels for a fog machine (fog and two LED groups), with warm-up lock, fog burst and automatic switch-off after a maximum time. The channel assignment and the entities are an example and have to be adapted to the connected device. The channel assignment is set in the section `substitutions` at the top of the YAML file. The connectors DMX IN (J9) and DMX OUT (J10) are connected in parallel to one transceiver (U7). The firmware only sends.
 - Relay, push button (short press: fog burst; press of 1 to 5 seconds: relay), power LED and two status LEDs. All three LEDs can be dimmed.
 - Bluetooth proxy for Home Assistant.
@@ -37,7 +44,7 @@ DMX uses the component [esphome-dmx512](https://github.com/andyboeh/esphome-dmx5
 
 ## Firmware for the first setup
 
-The firmware is compiled with ESPHome from the configuration in this folder (sections "First installation" and "Compiling the firmware"). The file `ir-rf-controller_v2.1_neutral.yaml` contains no network data and no encryption key. A firmware compiled from it is intended only for the first setup. As long as it is installed, the following applies:
+The ready-made image was compiled from `ir-rf-controller_v2.1_neutral.yaml`. It contains no network data and no encryption key. It is intended only for the first setup. It has not been tested on a board. As long as it is installed, the following applies:
 
 - The setup access point "IR-RF-Controller Setup" has no password. Its setup page also accepts a firmware file. The access point is active at the first start and later each time the board has had no Wi-Fi connection for 90 seconds.
 - The firmware accepts OTA updates without a key. Every device in the local network can install a different firmware.
@@ -49,8 +56,9 @@ Right after the board has been added to Home Assistant, this firmware must be re
 The firmware is installed through the USB port of the ESP32 DevKitC. While the DevKit is plugged into the board, the relay K1 stands directly in front of this port, and a USB plug cannot be inserted. For the first installation the DevKit is therefore taken out of its socket strips and plugged in again afterwards.
 
 1. The DevKit is taken out of its socket strips and connected to the computer with a USB cable.
-2. A firmware is compiled from `ir-rf-controller_v2.1_neutral.yaml` with ESPHome and installed through USB, for example with `esphome run ir-rf-controller_v2.1_neutral.yaml`. ESPHome also reads the file `secrets.yaml` for this configuration (section "Compiling the firmware", steps 1 and 2).
-3. The DevKit is plugged into the board again.
+2. The page [web.esphome.io](https://web.esphome.io) is opened in a browser with Web Serial support (for example Chrome or Edge). "Connect" selects the serial port, "Install" installs the file `IR-RF-Controller-Dev_V2.1_ESPHome-2026.12.2_factory.bin`.
+3. Alternatively a firmware is compiled from `ir-rf-controller_v2.1_neutral.yaml` with ESPHome and installed through USB, for example with `esphome run ir-rf-controller_v2.1_neutral.yaml`.
+4. The DevKit is plugged into the board again.
 
 ## Setup after the first start
 
@@ -65,7 +73,7 @@ Later updates are installed over Wi-Fi (OTA update or setup page of the access p
 
 ## Compiling the firmware
 
-The files were compiled with ESPHome 2026.11.1.
+The configuration needs ESPHome 2026.12.0 or newer. The ready-made image was compiled with ESPHome 2026.12.2.
 
 1. The file `secrets.yaml.example` is copied to `secrets.yaml` in the same folder.
 2. Every value in this file is replaced: name and password of the Wi-Fi network, password of the setup access point (at least 8 characters) and encryption key of the API. The file `secrets.yaml` is not published.
@@ -77,9 +85,11 @@ The files were compiled with ESPHome 2026.11.1.
 - **DMX transmitter:** after every start (switching on, restart, crash, after an OTA update) the DMX driver is off, and nothing reaches the DMX line at J9 and J10. The switch "DMX OUT transmitter" switches it on. When the switch is turned off, the firmware switches the fog off, sets all DMX channels to 0, sends these values for 0.2 seconds and then switches the driver off.
 - **Connectors J9 and J10:** both XLR connectors are connected in parallel to the same transceiver. "DMX OUT transmitter" may be switched on only when no other device sends on this DMX line, because both drivers would then work against each other. Jumper JP1 connects the termination resistor R18 (120 Ω) between DMX A and DMX B. It is set only when the board is at the end of the DMX line.
 - **Fog over DMX:** with the selector "Fog mode" in position DMX, the switch "Fog" is blocked while "DMX OUT transmitter" is off, and the log shows a warning. An automation that starts fog over DMX therefore has to switch "DMX OUT transmitter" on first, again after every restart of the board.
-- **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off and sends one more DMX frame with the fog switched off. During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
+- **OTA update:** at the start of an OTA update through ESPHome or Home Assistant the firmware switches the fog off, sends one more DMX frame with the fog switched off, switches the driver off and then the switch "DMX OUT transmitter". During the transfer no DMX frames are sent. A firmware upload through the setup page of the access point does not include this step.
 - **Log:** the log is output through the network (ESPHome, Home Assistant) and on the USB port of the DevKitC (115200 baud). The USB port can be used only while the DevKit is not plugged into the board, because the relay K1 stands in front of it.
 - **Temperature sensor at J4 (option):** the YAML file contains a commented-out option for a temperature sensor DS18B20 at J4 pin 3 (GPIO22). A resistor of 4.7 kΩ between J4 pin 3 and J4 pin 1 (3.3 V) is needed, or a sensor module with this resistor. The option is not active in the configuration.
+- **Infrared send time:** the firmware limits the infrared transmitter to 30 s within any 60 s and to 60 s within any 10 minutes. Continuous transmission would overheat the board in the closed enclosure. The length of a code counts with its pauses and repeats, no matter whether it comes from the memory slots or from Home Assistant. A usual remote control code takes 0.05 to 0.15 s. A code that would exceed a limit is not sent; the log shows a warning, and "IR send limit" is on for one minute. The counters start at 0 after a restart.
+- **Warning during the compilation:** ESPHome shows "dmx: transmitter mode without rts_pin". It does not apply here, because the switch "DMX OUT transmitter" controls the direction.
 - The names of the entities are in English (section [Changes](#changes)).
 
 ## Pin assignment
@@ -115,8 +125,20 @@ Expansion header J4: pin 1 = 3.3 V, pin 2 = GND, pin 3 = GPIO22, pin 4 = GPIO36,
 
 ## Changes
 
+- December 2026 (DMX, infrared): the DMX transmitter uses the component `dmx` of the ESPHome pull request #23521 instead of `dmx512`; the frames now always contain all 512 channels. BREAK 176 µs and MAB 20 µs instead of the minimum values of the standard (ANSI E1.11-2024). At the start of an OTA update the driver is switched off after the last frame. Limit of the infrared send time. This has not been tested on a board of this revision.
 - December 2026: the names of the entities, the options of the selectors, the status messages and the comments of the YAML file are in English, and the internal IDs of the configuration have English names. Home Assistant derives the entity IDs from the names of the entities, so the entity IDs change as well. Automations, scripts and dashboards that use the previous entity IDs have to be adapted. After an update from the previous configuration, the board does not take over its stored settings (for example fog density, warm-up time and the names of the IR keys) and the IR codes that were learned on the board. The settings are entered again, and the IR codes are learned again.
 - December 2026 (radio): the two radio modules are coordinated (see "Functions") and `output_power` is set explicitly to 10 dBm. The reception range is not changed. This has not been tested on a board; the behaviour of the idle receiver and the first received symbols after the return to receive have to be checked on hardware.
+
+## Sources and licences
+
+| Part | Source | Licence |
+|---|---|---|
+| ESPHome 2026.12.2 | [esphome/esphome](https://github.com/esphome/esphome), package `esphome` on PyPI | C++ runtime GPLv3, Python code MIT |
+| DMX OUT components `dmx` and `uart` | [KoenBreeman/ESPHome_fork](https://github.com/KoenBreeman/ESPHome_fork/tree/c3f867583da1f37d1c1bf1ecd1fdf863885e7350), commit `c3f86758` (pull request [esphome/esphome#23521](https://github.com/esphome/esphome/pull/23521)) | as ESPHome: C++ runtime GPLv3, Python code MIT |
+| DMX library `esp_dmx` 4.2.0 | [KoenBreeman/esp_dmx](https://github.com/KoenBreeman/esp_dmx/tree/v4.2.0), fork of [someweisguy/esp_dmx](https://github.com/someweisguy/esp_dmx) | MIT, licence text in [`LICENSE-esp_dmx`](LICENSE-esp_dmx) |
+| ESP-IDF | [espressif/esp-idf](https://github.com/espressif/esp-idf) (version used by ESPHome 2026.12.2: 6.1.1) | Apache 2.0, Copyright Espressif Systems (Shanghai) Co., Ltd., licence text in [`LICENSE-esp-idf`](LICENSE-esp-idf) |
+
+The firmware images contain these parts in compiled form. Their source code is available at the addresses above; the configuration files in this folder complete the corresponding source.
 
 ---
 
@@ -129,7 +151,7 @@ Expansion header J4: pin 1 = 3.3 V, pin 2 = GND, pin 3 = GPIO22, pin 4 = GPIO36,
 
 Dieser Ordner enthält die ESPHome-Konfiguration für die Fassungen V2.1, V2.2, V2.3, V2.4 und V2.5. Diese Fassungen haben dieselbe Pin-Belegung des ESP32 (Vergleich der Netzlisten in den Fertigungsdaten).
 
-**Status:** Diese Fassung hat den Status Entwurf. Die Konfiguration ist von der Konfiguration der Fassung [V2.6](../../V2.6/firmware/README.md#deutsch) abgeleitet und an die Pin-Belegung dieser Fassungen angepasst. Die Firmware lässt sich mit ESPHome 2026.11.1 übersetzen. Auf diesen Fassungen der Platine wurde sie noch nicht betrieben.
+**Status:** Diese Fassung hat den Status Entwurf. Die Konfiguration ist von der Konfiguration der Fassung [V2.6](../../V2.6/firmware/README.md#deutsch) abgeleitet und an die Pin-Belegung dieser Fassungen angepasst. Die Konfiguration besteht die Prüfung `esphome config`. Das fertige Abbild wurde mit ESPHome 2026.12.2 übersetzt. Auf diesen Fassungen der Platine wurde sie noch nicht betrieben.
 
 **Lizenz:** Eine aus diesen Dateien übersetzte Firmware enthält die C++-Laufzeit von ESPHome, die unter der GNU General Public License Version 3 (GPLv3) steht. Die Dateien in diesem Ordner stehen deshalb unter der **GPLv3** (siehe [`LICENSE`](LICENSE) in diesem Ordner). Die Lizenz der Platinen (CC BY-NC-SA 4.0) gilt für diesen Ordner nicht.
 
@@ -137,17 +159,24 @@ Dieser Ordner enthält die ESPHome-Konfiguration für die Fassungen V2.1, V2.2, 
 
 | Datei | Verwendung |
 |---|---|
-| `ir-rf-controller_v2.1.yaml` | ESPHome-Konfiguration für die Fassungen V2.1, V2.2, V2.3, V2.4 und V2.5 |
-| `ir-rf-controller_v2.1_neutral.yaml` | Konfiguration für die erste Einrichtung. Sie übernimmt `ir-rf-controller_v2.1.yaml` und entfernt die Netzwerkdaten und den Schlüssel für die Verschlüsselung. |
+| `ir-rf-controller_v2.1_board.yaml` | Alle Funktionen der Platine (Konfiguration für die Fassungen V2.1, V2.2, V2.3, V2.4 und V2.5), ohne Netzwerkdaten und Schlüssel. Die beiden nächsten Dateien binden sie ein. |
+| `ir-rf-controller_v2.1.yaml` | Eigene Konfiguration: ergänzt die Netzwerkdaten und die Schlüssel aus `secrets.yaml` |
+| `ir-rf-controller_v2.1_neutral.yaml` | Konfiguration des fertigen Firmware-Abbilds, ohne Netzwerkdaten und Schlüssel. Sie braucht die Datei `secrets.yaml` nicht. |
+| `components/ir_tx_limit/` | Eigene ESPHome-Komponente: Begrenzung der IR-Sendezeit |
 | `secrets.yaml.example` | Vorlage für die Datei `secrets.yaml`, mit Platzhaltern |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.12.2_factory.bin` | Fertiges Firmware-Abbild für die erste Installation über USB (übersetzt aus `ir-rf-controller_v2.1_neutral.yaml`) |
+| `IR-RF-Controller-Dev_V2.1_ESPHome-2026.12.2_ota.bin` | Dieselbe Firmware als Datei für ein OTA-Update |
+| `SHA256SUMS` | Prüfsummen der beiden Abbild-Dateien |
+| `LICENSE-esp-idf` | Lizenztext von ESP-IDF (Apache License 2.0), das in den Firmware-Abbildern enthalten ist |
+| `LICENSE-esp_dmx` | Lizenztext der DMX-Bibliothek esp_dmx (MIT), die in den Firmware-Abbildern enthalten ist |
 
-DMX verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/esphome-dmx512). ESPHome lädt sie beim Übersetzen herunter, fest auf einen Commit eingestellt (Eintrag `external_components` in der YAML-Datei).
+DMX verwendet die Komponente `dmx` des offenen ESPHome-Pull-Requests [esphome/esphome#23521](https://github.com/esphome/esphome/pull/23521) mit der Bibliothek [esp_dmx](https://github.com/KoenBreeman/esp_dmx). ESPHome lädt beide beim Übersetzen herunter, die Komponente fest auf einen Commit eingestellt (Eintrag `external_components` in der YAML-Datei).
 
 ## Funktionen
 
 - Funkmodule für 433 MHz und 868 MHz (CC1101): Senden und Empfangen, Anlernen und Abspielen aus Home Assistant (Komponente `ir_rf_proxy`, von ESPHome als experimentell gekennzeichnet).
 - Abstimmung der beiden Funkmodule: Während ein Modul sendet, wird der Empfänger des anderen Moduls kurz stillgelegt, damit er keine Codes durch Übersprechen meldet (die zweite Oberwelle von 433,92 MHz liegt bei 867,84 MHz). Sendungen werden nicht verzögert oder verworfen. Beide Module gehen 10 ms nach dem Ende der letzten laufenden Sendung wieder auf Empfang. Die Sendeleistung beider Module ist ausdrücklich auf 10 dBm gesetzt (`output_power`, der bisherige Standardwert und das Maximum der E07-Module); ein kleinerer Wert verringert Reichweite, Kopplung und Oberwellen.
-- Infrarot-Sender und -Empfänger, 12 Speicherplätze für Codes, die auf der Platine angelernt werden.
+- Infrarot-Sender und -Empfänger, 12 Speicherplätze für Codes, die auf der Platine angelernt werden. Die Sendezeit ist begrenzt (Abschnitt „Betrieb“).
 - DMX: Beispiel mit 13 Kanälen für eine Nebelmaschine (Nebel und zwei LED-Gruppen), mit Aufheizsperre, Nebelstoß und automatischer Abschaltung nach einer Höchstdauer. Die Kanalbelegung und die Entitäten sind ein Beispiel und müssen an das angeschlossene Gerät angepasst werden. Die Kanalbelegung steht im Abschnitt `substitutions` am Anfang der YAML-Datei. Die Anschlüsse DMX IN (J9) und DMX OUT (J10) liegen parallel an einem Baustein (U7). Die Firmware sendet nur.
 - Relais, Taster (kurz gedrückt: Nebelstoß; 1 bis 5 Sekunden gedrückt: Relais), Betriebs-LED und zwei Status-LEDs. Alle drei LEDs lassen sich dimmen.
 - Bluetooth-Proxy für Home Assistant.
@@ -162,7 +191,7 @@ DMX verwendet die Komponente [esphome-dmx512](https://github.com/andyboeh/esphom
 
 ## Firmware für die erste Einrichtung
 
-Die Firmware wird mit ESPHome aus der Konfiguration in diesem Ordner übersetzt (Abschnitte „Erste Installation“ und „Firmware übersetzen“). Die Datei `ir-rf-controller_v2.1_neutral.yaml` enthält keine Netzwerkdaten und keinen Schlüssel. Eine daraus übersetzte Firmware ist nur für die erste Einrichtung gedacht. Solange sie installiert ist, gilt:
+Das fertige Abbild wurde aus `ir-rf-controller_v2.1_neutral.yaml` übersetzt. Es enthält keine Netzwerkdaten und keinen Schlüssel. Es ist nur für die erste Einrichtung gedacht. Auf einer Platine wurde es nicht getestet. Solange es installiert ist, gilt:
 
 - Der Einrichtungs-Zugangspunkt „IR-RF-Controller Setup“ hat kein Passwort. Seine Einrichtungsseite nimmt auch eine Firmware-Datei an. Der Zugangspunkt ist beim ersten Start aktiv und später jedes Mal, wenn die Platine 90 Sekunden lang keine WLAN-Verbindung hatte.
 - Die Firmware nimmt OTA-Updates ohne Schlüssel an. Jedes Gerät im lokalen Netzwerk kann eine andere Firmware aufspielen.
@@ -174,8 +203,9 @@ Gleich nachdem die Platine in Home Assistant eingebunden ist, muss diese Firmwar
 Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange das DevKit auf der Platine steckt, steht das Relais K1 direkt vor diesem Anschluss, und ein USB-Stecker lässt sich nicht einstecken. Für die erste Installation wird das DevKit deshalb aus den Buchsenleisten gezogen und danach wieder gesteckt.
 
 1. Das DevKit wird aus den Buchsenleisten gezogen und über ein USB-Kabel mit dem Computer verbunden.
-2. Aus `ir-rf-controller_v2.1_neutral.yaml` wird mit ESPHome eine Firmware übersetzt und über USB aufgespielt, zum Beispiel mit `esphome run ir-rf-controller_v2.1_neutral.yaml`. ESPHome liest für diese Konfiguration auch die Datei `secrets.yaml` (Abschnitt „Firmware übersetzen“, Schritte 1 und 2).
-3. Das DevKit wird wieder auf die Platine gesteckt.
+2. Die Seite [web.esphome.io](https://web.esphome.io) wird in einem Browser mit Web-Serial-Unterstützung geöffnet (zum Beispiel Chrome oder Edge). „Connect“ wählt die serielle Schnittstelle, „Install“ spielt die Datei `IR-RF-Controller-Dev_V2.1_ESPHome-2026.12.2_factory.bin` auf.
+3. Alternativ wird aus `ir-rf-controller_v2.1_neutral.yaml` mit ESPHome eine Firmware übersetzt und über USB aufgespielt, zum Beispiel mit `esphome run ir-rf-controller_v2.1_neutral.yaml`.
+4. Das DevKit wird wieder auf die Platine gesteckt.
 
 ## Einrichtung nach dem ersten Start
 
@@ -190,7 +220,7 @@ Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseit
 
 ## Firmware übersetzen
 
-Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
+Die Konfiguration braucht ESPHome 2026.12.0 oder neuer. Das fertige Abbild wurde mit ESPHome 2026.12.2 übersetzt.
 
 1. Die Datei `secrets.yaml.example` wird im selben Ordner nach `secrets.yaml` kopiert.
 2. In dieser Datei wird jeder Wert ersetzt: Name und Passwort des WLANs, Passwort des Einrichtungs-Zugangspunkts (mindestens 8 Zeichen) und Schlüssel für die Verschlüsselung der API. Die Datei `secrets.yaml` wird nicht veröffentlicht.
@@ -202,9 +232,11 @@ Die Dateien wurden mit ESPHome 2026.11.1 übersetzt.
 - **DMX-Sender:** Nach jedem Start (Einschalten, Neustart, Absturz, nach einem OTA-Update) ist der DMX-Treiber aus, und nichts gelangt auf die DMX-Leitung an J9 und J10. Der Schalter „DMX OUT transmitter“ schaltet ihn ein. Beim Ausschalten des Schalters schaltet die Firmware den Nebel aus, setzt alle DMX-Kanäle auf 0, sendet diese Werte 0,2 Sekunden lang und schaltet danach den Treiber aus.
 - **Anschlüsse J9 und J10:** Beide XLR-Anschlüsse liegen parallel am selben Baustein. „DMX OUT transmitter“ darf nur eingeschaltet werden, wenn kein anderes Gerät auf dieser DMX-Leitung sendet, weil sonst beide Treiber gegeneinander arbeiten. Der Jumper JP1 schaltet den Abschlusswiderstand R18 (120 Ω) zwischen DMX A und DMX B. Er wird nur gesetzt, wenn die Platine am Ende der DMX-Leitung liegt.
 - **Nebel über DMX:** Steht die Auswahl „Fog mode“ auf DMX, ist der Schalter „Fog“ gesperrt, solange „DMX OUT transmitter“ aus ist, und das Protokoll zeigt eine Warnung. Eine Automation, die Nebel über DMX auslöst, muss deshalb zuerst „DMX OUT transmitter“ einschalten, nach jedem Neustart der Platine erneut.
-- **OTA-Update:** Zu Beginn eines OTA-Updates über ESPHome oder Home Assistant schaltet die Firmware den Nebel aus und sendet noch einen DMX-Rahmen mit ausgeschaltetem Nebel. Während der Übertragung werden keine DMX-Rahmen gesendet. Ein Firmware-Upload über die Einrichtungsseite des Zugangspunkts enthält diesen Schritt nicht.
+- **OTA-Update:** Zu Beginn eines OTA-Updates über ESPHome oder Home Assistant schaltet die Firmware den Nebel aus, sendet noch einen DMX-Rahmen mit ausgeschaltetem Nebel, schaltet den Treiber aus und danach den Schalter „DMX OUT transmitter“. Während der Übertragung werden keine DMX-Rahmen gesendet. Ein Firmware-Upload über die Einrichtungsseite des Zugangspunkts enthält diesen Schritt nicht.
 - **Protokoll:** Das Protokoll wird über das Netzwerk (ESPHome, Home Assistant) und am USB-Anschluss des DevKitC (115200 Baud) ausgegeben. Der USB-Anschluss ist nur nutzbar, solange das DevKit nicht auf der Platine steckt, weil das Relais K1 davor steht.
 - **Temperatursensor an J4 (Option):** Die YAML-Datei enthält eine auskommentierte Option für einen Temperatursensor DS18B20 an J4 Stift 3 (GPIO22). Dafür wird ein Widerstand mit 4,7 kΩ zwischen J4 Stift 3 und J4 Stift 1 (3,3 V) benötigt oder ein Sensormodul mit diesem Widerstand. In der Konfiguration ist die Option nicht aktiv.
+- **IR-Sendezeit:** Die Firmware begrenzt den Infrarotsender auf 30 s in jeweils 60 s und auf 60 s in jeweils 10 Minuten. Dauersenden würde die Platine im geschlossenen Gehäuse zu warm werden lassen. Gezählt wird die Länge eines Codes mit Pausen und Wiederholungen, gleich ob er aus den Speicherplätzen oder aus Home Assistant kommt. Ein üblicher Fernbedienungscode dauert 0,05 bis 0,15 s. Ein Code, der eine Grenze überschreiten würde, wird nicht gesendet; das Protokoll zeigt eine Warnung, und „IR send limit“ ist eine Minute lang an. Nach einem Neustart beginnen die Zähler bei 0.
+- **Warnung beim Übersetzen:** ESPHome zeigt „dmx: transmitter mode without rts_pin“. Sie trifft hier nicht zu, weil der Schalter „DMX OUT transmitter“ die Richtung steuert.
 - Die Namen der Entitäten sind englisch (Abschnitt „Änderungen“).
 
 ## Pin-Belegung
@@ -240,7 +272,19 @@ Erweiterungsanschluss J4: Stift 1 = 3,3 V, Stift 2 = GND, Stift 3 = GPIO22, Stif
 
 ## Änderungen
 
+- Dezember 2026 (DMX, Infrarot): Der DMX-Sender verwendet die Komponente `dmx` des ESPHome-Pull-Requests #23521 statt `dmx512`; die Rahmen enthalten jetzt immer alle 512 Kanäle. BREAK 176 µs und MAB 20 µs statt der Mindestwerte der Norm (ANSI E1.11-2024). Zu Beginn eines OTA-Updates wird der Treiber nach dem letzten Rahmen abgeschaltet. Begrenzung der IR-Sendezeit. Auf einer Platine dieser Fassung wurde das nicht getestet.
 - Dezember 2026: Die Namen der Entitäten, die Optionen der Auswahlfelder, die Statusmeldungen und die Kommentare der YAML-Datei sind englisch, und die internen IDs der Konfiguration haben englische Namen. Home Assistant bildet die Entity-IDs aus den Namen der Entitäten, deshalb ändern sich auch die Entity-IDs. Automationen, Skripte und Dashboards, die die bisherigen Entity-IDs verwenden, müssen angepasst werden. Nach einem Update von der bisherigen Konfiguration übernimmt die Platine ihre gespeicherten Einstellungen (zum Beispiel Nebeldichte, Aufheizzeit und die Namen der IR-Tasten) und die auf der Platine angelernten IR-Codes nicht. Die Einstellungen werden neu eingegeben, und die IR-Codes werden neu angelernt.
 - Dezember 2026 (Funk): Die beiden Funkmodule werden abgestimmt (siehe „Funktionen“), und `output_power` ist ausdrücklich auf 10 dBm gesetzt. Die Empfangsreichweite ändert sich nicht. Das ist auf einer Platine nicht erprobt; das Verhalten des ruhenden Empfängers und die ersten empfangenen Symbole nach der Rückkehr in den Empfang müssen an der Hardware geprüft werden.
+
+## Quellen und Lizenzen
+
+| Teil | Quelle | Lizenz |
+|---|---|---|
+| ESPHome 2026.12.2 | [esphome/esphome](https://github.com/esphome/esphome), Paket `esphome` auf PyPI | C++-Laufzeit GPLv3, Python-Code MIT |
+| DMX-OUT-Komponenten `dmx` und `uart` | [KoenBreeman/ESPHome_fork](https://github.com/KoenBreeman/ESPHome_fork/tree/c3f867583da1f37d1c1bf1ecd1fdf863885e7350), Commit `c3f86758` (Pull Request [esphome/esphome#23521](https://github.com/esphome/esphome/pull/23521)) | wie ESPHome: C++-Laufzeit GPLv3, Python-Code MIT |
+| DMX-Bibliothek `esp_dmx` 4.2.0 | [KoenBreeman/esp_dmx](https://github.com/KoenBreeman/esp_dmx/tree/v4.2.0), Fork von [someweisguy/esp_dmx](https://github.com/someweisguy/esp_dmx) | MIT, Lizenztext in [`LICENSE-esp_dmx`](LICENSE-esp_dmx) |
+| ESP-IDF | [espressif/esp-idf](https://github.com/espressif/esp-idf) (von ESPHome 2026.12.2 verwendete Version: 6.1.1) | Apache 2.0, Copyright Espressif Systems (Shanghai) Co., Ltd., Lizenztext in [`LICENSE-esp-idf`](LICENSE-esp-idf) |
+
+Die Firmware-Abbilder enthalten diese Teile in übersetzter Form. Ihr Quelltext ist unter den obigen Adressen verfügbar; die Konfigurationsdateien in diesem Ordner ergänzen den zugehörigen Quelltext.
 
 </details>
