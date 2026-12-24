@@ -52,7 +52,7 @@ V1.1 is the current revision of the [USB-C Guard 100](../README.md). Compared wi
 |---|---|
 | Voltage | up to 20 V (PPS up to 21 V), negotiated by the power supply and the device |
 | Largest current | 5 A (design value, not measured) |
-| Continuous current | at least 4.6 A at 25 °C ambient temperature with the fan running until the connectors have been measured, 5 A expected afterwards, calculated, not measured; the conditions are in the section "Current and temperature" |
+| Continuous current | at least 4.6 A at 25 °C ambient temperature with the fan running until the connectors have been measured, target 5 A, calculated, not measured; the conditions are in the section "Current and temperature" |
 | USB data | 5 Gbit/s (USB 3.2 Gen 1), design target, not measured; all USB 3 pairs, D+/D− and SBU are passed through |
 | Additional voltage drop | about 0.26 V at 5 A (calculated) |
 | Switch | two MOSFETs BSC040N10NS5 (100 V) in series with opposite directions, isolated gate driver VOM1271T, additional fast turn-off |
@@ -231,7 +231,7 @@ Die V1.1 ist die aktuelle Fassung des [USB-C Guard 100](../README.md#deutsch). G
 |---|---|
 | Spannung | bis 20 V (PPS bis 21 V), ausgehandelt von Netzteil und Gerät |
 | Größter Strom | 5 A (Entwurfswert, nicht gemessen) |
-| Dauerstrom | mindestens 4,6 A bei 25 °C Umgebungstemperatur mit laufendem Lüfter, bis die Steckverbinder gemessen sind, danach erwartet 5 A, gerechnet, nicht gemessen; die Bedingungen stehen im Abschnitt „Strom und Temperatur“ |
+| Dauerstrom | mindestens 4,6 A bei 25 °C Umgebungstemperatur mit laufendem Lüfter, bis die Steckverbinder gemessen sind, Ziel 5 A, gerechnet, nicht gemessen; die Bedingungen stehen im Abschnitt „Strom und Temperatur“ |
 | USB-Daten | 5 Gbit/s (USB 3.2 Gen 1), Entwurfsziel, nicht gemessen; alle USB-3-Paare, D+/D− und SBU werden durchgeleitet |
 | Zusätzlicher Spannungsabfall | etwa 0,26 V bei 5 A (gerechnet) |
 | Schalter | zwei gegensinnig in Reihe geschaltete MOSFETs BSC040N10NS5 (100 V), getrennter Gate-Treiber VOM1271T, zusätzliche schnelle Abschaltung |

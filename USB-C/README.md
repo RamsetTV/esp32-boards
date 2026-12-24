@@ -28,7 +28,7 @@ The number in the name of a Guard is the power class in watts.
 | Status | design | design | design | design |
 | Voltage | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 48 V (EPR) |
 | Largest current <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
-| Continuous current, calculated <sub><sup>*1</sup></sub> | 2.5 A | 2.5 A | at least 4.6 A at 25 °C, 5 A expected after a measurement | at least 4.5 A at 25 °C, 5 A expected after a measurement |
+| Continuous current, calculated <sub><sup>*1</sup></sub> | 2.5 A | 2.5 A | at least 4.6 A at 25 °C, target 5 A | at least 4.5 A at 25 °C, target 5 A |
 | USB speed <sub><sup>*2</sup></sub> | 480 Mbit/s (USB 2.0) | 5 Gbit/s (USB 3.2 Gen 1) | 5 Gbit/s (USB 3.2 Gen 1) | 5 Gbit/s (USB 3.2 Gen 1) |
 | ESP module | ESP32-C3, soldered | ESP32-C3, soldered | ESP32-C3, soldered | ESP32-C3, soldered |
 | Size of the board in mm | 74 × 18 | 54 × 16 | 80 × 30 | 80 × 30 |
@@ -124,7 +124,7 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 | Status | Entwurf | Entwurf | Entwurf | Entwurf |
 | Spannung | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 48 V (EPR) |
 | Größter Strom <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
-| Dauerstrom, gerechnet <sub><sup>*1</sup></sub> | 2,5 A | 2,5 A | mindestens 4,6 A bei 25 °C, nach einer Messung 5 A erwartet | mindestens 4,5 A bei 25 °C, nach einer Messung 5 A erwartet |
+| Dauerstrom, gerechnet <sub><sup>*1</sup></sub> | 2,5 A | 2,5 A | mindestens 4,6 A bei 25 °C, Ziel 5 A | mindestens 4,5 A bei 25 °C, Ziel 5 A |
 | USB-Geschwindigkeit <sub><sup>*2</sup></sub> | 480 Mbit/s (USB 2.0) | 5 Gbit/s (USB 3.2 Gen 1) | 5 Gbit/s (USB 3.2 Gen 1) | 5 Gbit/s (USB 3.2 Gen 1) |
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-C3, aufgelötet | ESP32-C3, aufgelötet | ESP32-C3, aufgelötet |
 | Größe der Platine in mm | 74 × 18 | 54 × 16 | 80 × 30 | 80 × 30 |
