@@ -1,0 +1,267 @@
+# Enclosure for the DMX Duo USB V1.1
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [DMX Duo USB V1.1](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. 4 screws M3 × 16 hold the three parts together. One further screw Neutrik A-SCREW-1-8 fastens each XLR socket to the front wall. The base has wall tabs for mounting on a wall.
+
+**Prototype, work in progress.** All files in this folder have the status design, like the board revision they belong to. They are not verified by a print.
+
+<img src="DMX-Duo-USB_V1.1_enclosure_3d.png" alt="Exploded view: base, board and lid of the enclosure for the DMX Duo USB V1.1" width="640">
+
+*Exploded view: base, board with parts, lid. Rendered from the STL files of this folder and from the placement and routing data of the board; the surface of the board is simplified. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="DMX-Duo-USB_V1.1_enclosure_open.png" alt="Assembled enclosure of the DMX Duo USB V1.1 with a semi-transparent lid" width="49%">
+  <img src="DMX-Duo-USB_V1.1_enclosure_front.png" alt="Closed enclosure of the DMX Duo USB V1.1, seen from the front" width="49%">
+</p>
+
+*Assembled with a semi-transparent lid (left) and closed, seen from the front (right).*
+
+## Parts
+
+| File | Quantity | Purpose |
+|---|---|---|
+| `dmx_duo_usb_base.stl` | 1 | Base. The board lies on its 4 spacers and 8 support posts. |
+| `dmx_duo_usb_lid.stl` | 1 | Lid with the screw posts, the front panels of the XLR sockets, the supports above and behind the connectors, the light wells, the common shaft above JP1 and JP2 and the openings. |
+| `dmx_duo_plunger.stl` | 1 | Button extension for the push button SW1 (BOOT). A pin through a hole in the lid. |
+| `dmx_duo_light_pipe.stl` | 3 (optional) | Light guide for the light wells above the three LEDs, printed from clear filament. Without it the LEDs are seen through the open wells. |
+
+Further parts: 4 socket head cap screws M3 × 16 (ISO 4762) for the board; 4 screws Neutrik A-SCREW-1-8 (PLASTITE 2.9 × 8 mm, pan head) for the XLR sockets, one for each socket, alternatively 4 tapping screws DIN 7981 ST2.9 × 9.5 with pan head; screws for the wall tabs.
+
+## Properties of this board revision
+
+- **Front wall:** the four XLR sockets, from left to right J3 (XLR5) and J2 (XLR3) of port DMX 1, J5 (XLR5) and J4 (XLR3) of port DMX 2. The rear wall carries the USB-C port J1.
+- **XLR sockets J2 to J5:** the flange of each socket lies 4.885 mm behind the edge of the board and therefore inside the enclosure. The front wall is the front panel of the socket, as in the rear mounting of the manufacturer (Neutrik): in front of the flange the wall is 2.0 mm thick, with a gap of 0.2 mm to the flange. The slot in the panel around the front of the socket has a diameter of 22.6 mm (Neutrik panel cutout: at least 22 mm); it is open downwards, because the lid is put on from above. The front of the socket protrudes 0.5 mm from the panel. In front of the panel the wall has a pocket of 24 mm for the plug, 5.5 mm deep. A stop plate 4.2 mm thick behind the socket takes the insertion force (gap 0.3 mm), and a rib on the top of the socket takes lever forces upwards (gap 0.3 mm).
+- **Screw for each XLR socket:** the flange has two ears with holes on a diagonal (19.8 × 19.8 mm). The upper left ear (seen from the front) is screwed to the front panel: a screw Neutrik A-SCREW-1-8 (PLASTITE 2.9 × 8 mm, the mounting screw that Neutrik names for these sockets) goes from the front through a hole of 3.2 mm in the panel into the ear and cuts its thread there. A common alternative is a tapping screw DIN 7981 ST2.9 × 9.5 with pan head. The screw head lies in the pocket. The screw is only tightened until the head rests on the panel. Tightened further, it would pull the flange across the gap of 0.2 mm against the panel and load the solder joints of the socket. The lower right ear lies 2.6 mm above the board, below the front of the socket. A panel there would have to pass through the front of the socket when the lid is put on from above, and the base does not reach over the board. The lower right ear therefore stays free.
+- **Release lever (PUSH):** the lever lies free at the front, in the pocket in front of the panel, 1.1 mm behind the outer face of the wall. It does not protrude from the enclosure. Above the lever the pocket and the top of the lid are open from 6.2 mm left to 9 mm right of the socket axis, so that a finger reaches the lever from the front and from above. A gap of 11 mm in the panel leaves room for the arm of the lever.
+- **USB-C port J1:** in the rear wall. The opening is only as large as the metal shell of the socket (9.7 mm wide, up to 3.7 mm above the board). A rib from the lid lies on the shell (gap 0.29 mm at the datasheet height), and stepped blocks from the lid behind the socket take the insertion force (gap 0.25 mm; 0.8 mm above the pin pads, 1.8 mm above the small parts behind them). Rib and blocks form one frame with the wall.
+- **Push button SW1 (BOOT):** pressed with the button extension through a hole of 5.4 mm in the lid.
+- **LEDs LED1 (STAT), LED2 (CH1) and LED3 (CH2):** a light well (tube with an outer diameter of 4.4 mm, bore 2.4 mm) reaches from the lid down to 1.5 mm above each LED. The tubes keep the light of the three LEDs apart.
+- **Jumpers JP1 and JP2 (termination of port 1 and port 2):** the lid has one common shaft above both jumpers (opening 12.2 × 7.0 mm). The printed walls of the shaft reach from the lid down to 1.5 mm above the board (2.1 mm on the left, above the capacitors beside the shaft), which is less than the height of a jumper (about 2.5 mm). Behind JP1 the DC/DC converter U12 forms the lower part of the wall; the printed wall ends 0.5 mm above it. A jumper can therefore only fall back into the shaft. Beside each jumper there is about 2 mm of space for pliers. In the direction of the board edge the space is smaller (0.4 mm), because the headers stand close behind the XLR sockets.
+- **Markings (engraved, 0.6 mm deep):** the front of the base carries `DMX 1 ISO` below J3 and J2 and `DMX 2 ISO` below J5 and J4. ISO means that the DMX port is electrically isolated from the rest of the board and from the other port. The isolation interrupts ground loops; it is not an isolation for mains voltage. Next to the shaft the lid shows `DMX 1` on the side of JP1 and `DMX 2` on the side of JP2, and below it `JP1/JP2`, `TERM 120R`, `JMP:ON` and `OPEN:OFF`: with the jumper fitted the termination of 120 Ω of this port is on, without the jumper it is off.
+- **Ventilation:** 17 slots of 2 mm in the lid and 31 slots of 2 × 12 mm in the walls, together about 1180 mm². No slot in the lid lies above the isolation barriers of the DMX ports (U11, U12, U21, U22, C48, C68 and the gaps in the copper), so that dust or drops do not fall directly onto them.
+- **Antenna:** the antenna of the ESP32-S3 module lies at the left side wall. The enclosure has no slot, no rib, no support post and no wall tab in this area. The wall there is closed and 2.2 mm thick.
+
+Outer dimensions of the enclosure: 105.6 × 70.6 mm without the wall tabs and 129.6 × 82.6 mm with the wall tabs (two on the right, one on the left, one at the rear). The height is 40.6 mm. The inner height is 29 mm above the top side of the board.
+
+## Print status
+
+| File | Print status |
+|---|---|
+| `dmx_duo_usb_base.stl` | Design |
+| `dmx_duo_usb_lid.stl` | Design |
+| `dmx_duo_plunger.stl` | Design |
+| `dmx_duo_light_pipe.stl` | Design |
+
+No file in this folder is verified by a print.
+
+## Heat
+
+Power loss in the enclosure: calculated 2.3 W with DMX sent into a terminated line at both ports and an average Wi-Fi load. A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives an air temperature inside of about 17 K above the room, 24 K in a pessimistic case. The recommended room temperature is at most 25 °C (pessimistic case), in the normal case of the model 32 °C; the limiting part is LED1, see the note on the thermal calculation in the [board description](../README.md). The slots must stay free: covered slots raise the air temperature considerably. No temperature was measured.
+
+## Printing
+
+- The enclosure is designed for ASA. ABS is also suitable. PLA is not suitable: single points of the board reach up to about 100 °C (calculated with 45 °C inside the enclosure), and PLA softens far below that temperature. PETG is only suitable for use at room temperature, away from sunlight and other heat sources (its softening temperature is lower).
+- The base is printed flat on the print bed.
+- The lid is printed with its outer top face on the print bed. The STL file of the lid is already in this orientation.
+- The button extension and the light guides are printed standing upright.
+- The shaft, the light wells, the XLR front panels, the screw posts and the connector supports stand on the inner side of the lid top. They are printed together with the lid.
+- The lower faces of the connector supports lie on layer boundaries (layer height 0.2 mm, first layer 0.25 mm), counted from the screw posts. The printed gaps above the connectors therefore match the model (0.25 to 0.30 mm).
+- The base and the lid are designed for printing without support structures.
+- The parts are designed for a layer height of 0.2 mm. Two auxiliary layers of 0.2 mm above each recess for a screw head in the base allow printing without support structures.
+
+## Assembly
+
+1. The board is placed on the spacers of the base.
+2. The button extension is inserted from the inside into its hole in the lid above SW1. Its collar prevents it from falling out. If used, the light guides are inserted from the inside into the light wells.
+3. The lid is placed over the board from above. The slots of the front panels slide over the fronts of the XLR sockets, and the release levers pass through the pockets.
+4. 4 socket head cap screws M3 × 16 are screwed from below through the base and the board into the screw posts of the lid. The screw heads lie 0.4 mm deep in the recesses of the base.
+5. Four screws A-SCREW-1-8 (or DIN 7981 ST2.9 × 9.5) are screwed from the front through the front panel into the upper left ear of each XLR socket. They are only tightened until the head rests on the panel.
+6. The enclosure is fastened to the wall with the tabs of the base (holes 4.5 mm with countersinks for countersunk screws with a diameter of 4 mm).
+
+To open the enclosure, the XLR screws are removed first, then the screws M3 × 16 from below.
+
+The plated mounting holes of the board are connected to GND, so the screws in them are connected with each other through the board. The enclosure must not be mounted on a metal plate that touches several screws (see the notes on the mounting holes in the [board description](../README.md)).
+
+## Operation with the lid mounted
+
+- XLR plugs are inserted through the front wall and released with the lever PUSH.
+- The USB-C port is accessible from the rear.
+- The push button SW1 (BOOT) is pressed with the button extension.
+- The LEDs are visible through the light wells.
+- The termination jumpers JP1 (port 1) and JP2 (port 2) are set through their common shaft with long-nose pliers. A fitted jumper lies about 20 mm below the outer face of the lid.
+
+## OpenSCAD source files
+
+`dmx_gehaeuse.scad` contains the enclosures of the DMX boards Nano, Mini and Duo as a parametric model. The record for this board is `duo_usb`. The file requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and the supports of the connectors by connector type (XLR, RJ45, USB-C). The comments in both files are in English; some identifiers of the library are German. Each board is one data record in the source file; a further board needs one more record. The boards of revision V1.1 have the same outline and the same part positions where they matter for the enclosure; the same records apply.
+
+The variable `board` selects the board, the variable `part` the part:
+
+| Value of `part` | Part | File |
+|---|---|---|
+| `"base"` | base | `dmx_duo_usb_base.stl` |
+| `"lid"` | lid (in print orientation) | `dmx_duo_usb_lid.stl` |
+| `"plunger"` | button extension | `dmx_duo_plunger.stl` |
+| `"light_pipe"` | light guide | `dmx_duo_light_pipe.stl` |
+
+The default `"all"` shows an overview and is not intended for printing.
+
+```
+openscad -o dmx_duo_usb_base.stl -D "part=\"base\"" -D "board=\"duo_usb\"" dmx_gehaeuse.scad
+openscad -o dmx_duo_usb_lid.stl -D "part=\"lid\"" -D "board=\"duo_usb\"" dmx_gehaeuse.scad
+openscad -o dmx_duo_plunger.stl -D "part=\"plunger\"" -D "board=\"duo_usb\"" dmx_gehaeuse.scad
+openscad -o dmx_duo_light_pipe.stl -D "part=\"light_pipe\"" -D "board=\"duo_usb\"" dmx_gehaeuse.scad
+```
+
+## Checks of the design
+
+- Base, lid, button extension and light guides were checked against the board with all part bodies (from the placement data of the design) and against the plugs: no part touches the enclosure. The smallest gap between a part and the enclosure is 0.2 mm (XLR flange). Each support above or behind a connector was checked as a block down from the lid against the nearest part bodies.
+- The dimensions of the XLR sockets come from the dimension drawings of the manufacturer (about ±0.2 mm). The front panel was also checked against the 3D models of the manufacturer (socket, inserted plug, pressed release lever, screw, screwdriver, finger on the lever): no body touches the enclosure. The stop plate and the rib were confirmed on the printed enclosure of the IR-RF-Controller V1.1 with the same socket NC3FAH1. The front panel with the screw is new and not verified by a print.
+
+## Known limitations
+
+- No file in this folder is verified by a print.
+- The dimensions of the parts are taken from the placement data and the datasheets. They were not measured on a board.
+- Only the upper left ear of each XLR socket is screwed; the lower right ear stays free.
+- The gaps behind the connectors are based on the maximum lengths in the datasheets; with shorter real parts the gap is larger.
+- The screws M3 × 16 cut their own thread in the screw posts of the lid, the XLR screws in the ears of the sockets.
+- Neutrik gives no panel thickness for these sockets. The 2.0 mm of the front panel are derived from the travel of the release lever and the length of the screw.
+- The heat in the enclosure is only estimated. No temperature was measured.
+
+## Licence
+
+The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# Gehäuse für den DMX Duo USB V1.1
+
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [DMX Duo USB V1.1](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. 4 Schrauben M3 × 16 halten die drei Teile zusammen. Je eine weitere Schraube Neutrik A-SCREW-1-8 hält jede XLR-Buchse an der Frontwand. Der Boden hat Laschen für die Befestigung an einer Wand.
+
+**Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind nicht durch einen Druck geprüft.
+
+<img src="DMX-Duo-USB_V1.1_enclosure_3d.png" alt="Explosionsansicht: Boden, Platine und Deckel des Gehäuses für den DMX Duo USB V1.1" width="640">
+
+*Explosionsansicht: Boden, Platine mit Bauteilen, Deckel. Gerendert aus den STL-Dateien dieses Ordners und aus den Platzierungs- und Leiterbahndaten der Platine; die Oberfläche der Platine ist vereinfacht dargestellt. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Design-Ausnahme) und einfache Körper nach den Datenblättern.*
+
+<p>
+  <img src="DMX-Duo-USB_V1.1_enclosure_open.png" alt="Zusammengebautes Gehäuse des DMX Duo USB V1.1 mit halb durchsichtigem Deckel" width="49%">
+  <img src="DMX-Duo-USB_V1.1_enclosure_front.png" alt="Geschlossenes Gehäuse des DMX Duo USB V1.1 von vorn" width="49%">
+</p>
+
+*Zusammengebaut mit halb durchsichtigem Deckel (links) und geschlossen von vorn (rechts).*
+
+## Teile
+
+| Datei | Anzahl | Verwendung |
+|---|---|---|
+| `dmx_duo_usb_base.stl` | 1 | Boden. Die Platine liegt auf seinen 4 Abstandshaltern und 8 Stützen. |
+| `dmx_duo_usb_lid.stl` | 1 | Deckel mit den Schraubdomen, den Frontplatten der XLR-Buchsen, den Stützen auf und hinter den Anschlüssen, den Lichtschächten, dem gemeinsamen Schacht über JP1 und JP2 und den Öffnungen. |
+| `dmx_duo_plunger.stl` | 1 | Tasterverlängerung für den Taster SW1 (BOOT). Ein Stift durch ein Loch im Deckel. |
+| `dmx_duo_light_pipe.stl` | 3 (optional) | Lichtleiter für die Lichtschächte über den drei LEDs, aus durchsichtigem Filament gedruckt. Ohne ihn sieht man die LEDs durch die offenen Schächte. |
+
+Weitere Teile: 4 Zylinderschrauben M3 × 16 (ISO 4762) für die Platine; 4 Schrauben Neutrik A-SCREW-1-8 (PLASTITE 2,9 × 8 mm, Linsenkopf) für die XLR-Buchsen, eine je Buchse, ersatzweise 4 Blechschrauben DIN 7981 ST2,9 × 9,5 mit Linsenkopf; Schrauben für die Wandlaschen.
+
+## Eigenschaften dieser Fassung der Platine
+
+- **Frontwand:** die vier XLR-Buchsen, von links nach rechts J3 (XLR5) und J2 (XLR3) des Anschlusses DMX 1, J5 (XLR5) und J4 (XLR3) des Anschlusses DMX 2. Die Rückwand trägt die USB-C-Buchse J1.
+- **XLR-Buchsen J2 bis J5:** der Flansch jeder Buchse liegt 4,885 mm hinter der Platinenkante und damit im Gehäuse. Die Frontwand ist die Frontplatte der Buchse, wie beim Einbau von hinten nach Hersteller (Neutrik): vor dem Flansch ist die Wand 2,0 mm dick, mit 0,2 mm Spalt zum Flansch. Der Schlitz in der Frontplatte um die Front der Buchse hat 22,6 mm Durchmesser (Neutrik-Frontplattenausschnitt: mindestens 22 mm); er ist nach unten offen, weil der Deckel von oben aufgesetzt wird. Die Front der Buchse steht 0,5 mm aus der Frontplatte. Vor der Frontplatte hat die Wand eine Tasche von 24 mm für den Stecker, 5,5 mm tief. Eine 4,2 mm dicke Anschlagplatte hinter der Buchse nimmt die Steckkraft auf (Spalt 0,3 mm), eine Rippe auf dem Dach der Buchse Hebelkräfte nach oben (Spalt 0,3 mm).
+- **Schraube je XLR-Buchse:** der Flansch hat zwei Ohren mit Löchern auf einer Diagonale (19,8 × 19,8 mm). Das von vorn gesehen linke obere Ohr ist an die Frontplatte geschraubt: eine Schraube Neutrik A-SCREW-1-8 (PLASTITE 2,9 × 8 mm, die Befestigungsschraube, die Neutrik für diese Buchsen nennt) geht von vorn durch ein Loch von 3,2 mm in der Frontplatte in das Ohr und schneidet dort ihr Gewinde. Eine übliche Alternative ist eine Blechschraube DIN 7981 ST2,9 × 9,5 mit Linsenkopf. Der Schraubenkopf liegt in der Tasche. Die Schraube wird nur angelegt, bis der Kopf auf der Frontplatte aufliegt, nicht festgezogen. Weiter angezogen, zöge sie den Flansch über den Spalt von 0,2 mm an die Frontplatte und belastete die Lötstellen der Buchse. Das rechte untere Ohr liegt 2,6 mm über der Platine unter der Front der Buchse. Eine Frontplatte dort müsste beim Aufsetzen des Deckels von oben durch die Front der Buchse, und der Boden reicht nicht über die Platine. Das rechte untere Ohr bleibt deshalb frei.
+- **Entriegelung (PUSH):** der Hebel liegt vorn frei in der Tasche vor der Frontplatte, 1,1 mm hinter der Außenfläche der Wand. Er steht nicht über das Gehäuse hinaus. Über dem Hebel sind Tasche und Deckel von 6,2 mm links bis 9 mm rechts der Buchsenachse offen, damit ein Finger den Hebel von vorn und von oben erreicht. Ein Spalt von 11 mm in der Frontplatte lässt dem Arm des Hebels Platz.
+- **USB-C-Buchse J1:** in der Rückwand. Die Öffnung ist nur so groß wie das Blechgehäuse der Buchse (9,7 mm breit, bis 3,7 mm über der Platine). Eine Rippe vom Deckel liegt auf dem Blech (Spalt 0,29 mm bei Datenblatthöhe), gestufte Blöcke vom Deckel hinter der Buchse nehmen die Steckkraft auf (Spalt 0,25 mm; 0,8 mm über den Anschlusspads, 1,8 mm über den kleinen Bauteilen dahinter). Rippe und Blöcke bilden mit der Wand einen Rahmen.
+- **Taster SW1 (BOOT):** wird mit der Tasterverlängerung durch ein Loch von 5,4 mm im Deckel gedrückt.
+- **LEDs LED1 (STAT), LED2 (CH1) und LED3 (CH2):** ein Lichtschacht (Rohr mit 4,4 mm Außendurchmesser, Bohrung 2,4 mm) reicht vom Deckel bis 1,5 mm über jede LED. Die Rohre trennen das Licht der drei LEDs.
+- **Steckbrücken JP1 und JP2 (Abschluss von Anschluss 1 und Anschluss 2):** der Deckel hat einen gemeinsamen Schacht über beiden Steckbrücken (Öffnung 12,2 × 7,0 mm). Die gedruckten Wände des Schachts reichen vom Deckel bis 1,5 mm über die Platine (links 2,1 mm, über den Kondensatoren neben dem Schacht), das ist weniger als die Höhe einer Steckbrücke (etwa 2,5 mm). Hinter JP1 bildet der DC/DC-Wandler U12 den unteren Teil der Wand; die gedruckte Wand endet 0,5 mm über ihm. Eine Steckbrücke kann deshalb nur in den Schacht zurückfallen. Seitlich neben jeder Steckbrücke sind etwa 2 mm Platz für eine Zange. Zur Platinenkante hin ist der Platz kleiner (0,4 mm), weil die Stiftleisten dicht hinter den XLR-Buchsen stehen.
+- **Beschriftung (vertieft, 0,6 mm):** die Vorderseite des Bodens trägt `DMX 1 ISO` unter J3 und J2 und `DMX 2 ISO` unter J5 und J4. ISO bedeutet, dass der DMX-Anschluss galvanisch vom Rest der Platine und vom anderen Anschluss getrennt ist. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung. Neben dem Schacht steht auf dem Deckel `DMX 1` auf der Seite von JP1 und `DMX 2` auf der Seite von JP2, darunter `JP1/JP2`, `TERM 120R`, `JMP:ON` und `OPEN:OFF`: mit Steckbrücke ist der Abschluss von 120 Ω dieses Anschlusses eingeschaltet, ohne Steckbrücke ist er aus.
+- **Lüftung:** 17 Schlitze von 2 mm im Deckel und 31 Schlitze von 2 × 12 mm in den Wänden, zusammen etwa 1180 mm². Kein Schlitz im Deckel liegt über den Trennstellen der DMX-Anschlüsse (U11, U12, U21, U22, C48, C68 und die Spalte im Kupfer), damit Staub oder Tropfen nicht direkt darauf fallen.
+- **Antenne:** die Antenne des ESP32-S3-Moduls liegt an der linken Seitenwand. In diesem Bereich hat das Gehäuse keinen Schlitz, keine Rippe, keine Stütze und keine Wandlasche. Die Wand ist dort geschlossen und 2,2 mm dick.
+
+Außenmaße des Gehäuses: 105,6 × 70,6 mm ohne die Wandlaschen und 129,6 × 82,6 mm mit den Wandlaschen (zwei rechts, eine links, eine hinten). Die Höhe ist 40,6 mm. Die Innenhöhe ist 29 mm über der Platinenoberseite.
+
+## Druckstand
+
+| Datei | Druckstand |
+|---|---|
+| `dmx_duo_usb_base.stl` | Entwurf |
+| `dmx_duo_usb_lid.stl` | Entwurf |
+| `dmx_duo_plunger.stl` | Entwurf |
+| `dmx_duo_light_pipe.stl` | Entwurf |
+
+Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+## Wärme
+
+Verlustleistung im Gehäuse: gerechnet 2,3 W, wenn DMX in eine abgeschlossene Leitung gesendet wird (beide Anschlüsse), bei mittlerer WLAN-Last. Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt innen etwa 17 K über der Raumtemperatur, im ungünstigen Fall 24 K. Die empfohlene Raumtemperatur beträgt höchstens 25 °C (ungünstiger Fall), im normalen Fall des Modells 32 °C; begrenzend ist die LED1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Die Schlitze müssen frei bleiben: Verdeckte Schlitze erhöhen die Lufttemperatur deutlich. Gemessen wurde keine Temperatur.
+
+## Drucken
+
+- Das Gehäuse ist für ASA ausgelegt. ABS ist ebenfalls geeignet. PLA ist nicht geeignet: einzelne Stellen der Platine werden bis etwa 100 °C warm (berechnet mit 45 °C im Gehäuse), und PLA wird schon weit darunter weich. PETG ist nur für den Betrieb bei Raumtemperatur geeignet, ohne Sonnenlicht und ohne andere Wärmequellen in der Nähe (es wird früher weich).
+- Der Boden wird flach auf dem Druckbett gedruckt.
+- Der Deckel wird mit seiner äußeren Deckfläche auf dem Druckbett gedruckt. Die STL-Datei des Deckels liegt bereits in dieser Lage.
+- Die Tasterverlängerung und die Lichtleiter werden stehend gedruckt.
+- Schacht, Lichtschächte, XLR-Frontplatten, Schraubdome und die Stützen der Anschlüsse stehen auf der Innenseite der Deckfläche und werden mit dem Deckel gedruckt.
+- Die Unterseiten der Stützen liegen auf Schichtgrenzen (Schichthöhe 0,2 mm, erste Schicht 0,25 mm), gezählt von den Schraubdomen. Die gedruckten Spalte über den Anschlüssen entsprechen deshalb dem Modell (0,25 bis 0,30 mm).
+- Boden und Deckel sind für den Druck ohne Stützstrukturen ausgelegt.
+- Die Teile sind für eine Schichthöhe von 0,2 mm ausgelegt. Zwei Hilfsschichten von 0,2 mm über jeder Senkung für einen Schraubenkopf im Boden erlauben den Druck ohne Stützstrukturen.
+
+## Zusammenbau
+
+1. Die Platine wird auf die Abstandshalter des Bodens gelegt.
+2. Die Tasterverlängerung wird von innen in ihr Loch im Deckel über SW1 gesteckt. Ihr Bund verhindert, dass sie herausfällt. Falls verwendet, werden die Lichtleiter von innen in die Lichtschächte gesteckt.
+3. Der Deckel wird von oben über die Platine gesetzt. Die Schlitze der Frontplatten gleiten über die Fronten der XLR-Buchsen, die Entriegelungshebel laufen durch die Taschen.
+4. 4 Zylinderschrauben M3 × 16 werden von unten durch den Boden und die Platine in die Schraubdome des Deckels geschraubt. Die Schraubenköpfe liegen 0,4 mm tief in den Senkungen des Bodens.
+5. Vier Schrauben A-SCREW-1-8 (oder DIN 7981 ST2,9 × 9,5) werden von vorn durch die Frontplatte in das linke obere Ohr jeder XLR-Buchse geschraubt. Sie werden nur angelegt, bis der Kopf auf der Frontplatte aufliegt, nicht festgezogen.
+6. Das Gehäuse wird mit den Laschen des Bodens an der Wand befestigt (Löcher 4,5 mm mit Senkung für Senkkopfschrauben mit 4 mm Durchmesser).
+
+Zum Öffnen werden zuerst die XLR-Schrauben gelöst, dann die Schrauben M3 × 16 von unten.
+
+Die beschichteten Befestigungslöcher der Platine liegen an GND, die Schrauben darin sind also über die Platine miteinander verbunden. Das Gehäuse darf nicht auf eine Metallplatte montiert werden, die mehrere Schrauben berührt (siehe die Hinweise zu den Befestigungslöchern in der [Beschreibung der Platine](../README.md#deutsch)).
+
+## Bedienung bei montiertem Deckel
+
+- XLR-Stecker werden durch die Frontwand gesteckt und mit dem Hebel PUSH entriegelt.
+- Die USB-C-Buchse ist von hinten zugänglich.
+- Der Taster SW1 (BOOT) wird mit der Tasterverlängerung gedrückt.
+- Die LEDs sind durch die Lichtschächte sichtbar.
+- Die Steckbrücken JP1 (Anschluss 1) und JP2 (Anschluss 2) werden mit einer Spitzzange durch ihren gemeinsamen Schacht gesetzt. Eine gesteckte Steckbrücke liegt etwa 20 mm unter der Außenseite des Deckels.
+
+## OpenSCAD-Quelldateien
+
+`dmx_gehaeuse.scad` enthält die Gehäuse der DMX-Platinen Nano, Mini und Duo als parametrisches Modell. Der Datensatz für diese Platine heißt `duo_usb`. Die Datei braucht `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Wände und die Stützen der Anschlüsse je Anschlusstyp (XLR, RJ45, USB-C). Die Kommentare in beiden Dateien sind englisch; einige Bezeichner der Bibliothek sind deutsch. Jede Platine ist ein Datensatz in der Quelldatei; eine weitere Platine braucht einen weiteren Datensatz. Die Platinen der V1.1 haben dieselben Umrisse und Bauteillagen, soweit sie das Gehäuse betreffen; es gelten dieselben Datensätze.
+
+Die Variable `board` wählt die Platine, die Variable `part` das Teil:
+
+| Wert von `part` | Teil | Datei |
+|---|---|---|
+| `"base"` | Boden | `dmx_duo_usb_base.stl` |
+| `"lid"` | Deckel (in Drucklage) | `dmx_duo_usb_lid.stl` |
+| `"plunger"` | Tasterverlängerung | `dmx_duo_plunger.stl` |
+| `"light_pipe"` | Lichtleiter | `dmx_duo_light_pipe.stl` |
+
+Der Standardwert `"all"` zeigt eine Übersicht und ist nicht zum Drucken gedacht. Die Befehle für die Kommandozeile stehen in der englischen Fassung oben.
+
+## Prüfungen des Entwurfs
+
+- Boden, Deckel, Tasterverlängerung und Lichtleiter wurden gegen die Platine mit allen Bauteilkörpern (aus den Platzierungsdaten des Entwurfs) und gegen die Stecker geprüft: kein Bauteil berührt das Gehäuse. Der kleinste Abstand zwischen einem Bauteil und dem Gehäuse ist 0,2 mm (XLR-Flansch). Jede Stütze auf oder hinter einem Anschluss wurde als Block vom Deckel abwärts gegen die nächsten Bauteilkörper geprüft.
+- Die Maße der XLR-Buchsen stammen aus den Maßzeichnungen des Herstellers (etwa ±0,2 mm). Die Frontplatte wurde zusätzlich gegen die 3D-Modelle des Herstellers geprüft (Buchse, gesteckter Stecker, gedrückter Entriegelungshebel, Schraube, Schraubendreher, Finger auf dem Hebel): kein Körper berührt das Gehäuse. Anschlagplatte und Rippe wurden am gedruckten Gehäuse des IR-RF-Controllers V1.1 mit derselben Buchse NC3FAH1 bestätigt. Die Frontplatte mit der Schraube ist neu und nicht durch einen Druck geprüft.
+
+## Bekannte Grenzen
+
+- Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+- Die Maße der Teile stammen aus den Platzierungsdaten und den Datenblättern. Sie wurden nicht an einer Platine gemessen.
+- Je XLR-Buchse ist nur das linke obere Ohr verschraubt; das rechte untere bleibt frei.
+- Die Spalte hinter den Anschlüssen beruhen auf den Größtmaßen der Datenblätter; bei kürzeren echten Teilen ist der Spalt größer.
+- Die Schrauben M3 × 16 schneiden ihr Gewinde selbst in die Schraubdome des Deckels, die XLR-Schrauben in die Ohren der Buchsen.
+- Neutrik nennt für diese Buchsen keine Frontplattenstärke. Die 2,0 mm der Frontplatte sind aus dem Weg des Entriegelungshebels und der Länge der Schraube abgeleitet.
+- Die Wärme im Gehäuse ist nur abgeschätzt. Gemessen wurde keine Temperatur.
+
+## Lizenz
+
+Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
+
+</details>
