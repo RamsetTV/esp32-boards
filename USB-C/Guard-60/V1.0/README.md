@@ -79,7 +79,9 @@ A temperature sensor at the plug J2 and the measured current are used to estimat
 | Overvoltage, first stage | 22.5 V: INA237, through the same hardware line |
 | Overvoltage, second stage | 22.38 to 24.26 V (calculated, including tolerances): TPS3700, independent of the firmware |
 | Overheating | shutdown by the firmware before 70 °C at a connector |
-| Restart or failure of the firmware | the output is off |
+| Restart of the firmware | the output is off |
+| Crash of the firmware | the restarted program switches the output off at its very beginning, after about half a second (estimate); until then the hardware limits apply |
+| Firmware stands still while the output is on | a watchdog in the ESP32 with its own clock resets it after about 3 s, the output goes off; until then the hardware limits for current and voltage apply |
 
 The Guard does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
 
@@ -224,7 +226,9 @@ Aus einem Temperatursensor am Stecker J2 und dem gemessenen Strom wird die Tempe
 | Überspannung, erste Stufe | 22,5 V: INA237, über dieselbe Hardware-Leitung |
 | Überspannung, zweite Stufe | 22,38 bis 24,26 V (gerechnet, mit Toleranzen): TPS3700, unabhängig von der Firmware |
 | Übertemperatur | Abschaltung durch die Firmware vor 70 °C an einem Steckverbinder |
-| Neustart oder Ausfall der Firmware | der Ausgang ist aus |
+| Neustart der Firmware | der Ausgang ist aus |
+| Absturz der Firmware | das neu gestartete Programm schaltet den Ausgang ganz am Anfang aus, nach etwa einer halben Sekunde (geschätzt); bis dahin gelten die Grenzen der Hardware |
+| Stillstand der Firmware bei eingeschaltetem Ausgang | ein Watchdog im ESP32 mit eigenem Takt setzt ihn nach etwa 3 s zurück, der Ausgang geht aus; bis dahin gelten die Hardwaregrenzen für Strom und Spannung |
 
 Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
 

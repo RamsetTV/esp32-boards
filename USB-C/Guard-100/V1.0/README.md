@@ -2,6 +2,8 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
+> **Newer revision:** [V1.1](../V1.1/README.md) is cooled with stock parts, seven small heatsinks and a fan. V1.0 needs a milled heatsink with a cutout and pockets.
+
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
 <!-- checks -->
@@ -146,6 +148,8 @@ All other GPIOs are not connected.
 <summary><b>Deutsch</b></summary>
 
 # USB-C Guard 100 V1.0
+
+> **Neuere Fassung:** Die [V1.1](../V1.1/README.md#deutsch) wird mit handelsüblichen Teilen gekühlt, sieben kleinen Kühlkörpern und einem Lüfter. Die V1.0 braucht einen gefrästen Kühlkörper mit Aussparung und Taschen.
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 

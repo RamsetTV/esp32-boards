@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+> **Newer revision:** [V1.1](../V1.1/README.md). In V1.0 the four shell tabs of the USB-C receptacle J1 receive no solder paste. They carry the forces of the cable and **must be soldered by hand** after the machine assembly. The firmware of V1.1 also fits V1.0; it additionally contains a watchdog that switches the output off if the program stands still.
+
 <!-- checks -->
 ## Checks
 
@@ -147,6 +149,8 @@ All other GPIOs are not connected.
 # USB-C Guard 60 ECO V1.0
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+> **Neuere Fassung:** [V1.1](../V1.1/README.md#deutsch). Bei der V1.0 bekommen die vier Laschen der USB-C-Buchse J1 keine Lotpaste. Sie nehmen die Kräfte des Kabels auf und **müssen nach der Bestückung von Hand gelötet werden**. Die Firmware der V1.1 passt auch zur V1.0; sie enthält zusätzlich einen Watchdog, der den Ausgang ausschaltet, wenn das Programm stillsteht.
 
 <!-- checks -->
 ## Prüfungen
