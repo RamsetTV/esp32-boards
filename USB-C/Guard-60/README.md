@@ -8,7 +8,7 @@
 
 *3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
-The USB-C Guard 60 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). The USB data lines including the USB 3 pairs are passed through. It belongs to the [USB-C boards](../README.md).
+The USB-C Guard 60 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). The USB data lines including the USB 3 pairs are passed through. It belongs to the [USB-C boards](../README.md).
 
 Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free with common cables and with Wi-Fi connected or switched off. 3 A are possible for a limited time. In the closed enclosure 2.5 A are not assured. There, at a higher ambient temperature or while the board searches for a lost Wi-Fi network, the continuous current is lower (about 2.0 to 2.4 A). If the load is higher for a longer time, the temperature shutdown acts, and the output switches on again after cooling down; the supply of the device can then be interrupted repeatedly. **These values are calculated, not measured.**
 
@@ -68,7 +68,7 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 *3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
-Der USB-C Guard 60 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Er gehört zu den [USB-C-Platinen](../README.md#deutsch).
+Der USB-C Guard 60 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Er gehört zu den [USB-C-Platinen](../README.md#deutsch).
 
 Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üblichen Kabeln und mit verbundenem oder abgeschaltetem WLAN. 3 A sind zeitweise möglich. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert. Dort, bei höherer Umgebungstemperatur oder während die Platine ein verlorenes WLAN sucht, ist der Dauerstrom niedriger (etwa 2,0 bis 2,4 A). Ist die Last längere Zeit höher, greift die Temperaturabschaltung, und der Ausgang schaltet nach dem Abkühlen wieder ein; die Versorgung des Geräts kann dann wiederholt unterbrochen werden. **Diese Werte sind gerechnet, nicht gemessen.**
 

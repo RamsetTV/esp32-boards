@@ -4,7 +4,7 @@
 
 This folder contains boards for USB-C power supplies that are controlled from Home Assistant: the USB-C Guard, which switches and monitors one connection.
 
-A USB-C Guard is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of overcurrent, short circuit, overvoltage or overheating. USB Power Delivery and the USB data lines are passed through. The firmware is ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
+A USB-C Guard is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of overcurrent, short circuit, overvoltage or overheating it switches off. USB Power Delivery and the USB data lines are passed through. The firmware is ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
 
 **Prototypes, work in progress.** All four boards have the status design. All currents, temperatures and shutdown thresholds on these pages are calculated and have not been measured. This also applies to the 5 A of the Guard 100 and the Guard 240.
 
@@ -100,7 +100,7 @@ The files of the boards are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 Dieser Ordner enthält Platinen für USB-C-Netzteile, die aus Home Assistant gesteuert werden: den USB-C Guard, der eine Verbindung schaltet und überwacht.
 
-Ein USB-C Guard wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet bei Überstrom, Kurzschluss, Überspannung oder Übertemperatur ab. USB Power Delivery und die USB-Datenleitungen werden durchgeleitet. Die Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
+Ein USB-C Guard ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Bei Überstrom, Kurzschluss, Überspannung oder Übertemperatur schaltet er ab. USB Power Delivery und die USB-Datenleitungen werden durchgeleitet. Die Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
 
 **Prototypen, Work in Progress.** Alle vier Platinen haben den Status Entwurf. Alle Ströme, Temperaturen und Abschaltschwellen auf diesen Seiten sind gerechnet und nicht gemessen. Das gilt auch für die 5 A des Guard 100 und des Guard 240.
 
