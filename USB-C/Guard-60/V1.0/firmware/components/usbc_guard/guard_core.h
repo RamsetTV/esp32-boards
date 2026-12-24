@@ -4,8 +4,10 @@
 //  The same file is compiled into the firmware and into the simulation on the computer.
 //  All hardware access goes through the interface "Hal".
 //
-//  Principle: the output is off as long as this logic does not switch it on. A reset, a crash or a missing 3.3 V supply
-//  leave the driver pin without drive, and the pull-down R8 on the board keeps the switch open.
+//  Principle: the output is off as long as this logic does not switch it on. After plugging in, after a reset by the watchdog
+//  and without the 3.3 V supply the driver pin has no drive, and the pull-down R8 on the board keeps the switch open. A crash
+//  only restarts the processor, and the pin keeps its level until the restarted program sets it low at the very beginning,
+//  after about half a second (estimate). Until then the limits in hardware apply.
 //
 //  Status: compiled and simulated, not tested on real hardware.
 // =====================================================================
@@ -70,6 +72,10 @@ struct Config {
   uint16_t adc_config;          // INA237 ADC_CONFIG in operation
   uint16_t on_check;            // ms, switch-on check with fast shunt conversion
   float drop_ohm;               // ohm between the two voltage dividers; 0 = no supervision of the voltage drop
+  // Boards with two digital sensors (TMP112) at the connectors and a fan. false: NTC and measuring chip as above
+  bool two_sensors = false;
+  float tmp_error = 0;          // K
+  Line tmp_line{0, 0};
 };
 
 // ---- Fixed times and limits, the same on all boards ----
@@ -87,6 +93,20 @@ static const float NTC_OPEN = 2.45f, NTC_SHORT = 0.05f;  // V at the pin
 static const float T_COLD = 15.0f, T_COLD_HYST = 2.0f;   // degree C chip: below, a high NTC voltage means "cold"
 static const float T_CHIP_LOW = 40.0f;                   // degree C, lowest value of the limit of the measuring chip
 static const float TAU_I2 = 2.0f;                        // s, averaging of I^2 for the temperature estimate
+// Limits in hardware on boards with two TMP112 (ALERT of both sensors on TRIP#, and the INA237). They always count with the
+// worst case for the heating of the contacts, also if contact_heating is lowered after a measurement.
+static const float HW_SELF = 1.25f;                      // K/A^2
+static const float TMP_ERROR_HOT = 1.0f;                 // K, TMP112 above 65 degree C
+static const float TMP_HIGH_MAX = 72.0f, TMP_HIGH_MIN = 40.0f, TMP_HYST = 5.0f;  // degree C
+static const float HW_AHEAD = 1.5f;                      // K, the firmware switches off before the hardware does
+static const float FAN_I_LOW = 2.0f, FAN_I_FULL = 4.0f;  // A, fan starts / runs at full speed
+static const float FAN_T_LOW = 45.0f, FAN_T_FULL = 58.0f; // degree C, the same for the estimated connector temperature
+static const float FAN_MIN = 0.85f;                      // lowest voltage that is used, as a part of 5 V
+// Duty for this voltage: 4.23 V, at least 4.0 V with all tolerances. The fan NF-A4x10 5V is specified to start from 4 V.
+static const float FAN_DUTY = 0.38f;
+static const uint32_t FAN_TEST = 10000, FAN_RAMP = 6000; // ms, run after the start / time until the speed is judged
+static const uint32_t FAN_LAST_TRY = 10000, FAN_PAUSE = 600000;  // ms, last try at full voltage / pause before the next one
+inline bool fan_bad(float rpm) { return rpm < 500.0f || rpm > 15000.0f; }
 static const float I_LEAK = 0.05f;                       // A, current while the output is off
 static const uint32_t T_LEAK = 1000;                     // ms
 static const int32_t MAX_EVENTS = 3;                     // loop protection: more events lock the output
@@ -108,6 +128,7 @@ enum Cause : uint8_t {  // stored in flash, do not renumber
   CAUSE_UNKNOWN = 8,
   CAUSE_NO_OUTPUT = 9,
   CAUSE_VOLTAGE_DROP = 10,
+  CAUSE_SENSOR_HOT = 11,
 };
 
 struct Persist {       // stored in flash
@@ -127,6 +148,9 @@ class Hal {
   virtual bool ina_read(uint8_t reg, uint16_t &value) = 0;
   virtual bool ina_write(uint8_t reg, uint16_t value) = 0;
   virtual void driver(bool on) = 0;   // DRV pin; switching on must have no effect if a trip was seen in between
+  // TMP112 k: write the limits (degree C, ALERT is active from hi to lo) and read them back / only compare them.
+  // 1 = correct, 0 = different, -1 = no answer
+  virtual int tmp_limits(int k, float hi, float lo, bool write) = 0;
   virtual bool trip_ready() = 0;      // interrupt on TRIP# is installed
   virtual bool trip_free() = 0;       // TRIP# is high
   virtual bool trip_flag() = 0;       // the interrupt has seen a falling edge
@@ -141,6 +165,48 @@ class Hal {
 
 struct Inputs {  // voltages at the ADC pins, NAN = no valid value within the last second
   float pin_a, pin_b, pin_ntc;
+  float t1 = NAN, t2 = NAN;  // degree C, sensors at the receptacle J1 and at the plug J2
+};
+
+// Supply of the fan (enable pin of U9 and U6). The pull-up on the board switches it on as soon as the board gets its supply,
+// before Wi-Fi starts. In normal operation it is never switched off: switching it on charges the output of U6 with up to
+// 0.5 A from the 3.3 V converter, and together with a transmission of Wi-Fi this exceeds the limit of that converter.
+// Only a fan that stands still at full voltage as well is switched off, so that a short circuit at J3 does not keep U6 in its
+// thermal limit. The next try is made after a pause, only while the output is off, and it starts with the lowest voltage.
+struct FanSupply {
+  bool on{true}, full{false}, fault{false};
+  uint32_t since{0}, limit{FAN_RAMP};
+  void tick(uint32_t now, bool output_on, bool judged, bool bad) {
+    if (this->on) {
+      if (!judged)
+        return;
+      if (!bad) {
+        this->fault = false;
+        return;
+      }
+      if (now - this->since <= this->limit)
+        return;
+      this->since = now;
+      if (!this->full) {  // some fans do not start at a reduced voltage: full voltage until the next start
+        this->full = this->fault = true;
+        this->limit = FAN_LAST_TRY;
+      } else {
+        this->fault = true;
+        this->on = false;
+      }
+    } else if (!output_on && now - this->since >= FAN_PAUSE) {
+      this->on = true;
+      this->since = now;
+      this->limit = FAN_RAMP;
+    }
+  }
+  float level(uint32_t now, float wanted) const {  // 0 = off
+    if (!this->on)
+      return 0;
+    if (this->since > 0 && this->limit == FAN_RAMP && now - this->since < 500)
+      return FAN_MIN;
+    return this->full || now < FAN_TEST ? 1.0f : wanted;
+  }
 };
 
 class Guard {
@@ -181,12 +247,16 @@ class Guard {
   float t_ntc() const { return this->ntc_bad_ || this->cold_ ? NAN : this->t_ntc_; }
   float t_chip() const { return this->t_chip_; }
   float t_connector() const { return this->t_est_; }
+  float t_sensor(int k) const { return this->t_s_[k]; }
+  float fan() const { return this->fan_; }  // FAN_MIN ... 1; without a temperature value 1
   float led(uint32_t now) const;  // 0 ... 1, pattern of the status LED
 
   static uint16_t sovl(const Config &c);
   static uint16_t bovl(const Config &c);
   // Limit of the measuring chip for the squared current ir2 (including i_factor)
   static uint16_t temp_limit(const Config &c, float ir2);
+  static float tmp_high(const Config &c, float ir2);  // limit of the sensors at the connectors
+  float tmp_limit() const { return this->tmp_high_; }
   static float ntc_celsius(float pin, float vref);
 
  protected:
@@ -198,8 +268,13 @@ class Guard {
   bool verify_(uint8_t reg, uint16_t expected, uint16_t mask, bool &read_error);
   void ina_lost_(uint32_t now, const char *why);
   void read_ina_(uint32_t now);
-  void temperature_(uint32_t now, float pin);
+  void temperature_(uint32_t now, const Inputs &in);
+  void ntc_(float pin);
+  void two_sensors_(const Inputs &in);
+  void fan_control_();
   float estimate_(float ir2) const;
+  float rule_(float ir2) const;
+  int set_tmp_(float hi, bool write);
   void chip_limit_(uint32_t now);
   void attempt_over_();
   void drop_(uint32_t now);
@@ -227,6 +302,8 @@ class Guard {
   float ua_{NAN}, ub_{NAN}, u_ina_{NAN}, i_{NAN}, t_chip_{NAN}, t_ntc_{NAN}, t_est_{NAN};
   float v_ntc_{NAN}, i2_{0}, i2_memo_{0}, chip_last_{NAN};
   uint16_t tlim_{0};
+  float t_s_[2]{NAN, NAN}, fan_{1}, t_raw_{NAN}, tmp_high_{0};
+  uint8_t n_miss_[2]{0, 0};
   float q_{1}, q_limit_{0.6f}, v_cal_{0}, v_stable_{0};
   uint32_t t_off_{0}, t_on_{0}, t_over_{0}, t_event_{0}, t_verify_{0}, t_arm_{0}, t_leak_{0}, t_wait_{0}, t_stable_{0},
       t_drop_{0};

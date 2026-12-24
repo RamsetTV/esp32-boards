@@ -1,5 +1,5 @@
 # =====================================================================
-#  USB-C Guard - common part of the ESPHome configuration for Guard 60, Guard 60 ECO, Guard 100 and Guard 240
+#  USB-C Guard - common part of the ESPHome configuration for Guard 60 and Guard 60 ECO
 #  (without network data and keys)
 #
 #  This file is not compiled on its own. It is included by the file usb-c-guard-<board>_board.yaml, which contains the
@@ -11,15 +11,18 @@
 #  computer. It has NOT been tested on real hardware.
 #
 #  Safety principle
-#   - The output is off as long as the firmware does not switch it on. Reset, crash, safe mode and a missing 3.3 V supply
-#     lead to "off", because the pull-down R8 holds the driver input low.
+#   - The output is off as long as the firmware does not switch it on. After plugging in, after a reset by the watchdog and
+#     without the 3.3 V supply the pull-down R8 holds the driver input low. A crash only restarts the processor: the driver pin
+#     keeps its level until the restarted program sets it low at the very beginning, after about half a second (estimate).
+#     Until then the limits in hardware apply. In safe mode the output is off as well.
 #   - All protection runs on the board. It does not need Wi-Fi or Home Assistant.
 #   - Short circuit, overvoltage and an overheated measuring chip are switched off by the hardware (INA237 ALERT and a
-#     comparator on the line TRIP#). The output can only be switched on after the limits were written to the INA237 and
+#     comparator on the line TRIP#). If the main loop stands still for 3 s while the output is on, a watchdog in hardware
+#     resets the ESP32 and the output goes off. The output can only be switched on after the limits were written to the INA237 and
 #     read back.
 #   - Protection logic: components/usbc_guard/guard_core.cpp.
 #
-#  Pin assignment (the same on all four boards, taken from the netlists)
+#  Pin assignment (the same on both boards, taken from the netlists)
 #   GPIO | Module pad | Net       | Function
 #   -----+------------+-----------+--------------------------------------------------------------
 #     0  | 12         | ADC_A     | voltage of side A (receptacle), divider
@@ -66,7 +69,8 @@ api:
   reboot_timeout: 0s        # no restart without Home Assistant: a restart would interrupt the load
 
 ota:
-  # The main loop stands still during an update. The output is therefore switched off before the transfer starts.
+  # The main loop stands still during an update by ESPHome. It is only accepted while the output is off (entry "ota" of
+  # usbc_guard); switch the output off first.
   - platform: esphome
     id: ota_esphome
     on_begin:
@@ -75,7 +79,7 @@ ota:
       - lambda: 'id(guard_board).set_update(false);'
     on_abort:
       - lambda: 'id(guard_board).set_update(false);'
-  # Upload on the setup page of the access point
+  # Upload on the setup page of the access point. The main loop keeps running; the output is switched off at the start.
   - platform: web_server
     on_begin:
       - lambda: 'id(guard_board).set_update(true);'
@@ -85,7 +89,7 @@ ota:
       - lambda: 'id(guard_board).set_update(false);'
 
 # After ten starts in a row that were shorter than 10 s, the ESP32 starts in safe mode for 5 min: only Wi-Fi and OTA run,
-# the output is off (the driver pin is not set up, R8 holds it low).
+# the output is off (the driver pin was set low at the start or is held low by R8).
 safe_mode:
   boot_is_good_after: 10s
   num_attempts: 10
@@ -95,7 +99,7 @@ wifi:
   output_power: 15dB        # limits the current peaks of the transmitter at a low supply voltage
   power_save_mode: light
   reboot_timeout: 0s        # no restart without Wi-Fi
-  # Fallback: access point with setup page, if no known network was found within 90 s.
+  # Fallback: access point with setup page, if no known network was found within 90 s. Only in the first 5 min, see below.
   ap:
     ssid: "${friendly_name} Setup"
     ap_timeout: 90s
@@ -109,6 +113,10 @@ globals:
     type: bool
     restore_value: false
     initial_value: "false"
+  - id: ap_closed
+    type: bool
+    restore_value: false
+    initial_value: "false"
   - id: wifi_switched_off
     type: bool
     restore_value: false
@@ -116,17 +124,28 @@ globals:
 
 # Wi-Fi is switched off completely (also the access point) if there was no connection within the first 5 min after the
 # start. It comes back with the next start (plug in again). Once connected, it stays on and searches after a loss.
+# The access point is only offered in these 5 min. If a known network is lost later, it does not open again: with the
+# ready-made image it has no password and accepts updates.
 interval:
   - interval: 1s
     then:
       - lambda: |-
+          auto *w = wifi::global_wifi_component;
+          if (!id(ap_closed) && millis() >= 300000) {
+            id(ap_closed) = true;
+            w->set_ap_timeout(0);                       // 0 = never open the access point
+            if (id(wifi_was_connected) && w->is_ap_active()) {
+              w->disable();                             // closes it
+              w->enable();                              // searches for the known network again
+            }
+          }
           if (id(wifi_was_connected) || id(wifi_switched_off)) return;
-          if (wifi::global_wifi_component->is_connected()) {
+          if (w->is_connected()) {
             id(wifi_was_connected) = true;
           } else if (millis() >= 300000) {
             id(wifi_switched_off) = true;
             ESP_LOGW("guard", "No Wi-Fi connection within 5 min: Wi-Fi is off until the next start");
-            wifi::global_wifi_component->disable();
+            w->disable();
           }
 
 # ---------------------------------------------------------------------
@@ -149,6 +168,7 @@ usbc_guard:
   adc_a: adc_a
   adc_b: adc_b
   adc_ntc: adc_ntc
+  ota: ota_esphome          # updates only while the output is off
   led: led_output
   text_state: text_state
   text_message: text_message

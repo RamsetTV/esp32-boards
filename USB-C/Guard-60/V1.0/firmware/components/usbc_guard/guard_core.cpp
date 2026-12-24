@@ -10,9 +10,22 @@ uint16_t Guard::bovl(const Config &c) { return (uint16_t) std::lround(c.v_trip /
 // The connector must not get hotter than t_hw. The chip measures a colder place, and the difference grows with the square
 // of the current, so the limit falls with the current. Rounded down to whole degrees.
 uint16_t Guard::temp_limit(const Config &c, float ir2) {
-  float t = c.t_hw - c.chip_error - c.chip_line.k0 - (c.t_self + c.chip_line.k1) * ir2;
+  const float self = c.two_sensors ? HW_SELF : c.t_self;
+  float t = c.t_hw - c.chip_error - c.chip_line.k0 - (self + c.chip_line.k1) * ir2;
   t = std::floor(std::fmax(T_CHIP_LOW, std::fmin(c.t_chip_trip, t)));
   return (uint16_t) (std::lround(t / 0.125f) << 4);
+}
+
+// Limit of the two sensors at the connectors. ALERT pulls TRIP# low without the firmware.
+float Guard::tmp_high(const Config &c, float ir2) {
+  const float t = c.t_hw - TMP_ERROR_HOT - c.tmp_line.k0 - (HW_SELF + c.tmp_line.k1) * ir2;
+  return std::floor(std::fmax(TMP_HIGH_MIN, std::fmin(TMP_HIGH_MAX, t)));
+}
+
+int Guard::set_tmp_(float hi, bool write) {
+  const int a = this->hal_->tmp_limits(0, hi, hi - TMP_HYST, write);
+  const int b = a == 1 ? this->hal_->tmp_limits(1, hi, hi - TMP_HYST, write) : a;
+  return b;
 }
 
 // NTC NCP15XH103F03RC (10 kohm at 25 degree C, B 3380) to GND, 10 kohm to the 3.3 V supply
@@ -157,7 +170,9 @@ void Guard::trip_(uint32_t now) {
   if (this->hal_->ina_read(REG_DIAG_ALRT, d)) {
     cause = cause_of(d);
     if (cause == CAUSE_NONE)
-      cause = CAUSE_OVERVOLTAGE_HW;  // no flag: the comparator U5 has pulled the line, it does not store the alarm
+      cause = this->c_.two_sensors && this->t_raw_ >= this->tmp_high_ - HW_AHEAD
+                  ? CAUSE_SENSOR_HOT        // no flag in the INA237: a sensor at a connector has pulled the line
+                  : CAUSE_OVERVOLTAGE_HW;  // or the comparator U5; both do not store the alarm
   }
   this->store_fault_(now, cause);
 }
@@ -203,6 +218,11 @@ bool Guard::arm_() {
              {REG_DIAG_ALRT, DIAG_VALUE}};
   for (const auto &s : set) {
     if (!h.ina_write(s.reg, s.value))
+      return false;
+  }
+  if (this->c_.two_sensors) {
+    this->tmp_high_ = tmp_high(this->c_, 0);
+    if (this->set_tmp_(this->tmp_high_, true) != 1)
       return false;
   }
   bool err = false;
@@ -265,7 +285,12 @@ void Guard::read_ina_(uint32_t now) {
         this->verify_(REG_ADC_CONFIG, this->checking_ ? ADC_CONFIG_CHECK : this->c_.adc_config, 0xFFFF, err) &&
         this->verify_(REG_SOVL, so, 0xFFFF, err) && this->verify_(REG_SUVL, (uint16_t) (0 - so), 0xFFFF, err) &&
         this->verify_(REG_BOVL, bovl(this->c_), 0xFFFF, err) &&
-        this->verify_(REG_TEMP_LIMIT, this->tlim_, 0xFFFF, err);
+        this->verify_(REG_TEMP_LIMIT, this->tlim_, 0xFFFF, err) &&
+        (!this->c_.two_sensors || this->ntc_bad_ || [&] {
+          const int r = this->set_tmp_(this->tmp_high_, false);
+          err |= r < 0;
+          return r == 1;
+        }());
     if (err) {
       ok = false;
       this->t_verify_ = now - T_VERIFY;  // repeat with the next tick
@@ -279,7 +304,7 @@ void Guard::read_ina_(uint32_t now) {
     this->n_ina_++;
   }
   if (wrong || (this->armed_ && this->n_ina_ >= N_INA_FAIL))
-    this->ina_lost_(now, "INA237 does not answer or has lost its settings, setting it up again");
+    this->ina_lost_(now, "measuring chip or sensor does not answer or has lost its settings, setting it up again");
 }
 
 // ---------------------------------------------------------------------
@@ -293,6 +318,12 @@ float Guard::estimate_(float ir2) const {
     if (std::isnan(t) || v > t)
       t = v;
   };
+  if (c.two_sensors) {
+    // Both sensors are needed. A missing one gives no estimate; temp_ok_ switches off.
+    if (!std::isnan(this->t_s_[0]) && !std::isnan(this->t_s_[1]))
+      line(std::fmax(this->t_s_[0], this->t_s_[1]), c.tmp_line, c.tmp_error);
+    return t;
+  }
   if (this->cold_) {
     if (!std::isnan(this->t_chip_))
       line(this->t_chip_, c.cold_line, c.chip_error);
@@ -306,7 +337,63 @@ float Guard::estimate_(float ir2) const {
   return t;
 }
 
-void Guard::temperature_(uint32_t now, float pin) {
+// Value for switching off: the estimate, and on boards with two sensors also the distance to the limit in hardware. The
+// firmware switches off a little earlier than the hardware, because the output then returns by itself.
+float Guard::rule_(float ir2) const {
+  const Config &c = this->c_;
+  const float t = this->estimate_(ir2);
+  if (!c.two_sensors || std::isnan(t))
+    return t;
+  const float s = std::fmax(this->t_s_[0], this->t_s_[1]) + c.tmp_line.k0 + (HW_SELF + c.tmp_line.k1) * ir2;
+  return std::fmax(t, s - (c.t_hw - TMP_ERROR_HOT - HW_AHEAD) + c.t_off);
+}
+
+// Two digital sensors: three missing or impossible values in a row are a fault, it ends after 10 s with valid values.
+void Guard::two_sensors_(const Inputs &in) {
+  const float v[2] = {in.t1, in.t2};
+  bool good = true;
+  this->t_raw_ = std::fmax(in.t1, in.t2);
+  for (int k = 0; k < 2; k++) {
+    if (std::isnan(v[k]) || v[k] < -40.0f || v[k] > 125.0f) {
+      good = false;
+      if (this->n_miss_[k] < N_NTC_BAD)
+        this->n_miss_[k]++;
+      if (this->n_miss_[k] >= N_NTC_BAD) {
+        this->t_s_[k] = NAN;
+        this->ntc_bad_ = true;
+        this->ntc_known_ = true;
+      }
+    } else {
+      this->n_miss_[k] = 0;
+      this->t_s_[k] = std::isnan(this->t_s_[k]) ? v[k] : this->t_s_[k] + 0.1f * (v[k] - this->t_s_[k]);  // about 1 s
+    }
+  }
+  if (!good) {
+    this->n_good_ = 0;
+    return;
+  }
+  this->t_ntc_ = this->t_s_[1];
+  this->ntc_known_ = true;
+  if (this->ntc_bad_ && ++this->n_good_ >= N_NTC_GOOD)
+    this->ntc_bad_ = false;
+}
+
+// Speed of the fan from the current and from the estimated connector temperature, the higher value counts. The protection
+// does not rely on the fan: if it stands still, the connectors get warmer and the temperature rule switches off.
+void Guard::fan_control_() {
+  if (std::isnan(this->t_est_)) {
+    this->fan_ = 1.0f;
+    return;
+  }
+  const float ir = std::sqrt(this->i2_);
+  float x = std::fmax((ir - FAN_I_LOW) / (FAN_I_FULL - FAN_I_LOW), (this->t_est_ - FAN_T_LOW) / (FAN_T_FULL - FAN_T_LOW));
+  if (this->hot_)
+    x = 1.0f;
+  // The fan always runs at least at its lowest speed, see FanSupply.
+  this->fan_ = FAN_MIN + (1.0f - FAN_MIN) * std::fmin(1.0f, std::fmax(0.0f, x));
+}
+
+void Guard::ntc_(float pin) {
   const Config &c = this->c_;
   // NTC: a single bad value is skipped, three in a row are a fault. A fault ends after 10 s with valid values.
   // Below about 0 degree C the voltage of the NTC leaves the range of the ADC (2.44 V at 0, 2.70 V at -10 degree C) and
@@ -337,6 +424,15 @@ void Guard::temperature_(uint32_t now, float pin) {
       this->ntc_bad_ = false;
     this->ntc_known_ = true;
   }
+}
+
+void Guard::temperature_(uint32_t now, const Inputs &in) {
+  const Config &c = this->c_;
+  if (c.two_sensors) {
+    this->two_sensors_(in);
+  } else {
+    this->ntc_(in.pin_ntc);
+  }
   // Square of the current, averaged over about 2 s. The plug contact heats up much more slowly. Without the average a
   // single inrush peak would look like an overtemperature. Without a current value the limit current is used.
   const float ilim = c.i_limit * c.i_factor;
@@ -354,11 +450,12 @@ void Guard::temperature_(uint32_t now, float pin) {
   const float t = this->t_est_;
   if (std::isnan(t))
     return;  // no value: try_on_() does not switch on, check_on_state_() switches off by temp_ok_
-  if (t >= c.t_off && !this->hot_) {
+  const float r = this->rule_(this->i2_);
+  if (r >= c.t_off && !this->hot_) {
     this->hot_ = true;
     this->i2_memo_ = std::fmin(this->i2_, ilim * ilim);
     this->drive_off_(now);
-  } else if (this->hot_ && t < c.t_back && this->estimate_(this->i2_memo_) < c.t_back) {
+  } else if (this->hot_ && r < c.t_back && this->rule_(this->i2_memo_) < c.t_back) {
     // Estimate with the current at the switch-off: without load the estimate alone would be low at once.
     this->hot_ = false;
     this->i2_memo_ = 0;
@@ -382,6 +479,12 @@ void Guard::chip_limit_(uint32_t now) {
     if (this->hal_->ina_write(REG_TEMP_LIMIT, v))
       this->tlim_ = v;
     this->t_verify_ = now;
+  }
+  // The limits of the sensors at the connectors follow the current in the same way.
+  if (this->c_.two_sensors && !this->ntc_bad_) {
+    const float h = tmp_high(this->c_, this->on_ ? this->i2_ : 0.0f);
+    if ((h < this->tmp_high_ || h >= this->tmp_high_ + 2.0f) && this->set_tmp_(h, true) == 1)
+      this->tmp_high_ = h;
   }
 }
 
@@ -564,7 +667,7 @@ void Guard::try_on_(uint32_t now) {
     if (c.on_check)
       this->armed_ = false;  // the operating configuration is written again
     this->attempt_over_();
-    return wait(read ? "trip line is active (overvoltage or defect)" : "INA237 does not answer");
+    return wait(read ? "trip line is active (overvoltage, hot connector or defect)" : "INA237 does not answer");
   }
   h.trip_clear();
   this->on_ = true;
@@ -583,7 +686,9 @@ void Guard::tick(uint32_t now, const Inputs &in) {
   this->ua_ = in.pin_a * this->c_.divider;
   this->ub_ = in.pin_b * this->c_.divider;
   this->read_ina_(now);
-  this->temperature_(now, in.pin_ntc);
+  this->temperature_(now, in);
+  if (this->c_.two_sensors)
+    this->fan_control_();
   this->chip_limit_(now);
 
   if (this->on_) {
@@ -641,6 +746,7 @@ void Guard::show_() {
       "fast switch-off, cause not readable",
       "no voltage at the output after switching on",
       "voltage drop in the switch too high",
+      "connector too hot, switched off by the sensor in hardware",
   };
   if (this->on_)
     return this->set_(State::ON,
@@ -654,7 +760,7 @@ void Guard::show_() {
   if (this->p_.lock)
     return this->set_(State::FAULT, "loop protection: output stays off for 10 min");
   if (this->p_.cause != CAUSE_NONE)
-    return this->set_(State::FAULT, CAUSES[this->p_.cause <= CAUSE_VOLTAGE_DROP ? this->p_.cause : (uint8_t) CAUSE_UNKNOWN]);
+    return this->set_(State::FAULT, CAUSES[this->p_.cause <= CAUSE_SENSOR_HOT ? this->p_.cause : (uint8_t) CAUSE_UNKNOWN]);
   if (this->hot_)
     return this->set_(State::FAULT, "too warm, waiting for cooling down");
   if (!this->temp_ok_ && this->ntc_known_ && this->armed_)

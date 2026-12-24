@@ -5,6 +5,7 @@ Status: compiled, not tested on real hardware.
 
 import esphome.codegen as cg
 from esphome.components import i2c, output, sensor, text_sensor
+from esphome.components.esphome.ota import ESPHomeOTAComponent
 import esphome.config_validation as cv
 from esphome.const import CONF_ID
 
@@ -66,6 +67,12 @@ LIMITS = {
     "on_check": cv.int_range(100, 1000),
     "drop_ohm": _number(0, 0.1),
 }
+# Boards with two TMP112 at the connectors (Guard 100 / 240 from V1.1). t_self: see the board file.
+TWO_SENSORS = {
+    "two_sensors": cv.boolean,
+    "tmp_error": _number(0, 5),
+    "tmp_line": LINE_SCHEMA,
+}
 
 
 def _check(config):
@@ -74,6 +81,17 @@ def _check(config):
         raise cv.Invalid("t_back < t_warn < t_off is required")
     if not lim["t_hw"] >= lim["t_off"] + 10:
         raise cv.Invalid("t_hw must be at least 10 above t_off")
+    if lim.get("two_sensors") and not {"tmp_error", "tmp_line"} <= set(lim):
+        raise cv.Invalid("two_sensors needs tmp_error and tmp_line")
+    if not lim.get("two_sensors") and "adc_ntc" not in config:
+        raise cv.Invalid("adc_ntc is required without two_sensors")
+    # Highest values of the boards with two sensors. A measurement never allows more than this.
+    if lim.get("two_sensors") and (lim["t_off"] > 70 or lim["i_limit"] > 5.15 or lim["tmp_error"] < 0.5):
+        raise cv.Invalid("two_sensors: at most t_off 70 and i_limit 5.15, at least tmp_error 0.5")
+    if lim.get("two_sensors") and lim["t_self"] < 0.68:
+        raise cv.Invalid("contact_heating must be at least 0.68")
+    if config.get("fan", {}).get("tachometer") and "tach_pin" not in config["fan"]:
+        raise cv.Invalid("tachometer needs tach_pin")
     if not lim["i_limit"] < lim["i_trip"]:
         raise cv.Invalid("i_limit must be below i_trip")
     if lim["i_trip"] * lim["shunt_ohm"] > 0.0368:
@@ -91,12 +109,23 @@ CONFIG_SCHEMA = cv.All(
             cv.Required("trip_pin"): cv.int_range(0, 21),
             cv.Required("adc_a"): cv.use_id(sensor.Sensor),
             cv.Required("adc_b"): cv.use_id(sensor.Sensor),
-            cv.Required("adc_ntc"): cv.use_id(sensor.Sensor),
+            cv.Optional("adc_ntc"): cv.use_id(sensor.Sensor),
+            cv.Optional("fan"): cv.Schema(
+                {
+                    cv.Required("enable_pin"): cv.int_range(0, 21),
+                    cv.Required("voltage"): cv.use_id(output.FloatOutput),
+                    cv.Optional("tach_pin"): cv.int_range(0, 21),
+                    cv.Optional("tachometer", default=True): cv.boolean,
+                }
+            ),
+            cv.Optional("ota"): cv.use_id(ESPHomeOTAComponent),
             cv.Required("led"): cv.use_id(output.FloatOutput),
             cv.Required("text_state"): cv.use_id(text_sensor.TextSensor),
             cv.Required("text_message"): cv.use_id(text_sensor.TextSensor),
             cv.Required("text_direction"): cv.use_id(text_sensor.TextSensor),
-            cv.Required("limits"): cv.Schema({cv.Required(k): v for k, v in LIMITS.items()}),
+            cv.Required("limits"): cv.Schema(
+                {cv.Required(k): v for k, v in LIMITS.items()} | {cv.Optional(k): v for k, v in TWO_SENSORS.items()}
+            ),
         }
     )
     .extend(cv.COMPONENT_SCHEMA)
@@ -110,7 +139,15 @@ async def to_code(config):
     await cg.register_component(var, config)
     await i2c.register_i2c_device(var, config)
     cg.add(var.set_pins(config["driver_pin"], config["trip_pin"]))
-    cg.add(var.set_adc(*[await cg.get_variable(config[k]) for k in ("adc_a", "adc_b", "adc_ntc")]))
+    # Constant for the function that runs before the program is set up, see usbc_guard.cpp
+    cg.add_define("USBC_GUARD_DRIVER_PIN", config["driver_pin"])
+    if "ota" in config:
+        cg.add(var.set_ota(await cg.get_variable(config["ota"])))
+    adc = [await cg.get_variable(config[k]) if k in config else cg.nullptr for k in ("adc_a", "adc_b", "adc_ntc")]
+    cg.add(var.set_adc(*adc))
+    if "fan" in config:
+        fan = config["fan"]
+        cg.add(var.set_fan(fan["enable_pin"], await cg.get_variable(fan["voltage"]), fan["tach_pin"] if fan["tachometer"] else -1))
     cg.add(var.set_led(await cg.get_variable(config["led"])))
     cg.add(
         var.set_texts(
@@ -122,5 +159,5 @@ async def to_code(config):
         if key.endswith(("line", "line1", "line2")):
             value = cg.StructInitializer(Line, ("k0", value["k0"]), ("k1", value["k1"]))
         fields.append((key, value))
-    fields.sort(key=lambda f: list(LIMITS).index(f[0]))
+    fields.sort(key=lambda f: (list(LIMITS) + list(TWO_SENSORS)).index(f[0]))
     cg.add(var.set_config(cg.StructInitializer(Config, *fields)))

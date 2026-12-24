@@ -4,8 +4,8 @@
 #
 #  First start: the board opens the access point "USB-C Guard 60 Setup" without a password. Connect to it, the setup page
 #  opens (captive portal), select the Wi-Fi network and enter its password. The access point is only available for
-#  5 min after plugging in; after that, unplug the board and plug it in again.
-#  The image accepts OTA updates without a key. Right after the first setup, replace it with usb-c-guard-60.yaml
+#  5 min after plugging in; after that, unplug the board and plug it in again. It also stays closed if the network is lost later.
+#  The image accepts OTA updates without a key while the output is off. Right after the first setup, replace it with usb-c-guard-60.yaml
 #  and an own key.
 #
 #  Status: compiled, not tested on real hardware.
