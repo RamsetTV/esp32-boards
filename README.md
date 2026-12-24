@@ -3,7 +3,7 @@
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 **Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board passes through design, hardware test and improvement. Not every revision has completed all of these steps.
-
+<div class="gfm-embed" data-url="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen/widget/small?attribution_id=sl%3A8fef704e-0a69-4577-a616-7d8c45b36830"></div><script defer src="https://www.gofundme.com/static/js/embed.js"></script>
 ## Boards
 
 | Board | Purpose | State |
