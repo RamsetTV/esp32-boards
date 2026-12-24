@@ -1,0 +1,446 @@
+# ---------------------------------------------------------------------
+#  DMX driver current guard (one channel). 
+#
+#  Hardware: shunt R_S 0.5 ohm (2 x 1 ohm 0603 in parallel, or one 0.5 ohm 0603 on the LAN boards) in the ground return of the isolated
+#  DC/DC converter B0505S (pin 1 -> shunt -> GND). The voltage on the shunt goes through
+#  100 kohm / 100 nF (10 ms) to an ADC1 pin of the ESP. The converter input current rises with the
+#  current that the RS-485 driver (ISO1410B) delivers into the line.
+#
+#  Function:
+#    - While the transmitter is off (DE low) the idle value of the pin voltage is learnt.
+#    - While the transmitter is on, the extra current against the idle value is compared with the
+#      limit. Three readings in a row above the limit (60 ms) switch the driver off (DE low).
+#      Normal transmission into 60 ohm stays below the limit (calculated about 65 to 95 mA, depending on the transmitted values;
+#      limit 130 mA). The limit is a calculated value: check it on the first build, see "Limit" below.
+#    - The fault is reported ("DMX <n> bus fault"). After the waiting time the driver is switched on
+#      for a short test. If the extra current is still too high, it is switched off again at once;
+#      if it stays below the limit for 0.5 s, the fault report is cleared and the port transmits again.
+#    - The transmitter switch keeps its state. Switching it off clears the fault.
+#
+#  Use (one block per channel):
+#    packages:
+#      guard_1: !include
+#        file: dmx_stromwaechter.yaml
+#        vars:
+#          k: "1"                       # channel name in ids and entity names
+#          adc_pin: GPIO4               # ADC1 pin of the filter node
+#          de_output: dmx1_de           # id of the gpio output that drives DE and /RE
+#          sender_switch: dmx1_transmitter   # id of the transmitter switch
+#          limit_ma: "130"               # extra current limit in mA (130 on the DMX boards with the ISO1410B)
+#          shunt_ohm: "0.5"             # mV at the pin per mA of extra current (= R_S x divider gain)
+#          wait_s: "30"                 # waiting time before the next test
+#          button_v: "-1"               # shared push button: pin voltage below this = pressed; "-1" = no button
+#          shunt_ohm_pressed: "1"       # as shunt_ohm, while the button is pressed (only with button_v)
+#          adc_samples: "4"             # ADC conversions per reading (IR-RF Dev 16: less noise for the pressed state)
+#          ratio_pressed: "1"           # pin voltage pressed / released at the same current (only with button_v)
+#
+#  Limit (calculated, to be determined on the first build): the ISO1410B draws additional supply current with every
+#  edge of the signal, so the extra current depends on the transmitted values. Two terminators (60 ohm): about 65 to 95 mA
+#  with a typical part, up to about 120 mA with the strongest part of the datasheet. Short circuit between the data wires: about
+#  160 mA or more with a typical part. With a part at the lower end of the datasheet a short circuit can stay below the limit; the driver
+#  then also dissipates less. Uncertainty of the limit: about +-12 to +-20 mA (ADC, shunt, leakage of the pin).
+#  The learnt idle value is lower than with the ISO3088 (supply current of the switched-off driver 2.8 mA typical); only the difference
+#  to the idle value counts, so nothing has to be changed for it.
+#  First build: "DMX <k> driver current" with 1 and 2 terminators, all channels at 0, 85 and 255, then a short circuit between the data
+#  wires; set limit_ma to the middle between the highest normal value and the lowest value of the short circuit.
+#
+#  Shared pin (IR-RF Dev): the push button pulls the pin to GND through a series resistor. Released and pressed
+#  give two separate voltage windows; both carry the current reading. DMX OUT is not interrupted by a press.
+#    - The window gives the button state (global dmx<k>_button, read by a template binary_sensor).
+#    - After a change of the window the readings of the next 40 ms are skipped (C13 settles), then three readings
+#      form the reference of the pressed state. The extra current while pressed is the value before the press
+#      plus the rise against this reference (gain shunt_ohm_pressed); the ADC offset drops out.
+#    - Check at the press: reference minus ratio x the released level just before the press. A rise beyond the
+#      uncertainty (fault that started together with the press) counts as above the limit.
+#    - The ratio is learnt on the board (pressed / released level while DE is low) and kept in flash. Until it is
+#      learnt, the first press while transmitting takes one short learning pulse (DE low about 120 ms).
+#    - No valid reading for 150 ms while transmitting (e.g. a bouncing contact): driver off as a precaution,
+#      test again at the next valid reading, without a fault report.
+#  Start: as long as no idle value is known (transmitter on from the boot), one learning pulse: DE low, the idle value is
+#  the mean of three readings from 60 ms on, so DMX OUT pauses for about 100 to 120 ms.
+#  Drift: after 10 min of transmitting without an idle reading the same learning pulse (DMX OUT pauses for about
+#  100 to 120 ms, receivers hold their last values); the idle value follows with the weight 0.25.
+#
+# ---------------------------------------------------------------------
+
+globals:
+  - id: dmx${k}_idle_v              # learnt idle value of the pin voltage (V, released), < 0 = not yet learnt
+    type: float
+    restore_value: no
+    initial_value: '-1.0'
+  - id: dmx${k}_extra_ma            # last extra current against the idle value (mA)
+    type: float
+    restore_value: no
+    initial_value: '0.0'
+  - id: dmx${k}_count               # readings in a row above the limit
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_state               # 0 = normal, 1 = switched off (waiting), 2 = test, 3 = learning pulse
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_since               # start of the current state (ms)
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_last_on             # last time the transmitter switch was seen on (ms)
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_valid               # last time a valid current reading was taken (ms)
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_blind               # true = driver switched off as a precaution (no valid reading)
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: dmx${k}_trips               # number of switch-offs since the start
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_button              # shared push button: true = pressed (window of the pin voltage)
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: dmx${k}_win_since           # time of the last change of the window (ms)
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_rel_last            # shared pin: last released reading, used one reading late (V), < 0 = none
+    type: float
+    restore_value: no
+    initial_value: '-1.0'
+  - id: dmx${k}_rel_ema             # mean of the settled released readings (V), < 0 = none yet
+    type: float
+    restore_value: no
+    initial_value: '-1.0'
+  - id: dmx${k}_p_vo                # released level just before the press (V)
+    type: float
+    restore_value: no
+    initial_value: '-1.0'
+  - id: dmx${k}_p_sender            # transmitter on and judged at the press
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: dmx${k}_p_extra_ma          # extra current at the press (mA)
+    type: float
+    restore_value: no
+    initial_value: '0.0'
+  - id: dmx${k}_p_sum               # sum of the reference readings while pressed
+    type: float
+    restore_value: no
+    initial_value: '0.0'
+  - id: dmx${k}_p_n                 # number of reference readings taken (3 = reference ready)
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_p_ref_v             # reference of the pressed state (V)
+    type: float
+    restore_value: no
+    initial_value: '0.0'
+  - id: dmx${k}_l_sum               # learning pulse: sum of the pressed readings at DE low
+    type: float
+    restore_value: no
+    initial_value: '0.0'
+  - id: dmx${k}_l_n                 # learning pulse: number of these readings
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_relearn_t           # last idle value from DE low (ms); after 10 min of transmitting a learning pulse of about 100 ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx${k}_relearn_on          # the running learning pulse is the periodic one (back to normal without a test)
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+  - id: dmx${k}_ratio               # learnt ratio pressed / released level at DE low, < 0 = not yet learnt
+    type: float
+    restore_value: yes
+    initial_value: '-1.0'
+
+sensor:
+  - platform: adc
+    id: dmx${k}_shunt
+    pin: ${adc_pin}
+    attenuation: 0db
+    samples: ${adc_samples}
+    update_interval: 20ms
+    internal: true
+    on_value:
+      - lambda: |-
+          const float RS = ${shunt_ohm};
+          const float RS_P = ${shunt_ohm_pressed};
+          const float RATIO_NOM = ${ratio_pressed};
+          const float BUTTON_V = ${button_v};
+          const float CHECK_NOM_V = 0.019f;        // check at the press with the nominal ratio (s9_irrf_taste)
+          const float CHECK_LEARNT_V = 0.0075f;    // check at the press with the learnt ratio (R_SW 100 k: error sum 6.53 mV)
+          const float LIMIT_MA = ${limit_ma};
+          const uint32_t WAIT_MS = ${wait_s} * 1000UL;
+          const uint32_t now = millis();
+          if (std::isnan(x)) return;
+          // the fault sensor gets a state at the first reading, also when the transmitter stays off
+          if (!id(dmx${k}_bus_fault).has_state()) id(dmx${k}_bus_fault).publish_state(false);
+          const uint32_t RELEARN_MS = 600000UL;    // periodic learning pulse while transmitting (10 min)
+          const bool sender = id(${sender_switch}).state;
+          if (sender) id(dmx${k}_last_on) = now;
+          int &state = id(dmx${k}_state);
+
+          // ---- window of a shared push button ----
+          const bool shared = BUTTON_V > 0.0f;
+          const bool pressed = shared && x < BUTTON_V;
+          if (shared && pressed != id(dmx${k}_button)) {
+            id(dmx${k}_button) = pressed;
+            id(dmx${k}_win_since) = now;
+            id(dmx${k}_p_n) = 0;
+            id(dmx${k}_p_sum) = 0.0f;
+            // a window change inside a learning pulse discards a partly filled mean
+            id(dmx${k}_l_n) = 0;
+            id(dmx${k}_l_sum) = 0.0f;
+            if (pressed) {
+              // level and extra current before the press from the mean, without the last reading (it may lie on the edge)
+              id(dmx${k}_p_vo) = id(dmx${k}_rel_ema);
+              id(dmx${k}_p_sender) = sender && (state == 0 || state == 2) && id(dmx${k}_idle_v) >= 0.0f && id(dmx${k}_rel_ema) > 0.0f;
+              id(dmx${k}_p_extra_ma) = id(dmx${k}_p_sender) ? (id(dmx${k}_rel_ema) - id(dmx${k}_idle_v)) / RS * 1000.0f : 0.0f;
+            }
+          }
+          const bool settled = !shared || now - id(dmx${k}_win_since) >= 40;
+          // slow references (mean, idle value) take released readings one reading late on a shared pin, so that a
+          // reading on the falling edge of a press is dropped; the limit check uses every reading at once
+          float x_ref = x;
+          if (shared) {
+            x_ref = id(dmx${k}_rel_last);
+            id(dmx${k}_rel_last) = (settled && !pressed) ? x : -1.0f;
+          }
+          const bool ref_ok = settled && !pressed && x_ref > 0.0f;
+          // DE low long enough for an idle reading
+          const bool idle_ok = (!sender && now - id(dmx${k}_last_on) > 500) || (state == 1 && now - id(dmx${k}_since) > 200);
+
+          // ---- released level (mean) and reference of the pressed state ----
+          if (ref_ok) {
+            const float e = id(dmx${k}_rel_ema);
+            id(dmx${k}_rel_ema) = (e < 0.0f) ? x_ref : e + 0.25f * (x_ref - e);
+          }
+          if (settled && pressed && id(dmx${k}_p_n) < 3) {
+            id(dmx${k}_p_sum) += x;
+            if (++id(dmx${k}_p_n) == 3) {
+              const float ref = id(dmx${k}_p_sum) / 3.0f;
+              const float vo = id(dmx${k}_p_vo);
+              float &ratio = id(dmx${k}_ratio);
+              id(dmx${k}_p_ref_v) = ref;
+              if (vo > 0.0f && idle_ok) {
+                // DE low before and during the press: learn the ratio of the board
+                const float rm = ref / vo;
+                if (fabsf(rm / RATIO_NOM - 1.0f) < 0.05f) ratio = (ratio < 0.0f) ? rm : ratio + 0.25f * (rm - ratio);
+              } else if (sender && (state == 0 || state == 2)) {
+                const float r = (ratio > 0.0f) ? ratio : RATIO_NOM;
+                const float lim = (ratio > 0.0f) ? CHECK_LEARNT_V : CHECK_NOM_V;
+                if (id(dmx${k}_p_sender) && ref - r * vo > lim) {
+                  // rise at the press beyond the uncertainty: fault, counted above the limit
+                  const float rise_ma = (ref - r * vo) / RS_P * 1000.0f;
+                  id(dmx${k}_p_extra_ma) = std::max(id(dmx${k}_p_extra_ma) + rise_ma, LIMIT_MA + 20.0f);
+                  id(dmx${k}_count) = 2;               // this reading already switches off (no further 40 ms)
+                  ESP_LOGW("dmx_guard", "DMX ${k}: level at the press %.1f mV too high, treated as above the limit", (ref - r * vo) * 1000.0f);
+                } else if (ratio < 0.0f || !id(dmx${k}_p_sender)) {
+                  // ratio not learnt yet, or the transmitter was not judged before the press: one learning pulse
+                  // (not the periodic one: a press must not cancel it, H1)
+                  state = 3;
+                  id(dmx${k}_relearn_on) = false;
+                  id(dmx${k}_since) = now;
+                  id(dmx${k}_l_n) = 0;
+                  id(dmx${k}_l_sum) = 0.0f;
+                  id(${de_output}).turn_off();
+                }
+              }
+            }
+          }
+
+          // ---- transmitter off: learn the idle value, clear the state ----
+          if (!sender) {
+            if (ref_ok && now - id(dmx${k}_last_on) > 500) {
+              const float r = id(dmx${k}_idle_v);
+              id(dmx${k}_idle_v) = (r < 0.0f) ? x_ref : r + 0.05f * (x_ref - r);
+              id(dmx${k}_relearn_t) = now;
+            }
+            id(dmx${k}_blind) = false;
+            id(dmx${k}_relearn_on) = false;        // H1: a periodic pulse ends with the transmitter
+            if (state != 0) {
+              state = 0;
+              id(dmx${k}_bus_fault).publish_state(false);
+            }
+            id(dmx${k}_count) = 0;
+            id(dmx${k}_extra_ma) = 0.0f;
+            return;
+          }
+
+          // ---- no idle value yet (transmitter on from the boot): learning pulse ----
+          // after 10 min of transmitting without an idle reading one learning pulse of about 100 ms (DE low), so that a
+          // slow drift of the idle level (B0505S idle current, supply, temperature, pin leakage) is followed
+          if (state == 0 && !pressed && id(dmx${k}_idle_v) >= 0.0f && now - id(dmx${k}_relearn_t) >= RELEARN_MS) {
+            state = 3;
+            id(dmx${k}_since) = now;
+            id(dmx${k}_l_n) = 0;
+            id(dmx${k}_l_sum) = 0.0f;
+            id(dmx${k}_relearn_on) = true;
+          }
+          if (id(dmx${k}_idle_v) < 0.0f && !pressed && state != 3) {
+            state = 3;
+            id(dmx${k}_relearn_on) = false;
+            id(dmx${k}_since) = now;
+            id(dmx${k}_l_n) = 0;
+            id(dmx${k}_l_sum) = 0.0f;
+          }
+
+          // ---- learning pulse: DE low, after 60 ms take the mean of 3 readings (released: idle value; pressed: level) ----
+          if (state == 3) {
+            if (id(dmx${k}_relearn_on) && pressed) {
+              // press during the periodic pulse: no learning now, back to normal, next try in 10 min
+              id(dmx${k}_relearn_on) = false;
+              id(dmx${k}_relearn_t) = now;
+              state = 0;
+              id(dmx${k}_since) = now;
+              id(${de_output}).turn_on();
+              return;
+            }
+            id(${de_output}).turn_off();
+            if (settled && pressed && now - id(dmx${k}_since) >= 60 && id(dmx${k}_l_n) < 3) {
+              id(dmx${k}_l_sum) += x;
+              if (++id(dmx${k}_l_n) < 3) return;
+            }
+            if (settled && now - id(dmx${k}_since) >= 60) {
+              if (!pressed) {
+                // idle value from the mean of 3 readings (pulse about 100 ms instead of 60 ms)
+                id(dmx${k}_l_sum) += x;
+                if (++id(dmx${k}_l_n) < 3) return;
+                const float xm = id(dmx${k}_l_sum) / 3.0f;
+                const float r = id(dmx${k}_idle_v);
+                id(dmx${k}_idle_v) = (r < 0.0f) ? xm : r + 0.25f * (xm - r);
+                id(dmx${k}_relearn_t) = now;
+              } else {
+                // released idle level estimated from the level before the press minus the extra current at that time
+                const float xp = id(dmx${k}_l_sum) / (float) id(dmx${k}_l_n);
+                const float vo_idle = id(dmx${k}_p_vo) - id(dmx${k}_p_extra_ma) * RS / 1000.0f;
+                float &ratio = id(dmx${k}_ratio);
+                if (id(dmx${k}_p_vo) > 0.0f && vo_idle > 0.0f) {
+                  const float rm = xp / vo_idle;
+                  if (fabsf(rm / RATIO_NOM - 1.0f) < 0.05f) ratio = (ratio < 0.0f) ? rm : ratio + 0.25f * (rm - ratio);
+                }
+                id(dmx${k}_p_ref_v) = xp;         // pressed reference at DE low: the reading is now absolute
+                id(dmx${k}_p_extra_ma) = 0.0f;
+                id(dmx${k}_p_n) = 3;
+              }
+              if (id(dmx${k}_idle_v) >= 0.0f || pressed) {
+                // periodic pulse: straight back to normal (the limit check runs on every reading); else the 0.5 s test
+                state = id(dmx${k}_relearn_on) ? 0 : 2;
+                id(dmx${k}_relearn_on) = false;
+                id(dmx${k}_since) = now;
+                id(dmx${k}_count) = 0;
+                id(dmx${k}_valid) = now;
+                id(${de_output}).turn_on();
+              }
+            }
+            return;
+          }
+
+          // ---- no valid reading (window change, reference not ready): at most 150 ms, then driver off ----
+          const bool valid = settled && (pressed ? id(dmx${k}_p_n) >= 3 : id(dmx${k}_idle_v) >= 0.0f);
+          if (!valid) {
+            if (state != 1 && now - id(dmx${k}_valid) > 150) {
+              id(${de_output}).turn_off();
+              id(dmx${k}_blind) = true;
+              state = 1;
+              id(dmx${k}_since) = now;
+            }
+            if (state == 1) id(${de_output}).turn_off();
+            return;
+          }
+          id(dmx${k}_valid) = now;
+          if (id(dmx${k}_blind)) {
+            // valid reading again after a precautionary switch-off: test at once, no fault report
+            id(dmx${k}_blind) = false;
+            if (state == 1) {
+              state = 2;
+              id(dmx${k}_since) = now;
+              id(dmx${k}_count) = 0;
+              id(${de_output}).turn_on();
+              return;
+            }
+          }
+
+          const float extra = pressed
+              ? id(dmx${k}_p_extra_ma) + (x - id(dmx${k}_p_ref_v)) / RS_P * 1000.0f
+              : (x - id(dmx${k}_idle_v)) / RS * 1000.0f;
+
+          switch (state) {
+            case 0:   // normal
+            case 2: { // test after the waiting time
+              id(dmx${k}_extra_ma) = extra;
+              if (extra > LIMIT_MA) {
+                if (++id(dmx${k}_count) >= 3) {
+                  id(${de_output}).turn_off();
+                  // report in state 0 and also in state 2 (overcurrent already at the first send or after the
+                  // waiting time) when the fault is not reported yet; trips counts each new fault once
+                  if (state == 0 || !id(dmx${k}_bus_fault).state) {
+                    id(dmx${k}_trips) += 1;
+                    ESP_LOGW("dmx_guard", "DMX ${k}: driver current +%.0f mA > %.0f mA, driver off", extra, LIMIT_MA);
+                    id(dmx${k}_bus_fault).publish_state(true);
+                  }
+                  state = 1;
+                  id(dmx${k}_since) = now;
+                  id(dmx${k}_count) = 0;
+                }
+              } else {
+                id(dmx${k}_count) = 0;
+                if (state == 2 && now - id(dmx${k}_since) >= 500) {
+                  state = 0;
+                  ESP_LOGI("dmx_guard", "DMX ${k}: driver current normal again, port transmits");
+                  id(dmx${k}_bus_fault).publish_state(false);
+                }
+              }
+              break;
+            }
+            case 1:   // switched off, waiting; DE is held low on every reading
+            default: {
+              id(${de_output}).turn_off();
+              id(dmx${k}_extra_ma) = 0.0f;
+              if (now - id(dmx${k}_since) > 200) {
+                if (ref_ok) {
+                  // DE is low: the idle value may follow
+                  const float r = id(dmx${k}_idle_v);
+                  id(dmx${k}_idle_v) = r + 0.05f * (x_ref - r);
+                } else if (pressed) {
+                  // pressed at DE low: the reference becomes absolute for the next test
+                  id(dmx${k}_p_ref_v) = x;
+                  id(dmx${k}_p_extra_ma) = 0.0f;
+                }
+              }
+              if (now - id(dmx${k}_since) >= WAIT_MS) {
+                state = 2;
+                id(dmx${k}_since) = now;
+                id(dmx${k}_count) = 0;
+                id(${de_output}).turn_on();
+              }
+              break;
+            }
+          }
+
+  - platform: template
+    name: "DMX ${k} driver current"
+    id: dmx${k}_driver_current
+    icon: mdi:current-dc
+    unit_of_measurement: mA
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 5s
+    entity_category: diagnostic
+    lambda: |-
+      return id(dmx${k}_extra_ma);
+
+binary_sensor:
+  - platform: template
+    name: "DMX ${k} bus fault"
+    id: dmx${k}_bus_fault
+    device_class: problem
