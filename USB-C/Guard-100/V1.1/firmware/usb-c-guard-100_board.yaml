@@ -1,0 +1,114 @@
+# =====================================================================
+#  USB-C Guard 100 V1.1 (USB PD up to 20 V, 5 A) - ESPHome configuration of the board (without network data and keys)
+#
+#  This file is not compiled on its own. It is included by:
+#    usb-c-guard-100.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
+#    usb-c-guard-100_neutral.yaml  ready-made firmware image, contains no network data and no key
+#  Functions, pin assignment and entities are in usb-c-guard_common.yaml. This file contains the values of the board.
+#
+#  Hardware: shunt RS1 2 mohm, dividers 1 Mohm / 39 kohm, switch 2 x BSC040N10NS5 with VOM1271T and fast switch-off Q4,
+#  comparator U5 TPS3700 (R24 1 Mohm / R25 17.8 kohm)
+#
+#  Continuous current permitted by the temperature rule, calculated for the worst case (the other side takes no heat from the contacts,
+#  the fan runs at 70 % and the inlet is partly covered), ambient temperature in degree C:
+#    fan running:         4.8 A at 20, 4.6 A at 25, 4.3 A at 30, 4.0 A at 35, 3.6 A at 40
+#    fan standing still:  2.8 A at 20, 2.6 A at 25, 2.4 A at 30, 2.1 A at 35, 1.8 A at 40
+#  The board is designed for 5 A. If the measurement described below confirms the expected heating of the contacts, 5 A are permitted up to
+#  about 35 degree C. All values depend on assumptions about the contacts (48 K/W to the pads, 50 mohm). No value above 5 A or 70 degree C is ever permitted.
+#
+#  Status: design. The board has not been built. The firmware is compiled and simulated, NOT tested on real hardware.
+#  All limits are calculated and have to be checked on the first board.
+#  "Source" names the design document in which the value was decided or calculated.
+# =====================================================================
+
+substitutions:
+  name: usb-c-guard-100
+  friendly_name: USB-C Guard 100
+  project: usb-c-guard-100
+  board_version: "1.1"
+  # I2C bus: R18 / R19 4.7 kohm
+  i2c_frequency: 400kHz
+  # ADC range of the voltage dividers. 6 dB: up to 1.3 V at the pin, +-10 mV (data sheet ESP32-C3).
+  adc_attenuation: 6db
+  adc_samples: "16"
+  # Status LED: LED1 with R13 10 kohm: about 0.15 mA at 100 %
+  led_max_power: 100%
+  led_brightness: "100"       # %, first start; adjustable in Home Assistant, 0 = LED off
+  # Fan with three wires (tachometer on T of J3). With "true" a missing speed signal is reported as "Fan fault".
+  # A fan with two wires needs "false"; its standstill is then only noticed by the rising temperature.
+  fan_tachometer: "true"
+  # ---- Heating of the contacts: strict value until both connectors have been measured ----
+  # K/A^2, temperature of the contacts above the sensors is (contact_heating + 0.14) x current^2. 1.25 = the other side takes
+  # no heat at all; the contacts then stay below 70 degree C in every calculated case.
+  # After the measurement (README.md, section "After the measurement") the result of the formula there is entered here.
+  # Expected are about 0.68. A lower value than 0.68 must not be used, whatever the measurement shows.
+  contact_heating: "1.25"
+
+packages:
+  common: !include usb-c-guard_common.yaml
+
+usbc_guard:
+  limits:
+    # ---- Voltage ----
+    # Divider: (1 Mohm + 39 kohm) / 39 kohm, R3-R6 in the schematic
+    divider: 26.641
+    # A side above 3.0 V carries voltage, below 0.52 V it is without voltage. The Guard 60 uses 0.55 V. With the 39 kohm
+    # divider the ADC error is +-0.27 V, so 0.52 V keep the true value below 0.8 V (vSafe0V of USB PD). Calculated here.
+    v_present: 3.0
+    v_dead: 0.52
+    # Switching on only up to 22.0 V. Source: 5 A design 4 (21 V at 5 A: 16 % reserve in the safe operating area)
+    v_on_max: 22.0
+    # Slow overvoltage switch-off by the ADC (both sides, 300 ms). Value of the Guard 60. With the 39 kohm divider the true
+    # value is 22.30 ... 23.70 V, above 22.15 V (highest voltage of a USB PD PPS source) and below 24 V.
+    v_over_adc: 23.0
+    # Overvoltage in hardware, INA237 register BOVL = 1C20h, side A. Source: concept 1.1 (as Guard 60)
+    # In addition the comparator U5 switches off both sides at 22.38 ... 24.26 V without the firmware.
+    v_trip: 22.5
+    # ---- Current ----
+    # Shunt RS1, bill of materials: 2 mohm (C710257). Range +-40.96 mV = +-20.5 A
+    shunt_ohm: 0.002
+    # Off above 5.15 A for longer than 1 s. A true current of 5.0 A is read as at most 5.13 A; 5.15 A read are at most 5.26 A.
+    i_limit: 5.15
+    # Short circuit in hardware, +-16 mV, registers SOVL = 3200h / SUVL = CE00h. Source: concept 2, 5 A design 4
+    i_trip: 8.0
+    # ---- Temperature ----
+    # Estimated temperature of the plug connections. Off at 70 degree C = connector limit 85 degree C - 15 K. Source: 5 A
+    # design 3. Warning and on-again value as Guard 60.
+    t_warn: 66.0
+    t_off: 70.0
+    t_back: 64.0
+    # Heating of the contacts above the sensors together with tmp_line k1, see contact_heating above. Calculated.
+    t_self: ${contact_heating}
+    # The INA237 current can be a little too low. Value of the Guard 60
+    i_factor: 1.025
+    # Two digital sensors: U7 next to the receptacle J1, U8 next to the plug J2. The warmer one counts, both are required.
+    two_sensors: true
+    tmp_error: 0.5            # TMP112: +-0.5 K from 0 to 65 degree C
+    tmp_line: {k0: 0.0, k1: 0.14}
+    # NTC values are not used on this revision
+    ntc_line1: {k0: 0.0, k1: 0.0}
+    ntc_line2: {k0: 0.0, k1: 0.0}
+    ntc_vref: 3.3
+    ntc_error: 4.5
+    chip_mode: "off"          # the chip temperature only limits in hardware
+    chip_line: {k0: 0.7, k1: 0.40}
+    chip_error: 2.0
+    cold_line: {k0: 0.0, k1: 0.0}   # not used, the digital sensors measure down to -40 degree C
+    # INA237 TEMP_LIMIT, switch-off in hardware: at most 75 degree C (2580h, value of the Guard 60)
+    t_chip_trip: 75.0
+    # Behind this limit the connector is meant to stay below t_hw = 85 degree C (rating of the connectors). The limit falls with the
+    # current: 85 - chip_error - k0 - (1.25 + k1) x (1.025 x I)^2, 75 degree C without load, 40 at 5.15 A (40 is the
+    # lowest value). In every calculated case it acts at a current at least 0.35 A above the rule for the connectors, so it only
+    # acts if this rule fails. 1.25 is fixed; a lower contact_heating does not raise this limit.
+    # The two sensors at the connectors have a limit of their own (ALERT on TRIP#): 85 - 1 - 1.39 x (1.025 x I)^2, at most 72 degree C.
+    # With it the contacts stay below 85 degree C in every calculated case, also if the other side takes no heat.
+    t_hw: 85.0
+    # INA237 conversion: bus, shunt and temperature 1052 us each, average of 4. Source: short-circuit design (2026-12-20).
+    # A short circuit at 20 V stays inside the safe operating area with it (calculated, source capacitors up to 4700 uF).
+    adc_config: 0xFB69
+    # Switch-on check: 200 ms with fast conversion of the shunt voltage (280 us, register AAE8h). A short circuit that exists
+    # before switching on is found while the soft start still limits the current. Calculated: load of the MOSFETs about 30 ... 90 %
+    # of the value without the check. With a source above about 13 V it can still be outside the safe operating area.
+    on_check: 200
+    # ---- Not used on this board ----
+    drop_ohm: 0.0
