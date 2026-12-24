@@ -4,6 +4,12 @@
 
 **Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board passes through design, hardware test and improvement. Not every revision has completed all of these steps.
 
+<p>
+  <a href="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen"><img src="images/donate_gofundme.png" height="38" alt="Donate on GoFundMe"></a>
+  <a href="https://ko-fi.com/ramset"><img src="images/donate_kofi.png" height="38" alt="Support on Ko-fi"></a>
+  <a href="https://www.paypal.com/paypalme/Ramset2020"><img src="images/donate_paypal.png" height="38" alt="PayPal"></a>
+</p>
+
 ## Boards
 
 | Board | Purpose | State |
@@ -32,6 +38,7 @@ This repository is written in English. Each page has a German translation in a c
 
 This project is privately funded. The current revisions have the status design (explained above). Donations are used to manufacture and test the prototypes and to continue their development. Any support is voluntary and greatly appreciated.
 
+- GoFundMe: <https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen>
 - Ko-fi: <https://ko-fi.com/ramset>
 - PayPal: <https://www.paypal.com/paypalme/Ramset2020>
 
@@ -70,6 +77,12 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 
 **Work in Progress.** Alle Inhalte dieses Repositorys befinden sich noch in der Entwicklung. Die Platinen sind **Prototypen**. Jede Platine durchläuft Entwurf, Hardwaretest und Verbesserung. Nicht jede Fassung hat alle diese Schritte durchlaufen.
 
+<p>
+  <a href="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen"><img src="images/donate_gofundme_de.png" height="38" alt="Spenden auf GoFundMe"></a>
+  <a href="https://ko-fi.com/ramset"><img src="images/donate_kofi_de.png" height="38" alt="Unterstützen auf Ko-fi"></a>
+  <a href="https://www.paypal.com/paypalme/Ramset2020"><img src="images/donate_paypal.png" height="38" alt="PayPal"></a>
+</p>
+
 ## Platinen
 
 | Platine | Zweck | Stand |
@@ -98,6 +111,7 @@ Dieses Repository ist auf Englisch geschrieben. Jede Seite hat am Ende eine deut
 
 Dieses Projekt wird privat finanziert. Die aktuellen Fassungen haben den Status Entwurf (oben erklärt). Spenden werden für die Fertigung und den Test der Prototypen und für die Weiterentwicklung verwendet. Jede Unterstützung ist freiwillig und sehr willkommen.
 
+- GoFundMe: <https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen>
 - Ko-fi: <https://ko-fi.com/ramset>
 - PayPal: <https://www.paypal.com/paypalme/Ramset2020>
 
