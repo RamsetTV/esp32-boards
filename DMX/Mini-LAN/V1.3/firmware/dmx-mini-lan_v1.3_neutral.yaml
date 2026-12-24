@@ -1,0 +1,17 @@
+# =====================================================================
+#  DMX Mini LAN V1.3 - configuration of the ready-made firmware image
+#  It contains no network data and no key.
+#
+#  First start: with a LAN cable no setup is needed. Without LAN, the Wi-Fi network is set up through the USB-C
+#  port (Improv, for example with https://web.esphome.io).
+#  Home Assistant then finds the board and sets the encryption key of the API when the board is added.
+#  The image accepts OTA updates without a key. Right after the first setup, replace it with a configuration
+#  that has its own key.
+# =====================================================================
+
+packages:
+  board: !include dmx-mini-lan_v1.3_board.yaml
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}
