@@ -44,7 +44,7 @@ The DMX Mini LAN connects one DMX512 line to the network. The DMX port is galvan
 <sub>*11 The LEDs show link and activity; the firmware dims them as a pair, with at least 5 % brightness.</sub><br>
 <sub>*12 12 test points for supplies and signals.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; the firmware does not use it.</sub><br>
-<sub>*14 The board measures the current of the DMX side while sending. On a short circuit or a wiring fault the firmware switches the driver off, reports a fault and tries again every 30 seconds (design values, not measured). From V1.2.</sub>
+<sub>*14 The board measures the current of the DMX side while sending. On a short circuit between the two data wires the firmware switches the driver off, reports a fault and tries again every 30 seconds. A short circuit of a single wire to the DMX common, or another wiring fault, is recognised only when the average current exceeds the threshold; this depends on the transmitted values (design values, not measured). From V1.2.</sub>
 
 ## Revisions
 
@@ -53,8 +53,9 @@ The DMX Mini LAN connects one DMX512 line to the network. The DMX port is galvan
 | [V1.0](V1.0/README.md) | 2026-12-15 | design | manufacturing data for JLCPCB and for other manufacturers, firmware configuration and firmware images, schematic; assembly drawing (coming soon); enclosure (3D-printed, design) |
 | [V1.1](V1.1/README.md) | 2026-12-18 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 | [V1.2](V1.2/README.md) | 2026-12-22 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.3](V1.3/README.md) | 2026-12-24 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
-V1.2 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.2/firmware/README.md) of this revision.
+V1.3 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.3/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -111,7 +112,7 @@ Der DMX Mini LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 <sub>*11 Die LEDs zeigen Verbindung und Aktivität; die Firmware dimmt sie als Paar, mit mindestens 5 % Helligkeit.</sub><br>
 <sub>*12 12 Testpunkte für Versorgungen und Signale.</sub><br>
 <sub>*13 Das ESP32-S3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub><br>
-<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut (Auslegungswerte, nicht gemessen). Ab der V1.2.</sub>
+<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss zwischen den beiden Datenadern schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut. Ein Kurzschluss einer einzelnen Ader gegen die DMX-Masse oder ein anderer Verdrahtungsfehler wird nur erkannt, wenn der mittlere Strom die Schwelle überschreitet; das hängt von den gesendeten Werten ab (Auslegungswerte, nicht gemessen). Ab der V1.2.</sub>
 
 ## Fassungen
 
@@ -120,8 +121,9 @@ Der DMX Mini LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 | [V1.0](V1.0/README.md#deutsch) | 15.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Bestückungsplan (folgt); Gehäuse (3D-Druck, Entwurf) |
 | [V1.1](V1.1/README.md#deutsch) | 18.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 | [V1.2](V1.2/README.md#deutsch) | 22.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.3](V1.3/README.md#deutsch) | 24.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 
-Die V1.2 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.2/firmware/README.md#deutsch) dieser Fassung.
+Die V1.3 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.3/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 

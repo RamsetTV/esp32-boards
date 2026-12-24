@@ -14,22 +14,22 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 
 | Variant | Short description | State |
 |---|---|---|
-| [Nano USB](Nano-USB/) | 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole | Revision V1.2 with the status design. |
-| [Mini USB](Mini-USB/) | 1 DMX channel, XLR3 and XLR5 sockets in parallel, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.2 with the status design. |
-| [Duo USB](Duo-USB/) | 2 independent DMX channels, each with its own isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.0 with the status design. |
+| [Nano USB](Nano-USB/) | 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole | Revision V1.3 with the status design. |
+| [Mini USB](Mini-USB/) | 1 DMX channel, XLR3 and XLR5 sockets in parallel, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.3 with the status design. |
+| [Duo USB](Duo-USB/) | 2 independent DMX channels, each with its own isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.1 with the status design. |
 
 ### LAN
 
 | Variant | Short description | State |
 |---|---|---|
-| [Nano LAN](Nano-LAN/) | 1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3 | Revision V1.1 with the status design. |
-| [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.2 with the status design. |
-| [Duo LAN](Duo-LAN/) | as Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.0 with the status design. |
+| [Nano LAN](Nano-LAN/) | 1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3 | Revision V1.2 with the status design. |
+| [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.3 with the status design. |
+| [Duo LAN](Duo-LAN/) | as Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.1 with the status design. |
 
 | | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Preview | <img src="images/DMX-Nano-USB_V1.2_3d.png" width="130" alt="3D view of the DMX Nano USB V1.2"> | <img src="images/DMX-Mini-USB_V1.2_3d.png" width="130" alt="3D view of the DMX Mini USB V1.2"> | <img src="images/DMX-Duo-USB_V1.0_3d.png" width="130" alt="3D view of the DMX Duo USB V1.0"> | <img src="images/DMX-Nano-LAN_V1.1_3d.png" width="130" alt="3D view of the DMX Nano LAN V1.1"> | <img src="images/DMX-Mini-LAN_V1.2_3d.png" width="130" alt="3D view of the DMX Mini LAN V1.2"> | <img src="images/DMX-Duo-LAN_V1.0_3d.png" width="130" alt="3D view of the DMX Duo LAN V1.0"> |
-| Revision in this table | V1.2 | V1.2 | V1.0 | V1.1 | V1.2 | V1.0 |
+| Preview | <img src="images/DMX-Nano-USB_V1.3_3d.png" width="130" alt="3D view of the DMX Nano USB V1.3"> | <img src="images/DMX-Mini-USB_V1.3_3d.png" width="130" alt="3D view of the DMX Mini USB V1.3"> | <img src="images/DMX-Duo-USB_V1.1_3d.png" width="130" alt="3D view of the DMX Duo USB V1.1"> | <img src="images/DMX-Nano-LAN_V1.2_3d.png" width="130" alt="3D view of the DMX Nano LAN V1.2"> | <img src="images/DMX-Mini-LAN_V1.3_3d.png" width="130" alt="3D view of the DMX Mini LAN V1.3"> | <img src="images/DMX-Duo-LAN_V1.1_3d.png" width="130" alt="3D view of the DMX Duo LAN V1.1"> |
+| Revision in this table | V1.3 | V1.3 | V1.1 | V1.2 | V1.3 | V1.1 |
 | Status | design | design | design | design | design | design |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Firmware | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome |
@@ -71,19 +71,19 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 <sub>*11 Nano USB, Mini USB and Nano LAN: 10, Mini LAN: 12, Duo USB: 14, Duo LAN: 16 test points for supplies and signals.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
 <sub>*13 IEEE 802.3af; PoE has priority over USB-C, and the switch-over needs no firmware.</sub><br>
-<sub>*14 The board measures the current of the DMX side while sending. On a short circuit or a wiring fault the firmware switches the driver off, reports a fault and tries again every 30 seconds (design values, not measured). From V1.2, on the Nano LAN from V1.1, on the Duo from V1.0.</sub>
+<sub>*14 The board measures the current of the DMX side while sending. On a short circuit between the two data wires the firmware switches the driver off, reports a fault and tries again every 30 seconds. A short circuit of a single wire to the DMX common, or another wiring fault, is recognised only when the average current exceeds the threshold; this depends on the transmitted values (design values, not measured). From V1.2, on the Nano LAN from V1.1, on the Duo from V1.0.</sub>
 
 ## Notes on the table
 
 - The values in the table are design values of the revisions in the row "Revision in this table". The current limits of the electronic fuses have not been measured on a board. Details are on the pages of the boards.
 - The Nano USB is the smallest board of the family. In addition to the basic circuit it has 10 test points, an LED for the DMX channel and a third mounting hole.
-- The DMX side is separated from the logic side by a copper-free band of 3.0 mm on all four copper layers. Only the transceiver ISO3088, the isolated DC/DC converter B0505S-1WR3 and, where fitted, the Y capacitor cross this band; at their pins the distances are given by the parts. On the Duo a band of the same width also separates the two channels from each other.
+- The DMX side is separated from the logic side by a copper-free band of 3.0 mm on all four copper layers. Only the transceiver ISO1410B (ISO3088 in the earlier revisions), the isolated DC/DC converter B0505S-1WR3 and, where fitted, the Y capacitor cross this band; at their pins the distances are given by the parts. On the Duo a band of the same width also separates the two channels from each other.
 - The firmware needs the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521), which is not merged yet (see the section Firmware below).
 - The preview pictures are 3D views of the revisions in the row "Revision in this table", rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
 
 ## Common properties
 
-- DMX512 port with the isolation circuit of the [IR-RF-Controller](../IR-RF-Controller/) from revision V2.6: transceiver ISO3088, isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 for the isolated supply, series resistors of 4.7 ohm (10 ohm in the revisions V1.0 of Nano USB, Mini USB and Mini LAN) and a protection diode PSM712 at the bus lines. From revision V1.1 (Nano LAN, Duo USB and Duo LAN: V1.0), the supply of the isolated DC/DC converter has a filter.
+- DMX512 port with the isolation circuit of the [IR-RF-Controller](../IR-RF-Controller/) from revision V2.6: transceiver ISO1410B (ISO3088 in the earlier revisions: Nano USB, Mini USB and Mini LAN up to V1.2, Nano LAN up to V1.1, Duo USB and Duo LAN V1.0), isolated DC/DC converter B0505S-1WR3, linear regulator TLV76750 for the isolated supply, series resistors of 4.7 ohm (10 ohm in the revisions V1.0 of Nano USB, Mini USB and Mini LAN) and a protection diode PSM712 at the bus lines. From revision V1.1 (Nano LAN, Duo USB and Duo LAN: V1.0), the supply of the isolated DC/DC converter has a filter.
 - All XLR sockets are female.
 - Each DMX port can receive or send. The firmware selects the direction. After every start the port receives, and the driver is off.
 - The 120 ohm termination is set with a jumper and is not changed by the firmware.
@@ -97,8 +97,9 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | [**V1.0**](Nano-USB/V1.0/README.md) | [**V1.0**](Mini-USB/V1.0/README.md) | [**V1.0**](Duo-USB/V1.0/README.md) | [**V1.0**](Nano-LAN/V1.0/README.md) | [**V1.0**](Mini-LAN/V1.0/README.md) | [**V1.0**](Duo-LAN/V1.0/README.md) |
-| [**V1.1**](Nano-USB/V1.1/README.md) | [**V1.1**](Mini-USB/V1.1/README.md) | – | [**V1.1**](Nano-LAN/V1.1/README.md) | [**V1.1**](Mini-LAN/V1.1/README.md) | – |
-| [**V1.2**](Nano-USB/V1.2/README.md) | [**V1.2**](Mini-USB/V1.2/README.md) | – | – | [**V1.2**](Mini-LAN/V1.2/README.md) | – |
+| [**V1.1**](Nano-USB/V1.1/README.md) | [**V1.1**](Mini-USB/V1.1/README.md) | [**V1.1**](Duo-USB/V1.1/README.md) | [**V1.1**](Nano-LAN/V1.1/README.md) | [**V1.1**](Mini-LAN/V1.1/README.md) | [**V1.1**](Duo-LAN/V1.1/README.md) |
+| [**V1.2**](Nano-USB/V1.2/README.md) | [**V1.2**](Mini-USB/V1.2/README.md) | – | [**V1.2**](Nano-LAN/V1.2/README.md) | [**V1.2**](Mini-LAN/V1.2/README.md) | – |
+| [**V1.3**](Nano-USB/V1.3/README.md) | [**V1.3**](Mini-USB/V1.3/README.md) | – | – | [**V1.3**](Mini-LAN/V1.3/README.md) | – |
 
 All revisions have the status design.
 
@@ -135,22 +136,22 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Nano USB](Nano-USB/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, einer LED für den DMX-Kanal und einem dritten Befestigungsloch | Fassung V1.2 mit dem Status Entwurf. |
-| [Mini USB](Mini-USB/README.md#deutsch) | 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.2 mit dem Status Entwurf. |
-| [Duo USB](Duo-USB/README.md#deutsch) | 2 unabhängige DMX-Kanäle mit jeweils eigener galvanischer Trennung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.0 mit dem Status Entwurf. |
+| [Nano USB](Nano-USB/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, einer LED für den DMX-Kanal und einem dritten Befestigungsloch | Fassung V1.3 mit dem Status Entwurf. |
+| [Mini USB](Mini-USB/README.md#deutsch) | 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.3 mit dem Status Entwurf. |
+| [Duo USB](Duo-USB/README.md#deutsch) | 2 unabhängige DMX-Kanäle mit jeweils eigener galvanischer Trennung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.1 mit dem Status Entwurf. |
 
 ### LAN
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Nano LAN](Nano-LAN/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3 | Fassung V1.1 mit dem Status Entwurf. |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.2 mit dem Status Entwurf. |
-| [Duo LAN](Duo-LAN/README.md#deutsch) | wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.0 mit dem Status Entwurf. |
+| [Nano LAN](Nano-LAN/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3 | Fassung V1.2 mit dem Status Entwurf. |
+| [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.3 mit dem Status Entwurf. |
+| [Duo LAN](Duo-LAN/README.md#deutsch) | wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.1 mit dem Status Entwurf. |
 
 | | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Vorschau | <img src="images/DMX-Nano-USB_V1.2_3d.png" width="130" alt="3D-Ansicht des DMX Nano USB V1.2"> | <img src="images/DMX-Mini-USB_V1.2_3d.png" width="130" alt="3D-Ansicht des DMX Mini USB V1.2"> | <img src="images/DMX-Duo-USB_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Duo USB V1.0"> | <img src="images/DMX-Nano-LAN_V1.1_3d.png" width="130" alt="3D-Ansicht des DMX Nano LAN V1.1"> | <img src="images/DMX-Mini-LAN_V1.2_3d.png" width="130" alt="3D-Ansicht des DMX Mini LAN V1.2"> | <img src="images/DMX-Duo-LAN_V1.0_3d.png" width="130" alt="3D-Ansicht des DMX Duo LAN V1.0"> |
-| Fassung in dieser Tabelle | V1.2 | V1.2 | V1.0 | V1.1 | V1.2 | V1.0 |
+| Vorschau | <img src="images/DMX-Nano-USB_V1.3_3d.png" width="130" alt="3D-Ansicht des DMX Nano USB V1.3"> | <img src="images/DMX-Mini-USB_V1.3_3d.png" width="130" alt="3D-Ansicht des DMX Mini USB V1.3"> | <img src="images/DMX-Duo-USB_V1.1_3d.png" width="130" alt="3D-Ansicht des DMX Duo USB V1.1"> | <img src="images/DMX-Nano-LAN_V1.2_3d.png" width="130" alt="3D-Ansicht des DMX Nano LAN V1.2"> | <img src="images/DMX-Mini-LAN_V1.3_3d.png" width="130" alt="3D-Ansicht des DMX Mini LAN V1.3"> | <img src="images/DMX-Duo-LAN_V1.1_3d.png" width="130" alt="3D-Ansicht des DMX Duo LAN V1.1"> |
+| Fassung in dieser Tabelle | V1.3 | V1.3 | V1.1 | V1.2 | V1.3 | V1.1 |
 | Status | Entwurf | Entwurf | Entwurf | Entwurf | Entwurf | Entwurf |
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Firmware | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome |
@@ -192,19 +193,19 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 <sub>*11 Nano USB, Mini USB und Nano LAN: 10, Mini LAN: 12, Duo USB: 14, Duo LAN: 16 Testpunkte für Versorgungen und Signale.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
 <sub>*13 IEEE 802.3af; PoE hat Vorrang vor USB-C, die Umschaltung braucht keine Firmware.</sub><br>
-<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut (Auslegungswerte, nicht gemessen). Ab der V1.2, beim Nano LAN ab der V1.1, beim Duo ab der V1.0.</sub>
+<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss zwischen den beiden Datenadern schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut. Ein Kurzschluss einer einzelnen Ader gegen die DMX-Masse oder ein anderer Verdrahtungsfehler wird nur erkannt, wenn der mittlere Strom die Schwelle überschreitet; das hängt von den gesendeten Werten ab (Auslegungswerte, nicht gemessen). Ab der V1.2, beim Nano LAN ab der V1.1, beim Duo ab der V1.0.</sub>
 
 ## Hinweise zur Tabelle
 
 - Die Werte in der Tabelle sind Auslegungswerte der Fassungen in der Zeile „Fassung in dieser Tabelle“. Die Strombegrenzung der elektronischen Sicherungen ist nicht an einer Platine gemessen. Einzelheiten stehen auf den Seiten der Platinen.
 - Der Nano USB ist die kleinste Platine der Familie. Zusätzlich zur Grundschaltung hat er 10 Testpunkte, eine LED für den DMX-Kanal und ein drittes Befestigungsloch.
-- Die DMX-Seite ist von der Logikseite durch ein kupferfreies Band von 3,0 mm auf allen vier Kupferlagen getrennt. Nur der Baustein ISO3088, der getrennte DC/DC-Wandler B0505S-1WR3 und, wo vorhanden, der Y-Kondensator überbrücken dieses Band; an ihren Anschlüssen geben die Bauteile die Abstände vor. Beim Duo trennt ein gleich breites Band auch die beiden Kanäle voneinander.
+- Die DMX-Seite ist von der Logikseite durch ein kupferfreies Band von 3,0 mm auf allen vier Kupferlagen getrennt. Nur der Baustein ISO1410B (ISO3088 in den früheren Fassungen), der getrennte DC/DC-Wandler B0505S-1WR3 und, wo vorhanden, der Y-Kondensator überbrücken dieses Band; an ihren Anschlüssen geben die Bauteile die Abstände vor. Beim Duo trennt ein gleich breites Band auch die beiden Kanäle voneinander.
 - Die Firmware braucht die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521), der noch nicht übernommen ist (siehe den Abschnitt Firmware weiter unten).
 - Die Vorschaubilder sind 3D-Ansichten der Fassungen in der Zeile „Fassung in dieser Tabelle“, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
 
 ## Gemeinsame Eigenschaften
 
-- DMX512-Anschluss mit der Trennschaltung des [IR-RF-Controllers](../IR-RF-Controller/README.md#deutsch) ab der Fassung V2.6: Baustein ISO3088, getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 für die getrennte Versorgung, Reihenwiderstände von 4,7 Ohm (10 Ohm in den Fassungen V1.0 von Nano USB, Mini USB und Mini LAN) und eine Schutzdiode PSM712 an den Busleitungen. Ab der Fassung V1.1 (Nano LAN, Duo USB und Duo LAN: V1.0) hat die Versorgung des getrennten DC/DC-Wandlers ein Filter.
+- DMX512-Anschluss mit der Trennschaltung des [IR-RF-Controllers](../IR-RF-Controller/README.md#deutsch) ab der Fassung V2.6: Baustein ISO1410B (ISO3088 in den früheren Fassungen: Nano USB, Mini USB und Mini LAN bis V1.2, Nano LAN bis V1.1, Duo USB und Duo LAN V1.0), getrennter DC/DC-Wandler B0505S-1WR3, Linearregler TLV76750 für die getrennte Versorgung, Reihenwiderstände von 4,7 Ohm (10 Ohm in den Fassungen V1.0 von Nano USB, Mini USB und Mini LAN) und eine Schutzdiode PSM712 an den Busleitungen. Ab der Fassung V1.1 (Nano LAN, Duo USB und Duo LAN: V1.0) hat die Versorgung des getrennten DC/DC-Wandlers ein Filter.
 - Alle XLR-Buchsen sind weiblich.
 - Jeder DMX-Anschluss kann empfangen oder senden. Die Firmware wählt die Richtung. Nach jedem Start empfängt der Anschluss, und der Treiber ist aus.
 - Der Abschluss mit 120 Ohm wird mit einer Steckbrücke gesetzt und von der Firmware nicht verändert.
@@ -218,8 +219,9 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | [**V1.0**](Nano-USB/V1.0/README.md#deutsch) | [**V1.0**](Mini-USB/V1.0/README.md#deutsch) | [**V1.0**](Duo-USB/V1.0/README.md#deutsch) | [**V1.0**](Nano-LAN/V1.0/README.md#deutsch) | [**V1.0**](Mini-LAN/V1.0/README.md#deutsch) | [**V1.0**](Duo-LAN/V1.0/README.md#deutsch) |
-| [**V1.1**](Nano-USB/V1.1/README.md#deutsch) | [**V1.1**](Mini-USB/V1.1/README.md#deutsch) | – | [**V1.1**](Nano-LAN/V1.1/README.md#deutsch) | [**V1.1**](Mini-LAN/V1.1/README.md#deutsch) | – |
-| [**V1.2**](Nano-USB/V1.2/README.md#deutsch) | [**V1.2**](Mini-USB/V1.2/README.md#deutsch) | – | – | [**V1.2**](Mini-LAN/V1.2/README.md#deutsch) | – |
+| [**V1.1**](Nano-USB/V1.1/README.md#deutsch) | [**V1.1**](Mini-USB/V1.1/README.md#deutsch) | [**V1.1**](Duo-USB/V1.1/README.md#deutsch) | [**V1.1**](Nano-LAN/V1.1/README.md#deutsch) | [**V1.1**](Mini-LAN/V1.1/README.md#deutsch) | [**V1.1**](Duo-LAN/V1.1/README.md#deutsch) |
+| [**V1.2**](Nano-USB/V1.2/README.md#deutsch) | [**V1.2**](Mini-USB/V1.2/README.md#deutsch) | – | [**V1.2**](Nano-LAN/V1.2/README.md#deutsch) | [**V1.2**](Mini-LAN/V1.2/README.md#deutsch) | – |
+| [**V1.3**](Nano-USB/V1.3/README.md#deutsch) | [**V1.3**](Mini-USB/V1.3/README.md#deutsch) | – | – | [**V1.3**](Mini-LAN/V1.3/README.md#deutsch) | – |
 
 Alle Fassungen haben den Status Entwurf.
 
