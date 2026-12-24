@@ -14,6 +14,8 @@
 #   - DMX OUT (isolated, ISO3088 U7, connector J10): 13 channels of a fog machine (example, see the note below)
 #     with warm-up lock, fog burst and automatic switch-off after a maximum time. The DMX OUT driver
 #     is off after every start; the switch "DMX OUT transmitter" turns it on.
+#   - Restart while DMX OUT was transmitting (crash, watchdog, supply dip, OTA update): the value 0 is sent on all
+#     channels for 10 s, then the driver is off (package dmx_startnull.yaml).
 #   - Loss of Home Assistant: DMX OUT continues to send. After the hold time (15 min, adjustable) the fog is switched off,
 #     all DMX OUT channels are set to 0 and sending continues (package dmx_haltezeit.yaml). The fog is limited by
 #     fog_watchdog on the board, with and without Home Assistant. No restart because of a missing connection.
@@ -109,6 +111,10 @@ substitutions:
   # Minutes until all channels are set to 0 (0 = keep the last values). Value for the first installation; afterwards the
   # number "DMX hold time without Home Assistant" applies, which is stored on the board.
   dmx_hold_min: "15"
+  # ---- DMX OUT after a restart ----------------------------------------
+  # Seconds in which the value 0 is sent on all channels after a restart, if the port was transmitting before (package
+  # dmx_startnull.yaml).
+  dmx_start_zero_s: "10"
 
 packages:
   # DMX OUT driver current guard. One shunt for both ISO3088; DMX IN never transmits.
@@ -126,6 +132,11 @@ packages:
   dmx_hold: !include
     file: dmx_haltezeit.yaml
     vars: {hold_min: "${dmx_hold_min}", ha_client: "Home Assistant", dmx_buses: "id(dmx_bus)", keep_lights: "id(power_led), id(led_s1), id(led_s2), id(lan_led)"}
+  # DMX OUT after a restart: if the port was transmitting, send the value 0 for a limited time (crash, watchdog, supply dip,
+  # OTA update). The driver stays off if the port was not transmitting or if another DMX transmitter is on the line.
+  start_zero_out: !include
+    file: dmx_startnull.yaml
+    vars: {k: "OUT", uart_num: "1", rx_pin: "37", sender_switch: dmx_out_sender, zero_s: "${dmx_start_zero_s}"}
 
 esphome:
   name: ${name}
@@ -133,17 +144,17 @@ esphome:
   project:
     name: esp32-boards.ir-rf-controller
     version: "3.1.1"
-  on_boot:
-    priority: -100
-    then:
-      # Safe start: no fog, all DMX OUT channels 0.
-      - script.execute: dmx_all_off
-      # Timing of the transmitted packet (ANSI E1.11-2024 table 6: BREAK at least 92 us, MAB at least 12 us).
-      # BREAK 176 us is the typical value of the table; MAB 20 us leaves a margin for receivers that measure
-      # the MAB tightly.
-      - lambda: |-
-          dmx_set_break_len(DMX_NUM_1, 176);
-          dmx_set_mab_len(DMX_NUM_1, 20);
+  on_boot:      # a list, so that the entry of the package dmx_startnull.yaml is kept
+    - priority: -100
+      then:
+        # Safe start: no fog, all DMX OUT channels 0.
+        - script.execute: dmx_all_off
+        # Timing of the transmitted packet (ANSI E1.11-2024 table 6: BREAK at least 92 us, MAB at least 12 us).
+        # BREAK 176 us is the typical value of the table; MAB 20 us leaves a margin for receivers that measure
+        # the MAB tightly.
+        - lambda: |-
+            dmx_set_break_len(DMX_NUM_1, 176);
+            dmx_set_mab_len(DMX_NUM_1, 20);
 
 esp32:
   board: esp32-s3-devkitc-1          # module ESP32-S3-WROOM-1-N8 (8 MB flash, no PSRAM)
@@ -177,17 +188,13 @@ ota:
   - platform: esphome
     id: ota_esphome
     # The main loop stops during an update: no DMX frames, no timers (fog_watchdog) and no current guard
-    # (no ADC reading). Switch the fog off, send one frame with the new values, then switch the driver off
+    # (no ADC reading). Switch the fog off, send five frames with the value 0, then switch the driver off
     # (DE low) before the transfer starts. The switch "DMX OUT transmitter" follows; its script waits 200 ms,
     # and this wait would only run out after the transfer, so DE is switched off directly here.
     on_begin:
       - switch.turn_off: fog
-      - lambda: |-
-          dmx_wait_sent(DMX_NUM_1, pdMS_TO_TICKS(40));           // the running frame ends
-          dmx_write_slot(DMX_NUM_1, ${ch_fog}, 0);
-          dmx_send_num(DMX_NUM_1, DMX_PACKET_SIZE);              // one frame with fog = 0
-          dmx_wait_sent(DMX_NUM_1, pdMS_TO_TICKS(40));           // it is sent (23 ms)
-          id(dmx_out_de).turn_off();
+      - script.execute: { id: dmxOUT_zero_frames, frames: 5 }    # all channels 0, about 0.12 s
+      - output.turn_off: dmx_out_de
       - switch.turn_off: dmx_out_sender
 
 # The component "ethernet" of ESPHome 2026.12.2 has no option "reboot_timeout": it does not restart the board.
@@ -393,7 +400,8 @@ switch:
       - output.set_level: { id: dmx_fog, level: 0 }
       - switch.template.publish: { id: fog, state: false }
 
-  # DMX OUT driver (U7). Off after every start; it is not restored after a restart.
+  # DMX OUT driver (U7). Off after every start; it is not restored after a restart. If it was on before the restart,
+  # it is switched on for ${dmx_start_zero_s} s and sends only the value 0 (package dmx_startnull.yaml).
   # Switch it on only with SW3 in position TERM. In position THRU, U7 is on the same line as the
   # console at DMX IN, and both drivers would work against each other.
   # Before the driver is switched off, all DMX OUT channels are set to 0 and sent for 0.2 s.
@@ -405,6 +413,7 @@ switch:
     restore_mode: ALWAYS_OFF
     turn_on_action:
       - script.stop: dmx_transmitter_off
+      - script.execute: dmxOUT_sending      # stored in flash before the driver is on (package dmx_startnull.yaml)
       - output.turn_on: dmx_out_de
     turn_off_action:
       - script.execute: dmx_transmitter_off
@@ -849,6 +858,7 @@ script:
       - script.execute: dmx_all_off
       - delay: 200ms
       - output.turn_off: dmx_out_de
+      - script.execute: dmxOUT_silent       # the last frames had the value 0: nothing to do after a restart
 
   - id: dmx_all_off
     then:
