@@ -4,7 +4,7 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-<img src="../images/USB-C-Guard-60-ECO_V1.0_3d.png" alt="3D view of the USB-C Guard 60 ECO V1.0" width="640">
+<img src="../images/USB-C-Guard-60-ECO_V1.1_3d.png" alt="3D view of the USB-C Guard 60 ECO V1.1" width="640">
 
 *3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
@@ -47,7 +47,8 @@ Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free 
 
 | Revision | Status | Content |
 |---|---|---|
-| [**V1.0**](V1.0/README.md) | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration; enclosure (3D-printed, design) |
+| [**V1.1**](V1.1/README.md) | design | solder paste on the shell tabs of the receptacle, watchdog in the firmware; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration; enclosure (3D-printed, design) |
+| [V1.0](V1.0/README.md) | design | first revision; the shell tabs of the receptacle J1 must be soldered by hand; replaced by V1.1 |
 
 ## Licence
 
@@ -64,7 +65,7 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-<img src="../images/USB-C-Guard-60-ECO_V1.0_3d.png" alt="3D-Ansicht des USB-C Guard 60 ECO V1.0" width="640">
+<img src="../images/USB-C-Guard-60-ECO_V1.1_3d.png" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1" width="640">
 
 *3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
@@ -107,7 +108,8 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 
 | Fassung | Status | Inhalt |
 |---|---|---|
-| [**V1.0**](V1.0/README.md#deutsch) | Entwurf | Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
+| [**V1.1**](V1.1/README.md#deutsch) | Entwurf | Lotpaste an den Laschen der Buchse, Watchdog in der Firmware; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
+| [V1.0](V1.0/README.md#deutsch) | Entwurf | erste Fassung; die Laschen der Buchse J1 müssen von Hand gelötet werden; ersetzt durch die V1.1 |
 
 ## Lizenz
 
