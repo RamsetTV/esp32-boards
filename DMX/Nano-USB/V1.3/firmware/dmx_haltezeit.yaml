@@ -1,0 +1,116 @@
+# ---------------------------------------------------------------------
+#  DMX OUT without Home Assistant (hold time)
+#
+#  Function:
+#    - While Home Assistant is not connected, a transmitting port continues to send its last values.
+#    - After the hold time ("DMX hold time without Home Assistant", in minutes) all DMX OUT channels of
+#      all ports are set to 0 once. A transmitting port continues to send, now with the value 0.
+#    - Hold time 0: the last values are kept without a time limit.
+#    - When Home Assistant connects again, the hold time starts anew. The transmitter switches are not
+#      changed. The DMX OUT lights are switched off together with the channels, so Home Assistant shows
+#      what is sent. The values from before are not restored.
+#    - The script dmx_hold_expired is empty here. A board with further DMX OUT functions (for example a fog switch) adds
+#      its actions with "!extend dmx_hold_expired". They run directly before the channels are set to 0.
+#    - The time also runs after a start without Home Assistant. In the delivered state this has no effect:
+#      after a start all ports receive and all DMX OUT values are 0.
+#    - While Home Assistant is not connected, a warning is set, so that the status LED STAT blinks.
+#
+#  Only a connection from Home Assistant counts: a client that has subscribed to the states and whose name
+#  begins with ${ha_client}. A log connection of ESPHome does not count (it also subscribes to the states,
+#  its name is "ESPHome Logs ..."). Another controller that uses the ESPHome API needs its own
+#  client name in ${ha_client}.
+#
+#  A connection that breaks without being closed (for example power failure of the Home Assistant computer) is
+#  detected by the keepalive of the API after at most about 2.5 minutes. The hold time starts then.
+#
+#  The board configuration also needs "reboot_timeout: 0s" in the blocks "api" and "wifi". Without it ESPHome
+#  restarts the board after 15 minutes without a connection.
+#
+#  Use (once per board):
+#    packages:
+#      dmx_hold: !include
+#        file: dmx_haltezeit.yaml
+#        vars:
+#          hold_min: "15"                              # hold time after the first installation in minutes
+#          ha_client: "Home Assistant"                 # beginning of the client name
+#          dmx_buses: "id(dmx1_bus), id(dmx2_bus)"     # all dmx hubs
+#          keep_lights: "id(led_stat)"                 # lights that are not DMX channels; all other lights
+#                                                      # are switched off after the hold time
+# ---------------------------------------------------------------------
+
+globals:
+  - id: dmx_ha_tick                 # time of the last check (ms)
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx_ha_away                 # time without Home Assistant (ms)
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+  - id: dmx_ha_zeroed               # true = the channels were set to 0 since Home Assistant was lost
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+number:
+  - platform: template
+    name: "DMX hold time without Home Assistant"
+    id: dmx_hold_time
+    icon: mdi:timer-outline
+    entity_category: config
+    unit_of_measurement: min
+    min_value: 0
+    max_value: 1440
+    step: 1
+    mode: box
+    initial_value: ${hold_min}
+    restore_value: true
+    optimistic: true
+
+script:
+  - id: dmx_hold_expired
+    then: []
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          const uint32_t now = millis();
+          const uint32_t step = now - id(dmx_ha_tick);
+          id(dmx_ha_tick) = now;
+
+          // Is Home Assistant connected? (see the header)
+          static const char HA_CLIENT[] = "${ha_client}";
+          bool connected = false;
+          if (api::global_api_server->is_connected(true)) {
+            for (const auto &client : api::global_api_server->active_clients()) {
+              if (strncmp(client->get_name(), HA_CLIENT, sizeof(HA_CLIENT) - 1) == 0) connected = true;
+            }
+          }
+          if (connected) {
+            id(dmx_ha_away) = 0;
+            id(dmx_ha_zeroed) = false;
+            id(dmx_hold_time).status_clear_warning();
+            return;
+          }
+          id(dmx_hold_time).status_set_warning(LOG_STR("Home Assistant not connected"));
+          if (id(dmx_ha_zeroed)) return;
+
+          // the sum stops at its maximum (49 days), it does not start again at 0
+          id(dmx_ha_away) = (id(dmx_ha_away) > UINT32_MAX - step) ? UINT32_MAX : id(dmx_ha_away) + step;
+          const float hold_min = id(dmx_hold_time).state;
+          if (std::isnan(hold_min) || hold_min < 1.0f) return;    // 0 = keep the last values
+          if (id(dmx_ha_away) < (uint32_t) hold_min * 60000UL) return;
+
+          id(dmx_ha_zeroed) = true;
+          ESP_LOGW("dmx_hold", "No connection to Home Assistant for %u min: all DMX OUT channels set to 0", (unsigned) hold_min);
+          id(dmx_hold_expired).execute();
+          // lights first (without transition), so that their state matches the channels
+          light::LightState *const keep[] = {${keep_lights}};
+          for (auto *l : App.get_lights()) {
+            bool skip = false;
+            for (auto *k : keep) skip |= (l == k);
+            if (!skip) l->turn_off().set_transition_length(0).perform();
+          }
+          static const uint8_t ZERO[512] = {};
+          for (auto *bus : {${dmx_buses}}) bus->set_slots(1, ZERO, sizeof(ZERO));

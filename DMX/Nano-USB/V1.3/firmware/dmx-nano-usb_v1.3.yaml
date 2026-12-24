@@ -1,0 +1,21 @@
+# =====================================================================
+#  DMX Nano USB V1.3 - own configuration
+#  Adds the network data and the keys from the file secrets.yaml to the configuration of the board.
+# =====================================================================
+
+packages:
+  board: !include dmx-nano-usb_v1.3_board.yaml
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - id: !extend ota_esphome
+    encryption: {}          # uses the same key as the API
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    password: !secret ap_password
