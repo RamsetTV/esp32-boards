@@ -1,0 +1,5 @@
+Item,Quantity,Description,Dimensions,Manufacturer,Manufacturer Part,LCSC,Position,Alternative
+HS1-HS5,5,"Heatsink with pins, aluminium, black",14 x 14 x 10 mm,XSD,XSD1690-058,C286230,"bottom side, large printed frames",Fischer Elektronik ICK S 14 x 14 x 10
+HS6-HS7,2,"Heatsink with pins, aluminium, black",8.8 x 8.8 x 5 mm,,F12-04-05,C5250879,"bottom side, small printed frames next to the connectors",any heatsink 8.8 x 8.8 x 5 mm
+FAN1,1,"Fan, 5 V DC, at most 0.1 A, three wires with speed signal (open collector, two pulses per turn)",40 x 40 x 10 mm,Noctua,NF-A4x10 5V,,"stand of the enclosure, wires to J3: red = +, black = -, yellow = T",Sunon MF40100V2-1000U-G99
+PAD1-PAD7,7,"Thermal pad, silicone, soft, at least 3 W/mK, cut from one sheet","5 x 13 x 8 x 1.5 mm, 2 x 7.8 x 7.8 x 1.5 mm",NDST,NDST-CP120-T300-1.5T,C2837505,"below the heatsinks, in the marked fields",any soft pad with 1.5 mm
