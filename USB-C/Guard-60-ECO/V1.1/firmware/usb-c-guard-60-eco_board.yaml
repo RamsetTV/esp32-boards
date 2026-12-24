@@ -1,0 +1,102 @@
+# =====================================================================
+#  USB-C Guard 60 ECO V1.1 (USB 2.0, USB PD up to 20 V, 3 A) - ESPHome configuration of the board (without network data and keys)
+#
+#  This file is not compiled on its own. It is included by:
+#    usb-c-guard-60-eco.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
+#    usb-c-guard-60-eco_neutral.yaml  ready-made firmware image, contains no network data and no key
+#  Functions, pin assignment and entities are in usb-c-guard_common.yaml. This file contains the values of the board.
+#
+#  Hardware: shunt RS1 5 mohm, dividers 1 Mohm / 47 kohm, switch 2 x XRS80N06LD with GAQV1123S, comparator U5 LM2903
+#  with reference CJ431
+#
+#  Continuous current: 2.5 A calculated for a board lying free at up to 25 degree C. 3 A are possible for a limited time.
+#  Differences to the Guard 60: switching on only at 5 V, switch-on check, supervision of the voltage drop in the switch,
+#  other temperature model, no operation with a faulty NTC.
+#
+#  Status: design. The board has not been built. The firmware is compiled and simulated, NOT tested on real hardware.
+#  All limits are calculated and have to be checked on the first board.
+#  "Source" names the design document in which the value was decided or calculated.
+# =====================================================================
+
+substitutions:
+  name: usb-c-guard-60-eco
+  friendly_name: USB-C Guard 60 ECO
+  project: usb-c-guard-60-eco
+  board_version: "1.1"
+  # I2C bus: R18 / R19 10 kohm are too weak for a safe rise time at 400 kHz
+  i2c_frequency: 100kHz
+  # ADC range of the voltage dividers. 6 dB: up to 1.3 V at the pin, +-10 mV (data sheet ESP32-C3).
+  adc_attenuation: 6db
+  adc_samples: "16"
+  # Status LED: LED1 with R17 1 kohm: about 1.4 mA at full power, 10 % is as bright as on the other boards
+  led_max_power: 10%
+  led_brightness: "100"       # %, first start; adjustable in Home Assistant, 0 = LED off
+
+packages:
+  common: !include usb-c-guard_common.yaml
+
+usbc_guard:
+  limits:
+    # ---- Voltage ----
+    # Divider: (1 Mohm + 47 kohm) / 47 kohm, R3-R6 in the schematic
+    divider: 22.277
+    # A side above 3.0 V carries voltage, below 0.55 V it is without voltage. Source: ECO plan 7 and 14.5 (as Guard 60).
+    v_present: 3.0
+    v_dead: 0.55
+    # Switching on only up to 6.0 V (measured, true at most 6.35 V). Source: ECO plan 14.2, safe operating area of the MOSFETs
+    # with large loads. A 9 V source is never read below 6.0 V. The devices negotiate a higher voltage after switching on.
+    v_on_max: 6.0
+    # Slow overvoltage switch-off by the ADC (both sides, 300 ms). Source: ECO plan 14.7: true 22.35 ... 23.65 V
+    v_over_adc: 23.0
+    # Overvoltage in hardware, INA237 register BOVL = 1C20h, side A. Source: ECO plan 14.6, above 22.15 V (PPS)
+    # In addition the comparator U5 switches off both sides at 22.35 ... 25.98 V without the firmware.
+    v_trip: 22.5
+    # ---- Current ----
+    # Shunt RS1, bill of materials: 5 mohm 1 % (C201272). Range +-40.96 mV = +-8.19 A
+    shunt_ohm: 0.005
+    # Off above 3.2 A for longer than 1 s. Source: ECO plan 1 (as Guard 60)
+    i_limit: 3.2
+    # Short circuit in hardware, +-32.5 mV, registers SOVL = 6590h / SUVL = 9A70h. Source: ECO plan 14.6
+    i_trip: 6.5
+    # ---- Temperature ----
+    # Estimated temperature of the plug connection. Off at 70 degree C = connector limit 85 degree C - 15 K; warning at 66;
+    # on again below 64 (with the current at the switch-off). Source: ECO plan 9 and 14.8 (2026-12-22).
+    t_warn: 66.0
+    t_off: 70.0
+    t_back: 64.0
+    # Self-heating of the plug contact above the pads: 30 K at 5 A = 1.2 K/A^2 (limit of the USB Type-C specification)
+    t_self: 1.2
+    # The INA237 current can be up to 2.1 % too low. Source: circuit plan 5.4 of the Guard 60, same shunt
+    i_factor: 1.025
+    # Sensor RT1 at the plug J2. Line 1 = receptacle J1, line 2 = plug J2, the higher value counts. Source: thermal model
+    # of the ECO plan 9, calculated again for the position of RT1 in the layout (x 69.71 mm; the plan used x 71.2 mm with
+    # k1 0.96 / 0.17).
+    ntc_line1: {k0: -3.3, k1: 1.10}
+    ntc_line2: {k0: 0.0, k1: 0.32}
+    # Nominal 3.3 V supply of this board: 3.27 V. Source: ECO plan 14.8
+    ntc_vref: 3.27
+    ntc_error: 4.5
+    # NTC faulty: output off, no replacement by the chip temperature. Source: ECO plan 12.6
+    chip_mode: "off"
+    # Warmer connector above the chip temperature, thermal model of the ECO plan, chip at x 12.6 mm. Calculated here.
+    chip_line: {k0: 9.0, k1: 0.28}
+    chip_error: 2.0
+    # Below about 0 degree C the NTC is outside its measuring range. As long as the chip is colder than 15 degree C as well,
+    # its temperature takes over with this line for the plug J2. Same line as chip_line.
+    cold_line: {k0: 9.0, k1: 0.28}
+    # INA237 TEMP_LIMIT, switch-off in hardware: at most 75 degree C (2580h), taken over from the Guard 60 (ECO plan 14.8).
+    # The switch-off with a partly conducting MOSFET was not calculated for this board.
+    t_chip_trip: 75.0
+    # Behind this limit the connector stays below t_hw = 85 degree C (rating of the connectors). The limit falls with the
+    # current: 85 - chip_error - k0 - (t_self + k1) x (1.025 x I)^2, 74 degree C without load, 58 at 3.2 A. It stays
+    # above the temperature at which the rule above switches off, so it only acts if this rule fails. Calculated.
+    t_hw: 85.0
+    # INA237 conversion: bus, shunt and temperature 1052 us each, average of 4. Source: short-circuit design (2026-12-20).
+    # A short circuit at 20 V stays inside the safe operating area with it (calculated, source capacitors up to 4700 uF).
+    adc_config: 0xFB69
+    # Switch-on check: 500 ms with fast conversion of the shunt voltage (280 us, register AAE8h). Source: ECO plan 14.5
+    on_check: 500
+    # ---- Only on this board ----
+    # Resistance between the voltage dividers: RS1 + 2 x MOSFET + copper = 17.8 mohm. Off if the voltage drop is more than
+    # 0.35 V too high for longer than 1 s. Source: ECO plan 14.3
+    drop_ohm: 0.0178

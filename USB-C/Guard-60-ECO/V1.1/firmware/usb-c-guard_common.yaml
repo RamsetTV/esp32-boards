@@ -1,0 +1,376 @@
+# =====================================================================
+#  USB-C Guard - common part of the ESPHome configuration for Guard 60 and Guard 60 ECO
+#  (without network data and keys)
+#
+#  This file is not compiled on its own. It is included by the file usb-c-guard-<board>_board.yaml, which contains the
+#  values of the board (shunt, limits, temperature model).
+#
+#  Module: ESP32-C3-MINI-1-H4X (4 MB flash). Framework: ESP-IDF. Compiled with ESPHome 2026.12.2.
+#
+#  Status: design. The boards have not been built. The firmware is compiled and its protection logic was simulated on a
+#  computer. It has NOT been tested on real hardware.
+#
+#  Safety principle
+#   - The output is off as long as the firmware does not switch it on. After plugging in, after a reset by the watchdog and
+#     without the 3.3 V supply the pull-down R8 holds the driver input low. A crash only restarts the processor: the driver pin
+#     keeps its level until the restarted program sets it low at the very beginning, after about half a second (estimate).
+#     Until then the limits in hardware apply. In safe mode the output is off as well.
+#   - All protection runs on the board. It does not need Wi-Fi or Home Assistant.
+#   - Short circuit, overvoltage and an overheated measuring chip are switched off by the hardware (INA237 ALERT and a
+#     comparator on the line TRIP#). If the main loop stands still for 3 s while the output is on, a watchdog in hardware
+#     resets the ESP32 and the output goes off. The output can only be switched on after the limits were written to the INA237 and
+#     read back.
+#   - Protection logic: components/usbc_guard/guard_core.cpp.
+#
+#  Pin assignment (the same on both boards, taken from the netlists)
+#   GPIO | Module pad | Net       | Function
+#   -----+------------+-----------+--------------------------------------------------------------
+#     0  | 12         | ADC_A     | voltage of side A (receptacle), divider
+#     1  | 13         | ADC_B     | voltage of side B (plug), divider
+#     3  | 6          | ALERT#    | reads the trip line TRIP# through 10 kohm (low = hardware has switched off)
+#     4  | 18         | ADC_NTC   | temperature sensor RT1 at the plug J2 (NTC to GND, 10 kohm to 3.3 V)
+#     5  | 19         | LED_STAT  | status LED (red), PWM
+#    10  | 16         | DRV       | driver of the switch (high = on), pull-down R8
+#    18  | 26         | SDA       | I2C, INA237 at address 0x40
+#    19  | 27         | SCL       | I2C
+#  20/21 | 30 / 31    | RXD0/TXD0 | UART0: programming pads and log (115200 baud)
+#  GPIO2, GPIO8 and GPIO9 are strapping pins with pull-ups; the firmware does not use them.
+#  ESPHome warns that GPIO18 / GPIO19 belong to the USB-Serial-JTAG interface. This is intended, the boards do not use it.
+# =====================================================================
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: esp32-boards.${project}
+    version: ${board_version}
+
+esp32:
+  variant: ESP32C3
+  flash_size: 4MB
+  cpu_frequency: 80MHZ      # lower own consumption: less heat next to the plug J2
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [usbc_guard]
+
+logger:
+  hardware_uart: UART0      # GPIO18 / GPIO19 (USB-Serial-JTAG) carry the I2C bus
+  level: INFO
+
+# ---------------------------------------------------------------------
+#  Network. The file that includes this configuration adds the network data and the keys.
+# ---------------------------------------------------------------------
+api:
+  reboot_timeout: 0s        # no restart without Home Assistant: a restart would interrupt the load
+
+ota:
+  # The main loop stands still during an update by ESPHome. It is only accepted while the output is off (entry "ota" of
+  # usbc_guard); switch the output off first.
+  - platform: esphome
+    id: ota_esphome
+    on_begin:
+      - lambda: 'id(guard_board).set_update(true);'
+    on_error:
+      - lambda: 'id(guard_board).set_update(false);'
+    on_abort:
+      - lambda: 'id(guard_board).set_update(false);'
+  # Upload on the setup page of the access point. The main loop keeps running; the output is switched off at the start.
+  - platform: web_server
+    on_begin:
+      - lambda: 'id(guard_board).set_update(true);'
+    on_error:
+      - lambda: 'id(guard_board).set_update(false);'
+    on_abort:
+      - lambda: 'id(guard_board).set_update(false);'
+
+# After ten starts in a row that were shorter than 10 s, the ESP32 starts in safe mode for 5 min: only Wi-Fi and OTA run,
+# the output is off (the driver pin was set low at the start or is held low by R8).
+safe_mode:
+  boot_is_good_after: 10s
+  num_attempts: 10
+  reboot_timeout: 5min
+
+wifi:
+  output_power: 15dB        # limits the current peaks of the transmitter at a low supply voltage
+  power_save_mode: light
+  reboot_timeout: 0s        # no restart without Wi-Fi
+  # Fallback: access point with setup page, if no known network was found within 90 s. Only in the first 5 min, see below.
+  ap:
+    ssid: "${friendly_name} Setup"
+    ap_timeout: 90s
+  on_connect:
+    - lambda: 'id(wifi_was_connected) = true;'
+
+captive_portal:
+
+globals:
+  - id: wifi_was_connected
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: ap_closed
+    type: bool
+    restore_value: false
+    initial_value: "false"
+  - id: wifi_switched_off
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+# Wi-Fi is switched off completely (also the access point) if there was no connection within the first 5 min after the
+# start. It comes back with the next start (plug in again). Once connected, it stays on and searches after a loss.
+# The access point is only offered in these 5 min. If a known network is lost later, it does not open again: with the
+# ready-made image it has no password and accepts updates.
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          auto *w = wifi::global_wifi_component;
+          if (!id(ap_closed) && millis() >= 300000) {
+            id(ap_closed) = true;
+            w->set_ap_timeout(0);                       // 0 = never open the access point
+            if (id(wifi_was_connected) && w->is_ap_active()) {
+              w->disable();                             // closes it
+              w->enable();                              // searches for the known network again
+            }
+          }
+          if (id(wifi_was_connected) || id(wifi_switched_off)) return;
+          if (w->is_connected()) {
+            id(wifi_was_connected) = true;
+          } else if (millis() >= 300000) {
+            id(wifi_switched_off) = true;
+            ESP_LOGW("guard", "No Wi-Fi connection within 5 min: Wi-Fi is off until the next start");
+            w->disable();
+          }
+
+# ---------------------------------------------------------------------
+#  Protection
+# ---------------------------------------------------------------------
+i2c:
+  id: bus_ina
+  sda: GPIO18
+  scl: GPIO19
+  frequency: ${i2c_frequency}
+  timeout: 10ms             # a blocked bus must not hold up the main loop
+  scan: false
+
+usbc_guard:
+  id: guard_board
+  i2c_id: bus_ina
+  address: 0x40
+  driver_pin: 10
+  trip_pin: 3
+  adc_a: adc_a
+  adc_b: adc_b
+  adc_ntc: adc_ntc
+  ota: ota_esphome          # updates only while the output is off
+  led: led_output
+  text_state: text_state
+  text_message: text_message
+  text_direction: text_direction
+  # limits: see the file of the board
+
+output:
+  - platform: ledc
+    id: led_output
+    pin: GPIO5
+    frequency: 1220Hz
+    max_power: ${led_max_power}
+
+# ---------------------------------------------------------------------
+#  Operation
+# ---------------------------------------------------------------------
+switch:
+  # Shows "on" only while the switch really conducts. Switching on stores the wish in flash: after a power failure or a
+  # restart the output returns to this state as soon as all conditions are met.
+  - platform: template
+    name: "Output"
+    id: output_switch
+    icon: mdi:usb-c-port
+    lambda: 'return id(guard_board).core().is_on();'
+    turn_on_action:
+      - lambda: 'id(guard_board).request(true);'
+    turn_off_action:
+      - lambda: 'id(guard_board).request(false);'
+
+button:
+  # While the output is waiting or in a fault, the switch above shows "off". This button withdraws the wish "on".
+  - platform: template
+    name: "Output off"
+    icon: mdi:power-off
+    on_press:
+      - lambda: 'id(guard_board).request(false);'
+  - platform: template
+    name: "Release loop protection"
+    icon: mdi:lock-open-variant
+    entity_category: config
+    on_press:
+      - lambda: 'id(guard_board).release_lock();'
+  - platform: restart
+    name: "Restart"
+  - platform: safe_mode
+    name: "Restart in safe mode"
+
+number:
+  - platform: template
+    name: "Status LED brightness"
+    id: led_brightness
+    icon: mdi:brightness-6
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 1
+    mode: slider
+    optimistic: true
+    restore_value: true
+    initial_value: ${led_brightness}
+    on_value:
+      - lambda: 'id(guard_board).set_led_brightness(x);'
+
+text_sensor:
+  - platform: template
+    id: text_state
+    name: "State"
+    icon: mdi:state-machine
+  - platform: template
+    id: text_message
+    name: "Message"
+    icon: mdi:message-text
+  - platform: template
+    id: text_direction
+    name: "Direction"
+    icon: mdi:swap-horizontal
+
+# Note for own additions: the component usbc_guard uses the interrupt service of the GPIOs. A further GPIO sensor needs the
+# entry "use_interrupt: false", otherwise it stays silent.
+binary_sensor:
+  - platform: template
+    name: "Requested"
+    icon: mdi:hand-pointing-right
+    lambda: 'return id(guard_board).core().wish();'
+  - platform: template
+    name: "Fault"
+    device_class: problem
+    lambda: 'return id(guard_board).core().state() == guard::State::FAULT;'
+  - platform: template
+    name: "Loop protection"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: 'return id(guard_board).core().locked();'
+  - platform: template
+    name: "Temperature warning"
+    device_class: heat
+    lambda: 'return id(guard_board).core().warning();'
+  - platform: template
+    name: "Temperature sensor fault"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: 'return id(guard_board).core().ntc_bad();'
+  - platform: template
+    name: "Hardware protection ready"
+    entity_category: diagnostic
+    lambda: 'return id(guard_board).core().armed();'
+
+sensor:
+  # Inputs of the protection logic, only used inside the firmware
+  - platform: adc
+    id: adc_a
+    pin: GPIO0
+    attenuation: ${adc_attenuation}
+    samples: ${adc_samples}
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_b
+    pin: GPIO1
+    attenuation: ${adc_attenuation}
+    samples: ${adc_samples}
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_ntc
+    pin: GPIO4
+    attenuation: 12db
+    samples: 16
+    update_interval: 100ms
+    internal: true
+
+  # Values for Home Assistant
+  - platform: template
+    name: "Current"         # positive = from the receptacle (A) to the plug (B)
+    unit_of_measurement: A
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 200ms
+    lambda: 'return id(guard_board).core().current();'
+    filters:
+      - throttle_average: 2s
+  - platform: template
+    name: "Voltage A"       # INA237
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 200ms
+    lambda: 'return id(guard_board).core().voltage_a();'
+    filters:
+      - throttle_average: 2s
+  - platform: template
+    name: "Voltage B"       # ADC of the ESP32, less exact
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 200ms
+    lambda: 'return id(guard_board).core().voltage_b();'
+    filters:
+      - throttle_average: 2s
+  - platform: template
+    name: "Power"
+    unit_of_measurement: W
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 200ms
+    lambda: 'return id(guard_board).core().power();'
+    filters:
+      - throttle_average: 2s
+  - platform: template
+    name: "Connector temperature (estimate)"   # value of the temperature switch-off
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(guard_board).core().t_connector();'
+  - platform: template
+    name: "Temperature at the plug"            # NTC RT1
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(guard_board).core().t_ntc();'
+  - platform: template
+    name: "Measuring chip temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    entity_category: diagnostic
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(guard_board).core().t_chip();'
+  - platform: wifi_signal
+    name: "Wi-Fi signal"
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic
