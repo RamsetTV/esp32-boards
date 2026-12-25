@@ -38,7 +38,7 @@ The images were compiled from the files in this folder with WLED 16.0.1 (build e
 
 The firmware is installed through the onboard USB-C port J3.
 
-1. The board is connected to the computer with a USB cable.
+1. The 12–24 V supply is disconnected. The board is connected to the computer with a USB cable; USB supplies the control electronics.
 2. The file `LED-Controller-Nano_V2.6.2_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32c3 write-flash 0x0 LED-Controller-Nano_V2.6.2_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
 
 ### Download mode
@@ -122,7 +122,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (B
 
 Die Firmware wird über den Onboard-USB-C-Anschluss J3 aufgespielt.
 
-1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
+1. Die 12–24-V-Versorgung wird getrennt. Die Platine wird über ein USB-Kabel mit dem Computer verbunden; USB versorgt die Steuerelektronik.
 2. Die Datei `LED-Controller-Nano_V2.6.2_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32c3 write-flash 0x0 LED-Controller-Nano_V2.6.2_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
 
 ### Download-Modus

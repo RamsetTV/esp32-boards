@@ -61,6 +61,8 @@ The circuit, the parts, the copper layers, the solder mask and the holes are the
 
 Input 12–24 V. Calculated continuous output current (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 3 A, with a 5 A fuse. Semiconductors keep 15 K below their limit, the fuse follows the manufacturer's derating. Keep the data line to the first LED at most about 1.5 m long.
 
+**USB and the 12–24 V supply must not be connected at the same time.** If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).
+
 ## Circuit
 
 The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the [changes of V2.6.1](../V2.6.1/README.md#changes-from-v26). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
@@ -141,6 +143,8 @@ Schaltung, Bauteile, Kupferlagen, Lötstopplack und Bohrungen sind dieselben wie
 ## Belastbarkeit
 
 Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 3 A, Sicherung 5 A. Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherung folgt dem Derating des Herstellers. Die Datenleitung bis zur ersten LED höchstens etwa 1,5 m lang.
+
+**USB und die 12–24-V-Versorgung dürfen nicht gleichzeitig angeschlossen sein.** Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung abgeleitet, nicht getestet).
 
 ## Schaltung
 

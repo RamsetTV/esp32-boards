@@ -45,7 +45,7 @@ The images were compiled from the files in this folder with WLED 16.0.1 (build e
 
 ## First installation
 
-The firmware is installed through the onboard USB-C port J3.
+The firmware is installed through the onboard USB-C port J3. The 12–24 V supply is disconnected first; USB supplies the board during the installation. While 12–24 V are connected, the USB data line raises the supply contact of the USB port through the protection component (calculated: about 1.0 to 1.4 V). A USB-C port that follows the standard then does not switch on its supply, and the computer does not detect the board.
 
 1. The board is connected to the computer with a USB cable.
 2. The file `LED-Controller-Lite_V2.8.1_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Lite_V2.8.1_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
@@ -154,7 +154,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (B
 
 ## Erste Installation
 
-Die Firmware wird über den Onboard-USB-C-Anschluss J3 aufgespielt.
+Die Firmware wird über den Onboard-USB-C-Anschluss J3 aufgespielt. Die 12–24-V-Versorgung wird vorher abgeklemmt; während des Aufspielens versorgt USB die Platine. Liegen 12–24 V an, hebt die USB-Datenleitung über den Schutzbaustein die Spannung am Versorgungskontakt des USB-Anschlusses an (gerechnet: etwa 1,0 bis 1,4 V). Ein USB-C-Anschluss, der sich an die Norm hält, schaltet seine Versorgung dann nicht ein, und der Computer erkennt die Platine nicht.
 
 1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
 2. Die Datei `LED-Controller-Lite_V2.8.1_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Lite_V2.8.1_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.

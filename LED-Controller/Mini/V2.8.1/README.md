@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Newer revision: [V2.8.2](../V2.8.2/README.md).** It adds an electronic fuse in the 5 V supply. In V2.8.1 a single fault of the voltage regulator U10 can raise the 5 V supply to the supply voltage of the board and destroy the parts connected to it (derived from the circuit, not tested).
+
 <!-- checks -->
 ## Checks
 
@@ -148,6 +150,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 # LED-Controller Mini V2.8.1
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Neuere Fassung: [V2.8.2](../V2.8.2/README.md#deutsch).** Sie enthält zusätzlich eine elektronische Sicherung in der 5-V-Versorgung. Bei der V2.8.1 kann ein einzelner Fehler des Spannungsreglers U10 die 5-V-Versorgung auf die Versorgungsspannung der Platine anheben und die angeschlossenen Teile zerstören (aus der Schaltung abgeleitet, nicht getestet).
 
 <!-- checks -->
 ## Prüfungen

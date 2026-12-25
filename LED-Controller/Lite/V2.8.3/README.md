@@ -4,7 +4,7 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-**Newer revision: [V2.8.4](../V2.8.4/README.md).** It adds blocking diodes for the status LEDs of the outputs. The 11 A named below require the fan lid and a running fan; the firmware of this folder does not react to a stopped fan. The firmware of V2.8.4 monitors the fan and also fits V2.8.3 (same pins).
+**Newer revision: [V2.8.4](../V2.8.4/README.md).** It adds blocking diodes for the status LEDs of the outputs. The 11 A named below require the fan lid and a running fan; the firmware of this folder does not react to a stopped fan. The firmware of V2.8.4 monitors the fan and also fits V2.8.3 (same pins). Manufacturing V2.8.4 is not recommended either; the current revision is [V2.8.5](../V2.8.5/README.md).
 
 <!-- checks -->
 ## Checks
@@ -14,7 +14,7 @@
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -23,11 +23,13 @@
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 All parts are the same as in V2.8.2 and were checked there. The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked without deviation.</sub><br>
-<sub>*2 Checked with the Gerber files of V2.8.2. Copper, solder mask, solder paste, holes and outline of V2.8.3 are identical to them; only the printed text has changed.</sub><br>
+<sub>*2 Checked with the Gerber files of V2.8.2. Copper, solder mask, solder paste, holes and outline of V2.8.3 are identical to them; only the printed text has changed. Not passed: the gap at the measuring line, see the note below.</sub><br>
 <sub>*3 Calculated for V2.8.2, not measured; parts and copper are the same: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.3 are the same.</sub><br>
 <sub>*5 Image of V2.8.1; the pin assignment of V2.8.3 is the same.</sub>
 <!-- /checks -->
+
+**Note on the current measurement (2026-12-24): manufacturing this revision is not recommended.** One measuring line of the current measurement (from the measuring resistor RS1 to U5) runs for about 5 mm at a distance of only 0.05 mm beside the supply copper of the same net. Such a narrow gap cannot be manufactured reliably. Where it closes, the displayed current and power are up to about 12 to 17 % too high (calculated, not measured). The current paths and the fuses are not affected. The fault is corrected in [V2.8.5](../V2.8.5/README.md). The design rule check does not report it, because it does not check distances within the same net.
 
 **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
 
@@ -102,7 +104,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-**Neuere Fassung: [V2.8.4](../V2.8.4/README.md#deutsch).** Sie ergänzt Sperrdioden für die Kontroll-LEDs der Ausgänge. Die unten genannten 11 A setzen den Lüfterdeckel und einen laufenden Lüfter voraus; die Firmware dieses Ordners reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.8.4 überwacht den Lüfter und passt auch zur V2.8.3 (gleiche Pins).
+**Neuere Fassung: [V2.8.4](../V2.8.4/README.md#deutsch).** Sie ergänzt Sperrdioden für die Kontroll-LEDs der Ausgänge. Die unten genannten 11 A setzen den Lüfterdeckel und einen laufenden Lüfter voraus; die Firmware dieses Ordners reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.8.4 überwacht den Lüfter und passt auch zur V2.8.3 (gleiche Pins). Auch die Fertigung der V2.8.4 wird nicht empfohlen; die aktuelle Fassung ist die [V2.8.5](../V2.8.5/README.md#deutsch).
 
 <!-- checks -->
 ## Prüfungen
@@ -112,7 +114,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -121,11 +123,13 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Alle Bauteile sind dieselben wie bei der V2.8.2 und dort geprüft. Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind ohne Abweichung geprüft.</sub><br>
-<sub>*2 Geprüft mit den Gerber-Dateien der V2.8.2. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss der V2.8.3 sind damit identisch; nur der Aufdruck ist geändert.</sub><br>
+<sub>*2 Geprüft mit den Gerber-Dateien der V2.8.2. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss der V2.8.3 sind damit identisch; nur der Aufdruck ist geändert. Nicht bestanden: der Spalt an der Messleitung, siehe Hinweis unten.</sub><br>
 <sub>*3 Gerechnet für die V2.8.2, nicht gemessen; Bauteile und Kupfer sind gleich: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.3 sind gleich.</sub><br>
 <sub>*5 Image der V2.8.1; die Pinbelegung der V2.8.3 ist gleich.</sub>
 <!-- /checks -->
+
+**Hinweis zur Strommessung (24.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Eine Messleitung der Strommessung (vom Messwiderstand RS1 zu U5) läuft auf rund 5 mm Länge mit nur 0,05 mm Abstand neben dem Versorgungskupfer desselben Netzes. Ein so schmaler Spalt lässt sich nicht zuverlässig fertigen. Wo er sich schließt, werden Strom und Leistung bis zu etwa 12 bis 17 % zu hoch angezeigt (gerechnet, nicht gemessen). Die Strompfade und die Sicherungen sind nicht betroffen. Der Fehler ist in der [V2.8.5](../V2.8.5/README.md#deutsch) behoben. Die Regelprüfung meldet ihn nicht, weil sie Abstände innerhalb desselben Netzes nicht prüft.
 
 **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
 

@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Newer revision: [V2.8.5](../V2.8.5/README.md).** It adds an electronic fuse in the 5 V supply. In V2.8.4 a single fault of the voltage regulator U10 can raise the 5 V supply to the supply voltage of the board and destroy the parts connected to it (derived from the circuit, not tested).
+
 <!-- checks -->
 ## Checks
 
@@ -12,7 +14,7 @@
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -21,11 +23,13 @@
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The parts are the same as in V2.8.2 and were checked there; the new diodes D5 to D8 are the same part as D13 to D16. The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked without deviation.</sub><br>
-<sub>*2 Checked with the Gerber files of V2.8.2. Since then the four diodes D5 to D8 with their traces and the printed text have changed.</sub><br>
+<sub>*2 Checked with the Gerber files of V2.8.2. Since then the four diodes D5 to D8 with their traces and the printed text have changed. Not passed: the gap at the measuring line, see the note below.</sub><br>
 <sub>*3 Calculated for V2.8.2, not measured; the current paths are the same: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.4 are the same, and the new diodes D5 to D8 are about 1 mm high.</sub><br>
 <sub>*5 Images built for this revision and checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
 <!-- /checks -->
+
+**Note on the current measurement (2026-12-24): manufacturing this revision is not recommended.** One measuring line of the current measurement (from the measuring resistor RS1 to U5) runs for about 5 mm at a distance of only 0.05 mm beside the supply copper of the same net. Such a narrow gap cannot be manufactured reliably. Where it closes, the displayed current and power are up to about 12 to 17 % too high (calculated, not measured). The current limit of the firmware then already acts at about 8.5 to 8.9 A instead of 10 A. The current paths and the fuses are not affected. The fault is corrected in [V2.8.5](../V2.8.5/README.md). The design rule check does not report it, because it does not check distances within the same net.
 
 **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
 
@@ -105,6 +109,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
+**Neuere Fassung: [V2.8.5](../V2.8.5/README.md#deutsch).** Sie enthält zusätzlich eine elektronische Sicherung in der 5-V-Versorgung. Bei der V2.8.4 kann ein einzelner Fehler des Spannungsreglers U10 die 5-V-Versorgung auf die Versorgungsspannung der Platine anheben und die angeschlossenen Teile zerstören (aus der Schaltung abgeleitet, nicht getestet).
+
 <!-- checks -->
 ## Prüfungen
 
@@ -113,7 +119,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -122,11 +128,13 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die Bauteile sind dieselben wie bei der V2.8.2 und dort geprüft; die neuen Dioden D5 bis D8 sind das gleiche Teil wie D13 bis D16. Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind ohne Abweichung geprüft.</sub><br>
-<sub>*2 Geprüft mit den Gerber-Dateien der V2.8.2. Seither sind die vier Dioden D5 bis D8 mit ihren Bahnen und der Aufdruck geändert.</sub><br>
+<sub>*2 Geprüft mit den Gerber-Dateien der V2.8.2. Seither sind die vier Dioden D5 bis D8 mit ihren Bahnen und der Aufdruck geändert. Nicht bestanden: der Spalt an der Messleitung, siehe Hinweis unten.</sub><br>
 <sub>*3 Gerechnet für die V2.8.2, nicht gemessen; die Strompfade sind gleich: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.4 sind gleich, und die neuen Dioden D5 bis D8 sind etwa 1 mm hoch.</sub><br>
 <sub>*5 Images für diese Fassung gebaut und auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>
 <!-- /checks -->
+
+**Hinweis zur Strommessung (24.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Eine Messleitung der Strommessung (vom Messwiderstand RS1 zu U5) läuft auf rund 5 mm Länge mit nur 0,05 mm Abstand neben dem Versorgungskupfer desselben Netzes. Ein so schmaler Spalt lässt sich nicht zuverlässig fertigen. Wo er sich schließt, werden Strom und Leistung bis zu etwa 12 bis 17 % zu hoch angezeigt (gerechnet, nicht gemessen). Die Strombegrenzung der Firmware greift dann schon bei etwa 8,5 bis 8,9 A statt bei 10 A. Die Strompfade und die Sicherungen sind nicht betroffen. Der Fehler ist in der [V2.8.5](../V2.8.5/README.md#deutsch) behoben. Die Regelprüfung meldet ihn nicht, weil sie Abstände innerhalb desselben Netzes nicht prüft.
 
 **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
 
