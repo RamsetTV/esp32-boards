@@ -50,7 +50,7 @@ Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was 
 <sub>*6 PIR motion sensor at the pin header J11.</sub><br>
 <sub>*7 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
 <sub>*8 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
-<sub>*9 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (according to the part number), both with reverse polarity protection; with the DC socket a fuse of 5 A or less is used in F1.</sub><br>
+<sub>*9 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5), both with reverse polarity protection; with the DC socket a fuse of 5 A or less is used in F1.</sub><br>
 <sub>*10 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
 <sub>*11 The USB port of the DevKit is used for firmware updates only; it does not supply the board.</sub>
 
@@ -176,7 +176,7 @@ Bis zum 25.11.2026 hieß die Platine „Light“, bis zum 10.12.2026 „Lite“.
 <sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
 <sub>*7 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
 <sub>*8 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
-<sub>*9 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung), beide mit Verpolungsschutz; bei Versorgung über die DC-Buchse wird in F1 eine Sicherung mit 5 A oder weniger verwendet.</sub><br>
+<sub>*9 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5), beide mit Verpolungsschutz; bei Versorgung über die DC-Buchse wird in F1 eine Sicherung mit 5 A oder weniger verwendet.</sub><br>
 <sub>*10 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
 <sub>*11 Der USB-Anschluss des DevKits dient nur für Firmware-Updates; er versorgt die Platine nicht.</sub>
 

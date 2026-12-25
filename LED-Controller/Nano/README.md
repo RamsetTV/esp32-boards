@@ -40,8 +40,8 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
 <sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter. From V2.6.1: calculated continuous rating 3 A (printed: "OUTPUT - MAX. 3A", up to V2.6.1 in mixed case); data line to the first LED at most about 1.5 m.</sub><br>
 <sub>*3 BOOT button, also used as the button for WLED; the board has no reset button.</sub><br>
-<sub>*4 12–24 V from V2.6.1 (V2.1 to V2.6: 5–24 V). DC socket for plugs 5.5 × 2.1 mm (according to the part number) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
-<sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip.</sub><br>
+<sub>*4 12–24 V from V2.6.1 (V2.1 to V2.6: 5–24 V). DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
+<sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip. USB and the supply voltage of the LED strip must not be connected at the same time. If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).</sub><br>
 <sub>*6 The ESP32-C3 module has Bluetooth; WLED does not use it.</sub>
 
 Board size: 45.7 × 36.8 mm.
@@ -156,8 +156,8 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
 <sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben. Ab V2.6.1: gerechneter Dauerwert 3 A (Aufdruck „OUTPUT - MAX. 3A“, bis V2.6.1 in gemischter Schreibweise); Datenleitung bis zur ersten LED höchstens etwa 1,5 m.</sub><br>
 <sub>*3 BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster.</sub><br>
-<sub>*4 12–24 V ab V2.6.1 (V2.1 bis V2.6: 5–24 V). DC-Buchse für Stecker 5,5 × 2,1 mm (laut Typenbezeichnung) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
-<sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen.</sub><br>
+<sub>*4 12–24 V ab V2.6.1 (V2.1 bis V2.6: 5–24 V). DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
+<sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen. USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein. Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung abgeleitet, nicht getestet).</sub><br>
 <sub>*6 Das ESP32-C3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
 Größe der Platine: 45,7 × 36,8 mm.
