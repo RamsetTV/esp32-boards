@@ -2,11 +2,13 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains boards for USB-C power supplies that are controlled from Home Assistant: the USB-C Guard, which switches and monitors one connection.
+This folder contains boards for USB-C power supplies that are controlled from Home Assistant: the USB-C Guard, which switches and monitors one connection, and the Smart Hub, which distributes the power of one power supply to four ports.
 
 A USB-C Guard is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of overcurrent, short circuit, overvoltage or overheating it switches off. USB Power Delivery and the USB data lines are passed through. The firmware is ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
 
-**Prototypes, work in progress.** All four boards have the status design. All currents, temperatures and shutdown thresholds on these pages are calculated and have not been measured. This also applies to the 5 A of the Guard 100 and the Guard 240.
+The Smart Hub is a USB-C hub with four ports. It distributes the power of one USB-C power supply to these ports. Every port is switched on and off from Home Assistant, and voltage, current and power are measured for each port. In addition, the Smart Hub works as a USB 3.2 Gen 1 hub for a computer. Its firmware is also ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
+
+**Prototypes, work in progress.** All five boards have the status design. All currents, temperatures and shutdown thresholds on these pages are calculated and have not been measured. This also applies to the 5 A of the Guard 100 and the Guard 240 and to the 2.3 A per port of the Smart Hub.
 
 ## Boards
 
@@ -18,6 +20,7 @@ The number in the name of a Guard is the power class in watts.
 | [Guard 60](Guard-60/) | up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family | Revision V1.0 with the status design. |
 | [Guard 100](Guard-100/) | up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.1 with the status design. |
 | [Guard 240](Guard-240/) | up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.1 with the status design. |
+| [Smart Hub](Smart-Hub/) | hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan | Revision V1.0 with the status design. |
 
 ## Comparison of the USB-C Guards
 
@@ -77,11 +80,22 @@ The number in the name of a Guard is the power class in watts.
 - All parts are surface-mounted, on the top side and intended for machine assembly.
 - The Guard 100 and the Guard 240 share one circuit and one layout. They differ in the plug J2 and in the resistor R25, which sets the overvoltage shutdown.
 
+## Smart Hub
+
+<img src="images/Smart-Hub_V1.0_3d.png" alt="3D view of the Smart Hub V1.0" width="480">
+
+- **Supply:** a power supply with USB Power Delivery up to 20 V. The ports deliver 5 V. Without the power supply the board does not work; a computer is only needed for data.
+- **Current:** the firmware releases 2.3 A at all four ports at the same time as a mean value of 10 s, with the fan and up to 45 °C air temperature in the enclosure (calculated, not measured). Without a running fan it is at most 0.9 A per port and 2.2 A for all ports together.
+- **Data:** 5 Gbit/s is the design target; the data rate has not been measured. The board can also be assembled without the data hub, for power only.
+- **Module:** ESP32-C6, soldered onto the board. The first installation of the firmware uses a USB-C receptacle of its own.
+
+The functions and limits are described on the page of the [Smart Hub](Smart-Hub/README.md).
+
 ## Revisions
 
-| Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
-|:---:|:---:|:---:|:---:|
-| [**V1.1**](Guard-60-ECO/V1.1/README.md) | [**V1.0**](Guard-60/V1.0/README.md) | [**V1.1**](Guard-100/V1.1/README.md) | [**V1.1**](Guard-240/V1.1/README.md) |
+| Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 | Smart Hub |
+|:---:|:---:|:---:|:---:|:---:|
+| [**V1.1**](Guard-60-ECO/V1.1/README.md) | [**V1.0**](Guard-60/V1.0/README.md) | [**V1.1**](Guard-100/V1.1/README.md) | [**V1.1**](Guard-240/V1.1/README.md) | [**V1.0**](Smart-Hub/V1.0/README.md) |
 
 All revisions have the status design. Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers, the assembly drawing, the firmware with ready-made images and the 3D-printed enclosure (design).
 
@@ -98,11 +112,13 @@ The files of the boards are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 # USB-C
 
-Dieser Ordner enthält Platinen für USB-C-Netzteile, die aus Home Assistant gesteuert werden: den USB-C Guard, der eine Verbindung schaltet und überwacht.
+Dieser Ordner enthält Platinen für USB-C-Netzteile, die aus Home Assistant gesteuert werden: den USB-C Guard, der eine Verbindung schaltet und überwacht, und den Smart Hub, der die Leistung eines Netzteils auf vier Ports verteilt.
 
 Ein USB-C Guard ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Bei Überstrom, Kurzschluss, Überspannung oder Übertemperatur schaltet er ab. USB Power Delivery und die USB-Datenleitungen werden durchgeleitet. Die Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
 
-**Prototypen, Work in Progress.** Alle vier Platinen haben den Status Entwurf. Alle Ströme, Temperaturen und Abschaltschwellen auf diesen Seiten sind gerechnet und nicht gemessen. Das gilt auch für die 5 A des Guard 100 und des Guard 240.
+Der Smart Hub ist ein USB-C-Hub mit vier Ports. Er verteilt die Leistung eines USB-C-Netzteils auf diese Ports. Jeder Port wird über Home Assistant ein- und ausgeschaltet, und Spannung, Strom und Leistung werden je Port gemessen. Zusätzlich arbeitet der Smart Hub als USB-3.2-Gen-1-Hub für einen Computer. Auch seine Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
+
+**Prototypen, Work in Progress.** Alle fünf Platinen haben den Status Entwurf. Alle Ströme, Temperaturen und Abschaltschwellen auf diesen Seiten sind gerechnet und nicht gemessen. Das gilt auch für die 5 A des Guard 100 und des Guard 240 und für die 2,3 A je Port des Smart Hub.
 
 ## Platinen
 
@@ -114,6 +130,7 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 | [Guard 60](Guard-60/README.md#deutsch) | bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie | Fassung V1.0 mit dem Status Entwurf. |
 | [Guard 100](Guard-100/README.md#deutsch) | bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.1 mit dem Status Entwurf. |
 | [Guard 240](Guard-240/README.md#deutsch) | bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.1 mit dem Status Entwurf. |
+| [Smart Hub](Smart-Hub/README.md#deutsch) | Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter | Fassung V1.0 mit dem Status Entwurf. |
 
 ## Vergleich der USB-C Guards
 
@@ -173,11 +190,22 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 - Alle Bauteile sind oberflächenmontiert, liegen auf der Oberseite und sind für die maschinelle Bestückung vorgesehen.
 - Der Guard 100 und der Guard 240 haben dieselbe Schaltung und dasselbe Layout. Sie unterscheiden sich im Stecker J2 und im Widerstand R25, der die Überspannungsabschaltung einstellt.
 
+## Smart Hub
+
+<img src="images/Smart-Hub_V1.0_3d.png" alt="3D-Ansicht des Smart Hub V1.0" width="480">
+
+- **Versorgung:** ein Netzteil mit USB Power Delivery bis 20 V. Die Ports liefern 5 V. Ohne das Netzteil arbeitet die Platine nicht; ein Computer ist nur für Daten nötig.
+- **Strom:** Die Firmware gibt 2,3 A an allen vier Ports gleichzeitig im Mittel über 10 s frei, mit Lüfter und bis 45 °C Lufttemperatur im Gehäuse (gerechnet, nicht gemessen). Ohne laufenden Lüfter sind es höchstens 0,9 A je Port und 2,2 A für alle Ports zusammen.
+- **Daten:** 5 Gbit/s sind das Entwurfsziel; die Datenrate ist nicht gemessen. Die Platine lässt sich auch ohne den Datenhub bestücken, nur für Strom.
+- **Modul:** ESP32-C6, auf die Platine gelötet. Die erste Installation der Firmware läuft über eine eigene USB-C-Buchse.
+
+Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README.md#deutsch).
+
 ## Fassungen
 
-| Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
-|:---:|:---:|:---:|:---:|
-| [**V1.1**](Guard-60-ECO/V1.1/README.md#deutsch) | [**V1.0**](Guard-60/V1.0/README.md#deutsch) | [**V1.1**](Guard-100/V1.1/README.md#deutsch) | [**V1.1**](Guard-240/V1.1/README.md#deutsch) |
+| Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 | Smart Hub |
+|:---:|:---:|:---:|:---:|:---:|
+| [**V1.1**](Guard-60-ECO/V1.1/README.md#deutsch) | [**V1.0**](Guard-60/V1.0/README.md#deutsch) | [**V1.1**](Guard-100/V1.1/README.md#deutsch) | [**V1.1**](Guard-240/V1.1/README.md#deutsch) | [**V1.0**](Smart-Hub/V1.0/README.md#deutsch) |
 
 Alle Fassungen haben den Status Entwurf. Jeder Fassungsordner enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Fertiger, den Bestückungsplan, die Firmware mit fertigen Images und das 3D-gedruckte Gehäuse (Entwurf).
 
