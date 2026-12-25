@@ -1,0 +1,34 @@
+# =====================================================================
+#  Smart Hub V1.0 - own configuration
+#  Adds the Wi-Fi data and the keys to smart-hub_board.yaml.
+#  The values come from the file secrets.yaml in this folder (template: secrets.yaml.example).
+#
+#  Status: compiled, not tested on real hardware.
+#
+#  Power-only variant (without the USB data hub):
+#    substitutions:
+#      data: "false"
+#
+#  Current per port and temperature levels after an own temperature measurement (see README.md):
+#    substitutions:
+#      temperatures_measured: "true"
+#      port_current: "..."
+#      temperature_level_1: [...]
+# =====================================================================
+
+packages:
+  board: !include smart-hub_board.yaml
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - id: !extend ota_esphome
+    encryption: {}          # uses the same key as the API
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    password: !secret ap_password

@@ -1,0 +1,821 @@
+# =====================================================================
+#  Smart Hub V1.0 - ESPHome configuration of the board (without network data and keys)
+#
+#  This file is not compiled on its own. It is included by:
+#    smart-hub.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
+#    smart-hub_neutral.yaml  ready-made firmware image, contains no network data and no key
+#
+#  Module: ESP32-C6-MINI-1-N4 (4 MB flash). Framework: ESP-IDF. Compiled with ESPHome 2026.12.2.
+#
+#  Status: design. The firmware is compiled and its protection logic was simulated on
+#  a computer. It has NOT been tested on real hardware. All limits are calculated and have to be checked on the first board.
+#
+#  Principle
+#   - Control and protection run on the board. They do not need Wi-Fi or Home Assistant.
+#   - The port expanders keep the state of the ports while the ESP32 restarts. After an unexpected restart all ports
+#     announce the lowest current for 30 s. In safe mode the input switches are opened, all ports are off.
+#   - Without the firmware the hardware protects: current limiters of the ports, input switches (overvoltage on a 5 V rail,
+#     short circuit) and a temperature switch-off at about 100 degree C at each converter. A failed fan is only detected
+#     by the firmware.
+#   - Logic: components/smart_hub/hub_core.cpp.
+#
+#  Pin assignment (netlist)
+#   GPIO  | Function
+#   ------+--------------------------------------------------------------
+#   0,1,2 | temperature sensors: converter A, converter B, data hub (NTC to GND, 4.7 kohm to 3.3 V)
+#   4,5   | temperature sensors: converter C, converter D (same circuit)
+#   3     | supply of the USB cable to the computer, divider 100 kohm / 47 kohm
+#   6,7   | SMBus of the data hub (low-power I2C)
+#   8     | LED data, 4 x WS2812B
+#   9     | button BOOT (low at the start = download mode)
+#   12,13 | USB of the ESP32 (receptacle PROG)
+#   14    | input switches off (high = all converters without input voltage)
+#   15    | interrupt of the port expanders, not used
+#   18,19 | I2C main bus
+#   20,21 | converters A and D / B and C in order
+#   22    | reset of the data hub (open drain, low = reset)
+#   17    | speed signal of the fan (series resistor 47 kohm)
+#   23    | fan on / off (switch in the ground line of the fan)
+#
+#  I2C main bus: 0x20, 0x21 port expanders XL9535; 0x22 or 0x23 CH224Q; 0x40, 0x41 INA3221; 0x44 INA226
+#  Ports are counted from the left (1 ... 4), as printed on the board.
+#  ESPHome warns that GPIO4, GPIO5, GPIO8 and GPIO9 are strapping pins. This is intended: GPIO4 and GPIO5 only select the
+#  clock edge of the SDIO slave at the start, which is not used here.
+# =====================================================================
+
+substitutions:
+  name: smart-hub
+  friendly_name: Smart Hub
+  # Assembly variant: "true" = USB data hub fitted, "false" = power only
+  data: "true"
+  # Current per port in A with fan, mean value of 10 s. 2.3 A is the released value (calculated). A higher value is only accepted with
+  # temperatures_measured: "true". That entry requires a temperature measurement on the built board at the higher current and a separate
+  # release; the temperature levels are then set again from this measurement. Heatsinks alone are not sufficient.
+  port_current: "2.3"
+  temperatures_measured: "false"
+  # Temperature levels in degree C, in the order converter A, converter B, data hub, converter C, converter D.
+  # They belong to 2.3 A per port, see "limits" below.
+  temperature_level_1: [68.0, 63.5, 61.5, 61.5, 60.5]
+  temperature_level_2: [73.0, 68.5, 64.0, 66.5, 65.5]
+  temperature_level_3: [78.0, 73.5, 67.0, 71.5, 70.5]
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  project:
+    name: esp32-boards.smart-hub
+    version: "1.0"
+  on_boot:
+    priority: -100
+    then:
+      - light.turn_on:
+          id: led_chain
+          brightness: 100%
+          effect: "Status"
+
+esp32:
+  variant: ESP32C6
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+external_components:
+  - source:
+      type: local
+      path: components
+    components: [smart_hub]
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG   # receptacle PROG
+  level: INFO
+
+# ---------------------------------------------------------------------
+#  Network. The file that includes this configuration adds the network data and the keys.
+# ---------------------------------------------------------------------
+api:
+  reboot_timeout: 0s        # no restart without Home Assistant
+
+ota:
+  # The main loop stands still during an update. Before the transfer starts, all ports change to the lowest current.
+  - platform: esphome
+    id: ota_esphome
+    on_begin:
+      - lambda: 'id(hub_board).set_update(true);'
+    on_error:
+      - lambda: 'id(hub_board).set_update(false);'
+    on_abort:
+      - lambda: 'id(hub_board).set_update(false);'
+  - platform: web_server    # upload on the setup page of the access point
+    on_begin:
+      - lambda: 'id(hub_board).set_update(true);'
+    on_error:
+      - lambda: 'id(hub_board).set_update(false);'
+    on_abort:
+      - lambda: 'id(hub_board).set_update(false);'
+
+# After ten starts in a row that were shorter than 10 s, the ESP32 starts in safe mode for 5 min: only Wi-Fi and OTA run.
+# The control of the ports does not run then, therefore the input switches are opened.
+safe_mode:
+  boot_is_good_after: 10s
+  num_attempts: 10
+  reboot_timeout: 5min
+  on_safe_mode:
+    - lambda: 'smart_hub::SmartHub::emergency_off();'
+
+wifi:
+  output_power: 15dB
+  reboot_timeout: 0s        # no restart without Wi-Fi
+  # Fallback: access point with setup page, if no known network was found within 90 s.
+  ap:
+    ssid: "${friendly_name} Setup"
+    ap_timeout: 90s
+
+captive_portal:
+
+i2c:
+  - id: bus_main
+    sda: GPIO18
+    scl: GPIO19
+    frequency: 400kHz
+    timeout: 10ms           # a blocked bus must not hold up the main loop
+    scan: false
+  # The pull-ups of this bus belong to the supply of the data hub.
+  - id: bus_hub
+    sda: GPIO6
+    scl: GPIO7
+    sda_pullup_enabled: false
+    scl_pullup_enabled: false
+    low_power_mode: true
+    frequency: 100kHz
+    timeout: 10ms
+    scan: false
+
+# ---------------------------------------------------------------------
+#  Control and protection
+# ---------------------------------------------------------------------
+smart_hub:
+  id: hub_board
+  data: ${data}
+  i2c_id: bus_main
+  i2c_hub_id: bus_hub
+  adc_ntc_a: adc_ntc_a
+  adc_ntc_b: adc_ntc_b
+  adc_ntc_hub: adc_ntc_hub
+  adc_ntc_c: adc_ntc_c
+  adc_ntc_d: adc_ntc_d
+  adc_host: adc_host
+  # Fan at J4: 5 V, three wires (ground, +5 V, speed). Values for the Noctua NF-A6x15 5V: 3500 rpm at full speed.
+  fan_pulses: 2             # per revolution
+  fan_rpm_max: 6000         # a higher reading is a disturbance and counts as failure
+  text_message: text_message
+  text_supply: text_supply
+  text_host: text_host
+  text_ports: [text_p1, text_p2, text_p3, text_p4]
+  text_data: [text_d1, text_d2, text_d3, text_d4]
+  temperatures_measured: ${temperatures_measured}
+  limits:
+    # ---- Measurement: shunt R3 5 mohm at the input, R101 ... R401 10 mohm at the ports ----
+    shunt_in: 0.005
+    shunt_port: 0.010
+    # ---- Current per port, mean value of 10 s ----
+    # 2.3 A is released (calculated). A device that draws more on average gets 1.5 A announced from then on.
+    # Set with "port_current" under substitutions.
+    i_port_max: ${port_current}
+    # Without a running fan the ports announce the USB default current (at most 0.9 A). All ports together may draw 4 x this
+    # value (calculated for 45 degree C air in the enclosure); above it the port with the last rank is switched off.
+    # Chosen so that the highest temperature level (everything off) is not reached at 45 degree C.
+    i_port_nofan: 0.55
+    # ---- Power ----
+    # Four ports with 3 A announced need 61.2 W (4 x 15.3 W)
+    p_ports_max: 62
+    # Share of the supply power that reaches the ports, and own consumption. Assumed, to be measured.
+    efficiency: 0.92
+    p_own: 2.0
+    vin_min: 8.5
+    # ---- 5 V rails: 5.05 ... 5.17 V in order; the hardware switches off at 5.40 ... 5.60 V ----
+    v_rail_min: 4.75
+    v_rail_max: 5.35
+    # ---- Temperature levels: converter A (RT1), converter B (RT2), data hub (RT3), converter C (RT702), converter D (RT802) ----
+    # Level 1: 1.5 A per port. Level 2: 0.9 A per port. Level 3: everything off.
+    # Calculated with the thermal model of the board for 2.3 A per port: 3 K above the highest value in normal operation, and every
+    # calculated state above a limit is detected. The levels belong to this release and must be calculated again for another one.
+    ntc_pullup: 4700
+    ntc_vref: 3.31     # 3.33 V at the regulator less the drop of the overvoltage switch U19; to be measured at TP4
+    # Set with "temperature_level_1" to "temperature_level_3" under substitutions.
+    t1: ${temperature_level_1}
+    t2: ${temperature_level_2}
+    t3: ${temperature_level_3}
+    t_hyst: 5.0
+    # ---- Fan: failed below 30 % of the full speed. It is tested after every start; until then all ports stay at the lowest
+    # announcement. A fan that was found once stays stored, see the button "Fan removed". ----
+    fan_rpm_min: 1050
+    t_fan_on: 50.0
+    i_fan_on: 0.7
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: led_chain
+    pin: GPIO8
+    num_leds: 4
+    chipset: WS2812
+    channel_colors: GRB
+    gamma_correct: 1.0
+    default_transition_length: 0s
+    internal: true
+    restore_mode: ALWAYS_OFF
+    effects:
+      - addressable_lambda:
+          name: "Status"
+          update_interval: 100ms
+          lambda: |-
+            for (int n = 0; n < it.size(); n++) {
+              const uint32_t c = id(hub_board).led_color(n + 1);
+              it[n] = Color(c >> 16 & 255, c >> 8 & 255, c & 255);
+            }
+
+# ---------------------------------------------------------------------
+#  Operation
+# ---------------------------------------------------------------------
+script:
+  - id: apply_settings
+    then:
+      - lambda: |-
+          auto stage = [](size_t i) { return i == 0 ? 3 : i == 1 ? 2 : 1; };
+          id(hub_board).set_port(1, stage(id(p1_max).active_index().value_or(0)), id(p1_rank).active_index().value_or(0) + 1);
+          id(hub_board).set_port(2, stage(id(p2_max).active_index().value_or(0)), id(p2_rank).active_index().value_or(1) + 1);
+          id(hub_board).set_port(3, stage(id(p3_max).active_index().value_or(0)), id(p3_rank).active_index().value_or(2) + 1);
+          id(hub_board).set_port(4, stage(id(p4_max).active_index().value_or(0)), id(p4_rank).active_index().value_or(3) + 1);
+          id(hub_board).set_power_limit(id(power_limit).state);
+          id(hub_board).set_led(id(led_switch).state, id(led_brightness).state);
+
+switch:
+  # Shows the wish. The state of the port is in the text entity "Port n state".
+  - platform: template
+    name: "Port 1"
+    icon: mdi:usb-c-port
+    lambda: 'return id(hub_board).core().wish(0);'
+    turn_on_action:
+      - lambda: 'id(hub_board).request(1, true);'
+    turn_off_action:
+      - lambda: 'id(hub_board).request(1, false);'
+  - platform: template
+    name: "Port 2"
+    icon: mdi:usb-c-port
+    lambda: 'return id(hub_board).core().wish(1);'
+    turn_on_action:
+      - lambda: 'id(hub_board).request(2, true);'
+    turn_off_action:
+      - lambda: 'id(hub_board).request(2, false);'
+  - platform: template
+    name: "Port 3"
+    icon: mdi:usb-c-port
+    lambda: 'return id(hub_board).core().wish(2);'
+    turn_on_action:
+      - lambda: 'id(hub_board).request(3, true);'
+    turn_off_action:
+      - lambda: 'id(hub_board).request(3, false);'
+  - platform: template
+    name: "Port 4"
+    icon: mdi:usb-c-port
+    lambda: 'return id(hub_board).core().wish(3);'
+    turn_on_action:
+      - lambda: 'id(hub_board).request(4, true);'
+    turn_off_action:
+      - lambda: 'id(hub_board).request(4, false);'
+  - platform: template
+    name: "Status LEDs"
+    id: led_switch
+    icon: mdi:led-on
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_ON
+    on_turn_on:
+      - lambda: 'id(hub_board).set_led(true, id(led_brightness).state);'
+    on_turn_off:
+      - lambda: 'id(hub_board).set_led(false, id(led_brightness).state);'
+
+select:
+  - platform: template
+    name: "Port 1 highest current"
+    id: p1_max
+    icon: mdi:current-dc
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["3 A", "1.5 A", "USB default current"]
+    initial_option: "3 A"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 1 rank"          # 1 = gets power first and is reduced last
+    id: p1_rank
+    icon: mdi:sort-numeric-ascending
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["1", "2", "3", "4"]
+    initial_option: "1"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 2 highest current"
+    id: p2_max
+    icon: mdi:current-dc
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["3 A", "1.5 A", "USB default current"]
+    initial_option: "3 A"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 2 rank"          # 1 = gets power first and is reduced last
+    id: p2_rank
+    icon: mdi:sort-numeric-ascending
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["1", "2", "3", "4"]
+    initial_option: "2"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 3 highest current"
+    id: p3_max
+    icon: mdi:current-dc
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["3 A", "1.5 A", "USB default current"]
+    initial_option: "3 A"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 3 rank"          # 1 = gets power first and is reduced last
+    id: p3_rank
+    icon: mdi:sort-numeric-ascending
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["1", "2", "3", "4"]
+    initial_option: "3"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 4 highest current"
+    id: p4_max
+    icon: mdi:current-dc
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["3 A", "1.5 A", "USB default current"]
+    initial_option: "3 A"
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Port 4 rank"          # 1 = gets power first and is reduced last
+    id: p4_rank
+    icon: mdi:sort-numeric-ascending
+    entity_category: config
+    optimistic: true
+    restore_value: true
+    options: ["1", "2", "3", "4"]
+    initial_option: "4"
+    on_value:
+      - script.execute: apply_settings
+
+number:
+  - platform: template
+    name: "Power limit"           # all ports together
+    id: power_limit
+    icon: mdi:flash
+    entity_category: config
+    unit_of_measurement: W
+    min_value: 10
+    max_value: 65
+    step: 1
+    optimistic: true
+    restore_value: true
+    initial_value: 65
+    on_value:
+      - script.execute: apply_settings
+  - platform: template
+    name: "Status LED brightness"
+    id: led_brightness
+    icon: mdi:brightness-6
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 30
+    step: 1
+    mode: slider
+    optimistic: true
+    restore_value: true
+    initial_value: 3
+    on_value:
+      - script.execute: apply_settings
+
+button:
+  - platform: template
+    name: "All ports off"
+    icon: mdi:power-off
+    on_press:
+      - lambda: 'id(hub_board).all_off();'
+  - platform: template
+    name: "Reset faults"
+    icon: mdi:restart-alert
+    entity_category: config
+    on_press:
+      - lambda: 'id(hub_board).reset_faults();'
+  - platform: template
+    name: "Fan removed"          # forgets the stored fan; the limit without fan stays
+    icon: mdi:fan-off
+    entity_category: config
+    on_press:
+      - lambda: 'id(hub_board).forget_fan();'
+  - platform: template
+    name: "Restart USB hub"
+    icon: mdi:usb
+    entity_category: config
+    on_press:
+      - lambda: 'id(hub_board).restart_hub();'
+  - platform: restart
+    name: "Restart"
+  - platform: safe_mode
+    name: "Restart in safe mode"
+
+text_sensor:
+  - platform: template
+    id: text_message
+    name: "State"
+    icon: mdi:message-text
+  - platform: template
+    id: text_supply
+    name: "Power supply"
+    icon: mdi:power-plug
+  - platform: template
+    id: text_host
+    name: "Computer"
+    icon: mdi:desktop-classic
+  - platform: template
+    id: text_p1
+    name: "Port 1 state"
+    icon: mdi:usb-c-port
+  - platform: template
+    id: text_d1
+    name: "Port 1 data"
+    icon: mdi:usb
+  - platform: template
+    id: text_p2
+    name: "Port 2 state"
+    icon: mdi:usb-c-port
+  - platform: template
+    id: text_d2
+    name: "Port 2 data"
+    icon: mdi:usb
+  - platform: template
+    id: text_p3
+    name: "Port 3 state"
+    icon: mdi:usb-c-port
+  - platform: template
+    id: text_d3
+    name: "Port 3 data"
+    icon: mdi:usb
+  - platform: template
+    id: text_p4
+    name: "Port 4 state"
+    icon: mdi:usb-c-port
+  - platform: template
+    id: text_d4
+    name: "Port 4 data"
+    icon: mdi:usb
+
+binary_sensor:
+  # Button BOOT: short = status LEDs on / off, 3 s = all ports off
+  - platform: gpio
+    id: button_boot
+    internal: true
+    pin:
+      number: GPIO9
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+    on_multi_click:
+      - timing:
+          - ON for at most 1s
+          - OFF for at least 0.3s
+        then:
+          - switch.toggle: led_switch
+      - timing:
+          - ON for at least 3s
+        then:
+          - lambda: 'id(hub_board).all_off();'
+  - platform: template
+    name: "Fault"
+    device_class: problem
+    lambda: |-
+      const auto &c = id(hub_board).core();
+      return c.state() == hub::State::LOCKED || c.fan_failed() || c.pair_fault(0) || c.pair_fault(1);
+  - platform: template
+    name: "Fan failed"
+    device_class: problem
+    lambda: 'return id(hub_board).core().fan_failed();'
+  - platform: template
+    name: "Reduced by temperature"
+    device_class: heat
+    lambda: 'return id(hub_board).core().level() > 0;'
+  - platform: template
+    name: "Port 1 device"
+    device_class: plug
+    lambda: 'return id(hub_board).core().port(0).attached;'
+  - platform: template
+    name: "Port 2 device"
+    device_class: plug
+    lambda: 'return id(hub_board).core().port(1).attached;'
+  - platform: template
+    name: "Port 3 device"
+    device_class: plug
+    lambda: 'return id(hub_board).core().port(2).attached;'
+  - platform: template
+    name: "Port 4 device"
+    device_class: plug
+    lambda: 'return id(hub_board).core().port(3).attached;'
+
+sensor:
+  # Inputs of the control, only used inside the firmware
+  - platform: adc
+    id: adc_ntc_a
+    pin: GPIO0
+    attenuation: 12db
+    samples: 16
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_ntc_b
+    pin: GPIO1
+    attenuation: 12db
+    samples: 16
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_ntc_hub
+    pin: GPIO2
+    attenuation: 12db
+    samples: 16
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_ntc_c
+    pin: GPIO4
+    attenuation: 12db
+    samples: 16
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_ntc_d
+    pin: GPIO5
+    attenuation: 12db
+    samples: 16
+    update_interval: 100ms
+    internal: true
+  - platform: adc
+    id: adc_host
+    pin: GPIO3
+    attenuation: 12db
+    samples: 4
+    update_interval: 100ms
+    internal: true
+    filters:
+      - multiply: 3.128     # (100 kohm + 47 kohm) / 47 kohm
+
+  # Values for Home Assistant
+  - platform: template
+    name: "Port 1 current"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(0).i;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 1 voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(0).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 1 power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(0).i * id(hub_board).core().port(0).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 2 current"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(1).i;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 2 voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(1).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 2 power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(1).i * id(hub_board).core().port(1).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 3 current"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(2).i;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 3 voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(2).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 3 power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(2).i * id(hub_board).core().port(2).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 4 current"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(3).i;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 4 voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(3).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Port 4 power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().port(3).i * id(hub_board).core().port(3).v;'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Input voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().v_in();'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Input current"
+    unit_of_measurement: "A"
+    device_class: current
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().i_in();'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Input power"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 500ms
+    lambda: 'return id(hub_board).core().v_in() * id(hub_board).core().i_in();'
+    filters:
+      - throttle_average: 5s
+  - platform: template
+    name: "Power available for the ports"
+    unit_of_measurement: "W"
+    device_class: power
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().budget();'
+  - platform: template
+    name: "Converter A temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().temperature(0);'
+  - platform: template
+    name: "Converter B temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().temperature(1);'
+  - platform: template
+    name: "Converter C temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().temperature(3);'
+  - platform: template
+    name: "Converter D temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().temperature(4);'
+  - platform: template
+    name: "Data hub temperature"
+    unit_of_measurement: "°C"
+    device_class: temperature
+    state_class: measurement
+    accuracy_decimals: 1
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().temperature(2);'
+  - platform: template
+    name: "Fan speed"
+    unit_of_measurement: "rpm"
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().rpm();'
+  - platform: template
+    name: "Rail D voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    entity_category: diagnostic
+    accuracy_decimals: 2
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().rail(0);'
+  - platform: template
+    name: "Rail B voltage"
+    unit_of_measurement: "V"
+    device_class: voltage
+    state_class: measurement
+    entity_category: diagnostic
+    accuracy_decimals: 2
+    update_interval: 5s
+    lambda: 'return id(hub_board).core().rail(1);'
+  - platform: wifi_signal
+    name: "Wi-Fi signal"
+    update_interval: 60s
+    entity_category: diagnostic
+  - platform: uptime
+    name: "Uptime"
+    entity_category: diagnostic

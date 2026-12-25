@@ -1,0 +1,20 @@
+# =====================================================================
+#  Smart Hub V1.0 - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
+#
+#  First start: the board opens the access point "Smart Hub Setup" without a password. Connect to it, the setup page opens
+#  (captive portal), select the Wi-Fi network and enter its password.
+#  The image accepts OTA updates without a key. Right after the first setup, replace it with smart-hub.yaml and an own key.
+#
+#  Status: compiled, not tested on real hardware.
+# =====================================================================
+
+packages:
+  board: !include smart-hub_board.yaml
+
+esphome:
+  name_add_mac_suffix: true   # several boards with the same image in one network
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}
