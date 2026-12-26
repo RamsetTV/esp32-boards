@@ -6,11 +6,11 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 
 The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0 to V2.6; V2.0 to V2.5 were formerly called "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
 
-**Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4 and V2.8.5 have the status design.
+**Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 and V2.8.6 have the status design.
 
-<img src="../images/LED-Controller-Lite_V2.8.5_3d.png" alt="3D view of the LED-Controller Lite V2.8.5" width="640">
+<img src="../images/LED-Controller-Lite_V2.8.6_3d.png" alt="3D view of the LED-Controller Lite V2.8.6" width="640">
 
-*Revision V2.8.5 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.8.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 ## Features
 
@@ -68,6 +68,7 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 | [V2.8.3](V2.8.3/README.md) | 2026-12-23 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | corrected rotation of the input capacitors C8 and C9 in the placement file for JLCPCB; corrections of the printed text; circuit, parts and copper as in V2.8.2 |
 | [V2.8.4](V2.8.4/README.md) | 2026-12-23 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.8.1), schematic | blocking diodes for the status LEDs of the outputs; firmware with fan monitoring and current limit; freely licensed font for all printed text |
 | [V2.8.5](V2.8.5/README.md) | 2026-12-24 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | measuring lines of the current measurement moved away from the supply copper; protection component of the USB port connected to 3.3 V; electronic fuse against overvoltage and overcurrent in the 5 V supply; basic ESD protection at the pin header J11 |
+| [V2.8.6](V2.8.6/README.md) | 2026-12-26 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | solder mask bridges of at least 0.20 mm (nominal); no printed lines on pads; overlapping copper areas; circuit and parts as in V2.8.5 |
 
 **Electronic fuse in the 5 V supply (from V2.8.5):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed. To switch it on again, the 12–24 V supply and the USB cable have to be disconnected for at least 5 minutes (calculated, not measured). With supply over USB only, it is not in the current path. Details are on the [page of V2.8.5](V2.8.5/README.md).
 
@@ -75,6 +76,7 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 
 - V2.8.1 and V2.8.2: placement files for JLCPCB downloaded before 2026-12-23 contain a wrong rotation of C8 and C9 and must not be used. The files in the folders are corrected.
 - V2.8.2, V2.8.3 and V2.8.4: a measuring line of the current measurement runs too close to the supply copper, and the displayed current can be too high. Manufacturing these revisions is not recommended; the fault is corrected in V2.8.5.
+- V2.8.5: the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Use of V2.8.6 is recommended.
 - The manufacturing data are exports of the design. They have not been verified by a production run. The folder `manufacturing` of the revision states this in a README.
 - The documents are in English. The collapsible German block at the end of each page contains the German text.
 
@@ -95,11 +97,11 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.6; V2.0 bis V2.5 hießen früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
 
-**Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4 und V2.8.5 haben den Status Entwurf.
+**Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 und V2.8.6 haben den Status Entwurf.
 
-<img src="../images/LED-Controller-Lite_V2.8.5_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.5" width="640">
+<img src="../images/LED-Controller-Lite_V2.8.6_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.6" width="640">
 
-*Fassung V2.8.5 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.8.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 ## Funktionen
 
@@ -157,6 +159,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 | [V2.8.3](V2.8.3/README.md#deutsch) | 23.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | berichtigte Drehung der Eingangskondensatoren C8 und C9 in der Bestückungsdatei für JLCPCB; Korrekturen am Aufdruck; Schaltung, Bauteile und Kupfer wie bei der V2.8.2 |
 | [V2.8.4](V2.8.4/README.md#deutsch) | 23.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.8.1), Schaltplan | Sperrdioden für die Kontroll-LEDs der Ausgänge; Firmware mit Lüfterüberwachung und Strombegrenzung; frei lizenzierte Schrift für den gesamten Aufdruck |
 | [V2.8.5](V2.8.5/README.md#deutsch) | 24.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | Messleitungen der Strommessung vom Versorgungskupfer abgerückt; Schutzbaustein des USB-Anschlusses an 3,3 V; elektronische Sicherung gegen Überspannung und Überstrom in der 5-V-Versorgung; ESD-Grundschutz an der Stiftleiste J11 |
+| [V2.8.6](V2.8.6/README.md#deutsch) | 26.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | Lötstopplack-Stege von mindestens 0,20 mm (Nennmaß); keine gedruckten Linien auf Pads; überdeckte Kupferflächen; Schaltung und Bauteile wie bei der V2.8.5 |
 
 **Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.5):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist. Zum Wiedereinschalten müssen die 12–24-V-Versorgung und das USB-Kabel mindestens 5 Minuten getrennt sein (gerechnet, nicht gemessen). Bei Versorgung nur über USB liegt sie nicht im Stromweg. Einzelheiten stehen auf der [Seite der V2.8.5](V2.8.5/README.md#deutsch).
 
@@ -164,6 +167,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 
 - V2.8.1 und V2.8.2: Vor dem 23.12.2026 heruntergeladene Bestückungsdateien für JLCPCB enthalten eine falsche Drehung von C8 und C9 und dürfen nicht verwendet werden. Die Dateien in den Ordnern sind berichtigt.
 - V2.8.2, V2.8.3 und V2.8.4: Eine Messleitung der Strommessung läuft zu nah am Versorgungskupfer, der angezeigte Strom kann zu hoch sein. Die Fertigung dieser Fassungen wird nicht empfohlen; der Fehler ist in der V2.8.5 behoben.
+- V2.8.5: Die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Empfohlen wird die V2.8.6.
 - Die Fertigungsdaten sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Der Ordner `manufacturing` der Fassung weist in einer README darauf hin.
 - Die Dokumente sind in englischer Sprache. Der aufklappbare deutsche Block am Ende jeder Seite enthält den deutschen Text.
 
