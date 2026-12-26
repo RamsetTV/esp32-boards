@@ -51,7 +51,7 @@ V1.2 is a revision of the [Thread Border Router](../README.md). It is based on [
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check | ✅ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*1</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*1</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -62,7 +62,7 @@ V1.2 is a revision of the [Thread Border Router](../README.md). It is based on [
 <summary><b>Notes *1 to *2</b></summary>
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
-<sub>*1 Pending for this revision. The check last ran with the Gerber files of V1.1; its results led to this revision. My own calculation with the Gerber files of this revision covers clearances, connections after etching, vias at solder pads and solder mask webs.</sub><br>
+<sub>*1 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
 <sub>*2 Calculated for 45 °C air inside the enclosure. All parts stay at least 15 K below their limit when Ethernet is used and Wi-Fi is off. With Power over Ethernet and Wi-Fi at the same time, the PoE module reaches 70.7 °C and exceeds this limit of 70 °C; the Ethernet build of the firmware switches Wi-Fi off. The values are calculated, not measured.</sub>
 
 </details>
@@ -147,7 +147,7 @@ Die V1.2 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). Sie
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V1.2</td><td align="center">2026‑12‑26</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V1.2</td><td align="center">26.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -187,7 +187,7 @@ Die V1.2 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). Sie
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle | ✅ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*1</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*1</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -198,7 +198,7 @@ Die V1.2 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). Sie
 <summary><b>Anmerkungen *1 bis *2</b></summary>
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
-<sub>*1 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V1.1; ihre Ergebnisse führten zu dieser Fassung. Meine eigene Rechnung mit den Gerber-Dateien dieser Fassung umfasst Abstände, Verbindungen nach dem Ätzen, Vias an Lötpads und Lötstoppstege.</sub><br>
+<sub>*1 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
 <sub>*2 Gerechnet mit 45 °C Luft im Gehäuse. Alle Bauteile bleiben mindestens 15 K unter ihrer Grenze, wenn Ethernet benutzt wird und das WLAN aus ist. Mit Power over Ethernet und WLAN zugleich erreicht das PoE-Modul 70,7 °C und überschreitet diese Grenze von 70 °C; die Ethernet-Fassung der Firmware schaltet das WLAN aus. Die Werte sind gerechnet, nicht gemessen.</sub>
 
 </details>

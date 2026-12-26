@@ -63,7 +63,7 @@ Der Thread Border Router ist eine Platine, die ein Thread-Netz über Ethernet od
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.2/README.md#deutsch">V1.2</a></td><td align="center">2026‑12‑26</td><td align="center"><img src="../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V1.2/README.md#deutsch">V1.2</a></td><td align="center">26.12.2026</td><td align="center"><img src="../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.2/schematic/">Schaltplan</a> · <a href="V1.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.2/firmware/README.md#deutsch">Firmware</a> · <a href="V1.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
