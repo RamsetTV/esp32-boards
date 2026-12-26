@@ -4,7 +4,7 @@
 
 **Status: alpha, in development.** This board is a design. The firmware in [`firmware/`](firmware/README.md) is built, but it has not run on this board or on any other hardware. The information on this page describes the design. The automatic checks do not prove that the board works.
 
-**Note on manufacturing (2026-12-26): manufacturing this revision is not recommended.** Two solder pads in the Ethernet part are connected only at the edge of a trace: the termination resistor R37 of the receive pair overlaps its trace only at one corner of the pad (about 0.02 mm), and pin 4 of the Ethernet controller U8, one of its 3.3 V supply pins, overlaps its trace by about 0.016 mm. After etching these connections can be missing or unreliable. Ethernet may then not work or work with errors; Wi-Fi, Thread and the power supply are not affected. This was found in the manufacturing data and has not been tested on a board. It will be corrected in the next revision.
+**Note on manufacturing (2026-12-26): manufacturing this revision is not recommended.** Two solder pads in the Ethernet part are connected only at the edge of a trace: the termination resistor R37 of the receive pair overlaps its trace only at one corner of the pad (about 0.02 mm), and pin 4 of the Ethernet controller U8, one of its 3.3 V supply pins, overlaps its trace by about 0.016 mm. After etching these connections can be missing or unreliable. Ethernet may then not work or work with errors; Wi-Fi, Thread and the power supply are not affected. This was found in the manufacturing data and has not been tested on a board. It is corrected in [V1.2](../V1.2/README.md).
 
 <!-- checks -->
 ## Checks
@@ -110,7 +110,7 @@ V1.1 is a revision of the [Thread Border Router](../README.md). It is based on [
 
 **Status: Alpha, in Entwicklung.** Diese Platine ist ein Entwurf. Die Firmware in [`firmware/`](firmware/README.md#deutsch) ist gebaut, lief aber weder auf dieser Platine noch auf anderer Hardware. Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-**Hinweis zur Fertigung (26.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Zwei Lötpads im Ethernet-Teil sind nur am Rand einer Leiterbahn angeschlossen: Der Abschlusswiderstand R37 des Empfangspaars überdeckt seine Bahn nur an einer Padecke (etwa 0,02 mm), und Stift 4 des Ethernet-Bausteins U8, einer seiner 3,3-V-Versorgungsstifte, überdeckt seine Bahn um etwa 0,016 mm. Nach dem Ätzen können diese Verbindungen fehlen oder unzuverlässig sein. Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern; WLAN, Thread und die Stromversorgung sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Es wird in der nächsten Fassung behoben.
+**Hinweis zur Fertigung (26.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Zwei Lötpads im Ethernet-Teil sind nur am Rand einer Leiterbahn angeschlossen: Der Abschlusswiderstand R37 des Empfangspaars überdeckt seine Bahn nur an einer Padecke (etwa 0,02 mm), und Stift 4 des Ethernet-Bausteins U8, einer seiner 3,3-V-Versorgungsstifte, überdeckt seine Bahn um etwa 0,016 mm. Nach dem Ätzen können diese Verbindungen fehlen oder unzuverlässig sein. Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern; WLAN, Thread und die Stromversorgung sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Es ist in der [V1.2](../V1.2/README.md#deutsch) behoben.
 
 <!-- checks -->
 ## Prüfungen
