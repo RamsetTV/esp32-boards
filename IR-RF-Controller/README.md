@@ -2,9 +2,9 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.8.1), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (V3 Pro for short, revisions V3.0 to V3.1.1) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
+The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.8.1), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (V3 Pro for short, revisions V3.0 to V3.1.2) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
 
-**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/V2.8.1/README.md) contains the revisions V1.1 to V2.8.1 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/`](Pro/V3.1.1/README.md) contains the revisions V3.0 to V3.1.1 with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards and the manufacturing files of the revisions V1.1 to V2.8, as well as the schematic PDFs of V1.1 to V2.6, carry the name "IR-RF-Controller" without the addition "Dev".
+**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/V2.8.1/README.md) contains the revisions V1.1 to V2.8.1 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/`](Pro/V3.1.2/README.md) contains the revisions V3.0 to V3.1.2 with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards and the manufacturing files of the revisions V1.1 to V2.8, as well as the schematic PDFs of V1.1 to V2.6, carry the name "IR-RF-Controller" without the addition "Dev".
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="53%">
@@ -19,7 +19,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 
 | Feature | V1.1 to V2.5 | V2.6 to V2.8.1 | V3 Pro |
 |---|:---:|:---:|:---:|
-| Preview <sub><sup>*14</sup></sub> | <img src="images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.5"> | <img src="images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.1"> |
+| Preview <sub><sup>*14</sup></sub> | <img src="images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.5"> | <img src="images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="images/IR-RF-Controller-Pro_V3.1.2_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.2"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in | ESP32-S3, soldered |
 | 3.3 V supply of the board | linear regulator | switching regulator | switching regulator |
 | Wi-Fi (2.4 GHz) | ✅ | ✅ | ✅ |
@@ -62,12 +62,12 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 <sub>*11 GPIO36 measures the 5 V supply through a voltage divider; the jumper JP1 selects between this measurement and an input on the expansion header.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
 <sub>*13 IEEE 802.3af through the RJ45 socket; USB-C and PoE may be connected at the same time, PoE has priority.</sub><br>
-<sub>*14 3D view of the newest revision of each column: V2.5, V2.8.1 and V3.1.1 (design). The other revisions of a column may look different; their pictures are on the pages of these revisions.</sub><br>
+<sub>*14 3D view of the newest revision of each column: V2.5, V2.8.1 and V3.1.2 (design). The other revisions of a column may look different; their pictures are on the pages of these revisions.</sub><br>
 <sub>*15 The board measures the current of the isolated supply of DMX OUT. On a short circuit or a wiring fault the firmware switches the transmitter off and tries again after 30 seconds. Only from V2.8.1 (V3.1.1 for the Pro variant), not on V2.6 to V2.8 and V3.0 to V3.1; design values, not measured.</sub>
 
 Board size: 94 × 94 mm (all revisions).
 
-The values for V2.6 to V2.8.1 and V3 Pro are design values. Connectors, pin assignment and notes are on the pages [V2.6](Dev/V2.6/README.md) and [V3 Pro](Pro/V3.1.1/README.md); V2.7 has the same circuit as V2.6; V2.8 adds the filter in the isolated DMX supply, V2.8.1 the current measurement of DMX OUT.
+The values for V2.6 to V2.8.1 and V3 Pro are design values. Connectors, pin assignment and notes are on the pages [V2.6](Dev/V2.6/README.md) and [V3 Pro](Pro/V3.1.2/README.md); V2.7 has the same circuit as V2.6; V2.8 adds the filter in the isolated DMX supply, V2.8.1 the current measurement of DMX OUT.
 
 ## Revisions
 
@@ -90,6 +90,7 @@ The values for V2.6 to V2.8.1 and V3 Pro are design values. Connectors, pin assi
 | [V3 Pro](Pro/V3.1/README.md) (V3.1) | 2026-12-17 | design | schematic, manufacturing data, firmware, enclosure, assembly drawing | as V2.8 for the DMX filter; capacitors at the electronic fuses per data sheet; corrected fallback from PoE to USB-C; see the page of the revision |
 | [V2.8.1](Dev/V2.8.1/README.md) | 2026-12-21 | design | manufacturing data, firmware, enclosure, schematic, assembly drawing | current measurement of DMX OUT with switch-off on a short circuit, DMX ports marked ISO, protection diodes with a lower capacitance, X7R ceramic capacitors, silk screen no longer on pads |
 | [V3 Pro](Pro/V3.1.1/README.md) (V3.1.1) | 2026-12-22 | design | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V2.8.1 for the current measurement and the DMX ports; dimmable LEDs of the LAN socket, capacitor at the overvoltage input of the USB fuse, larger clearances at the PoE input; see the page of the revision |
+| [V3 Pro](Pro/V3.1.2/README.md) (V3.1.2) | 2026-12-26 | design | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V3.1.1; the capacitor C52 at the crystal of the Ethernet controller and the resistor R81 are properly connected; guide holes of the USB-C connector and slots of the switch SW3 corrected |
 
 ## Known Issues
 
@@ -114,7 +115,7 @@ The values for V2.6 to V2.8.1 and V3 Pro are design values. Connectors, pin assi
 - The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3. V3 Pro is a variant of V2.6 to V2.8.1 with a soldered ESP32-S3, LAN and PoE.
 - The technical documentation in `docs/` describes V1.2 and lists the differences from V1.1.
 - Each revision has its own folder `enclosure/` with the print files and source files for the 3D-printed enclosure of this revision. The overview of all enclosures from V1.1 to V3 Pro is in the folder [`enclosure/`](enclosure/README.md).
-- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V1.1 to V2.0, V2.1 to V2.5, V2.6 to V2.8, and V3.0 and V3.1 of the Pro variant; the file names carry the first revision of each group. V2.8.1 and Pro V3.1.1 have their own configuration with the current measurement of DMX OUT. The configurations of V1.1 to V2.5 are derived from that of V2.6. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
+- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V1.1 to V2.0, V2.1 to V2.5, V2.6 to V2.8, and V3.0 and V3.1 of the Pro variant; the file names carry the first revision of each group. V2.8.1, Pro V3.1.1 and Pro V3.1.2 have their own configuration with the current measurement of DMX OUT. The configurations of V1.1 to V2.5 are derived from that of V2.6. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
 - The schematic PDFs of V1.1 to V2.1 and the technical documentation in `docs/` are in German. The schematic PDFs of V1.4, V2.6 to V2.8.1 and V3 Pro and the calculations of V2.0 and V2.1 are in English; the pages and the calculations contain the German text in a collapsible block.
 
 ---
@@ -126,9 +127,9 @@ The values for V2.6 to V2.8.1 and V3 Pro are design values. Connectors, pin assi
 
 # IR-RF-Controller
 
-Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. In der Variante IR-RF-Controller Dev (Fassungen V1.1 bis V2.8.1) wird das Modul ESP32 DevKitC (38 Pin) auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (kurz V3 Pro, Fassungen V3.0 bis V3.1.1) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
+Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. In der Variante IR-RF-Controller Dev (Fassungen V1.1 bis V2.8.1) wird das Modul ESP32 DevKitC (38 Pin) auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (kurz V3 Pro, Fassungen V3.0 bis V3.1.2) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
 
-**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/V2.8.1/README.md#deutsch) enthält die Fassungen V1.1 bis V2.8.1 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/`](Pro/V3.1.1/README.md#deutsch) enthält die Fassungen V3.0 bis V3.1.1 mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen und die Fertigungsdateien der Fassungen V1.1 bis V2.8 sowie die Schaltplan-PDF der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
+**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/V2.8.1/README.md#deutsch) enthält die Fassungen V1.1 bis V2.8.1 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/`](Pro/V3.1.2/README.md#deutsch) enthält die Fassungen V3.0 bis V3.1.2 mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen und die Fertigungsdateien der Fassungen V1.1 bis V2.8 sowie die Schaltplan-PDF der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
 
 <p>
   <img src="images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="53%">
@@ -143,7 +144,7 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 
 | Funktion | V1.1 bis V2.5 | V2.6 bis V2.8.1 | V3 Pro |
 |---|:---:|:---:|:---:|
-| Vorschau <sub><sup>*14</sup></sub> | <img src="images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.5"> | <img src="images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.1"> |
+| Vorschau <sub><sup>*14</sup></sub> | <img src="images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.5"> | <img src="images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="images/IR-RF-Controller-Pro_V3.1.2_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.2"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3, aufgelötet |
 | 3,3-V-Versorgung der Platine | Linearregler | Schaltregler | Schaltregler |
 | WLAN (2,4 GHz) | ✅ | ✅ | ✅ |
@@ -186,12 +187,12 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 <sub>*11 GPIO36 misst die 5-V-Versorgung über einen Spannungsteiler; der Jumper JP1 wählt zwischen dieser Messung und einem Eingang am Erweiterungsanschluss.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
 <sub>*13 IEEE 802.3af über die RJ45-Buchse; USB-C und PoE dürfen gleichzeitig angeschlossen sein, PoE hat Vorrang.</sub><br>
-<sub>*14 3D-Ansicht der neuesten Fassung jeder Spalte: V2.5, V2.8.1 und V3.1.1 (Entwurf). Die anderen Fassungen einer Spalte können abweichen; ihre Bilder stehen auf den Seiten dieser Fassungen.</sub><br>
+<sub>*14 3D-Ansicht der neuesten Fassung jeder Spalte: V2.5, V2.8.1 und V3.1.2 (Entwurf). Die anderen Fassungen einer Spalte können abweichen; ihre Bilder stehen auf den Seiten dieser Fassungen.</sub><br>
 <sub>*15 Die Platine misst den Strom der getrennten Versorgung von DMX OUT. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Sender ab und versucht es nach 30 Sekunden erneut. Erst ab der V2.8.1 (bei der Pro-Variante ab der V3.1.1), nicht bei der V2.6 bis V2.8 und der V3.0 bis V3.1; Auslegungswerte, nicht gemessen.</sub>
 
 Größe der Platine: 94 × 94 mm (alle Fassungen).
 
-Die Werte für V2.6 bis V2.8.1 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf den Seiten [V2.6](Dev/V2.6/README.md#deutsch) und [V3 Pro](Pro/V3.1.1/README.md#deutsch); die V2.7 hat dieselbe Schaltung wie die V2.6, die V2.8 hat zusätzlich das Filter in der getrennten DMX-Versorgung, die V2.8.1 die Strommessung an DMX OUT.
+Die Werte für V2.6 bis V2.8.1 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf den Seiten [V2.6](Dev/V2.6/README.md#deutsch) und [V3 Pro](Pro/V3.1.2/README.md#deutsch); die V2.7 hat dieselbe Schaltung wie die V2.6, die V2.8 hat zusätzlich das Filter in der getrennten DMX-Versorgung, die V2.8.1 die Strommessung an DMX OUT.
 
 ## Fassungen
 
@@ -214,6 +215,7 @@ Die Werte für V2.6 bis V2.8.1 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-B
 | [V3 Pro](Pro/V3.1/README.md#deutsch) (V3.1) | 17.12.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware, Gehäuse, Bestückungsplan | wie V2.8 beim DMX-Filter; Kondensatoren an den elektronischen Sicherungen nach Datenblatt; korrigierter Rückfall von PoE auf USB-C; siehe Seite der Fassung |
 | [V2.8.1](Dev/V2.8.1/README.md#deutsch) | 21.12.2026 | Entwurf | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | Strommessung an DMX OUT mit Abschaltung bei Kurzschluss, DMX-Anschlüsse mit ISO beschriftet, Schutzdioden mit kleinerer Kapazität, Keramikkondensatoren X7R, Beschriftung nicht mehr auf Lötflächen |
 | [V3 Pro](Pro/V3.1.1/README.md#deutsch) (V3.1.1) | 22.12.2026 | Entwurf | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V2.8.1 bei Strommessung und DMX-Anschlüssen; LEDs der LAN-Buchse dimmbar, Kondensator am Überspannungseingang der USB-Sicherung, größere Abstände am PoE-Eingang; siehe Seite der Fassung |
+| [V3 Pro](Pro/V3.1.2/README.md#deutsch) (V3.1.2) | 26.12.2026 | Entwurf | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V3.1.1; der Kondensator C52 am Quarz des Ethernet-Bausteins und der Widerstand R81 sind richtig angeschlossen; Führungslöcher der USB-C-Buchse und Schlitze des Schalters SW3 berichtigt |
 
 ## Bekannte Fehler
 
@@ -238,7 +240,7 @@ Die Werte für V2.6 bis V2.8.1 und V3 Pro sind Entwurfswerte. Anschlüsse, Pin-B
 - Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3 führt die Linie der V1.1 fort. Die V2.0 ist ein überarbeiteter Entwurf, der von der V1.3 ausgeht. Die V3 Pro ist eine Variante der V2.6 bis V2.8.1 mit aufgelötetem ESP32-S3, LAN und PoE.
 - Die technische Dokumentation im Ordner `docs/` beschreibt die V1.2 und nennt die Unterschiede zur V1.1.
 - Jede Fassung hat einen eigenen Ordner `enclosure/` mit den Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung. Die Übersicht über alle Gehäuse von V1.1 bis V3 Pro steht im Ordner [`enclosure/`](enclosure/README.md#deutsch).
-- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V1.1 bis V2.0, V2.1 bis V2.5, V2.6 bis V2.8 sowie V3.0 und V3.1 der Pro-Variante; die Dateinamen tragen die erste Fassung der jeweiligen Gruppe. Die V2.8.1 und die Pro V3.1.1 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Konfigurationen der V1.1 bis V2.5 sind von der Konfiguration der V2.6 abgeleitet. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
+- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V1.1 bis V2.0, V2.1 bis V2.5, V2.6 bis V2.8 sowie V3.0 und V3.1 der Pro-Variante; die Dateinamen tragen die erste Fassung der jeweiligen Gruppe. Die V2.8.1, die Pro V3.1.1 und die Pro V3.1.2 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Konfigurationen der V1.1 bis V2.5 sind von der Konfiguration der V2.6 abgeleitet. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
 - Die Schaltplan-PDF der V1.1 bis V2.1 und die technische Dokumentation in `docs/` sind deutsch. Die Schaltplan-PDF der V1.4, V2.6 bis V2.8.1 und V3 Pro und die Berechnungen der V2.0 und V2.1 sind englisch; die Seiten und die Berechnungen enthalten den deutschen Text in einem Block zum Aufklappen.
 
 </details>
