@@ -65,7 +65,10 @@ The base lies 0.6 mm below the board, so that it takes over the heat of the boar
 
 To open the enclosure, the lid is lifted with a fingernail or a flat tool at the recess in the lower edge of the lid.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `guard60_eco.scad` contains the dimensions of this board. It requires `guard_lib.scad` (common elements of the Guard enclosures) and `gehaeuse_lib.scad` (basic shapes and markings) in the same folder. The variable `part` selects the part:
 
@@ -81,11 +84,18 @@ openscad -o guard60_eco_base.stl -D "part=\"base\"" guard60_eco.scad
 openscad -o guard60_eco_lid.stl -D "part=\"lid\"" guard60_eco.scad
 ```
 
-## Checks of the design
+</details>
+
+<a name="checks-of-the-design" id="checks-of-the-design"></a>
+
+<details>
+<summary><b>Checks of the design</b></summary>
 
 - Base and lid were checked against all part bodies with their maximum dimensions: no part touches the enclosure. The smallest gap between a part and the enclosure is 0.25 mm, without the connectors.
 - The receptacle and the plug were checked with their nominal and their maximum dimensions from the drawings of the manufacturers.
 - The insertion of the board into the base was checked in 7 positions.
+
+</details>
 
 ## Known limitations
 
@@ -171,7 +181,10 @@ Der Boden liegt 0,6 mm unter der Platine, damit er deren Wärme aufnimmt. Ein ei
 
 Zum Öffnen wird der Deckel mit dem Fingernagel oder einem flachen Werkzeug an der Aussparung in seiner Unterkante angehoben.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `guard60_eco.scad` enthält die Maße dieser Platine. Die Datei braucht `guard_lib.scad` (gemeinsame Elemente der Guard-Gehäuse) und `gehaeuse_lib.scad` (Grundformen und Beschriftung) im selben Ordner. Die Variable `part` wählt das Teil:
 
@@ -187,11 +200,18 @@ openscad -o guard60_eco_base.stl -D "part=\"base\"" guard60_eco.scad
 openscad -o guard60_eco_lid.stl -D "part=\"lid\"" guard60_eco.scad
 ```
 
-## Prüfungen des Entwurfs
+</details>
+
+<a name="prüfungen-des-entwurfs" id="prüfungen-des-entwurfs"></a>
+
+<details>
+<summary><b>Prüfungen des Entwurfs</b></summary>
 
 - Boden und Deckel wurden mit allen Bauteilkörpern in ihren Höchstmaßen verglichen: kein Bauteil berührt das Gehäuse. Der kleinste Abstand zwischen einem Bauteil und dem Gehäuse beträgt 0,25 mm, ohne die Steckverbinder.
 - Buchse und Stecker wurden mit den Nennmaßen und den Höchstmaßen aus den Zeichnungen der Hersteller geprüft.
 - Das Einschieben der Platine in den Boden wurde in 7 Stellungen geprüft.
+
+</details>
 
 ## Bekannte Einschränkungen
 

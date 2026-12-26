@@ -1,16 +1,41 @@
+<img src="../../images/banner/usb-c-guard-60-eco.jpg" width="100%" alt="USB-C Guard 60 ECO">
+
 # USB-C Guard 60 ECO
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+The USB-C Guard 60 ECO is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is the lower-priced variant of the [Guard 60](../Guard-60/README.md) for charging and USB 2.0. It is designed for USB Power Delivery up to 20 V and 3 A (60 W).
+
+Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free with common cables and with Wi-Fi connected or switched off. 3 A are possible for a limited time. In the closed enclosure 2.5 A are not assured. There, at a higher ambient temperature or while the board searches for a lost Wi-Fi network, the continuous current is lower, and the temperature shutdown acts earlier. **These values are calculated with a simplified model, not measured.**
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.1/README.md">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.1/schematic/">Schematic</a> · <a href="V1.1/manufacturing/README.md">Manufacturing data</a> · <a href="V1.1/firmware/README.md">Firmware</a> · <a href="V1.1/enclosure/README.md">Enclosure</a></td></tr>
+</table>
 
 <img src="../images/USB-C-Guard-60-ECO_V1.1_3d.png" alt="3D view of the USB-C Guard 60 ECO V1.1" width="640">
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+<a name="more-about-this-variant" id="more-about-this-variant"></a>
+
+<details>
+<summary><b>More about this variant</b></summary>
 
 The USB-C Guard 60 ECO is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is the lower-priced variant of the [Guard 60](../Guard-60/README.md) for charging and USB 2.0. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). USB 2.0 is passed through; USB 3 and video are not supported. It belongs to the [USB-C boards](../README.md).
 
-Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free with common cables and with Wi-Fi connected or switched off. 3 A are possible for a limited time. In the closed enclosure 2.5 A are not assured. There, at a higher ambient temperature or while the board searches for a lost Wi-Fi network, the continuous current is lower, and the temperature shutdown acts earlier. **These values are calculated with a simplified model, not measured.**
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+</details>
 
 ## Features
 
@@ -28,8 +53,11 @@ Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free 
 | Wi-Fi (2.4 GHz) | ✅ |
 | Dimmable status LED | ✅ |
 | Programming pads <sub><sup>*9</sup></sub> | ✅ |
-| USB 3, video, SBU lines <sub><sup>*10</sup></sub> | ❌ |
-| Extended Power Range (EPR, 28 to 48 V) <sub><sup>*11</sup></sub> | ❌ |
+
+Not available: USB 3, video, SBU lines (\*10) · Extended Power Range (EPR, 28 to 48 V) (\*11).
+
+<details>
+<summary><b>Notes *1 to *11</b></summary>
 
 <sub>*1 Needs the firmware (ESPHome), which has not run on a board yet. Without firmware the output stays off.</sub><br>
 <sub>*2 Voltage on both sides, current with its direction. The accuracy has not been measured.</sub><br>
@@ -43,12 +71,14 @@ Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free 
 <sub>*10 Variant with USB 3 and SBU lines: [Guard 60](../Guard-60/README.md).</sub><br>
 <sub>*11 If the devices negotiate more than 20 V (or 21 V with PPS), the Guard switches off. Variant for EPR: [Guard 240](../Guard-240/README.md).</sub>
 
+</details>
+
 ## Revisions
 
-| Revision | Status | Content |
-|---|---|---|
-| [**V1.1**](V1.1/README.md) | design | solder paste on the shell tabs of the receptacle, watchdog in the firmware; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration; enclosure (3D-printed, design) |
-| [V1.0](V1.0/README.md) | design | first revision; the shell tabs of the receptacle J1 must be soldered by hand; replaced by V1.1 |
+| Revision | Date | Status | Changes and available files |
+|---|---|---|---|
+| [V1.0](V1.0/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | first revision; the shell tabs of the receptacle J1 must be soldered by hand; replaced by V1.1 |
+| [**V1.1**](V1.1/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | solder paste on the shell tabs of the receptacle, watchdog in the firmware; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration; enclosure (3D-printed, design) |
 
 ## Licence
 
@@ -63,15 +93,39 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 # USB-C Guard 60 ECO
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Der USB-C Guard 60 ECO ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist die günstigere Variante des [Guard 60](../Guard-60/README.md#deutsch) zum Laden und für USB 2.0. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt.
+
+Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üblichen Kabeln und mit verbundenem oder abgeschaltetem WLAN. 3 A sind zeitweise möglich. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert. Dort, bei höherer Umgebungstemperatur oder während die Platine ein verlorenes WLAN sucht, ist der Dauerstrom niedriger, und die Temperaturabschaltung greift früher. **Diese Werte sind mit einem vereinfachten Modell gerechnet, nicht gemessen.**
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.1/schematic/">Schaltplan</a> · <a href="V1.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
 
 <img src="../images/USB-C-Guard-60-ECO_V1.1_3d.png" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1" width="640">
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+<a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
+
+<details>
+<summary><b>Weiteres zu dieser Variante</b></summary>
 
 Der USB-C Guard 60 ECO ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist die günstigere Variante des [Guard 60](../Guard-60/README.md#deutsch) zum Laden und für USB 2.0. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. USB 2.0 wird durchgeleitet; USB 3 und Bildübertragung werden nicht unterstützt. Er gehört zu den [USB-C-Platinen](../README.md#deutsch).
 
-Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üblichen Kabeln und mit verbundenem oder abgeschaltetem WLAN. 3 A sind zeitweise möglich. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert. Dort, bei höherer Umgebungstemperatur oder während die Platine ein verlorenes WLAN sucht, ist der Dauerstrom niedriger, und die Temperaturabschaltung greift früher. **Diese Werte sind mit einem vereinfachten Modell gerechnet, nicht gemessen.**
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+</details>
 
 ## Funktionen
 
@@ -89,8 +143,11 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 | WLAN (2,4 GHz) | ✅ |
 | Dimmbare Status-LED | ✅ |
 | Programmierflächen <sub><sup>*9</sup></sub> | ✅ |
-| USB 3, Bildübertragung, SBU-Leitungen <sub><sup>*10</sup></sub> | ❌ |
-| Erweiterter Leistungsbereich (EPR, 28 bis 48 V) <sub><sup>*11</sup></sub> | ❌ |
+
+Nicht vorhanden: USB 3, Bildübertragung, SBU-Leitungen (\*10) · Erweiterter Leistungsbereich (EPR, 28 bis 48 V) (\*11).
+
+<details>
+<summary><b>Anmerkungen *1 bis *11</b></summary>
 
 <sub>*1 Braucht die Firmware (ESPHome), die noch auf keiner Platine lief. Ohne Firmware bleibt der Ausgang aus.</sub><br>
 <sub>*2 Spannung auf beiden Seiten, Strom mit Richtung. Die Genauigkeit ist nicht gemessen.</sub><br>
@@ -104,12 +161,14 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 <sub>*10 Variante mit USB-3- und SBU-Leitungen: [Guard 60](../Guard-60/README.md#deutsch).</sub><br>
 <sub>*11 Handeln die Geräte mehr als 20 V (bei PPS 21 V) aus, schaltet der Guard ab. Variante für EPR: [Guard 240](../Guard-240/README.md#deutsch).</sub>
 
+</details>
+
 ## Fassungen
 
-| Fassung | Status | Inhalt |
-|---|---|---|
-| [**V1.1**](V1.1/README.md#deutsch) | Entwurf | Lotpaste an den Laschen der Buchse, Watchdog in der Firmware; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
-| [V1.0](V1.0/README.md#deutsch) | Entwurf | erste Fassung; die Laschen der Buchse J1 müssen von Hand gelötet werden; ersetzt durch die V1.1 |
+| Fassung | Datum | Status | Änderungen und vorhandene Dateien |
+|---|---|---|---|
+| [V1.0](V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung; die Laschen der Buchse J1 müssen von Hand gelötet werden; ersetzt durch die V1.1 |
+| [**V1.1**](V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Lotpaste an den Laschen der Buchse, Watchdog in der Firmware; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
 
 ## Lizenz
 

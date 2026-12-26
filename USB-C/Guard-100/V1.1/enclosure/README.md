@@ -94,7 +94,10 @@ The permitted continuous current for the ambient temperature is in the [table of
 
 To open the enclosure, the stand is removed first; then the arms of the air duct are bent outwards and the duct is taken off as far as the wires of the fan permit. Then the lid is lifted with a fingernail or a flat tool at the recess in the lower edge of the lid.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `guard100.scad` contains the dimensions of this board. It requires `guard_lib.scad` (common elements of the Guard enclosures) and `gehaeuse_lib.scad` (basic shapes and markings) in the same folder. The variable `part` selects the part:
 
@@ -114,12 +117,19 @@ openscad -o guard100_duct.stl -D "part=\"duct\"" guard100.scad
 openscad -o guard100_stand.stl -D "part=\"stand\"" guard100.scad
 ```
 
-## Checks of the design
+</details>
+
+<a name="checks-of-the-design" id="checks-of-the-design"></a>
+
+<details>
+<summary><b>Checks of the design</b></summary>
 
 - Base, lid and air duct were checked against all part bodies with their maximum dimensions: no part touches the enclosure. The smallest gap between a part and the enclosure is 0.40 mm, without the connectors.
 - The receptacle and the plug were checked with their nominal and their maximum dimensions from the drawings of the manufacturers.
 - The insertion of the board into the base was checked in 7 positions.
 - The heatsinks were checked with their nominal and their maximum dimensions against the base and the air duct, the fan and the stand with their nominal dimensions.
+
+</details>
 
 ## Known limitations
 
@@ -235,7 +245,10 @@ Den zulässigen Dauerstrom zur Umgebungstemperatur nennt die [Tabelle der Platin
 
 Zum Öffnen wird zuerst der Standfuß abgenommen; danach werden die Arme des Luftkanals nach außen gebogen und der Kanal so weit abgenommen, wie es die Drähte des Lüfters zulassen. Danach wird der Deckel mit dem Fingernagel oder einem flachen Werkzeug an der Aussparung in seiner Unterkante angehoben.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `guard100.scad` enthält die Maße dieser Platine. Die Datei braucht `guard_lib.scad` (gemeinsame Elemente der Guard-Gehäuse) und `gehaeuse_lib.scad` (Grundformen und Beschriftung) im selben Ordner. Die Variable `part` wählt das Teil:
 
@@ -255,12 +268,19 @@ openscad -o guard100_duct.stl -D "part=\"duct\"" guard100.scad
 openscad -o guard100_stand.stl -D "part=\"stand\"" guard100.scad
 ```
 
-## Prüfungen des Entwurfs
+</details>
+
+<a name="prüfungen-des-entwurfs" id="prüfungen-des-entwurfs"></a>
+
+<details>
+<summary><b>Prüfungen des Entwurfs</b></summary>
 
 - Boden, Deckel und Luftkanal wurden mit allen Bauteilkörpern in ihren Höchstmaßen verglichen: kein Bauteil berührt das Gehäuse. Der kleinste Abstand zwischen einem Bauteil und dem Gehäuse beträgt 0,40 mm, ohne die Steckverbinder.
 - Buchse und Stecker wurden mit den Nennmaßen und den Höchstmaßen aus den Zeichnungen der Hersteller geprüft.
 - Das Einschieben der Platine in den Boden wurde in 7 Stellungen geprüft.
 - Die Kühlkörper wurden mit den Nennmaßen und den Höchstmaßen gegen Boden und Luftkanal geprüft, Lüfter und Standfuß mit den Nennmaßen.
+
+</details>
 
 ## Bekannte Einschränkungen
 

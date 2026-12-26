@@ -1,16 +1,43 @@
+<img src="../../images/banner/usb-c-guard-100.jpg" width="100%" alt="USB-C Guard 100">
+
 # USB-C Guard 100
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+The USB-C Guard 100 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan, all stock parts.
+
+The board with its seven heatsinks and its fan is designed for a continuous current of 5 A. **Until both connectors have been measured on a real board, the firmware permits 5 A continuously only under favourable conditions.** It keeps the connectors below 70 °C even if the connected device or power supply takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, see [Continuous current](V1.1/README.md#continuous-current). The limit may only be raised by a firmware update after both connectors have been measured on the first board; 5 A up to about 35 °C are expected then. If the fan stands still or is not connected, the output switches off earlier, at roughly 2.6 A at 25 °C (estimate). All values are calculated with assumptions about the contacts and the air flow, not measured.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.1/README.md">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.1/schematic/">Schematic</a> · <a href="V1.1/manufacturing/README.md">Manufacturing data</a> · <a href="V1.1/firmware/README.md">Firmware</a> · <a href="V1.1/enclosure/README.md">Enclosure</a></td></tr>
+</table>
 
 <img src="../images/USB-C-Guard-100_V1.1_3d.png" alt="3D view of the USB-C Guard 100 V1.1" width="640">
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+<a name="more-about-this-variant" id="more-about-this-variant"></a>
+
+<details>
+<summary><b>More about this variant</b></summary>
 
 The USB-C Guard 100 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan, all stock parts. It belongs to the [USB-C boards](../README.md).
 
 The board with its seven heatsinks and its fan is designed for a continuous current of 5 A. **Until both connectors have been measured on a real board, the firmware permits 5 A continuously only under favourable conditions.** It keeps the connectors below 70 °C even if the connected device or power supply takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, see [Continuous current](V1.1/README.md#continuous-current). The limit may only be raised by a firmware update after both connectors have been measured on the first board; 5 A up to about 35 °C are expected then. If the fan stands still or is not connected, the output switches off earlier, at roughly 2.6 A at 25 °C (estimate). All values are calculated with assumptions about the contacts and the air flow, not measured. The board is not intended for operation without the heatsinks. More than 3 A also requires a USB-C cable rated for 5 A (with an e-marker).
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+</details>
 
 ## Features
 
@@ -29,7 +56,11 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 | Wi-Fi (2.4 GHz) | ✅ |
 | Dimmable status LED | ✅ |
 | Programming pads <sub><sup>*10</sup></sub> | ✅ |
-| Extended Power Range (EPR, 28 to 48 V) <sub><sup>*11</sup></sub> | ❌ |
+
+Not available: Extended Power Range (EPR, 28 to 48 V) (\*11).
+
+<details>
+<summary><b>Notes *1 to *11</b></summary>
 
 <sub>*1 Needs the firmware (ESPHome), which has not run on a board yet. Without firmware the output stays off.</sub><br>
 <sub>*2 Voltage on both sides, current with its direction. The accuracy has not been measured.</sub><br>
@@ -43,12 +74,14 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 <sub>*10 Six pads for the first installation of the firmware: GND, 3V3, EN, IO9, RX, TX.</sub><br>
 <sub>*11 If the devices negotiate more than 20 V (or 21 V with PPS), the Guard switches off. Variant for EPR: [Guard 240](../Guard-240/README.md).</sub>
 
+</details>
+
 ## Revisions
 
-| Revision | Status | Content |
-|---|---|---|
-| [**V1.1**](V1.1/README.md) | design | seven stock heatsinks and a fan instead of the milled heatsink, digital temperature sensors at both connectors, enclosure with an air duct; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration |
-| [V1.0](V1.0/README.md) | design | first revision, needs a milled heatsink; replaced by V1.1 |
+| Revision | Date | Status | Changes and available files |
+|---|---|---|---|
+| [V1.0](V1.0/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | first revision, needs a milled heatsink; replaced by V1.1 |
+| [**V1.1**](V1.1/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | seven stock heatsinks and a fan instead of the milled heatsink, digital temperature sensors at both connectors, enclosure with an air duct; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration |
 
 ## Licence
 
@@ -63,15 +96,41 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 # USB-C Guard 100
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Der USB-C Guard 100 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
+
+Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Dauerstrom von 5 A ausgelegt. **Bis beide Steckverbinder an einer echten Platine gemessen sind, lässt die Firmware 5 A dauernd nur unter günstigen Bedingungen zu.** Die Steckverbinder bleiben auch dann unter 70 °C, wenn das angeschlossene Gerät oder Netzteil den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, siehe [Dauerstrom](V1.1/README.md#dauerstrom). Die Grenze darf erst durch ein Firmware-Update angehoben werden, nachdem beide Steckverbinder am ersten Aufbau gemessen sind; erwartet werden dann 5 A bis etwa 35 °C. Steht der Lüfter still oder ist er nicht angeschlossen, schaltet der Ausgang früher ab, bei 25 °C grob geschätzt bei 2,6 A.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.1/schematic/">Schaltplan</a> · <a href="V1.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
 
 <img src="../images/USB-C-Guard-100_V1.1_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.1" width="640">
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+<a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
+
+<details>
+<summary><b>Weiteres zu dieser Variante</b></summary>
 
 Der USB-C Guard 100 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht sieben kleine Kühlkörper und einen Lüfter, alles handelsübliche Teile. Der Guard gehört zu den [USB-C-Platinen](../README.md#deutsch).
 
 Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Dauerstrom von 5 A ausgelegt. **Bis beide Steckverbinder an einer echten Platine gemessen sind, lässt die Firmware 5 A dauernd nur unter günstigen Bedingungen zu.** Die Steckverbinder bleiben auch dann unter 70 °C, wenn das angeschlossene Gerät oder Netzteil den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, siehe [Dauerstrom](V1.1/README.md#dauerstrom). Die Grenze darf erst durch ein Firmware-Update angehoben werden, nachdem beide Steckverbinder am ersten Aufbau gemessen sind; erwartet werden dann 5 A bis etwa 35 °C. Steht der Lüfter still oder ist er nicht angeschlossen, schaltet der Ausgang früher ab, bei 25 °C grob geschätzt bei 2,6 A. Alle Werte sind mit Annahmen zu den Kontakten und zum Luftstrom gerechnet, nicht gemessen. Die Platine ist nicht für den Betrieb ohne die Kühlkörper vorgesehen. Mehr als 3 A erfordern außerdem ein USB-C-Kabel für 5 A (mit E-Marker).
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+</details>
 
 ## Funktionen
 
@@ -90,7 +149,11 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 | WLAN (2,4 GHz) | ✅ |
 | Dimmbare Status-LED | ✅ |
 | Programmierflächen <sub><sup>*10</sup></sub> | ✅ |
-| Erweiterter Leistungsbereich (EPR, 28 bis 48 V) <sub><sup>*11</sup></sub> | ❌ |
+
+Nicht vorhanden: Erweiterter Leistungsbereich (EPR, 28 bis 48 V) (\*11).
+
+<details>
+<summary><b>Anmerkungen *1 bis *11</b></summary>
 
 <sub>*1 Braucht die Firmware (ESPHome), die noch auf keiner Platine lief. Ohne Firmware bleibt der Ausgang aus.</sub><br>
 <sub>*2 Spannung auf beiden Seiten, Strom mit Richtung. Die Genauigkeit ist nicht gemessen.</sub><br>
@@ -104,12 +167,14 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 <sub>*10 Sechs Flächen für die erste Installation der Firmware: GND, 3V3, EN, IO9, RX, TX.</sub><br>
 <sub>*11 Handeln die Geräte mehr als 20 V (bei PPS 21 V) aus, schaltet der Guard ab. Variante für EPR: [Guard 240](../Guard-240/README.md#deutsch).</sub>
 
+</details>
+
 ## Fassungen
 
-| Fassung | Status | Inhalt |
-|---|---|---|
-| [**V1.1**](V1.1/README.md#deutsch) | Entwurf | sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, Gehäuse mit Luftkanal; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration |
-| [V1.0](V1.0/README.md#deutsch) | Entwurf | erste Fassung, braucht einen gefrästen Kühlkörper; ersetzt durch die V1.1 |
+| Fassung | Datum | Status | Änderungen und vorhandene Dateien |
+|---|---|---|---|
+| [V1.0](V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung, braucht einen gefrästen Kühlkörper; ersetzt durch die V1.1 |
+| [**V1.1**](V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, Gehäuse mit Luftkanal; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration |
 
 ## Lizenz
 

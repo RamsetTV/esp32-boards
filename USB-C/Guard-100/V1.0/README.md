@@ -1,10 +1,55 @@
+<img src="../../../images/banner/usb-c-guard-100.jpg" width="100%" alt="USB-C Guard 100 V1.0">
+
 # USB-C Guard 100 V1.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-> **Newer revision:** [V1.1](../V1.1/README.md) is cooled with stock parts, seven small heatsinks and a fan. V1.0 needs a milled heatsink with a cutout and pockets.
+V1.0 is the first revision of the [USB-C Guard 100](../README.md). The USB-C Guard 100 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs a heatsink.
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+> [!WARNING]
+> **Newer revision:** [V1.1](../V1.1/README.md) is cooled with stock parts, seven small heatsinks and a fan. V1.0 needs a milled heatsink with a cutout and pockets.
+>
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V1.0</td><td align="center">2026‑12‑23</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/USB-C-Guard-100_V1.0_3d.png" alt="3D view of the USB-C Guard 100 V1.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 100 V1.0, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 100 V1.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 100 V1.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 100 V1.0, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+## Before the first use
+
+> [!CAUTION]
+> - **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 13 V are present. [Details](#notes-on-operation)
+> - **Heatsink:** it must not touch the copper of the board. [Details](#notes-on-operation)
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -21,32 +66,17 @@
 | Enclosure fit check <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Firmware built <sub><sup>*4</sup></sub> | ✅ | | |
 
+<details>
+<summary><b>Notes *1 to *4</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The circuit and the pin assignment of the semiconductors and connectors are checked against the datasheets. Not all resistors and capacitors have been checked individually. The datasheet of the plug J2 states no operating voltage.</sub><br>
 <sub>*2 Calculated with a simplified model, not measured. A continuous current of 5 A is not assured: according to the calculation the firmware switches off at about 4.0 to 4.4 A at 25 °C ambient temperature.</sub><br>
 <sub>*3 Checked with the 3D model: no contact between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
 <sub>*4 Compiled and simulated on a computer, not checked on hardware.</sub>
+
+</details>
 <!-- /checks -->
-
-<img src="../../images/USB-C-Guard-100_V1.0_3d.png" alt="3D view of the USB-C Guard 100 V1.0" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/USB-C-Guard-100_V1.0_3d_top.png" alt="Top side of the USB-C Guard 100 V1.0, 3D view" width="49%">
-  <img src="../../images/USB-C-Guard-100_V1.0_3d_bottom.png" alt="Bottom side of the USB-C Guard 100 V1.0, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/USB-C-Guard-100_V1.0_top.png" alt="Top side of the bare board USB-C Guard 100 V1.0, rendered from the Gerber files" width="49%">
-  <img src="../../images/USB-C-Guard-100_V1.0_bottom.png" alt="Bottom side of the bare board USB-C Guard 100 V1.0, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
-
-V1.0 is the first revision of the [USB-C Guard 100](../README.md). The USB-C Guard 100 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs a heatsink.
 
 ## Technical data
 
@@ -68,30 +98,16 @@ V1.0 is the first revision of the [USB-C Guard 100](../README.md). The USB-C Gua
 
 ## Current and temperature
 
-The board with its heatsink of 25 × 80 × 20 mm is designed for 5 A, but a continuous current of 5 A is not assured. The temperature limits of the firmware are strict until the connectors have been measured on a real board. According to the calculation the output switches off at a continuous current of about 4.0 to 4.4 A at an ambient temperature of 25 °C; in a warm room, with a hot device or a hot power supply at the connector the limit is lower. The thermal calculation of the board alone, without this limit of the firmware, gives 5 A up to about 36 °C in the enclosure and up to about 27 °C under unfavourable conditions; it assumes that the other side takes half of the heat of the contacts. The board is not intended for operation without the heatsink. **These values are calculated, not measured.** More than 3 A also requires a USB-C cable rated for 5 A (with an e-marker).
+The board with its heatsink of 25 × 80 × 20 mm is designed for 5 A, but a continuous current of 5 A is not assured. The temperature limits of the firmware are strict until the connectors have been measured on a real board. According to the calculation the output switches off at a continuous current of about 4.0 to 4.4 A at an ambient temperature of 25 °C; in a warm room, with a hot device or a hot power supply at the connector the limit is lower. The thermal calculation of the board alone, without this limit of the firmware, gives 5 A up to about 36 °C in the enclosure and up to about 27 °C under unfavourable conditions; it assumes that the other side takes half of the heat of the contacts.
 
 A temperature sensor at the plug J2 and the chip temperature of the measuring device next to the receptacle J1 monitor the two connectors. The firmware is designed to switch off before 70 °C is reached at a connector.
 
-## Protective functions
+<details>
+<summary><b>Current and temperature: Notes</b></summary>
 
-| Event | Reaction (design values, not measured) |
-|---|---|
-| Overcurrent | more than 5.25 A for longer than 1 s: shutdown by the firmware |
-| Short circuit | from 8 A in either direction: the INA237 switches off through a hardware line and stores the fault; the firmware sets the limit at the start |
-| Overvoltage, first stage | 22.5 V: INA237, through the same hardware line |
-| Overvoltage, second stage | 22.38 to 24.26 V (calculated, including tolerances): TPS3700, independent of the firmware |
-| Overheating | shutdown by the firmware before 70 °C at a connector |
-| Restart or failure of the firmware | the output is off |
+The board with its heatsink of 25 × 80 × 20 mm is designed for 5 A, but a continuous current of 5 A is not assured. The temperature limits of the firmware are strict until the connectors have been measured on a real board. According to the calculation the output switches off at a continuous current of about 4.0 to 4.4 A at an ambient temperature of 25 °C; in a warm room, with a hot device or a hot power supply at the connector the limit is lower. The thermal calculation of the board alone, without this limit of the firmware, gives 5 A up to about 36 °C in the enclosure and up to about 27 °C under unfavourable conditions; it assumes that the other side takes half of the heat of the contacts. The board is not intended for operation without the heatsink. **These values are calculated, not measured.** More than 3 A also requires a USB-C cable rated for 5 A (with an e-marker).
 
-The Guard does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
-
-## Notes on operation
-
-- **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V.
-- **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 13 V are present. The switch can be damaged in this case and may then no longer disconnect (calculated).
-- **Not intended for EPR:** the devices negotiate the voltage directly, and the Guard cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Guard switches off.
-- **Heatsink:** the board needs the heatsink. The heatsink must not touch the copper of the board; the thermal pad has a slot above the USB pairs. The Guard with its heatsink should rest on a surface, so that its weight does not hang on the plug.
-- **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable, about 0.26 V at 5 A (calculated). Short cables are recommended for high currents.
+</details>
 
 ## Connectors and controls
 
@@ -105,7 +121,43 @@ The Guard does not limit the current; it switches off. The power supply has to l
 
 Only the designators of connectors, integrated circuits, measuring pads and the LED are printed on the board, as far as there is space. The programming pads carry their function. The assembly drawing contains all designators.
 
-## Pin assignment (ESP32-C3)
+## Details
+
+<a name="protective-functions" id="protective-functions"></a>
+
+<details>
+<summary><b>Protective functions</b></summary>
+
+| Event | Reaction (design values, not measured) |
+|---|---|
+| Overcurrent | more than 5.25 A for longer than 1 s: shutdown by the firmware |
+| Short circuit | from 8 A in either direction: the INA237 switches off through a hardware line and stores the fault; the firmware sets the limit at the start |
+| Overvoltage, first stage | 22.5 V: INA237, through the same hardware line |
+| Overvoltage, second stage | 22.38 to 24.26 V (calculated, including tolerances): TPS3700, independent of the firmware |
+| Overheating | shutdown by the firmware before 70 °C at a connector |
+| Restart or failure of the firmware | the output is off |
+
+The Guard does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
+
+</details>
+
+<a name="notes-on-operation" id="notes-on-operation"></a>
+
+<details>
+<summary><b>Notes on operation</b></summary>
+
+- **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V.
+- **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 13 V are present. The switch can be damaged in this case and may then no longer disconnect (calculated).
+- **Not intended for EPR:** the devices negotiate the voltage directly, and the Guard cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Guard switches off.
+- **Heatsink:** the board needs the heatsink. The heatsink must not touch the copper of the board; the thermal pad has a slot above the USB pairs. The Guard with its heatsink should rest on a surface, so that its weight does not hang on the plug.
+- **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable, about 0.26 V at 5 A (calculated). Short cables are recommended for high currents.
+
+</details>
+
+<a name="pin-assignment-esp32-c3" id="pin-assignment-esp32-c3"></a>
+
+<details>
+<summary><b>Pin assignment (ESP32-C3)</b></summary>
 
 | GPIO | Function | Note |
 |---|---|---|
@@ -123,13 +175,20 @@ Only the designators of connectors, integrated circuits, measuring pads and the 
 
 All other GPIOs are not connected.
 
-## Open points
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (5)</b></summary>
 
 - No value on this page has been measured. On the first build the temperatures of both connectors under load, the shutdown times, the accuracy of the measurement, the USB data rate and the Wi-Fi range are to be checked.
 - Firmware: compiled and simulated on a computer; it has not run on a board yet. The functions described here require it.
 - Enclosure: 3D-printed, status design, not verified by a print.
 - The datasheet of the plug J2 states no operating voltage, only a test voltage of 100 V AC.
 - The heatsink with its cutout and pockets is not a stock part; it has to be milled.
+
+</details>
 
 ## Files
 
@@ -149,9 +208,52 @@ All other GPIOs are not connected.
 
 # USB-C Guard 100 V1.0
 
-> **Neuere Fassung:** Die [V1.1](../V1.1/README.md#deutsch) wird mit handelsüblichen Teilen gekühlt, sieben kleinen Kühlkörpern und einem Lüfter. Die V1.0 braucht einen gefrästen Kühlkörper mit Aussparung und Taschen.
+Die V1.0 ist die erste Fassung des [USB-C Guard 100](../README.md#deutsch). Der USB-C Guard 100 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht einen Kühlkörper.
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+> **⚠️ Warnung**
+>
+> **Neuere Fassung:** Die [V1.1](../V1.1/README.md#deutsch) wird mit handelsüblichen Teilen gekühlt, sieben kleinen Kühlkörpern und einem Lüfter. Die V1.0 braucht einen gefrästen Kühlkörper mit Aussparung und Taschen.
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V1.0</td><td align="center">2026‑12‑23</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/USB-C-Guard-100_V1.0_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 100 V1.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 100 V1.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 100 V1.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-100_V1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 100 V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+## Vor der ersten Verwendung
+
+> - **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 13 V anliegen. [Einzelheiten](#hinweise-zum-betrieb)
+> - **Kühlkörper:** Er darf das Kupfer der Platine nicht berühren. [Einzelheiten](#hinweise-zum-betrieb)
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -168,32 +270,17 @@ All other GPIOs are not connected.
 | Passformprüfung Gehäuse <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Firmware erstellt <sub><sup>*4</sup></sub> | ✅ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *4</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Schaltung und Pinbelegung der Halbleiter und Steckverbinder sind gegen die Datenblätter geprüft. Widerstände und Kondensatoren sind nicht alle einzeln geprüft. Das Datenblatt des Steckers J2 nennt keine Betriebsspannung.</sub><br>
 <sub>*2 Mit einem vereinfachten Modell gerechnet, nicht gemessen. Ein Dauerstrom von 5 A ist nicht zugesichert: Die Firmware schaltet rechnerisch bei etwa 4,0 bis 4,4 A und 25 °C Umgebungstemperatur ab.</sub><br>
 <sub>*3 Am 3D-Modell geprüft: keine Berührung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Entwurfsdaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
 <sub>*4 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
+
+</details>
 <!-- /checks -->
-
-<img src="../../images/USB-C-Guard-100_V1.0_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.0" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/USB-C-Guard-100_V1.0_3d_top.png" alt="Oberseite des USB-C Guard 100 V1.0, 3D-Ansicht" width="49%">
-  <img src="../../images/USB-C-Guard-100_V1.0_3d_bottom.png" alt="Unterseite des USB-C Guard 100 V1.0, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/USB-C-Guard-100_V1.0_top.png" alt="Oberseite der unbestückten Platine USB-C Guard 100 V1.0, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/USB-C-Guard-100_V1.0_bottom.png" alt="Unterseite der unbestückten Platine USB-C Guard 100 V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
-
-Die V1.0 ist die erste Fassung des [USB-C Guard 100](../README.md#deutsch). Der USB-C Guard 100 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht einen Kühlkörper.
 
 ## Technische Daten
 
@@ -215,30 +302,16 @@ Die V1.0 ist die erste Fassung des [USB-C Guard 100](../README.md#deutsch). Der 
 
 ## Strom und Temperatur
 
-Die Platine ist mit ihrem Kühlkörper von 25 × 80 × 20 mm für 5 A ausgelegt; ein Dauerstrom von 5 A ist aber nicht zugesichert. Die Temperaturgrenzen der Firmware sind streng, bis die Steckverbinder an einer echten Platine gemessen sind. Nach der Rechnung schaltet der Ausgang bei einem Dauerstrom von etwa 4,0 bis 4,4 A und einer Umgebungstemperatur von 25 °C ab; in einem warmen Raum, mit einem heißen Gerät oder einem heißen Netzteil am Steckverbinder liegt die Grenze niedriger. Die Wärmerechnung der Platine allein, ohne diese Grenze der Firmware, ergibt 5 A bis etwa 36 °C im Gehäuse und bis etwa 27 °C unter ungünstigen Bedingungen; sie nimmt an, dass die Gegenseite die Hälfte der Kontaktwärme abführt. Die Platine ist nicht für den Betrieb ohne Kühlkörper vorgesehen. **Diese Werte sind gerechnet, nicht gemessen.** Mehr als 3 A erfordern außerdem ein USB-C-Kabel für 5 A (mit E-Marker).
+Die Platine ist mit ihrem Kühlkörper von 25 × 80 × 20 mm für 5 A ausgelegt; ein Dauerstrom von 5 A ist aber nicht zugesichert. Die Temperaturgrenzen der Firmware sind streng, bis die Steckverbinder an einer echten Platine gemessen sind. Nach der Rechnung schaltet der Ausgang bei einem Dauerstrom von etwa 4,0 bis 4,4 A und einer Umgebungstemperatur von 25 °C ab; in einem warmen Raum, mit einem heißen Gerät oder einem heißen Netzteil am Steckverbinder liegt die Grenze niedriger. Die Wärmerechnung der Platine allein, ohne diese Grenze der Firmware, ergibt 5 A bis etwa 36 °C im Gehäuse und bis etwa 27 °C unter ungünstigen Bedingungen; sie nimmt an, dass die Gegenseite die Hälfte der Kontaktwärme abführt.
 
 Ein Temperatursensor am Stecker J2 und die Chiptemperatur des Messbausteins neben der Buchse J1 überwachen die beiden Steckverbinder. Die Firmware soll abschalten, bevor an einem Steckverbinder 70 °C erreicht sind.
 
-## Schutzfunktionen
+<details>
+<summary><b>Strom und Temperatur: Anmerkungen</b></summary>
 
-| Ereignis | Reaktion (Entwurfswerte, nicht gemessen) |
-|---|---|
-| Überstrom | mehr als 5,25 A länger als 1 s: Abschaltung durch die Firmware |
-| Kurzschluss | ab 8 A in beiden Richtungen: Der INA237 schaltet über eine Hardware-Leitung ab und speichert die Störung; die Firmware stellt den Grenzwert beim Start ein |
-| Überspannung, erste Stufe | 22,5 V: INA237, über dieselbe Hardware-Leitung |
-| Überspannung, zweite Stufe | 22,38 bis 24,26 V (gerechnet, mit Toleranzen): TPS3700, unabhängig von der Firmware |
-| Übertemperatur | Abschaltung durch die Firmware vor 70 °C an einem Steckverbinder |
-| Neustart oder Ausfall der Firmware | der Ausgang ist aus |
+Die Platine ist mit ihrem Kühlkörper von 25 × 80 × 20 mm für 5 A ausgelegt; ein Dauerstrom von 5 A ist aber nicht zugesichert. Die Temperaturgrenzen der Firmware sind streng, bis die Steckverbinder an einer echten Platine gemessen sind. Nach der Rechnung schaltet der Ausgang bei einem Dauerstrom von etwa 4,0 bis 4,4 A und einer Umgebungstemperatur von 25 °C ab; in einem warmen Raum, mit einem heißen Gerät oder einem heißen Netzteil am Steckverbinder liegt die Grenze niedriger. Die Wärmerechnung der Platine allein, ohne diese Grenze der Firmware, ergibt 5 A bis etwa 36 °C im Gehäuse und bis etwa 27 °C unter ungünstigen Bedingungen; sie nimmt an, dass die Gegenseite die Hälfte der Kontaktwärme abführt. Die Platine ist nicht für den Betrieb ohne Kühlkörper vorgesehen. **Diese Werte sind gerechnet, nicht gemessen.** Mehr als 3 A erfordern außerdem ein USB-C-Kabel für 5 A (mit E-Marker).
 
-Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
-
-## Hinweise zum Betrieb
-
-- **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt.
-- **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 13 V anliegen. Der Schalter kann dabei beschädigt werden und trennt dann möglicherweise nicht mehr (gerechnet).
-- **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Guard kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Guard ab.
-- **Kühlkörper:** Die Platine braucht den Kühlkörper. Der Kühlkörper darf das Kupfer der Platine nicht berühren; das Wärmeleitpad hat einen Schlitz über den USB-Paaren. Der Guard mit seinem Kühlkörper sollte auf einer Fläche aufliegen, damit sein Gewicht nicht am Stecker hängt.
-- **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,26 V bei 5 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
+</details>
 
 ## Anschlüsse und Bedienelemente
 
@@ -252,7 +325,43 @@ Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Str
 
 Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Schaltungen, der Messflächen und der LED gedruckt, soweit Platz vorhanden ist. Die Programmierflächen tragen ihre Funktion. Der Bestückungsplan enthält alle Bezeichner.
 
-## Pin-Belegung (ESP32-C3)
+## Einzelheiten
+
+<a name="schutzfunktionen" id="schutzfunktionen"></a>
+
+<details>
+<summary><b>Schutzfunktionen</b></summary>
+
+| Ereignis | Reaktion (Entwurfswerte, nicht gemessen) |
+|---|---|
+| Überstrom | mehr als 5,25 A länger als 1 s: Abschaltung durch die Firmware |
+| Kurzschluss | ab 8 A in beiden Richtungen: Der INA237 schaltet über eine Hardware-Leitung ab und speichert die Störung; die Firmware stellt den Grenzwert beim Start ein |
+| Überspannung, erste Stufe | 22,5 V: INA237, über dieselbe Hardware-Leitung |
+| Überspannung, zweite Stufe | 22,38 bis 24,26 V (gerechnet, mit Toleranzen): TPS3700, unabhängig von der Firmware |
+| Übertemperatur | Abschaltung durch die Firmware vor 70 °C an einem Steckverbinder |
+| Neustart oder Ausfall der Firmware | der Ausgang ist aus |
+
+Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
+
+</details>
+
+<a name="hinweise-zum-betrieb" id="hinweise-zum-betrieb"></a>
+
+<details>
+<summary><b>Hinweise zum Betrieb</b></summary>
+
+- **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt.
+- **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 13 V anliegen. Der Schalter kann dabei beschädigt werden und trennt dann möglicherweise nicht mehr (gerechnet).
+- **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Guard kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Guard ab.
+- **Kühlkörper:** Die Platine braucht den Kühlkörper. Der Kühlkörper darf das Kupfer der Platine nicht berühren; das Wärmeleitpad hat einen Schlitz über den USB-Paaren. Der Guard mit seinem Kühlkörper sollte auf einer Fläche aufliegen, damit sein Gewicht nicht am Stecker hängt.
+- **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,26 V bei 5 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
+
+</details>
+
+<a name="pin-belegung-esp32-c3" id="pin-belegung-esp32-c3"></a>
+
+<details>
+<summary><b>Pin-Belegung (ESP32-C3)</b></summary>
 
 | GPIO | Funktion | Hinweis |
 |---|---|---|
@@ -270,13 +379,20 @@ Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Sch
 
 Alle anderen GPIOs sind nicht angeschlossen.
 
-## Offene Punkte
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (5)</b></summary>
 
 - Kein Wert auf dieser Seite ist gemessen. Am ersten Aufbau sind die Temperaturen beider Steckverbinder unter Last, die Abschaltzeiten, die Genauigkeit der Messung, die USB-Datenrate und die WLAN-Reichweite zu prüfen.
 - Firmware: übersetzt und am Rechner simuliert; sie lief noch auf keiner Platine. Die hier beschriebenen Funktionen setzen sie voraus.
 - Gehäuse: 3D-Druck, Status Entwurf, nicht durch einen Druck bestätigt.
 - Das Datenblatt des Steckers J2 nennt keine Betriebsspannung, nur eine Prüfspannung von 100 V AC.
 - Der Kühlkörper mit Aussparung und Taschen ist kein Lagerteil; er muss gefräst werden.
+
+</details>
 
 ## Dateien
 

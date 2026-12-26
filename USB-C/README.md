@@ -1,18 +1,73 @@
+<img src="../images/banner/usb-c.jpg" width="100%" alt="USB-C">
+
 # USB-C
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 This folder contains boards for USB-C power supplies that are controlled from Home Assistant: the USB-C Guard, which switches and monitors one connection, and the Smart Hub, which distributes the power of one power supply to four ports.
 
-A USB-C Guard is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of overcurrent, short circuit, overvoltage or overheating it switches off. USB Power Delivery and the USB data lines are passed through. The firmware is ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
-
-The Smart Hub is a USB-C hub with four ports. It distributes the power of one USB-C power supply to these ports. Every port is switched on and off from Home Assistant, and voltage, current and power are measured for each port. In addition, the Smart Hub works as a USB 3.2 Gen 1 hub for a computer. Its firmware is also ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
-
-**Prototypes, work in progress.** All five boards have the status design. All currents, temperatures and shutdown thresholds on these pages are calculated and have not been measured. This also applies to the 5 A of the Guard 100 and the Guard 240 and to the 2.3 A per port of the Smart Hub.
+> [!WARNING]
+> **Prototypes, work in progress.** All five boards have the status design. All currents, temperatures and shutdown thresholds on these pages are calculated and have not been measured. This also applies to the 5 A of the Guard 100 and the Guard 240 and to the 2.3 A per port of the Smart Hub.
 
 ## Boards
 
 The number in the name of a Guard is the power class in watts.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="Guard-60-ECO/"><img src="../images/tiles/usb-c-guard-60-eco.jpg" width="100%" alt="3D: Guard 60 ECO"></a><br>
+<b><a href="Guard-60-ECO/">Guard 60 ECO</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Up to 20 V and 3 A, charging and USB 2.0, 74 × 18 mm; the lower-priced variant<br>
+<sub>Newest revision: V1.1</sub>
+</td>
+<td width="50%" valign="top">
+<a href="Guard-60/"><img src="../images/tiles/usb-c-guard-60.jpg" width="100%" alt="3D: Guard 60"></a><br>
+<b><a href="Guard-60/">Guard 60</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family<br>
+<sub>Newest revision: V1.1</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Guard-100/"><img src="../images/tiles/usb-c-guard-100.jpg" width="100%" alt="3D: Guard 100"></a><br>
+<b><a href="Guard-100/">Guard 100</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan<br>
+<sub>Newest revision: V1.1</sub>
+</td>
+<td width="50%" valign="top">
+<a href="Guard-240/"><img src="../images/tiles/usb-c-guard-240.jpg" width="100%" alt="3D: Guard 240"></a><br>
+<b><a href="Guard-240/">Guard 240</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan<br>
+<sub>Newest revision: V1.1</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Smart-Hub/"><img src="../images/tiles/usb-c-smart-hub.jpg" width="100%" alt="3D: Smart Hub"></a><br>
+<b><a href="Smart-Hub/">Smart Hub</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan<br>
+<sub>Newest revision: V1.0</sub>
+</td>
+<td width="50%" valign="top">
+<b>Status mark</b><br><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Checked by calculation and design tools, not tested in hardware.
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Revisions and available files of each variant</b></summary>
+
+A USB-C Guard is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of overcurrent, short circuit, overvoltage or overheating it switches off. USB Power Delivery and the USB data lines are passed through. The firmware is ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
+
+The Smart Hub is a USB-C hub with four ports. It distributes the power of one USB-C power supply to these ports. Every port is switched on and off from Home Assistant, and voltage, current and power are measured for each port. In addition, the Smart Hub works as a USB 3.2 Gen 1 hub for a computer. Its firmware is also ESPHome; it is built and simulated on a computer, but it has not run on a board yet.
 
 | Board | Short description | State |
 |---|---|---|
@@ -22,13 +77,15 @@ The number in the name of a Guard is the power class in watts.
 | [Guard 240](Guard-240/) | up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.1 with the status design. |
 | [Smart Hub](Smart-Hub/) | hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan | Revision V1.0 with the status design. |
 
+</details>
+
 ## Comparison of the USB-C Guards
+
+The values are design values of the revisions in the table and have not been measured on a board.
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
-| Preview | <img src="images/USB-C-Guard-60-ECO_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 60 ECO V1.1"> | <img src="images/USB-C-Guard-60_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 60 V1.1"> | <img src="images/USB-C-Guard-100_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 100 V1.1"> | <img src="images/USB-C-Guard-240_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 240 V1.1"> |
 | Revision in this table | V1.1 | V1.1 | V1.1 | V1.1 |
-| Status | design | design | design | design |
 | Voltage | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 48 V (EPR) |
 | Largest current <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
 | Continuous current, calculated <sub><sup>*1</sup></sub> | 2.5 A | 2.5 A | at least 4.6 A at 25 °C, target 5 A | at least 4.5 A at 25 °C, target 5 A |
@@ -51,6 +108,9 @@ The number in the name of a Guard is the power class in watts.
 | USB 3 and SBU lines passed through <sub><sup>*11</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Extended Power Range (EPR, up to 48 V) <sub><sup>*12</sup></sub> | ❌ | ❌ | ❌ | ✅ |
 
+<details>
+<summary><b>Notes *1 to *12</b></summary>
+
 <sub>*1 Calculated, not measured. Guard 60 and Guard 60 ECO: at up to 25 °C ambient temperature, lying free, with Wi-Fi connected or switched off; in the closed enclosure 2.5 A are not assured; up to 3 A for a limited time. Guard 100 and Guard 240: designed for 5 A with the heatsinks and the running fan. Until the connectors have been measured, the firmware keeps them below 70 °C even if the connected device takes no heat from the contacts; this permits at least 4.6 A and 4.5 A at 25 °C ambient temperature. If the fan stands still, the output switches off at about 2.6 A and 2.4 A in this case.</sub><br>
 <sub>*2 Design target. The data rate has not been measured.</sub><br>
 <sub>*3 Needs the firmware (ESPHome), which has not run on a board yet. Without firmware the output stays off.</sub><br>
@@ -64,14 +124,24 @@ The number in the name of a Guard is the power class in watts.
 <sub>*11 The four high-speed pairs and the two SBU lines run directly from the receptacle to the plug, without a component in between.</sub><br>
 <sub>*12 The other variants switch off if the devices negotiate more than 20 V (or 21 V with PPS).</sub>
 
-## Notes on the operation of the USB-C Guards
+</details>
+
+<a name="notes-on-the-operation-of-the-usb-c-guards" id="notes-on-the-operation-of-the-usb-c-guards"></a>
+
+<details>
+<summary><b>Notes on the operation of the USB-C Guards</b></summary>
 
 - **Unplugging:** at voltages up to 48 V (Guard 240) it is recommended to switch the Guard off in Home Assistant before unplugging. The contacts are then separated without load current, which reduces their wear. The Guard can nevertheless be unplugged at any time, like any other USB-C connection.
 - **Cable:** more than 3 A requires a USB-C cable that is rated for 5 A (with an e-marker), and 48 V requires an EPR cable. The Guard passes the identification of the cable through.
 - **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable (about 0.15 to 0.26 V at the largest current, calculated). Short cables are recommended for high currents.
 - **Mechanical load:** the board sits between a plug and a cable. Lateral forces on the cable load the connector. The Guard 100 and the Guard 240 with their heatsinks should rest on a surface.
 
-## Common properties of the USB-C Guards
+</details>
+
+<a name="common-properties-of-the-usb-c-guards" id="common-properties-of-the-usb-c-guards"></a>
+
+<details>
+<summary><b>Common properties of the USB-C Guards</b></summary>
 
 - USB-C receptacle on side A and USB-C plug on side B. Power can flow in both directions.
 - Two MOSFETs in series with opposite directions separate the supply voltage in both directions. Without firmware, during a restart and without supply the output is off.
@@ -79,6 +149,8 @@ The number in the name of a Guard is the power class in watts.
 - Module ESP32-C3-MINI-1-H4X, soldered onto the board. The first installation of the firmware uses six programming pads; updates are planned through Wi-Fi.
 - All parts are surface-mounted, on the top side and intended for machine assembly.
 - The Guard 100 and the Guard 240 share one circuit and one layout. They differ in the plug J2 and in the resistor R25, which sets the overvoltage shutdown.
+
+</details>
 
 ## Smart Hub
 
@@ -93,9 +165,17 @@ The functions and limits are described on the page of the [Smart Hub](Smart-Hub/
 
 ## Revisions
 
-| Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 | Smart Hub |
-|:---:|:---:|:---:|:---:|:---:|
-| [**V1.1**](Guard-60-ECO/V1.1/README.md) | [**V1.1**](Guard-60/V1.1/README.md) | [**V1.1**](Guard-100/V1.1/README.md) | [**V1.1**](Guard-240/V1.1/README.md) | [**V1.0**](Smart-Hub/V1.0/README.md) |
+| Board | Revision | Date | Status |
+|---|---|---|---|
+| [Guard 60 ECO](Guard-60-ECO/) | [V1.0](Guard-60-ECO/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60 ECO](Guard-60-ECO/) | [V1.1](Guard-60-ECO/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60](Guard-60/) | [V1.0](Guard-60/V1.0/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60](Guard-60/) | [V1.1](Guard-60/V1.1/README.md) | 2026‑12‑26 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 100](Guard-100/) | [V1.0](Guard-100/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 100](Guard-100/) | [V1.1](Guard-100/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 240](Guard-240/) | [V1.0](Guard-240/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 240](Guard-240/) | [V1.1](Guard-240/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Smart Hub](Smart-Hub/) | [V1.0](Smart-Hub/V1.0/README.md) | 2026‑12‑25 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
 All revisions have the status design. Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers, the assembly drawing, the firmware with ready-made images and the 3D-printed enclosure (design).
 
@@ -114,15 +194,69 @@ The files of the boards are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 Dieser Ordner enthält Platinen für USB-C-Netzteile, die aus Home Assistant gesteuert werden: den USB-C Guard, der eine Verbindung schaltet und überwacht, und den Smart Hub, der die Leistung eines Netzteils auf vier Ports verteilt.
 
-Ein USB-C Guard ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Bei Überstrom, Kurzschluss, Überspannung oder Übertemperatur schaltet er ab. USB Power Delivery und die USB-Datenleitungen werden durchgeleitet. Die Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
-
-Der Smart Hub ist ein USB-C-Hub mit vier Ports. Er verteilt die Leistung eines USB-C-Netzteils auf diese Ports. Jeder Port wird über Home Assistant ein- und ausgeschaltet, und Spannung, Strom und Leistung werden je Port gemessen. Zusätzlich arbeitet der Smart Hub als USB-3.2-Gen-1-Hub für einen Computer. Auch seine Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
-
-**Prototypen, Work in Progress.** Alle fünf Platinen haben den Status Entwurf. Alle Ströme, Temperaturen und Abschaltschwellen auf diesen Seiten sind gerechnet und nicht gemessen. Das gilt auch für die 5 A des Guard 100 und des Guard 240 und für die 2,3 A je Port des Smart Hub.
+> **⚠️ Warnung**
+>
+> **Prototypen, Work in Progress.** Alle fünf Platinen haben den Status Entwurf. Alle Ströme, Temperaturen und Abschaltschwellen auf diesen Seiten sind gerechnet und nicht gemessen. Das gilt auch für die 5 A des Guard 100 und des Guard 240 und für die 2,3 A je Port des Smart Hub.
 
 ## Platinen
 
 Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="Guard-60-ECO/README.md#deutsch"><img src="../images/tiles/usb-c-guard-60-eco.jpg" width="100%" alt="3D: Guard 60 ECO"></a><br>
+<b><a href="Guard-60-ECO/README.md#deutsch">Guard 60 ECO</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Bis 20 V und 3 A, Laden und USB 2.0, 74 × 18 mm; die günstigere Variante<br>
+<sub>Neueste Fassung: V1.1</sub>
+</td>
+<td width="50%" valign="top">
+<a href="Guard-60/README.md#deutsch"><img src="../images/tiles/usb-c-guard-60.jpg" width="100%" alt="3D: Guard 60"></a><br>
+<b><a href="Guard-60/README.md#deutsch">Guard 60</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie<br>
+<sub>Neueste Fassung: V1.1</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Guard-100/README.md#deutsch"><img src="../images/tiles/usb-c-guard-100.jpg" width="100%" alt="3D: Guard 100"></a><br>
+<b><a href="Guard-100/README.md#deutsch">Guard 100</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter<br>
+<sub>Neueste Fassung: V1.1</sub>
+</td>
+<td width="50%" valign="top">
+<a href="Guard-240/README.md#deutsch"><img src="../images/tiles/usb-c-guard-240.jpg" width="100%" alt="3D: Guard 240"></a><br>
+<b><a href="Guard-240/README.md#deutsch">Guard 240</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter<br>
+<sub>Neueste Fassung: V1.1</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Smart-Hub/README.md#deutsch"><img src="../images/tiles/usb-c-smart-hub.jpg" width="100%" alt="3D: Smart Hub"></a><br>
+<b><a href="Smart-Hub/README.md#deutsch">Smart Hub</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter<br>
+<sub>Neueste Fassung: V1.0</sub>
+</td>
+<td width="50%" valign="top">
+<b>Statusmarke</b><br><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Fassungen und vorhandene Dateien jeder Variante</b></summary>
+
+Ein USB-C Guard ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Bei Überstrom, Kurzschluss, Überspannung oder Übertemperatur schaltet er ab. USB Power Delivery und die USB-Datenleitungen werden durchgeleitet. Die Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
+
+Der Smart Hub ist ein USB-C-Hub mit vier Ports. Er verteilt die Leistung eines USB-C-Netzteils auf diese Ports. Jeder Port wird über Home Assistant ein- und ausgeschaltet, und Spannung, Strom und Leistung werden je Port gemessen. Zusätzlich arbeitet der Smart Hub als USB-3.2-Gen-1-Hub für einen Computer. Auch seine Firmware ist ESPHome; sie ist gebaut und am Rechner simuliert, lief aber noch auf keiner Platine.
 
 | Platine | Kurzbeschreibung | Stand |
 |---|---|---|
@@ -132,13 +266,15 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 | [Guard 240](Guard-240/README.md#deutsch) | bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.1 mit dem Status Entwurf. |
 | [Smart Hub](Smart-Hub/README.md#deutsch) | Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter | Fassung V1.0 mit dem Status Entwurf. |
 
+</details>
+
 ## Vergleich der USB-C Guards
+
+Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer Platine gemessen.
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
-| Vorschau | <img src="images/USB-C-Guard-60-ECO_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1"> | <img src="images/USB-C-Guard-60_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 60 V1.1"> | <img src="images/USB-C-Guard-100_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 100 V1.1"> | <img src="images/USB-C-Guard-240_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 240 V1.1"> |
 | Fassung in dieser Tabelle | V1.1 | V1.1 | V1.1 | V1.1 |
-| Status | Entwurf | Entwurf | Entwurf | Entwurf |
 | Spannung | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 48 V (EPR) |
 | Größter Strom <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
 | Dauerstrom, gerechnet <sub><sup>*1</sup></sub> | 2,5 A | 2,5 A | mindestens 4,6 A bei 25 °C, Ziel 5 A | mindestens 4,5 A bei 25 °C, Ziel 5 A |
@@ -161,6 +297,9 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 | USB-3- und SBU-Leitungen werden durchgeleitet <sub><sup>*11</sup></sub> | ❌ | ✅ | ✅ | ✅ |
 | Erweiterter Leistungsbereich (EPR, bis 48 V) <sub><sup>*12</sup></sub> | ❌ | ❌ | ❌ | ✅ |
 
+<details>
+<summary><b>Anmerkungen *1 bis *12</b></summary>
+
 <sub>*1 Gerechnet, nicht gemessen. Guard 60 und Guard 60 ECO: bis 25 °C Umgebungstemperatur, frei liegend, mit verbundenem oder abgeschaltetem WLAN; im geschlossenen Gehäuse sind 2,5 A nicht zugesichert; bis 3 A zeitweise. Guard 100 und Guard 240: mit den Kühlkörpern und laufendem Lüfter für 5 A ausgelegt. Bis die Steckverbinder gemessen sind, hält die Firmware sie auch dann unter 70 °C, wenn das angeschlossene Gerät den Kontakten keine Wärme abnimmt; damit sind bei 25 °C Umgebungstemperatur mindestens 4,6 A und 4,5 A möglich. Steht der Lüfter still, schaltet der Ausgang in diesem Fall bei etwa 2,6 A und 2,4 A ab.</sub><br>
 <sub>*2 Entwurfsziel. Die Datenrate ist nicht gemessen.</sub><br>
 <sub>*3 Braucht die Firmware (ESPHome), die noch auf keiner Platine lief. Ohne Firmware bleibt der Ausgang aus.</sub><br>
@@ -174,14 +313,24 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 <sub>*11 Die vier schnellen Leitungspaare und die beiden SBU-Leitungen führen direkt von der Buchse zum Stecker, ohne ein Bauteil dazwischen.</sub><br>
 <sub>*12 Die anderen Varianten schalten ab, wenn die Geräte mehr als 20 V (bei PPS 21 V) aushandeln.</sub>
 
-## Hinweise zum Betrieb der USB-C Guards
+</details>
+
+<a name="hinweise-zum-betrieb-der-usb-c-guards" id="hinweise-zum-betrieb-der-usb-c-guards"></a>
+
+<details>
+<summary><b>Hinweise zum Betrieb der USB-C Guards</b></summary>
 
 - **Abziehen:** Bei Spannungen bis 48 V (Guard 240) ist es empfehlenswert, den Guard vor dem Abziehen in Home Assistant auszuschalten. Die Kontakte werden dann ohne Laststrom getrennt; das schont sie. Der Guard kann trotzdem jederzeit abgezogen werden, wie jede andere USB-C-Verbindung.
 - **Kabel:** Mehr als 3 A erfordern ein USB-C-Kabel für 5 A (mit E-Marker), 48 V ein EPR-Kabel. Der Guard leitet die Kennung des Kabels durch.
 - **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels (etwa 0,15 bis 0,26 V beim größten Strom, gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
 - **Mechanische Belastung:** Die Platine sitzt zwischen einem Stecker und einem Kabel. Seitliche Kräfte am Kabel belasten den Steckverbinder. Der Guard 100 und der Guard 240 mit ihren Kühlkörpern sollten auf einer Fläche aufliegen.
 
-## Gemeinsame Eigenschaften der USB-C Guards
+</details>
+
+<a name="gemeinsame-eigenschaften-der-usb-c-guards" id="gemeinsame-eigenschaften-der-usb-c-guards"></a>
+
+<details>
+<summary><b>Gemeinsame Eigenschaften der USB-C Guards</b></summary>
 
 - USB-C-Buchse auf Seite A und USB-C-Stecker auf Seite B. Die Leistung kann in beide Richtungen fließen.
 - Zwei gegensinnig in Reihe geschaltete MOSFETs trennen die Versorgungsspannung in beide Richtungen. Ohne Firmware, während eines Neustarts und ohne Versorgung ist der Ausgang aus.
@@ -189,6 +338,10 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 - Modul ESP32-C3-MINI-1-H4X, auf die Platine gelötet. Die erste Installation der Firmware läuft über sechs Programmierflächen; Aktualisierungen sind über WLAN vorgesehen.
 - Alle Bauteile sind oberflächenmontiert, liegen auf der Oberseite und sind für die maschinelle Bestückung vorgesehen.
 - Der Guard 100 und der Guard 240 haben dieselbe Schaltung und dasselbe Layout. Sie unterscheiden sich im Stecker J2 und im Widerstand R25, der die Überspannungsabschaltung einstellt.
+
+</details>
+
+<a name="smart-hub-1" id="smart-hub-1"></a>
 
 ## Smart Hub
 
@@ -203,9 +356,17 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 
 ## Fassungen
 
-| Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 | Smart Hub |
-|:---:|:---:|:---:|:---:|:---:|
-| [**V1.1**](Guard-60-ECO/V1.1/README.md#deutsch) | [**V1.1**](Guard-60/V1.1/README.md#deutsch) | [**V1.1**](Guard-100/V1.1/README.md#deutsch) | [**V1.1**](Guard-240/V1.1/README.md#deutsch) | [**V1.0**](Smart-Hub/V1.0/README.md#deutsch) |
+| Platine | Fassung | Datum | Status |
+|---|---|---|---|
+| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.0](Guard-60-ECO/V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.1](Guard-60-ECO/V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60](Guard-60/README.md#deutsch) | [V1.0](Guard-60/V1.0/README.md#deutsch) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60](Guard-60/README.md#deutsch) | [V1.1](Guard-60/V1.1/README.md#deutsch) | 2026‑12‑26 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 100](Guard-100/README.md#deutsch) | [V1.0](Guard-100/V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 100](Guard-100/README.md#deutsch) | [V1.1](Guard-100/V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 240](Guard-240/README.md#deutsch) | [V1.0](Guard-240/V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 240](Guard-240/README.md#deutsch) | [V1.1](Guard-240/V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Smart Hub](Smart-Hub/README.md#deutsch) | [V1.0](Smart-Hub/V1.0/README.md#deutsch) | 2026‑12‑25 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
 Alle Fassungen haben den Status Entwurf. Jeder Fassungsordner enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Fertiger, den Bestückungsplan, die Firmware mit fertigen Images und das 3D-gedruckte Gehäuse (Entwurf).
 

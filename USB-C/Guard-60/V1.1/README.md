@@ -1,8 +1,52 @@
+<img src="../../../images/banner/usb-c-guard-60.jpg" width="100%" alt="USB-C Guard 60 V1.1">
+
 # USB-C Guard 60 V1.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V1.1 is the second revision of the [USB-C Guard 60](../README.md). The USB-C Guard 60 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). The USB data lines including the USB 3 pairs are passed through.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V1.1</td><td align="center">2026‑12‑26</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/USB-C-Guard-60_V1.1_3d.png" alt="3D view of the USB-C Guard 60 V1.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_3d_top.png" width="100%" alt="Top side of the USB-C Guard 60 V1.1, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 60 V1.1, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_top.png" width="100%" alt="Top side of the bare board USB-C Guard 60 V1.1, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 60 V1.1, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+## Before the first use
+
+> [!CAUTION]
+> - **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 10 V are present. [Details](#notes-on-operation)
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -19,45 +63,18 @@
 | Enclosure fit check <sub><sup>*4</sup></sub> | ✅ | | |
 | Firmware built <sub><sup>*5</sup></sub> | ✅ | | |
 
+<details>
+<summary><b>Notes *1 to *5</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The circuit and the pin assignment of the semiconductors and connectors are checked against the datasheets. The datasheet of the plug J2 states no operating voltage; some body dimensions are not taken from a datasheet.</sub><br>
 <sub>*2 Pending for this revision. The check last ran with the Gerber files of V1.0; its results led to this revision. Since then the ground connections at the USB-C plug J2, the size of the vias and the printed outline of U4 have changed.</sub><br>
 <sub>*3 Calculated, not measured: 2.5 A continuous at up to 25 °C ambient temperature, lying free. In the closed enclosure 2.5 A are not assured; the temperature shutdown of the firmware protects the board there.</sub><br>
 <sub>*4 Checked with the 3D model, not with a print.</sub><br>
 <sub>*5 Compiled and simulated on a computer, not checked on hardware.</sub>
+
+</details>
 <!-- /checks -->
-
-<img src="../../images/USB-C-Guard-60_V1.1_3d.png" alt="3D view of the USB-C Guard 60 V1.1" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/USB-C-Guard-60_V1.1_3d_top.png" alt="Top side of the USB-C Guard 60 V1.1, 3D view" width="49%">
-  <img src="../../images/USB-C-Guard-60_V1.1_3d_bottom.png" alt="Bottom side of the USB-C Guard 60 V1.1, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/USB-C-Guard-60_V1.1_top.png" alt="Top side of the bare board USB-C Guard 60 V1.1, rendered from the Gerber files" width="49%">
-  <img src="../../images/USB-C-Guard-60_V1.1_bottom.png" alt="Bottom side of the bare board USB-C Guard 60 V1.1, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
-
-V1.1 is the second revision of the [USB-C Guard 60](../README.md). The USB-C Guard 60 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). The USB data lines including the USB 3 pairs are passed through.
-
-## Changes compared with V1.0
-
-- **Ground contacts of the plug J2:** the two solder pads for the shell of the plug are connected to the plated slots next to them with short, wide tracks. The ground contacts B1 and B12 have a track of their own up to these slots. <sub><sup>*1</sup></sub>
-- **Vias:** the pads of four vias at the receptacle J1 are 0.447 mm wide instead of 0.45 mm. This gives a distance of 0.20 mm between their holes and the neighbouring pads. <sub><sup>*2</sup></sub>
-- **Silkscreen:** the outline of the measuring device U4 no longer touches its pads.
-- The new revision number is printed on the board.
-
-The circuit, the parts, the part positions, the dimensions and the enclosure are the same as in V1.0. The firmware differs only in the revision number that it reports.
-
-<sub>*1 In V1.0 the pads overlap the slots by only about 0.005 mm, and B1 and B12 are connected to ground only through these pads. The slots are connected to the ground areas on all four copper layers.</sub><br>
-<sub>*2 Vias of CC2, D+, D− and SBU2. In the manufacturing data the other vias have a hole of 0.249 mm and a pad of 0.452 mm (nominal 0.25 mm and 0.45 mm).</sub>
 
 ## Technical data
 
@@ -82,7 +99,24 @@ Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free 
 
 A temperature sensor at the plug J2 and the measured current are used to estimate the temperature of the connectors. The firmware is designed to switch off before 70 °C is reached and to switch on again after cooling down.
 
-## Protective functions
+## Connectors and controls
+
+| Designator | Type | Function |
+|---|---|---|
+| J1 | USB-C receptacle Hirose CX90B2-24P | side A, input or output |
+| J2 | USB-C plug XUNPU TYPE-C-978-WFRP24 | side B, input or output |
+| LED1 | LED | status |
+| TP1 to TP6 | programming pads | GND, 3V3, EN, IO9, RX, TX, pitch 2.54 mm, on the bottom side |
+| TP7 to TP9 | measuring pads | gate, common source of the MOSFETs, supply of the converter |
+
+Only the designators of connectors, integrated circuits, measuring pads and the LED are printed on the board, as far as there is space. The programming pads carry their function. The assembly drawing contains all designators.
+
+## Details
+
+<a name="protective-functions" id="protective-functions"></a>
+
+<details>
+<summary><b>Protective functions</b></summary>
 
 | Event | Reaction (design values, not measured) |
 |---|---|
@@ -97,7 +131,12 @@ A temperature sensor at the plug J2 and the measured current are used to estimat
 
 The Guard does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
 
-## Notes on operation
+</details>
+
+<a name="notes-on-operation" id="notes-on-operation"></a>
+
+<details>
+<summary><b>Notes on operation</b></summary>
 
 - **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V.
 - **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 10 V are present. The switch can be damaged in this case and may then no longer disconnect (calculated).
@@ -106,19 +145,12 @@ The Guard does not limit the current; it switches off. The power supply has to l
 - **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable, about 0.15 to 0.26 V at 3 A (calculated). Short cables are recommended for high currents.
 - **Wi-Fi:** if no Wi-Fi connection is made within 5 minutes after plugging in, the firmware is designed to switch Wi-Fi off until the next plug-in. The protective functions continue to work.
 
-## Connectors and controls
+</details>
 
-| Designator | Type | Function |
-|---|---|---|
-| J1 | USB-C receptacle Hirose CX90B2-24P | side A, input or output |
-| J2 | USB-C plug XUNPU TYPE-C-978-WFRP24 | side B, input or output |
-| LED1 | LED | status |
-| TP1 to TP6 | programming pads | GND, 3V3, EN, IO9, RX, TX, pitch 2.54 mm, on the bottom side |
-| TP7 to TP9 | measuring pads | gate, common source of the MOSFETs, supply of the converter |
+<a name="pin-assignment-esp32-c3" id="pin-assignment-esp32-c3"></a>
 
-Only the designators of connectors, integrated circuits, measuring pads and the LED are printed on the board, as far as there is space. The programming pads carry their function. The assembly drawing contains all designators.
-
-## Pin assignment (ESP32-C3)
+<details>
+<summary><b>Pin assignment (ESP32-C3)</b></summary>
 
 | GPIO | Function | Note |
 |---|---|---|
@@ -136,12 +168,36 @@ Only the designators of connectors, integrated circuits, measuring pads and the 
 
 All other GPIOs are not connected.
 
-## Open points
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (4)</b></summary>
 
 - No value on this page has been measured. On the first build the temperatures of both connectors under load, the shutdown times, the accuracy of the measurement, the USB data rate and the Wi-Fi range are to be checked.
 - Firmware: compiled and simulated on a computer; it has not run on a board yet. The functions described here require it.
 - Enclosure: 3D-printed, status design, not verified by a print.
 - The datasheet of the plug J2 states no operating voltage, only a test voltage of 100 V AC.
+
+</details>
+
+## Changes compared with V1.0
+
+- **Ground contacts of the plug J2:** the two solder pads for the shell of the plug are connected to the plated slots next to them with short, wide tracks. The ground contacts B1 and B12 have a track of their own up to these slots. <sub><sup>*1</sup></sub>
+- **Vias:** the pads of four vias at the receptacle J1 are 0.447 mm wide instead of 0.45 mm. This gives a distance of 0.20 mm between their holes and the neighbouring pads. <sub><sup>*2</sup></sub>
+- **Silkscreen:** the outline of the measuring device U4 no longer touches its pads.
+- The new revision number is printed on the board.
+
+The circuit, the parts, the part positions, the dimensions and the enclosure are the same as in V1.0. The firmware differs only in the revision number that it reports.
+
+<details>
+<summary><b>Notes *1 to *2</b></summary>
+
+<sub>*1 In V1.0 the pads overlap the slots by only about 0.005 mm, and B1 and B12 are connected to ground only through these pads. The slots are connected to the ground areas on all four copper layers.</sub><br>
+<sub>*2 Vias of CC2, D+, D− and SBU2. In the manufacturing data the other vias have a hole of 0.249 mm and a pad of 0.452 mm (nominal 0.25 mm and 0.45 mm).</sub>
+
+</details>
 
 ## Files
 
@@ -161,7 +217,49 @@ All other GPIOs are not connected.
 
 # USB-C Guard 60 V1.1
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V1.1 ist die zweite Fassung des [USB-C Guard 60](../README.md#deutsch). Der USB-C Guard 60 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V1.1</td><td align="center">2026‑12‑26</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/USB-C-Guard-60_V1.1_3d.png" alt="3D-Ansicht des USB-C Guard 60 V1.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 60 V1.1, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 60 V1.1, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 60 V1.1, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Guard-60_V1.1_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 60 V1.1, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+## Vor der ersten Verwendung
+
+> - **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 10 V anliegen. [Einzelheiten](#hinweise-zum-betrieb)
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -178,45 +276,18 @@ All other GPIOs are not connected.
 | Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ✅ | | |
 | Firmware erstellt <sub><sup>*5</sup></sub> | ✅ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *5</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Schaltung und Pinbelegung der Halbleiter und Steckverbinder sind gegen die Datenblätter geprüft. Das Datenblatt des Steckers J2 nennt keine Betriebsspannung; einige Körpermaße stammen nicht aus einem Datenblatt.</sub><br>
 <sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V1.0; ihre Ergebnisse führten zu dieser Fassung. Seither sind die Masseverbindungen am USB-C-Stecker J2, die Maße der Vias und der gedruckte Umriss von U4 geändert.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 2,5 A dauernd bis 25 °C Umgebungstemperatur, frei liegend. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert; dort schützt die Temperaturabschaltung der Firmware.</sub><br>
 <sub>*4 Am 3D-Modell geprüft, nicht an einem Druck.</sub><br>
 <sub>*5 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
+
+</details>
 <!-- /checks -->
-
-<img src="../../images/USB-C-Guard-60_V1.1_3d.png" alt="3D-Ansicht des USB-C Guard 60 V1.1" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/USB-C-Guard-60_V1.1_3d_top.png" alt="Oberseite des USB-C Guard 60 V1.1, 3D-Ansicht" width="49%">
-  <img src="../../images/USB-C-Guard-60_V1.1_3d_bottom.png" alt="Unterseite des USB-C Guard 60 V1.1, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/USB-C-Guard-60_V1.1_top.png" alt="Oberseite der unbestückten Platine USB-C Guard 60 V1.1, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/USB-C-Guard-60_V1.1_bottom.png" alt="Unterseite der unbestückten Platine USB-C Guard 60 V1.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
-
-Die V1.1 ist die zweite Fassung des [USB-C Guard 60](../README.md#deutsch). Der USB-C Guard 60 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
-
-## Änderungen gegenüber der V1.0
-
-- **Massekontakte des Steckers J2:** Die beiden Lötpads für das Gehäuse des Steckers sind mit kurzen, breiten Leiterbahnen an die durchkontaktierten Schlitze daneben angeschlossen. Die Massekontakte B1 und B12 haben eine eigene Leiterbahn bis zu diesen Schlitzen. <sub><sup>*1</sup></sub>
-- **Vias:** Die Pads von vier Vias an der Buchse J1 sind 0,447 mm statt 0,45 mm breit. Damit beträgt der Abstand zwischen ihren Bohrungen und den benachbarten Pads 0,20 mm. <sub><sup>*2</sup></sub>
-- **Aufdruck:** Der Umriss des Messchips U4 berührt dessen Lötflächen nicht mehr.
-- Die neue Fassungsnummer ist auf der Platine aufgedruckt.
-
-Schaltung, Bauteile, Bauteillagen, Maße und Gehäuse sind dieselben wie bei der V1.0. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet.
-
-<sub>*1 Bei der V1.0 überdecken die Pads die Schlitze nur um etwa 0,005 mm, und B1 und B12 sind nur über diese Pads mit Masse verbunden. Die Schlitze sind auf allen vier Kupferlagen mit den Masseflächen verbunden.</sub><br>
-<sub>*2 Vias von CC2, D+, D− und SBU2. Die übrigen Vias haben in den Fertigungsdaten eine Bohrung von 0,249 mm und ein Pad von 0,452 mm (Nennmaß 0,25 mm und 0,45 mm).</sub>
 
 ## Technische Daten
 
@@ -241,7 +312,24 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 
 Aus einem Temperatursensor am Stecker J2 und dem gemessenen Strom wird die Temperatur der Steckverbinder geschätzt. Die Firmware soll abschalten, bevor 70 °C erreicht sind, und nach dem Abkühlen wieder einschalten.
 
-## Schutzfunktionen
+## Anschlüsse und Bedienelemente
+
+| Bezeichner | Art | Funktion |
+|---|---|---|
+| J1 | USB-C-Buchse Hirose CX90B2-24P | Seite A, Ein- oder Ausgang |
+| J2 | USB-C-Stecker XUNPU TYPE-C-978-WFRP24 | Seite B, Ein- oder Ausgang |
+| LED1 | LED | Status |
+| TP1 bis TP6 | Programmierflächen | GND, 3V3, EN, IO9, RX, TX, Raster 2,54 mm, auf der Unterseite |
+| TP7 bis TP9 | Messflächen | Gate, gemeinsame Source der MOSFETs, Versorgung des Wandlers |
+
+Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Schaltungen, der Messflächen und der LED gedruckt, soweit Platz vorhanden ist. Die Programmierflächen tragen ihre Funktion. Der Bestückungsplan enthält alle Bezeichner.
+
+## Einzelheiten
+
+<a name="schutzfunktionen" id="schutzfunktionen"></a>
+
+<details>
+<summary><b>Schutzfunktionen</b></summary>
 
 | Ereignis | Reaktion (Entwurfswerte, nicht gemessen) |
 |---|---|
@@ -256,7 +344,12 @@ Aus einem Temperatursensor am Stecker J2 und dem gemessenen Strom wird die Tempe
 
 Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
 
-## Hinweise zum Betrieb
+</details>
+
+<a name="hinweise-zum-betrieb" id="hinweise-zum-betrieb"></a>
+
+<details>
+<summary><b>Hinweise zum Betrieb</b></summary>
 
 - **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt.
 - **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 10 V anliegen. Der Schalter kann dabei beschädigt werden und trennt dann möglicherweise nicht mehr (gerechnet).
@@ -265,19 +358,12 @@ Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Str
 - **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,15 bis 0,26 V bei 3 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
 - **WLAN:** Kommt innerhalb von 5 Minuten nach dem Einstecken keine WLAN-Verbindung zustande, soll die Firmware das WLAN bis zum nächsten Einstecken abschalten. Die Schutzfunktionen arbeiten weiter.
 
-## Anschlüsse und Bedienelemente
+</details>
 
-| Bezeichner | Art | Funktion |
-|---|---|---|
-| J1 | USB-C-Buchse Hirose CX90B2-24P | Seite A, Ein- oder Ausgang |
-| J2 | USB-C-Stecker XUNPU TYPE-C-978-WFRP24 | Seite B, Ein- oder Ausgang |
-| LED1 | LED | Status |
-| TP1 bis TP6 | Programmierflächen | GND, 3V3, EN, IO9, RX, TX, Raster 2,54 mm, auf der Unterseite |
-| TP7 bis TP9 | Messflächen | Gate, gemeinsame Source der MOSFETs, Versorgung des Wandlers |
+<a name="pin-belegung-esp32-c3" id="pin-belegung-esp32-c3"></a>
 
-Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Schaltungen, der Messflächen und der LED gedruckt, soweit Platz vorhanden ist. Die Programmierflächen tragen ihre Funktion. Der Bestückungsplan enthält alle Bezeichner.
-
-## Pin-Belegung (ESP32-C3)
+<details>
+<summary><b>Pin-Belegung (ESP32-C3)</b></summary>
 
 | GPIO | Funktion | Hinweis |
 |---|---|---|
@@ -295,12 +381,36 @@ Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Sch
 
 Alle anderen GPIOs sind nicht angeschlossen.
 
-## Offene Punkte
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (4)</b></summary>
 
 - Kein Wert auf dieser Seite ist gemessen. Am ersten Aufbau sind die Temperaturen beider Steckverbinder unter Last, die Abschaltzeiten, die Genauigkeit der Messung, die USB-Datenrate und die WLAN-Reichweite zu prüfen.
 - Firmware: übersetzt und am Rechner simuliert; sie lief noch auf keiner Platine. Die hier beschriebenen Funktionen setzen sie voraus.
 - Gehäuse: 3D-Druck, Status Entwurf, nicht durch einen Druck bestätigt.
 - Das Datenblatt des Steckers J2 nennt keine Betriebsspannung, nur eine Prüfspannung von 100 V AC.
+
+</details>
+
+## Änderungen gegenüber der V1.0
+
+- **Massekontakte des Steckers J2:** Die beiden Lötpads für das Gehäuse des Steckers sind mit kurzen, breiten Leiterbahnen an die durchkontaktierten Schlitze daneben angeschlossen. Die Massekontakte B1 und B12 haben eine eigene Leiterbahn bis zu diesen Schlitzen. <sub><sup>*1</sup></sub>
+- **Vias:** Die Pads von vier Vias an der Buchse J1 sind 0,447 mm statt 0,45 mm breit. Damit beträgt der Abstand zwischen ihren Bohrungen und den benachbarten Pads 0,20 mm. <sub><sup>*2</sup></sub>
+- **Aufdruck:** Der Umriss des Messchips U4 berührt dessen Lötflächen nicht mehr.
+- Die neue Fassungsnummer ist auf der Platine aufgedruckt.
+
+Schaltung, Bauteile, Bauteillagen, Maße und Gehäuse sind dieselben wie bei der V1.0. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet.
+
+<details>
+<summary><b>Anmerkungen *1 bis *2</b></summary>
+
+<sub>*1 Bei der V1.0 überdecken die Pads die Schlitze nur um etwa 0,005 mm, und B1 und B12 sind nur über diese Pads mit Masse verbunden. Die Schlitze sind auf allen vier Kupferlagen mit den Masseflächen verbunden.</sub><br>
+<sub>*2 Vias von CC2, D+, D− und SBU2. Die übrigen Vias haben in den Fertigungsdaten eine Bohrung von 0,249 mm und ein Pad von 0,452 mm (Nennmaß 0,25 mm und 0,45 mm).</sub>
+
+</details>
 
 ## Dateien
 

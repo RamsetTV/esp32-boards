@@ -79,7 +79,10 @@ Outer dimensions: 111.6 × 105.6 × 38.6 mm (width × depth × height), without 
 4. The board is placed on the standoffs of the base, and the hood is placed on top.
 5. The four M3 screws are screwed in from below. The feet are glued to the round marks.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `smart_hub.scad` contains the dimensions of this enclosure and requires `gehaeuse_lib.scad` in the same folder. The variable `part` selects the part: `"base"`, `"base_deep"`, `"lid"` (print orientation) or `"plunger"`. The default `"all"` shows an overview and is not intended for printing.
 
@@ -89,6 +92,8 @@ openscad -o smart_hub_base_deep.stl -D "part=\"base_deep\"" smart_hub.scad
 openscad -o smart_hub_lid.stl -D "part=\"lid\"" smart_hub.scad
 openscad -o smart_hub_plunger.stl -D "part=\"plunger\"" smart_hub.scad
 ```
+
+</details>
 
 ## Known limitations
 
@@ -186,7 +191,10 @@ Außenmaße: 111,6 × 105,6 × 38,6 mm (Breite × Tiefe × Höhe), ohne Füße u
 4. Die Platine wird auf die Abstandshalter des Bodens gelegt und die Haube aufgesetzt.
 5. Die vier M3-Schrauben werden von unten eingeschraubt. Die Füße werden auf die runden Markierungen geklebt.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `smart_hub.scad` enthält die Maße dieses Gehäuses und braucht `gehaeuse_lib.scad` im selben Ordner. Die Variable `part` wählt das Teil: `"base"`, `"base_deep"`, `"lid"` (Drucklage) oder `"plunger"`. Die Vorgabe `"all"` zeigt eine Übersicht und ist nicht zum Drucken gedacht.
 
@@ -196,6 +204,8 @@ openscad -o smart_hub_base_deep.stl -D "part=\"base_deep\"" smart_hub.scad
 openscad -o smart_hub_lid.stl -D "part=\"lid\"" smart_hub.scad
 openscad -o smart_hub_plunger.stl -D "part=\"plunger\"" smart_hub.scad
 ```
+
+</details>
 
 ## Bekannte Einschränkungen
 
