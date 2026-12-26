@@ -45,7 +45,7 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
 
-V2.0 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-20.
+V2.0 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-20.
 
 ## Changes from V1.3
 
@@ -55,7 +55,7 @@ V2.0 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 - A minimum load is added for the isolated DC/DC converter.
 - The power LED is dimmed: R3 is changed from 1 kΩ to 22 kΩ.
 
-A known fault of this revision that is corrected in a later revision concerns the power LED, which cannot be switched off. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues).
+A known fault of this revision that is corrected in a later revision concerns the power LED, which cannot be switched off. Details are on the page of the IR-RF-Controller Dev: [Known issues of V1.1](../README.md#known-issues).
 
 ## Files
 
@@ -119,7 +119,7 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
-Die V2.0 ist eine Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 20.11.2026.
+Die V2.0 ist eine Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 20.11.2026.
 
 ## Änderungen gegenüber der V1.3
 
@@ -129,7 +129,7 @@ Die V2.0 ist eine Fassung des [IR-RF-Controller Dev](../../README.md#deutsch) mi
 - Für den isolierten DC/DC-Wandler ist eine Mindestlast ergänzt.
 - Die Betriebs-LED ist gedimmt: R3 ist von 1 kΩ auf 22 kΩ geändert.
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Betriebs-LED, die sich nicht abschalten lässt. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../../README.md#deutsch).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Betriebs-LED, die sich nicht abschalten lässt. Einzelheiten stehen auf der Seite des IR-RF-Controllers Dev: [Bekannte Fehler der V1.1](../README.md#deutsch).
 
 ## Dateien
 

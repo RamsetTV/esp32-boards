@@ -44,11 +44,11 @@
 
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
 
-Pro V3.0 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.7](../../Dev/V2.7/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
+Pro V3.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.7](../../Dev/V2.7/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
 
 ## Differences from V2.7
 
-| Item | V2.7 | V3 Pro |
+| Item | V2.7 | Pro V3.0 |
 |---|---|---|
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
@@ -234,11 +234,11 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
-Die Pro V3.0 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.7](../../Dev/V2.7/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
+Die Pro V3.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.7](../../Dev/V2.7/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
 
 ## Unterschiede zur V2.7
 
-| Merkmal | V2.7 | V3 Pro |
+| Merkmal | V2.7 | Pro V3.0 |
 |---|---|---|
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
 | LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |

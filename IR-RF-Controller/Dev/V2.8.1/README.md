@@ -44,7 +44,7 @@
 
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
 
-V2.8.1 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8](../V2.8/README.md). The pin assignment of the ESP32 is the one of V2.8, with one exception: GPIO39 now carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-21.
+V2.8.1 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8](../V2.8/README.md). The pin assignment of the ESP32 is the one of V2.8, with one exception: GPIO39 now carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-21.
 
 ## Changes from V2.8
 
@@ -139,7 +139,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
-Die V2.8.1 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Die Pin-Belegung des ESP32 ist die der V2.8, mit einer Ausnahme: GPIO39 trägt jetzt den Taster und die Messung des Treiberstroms von DMX OUT. Datum der Fassung: 21.12.2026.
+Die V2.8.1 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Die Pin-Belegung des ESP32 ist die der V2.8, mit einer Ausnahme: GPIO39 trägt jetzt den Taster und die Messung des Treiberstroms von DMX OUT. Datum der Fassung: 21.12.2026.
 
 ## Änderungen gegenüber der V2.8
 

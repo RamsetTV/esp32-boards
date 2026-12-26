@@ -46,7 +46,7 @@
 
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
 
-Pro V3.1.1 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1](../V3.1/README.md). Date of the revision: 2026-12-22.
+Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1](../V3.1/README.md). Date of the revision: 2026-12-22.
 
 ## Changes from V3.1
 
@@ -70,7 +70,7 @@ Pro V3.1.1 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../READM
 
 ## Differences from V2.8.1
 
-| Item | V2.8.1 | V3 Pro |
+| Item | V2.8.1 | Pro V3.1.1 |
 |---|---|---|
 | Preview | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.1"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
@@ -272,7 +272,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
-Die Pro V3.1.1 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1](../V3.1/README.md#deutsch) auf. Datum der Fassung: 22.12.2026.
+Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1](../V3.1/README.md#deutsch) auf. Datum der Fassung: 22.12.2026.
 
 ## Änderungen gegenüber der V3.1
 
@@ -296,7 +296,7 @@ Die Pro V3.1.1 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../REA
 
 ## Unterschiede zur V2.8.1
 
-| Merkmal | V2.8.1 | V3 Pro |
+| Merkmal | V2.8.1 | Pro V3.1.1 |
 |---|---|---|
 | Vorschau | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.1"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |

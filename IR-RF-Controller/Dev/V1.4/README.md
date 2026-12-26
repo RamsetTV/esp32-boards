@@ -45,7 +45,7 @@ The text printed on the board and the manufacturing files carry the name "IR-RF-
 
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
 
-V1.4 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in ESP32 DevKitC. It is based on [V1.3](../V1.3/README.md). Date of the revision: 2026-12-13.
+V1.4 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V1.3](../V1.3/README.md). Date of the revision: 2026-12-13.
 
 ## Changes from V1.3
 
@@ -55,7 +55,7 @@ V1.4 is a revision of the [IR-RF-Controller Dev](../../README.md) with a plug-in
 - Larger pads at the plated holes of the 3.5 mm socket J7, so that the annular ring is at least 0.254 mm. The pads at the shield of the USB-C socket J1 are unchanged (annular ring 0.1998 mm): larger pads would make the solder mask bridges to the neighbouring GND pads of J1 narrower than 0.10 mm.
 - The circuit, the parts and their positions are the same as in V1.3. All designators are printed on the board.
 
-The known faults of V1.1 to V1.3 that are corrected in later revisions also apply to V1.4: the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller: [Known issues of V1.1](../../README.md#known-issues).
+The known faults of V1.1 to V1.3 that are corrected in later revisions also apply to V1.4: the DMX transceiver ISO3082, the switch U2 (LM66100), the power LED and the rating of R7 (0.1 W) with an external infrared transmitter at J7. Details are on the page of the IR-RF-Controller Dev: [Known issues of V1.1](../README.md#known-issues).
 
 ## Circuit
 
@@ -122,7 +122,7 @@ Der Aufdruck auf der Platine und die Fertigungsdateien tragen den Namen „IR-RF
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
-Die V1.4 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V1.3](../V1.3/README.md#deutsch) auf. Datum der Fassung: 13.12.2026.
+Die V1.4 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V1.3](../V1.3/README.md#deutsch) auf. Datum der Fassung: 13.12.2026.
 
 ## Änderungen gegenüber der V1.3
 
@@ -132,7 +132,7 @@ Die V1.4 ist eine Fassung des [IR-RF-Controllers Dev](../../README.md#deutsch) m
 - Größere Pads an den durchkontaktierten Bohrungen der 3,5-mm-Buchse J7, sodass der Restring mindestens 0,254 mm beträgt. Die Pads an der Abschirmung der USB-C-Buchse J1 sind unverändert (Restring 0,1998 mm): Größere Pads würden die Lötstopplack-Stege zu den benachbarten GND-Pads von J1 schmaler als 0,10 mm machen.
 - Die Schaltung, die Bauteile und ihre Lage sind dieselben wie bei der V1.3. Alle Bezeichner sind auf der Platine gedruckt.
 
-Die bekannten Fehler der V1.1 bis V1.3, die in späteren Fassungen behoben sind, gelten auch für die V1.4: der DMX-Baustein ISO3082, der Schalter U2 (LM66100), die Power-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers: [Bekannte Fehler der V1.1](../../README.md#deutsch).
+Die bekannten Fehler der V1.1 bis V1.3, die in späteren Fassungen behoben sind, gelten auch für die V1.4: der DMX-Baustein ISO3082, der Schalter U2 (LM66100), die Power-LED und die Belastbarkeit von R7 (0,1 W) mit einem externen Infrarot-Sender an J7. Einzelheiten stehen auf der Seite des IR-RF-Controllers Dev: [Bekannte Fehler der V1.1](../README.md#deutsch).
 
 ## Schaltung
 
