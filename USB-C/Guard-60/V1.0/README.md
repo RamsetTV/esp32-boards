@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Note on manufacturing: manufacturing this revision is not recommended.** The two solder pads for the shell of the USB-C plug J2 overlap the plated slots next to them by only about 0.005 mm. Two of the four ground contacts of the plug (B1 and B12) are connected to ground only through these pads. After etching this connection can be missing or unreliable. The solder at the shell may bridge the gap, but this is not proven. Without the connection the return current flows through the two contacts A1 and A12. At 3 A this is 1.5 A per contact if both share the current equally (calculated). For comparison: the current test of the USB Type-C specification uses 6.25 A for all four ground contacts, about 1.56 A per contact. This was found in the manufacturing data and has not been checked on a board. It will be corrected in the next revision.
+
 <!-- checks -->
 ## Checks
 
@@ -150,6 +152,8 @@ All other GPIOs are not connected.
 # USB-C Guard 60 V1.0
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Hinweis zur Fertigung: Die Fertigung dieser Fassung wird nicht empfohlen.** Die beiden Lötpads für das Gehäuse des USB-C-Steckers J2 überdecken die durchkontaktierten Schlitze daneben nur um etwa 0,005 mm. Zwei der vier Massekontakte des Steckers (B1 und B12) sind nur über diese Pads mit Masse verbunden. Nach dem Ätzen kann diese Verbindung fehlen oder unzuverlässig sein. Das Lot am Gehäuse überbrückt die Stelle möglicherweise, belegt ist das nicht. Ohne die Verbindung fließt der Rückstrom über die beiden Kontakte A1 und A12. Bei 3 A sind das 1,5 A je Kontakt, wenn sich der Strom gleich aufteilt (gerechnet). Zum Vergleich: Die Stromprüfung der USB-Type-C-Spezifikation verwendet 6,25 A für alle vier Massekontakte, etwa 1,56 A je Kontakt. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Es wird in der nächsten Fassung behoben.
 
 <!-- checks -->
 ## Prüfungen
