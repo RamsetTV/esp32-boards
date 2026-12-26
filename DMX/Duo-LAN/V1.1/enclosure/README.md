@@ -116,7 +116,10 @@ The plated mounting holes of the board are connected to GND, so the screws in th
 - The LEDs are visible through the light wells.
 - The termination jumpers JP1 (port 1) and JP2 (port 2) are set through their common shaft with long-nose pliers. A fitted jumper lies about 20 mm below the outer face of the lid, with the high lid about 30 mm.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `dmx_gehaeuse.scad` contains the enclosures of the DMX boards Nano, Mini and Duo as a parametric model. The record for this board is `duo_lan`. The file requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and the supports of the connectors by connector type (XLR, RJ45, USB-C). The comments in both files are in English; some identifiers of the library are German. Each board is one data record in the source file; a further board needs one more record. The boards of revision V1.1 have the same outline and the same part positions where they matter for the enclosure; the same records apply.
 
@@ -138,10 +141,17 @@ openscad -o dmx_duo_plunger.stl -D "part=\"plunger\"" -D "board=\"duo_lan\"" dmx
 openscad -o dmx_duo_light_pipe.stl -D "part=\"light_pipe\"" -D "board=\"duo_lan\"" dmx_gehaeuse.scad
 ```
 
-## Checks of the design
+</details>
+
+<a name="checks-of-the-design" id="checks-of-the-design"></a>
+
+<details>
+<summary><b>Checks of the design</b></summary>
 
 - Base, lid, button extension and light guides were checked against the board with all part bodies (from the placement data of the design) and against the plugs: no part touches the enclosure. The smallest gap between a part and the enclosure is 0.2 mm (XLR flange). Each support above or behind a connector was checked as a block down from the lid against the nearest part bodies.
 - The dimensions of the XLR sockets come from the dimension drawings of the manufacturer (about ±0.2 mm). The front panel was also checked against the 3D models of the manufacturer (socket, inserted plug, pressed release lever, screw, screwdriver, finger on the lever): no body touches the enclosure. The stop plate and the rib were confirmed on the printed enclosure of the IR-RF-Controller V1.1 with the same socket NC3FAH1. The front panel with the screw is new and not verified by a print.
+
+</details>
 
 ## Known limitations
 
@@ -276,7 +286,10 @@ Die beschichteten Befestigungslöcher der Platine liegen an GND, die Schrauben d
 - Die LEDs sind durch die Lichtschächte sichtbar.
 - Die Steckbrücken JP1 (Anschluss 1) und JP2 (Anschluss 2) werden mit einer Spitzzange durch ihren gemeinsamen Schacht gesetzt. Eine gesteckte Steckbrücke liegt etwa 20 mm unter der Außenseite des Deckels, beim hohen Deckel etwa 30 mm.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `dmx_gehaeuse.scad` enthält die Gehäuse der DMX-Platinen Nano, Mini und Duo als parametrisches Modell. Der Datensatz für diese Platine heißt `duo_lan`. Die Datei braucht `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Wände und die Stützen der Anschlüsse je Anschlusstyp (XLR, RJ45, USB-C). Die Kommentare in beiden Dateien sind englisch; einige Bezeichner der Bibliothek sind deutsch. Jede Platine ist ein Datensatz in der Quelldatei; eine weitere Platine braucht einen weiteren Datensatz. Die Platinen der V1.1 haben dieselben Umrisse und Bauteillagen, soweit sie das Gehäuse betreffen; es gelten dieselben Datensätze.
 
@@ -291,10 +304,17 @@ Die Variable `board` wählt die Platine, die Variable `part` das Teil:
 
 Der Standardwert `"all"` zeigt eine Übersicht und ist nicht zum Drucken gedacht. Die Befehle für die Kommandozeile stehen in der englischen Fassung oben.
 
-## Prüfungen des Entwurfs
+</details>
+
+<a name="prüfungen-des-entwurfs" id="prüfungen-des-entwurfs"></a>
+
+<details>
+<summary><b>Prüfungen des Entwurfs</b></summary>
 
 - Boden, Deckel, Tasterverlängerung und Lichtleiter wurden gegen die Platine mit allen Bauteilkörpern (aus den Platzierungsdaten des Entwurfs) und gegen die Stecker geprüft: kein Bauteil berührt das Gehäuse. Der kleinste Abstand zwischen einem Bauteil und dem Gehäuse ist 0,2 mm (XLR-Flansch). Jede Stütze auf oder hinter einem Anschluss wurde als Block vom Deckel abwärts gegen die nächsten Bauteilkörper geprüft.
 - Die Maße der XLR-Buchsen stammen aus den Maßzeichnungen des Herstellers (etwa ±0,2 mm). Die Frontplatte wurde zusätzlich gegen die 3D-Modelle des Herstellers geprüft (Buchse, gesteckter Stecker, gedrückter Entriegelungshebel, Schraube, Schraubendreher, Finger auf dem Hebel): kein Körper berührt das Gehäuse. Anschlagplatte und Rippe wurden am gedruckten Gehäuse des IR-RF-Controllers V1.1 mit derselben Buchse NC3FAH1 bestätigt. Die Frontplatte mit der Schraube ist neu und nicht durch einen Druck geprüft.
+
+</details>
 
 ## Bekannte Grenzen
 

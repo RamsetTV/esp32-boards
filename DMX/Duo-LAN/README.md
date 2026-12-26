@@ -1,12 +1,32 @@
+<img src="../../images/banner/dmx-duo-lan.jpg" width="100%" alt="DMX Duo LAN">
+
 # DMX Duo LAN
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+The DMX Duo LAN connects two DMX512 lines to the network. Both DMX ports are galvanically isolated, also from each other. Each port either receives or sends, as selected by the firmware, and has an XLR3 socket and an XLR5 socket, connected in parallel. The board is supplied through Power over Ethernet or through USB-C. The network connection is LAN (W5500) with Wi-Fi as second connection. The ESP32-S3 module is soldered onto the board. The firmware is ESPHome.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.1/README.md">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.1/schematic/">Schematic</a> · <a href="V1.1/manufacturing/README.md">Manufacturing data</a> · <a href="V1.1/firmware/README.md">Firmware</a> · <a href="V1.1/enclosure/README.md">Enclosure</a></td></tr>
+</table>
 
 <img src="../images/DMX-Duo-LAN_V1.1_3d.png" alt="3D view of the DMX Duo LAN V1.1" width="640">
 
+<a name="more-about-this-variant" id="more-about-this-variant"></a>
+
+<details>
+<summary><b>More about this variant</b></summary>
+
 The DMX Duo LAN connects two DMX512 lines to the network. Both DMX ports are galvanically isolated, also from each other. Each port either receives or sends, as selected by the firmware, and has an XLR3 socket and an XLR5 socket, connected in parallel. The board is supplied through Power over Ethernet or through USB-C. The network connection is LAN (W5500) with Wi-Fi as second connection. The ESP32-S3 module is soldered onto the board. The firmware is ESPHome. The board belongs to the [DMX family](../README.md).
+
+</details>
 
 ## Features
 
@@ -29,8 +49,11 @@ The DMX Duo LAN connects two DMX512 lines to the network. Both DMX ports are gal
 | LEDs of the RJ45 socket <sub><sup>*11</sup></sub> | ✅ |
 | BOOT button | ✅ |
 | Test points <sub><sup>*12</sup></sub> | ✅ |
-| Relay, infrared, radio | ❌ |
-| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
+
+Not available: Relay, infrared, radio · Bluetooth (\*13).
+
+<details>
+<summary><b>Notes *1 to *13</b></summary>
 
 <sub>*1 Each port has its own isolated 5 V supply and is galvanically separated from the rest of the board and from the other port; the bus lines A and B have series resistors and a protection diode against overvoltage.</sub><br>
 <sub>*2 The firmware selects the direction; after every start both ports receive.</sub><br>
@@ -46,12 +69,14 @@ The DMX Duo LAN connects two DMX512 lines to the network. Both DMX ports are gal
 <sub>*12 16 test points for supplies and signals.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; the firmware does not use it.</sub>
 
+</details>
+
 ## Revisions
 
-| Revision | Date | Status | Content |
+| Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V1.0](V1.0/README.md) | 2026-12-23 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
-| [V1.1](V1.1/README.md) | 2026-12-24 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.0](V1.0/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.1](V1.1/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
 V1.1 is the current revision. Its firmware is built but has not been tested on real hardware; the files are in the folder [`firmware`](V1.1/firmware/README.md) of this revision.
 
@@ -68,11 +93,30 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 # DMX Duo LAN
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Der DMX Duo LAN verbindet zwei DMX512-Leitungen mit dem Netzwerk. Beide DMX-Anschlüsse sind galvanisch getrennt, auch voneinander. Jeder Anschluss empfängt oder sendet, je nach Einstellung der Firmware, und hat eine XLR3-Buchse und eine XLR5-Buchse, die parallel geschaltet sind. Die Platine wird über Power over Ethernet oder über USB-C versorgt. Die Netzwerkverbindung ist LAN (W5500) mit WLAN als zweiter Verbindung. Das Modul ESP32-S3 ist auf die Platine gelötet.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.1/schematic/">Schaltplan</a> · <a href="V1.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
 
 <img src="../images/DMX-Duo-LAN_V1.1_3d.png" alt="3D-Ansicht des DMX Duo LAN V1.1" width="640">
 
+<a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
+
+<details>
+<summary><b>Weiteres zu dieser Variante</b></summary>
+
 Der DMX Duo LAN verbindet zwei DMX512-Leitungen mit dem Netzwerk. Beide DMX-Anschlüsse sind galvanisch getrennt, auch voneinander. Jeder Anschluss empfängt oder sendet, je nach Einstellung der Firmware, und hat eine XLR3-Buchse und eine XLR5-Buchse, die parallel geschaltet sind. Die Platine wird über Power over Ethernet oder über USB-C versorgt. Die Netzwerkverbindung ist LAN (W5500) mit WLAN als zweiter Verbindung. Das Modul ESP32-S3 ist auf die Platine gelötet. Die Firmware ist ESPHome. Die Platine gehört zur [DMX-Familie](../README.md#deutsch).
+
+</details>
 
 ## Funktionen
 
@@ -95,8 +139,11 @@ Der DMX Duo LAN verbindet zwei DMX512-Leitungen mit dem Netzwerk. Beide DMX-Ansc
 | LEDs der RJ45-Buchse <sub><sup>*11</sup></sub> | ✅ |
 | BOOT-Taster | ✅ |
 | Testpunkte <sub><sup>*12</sup></sub> | ✅ |
-| Relais, Infrarot, Funk | ❌ |
-| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
+
+Nicht vorhanden: Relais, Infrarot, Funk · Bluetooth (\*13).
+
+<details>
+<summary><b>Anmerkungen *1 bis *13</b></summary>
 
 <sub>*1 Jeder Anschluss hat eine eigene getrennte 5-V-Versorgung und ist vom Rest der Platine und vom anderen Anschluss galvanisch getrennt; die Busleitungen A und B haben Vorwiderstände und eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfangen beide Anschlüsse.</sub><br>
@@ -112,12 +159,14 @@ Der DMX Duo LAN verbindet zwei DMX512-Leitungen mit dem Netzwerk. Beide DMX-Ansc
 <sub>*12 16 Testpunkte für Versorgungen und Signale.</sub><br>
 <sub>*13 Das Modul ESP32-S3 hat Bluetooth; die Firmware nutzt es nicht.</sub>
 
+</details>
+
 ## Fassungen
 
-| Fassung | Datum | Status | Inhalt |
+| Fassung | Datum | Status | Hier verfügbar |
 |---|---|---|---|
-| [V1.0](V1.0/README.md#deutsch) | 23.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-gedruckt, Entwurf) |
-| [V1.1](V1.1/README.md#deutsch) | 24.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-gedruckt, Entwurf) |
+| [V1.0](V1.0/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-gedruckt, Entwurf) |
+| [V1.1](V1.1/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-gedruckt, Entwurf) |
 
 Die V1.1 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber nicht auf echter Hardware getestet; die Dateien liegen im Ordner [`firmware`](V1.1/firmware/README.md#deutsch) dieser Fassung.
 

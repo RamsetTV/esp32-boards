@@ -25,11 +25,16 @@ This folder contains the ESPHome configuration for revision V1.2.
 | [`LICENSE-esp_dmx`](LICENSE-esp_dmx) | Licence text of the library esp_dmx (MIT licence), which is contained in the firmware images |
 | [`LICENSE-esp-idf`](LICENSE-esp-idf) | Licence text of ESP-IDF 6.1.1 (Apache License 2.0), which is contained in the firmware images |
 
-## DMX component (open pull request)
+<a name="dmx-component-open-pull-request" id="dmx-component-open-pull-request"></a>
+
+<details>
+<summary><b>DMX component (open pull request)</b></summary>
 
 The DMX port uses the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521) ("[dmx] DMX Core functionality", author KoenBreeman). The pull request is not merged yet. ESPHome downloads the component during the compilation, fixed to commit `c3f867583da1f37d1c1bf1ecd1fdf863885e7350` of the branch `dmx-core` in [KoenBreeman/ESPHome_fork](https://github.com/KoenBreeman/ESPHome_fork) (entry `external_components` in the YAML file). The pull request also changes the component `uart`; this changed version is loaded as well. The component uses the library [esp_dmx](https://github.com/KoenBreeman/esp_dmx), version v4.2.0 (commit `bec2584e4b17770d48a11e7fca9d17d3baa90424`), a fork of [someweisguy/esp_dmx](https://github.com/someweisguy/esp_dmx).
 
 The component needs ESPHome 2026.12 or newer. When the pull request is merged into ESPHome, the entry `external_components` is removed, and the configuration may have to be adapted to the merged version.
+
+</details>
 
 ## Functions
 
@@ -43,7 +48,10 @@ The component needs ESPHome 2026.12 or newer. When the pull request is merged in
 - **Current guard of the DMX driver:** the current of the DMX driver is measured at a shunt (0.5 Ω) on GPIO4. Above 95 mA of extra current the firmware switches the driver off, reports "DMX 1 bus fault" and tries again every 30 seconds. After the first switch-on, and again every 10 minutes of continuous transmitting, the firmware pauses the transmitter for about 100 to 120 ms and measures the idle value.
 - **Thermal safety net:** from a chip temperature of 89 °C the firmware lowers the Wi-Fi transmit power step by step and raises it again when the board has cooled down.
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 ESP32-C3-MINI-1-H4X, net names as in the schematic of the board.
 
@@ -61,6 +69,8 @@ ESP32-C3-MINI-1-H4X, net names as in the schematic of the board.
 | 20 / 21 | U0RX / U0TX | UART0, test pads TP8 / TP4 only. Not used by the firmware. |
 
 All other GPIOs (6, 7, 10) are not connected.
+
+</details>
 
 ## Firmware for the first setup
 
@@ -166,11 +176,16 @@ Dieser Ordner enthält die ESPHome-Konfiguration der Fassung V1.2.
 | [`LICENSE-esp_dmx`](LICENSE-esp_dmx) | Lizenztext der Bibliothek esp_dmx (MIT-Lizenz), die in den Firmware-Abbildern enthalten ist |
 | [`LICENSE-esp-idf`](LICENSE-esp-idf) | Lizenztext von ESP-IDF 6.1.1 (Apache License 2.0), das in den Firmware-Abbildern enthalten ist |
 
-## DMX-Komponente (offener Pull Request)
+<a name="dmx-komponente-offener-pull-request" id="dmx-komponente-offener-pull-request"></a>
+
+<details>
+<summary><b>DMX-Komponente (offener Pull Request)</b></summary>
 
 Der DMX-Anschluss verwendet die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521) („[dmx] DMX Core functionality“, Autor KoenBreeman). Der Pull Request ist noch nicht übernommen. ESPHome lädt die Komponente beim Übersetzen herunter, fest auf den Commit `c3f867583da1f37d1c1bf1ecd1fdf863885e7350` des Zweigs `dmx-core` in [KoenBreeman/ESPHome_fork](https://github.com/KoenBreeman/ESPHome_fork) eingestellt (Eintrag `external_components` in der YAML-Datei). Der Pull Request ändert auch die Komponente `uart`; diese geänderte Fassung wird ebenfalls geladen. Die Komponente verwendet die Bibliothek [esp_dmx](https://github.com/KoenBreeman/esp_dmx), Version v4.2.0 (Commit `bec2584e4b17770d48a11e7fca9d17d3baa90424`), einen Ableger von [someweisguy/esp_dmx](https://github.com/someweisguy/esp_dmx).
 
 Die Komponente braucht ESPHome 2026.12 oder neuer. Wenn der Pull Request in ESPHome übernommen ist, entfällt der Eintrag `external_components`, und die Konfiguration muss eventuell an die übernommene Fassung angepasst werden.
+
+</details>
 
 ## Funktionen
 
@@ -184,7 +199,10 @@ Die Komponente braucht ESPHome 2026.12 oder neuer. Wenn der Pull Request in ESPH
 - **Stromwächter des DMX-Treibers:** Der Strom des DMX-Treibers wird an einem Shunt (0,5 Ω) an GPIO4 gemessen. Über 95 mA zusätzlichem Strom schaltet die Firmware den Treiber aus, meldet „DMX 1 bus fault“ und versucht es alle 30 Sekunden erneut. Nach dem ersten Einschalten und danach alle 10 Minuten Dauersenden unterbricht die Firmware den Sender für etwa 100 bis 120 ms und misst den Ruhewert.
 - **Thermisches Sicherheitsnetz:** Ab einer Chiptemperatur von 89 °C senkt die Firmware die WLAN-Sendeleistung schrittweise und erhöht sie wieder, wenn die Platine abgekühlt ist.
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 ESP32-C3-MINI-1-H4X, Netznamen wie im Schaltplan der Platine.
 
@@ -202,6 +220,8 @@ ESP32-C3-MINI-1-H4X, Netznamen wie im Schaltplan der Platine.
 | 20 / 21 | U0RX / U0TX | UART0, nur Testpads TP8 / TP4. Von der Firmware nicht verwendet. |
 
 Alle anderen GPIOs (6, 7, 10) sind nicht angeschlossen.
+
+</details>
 
 ## Firmware für die erste Einrichtung
 
@@ -235,6 +255,8 @@ Der Download-Modus wird nur gebraucht, wenn der Computer keine Verbindung über 
 2. Die Platine speichert diese Daten und verbindet sich mit dem WLAN.
 3. Home Assistant findet die Platine über die ESPHome-Integration. Beim Hinzufügen setzt Home Assistant den Schlüssel für die Verschlüsselung der API.
 4. Diese Firmware wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
+
+<a name="update-1" id="update-1"></a>
 
 ## Update
 

@@ -21,11 +21,16 @@ This folder contains the ESPHome configuration for revision V1.0.
 | [`LICENSE-esp_dmx`](LICENSE-esp_dmx) | Licence text of the library esp_dmx (MIT licence), which is contained in the firmware images |
 | [`LICENSE-esp-idf`](LICENSE-esp-idf) | Licence text of ESP-IDF 6.1.1 (Apache License 2.0), which is contained in the firmware images |
 
-## DMX component (open pull request)
+<a name="dmx-component-open-pull-request" id="dmx-component-open-pull-request"></a>
+
+<details>
+<summary><b>DMX component (open pull request)</b></summary>
 
 The DMX port uses the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521) ("[dmx] DMX Core functionality", author KoenBreeman). The pull request is not merged yet. ESPHome downloads the component during the compilation, fixed to commit `c3f867583da1f37d1c1bf1ecd1fdf863885e7350` of the branch `dmx-core` in [KoenBreeman/ESPHome_fork](https://github.com/KoenBreeman/ESPHome_fork) (entry `external_components` in the YAML file). The pull request also changes the component `uart`; this changed version is loaded as well. The component uses the library [esp_dmx](https://github.com/KoenBreeman/esp_dmx), version v4.2.0 (commit `bec2584e4b17770d48a11e7fca9d17d3baa90424`), a fork of [someweisguy/esp_dmx](https://github.com/someweisguy/esp_dmx).
 
 The component needs functions of ESPHome that are first contained in ESPHome 2026.12. At the time of the compilation only the beta version 2026.12.0b4 was available. When the pull request is merged into ESPHome, the entry `external_components` is removed, and the configuration may have to be adapted to the merged version.
+
+</details>
 
 ## Functions
 
@@ -37,7 +42,10 @@ The component needs functions of ESPHome that are first contained in ESPHome 202
 - Status LED STAT, DMX LED CH1 and the two LEDs of the RJ45 socket. All of them can be dimmed (numbers "Status LED brightness", "DMX LED brightness", "LAN LED brightness").
 - The termination (120 ohm) is set with jumper JP1. The firmware cannot read or change it.
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 ESP32-S3-WROOM-1-N8 (module U9), net names as in the schematic of the board.
 
@@ -60,6 +68,8 @@ ESP32-S3-WROOM-1-N8 (module U9), net names as in the schematic of the board.
 | 43 / 44 | U0TX / U0RX | UART0, test pads. Not used by the firmware. |
 
 All other GPIOs are not connected. The board has no GPIO for the detection of the supply (PoE or USB-C).
+
+</details>
 
 ## Firmware for the first setup
 
@@ -150,11 +160,16 @@ Dieser Ordner enthält die ESPHome-Konfiguration der Fassung V1.0.
 | [`LICENSE-esp_dmx`](LICENSE-esp_dmx) | Lizenztext der Bibliothek esp_dmx (MIT-Lizenz), die in den Firmware-Abbildern enthalten ist |
 | [`LICENSE-esp-idf`](LICENSE-esp-idf) | Lizenztext von ESP-IDF 6.1.1 (Apache License 2.0), das in den Firmware-Abbildern enthalten ist |
 
-## DMX-Komponente (offener Pull Request)
+<a name="dmx-komponente-offener-pull-request" id="dmx-komponente-offener-pull-request"></a>
+
+<details>
+<summary><b>DMX-Komponente (offener Pull Request)</b></summary>
 
 Der DMX-Anschluss verwendet die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521) („[dmx] DMX Core functionality“, Autor KoenBreeman). Der Pull Request ist noch nicht übernommen. ESPHome lädt die Komponente beim Übersetzen herunter, fest auf den Commit `c3f867583da1f37d1c1bf1ecd1fdf863885e7350` des Zweigs `dmx-core` in [KoenBreeman/ESPHome_fork](https://github.com/KoenBreeman/ESPHome_fork) eingestellt (Eintrag `external_components` in der YAML-Datei). Der Pull Request ändert auch die Komponente `uart`; diese geänderte Fassung wird ebenfalls geladen. Die Komponente verwendet die Bibliothek [esp_dmx](https://github.com/KoenBreeman/esp_dmx), Version v4.2.0 (Commit `bec2584e4b17770d48a11e7fca9d17d3baa90424`), einen Ableger von [someweisguy/esp_dmx](https://github.com/someweisguy/esp_dmx).
 
 Die Komponente braucht Funktionen von ESPHome, die erst ab ESPHome 2026.12 enthalten sind. Zum Zeitpunkt des Übersetzens gab es davon nur die Testversion 2026.12.0b4. Wenn der Pull Request in ESPHome übernommen ist, entfällt der Eintrag `external_components`, und die Konfiguration muss eventuell an die übernommene Fassung angepasst werden.
+
+</details>
 
 ## Funktionen
 
@@ -166,7 +181,10 @@ Die Komponente braucht Funktionen von ESPHome, die erst ab ESPHome 2026.12 entha
 - Status-LED STAT, DMX-LED CH1 und die beiden LEDs der RJ45-Buchse. Alle lassen sich dimmen (Zahlen „Status LED brightness“, „DMX LED brightness“, „LAN LED brightness“).
 - Der Abschluss (120 Ohm) wird mit der Steckbrücke JP1 gesetzt. Die Firmware kann ihn weder lesen noch ändern.
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 ESP32-S3-WROOM-1-N8 (Modul U9), Netznamen wie im Schaltplan der Platine.
 
@@ -189,6 +207,8 @@ ESP32-S3-WROOM-1-N8 (Modul U9), Netznamen wie im Schaltplan der Platine.
 | 43 / 44 | U0TX / U0RX | UART0, Testpads. Von der Firmware nicht verwendet. |
 
 Alle anderen GPIOs sind nicht angeschlossen. Die Platine hat keinen GPIO, der die Versorgung (PoE oder USB-C) erkennt.
+
+</details>
 
 ## Firmware für die erste Einrichtung
 
@@ -215,6 +235,8 @@ Der Download-Modus wird nur gebraucht, wenn der Computer keine Verbindung über 
 2. Optional, für den Betrieb ohne LAN: Auf [web.esphome.io](https://web.esphome.io) wird das WLAN über den USB-C-Anschluss eingetragen („Configure Wi-Fi“, Improv). Die Platine speichert es.
 3. Home Assistant findet die Platine über die ESPHome-Integration. Beim Hinzufügen setzt Home Assistant den Schlüssel für die Verschlüsselung der API.
 4. Diese Firmware wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
+
+<a name="update-1" id="update-1"></a>
 
 ## Update
 

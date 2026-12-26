@@ -1,8 +1,54 @@
+<img src="../../../images/banner/dmx-nano-lan.jpg" width="100%" alt="DMX Nano LAN V1.0">
+
 # DMX Nano LAN V1.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V1.0 is the first revision of the [DMX Nano LAN](../README.md). Date of the revision: 2026-12-19. The board connects one galvanically isolated DMX512 port with an XLR3 socket to a LAN (W5500). It is supplied through Power over Ethernet or through USB-C; the USB-C port also carries the USB data of the ESP32-C3. The ESP32-C3 module is soldered onto the board. The firmware is ESPHome.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V1.0</td><td align="center">2026‑12‑19</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/DMX-Nano-LAN_V1.0_3d.png" alt="3D view of the DMX Nano LAN V1.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_3d_top.png" width="100%" alt="Top side of the DMX Nano LAN V1.0, 3D view"></td>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_3d_bottom.png" width="100%" alt="Bottom side of the DMX Nano LAN V1.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_top.png" width="100%" alt="Top side of the bare board DMX Nano LAN V1.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_bottom.png" width="100%" alt="Bottom side of the bare board DMX Nano LAN V1.0, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Full description</b></summary>
+
+V1.0 is the first revision of the [DMX Nano LAN](../README.md). Date of the revision: 2026-12-19. The board connects one galvanically isolated DMX512 port with an XLR3 socket to a LAN (W5500). It is supplied through Power over Ethernet or through USB-C; the USB-C port also carries the USB data of the ESP32-C3. The ESP32-C3 module is soldered onto the board. The firmware is ESPHome. The board combines the DMX side and the LAN and PoE part of the [DMX Mini LAN](../../Mini-LAN/README.md) with the small ESP32-C3 module of the [DMX Nano USB](../../Nano-USB/README.md). Revision V1.1 of the Mini LAN and of the Nano USB introduced the same circuit blocks (filter for the isolated supply, fallback from PoE to USB, larger output capacitors at the electronic fuses).
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -22,26 +68,6 @@
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
-<img src="../../images/DMX-Nano-LAN_V1.0_3d.png" alt="3D view of the DMX Nano LAN V1.0" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/DMX-Nano-LAN_V1.0_3d_top.png" alt="Top side of the DMX Nano LAN V1.0, 3D view" width="49%">
-  <img src="../../images/DMX-Nano-LAN_V1.0_3d_bottom.png" alt="Bottom side of the DMX Nano LAN V1.0, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/DMX-Nano-LAN_V1.0_top.png" alt="Top side of the bare board DMX Nano LAN V1.0, rendered from the Gerber files" width="49%">
-  <img src="../../images/DMX-Nano-LAN_V1.0_bottom.png" alt="Bottom side of the bare board DMX Nano LAN V1.0, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V1.0 is the first revision of the [DMX Nano LAN](../README.md). Date of the revision: 2026-12-19. The board connects one galvanically isolated DMX512 port with an XLR3 socket to a LAN (W5500). It is supplied through Power over Ethernet or through USB-C; the USB-C port also carries the USB data of the ESP32-C3. The ESP32-C3 module is soldered onto the board. The firmware is ESPHome. The board combines the DMX side and the LAN and PoE part of the [DMX Mini LAN](../../Mini-LAN/README.md) with the small ESP32-C3 module of the [DMX Nano USB](../../Nano-USB/README.md). Revision V1.1 of the Mini LAN and of the Nano USB introduced the same circuit blocks (filter for the isolated supply, fallback from PoE to USB, larger output capacitors at the electronic fuses).
-
 ## Technical data
 
 | Item | Value |
@@ -57,16 +83,6 @@ V1.0 is the first revision of the [DMX Nano LAN](../README.md). Date of the revi
 | Termination | 120 ohm (two resistors of 240 ohm), connected with the jumper JP1 |
 | 3.3 V supply | buck converter SY8089 |
 
-## Power supply
-
-- The board is supplied either through USB-C or through PoE. Both sources may be connected at the same time.
-- Each source has its own electronic fuse TPS259470A. It switches off at overvoltage and blocks reverse current into the source. Each fuse limits the current to about 2 A (resistors R6 and R15 with 1.65 kohm). The capacitors at the fuse outputs are 2.2 µF.
-- PoE has priority: as soon as the PoE branch is active, the USB branch is switched off. No firmware is needed for this.
-- If PoE fails while USB-C stays connected, the USB branch is designed to switch on again by itself, without a restart of the board (calculated, not measured; the circuit is the same as on the DMX Mini LAN V1.1). This must be measured on the first build: USB power supply of 5.1 to 5.25 V and PoE connected at the same time, PoE cable removed; the ESP32-C3 must not restart.
-- In PoE operation a base load of about 100 mA (0.5 W) keeps the PoE module above its minimum load. The load warms the enclosure as long as PoE supplies the board.
-- The USB-C input has a protection diode SMAJ15CA and an ESD protection device SRV05-4 at the data lines. The CC lines have 5.1 kohm resistors; the board takes 5 V without negotiation. The USB-C input is intended for 5 V only; USB Power Delivery is not supported. The protection diode SMAJ15CA is designed for operation at 5 V.
-- The firmware cannot detect which source supplies the board.
-
 ## Connectors and controls
 
 | Designator | Type | Function |
@@ -80,11 +96,40 @@ V1.0 is the first revision of the [DMX Nano LAN](../README.md). Date of the revi
 | LED2 | LED | DMX LED CH1 |
 | TP1 to TP12 (without TP4 and TP8) | test points | Measuring points for supplies and signals: 3V3, ESP32-C3 EN, BOOT (GPIO9), GND, 5 V, PoE 5 V, DMX A, DMX B, isolated GND, isolated 5 V. The numbers TP4 and TP8 are not used. |
 
+Only the designators of connectors, jumpers, push buttons, integrated circuits and LEDs are printed on the board. The designators of resistors, capacitors, diodes, transistors, inductors and ferrite beads, the crystal and the test points are not printed.
+
+**Shield of the RJ45 socket:** The shield of the RJ45 socket J4 is connected to ground through a resistor of 1 megohm in parallel with a capacitor of 1 nF; a track on the top layer links the two shield legs of the socket. A rule for the net of the shield keeps its copper at least 1.6 mm from every other net on all copper layers.
+
+<details>
+<summary><b>Connectors and controls: Notes</b></summary>
+
 Only the designators of connectors, jumpers, push buttons, integrated circuits and LEDs are printed on the board. The designators of resistors, capacitors, diodes, transistors, inductors and ferrite beads, the crystal and the test points are not printed. Assembly drawing with all designators: [`Assembly_DMX-Nano-LAN_V1.0_top.pdf`](manufacturing/Assembly_DMX-Nano-LAN_V1.0_top.pdf).
 
 **Shield of the RJ45 socket:** The shield of the RJ45 socket J4 is connected to ground through a resistor of 1 megohm in parallel with a capacitor of 1 nF; a track on the top layer links the two shield legs of the socket. A rule for the net of the shield keeps its copper at least 1.6 mm from every other net on all copper layers. In a model of the copper layers made from the board file, no place is below this clearance; the line LAN_LED crosses the link on the first inner layer. The distances are calculated, not measured on a board. Design rule check of the design software after the project was saved, closed and opened again: 0 errors. In the copper of the Gerber files the smallest distance between the shield and another net is 1.60 mm.
 
-## DMX
+</details>
+
+## Details
+
+<a name="power-supply" id="power-supply"></a>
+
+<details>
+<summary><b>Power supply</b></summary>
+
+- The board is supplied either through USB-C or through PoE. Both sources may be connected at the same time.
+- Each source has its own electronic fuse TPS259470A. It switches off at overvoltage and blocks reverse current into the source. Each fuse limits the current to about 2 A (resistors R6 and R15 with 1.65 kohm). The capacitors at the fuse outputs are 2.2 µF.
+- PoE has priority: as soon as the PoE branch is active, the USB branch is switched off. No firmware is needed for this.
+- If PoE fails while USB-C stays connected, the USB branch is designed to switch on again by itself, without a restart of the board (calculated, not measured; the circuit is the same as on the DMX Mini LAN V1.1). This must be measured on the first build: USB power supply of 5.1 to 5.25 V and PoE connected at the same time, PoE cable removed; the ESP32-C3 must not restart.
+- In PoE operation a base load of about 100 mA (0.5 W) keeps the PoE module above its minimum load. The load warms the enclosure as long as PoE supplies the board.
+- The USB-C input has a protection diode SMAJ15CA and an ESD protection device SRV05-4 at the data lines. The CC lines have 5.1 kohm resistors; the board takes 5 V without negotiation. The USB-C input is intended for 5 V only; USB Power Delivery is not supported. The protection diode SMAJ15CA is designed for operation at 5 V.
+- The firmware cannot detect which source supplies the board.
+
+</details>
+
+<a name="dmx" id="dmx"></a>
+
+<details>
+<summary><b>DMX</b></summary>
 
 - Transceiver U11 (ISO3088). The driver enable and the receiver enable are connected and are driven by GPIO0. A pull-down resistor of 10 kohm keeps the driver off until the firmware runs, so the port receives after every start.
 - The isolated supply comes from the DC/DC converter U12 (B0505S-1WR3) through the linear regulator U13 (TLV76750). Before the converter there is a filter (inductor 6.8 µH and capacitors), as recommended in the data sheet of the converter. Three resistors of 750 ohm are the minimum load of the converter.
@@ -94,7 +139,12 @@ Only the designators of connectors, jumpers, push buttons, integrated circuits a
 - **Known limit of the design:** in a permanent short circuit between A and B while the board is sending, the ISO3088 limits the current and switches off thermally. In the worst case the series resistors of 4.7 ohm (rated 0.33 W) carry about 0.19 W, which is 57 % of their rated power (calculated). This is to be measured on the first sample.
 - Only one DMX controller may send on a DMX line. The termination is set only at the last device of a line.
 
-## Pin assignment (ESP32-C3)
+</details>
+
+<a name="pin-assignment-esp32-c3" id="pin-assignment-esp32-c3"></a>
+
+<details>
+<summary><b>Pin assignment (ESP32-C3)</b></summary>
 
 | GPIO | Function | Note |
 |---|---|---|
@@ -115,7 +165,12 @@ Only the designators of connectors, jumpers, push buttons, integrated circuits a
 
 All other GPIOs are not connected.
 
-## Notes for the firmware
+</details>
+
+<a name="notes-for-the-firmware" id="notes-for-the-firmware"></a>
+
+<details>
+<summary><b>Notes for the firmware</b></summary>
 
 - **Download mode through USB-C:** needed only if the computer cannot connect over USB. The BOOT button SW1 is held while the board is switched on. This procedure is derived from the circuit.
 - **Start-up messages:** at every start the ROM loader writes messages to GPIO21 (TXD0, 115200 baud). GPIO21 is also the MISO line of the W5500; the messages are harmless as long as the chip select of the W5500 is held high by its pull-up resistor. There is no test point for UART0.
@@ -124,7 +179,12 @@ All other GPIOs are not connected.
 - **Wi-Fi:** the transmit power is set with the substitution `wlan_leistung` (default 20 dB). Lowering it is intended only after a measurement. Wi-Fi stays active next to Ethernet (`network: priority: [ethernet, wifi]`). Wi-Fi channels 1, 6 and 11 are recommended; harmonics of the 25 MHz clock of the Ethernet controller fall on channels 3 and 13.
 - **ESPHome:** the configuration is in the folder `firmware`. It needs the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521), which is not merged yet. The [README of the firmware](firmware/README.md) describes the details.
 
-## Open points
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (8)</b></summary>
 
 - The board is a design. No value on this page has been measured.
 - **Antenna:** Espressif recommends 15 mm of free space without metal around the antenna in the enclosure. The area on the board is free as specified; the board is not milled out under the antenna. In the enclosure of this revision the right wall is about 1.2 mm away from the module, as on the other DMX enclosures. The influence on the Wi-Fi range is not measured.
@@ -134,6 +194,8 @@ All other GPIOs are not connected.
 - The two LEDs are 2.9 mm apart. The enclosure has a separate light well for each LED; whether the wells keep the light apart is not verified by a print.
 - Several parts have a limited stock at the time of the design (PoE module, transceiver, electronic fuse, 2 kV capacitor). The stock must be checked before an order.
 - Enclosure: [enclosure](enclosure/README.md) (3D-printed, status design).
+
+</details>
 
 ## Files
 
@@ -153,7 +215,52 @@ All other GPIOs are not connected.
 
 # DMX Nano LAN V1.0
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V1.0 ist die erste Fassung des [DMX Nano LAN](../README.md#deutsch). Datum der Fassung: 2026-12-19. Die Platine verbindet einen galvanisch getrennten DMX512-Anschluss mit einer XLR3-Buchse mit einem LAN (W5500). Sie wird über Power over Ethernet oder über USB-C versorgt; der USB-C-Anschluss führt außerdem die USB-Daten des ESP32-C3. Das Modul ESP32-C3 ist auf die Platine gelötet. Die Firmware ist ESPHome.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V1.0</td><td align="center">2026‑12‑19</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/DMX-Nano-LAN_V1.0_3d.png" alt="3D-Ansicht des DMX Nano LAN V1.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_3d_top.png" width="100%" alt="Oberseite des DMX Nano LAN V1.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_3d_bottom.png" width="100%" alt="Unterseite des DMX Nano LAN V1.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine DMX Nano LAN V1.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/DMX-Nano-LAN_V1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine DMX Nano LAN V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Vollständige Beschreibung</b></summary>
+
+Die V1.0 ist die erste Fassung des [DMX Nano LAN](../README.md#deutsch). Datum der Fassung: 2026-12-19. Die Platine verbindet einen galvanisch getrennten DMX512-Anschluss mit einer XLR3-Buchse mit einem LAN (W5500). Sie wird über Power over Ethernet oder über USB-C versorgt; der USB-C-Anschluss führt außerdem die USB-Daten des ESP32-C3. Das Modul ESP32-C3 ist auf die Platine gelötet. Die Firmware ist ESPHome. Die Platine verbindet die DMX-Seite sowie den LAN- und PoE-Teil des [DMX Mini LAN](../../Mini-LAN/README.md#deutsch) mit dem kleinen Modul ESP32-C3 des [DMX Nano USB](../../Nano-USB/README.md#deutsch). Die Fassung V1.1 des Mini LAN und des Nano USB hat dieselben Schaltungsblöcke eingeführt (Filter für die getrennte Versorgung, Rückfall von PoE auf USB, größere Ausgangskondensatoren an den elektronischen Sicherungen).
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -173,26 +280,6 @@ All other GPIOs are not connected.
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
-<img src="../../images/DMX-Nano-LAN_V1.0_3d.png" alt="3D-Ansicht des DMX Nano LAN V1.0" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/DMX-Nano-LAN_V1.0_3d_top.png" alt="Oberseite des DMX Nano LAN V1.0, 3D-Ansicht" width="49%">
-  <img src="../../images/DMX-Nano-LAN_V1.0_3d_bottom.png" alt="Unterseite des DMX Nano LAN V1.0, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/DMX-Nano-LAN_V1.0_top.png" alt="Oberseite der unbestückten Platine DMX Nano LAN V1.0, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/DMX-Nano-LAN_V1.0_bottom.png" alt="Unterseite der unbestückten Platine DMX Nano LAN V1.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V1.0 ist die erste Fassung des [DMX Nano LAN](../README.md#deutsch). Datum der Fassung: 2026-12-19. Die Platine verbindet einen galvanisch getrennten DMX512-Anschluss mit einer XLR3-Buchse mit einem LAN (W5500). Sie wird über Power over Ethernet oder über USB-C versorgt; der USB-C-Anschluss führt außerdem die USB-Daten des ESP32-C3. Das Modul ESP32-C3 ist auf die Platine gelötet. Die Firmware ist ESPHome. Die Platine verbindet die DMX-Seite sowie den LAN- und PoE-Teil des [DMX Mini LAN](../../Mini-LAN/README.md#deutsch) mit dem kleinen Modul ESP32-C3 des [DMX Nano USB](../../Nano-USB/README.md#deutsch). Die Fassung V1.1 des Mini LAN und des Nano USB hat dieselben Schaltungsblöcke eingeführt (Filter für die getrennte Versorgung, Rückfall von PoE auf USB, größere Ausgangskondensatoren an den elektronischen Sicherungen).
-
 ## Technische Daten
 
 | Merkmal | Wert |
@@ -208,16 +295,6 @@ Die V1.0 ist die erste Fassung des [DMX Nano LAN](../README.md#deutsch). Datum d
 | Abschluss | 120 Ohm (zwei Widerstände von 240 Ohm), zugeschaltet mit der Steckbrücke JP1 |
 | 3,3-V-Versorgung | Abwärtswandler SY8089 |
 
-## Stromversorgung
-
-- Die Platine wird entweder über USB-C oder über PoE versorgt. Beide Quellen dürfen gleichzeitig angeschlossen sein.
-- Jede Quelle hat eine eigene elektronische Sicherung TPS259470A. Sie schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle. Jede Sicherung begrenzt den Strom auf etwa 2 A (Widerstände R6 und R15 mit 1,65 kOhm). Die Kondensatoren an den Ausgängen der Sicherungen haben 2,2 µF.
-- PoE hat Vorrang: Sobald der PoE-Zweig aktiv ist, wird der USB-Zweig abgeschaltet. Dafür ist keine Firmware nötig.
-- Fällt PoE aus, während USB-C angeschlossen bleibt, ist der USB-Zweig darauf ausgelegt, von selbst wieder einzuschalten, ohne Neustart der Platine (gerechnet, nicht gemessen; die Schaltung ist dieselbe wie beim DMX Mini LAN V1.1). Das ist am ersten Aufbau zu messen: USB-Netzteil mit 5,1 bis 5,25 V und PoE gleichzeitig angeschlossen, PoE-Kabel abgezogen; der ESP32-C3 darf nicht neu starten.
-- Im PoE-Betrieb hält eine Grundlast von etwa 100 mA (0,5 W) das PoE-Modul über seiner Mindestlast. Die Last erwärmt das Gehäuse, solange PoE die Platine versorgt.
-- Der USB-C-Eingang hat eine Schutzdiode SMAJ15CA und an den Datenleitungen einen ESD-Schutzbaustein SRV05-4. An den CC-Leitungen liegen Widerstände von 5,1 kOhm; die Platine nimmt 5 V ohne Aushandlung. Der USB-C-Eingang ist nur für 5 V vorgesehen; USB Power Delivery wird nicht unterstützt. Die Schutzdiode SMAJ15CA ist für den Betrieb mit 5 V ausgelegt.
-- Die Firmware kann nicht erkennen, welche Quelle die Platine versorgt.
-
 ## Anschlüsse und Bedienelemente
 
 | Bezeichner | Art | Funktion |
@@ -231,11 +308,40 @@ Die V1.0 ist die erste Fassung des [DMX Nano LAN](../README.md#deutsch). Datum d
 | LED2 | LED | DMX-LED CH1 |
 | TP1 bis TP12 (ohne TP4 und TP8) | Testpunkte | Messpunkte für Versorgungen und Signale: 3V3, EN des ESP32-C3, BOOT (GPIO9), GND, 5 V, PoE-5-V, DMX A, DMX B, getrenntes GND, getrennte 5 V. Die Nummern TP4 und TP8 sind nicht belegt. |
 
+Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, integrierten Schaltungen und LEDs gedruckt. Die Bezeichner der Widerstände, Kondensatoren, Dioden, Transistoren, Spulen und Ferrite, des Quarzes und der Testpunkte fehlen auf der Platine.
+
+**Schirm der RJ45-Buchse:** Der Schirm der RJ45-Buchse J4 ist über einen Widerstand von 1 Megaohm parallel zu einem Kondensator von 1 nF mit Masse verbunden; eine Leiterbahn auf der Oberseite verbindet die beiden Schirmbeine der Buchse.
+
+<details>
+<summary><b>Anschlüsse und Bedienelemente: Anmerkungen</b></summary>
+
 Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, integrierten Schaltungen und LEDs gedruckt. Die Bezeichner der Widerstände, Kondensatoren, Dioden, Transistoren, Spulen und Ferrite, des Quarzes und der Testpunkte fehlen auf der Platine. Bestückungsplan mit allen Bezeichnern: [`Assembly_DMX-Nano-LAN_V1.0_top.pdf`](manufacturing/Assembly_DMX-Nano-LAN_V1.0_top.pdf).
 
 **Schirm der RJ45-Buchse:** Der Schirm der RJ45-Buchse J4 ist über einen Widerstand von 1 Megaohm parallel zu einem Kondensator von 1 nF mit Masse verbunden; eine Leiterbahn auf der Oberseite verbindet die beiden Schirmbeine der Buchse. Eine Regel für das Schirmnetz hält sein Kupfer auf allen Kupferlagen mindestens 1,6 mm von jedem anderen Netz entfernt. In einem Modell der Kupferlagen aus der Platinendatei liegt keine Stelle unter diesem Abstand; die Leitung LAN_LED kreuzt die Verbindung auf der ersten Innenlage. Die Abstände sind gerechnet, nicht an einer Platine gemessen. Designregelprüfung der Entwurfssoftware nach Speichern, Schließen und erneutem Öffnen des Projekts: 0 Fehler. Im Kupfer der Gerber-Dateien beträgt der kleinste Abstand zwischen dem Schirm und einem anderen Netz 1,60 mm.
 
-## DMX
+</details>
+
+## Einzelheiten
+
+<a name="stromversorgung" id="stromversorgung"></a>
+
+<details>
+<summary><b>Stromversorgung</b></summary>
+
+- Die Platine wird entweder über USB-C oder über PoE versorgt. Beide Quellen dürfen gleichzeitig angeschlossen sein.
+- Jede Quelle hat eine eigene elektronische Sicherung TPS259470A. Sie schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle. Jede Sicherung begrenzt den Strom auf etwa 2 A (Widerstände R6 und R15 mit 1,65 kOhm). Die Kondensatoren an den Ausgängen der Sicherungen haben 2,2 µF.
+- PoE hat Vorrang: Sobald der PoE-Zweig aktiv ist, wird der USB-Zweig abgeschaltet. Dafür ist keine Firmware nötig.
+- Fällt PoE aus, während USB-C angeschlossen bleibt, ist der USB-Zweig darauf ausgelegt, von selbst wieder einzuschalten, ohne Neustart der Platine (gerechnet, nicht gemessen; die Schaltung ist dieselbe wie beim DMX Mini LAN V1.1). Das ist am ersten Aufbau zu messen: USB-Netzteil mit 5,1 bis 5,25 V und PoE gleichzeitig angeschlossen, PoE-Kabel abgezogen; der ESP32-C3 darf nicht neu starten.
+- Im PoE-Betrieb hält eine Grundlast von etwa 100 mA (0,5 W) das PoE-Modul über seiner Mindestlast. Die Last erwärmt das Gehäuse, solange PoE die Platine versorgt.
+- Der USB-C-Eingang hat eine Schutzdiode SMAJ15CA und an den Datenleitungen einen ESD-Schutzbaustein SRV05-4. An den CC-Leitungen liegen Widerstände von 5,1 kOhm; die Platine nimmt 5 V ohne Aushandlung. Der USB-C-Eingang ist nur für 5 V vorgesehen; USB Power Delivery wird nicht unterstützt. Die Schutzdiode SMAJ15CA ist für den Betrieb mit 5 V ausgelegt.
+- Die Firmware kann nicht erkennen, welche Quelle die Platine versorgt.
+
+</details>
+
+<a name="dmx-1" id="dmx-1"></a>
+
+<details>
+<summary><b>DMX</b></summary>
 
 - Baustein U11 (ISO3088). Treiberfreigabe und Empfängerfreigabe sind verbunden und werden von GPIO0 gesteuert. Ein Pull-down-Widerstand von 10 kOhm hält den Treiber aus, bis die Firmware läuft; der Anschluss empfängt also nach jedem Start.
 - Die getrennte Versorgung kommt aus dem DC/DC-Wandler U12 (B0505S-1WR3) über den Linearregler U13 (TLV76750). Vor dem Wandler liegt ein Filter (Spule 6,8 µH und Kondensatoren), wie im Datenblatt des Wandlers empfohlen. Drei Widerstände von 750 Ohm sind die Mindestlast des Wandlers.
@@ -245,7 +351,12 @@ Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, 
 - **Bekannte Grenze des Entwurfs:** Bei einem Dauerkurzschluss zwischen A und B während des Sendens begrenzt der ISO3088 den Strom und schaltet thermisch ab. Im ungünstigsten Fall führen die Längswiderstände von 4,7 Ohm (0,33 W) etwa 0,19 W, das sind 57 % ihrer Nennleistung (gerechnet). Dies ist am ersten Muster zu messen.
 - Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden. Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
 
-## Pin-Belegung (ESP32-C3)
+</details>
+
+<a name="pin-belegung-esp32-c3" id="pin-belegung-esp32-c3"></a>
+
+<details>
+<summary><b>Pin-Belegung (ESP32-C3)</b></summary>
 
 | GPIO | Funktion | Hinweis |
 |---|---|---|
@@ -266,7 +377,12 @@ Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, 
 
 Alle anderen GPIOs sind nicht angeschlossen.
 
-## Hinweise für die Firmware
+</details>
+
+<a name="hinweise-für-die-firmware" id="hinweise-für-die-firmware"></a>
+
+<details>
+<summary><b>Hinweise für die Firmware</b></summary>
 
 - **Download-Modus über USB-C:** nur nötig, wenn der Computer keine Verbindung über USB herstellen kann. Der Taster BOOT (SW1) wird gedrückt gehalten, während die Platine eingeschaltet wird. Dieser Ablauf ist aus der Schaltung abgeleitet.
 - **Startmeldungen:** Bei jedem Start schreibt der ROM-Lader Meldungen auf GPIO21 (TXD0, 115200 Baud). GPIO21 ist zugleich die MISO-Leitung des W5500; die Meldungen sind harmlos, solange der Chip Select des W5500 durch seinen Pull-up-Widerstand auf High liegt. Einen Testpunkt für UART0 gibt es nicht.
@@ -275,7 +391,12 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - **WLAN:** Die Sendeleistung wird mit der Substitution `wlan_leistung` eingestellt (Standard 20 dB). Ein Absenken ist nur nach einer Messung vorgesehen. Das WLAN bleibt neben Ethernet aktiv (`network: priority: [ethernet, wifi]`). Empfohlen sind die WLAN-Kanäle 1, 6 und 11; Oberwellen des 25-MHz-Takts des Ethernet-Bausteins fallen auf die Kanäle 3 und 13.
 - **ESPHome:** Die Konfiguration liegt im Ordner `firmware`. Sie braucht die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521), der noch nicht übernommen ist. Die [README der Firmware](firmware/README.md#deutsch) beschreibt die Einzelheiten.
 
-## Offene Punkte
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (8)</b></summary>
 
 - Die Platine ist ein Entwurf. Kein Wert auf dieser Seite ist gemessen.
 - **Antenne:** Espressif empfiehlt im Gehäuse 15 mm Freiraum ohne Metall um die Antenne. Die Fläche auf der Platine ist wie vorgegeben frei; unter der Antenne ist die Platine nicht ausgefräst. Im Gehäuse dieser Fassung ist die rechte Wand wie bei den anderen DMX-Gehäusen etwa 1,2 mm vom Modul entfernt. Der Einfluss auf die WLAN-Reichweite ist nicht gemessen.
@@ -285,6 +406,8 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - Die beiden LEDs haben nur 2,9 mm Abstand. Das Gehäuse hat für jede LED einen eigenen Lichtschacht; ob die Schächte das Licht trennen, ist nicht durch einen Druck geprüft.
 - Mehrere Bauteile hatten zur Zeit des Entwurfs einen begrenzten Bestand (PoE-Modul, Transceiver, elektronische Sicherung, 2-kV-Kondensator). Der Bestand ist vor einer Bestellung zu prüfen.
 - Gehäuse: [enclosure](enclosure/README.md#deutsch) (3D-Druck, Status Entwurf).
+
+</details>
 
 ## Dateien
 

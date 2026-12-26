@@ -1,10 +1,30 @@
+<img src="../../images/banner/dmx-nano-lan.jpg" width="100%" alt="DMX Nano LAN">
+
 # DMX Nano LAN
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvanically isolated and either receives or sends, as selected by the firmware. The board has an XLR3 socket. It is supplied through Power over Ethernet or through USB-C. The network connection is LAN (W5500) with Wi-Fi as second connection. The ESP32-C3 module is soldered onto the board.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.2/README.md">V1.2</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.2/schematic/">Schematic</a> · <a href="V1.2/manufacturing/README.md">Manufacturing data</a> · <a href="V1.2/firmware/README.md">Firmware</a> · <a href="V1.2/enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<a name="more-about-this-variant" id="more-about-this-variant"></a>
+
+<details>
+<summary><b>More about this variant</b></summary>
 
 The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvanically isolated and either receives or sends, as selected by the firmware. The board has an XLR3 socket. It is supplied through Power over Ethernet or through USB-C. The network connection is LAN (W5500) with Wi-Fi as second connection. The ESP32-C3 module is soldered onto the board. The board combines the DMX side and the LAN and PoE part of the [DMX Mini LAN](../Mini-LAN/README.md) with the small ESP32-C3 module of the [DMX Nano USB](../Nano-USB/README.md). The firmware is ESPHome. The board belongs to the [DMX family](../README.md).
+
+</details>
 
 ## Features
 
@@ -27,9 +47,11 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 | LEDs of the RJ45 socket <sub><sup>*11</sup></sub> | ✅ |
 | BOOT button | ✅ |
 | Test points <sub><sup>*12</sup></sub> | ✅ |
-| Second DMX channel | ❌ |
-| Relay, infrared, radio | ❌ |
-| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
+
+Not available: Second DMX channel · Relay, infrared, radio · Bluetooth (\*13).
+
+<details>
+<summary><b>Notes *1 to *14</b></summary>
 
 <sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage.</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
@@ -46,13 +68,15 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 <sub>*13 The ESP32-C3 module has Bluetooth; the firmware does not use it.</sub><br>
 <sub>*14 The board measures the current of the DMX side while sending. On a short circuit between the two data wires the firmware switches the driver off, reports a fault and tries again every 30 seconds. A short circuit of a single wire to the DMX common, or another wiring fault, is recognised only when the average current exceeds the threshold; this depends on the transmitted values (design values, not measured). From V1.1.</sub>
 
+</details>
+
 ## Revisions
 
-| Revision | Date | Status | Content |
+| Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V1.0](V1.0/README.md) | 2026-12-19 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
-| [V1.1](V1.1/README.md) | 2026-12-22 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
-| [V1.2](V1.2/README.md) | 2026-12-24 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.0](V1.0/README.md) | 2026‑12‑19 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.1](V1.1/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.2](V1.2/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
 V1.2 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.2/firmware/README.md) of this revision.
 
@@ -69,9 +93,28 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 # DMX Nano LAN
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschluss ist galvanisch getrennt und empfängt oder sendet, je nach Einstellung der Firmware. Die Platine hat eine XLR3-Buchse. Sie wird über Power over Ethernet oder über USB-C versorgt. Die Netzwerkverbindung ist LAN (W5500) mit WLAN als zweiter Verbindung. Das Modul ESP32-C3 ist auf die Platine gelötet.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V1.2/README.md#deutsch">V1.2</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.2/schematic/">Schaltplan</a> · <a href="V1.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.2/firmware/README.md#deutsch">Firmware</a> · <a href="V1.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
+
+<details>
+<summary><b>Weiteres zu dieser Variante</b></summary>
 
 Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschluss ist galvanisch getrennt und empfängt oder sendet, je nach Einstellung der Firmware. Die Platine hat eine XLR3-Buchse. Sie wird über Power over Ethernet oder über USB-C versorgt. Die Netzwerkverbindung ist LAN (W5500) mit WLAN als zweiter Verbindung. Das Modul ESP32-C3 ist auf die Platine gelötet. Die Platine verbindet die DMX-Seite sowie den LAN- und PoE-Teil des [DMX Mini LAN](../Mini-LAN/README.md#deutsch) mit dem kleinen Modul ESP32-C3 des [DMX Nano USB](../Nano-USB/README.md#deutsch). Die Firmware ist ESPHome. Die Platine gehört zur [DMX-Familie](../README.md#deutsch).
+
+</details>
 
 ## Funktionen
 
@@ -94,9 +137,11 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 | LEDs der RJ45-Buchse <sub><sup>*11</sup></sub> | ✅ |
 | Taster BOOT | ✅ |
 | Testpunkte <sub><sup>*12</sup></sub> | ✅ |
-| Zweiter DMX-Kanal | ❌ |
-| Relais, Infrarot, Funk | ❌ |
-| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
+
+Nicht vorhanden: Zweiter DMX-Kanal · Relais, Infrarot, Funk · Bluetooth (\*13).
+
+<details>
+<summary><b>Anmerkungen *1 bis *14</b></summary>
 
 <sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
@@ -113,13 +158,15 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 <sub>*13 Das ESP32-C3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub><br>
 <sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss zwischen den beiden Datenadern schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut. Ein Kurzschluss einer einzelnen Ader gegen die DMX-Masse oder ein anderer Verdrahtungsfehler wird nur erkannt, wenn der mittlere Strom die Schwelle überschreitet; das hängt von den gesendeten Werten ab (Auslegungswerte, nicht gemessen). Ab der V1.1.</sub>
 
+</details>
+
 ## Fassungen
 
-| Fassung | Datum | Status | Inhalt |
+| Fassung | Datum | Status | Hier verfügbar |
 |---|---|---|---|
-| [V1.0](V1.0/README.md#deutsch) | 19.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
-| [V1.1](V1.1/README.md#deutsch) | 22.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
-| [V1.2](V1.2/README.md#deutsch) | 24.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.0](V1.0/README.md#deutsch) | 19.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.1](V1.1/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.2](V1.2/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 
 Die V1.2 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.2/firmware/README.md#deutsch) dieser Fassung.
 
