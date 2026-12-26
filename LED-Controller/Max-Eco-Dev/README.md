@@ -173,7 +173,7 @@ Der LED-Controller Max Eco Dev hat vier Ausgänge mit der Versorgungsspannung (1
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6/README.md#deutsch">V2.6</a></td><td align="center">2026‑12‑12</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td align="center"><a href="V2.6/README.md#deutsch">V2.6</a></td><td align="center">12.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.6/schematic/">Schaltplan</a> · <a href="V2.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6/firmware/README.md#deutsch">Firmware</a></td></tr>
 </table>
 
