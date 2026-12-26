@@ -12,7 +12,7 @@
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ✅ | | |
 | Thermal simulation | ❌ | | |
@@ -21,7 +21,7 @@
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
-<sub>*2 Checked with the Gerber files of V2.6.1. Copper, solder mask, solder paste, holes and outline are the same; only the printed text has changed.</sub><br>
+<sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net. The printed text and outlines partly reach into openings of the solder mask and may be incomplete there.</sub><br>
 <sub>*3 Calculated, not measured: 3 A continuous in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked on an earlier design state; outline, mounting holes and connectors are the same, some small parts were moved slightly afterwards.</sub><br>
 <sub>*5 Image of V2.6 with the same pin assignment; the start on the newer chip revision of the module has not been tested.</sub>
@@ -95,7 +95,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ✅ | | |
 | Temperatursimulation | ❌ | | |
@@ -104,7 +104,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
-<sub>*2 Geprüft mit den Gerber-Dateien der V2.6.1. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss sind gleich; nur der Aufdruck ist geändert.</sub><br>
+<sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Der Aufdruck reicht an einigen Stellen in Öffnungen des Lötstopplacks und kann dort unvollständig sein.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 3 A Dauerstrom im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft an einem früheren Planungsstand; Umriss, Befestigungslöcher und Anschlüsse sind gleich, einige kleine Bauteile sind danach geringfügig verschoben worden.</sub><br>
 <sub>*5 Image der V2.6 mit gleicher Pinbelegung; der Start auf der neueren Chip-Revision des Moduls ist nicht getestet.</sub>

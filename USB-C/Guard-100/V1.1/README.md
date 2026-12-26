@@ -12,18 +12,19 @@
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
-| Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
-| Enclosure fit check <sub><sup>*3</sup></sub> | ⚠️ | | |
-| Firmware built <sub><sup>*4</sup></sub> | ✅ | | |
+| Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware built <sub><sup>*5</sup></sub> | ✅ | | |
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The circuit and the pin assignment of the semiconductors and connectors are checked against the datasheets. Not all resistors and capacitors have been checked individually. The datasheet of the plug J2 states no operating voltage.</sub><br>
-<sub>*2 Calculated with a simplified model, not measured. According to the calculation the firmware permits at least 4.6 A at 25 °C ambient temperature with the fan running; more is possible after a measurement of the connectors.</sub><br>
-<sub>*3 Checked with the 3D model: no contact between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
-<sub>*4 Compiled and simulated on a computer, not checked on hardware.</sub>
+<sub>*2 Checked with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net. The printed text and outlines partly reach into openings of the solder mask and may be incomplete there.</sub><br>
+<sub>*3 Calculated with a simplified model, not measured. According to the calculation the firmware permits at least 4.6 A at 25 °C ambient temperature with the fan running; more is possible after a measurement of the connectors.</sub><br>
+<sub>*4 Checked with the 3D model: no contact between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
+<sub>*5 Compiled and simulated on a computer, not checked on hardware.</sub>
 <!-- /checks -->
 
 <img src="../../images/USB-C-Guard-100_V1.1_3d.png" alt="3D view of the USB-C Guard 100 V1.1" width="640">
@@ -191,18 +192,19 @@ All other GPIOs are not connected.
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
-| Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
-| Passformprüfung Gehäuse <sub><sup>*3</sup></sub> | ⚠️ | | |
-| Firmware erstellt <sub><sup>*4</sup></sub> | ✅ | | |
+| Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware erstellt <sub><sup>*5</sup></sub> | ✅ | | |
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Schaltung und Pinbelegung der Halbleiter und Steckverbinder sind gegen die Datenblätter geprüft. Widerstände und Kondensatoren sind nicht alle einzeln geprüft. Das Datenblatt des Steckers J2 nennt keine Betriebsspannung.</sub><br>
-<sub>*2 Mit einem vereinfachten Modell gerechnet, nicht gemessen. Nach der Rechnung lässt die Firmware mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A zu; nach einer Messung der Steckverbinder ist mehr möglich.</sub><br>
-<sub>*3 Am 3D-Modell geprüft: keine Berührung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Entwurfsdaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
-<sub>*4 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
+<sub>*2 Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Der Aufdruck reicht an einigen Stellen in Öffnungen des Lötstopplacks und kann dort unvollständig sein.</sub><br>
+<sub>*3 Mit einem vereinfachten Modell gerechnet, nicht gemessen. Nach der Rechnung lässt die Firmware mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A zu; nach einer Messung der Steckverbinder ist mehr möglich.</sub><br>
+<sub>*4 Am 3D-Modell geprüft: keine Berührung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Entwurfsdaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
+<sub>*5 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
 <!-- /checks -->
 
 <img src="../../images/USB-C-Guard-100_V1.1_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.1" width="640">

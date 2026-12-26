@@ -12,18 +12,19 @@
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
-| Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
-| Enclosure fit check <sub><sup>*3</sup></sub> | ⚠️ | | |
-| Firmware built <sub><sup>*4</sup></sub> | ✅ | | |
+| Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware built <sub><sup>*5</sup></sub> | ✅ | | |
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The pin assignment of the integrated circuits is compared with the datasheets. No datasheet was available for the transistor of the fan and for the buttons. Resistors and capacitors have not been checked individually.</sub><br>
-<sub>*2 Calculated with a simplified model, not measured: 2.3 A at all four ports with the fan at up to 45 °C air temperature in the enclosure, reserve about 9 K to the design limit (15 K below the maximum rating of each part). The heat transfer with the fan is assumed and only roughly recalculated. Higher currents are not proven.</sub><br>
-<sub>*3 Checked with the 3D model: no overlap between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
-<sub>*4 Compiled and simulated on a computer, not checked on hardware.</sub>
+<sub>*2 Checked with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. All messages have been evaluated. The pads of the data switches U14, U102, U202, U302 and U402 are 0.13 mm apart because of the small pitch of the package; JLCPCB states 0.15 mm. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
+<sub>*3 Calculated with a simplified model, not measured: 2.3 A at all four ports with the fan at up to 45 °C air temperature in the enclosure, reserve about 9 K to the design limit (15 K below the maximum rating of each part). The heat transfer with the fan is assumed and only roughly recalculated. Higher currents are not proven.</sub><br>
+<sub>*4 Checked with the 3D model: no overlap between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
+<sub>*5 Compiled and simulated on a computer, not checked on hardware.</sub>
 <!-- /checks -->
 
 <img src="../../images/Smart-Hub_V1.0_3d.png" alt="3D view of the Smart Hub V1.0" width="640">
@@ -161,7 +162,7 @@ The converters C, B, A and D supply the ports 1, 2, 3 and 4 in this order.
 
 The following points are open:
 
-- The design is drawn completely in the PCB program. The following is still missing: the check of the PCB manufacturing data (DFM) and the check of the assembly data (SMT DFM).
+- The design is drawn completely in the PCB program. The check of the assembly data (SMT DFM) is still missing.
 - No value on this page has been measured. The thermal model has not been compared with a real board, and its reserve at the released 2.3 A is about 9 K to the design limit (15 K below the maximum rating of each part) with the assumed air flow. More than 2.3 A per port are not proven and not released.
 - The attenuation of the USB 3 lines has only been estimated, not simulated. The longest lines (port 4) are 97 to 104 mm long; the estimated reserve is small. Between the sockets and the switches FUSB340, the two lines of each pair are further apart than in the rest of the layout (0.3 to 1.0 mm on 10 to 16.5 mm). There the impedance is estimated at 100 to 105 ohms instead of 90 ohms, and the impedance control of the manufacturer does not cover these sections. The USB 3 connection has to be checked at every port in both orientations of the plug.
 - In the manufacturing data, the clearance between copper of different nets is between 0.100 and 0.13 mm at 131 places (all four layers). These places can be manufactured, but are below the preferred value. At 9 layer changes of the USB 3 lines the nearest ground connection is more than 1.5 mm away.
@@ -208,18 +209,19 @@ The parts of the variant for power only, without the data hub, are listed on the
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
-| Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
-| Passformprüfung Gehäuse <sub><sup>*3</sup></sub> | ⚠️ | | |
-| Firmware erstellt <sub><sup>*4</sup></sub> | ✅ | | |
+| Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware erstellt <sub><sup>*5</sup></sub> | ✅ | | |
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die Pinbelegung der Bausteine ist gegen die Datenblätter verglichen. Für den Transistor des Lüfters und die Taster lag kein Datenblatt vor. Widerstände und Kondensatoren sind nicht einzeln geprüft.</sub><br>
-<sub>*2 Mit einem vereinfachten Modell gerechnet, nicht gemessen: 2,3 A an allen vier Ports mit Lüfter bis 45 °C Lufttemperatur im Gehäuse, Reserve etwa 9 K bis zur Entwurfsgrenze (15 K unter dem Höchstwert jedes Bauteils). Der Wärmeübergang mit Lüfter ist angenommen und nur grob nachgerechnet. Höhere Ströme sind nicht nachgewiesen.</sub><br>
-<sub>*3 Am 3D-Modell geprüft: keine Durchdringung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Plandaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
-<sub>*4 Gebaut und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
+<sub>*2 Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Alle Meldungen sind ausgewertet. Die Pads der Datenschalter U14, U102, U202, U302 und U402 liegen wegen des kleinen Rasters der Bauform 0,13 mm auseinander; JLCPCB nennt 0,15 mm. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
+<sub>*3 Mit einem vereinfachten Modell gerechnet, nicht gemessen: 2,3 A an allen vier Ports mit Lüfter bis 45 °C Lufttemperatur im Gehäuse, Reserve etwa 9 K bis zur Entwurfsgrenze (15 K unter dem Höchstwert jedes Bauteils). Der Wärmeübergang mit Lüfter ist angenommen und nur grob nachgerechnet. Höhere Ströme sind nicht nachgewiesen.</sub><br>
+<sub>*4 Am 3D-Modell geprüft: keine Durchdringung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Plandaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
+<sub>*5 Gebaut und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
 <!-- /checks -->
 
 <img src="../../images/Smart-Hub_V1.0_3d.png" alt="3D-Ansicht des Smart Hub V1.0" width="640">
@@ -357,7 +359,7 @@ Die Wandler C, B, A und D versorgen in dieser Reihenfolge die Ports 1, 2, 3 und 
 
 Folgende Punkte sind offen:
 
-- Der Entwurf ist im Platinenprogramm vollständig gezeichnet. Es fehlen noch: die Produktionsprüfung der Platine (DFM) und die Produktionsprüfung der Bestückung (SMT DFM).
+- Der Entwurf ist im Platinenprogramm vollständig gezeichnet. Es fehlt noch die Produktionsprüfung der Bestückung (SMT DFM).
 - Kein Wert auf dieser Seite ist gemessen. Das Wärmemodell ist nicht mit einer echten Platine verglichen, und seine Reserve bei den freigegebenen 2,3 A beträgt mit der angenommenen Luftströmung etwa 9 K bis zur Entwurfsgrenze (15 K unter dem Höchstwert jedes Bauteils). Mehr als 2,3 A je Port sind nicht nachgewiesen und nicht freigegeben.
 - Die Dämpfung der USB-3-Leitungen ist nur geschätzt, nicht simuliert. Die längsten Leitungen (Port 4) sind 97 bis 104 mm lang; die geschätzte Reserve ist klein. Zwischen den Buchsen und den Umschaltern FUSB340 liegen die beiden Leitungen jedes Paars weiter auseinander als im übrigen Layout (0,3 bis 1,0 mm auf 10 bis 16,5 mm). Dort ist die Impedanz auf 100 bis 105 Ohm statt 90 Ohm geschätzt, und die Impedanzkontrolle des Herstellers erfasst diese Abschnitte nicht. Die USB-3-Verbindung ist an jedem Port in beiden Lagen des Steckers zu prüfen.
 - In den Fertigungsdaten liegt der Abstand zwischen Kupfer verschiedener Netze an 131 Stellen (alle vier Lagen) zwischen 0,100 und 0,13 mm. Diese Stellen sind herstellbar, liegen aber unter dem Vorzugswert. An 9 Lagenwechseln der USB-3-Leitungen ist die nächste Masseverbindung mehr als 1,5 mm entfernt.

@@ -21,7 +21,7 @@
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The infrared LEDs LED2 and LED3 are still open: the calculated pulse current of 167 mA at 50 % duty cycle is not covered by the datasheet (100 mA continuous current). All other parts were checked on the final state without deviation.</sub><br>
-<sub>*2 Checked before the last correction of the text printed on the board. Copper, solder mask, solder paste, holes and outline are identical to the checked files. All messages of the check have been evaluated; none of them requires a change to the board.</sub><br>
+<sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. All messages have been evaluated. The two slots of the push button SW2 are 0.9 mm wide and 1.5 mm long; JLCPCB states a length of at least twice the width. The reported gaps below 0.09 mm are between copper of the same net. The printed text and outlines partly reach into openings of the solder mask and may be incomplete there.</sub><br>
 <sub>*3 Values of V2.8 carried over, changes calculated in addition; the calculation requires the limit of the infrared transmission time in the firmware.</sub><br>
 <sub>*4 Checked with the data of V2.8; the changes of V2.8.1 concern only parts inside the enclosure.</sub>
 <!-- /checks -->
@@ -116,7 +116,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die Infrarot-LEDs LED2 und LED3 sind offen: Der gerechnete Impulsstrom von 167 mA bei 50 % Tastgrad ist vom Datenblatt nicht gedeckt (100 mA Dauerstrom). Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
-<sub>*2 Geprüft vor der letzten Korrektur des Aufdrucks. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss sind mit den geprüften Dateien identisch. Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine.</sub><br>
+<sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Alle Meldungen sind ausgewertet. Die zwei Langlöcher des Tasters SW2 sind 0,9 mm breit und 1,5 mm lang; JLCPCB nennt als Länge mindestens das Doppelte der Breite. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Der Aufdruck reicht an einigen Stellen in Öffnungen des Lötstopplacks und kann dort unvollständig sein.</sub><br>
 <sub>*3 Werte der V2.8 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8; die Änderungen der V2.8.1 betreffen nur Teile im Inneren des Gehäuses.</sub>
 <!-- /checks -->

@@ -12,7 +12,7 @@
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -21,7 +21,7 @@
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The polymer capacitor 220 µF / 16 V is still open: this case size is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
-<sub>*2 Checked on the files of V1.1. The parts and the small changes of the copper in this revision have not been checked yet; the check has to be repeated with the present files.</sub><br>
+<sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net. The printed text and outlines partly reach into openings of the solder mask and may be incomplete there.</sub><br>
 <sub>*3 Calculated, not measured, for continuous operation with DMX sent into a terminated line and an average Wi-Fi load, with the enclosure of this revision. **Recommended room temperature: at most 17 °C** (pessimistic case of the enclosure model); in the normal case of the model it is 23 °C. The limiting part is the USB-C socket J1. With the 10 mm higher lid (variant, see the [enclosure](enclosure/README.md)): at most 20 °C, in the normal case 25 °C; the limiting part is the USB-C socket J1. Semiconductors, modules, inductors and capacitors keep a margin of 15 K to their maximum operating temperature; for the 3.3 V converter U8 this applies to the junction, not to the ambient rating of 85 °C. The push button, the LEDs, the USB-C socket, the XLR sockets and the crystal keep a margin of only 5 K to the maximum operating temperature stated in their datasheets (USB-C and XLR 80 °C, the others 85 °C), because I found no type with a noticeably larger reserve. During continuous Wi-Fi transmission at full power the firmware has to limit the power.</sub>
 <!-- /checks -->
 
@@ -196,7 +196,7 @@ All other GPIOs are not connected. The interrupt output of the W5500 is not conn
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -205,7 +205,7 @@ All other GPIOs are not connected. The interrupt output of the W5500 is not conn
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Der Polymerkondensator 220 µF / 16 V ist offen: Diese Bauform steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
-<sub>*2 An den Dateien der V1.1 geprüft. Die Teile und die kleinen Änderungen am Kupfer dieser Fassung sind noch nicht geprüft; die Prüfung muss mit den jetzigen Dateien wiederholt werden.</sub><br>
+<sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Der Aufdruck reicht an einigen Stellen in Öffnungen des Lötstopplacks und kann dort unvollständig sein.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen, für Dauerbetrieb mit DMX-Senden in eine abgeschlossene Leitung und mittlere WLAN-Last, mit dem Gehäuse dieser Fassung. **Empfohlene Raumtemperatur: höchstens 17 °C** (ungünstiger Fall des Gehäusemodells); im normalen Fall des Modells sind es 23 °C. Begrenzend ist die USB-C-Buchse J1. Mit dem 10 mm höheren Deckel (Variante, siehe [Gehäuse](enclosure/README.md#deutsch)): höchstens 20 °C, im normalen Fall 25 °C; begrenzend ist die USB-C-Buchse J1. Halbleiter, Module, Spulen und Kondensatoren behalten dabei 15 K Abstand zu ihrer höchsten Betriebstemperatur; beim 3,3-V-Wandler U8 gilt das für die Sperrschicht, nicht für die Umgebungsangabe von 85 °C. Taster, LEDs, USB-C-Buchse, XLR-Buchsen und Quarz behalten nur 5 K Abstand zu der im Datenblatt genannten höchsten Betriebstemperatur (USB-C und XLR 80 °C, übrige 85 °C), weil ich keinen Typ mit merklich mehr Reserve gefunden habe. Bei dauerndem WLAN-Senden mit voller Leistung muss die Firmware die Leistung begrenzen.</sub>
 <!-- /checks -->
 
