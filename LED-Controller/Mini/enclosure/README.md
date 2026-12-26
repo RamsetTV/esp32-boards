@@ -19,6 +19,7 @@ Each revision of the [LED-Controller Mini](../README.md) has its own folder `enc
 | V2.8 | [`V2.8/enclosure/`](../V2.8/enclosure/README.md) | design | Parts have moved and the fuse holder F2 is new; the enclosure of V2.6 does not fit without changes. |
 | V2.8.1 | [`V2.8.1/enclosure/`](../V2.8.1/enclosure/README.md) | design | 3 mm higher because of the taller input terminal J1; screwdriver shafts in the lid; opening for the RESET button removed. The enclosures of earlier revisions do not fit. |
 | V2.8.2 | [`V2.8.2/enclosure/`](../V2.8.2/enclosure/README.md) | design | Same files as V2.8.1. |
+| V2.8.3 | [`V2.8.3/enclosure/`](../V2.8.3/enclosure/README.md) | design | Same files as V2.8.1. |
 
 ## Licence
 
@@ -50,6 +51,7 @@ Jede Fassung des [LED-Controller Mini](../README.md#deutsch) hat einen eigenen O
 | V2.8 | [`V2.8/enclosure/`](../V2.8/enclosure/README.md#deutsch) | Entwurf | Bauteile sind versetzt und der Sicherungshalter F2 ist neu; das Gehäuse der V2.6 passt nicht ohne Änderungen. |
 | V2.8.1 | [`V2.8.1/enclosure/`](../V2.8.1/enclosure/README.md#deutsch) | Entwurf | 3 mm höher wegen der höheren Eingangsklemme J1; Schraubendreher-Schächte im Deckel; Öffnung für den RESET-Taster entfällt. Die Gehäuse früherer Fassungen passen nicht. |
 | V2.8.2 | [`V2.8.2/enclosure/`](../V2.8.2/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
+| V2.8.3 | [`V2.8.3/enclosure/`](../V2.8.3/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
 
 ## Lizenz
 
