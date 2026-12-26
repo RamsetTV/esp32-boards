@@ -1,10 +1,9 @@
 # Firmware for LED-Controller Nano V2.6.2
 
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
 **Copy of the firmware folder of [V2.6](../../V2.6/firmware/README.md).** The pins of V2.6.2 are the same as in V2.6, so the build settings and the images of V2.6 apply. The image files carry the name of V2.6.2; their content is identical to the images of V2.6, which contain no revision number. The text below describes V2.6. V2.6.2 uses the module ESP32-C3-MINI-1-H4X (chip revision v1.1). Whether the image starts on this chip revision is not yet tested; this must be clarified before an order.<br>
 *Kopie des Firmware-Ordners der V2.6. Die Pins der V2.6.2 sind dieselben wie in der V2.6; die Build-Einstellungen und die Images der V2.6 gelten. Die Image-Dateien tragen den Namen der V2.6.2; ihr Inhalt ist gleich mit den Images der V2.6, die keine Fassungsnummer enthalten. Der folgende Text beschreibt die V2.6. Die V2.6.2 verwendet das Modul ESP32-C3-MINI-1-H4X (Chip-Revision v1.1). Ob das Image auf dieser Chip-Revision startet, ist noch nicht getestet; das muss vor einer Bestellung geklärt werden.*
-
-
-*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.5. The images were built again so that the name and the version match this revision.
 
@@ -71,7 +70,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 5. The full image is made with esptool 5 or later (with esptool 4 the command is `merge_bin`) from the files in the folder `.pio/build/led_controller_nano` and the file `boot_app0.bin` of the PlatformIO package `framework-arduinoespressif32` (folder `tools/partitions`):
    `esptool --chip esp32c3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -80,6 +82,8 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 | USB D− / D+ (onboard USB-C port J3) | 18 / 19 |
 
 GPIO 9 is a strapping pin of the ESP32-C3 and is used here as the BOOT button. GPIO 2 and GPIO 8 are strapping pins as well; the resistors R9 and R10 keep them high, they have no other function.
+
+</details>
 
 ---
 
@@ -140,6 +144,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **LED & Hardware:** Auf dieser Einstellungsseite werden der Typ, die Länge und die Farbreihenfolge des angeschlossenen LED-Streifens eingestellt.
 - **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche mit der Datei `LED-Controller-Nano_V2.6.2_WLED-16.0.1_update.bin` aufgespielt (manuelles OTA-Update). WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -155,7 +161,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 5. Das vollständige Image wird mit esptool 5 oder neuer (mit esptool 4 heißt der Befehl `merge_bin`) aus den Dateien im Ordner `.pio/build/led_controller_nano` und der Datei `boot_app0.bin` des PlatformIO-Pakets `framework-arduinoespressif32` (Ordner `tools/partitions`) erstellt:
    `esptool --chip esp32c3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -164,5 +173,7 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 | USB D− / D+ (Onboard-USB-C-Anschluss J3) | 18 / 19 |
 
 GPIO 9 ist ein Strapping-Pin des ESP32-C3 und dient hier als BOOT-Taster. GPIO 2 und GPIO 8 sind ebenfalls Strapping-Pins; die Widerstände R9 und R10 halten sie auf High, eine andere Funktion haben sie nicht.
+
+</details>
 
 </details>

@@ -1,8 +1,47 @@
+<img src="../../../images/banner/led-controller-nano.jpg" width="100%" alt="LED-Controller Nano V2.5">
+
 # LED-Controller Nano V2.5
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.5 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1). Date of the revision: 2026-11-22.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.5</td><td align="center">2026‑11‑22</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Nano_V2.5_3d.png" alt="3D view of the LED-Controller Nano V2.5" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_3d_top.png" width="100%" alt="Top side of the LED-Controller Nano V2.5, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Nano V2.5, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_top.png" width="100%" alt="Top side of the bare board LED-Controller Nano V2.5, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Nano V2.5, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -22,39 +61,26 @@
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
-<img src="../../images/LED-Controller-Nano_V2.5_3d.png" alt="3D view of the LED-Controller Nano V2.5" width="640">
+## Details
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+<a name="circuit" id="circuit"></a>
 
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.5_3d_top.png" alt="Top side of the LED-Controller Nano V2.5, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.5_3d_bottom.png" alt="Bottom side of the LED-Controller Nano V2.5, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.5_top.png" alt="Top side of the bare board LED-Controller Nano V2.5, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.5_bottom.png" alt="Bottom side of the bare board LED-Controller Nano V2.5, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V2.5 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1). Date of the revision: 2026-11-22.
-
-## Changes from V2.4
-
-- The onboard USB-C socket J3 is longer (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall.
-
-The open points of this revision and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
-
-## Circuit
+<details>
+<summary><b>Circuit</b></summary>
 
 This revision has no schematic PDF of its own. The circuit is the same as in [V2.3](../V2.3/README.md), with the parts of another type listed below. Apart from the connections of these parts, the netlist in the manufacturing data agrees with that of V2.3. Schematic of V2.3: [`../V2.3/schematic/`](../V2.3/schematic/)
 
 | Designator | V2.3 | V2.5 | Note |
 |---|---|---|---|
 | J3 | TYPE-C-31-M-12 | HX TYPE-C 16P L10.0 | longer USB-C socket of another type; same nets, except that the old type has four pins (1 to 4) on GND and the new type one pin (1) |
+
+</details>
+
+## Changes from V2.4
+
+- The onboard USB-C socket J3 is longer (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall.
+
+The open points of this revision and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
 
 ## Files
 
@@ -73,7 +99,45 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 
 # LED-Controller Nano V2.5
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.5 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1). Datum der Fassung: 22.11.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.5</td><td align="center">2026‑11‑22</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Nano_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.5" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Nano V2.5, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Nano V2.5, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.5, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.5_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Nano V2.5, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -93,39 +157,26 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
-<img src="../../images/LED-Controller-Nano_V2.5_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.5" width="640">
+## Einzelheiten
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+<a name="schaltung" id="schaltung"></a>
 
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.5_3d_top.png" alt="Oberseite des LED-Controllers Nano V2.5, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.5_3d_bottom.png" alt="Unterseite des LED-Controllers Nano V2.5, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.5_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.5, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.5_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Nano V2.5, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V2.5 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1). Datum der Fassung: 22.11.2026.
-
-## Änderungen gegenüber der V2.4
-
-- Die Onboard-USB-C-Buchse J3 ist länger (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist.
-
-Die offenen Punkte dieser Fassung und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
-
-## Schaltung
+<details>
+<summary><b>Schaltung</b></summary>
 
 Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe wie in der [V2.3](../V2.3/README.md#deutsch), mit den unten genannten Bauteilen eines anderen Typs. Abgesehen von den Anschlüssen dieser Bauteile stimmt die Netzliste in den Fertigungsdaten mit der der V2.3 überein. Schaltplan der V2.3: [`../V2.3/schematic/`](../V2.3/schematic/)
 
 | Bezeichner | V2.3 | V2.5 | Hinweis |
 |---|---|---|---|
 | J3 | TYPE-C-31-M-12 | HX TYPE-C 16P L10.0 | längere USB-C-Buchse eines anderen Typs; dieselben Netze, nur hat der alte Typ vier Pins (1 bis 4) an GND und der neue Typ einen Pin (1) |
+
+</details>
+
+## Änderungen gegenüber der V2.4
+
+- Die Onboard-USB-C-Buchse J3 ist länger (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist.
+
+Die offenen Punkte dieser Fassung und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 ## Dateien
 

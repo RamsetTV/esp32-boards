@@ -1,10 +1,49 @@
+<img src="../../../images/banner/led-controller-nano.jpg" width="100%" alt="LED-Controller Nano V2.6.1">
+
 # LED-Controller Nano V2.6.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1-H4X). It is based on [V2.6](../V2.6/README.md). Date of the revision: 2026-12-20.
 
-**Newer revision: [V2.6.2](../V2.6.2/README.md).** Only the text printed on the board differs.
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+>
+> **Newer revision: [V2.6.2](../V2.6.2/README.md).** Only the text printed on the board differs.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.6.1</td><td align="center">2026‑12‑20</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D view of the LED-Controller Nano V2.6.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_3d_top.png" width="100%" alt="Top side of the LED-Controller Nano V2.6.1, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Nano V2.6.1, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_top.png" width="100%" alt="Top side of the bare board LED-Controller Nano V2.6.1, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Nano V2.6.1, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -21,35 +60,38 @@
 | Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware built <sub><sup>*5</sup></sub> | ⚠️ | | |
 
+<details>
+<summary><b>Notes *1 to *5</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 All messages of the check have been evaluated; none of them requires a change to the board.</sub><br>
 <sub>*3 Calculated, not measured: 3 A continuous in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked on an earlier design state; outline, mounting holes and connectors are the same, some small parts were moved slightly afterwards.</sub><br>
 <sub>*5 Image of V2.6 with the same pin assignment; the start on the newer chip revision of the module has not been tested.</sub>
+
+</details>
 <!-- /checks -->
 
-<img src="../../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D view of the LED-Controller Nano V2.6.1" width="640">
+## Ratings
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+Input 12–24 V. Calculated continuous output current (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 3 A, with a 5 A fuse. Semiconductors keep 15 K below their limit, the fuse follows the manufacturer's derating. Keep the data line to the first LED at most about 1.5 m long.
 
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_top.png" alt="Top side of the LED-Controller Nano V2.6.1, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_bottom.png" alt="Bottom side of the LED-Controller Nano V2.6.1, seen from below, 3D view" width="49%">
-</p>
+## Details
 
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+<a name="circuit" id="circuit"></a>
 
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.6.1_top.png" alt="Top side of the bare board LED-Controller Nano V2.6.1, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.6.1_bottom.png" alt="Bottom side of the bare board LED-Controller Nano V2.6.1, seen from below, rendered from the Gerber files" width="49%">
-</p>
+<details>
+<summary><b>Circuit</b></summary>
 
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the changes listed above. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
 
-V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1-H4X). It is based on [V2.6](../V2.6/README.md). Date of the revision: 2026-12-20.
+</details>
 
-## Changes from V2.6
+<a name="changes-from-v26" id="changes-from-v26"></a>
+
+<details>
+<summary><b>Changes from V2.6</b></summary>
 
 - Supply voltage 12 to 24 V (before: 5 to 24 V). <sub><sup>*4</sup></sub>
 - ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X, up to 105 °C). <sub><sup>*1</sup></sub>
@@ -70,13 +112,7 @@ V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered 
 <sub>*3 With 1 kΩ a short circuit of the data line to GND loads the level shifter with about 5 mA. The edges become slower; the data line to the first LED should be at most about 1.5 m long.</sub><br>
 <sub>*4 The ratings of the board are calculated for 12 to 24 V. LED strips with 5 V can be used only with an external 5 V power supply for the strips.</sub>
 
-## Ratings
-
-Input 12–24 V. Calculated continuous output current (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 3 A, with a 5 A fuse. Semiconductors keep 15 K below their limit, the fuse follows the manufacturer's derating. Keep the data line to the first LED at most about 1.5 m long.
-
-## Circuit
-
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the changes listed above. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+</details>
 
 ## Files
 
@@ -96,9 +132,47 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Nano V2.6.1
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1-H4X). Sie baut auf der [V2.6](../V2.6/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
 
-**Neuere Fassung: [V2.6.2](../V2.6.2/README.md#deutsch).** Nur der Aufdruck ist geändert.
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+>
+> **Neuere Fassung: [V2.6.2](../V2.6.2/README.md#deutsch).** Nur der Aufdruck ist geändert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.6.1</td><td align="center">2026‑12‑20</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Nano V2.6.1, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Nano V2.6.1, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.6.1, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Nano_V2.6.1_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Nano V2.6.1, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -115,35 +189,38 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 | Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware erstellt <sub><sup>*5</sup></sub> | ⚠️ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *5</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 3 A Dauerstrom im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft an einem früheren Planungsstand; Umriss, Befestigungslöcher und Anschlüsse sind gleich, einige kleine Bauteile sind danach geringfügig verschoben worden.</sub><br>
 <sub>*5 Image der V2.6 mit gleicher Pinbelegung; der Start auf der neueren Chip-Revision des Moduls ist nicht getestet.</sub>
+
+</details>
 <!-- /checks -->
 
-<img src="../../images/LED-Controller-Nano_V2.6.1_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.1" width="640">
+## Belastbarkeit
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 3 A, Sicherung 5 A. Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherung folgt dem Derating des Herstellers. Die Datenleitung bis zur ersten LED höchstens etwa 1,5 m lang.
 
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_top.png" alt="Oberseite des LED-Controllers Nano V2.6.1, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.6.1_3d_bottom.png" alt="Unterseite des LED-Controllers Nano V2.6.1, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
+## Einzelheiten
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+<a name="schaltung" id="schaltung"></a>
 
-<p>
-  <img src="../../images/LED-Controller-Nano_V2.6.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Nano V2.6.1, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Nano_V2.6.1_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Nano V2.6.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
+<details>
+<summary><b>Schaltung</b></summary>
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6](../V2.6/README.md#deutsch) mit den oben genannten Änderungen. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
-Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1-H4X). Sie baut auf der [V2.6](../V2.6/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+</details>
 
-## Änderungen gegenüber der V2.6
+<a name="änderungen-gegenüber-der-v26" id="änderungen-gegenüber-der-v26"></a>
+
+<details>
+<summary><b>Änderungen gegenüber der V2.6</b></summary>
 
 - Versorgungsspannung 12 bis 24 V (bisher: 5 bis 24 V). <sub><sup>*4</sup></sub>
 - ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X, bis 105 °C). <sub><sup>*1</sup></sub>
@@ -164,13 +241,7 @@ Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 <sub>*3 Mit 1 kΩ belastet ein Kurzschluss der Datenleitung nach GND den Pegelwandler mit etwa 5 mA. Die Flanken werden langsamer; die Datenleitung bis zur ersten LED sollte höchstens etwa 1,5 m lang sein.</sub><br>
 <sub>*4 Die Werte der Platine sind für 12 bis 24 V gerechnet. LED-Streifen mit 5 V lassen sich nur mit einem externen 5-V-Netzteil für die Streifen betreiben.</sub>
 
-## Belastbarkeit
-
-Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 3 A, Sicherung 5 A. Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherung folgt dem Derating des Herstellers. Die Datenleitung bis zur ersten LED höchstens etwa 1,5 m lang.
-
-## Schaltung
-
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6](../V2.6/README.md#deutsch) mit den oben genannten Änderungen. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+</details>
 
 ## Dateien
 

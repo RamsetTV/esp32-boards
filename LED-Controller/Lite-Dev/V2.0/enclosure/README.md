@@ -66,7 +66,10 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 - One wall has an opening for the cable to pin header J11.
 - The USB socket of the ESP32 module is not accessible when the lid is mounted.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `lite_dev_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German. The source file also contains the settings for the other board revisions of the Lite Dev. They are not needed for this revision.
 
@@ -94,6 +97,8 @@ The source file contains further parts. This folder contains no print files for 
 - **Draft of a lid with a closed operating side** (`deckel_flach_v2`, `boden_v2`, `schieber`, `knopf`). A printed slider and a printed push button operate the slide switch and the push button of the board. Two dimensions of this draft are assumed and not measured.
 - **Base variant for mounting behind the cover frame of a flush-mounted socket outlet** (`boden_steckdose`). Its dimensions apply to one specific cover frame.
 
+</details>
+
 ## Known limitations
 
 - Only the base and the flat lid are verified by a print on a board of this revision. The lid for a fan and the plug are not verified by a print.
@@ -104,9 +109,14 @@ The source file contains further parts. This folder contains no print files for 
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
 
-## Overview of the board family
+<a name="overview-of-the-board-family" id="overview-of-the-board-family"></a>
+
+<details>
+<summary><b>Overview of the board family</b></summary>
 
 The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the LED-Controller Lite Dev with a link to the folder of each revision.
+
+</details>
 
 ---
 
@@ -181,7 +191,10 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 - Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
 - Die USB-Buchse des ESP32-Moduls ist bei montiertem Deckel nicht zugänglich.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `lite_dev_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen der Lite Dev. Sie werden für diese Fassung nicht gebraucht.
 
@@ -209,6 +222,8 @@ Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Dru
 - **Entwurf eines Deckels mit geschlossener Bedienseite** (`deckel_flach_v2`, `boden_v2`, `schieber`, `knopf`). Ein gedruckter Schieber und ein gedruckter Druckknopf betätigen den Schiebeschalter und den Taster der Platine. Zwei Maße dieses Entwurfs sind angenommen und nicht gemessen.
 - **Boden-Variante für die Montage hinter dem Abdeckrahmen einer Unterputz-Steckdose** (`boden_steckdose`). Ihre Maße gelten für einen bestimmten Abdeckrahmen.
 
+</details>
+
 ## Bekannte Grenzen
 
 - Nur der Boden und der flache Deckel sind durch einen Druck an einer Platine dieser Fassung geprüft. Der Deckel für einen Lüfter und der Blindstopfen sind nicht durch einen Druck geprüft.
@@ -219,8 +234,13 @@ Die Quelldatei enthält weitere Teile. Für sie enthält dieser Ordner keine Dru
 
 Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
 
-## Überblick der Platinenfamilie
+<a name="überblick-der-platinenfamilie" id="überblick-der-platinenfamilie"></a>
+
+<details>
+<summary><b>Überblick der Platinenfamilie</b></summary>
 
 Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des LED-Controllers Lite Dev mit einem Verweis auf den Ordner jeder Fassung auf.
+
+</details>
 
 </details>

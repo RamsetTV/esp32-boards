@@ -75,7 +75,10 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 - One wall has an opening for the cable to pin header J11.
 - The fuses and jumper JP3 are reachable when the lid is removed.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `lite_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `lite_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `lite_bauteile.scad` contains a simplified body model of all components of the board. It is created from the layout data and is used only for the previews and the collision checks. The comments in the files are in English; the part names are German.
 
@@ -93,6 +96,8 @@ openscad -o lite_stopfen.stl -D "teil=\"stopfen\"" lite_gehaeuse.scad
 ```
 
 The lids are modelled in the orientation for printing. The source file also contains light guides for the holes above the LEDs (`lichtleiter_flach`, `lichtleiter_luefter`) and the collision checks (`pruef_...`). This folder contains no print files for the light guides.
+
+</details>
 
 ## Known limitations
 
@@ -186,7 +191,10 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 - Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
 - Die Sicherungen und der Jumper JP3 sind bei abgenommenem Deckel erreichbar.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `lite_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `lite_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `lite_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare in den Dateien sind englisch, die Namen der Teile deutsch.
 
@@ -204,6 +212,8 @@ openscad -o lite_stopfen.stl -D "teil=\"stopfen\"" lite_gehaeuse.scad
 ```
 
 Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem Lichtleiter für die Löcher über den LEDs (`lichtleiter_flach`, `lichtleiter_luefter`) und die Kollisionsprüfungen (`pruef_...`). Für die Lichtleiter enthält dieser Ordner keine Druckdateien.
+
+</details>
 
 ## Bekannte Grenzen
 

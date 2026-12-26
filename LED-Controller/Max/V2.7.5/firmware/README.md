@@ -1,9 +1,8 @@
 # Firmware for LED-Controller Max V2.7.5
 
-**The images are those of V2.7.4:** only the file names carry the new revision, the content is identical and contains no revision number. The pin assignment is the same. The fan monitoring and the current limit are described in the section "Functions".
-
-
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**The images are those of V2.7.4:** only the file names carry the new revision, the content is identical and contains no revision number. The pin assignment is the same. The fan monitoring and the current limit are described in the section "Functions".
 
 The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.7. The build settings are those of V2.7; new is the build switch for the Wi-Fi transmit power (see "Functions"). LED outputs 7 and 8 now have the series resistor at the source; this does not change any pin.
 
@@ -91,7 +90,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 5. The full image is made with esptool 5 or later (with esptool 4 the command is `merge_bin`) from the files in the folder `.pio/build/led_controller_max` and the file `boot_app0.bin` of the PlatformIO package `framework-arduinoespressif32` (folder `tools/partitions`):
    `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -112,6 +114,8 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 | USB D− / D+ (onboard USB-C port J20) | 19 / 20 |
 
 GPIO 0, 3 and 46 are strapping pins of the ESP32-S3. GPIO 0 is the BOOT button. The resistor R80 keeps GPIO 46 low during the start. GPIO 3 is evaluated only if the JTAG source is selected by eFuse, which is not the case on new modules. GPIO 35 is free only on modules with quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
+
+</details>
 
 ---
 
@@ -195,6 +199,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche mit der Datei `LED-Controller-Max_V2.7.5_WLED-16.0.1_update.bin` aufgespielt (manuelles OTA-Update). WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -210,7 +216,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 5. Das vollständige Image wird mit esptool 5 oder neuer (mit esptool 4 heißt der Befehl `merge_bin`) aus den Dateien im Ordner `.pio/build/led_controller_max` und der Datei `boot_app0.bin` des PlatformIO-Pakets `framework-arduinoespressif32` (Ordner `tools/partitions`) erstellt:
    `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -231,5 +240,7 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 | USB D− / D+ (Onboard-USB-C-Anschluss J20) | 19 / 20 |
 
 GPIO 0, 3 und 46 sind Strapping-Pins des ESP32-S3. GPIO 0 ist der BOOT-Taster. Der Widerstand R80 hält GPIO 46 während des Starts auf Low. GPIO 3 wird nur ausgewertet, wenn die JTAG-Quelle per eFuse gewählt ist; bei neuen Modulen ist das nicht der Fall. GPIO 35 ist nur bei Modulen mit Quad-PSRAM (N8R2) frei; ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
+
+</details>
 
 </details>

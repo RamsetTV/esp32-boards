@@ -1,12 +1,62 @@
+<img src="../../../images/banner/led-controller-mini.jpg" width="100%" alt="LED-Controller Mini V2.8.1">
+
 # LED-Controller Mini V2.8.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8](../V2.8/README.md). Date of the revision: 2026-12-19.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+>
+> **Note on manufacturing (2026-12-26): manufacturing this revision is not recommended.** [Details](#notes-on-this-revision)
+>
+> **Newer revision: [V2.8.2](../V2.8.2/README.md).** It adds an electronic fuse in the 5 V supply. In V2.8.1 a single fault of the voltage regulator U10 can raise the 5 V supply to the supply voltage of the board and destroy the parts connected to it (derived from the circuit, not tested).
+>
+> **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.8.1</td><td align="center">2026‑12‑19</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Mini_V2.8.1_3d.png" alt="3D view of the LED-Controller Mini V2.8.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_3d_top.png" width="100%" alt="Top side of the LED-Controller Mini V2.8.1, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Mini V2.8.1, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_top.png" width="100%" alt="Top side of the bare board LED-Controller Mini V2.8.1, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Mini V2.8.1, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<a name="notes-on-this-revision" id="notes-on-this-revision"></a>
+
+<details>
+<summary><b>Notes on this revision</b></summary>
 
 **Note on manufacturing (2026-12-26): manufacturing this revision is not recommended.** Several copper areas that carry the supply only touch at their edges and do not overlap: between the main fuse F1 and the current measurement, at both LED outputs, and on an inner layer in the connection to the 5 V regulator. The areas probably merge during manufacturing, but this is not proven. Without these connections the LED outputs and the control electronics are not supplied from the 12–24 V input. This was found in the manufacturing data and has not been tested on a board. It is corrected in [V2.8.3](../V2.8.3/README.md); V2.8.2 has the same fault.
 
-**Newer revision: [V2.8.2](../V2.8.2/README.md).** It adds an electronic fuse in the 5 V supply. In V2.8.1 a single fault of the voltage regulator U10 can raise the 5 V supply to the supply voltage of the board and destroy the parts connected to it (derived from the circuit, not tested).
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -23,36 +73,54 @@
 | Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware built | ✅ | | |
 
+<details>
+<summary><b>Notes *1 to *4</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 Checked before the last correction of the text printed on the board. Copper, solder mask, solder paste, holes and outline are identical to the checked files. All messages of the check have been evaluated; none of them requires a change to the board.</sub><br>
 <sub>*3 Calculated, not measured: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside; the margin is small.</sub><br>
 <sub>*4 Checked on an earlier state of V2.8.1; some small parts were moved slightly afterwards.</sub>
+
+</details>
 <!-- /checks -->
 
-**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+## Currents
 
-<img src="../../images/LED-Controller-Mini_V2.8.1_3d.png" alt="3D view of the LED-Controller Mini V2.8.1" width="640">
+- Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output. J11 pin 6 (5 V) supplies at most 0.3 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+- Fuses: main fuse F1 15 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
+- The values are calculated with little reserve at three places (output fuses, diode D12, ambient of the module). They are to be measured on the first build.
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+**USB-C port J3:** it is intended only for installing the firmware. The capacitance at the port is about 56 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
 
-<p>
-  <img src="../../images/LED-Controller-Mini_V2.8.1_3d_top.png" alt="Top side of the LED-Controller Mini V2.8.1, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Mini_V2.8.1_3d_bottom.png" alt="Bottom side of the LED-Controller Mini V2.8.1, seen from below, 3D view" width="49%">
-</p>
+## Details
 
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+<a name="circuit" id="circuit"></a>
 
-<p>
-  <img src="../../images/LED-Controller-Mini_V2.8.1_top.png" alt="Top side of the bare board LED-Controller Mini V2.8.1, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Mini_V2.8.1_bottom.png" alt="Bottom side of the bare board LED-Controller Mini V2.8.1, seen from below, rendered from the Gerber files" width="49%">
-</p>
+<details>
+<summary><b>Circuit</b></summary>
 
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
 
-V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8](../V2.8/README.md). Date of the revision: 2026-12-19.
+</details>
 
-## Changes from V2.8
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (5)</b></summary>
+
+- The revision has not been tested in hardware. This includes the firmware, the dimming of the status LEDs and the protection stage.
+- 16 places with a distance of 6.94 to 7.45 mil (0.18 to 0.19 mm) between copper of different nets. The design rule check with the rules for 2 oz copper reports no error.
+- The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
+- The enclosures of V2.6 and V2.8 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+
+</details>
+
+<a name="changes-from-v28" id="changes-from-v28"></a>
+
+<details>
+<summary><b>Changes from V2.8</b></summary>
 
 - ESD protection diodes sit directly at the two output terminals, so that a discharge at a terminal is diverted over a short path. On the top layer the copper of the output voltage is led around the diode. <sub><sup>*1</sup></sub>
 - Damping resistors of 33 ohm in the two data outputs instead of 0 ohm. They slow the edges of the data signals and reduce radiated interference. <sub><sup>*2</sup></sub>
@@ -99,7 +167,12 @@ V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 <sub>*12 Schottky diodes MBR230LSFT1G (C126673) in SOD-123FL instead of the earlier ones, cathode at pin 1.</sub><br>
 <sub>*13 10 µF 50 V 1206 (C89632) at the input voltage, 1 µF 25 V (C29936), 22 µF 10 V (C907991), 10 µF 16 V (C95841) and 10 µF 6.3 V (C3039698), each in the same size as before.</sub>
 
-## Changes of V2.8 from V2.6 (kept for the description of the board)
+</details>
+
+<a name="changes-of-v28-from-v26-kept-for-the-description-of-the-board" id="changes-of-v28-from-v26-kept-for-the-description-of-the-board"></a>
+
+<details>
+<summary><b>Changes of V2.8 from V2.6 (kept for the description of the board)</b></summary>
 
 - **Supply voltage 12 to 24 V.** Operation with 5 V is no longer intended. The text printed at the inputs reads "12-24V".
 - Switching regulator LMR51610 (U21) with a 3.3 µH inductor for the 3.3 V supply, as on the [Lite](../../Lite/README.md). The linear regulator U11 (TLV76733) and the part U12 (LM66100) are removed.
@@ -113,25 +186,7 @@ V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 - The text printed on the board is in English. The designators of resistors, capacitors, diodes, transistors and inductors are no longer printed.
 - Board: 129 parts instead of 94.
 
-## Currents
-
-- Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output. J11 pin 6 (5 V) supplies at most 0.3 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
-- Fuses: main fuse F1 15 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
-- The values are calculated with little reserve at three places (output fuses, diode D12, ambient of the module). They are to be measured on the first build.
-
-**USB-C port J3:** it is intended only for installing the firmware. The capacitance at the port is about 56 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
-
-## Circuit
-
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
-
-## Open points
-
-- The revision has not been tested in hardware. This includes the firmware, the dimming of the status LEDs and the protection stage.
-- 16 places with a distance of 6.94 to 7.45 mil (0.18 to 0.19 mm) between copper of different nets. The design rule check with the rules for 2 oz copper reports no error.
-- The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
-- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
-- The enclosures of V2.6 and V2.8 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+</details>
 
 ## Files
 
@@ -151,11 +206,60 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Mini V2.8.1
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+>
+> **Hinweis zur Fertigung (26.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** [Einzelheiten](#hinweise-zu-dieser-fassung)
+>
+> **Neuere Fassung: [V2.8.2](../V2.8.2/README.md#deutsch).** Sie enthält zusätzlich eine elektronische Sicherung in der 5-V-Versorgung. Bei der V2.8.1 kann ein einzelner Fehler des Spannungsreglers U10 die 5-V-Versorgung auf die Versorgungsspannung der Platine anheben und die angeschlossenen Teile zerstören (aus der Schaltung abgeleitet, nicht getestet).
+>
+> **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.8.1</td><td align="center">2026‑12‑19</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Mini_V2.8.1_3d.png" alt="3D-Ansicht des LED-Controllers Mini V2.8.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Mini V2.8.1, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Mini V2.8.1, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Mini V2.8.1, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Mini_V2.8.1_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Mini V2.8.1, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
+
+<details>
+<summary><b>Hinweise zu dieser Fassung</b></summary>
 
 **Hinweis zur Fertigung (26.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Mehrere Kupferflächen der Versorgung berühren sich nur an ihren Kanten und überlappen nicht: zwischen der Hauptsicherung F1 und der Strommessung, an beiden LED-Ausgängen und auf einer Innenlage in der Verbindung zum 5-V-Regler. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen werden die LED-Ausgänge und die Steuerelektronik nicht aus dem 12–24-V-Eingang versorgt. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Es ist in der [V2.8.3](../V2.8.3/README.md#deutsch) behoben; die V2.8.2 hat denselben Fehler.
 
-**Neuere Fassung: [V2.8.2](../V2.8.2/README.md#deutsch).** Sie enthält zusätzlich eine elektronische Sicherung in der 5-V-Versorgung. Bei der V2.8.1 kann ein einzelner Fehler des Spannungsreglers U10 die 5-V-Versorgung auf die Versorgungsspannung der Platine anheben und die angeschlossenen Teile zerstören (aus der Schaltung abgeleitet, nicht getestet).
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -172,36 +276,54 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 | Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware erstellt | ✅ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *4</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Geprüft vor der letzten Korrektur des Aufdrucks. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss sind mit den geprüften Dateien identisch. Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft; die Reserve ist klein.</sub><br>
 <sub>*4 Geprüft an einem früheren Stand der V2.8.1; einige kleine Bauteile sind danach geringfügig verschoben worden.</sub>
+
+</details>
 <!-- /checks -->
 
-**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+## Ströme
 
-<img src="../../images/LED-Controller-Mini_V2.8.1_3d.png" alt="3D-Ansicht des LED-Controllers Mini V2.8.1" width="640">
+- Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang. J11 Pin 6 (5 V) liefert höchstens 0,3 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+- Sicherungen: Hauptsicherung F1 15 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
+- Die Werte sind an drei Stellen mit wenig Reserve gerechnet (Ausgangssicherungen, Diode D12, Umgebung des Moduls). Sie sind am ersten Aufbau zu messen.
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+**USB-C-Anschluss J3:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 56 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
 
-<p>
-  <img src="../../images/LED-Controller-Mini_V2.8.1_3d_top.png" alt="Oberseite des LED-Controllers Mini V2.8.1, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Mini_V2.8.1_3d_bottom.png" alt="Unterseite des LED-Controllers Mini V2.8.1, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
+## Einzelheiten
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+<a name="schaltung" id="schaltung"></a>
 
-<p>
-  <img src="../../images/LED-Controller-Mini_V2.8.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Mini V2.8.1, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Mini_V2.8.1_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Mini V2.8.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
+<details>
+<summary><b>Schaltung</b></summary>
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
 
-Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
+</details>
 
-## Änderungen gegenüber der V2.8
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (5)</b></summary>
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, das Dimmen der Status-LEDs und die Schutzstufe.
+- 16 Stellen mit 6,94 bis 7,45 mil (0,18 bis 0,19 mm) Abstand zwischen Kupfer verschiedener Netze. Die Entwurfsprüfung mit den Regeln für 2 oz Kupfer meldet keinen Fehler.
+- Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
+- Die Gehäuse der V2.6 und der V2.8 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+</details>
+
+<a name="änderungen-gegenüber-der-v28" id="änderungen-gegenüber-der-v28"></a>
+
+<details>
+<summary><b>Änderungen gegenüber der V2.8</b></summary>
 
 - ESD-Schutzdioden sitzen unmittelbar an den beiden Ausgangsklemmen, damit eine Entladung über einen kurzen Weg abgeleitet wird. Auf der Oberseite ist das Kupfer der Ausgangsspannung um die Diode herumgeführt. <sub><sup>*1</sup></sub>
 - Dämpfungswiderstände von 33 Ohm in den beiden Datenausgängen statt 0 Ohm. Sie verlangsamen die Flanken der Datensignale und verringern Störabstrahlung. <sub><sup>*2</sup></sub>
@@ -248,7 +370,12 @@ Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 <sub>*12 Schottky-Dioden MBR230LSFT1G (C126673) in SOD-123FL statt der bisherigen, Kathode an Pin 1.</sub><br>
 <sub>*13 10 µF 50 V 1206 (C89632) an der Eingangsspannung, 1 µF 25 V (C29936), 22 µF 10 V (C907991), 10 µF 16 V (C95841) und 10 µF 6,3 V (C3039698), jeweils in derselben Bauform wie bisher.</sub>
 
-## Änderungen der V2.8 gegenüber der V2.6 (zur Beschreibung der Platine beibehalten)
+</details>
+
+<a name="änderungen-der-v28-gegenüber-der-v26-zur-beschreibung-der-platine-beibehalten" id="änderungen-der-v28-gegenüber-der-v26-zur-beschreibung-der-platine-beibehalten"></a>
+
+<details>
+<summary><b>Änderungen der V2.8 gegenüber der V2.6 (zur Beschreibung der Platine beibehalten)</b></summary>
 
 - **Versorgungsspannung 12 bis 24 V.** Der Betrieb mit 5 V ist nicht mehr vorgesehen. Der Aufdruck an den Eingängen lautet „12-24V“.
 - Schaltregler LMR51610 (U21) mit einer 3,3-µH-Spule für die 3,3-V-Versorgung, wie bei der [Lite](../../Lite/README.md#deutsch). Der Linearregler U11 (TLV76733) und das Bauteil U12 (LM66100) entfallen.
@@ -262,25 +389,7 @@ Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 - Der Aufdruck auf der Platine ist englisch. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen sind nicht mehr gedruckt.
 - Platine: 129 Bauteile statt 94.
 
-## Ströme
-
-- Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang. J11 Pin 6 (5 V) liefert höchstens 0,3 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
-- Sicherungen: Hauptsicherung F1 15 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
-- Die Werte sind an drei Stellen mit wenig Reserve gerechnet (Ausgangssicherungen, Diode D12, Umgebung des Moduls). Sie sind am ersten Aufbau zu messen.
-
-**USB-C-Anschluss J3:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 56 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
-
-## Schaltung
-
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
-
-## Offene Punkte
-
-- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, das Dimmen der Status-LEDs und die Schutzstufe.
-- 16 Stellen mit 6,94 bis 7,45 mil (0,18 bis 0,19 mm) Abstand zwischen Kupfer verschiedener Netze. Die Entwurfsprüfung mit den Regeln für 2 oz Kupfer meldet keinen Fehler.
-- Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
-- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
-- Die Gehäuse der V2.6 und der V2.8 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+</details>
 
 ## Dateien
 

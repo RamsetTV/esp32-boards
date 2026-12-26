@@ -71,7 +71,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 5. The full image is made with esptool 5 or later (with esptool 4 the command is `merge_bin`) from the files in the folder `.pio/build/led_controller_max_dev` and the file `boot_app0.bin` of the PlatformIO package `framework-arduinoespressif32` (folder `tools/partitions`):
    `esptool --chip esp32 merge-bin -o full.bin 0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -88,6 +91,8 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 | Input voltage (voltage divider R8, R9) | 36 |
 
 GPIO 5 and GPIO 15 are strapping pins of the ESP32. Their level at the start only sets the timing of the SDIO interface (GPIO 5) and the output of the boot messages (GPIO 15); both are not used. GPIO 16 and 17 are connected to the PSRAM on ESP32-WROVER modules. A DevKitC with a WROVER module therefore does not fit this board.
+
+</details>
 
 ---
 
@@ -152,6 +157,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche mit der Datei `LED-Controller-Max-Dev_V2.2_WLED-16.0.1_update.bin` aufgespielt (manuelles OTA-Update). WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -167,7 +174,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 5. Das vollständige Image wird mit esptool 5 oder neuer (mit esptool 4 heißt der Befehl `merge_bin`) aus den Dateien im Ordner `.pio/build/led_controller_max_dev` und der Datei `boot_app0.bin` des PlatformIO-Pakets `framework-arduinoespressif32` (Ordner `tools/partitions`) erstellt:
    `esptool --chip esp32 merge-bin -o full.bin 0x1000 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -184,5 +194,7 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 | Eingangsspannung (Spannungsteiler R8, R9) | 36 |
 
 GPIO 5 und GPIO 15 sind Strapping-Pins des ESP32. Ihr Pegel beim Start legt nur das Timing der SDIO-Schnittstelle (GPIO 5) und die Ausgabe der Startmeldungen (GPIO 15) fest; beides wird nicht benutzt. GPIO 16 und 17 sind bei ESP32-WROVER-Modulen mit dem PSRAM verbunden. Ein DevKitC mit WROVER-Modul passt deshalb nicht zu dieser Platine.
+
+</details>
 
 </details>

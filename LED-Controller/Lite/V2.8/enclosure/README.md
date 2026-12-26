@@ -75,7 +75,10 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 - One wall has an opening for the cable to pin header J11.
 - The fuses and jumper JP3 are reachable when the lid is removed.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `lite_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `lite_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `lite_bauteile.scad` contains a simplified body model of all components of the board. It is created from the layout data and is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.7.
 
@@ -93,6 +96,8 @@ openscad -o lite_plug.stl -D "part=\"plug\"" lite_gehaeuse.scad
 ```
 
 The lids are modelled in the orientation for printing. The source file also contains light guides for the holes above the LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`) and the collision checks (`"check_..."`). This folder contains no print files for the light guides.
+
+</details>
 
 ## Known limitations
 
@@ -186,7 +191,10 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 - Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
 - Die Sicherungen und der Jumper JP3 sind bei abgenommenem Deckel erreichbar.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `lite_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `lite_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `lite_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.7.
 
@@ -204,6 +212,8 @@ openscad -o lite_plug.stl -D "part=\"plug\"" lite_gehaeuse.scad
 ```
 
 Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem Lichtleiter für die Löcher über den LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`) und die Kollisionsprüfungen (`"check_..."`). Für die Lichtleiter enthält dieser Ordner keine Druckdateien.
+
+</details>
 
 ## Bekannte Grenzen
 

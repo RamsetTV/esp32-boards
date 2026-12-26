@@ -1,8 +1,8 @@
 # Enclosure for the LED-Controller Mini V2.8.3
 
-**Copy of the enclosure folder of [V2.8.1](../../V2.8.1/enclosure/README.md).** Outline, mounting holes and connectors of V2.8.3 are the same as in V2.8.1, and the new parts are at most 2.7 mm high. The enclosure therefore applies unchanged; the text below describes V2.8.1.
-
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Copy of the enclosure folder of [V2.8.1](../../V2.8.1/enclosure/README.md).** Outline, mounting holes and connectors of V2.8.3 are the same as in V2.8.1, and the new parts are at most 2.7 mm high. The enclosure therefore applies unchanged; the text below describes V2.8.1.
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Mini V2.8.1](../../V2.8.1/README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall. A plug closes the opening for pin header J11 when J11 is not used.
 
@@ -48,7 +48,10 @@ Further properties (unchanged from V2.6):
 
 Outer dimensions of the enclosure: 99.6 × 66.6 mm without the wall tabs and 123.6 mm in width with the wall tabs. The height is 36.6 mm.
 
-## Views
+<a name="views" id="views"></a>
+
+<details>
+<summary><b>Views</b></summary>
 
 ![Enclosure, closed](images/mini_closed.png)
 
@@ -59,6 +62,8 @@ Outer dimensions of the enclosure: 99.6 × 66.6 mm without the wall tabs and 123
 ![Section through a screw of J1: terminal block, screwdriver tube and the cutout in the wall](images/mini_section_j1.png)
 
 The views are rendered from the print files and the body model of the board.
+
+</details>
 
 ## Print status
 
@@ -100,7 +105,10 @@ The enclosure is designed for wall mounting with the connectors pointing downwar
 - The left wall has an opening for the cable to pin header J11.
 - The fuses are reachable when the lid is removed.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `mini_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `mini_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `mini_bauteile.scad` contains a simplified body model of all components of the V2.8.1 board. It is created from the layout data of V2.8; the changed parts of V2.8.1 are entered at their new positions (J1 as a stepped body after the side view of the manufacturer drawing, SW2, D7, D8, C1, C120; SW3 removed). It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English. The source file also contains the settings for the earlier board revisions of the Mini (V2.1 to V2.6 and V2.8). With `board = "V2.8"` it generates the same geometry as the print files for V2.8, with `board = "V2.6"` the same geometry as the print files for V2.6.
 
@@ -121,6 +129,8 @@ openscad -o mini_plug.stl -D "part=\"plug\"" mini_gehaeuse.scad
 
 The lid is generated in the orientation for printing. The source file also contains a light guide for the holes above the LEDs (`"light_pipe"`: stem 2.7 mm in the hole of 2.6 mm) and the collision checks (`"check_..."`). This folder contains no print file for the light guide.
 
+</details>
+
 ## Known limitations
 
 - No file in this folder is verified by a print.
@@ -133,9 +143,14 @@ The lid is generated in the orientation for printing. The source file also conta
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
 
-## Overview of the board family
+<a name="overview-of-the-board-family" id="overview-of-the-board-family"></a>
+
+<details>
+<summary><b>Overview of the board family</b></summary>
 
 The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the LED-Controller Mini with a link to the folder of each revision.
+
+</details>
 
 ---
 
@@ -192,7 +207,10 @@ Weitere Eigenschaften (unverändert gegenüber V2.6):
 
 Außenmaße des Gehäuses: 99,6 × 66,6 mm ohne die Wandlaschen und 123,6 mm Breite mit den Wandlaschen. Die Höhe beträgt 36,6 mm.
 
-## Ansichten
+<a name="ansichten" id="ansichten"></a>
+
+<details>
+<summary><b>Ansichten</b></summary>
 
 ![Gehäuse, geschlossen](images/mini_closed.png)
 
@@ -203,6 +221,8 @@ Außenmaße des Gehäuses: 99,6 × 66,6 mm ohne die Wandlaschen und 123,6 mm Bre
 ![Schnitt durch eine Schraube von J1: Klemme, Führungsrohr für den Schraubendreher und Öffnung in der Wand](images/mini_section_j1.png)
 
 Die Ansichten sind aus den Druckdateien und dem Körpermodell der Platine erzeugt.
+
+</details>
 
 ## Druckstand
 
@@ -244,7 +264,10 @@ Das Gehäuse ist für die Wandmontage mit den Anschlüssen nach unten ausgelegt.
 - Die linke Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
 - Die Sicherungen sind bei abgenommenem Deckel erreichbar.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `mini_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `mini_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `mini_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8.1. Es ist aus den Layoutdaten der V2.8 erzeugt; die geänderten Bauteile der V2.8.1 sind an ihrer neuen Lage eingetragen (J1 als Stufenkörper nach der Seitenansicht der Herstellerzeichnung, SW2, D7, D8, C1, C120; SW3 entfernt). Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Quelldatei enthält auch die Einstellungen für die früheren Fassungen der Mini (V2.1 bis V2.6 und V2.8). Mit `board = "V2.8"` entsteht dieselbe Geometrie wie die der Druckdateien für V2.8, mit `board = "V2.6"` dieselbe wie die der Druckdateien für V2.6.
 
@@ -265,6 +288,8 @@ openscad -o mini_plug.stl -D "part=\"plug\"" mini_gehaeuse.scad
 
 Der Deckel wird in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem einen Lichtleiter für die Löcher über den LEDs (`"light_pipe"`: Schaft 2,7 mm im Loch von 2,6 mm) und die Kollisionsprüfungen (`"check_..."`). Für den Lichtleiter enthält dieser Ordner keine Druckdatei.
 
+</details>
+
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft.
@@ -277,8 +302,13 @@ Der Deckel wird in der Lage für den Druck erzeugt. Die Quelldatei enthält auß
 
 Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
 
-## Übersicht der Platinenfamilie
+<a name="übersicht-der-platinenfamilie" id="übersicht-der-platinenfamilie"></a>
+
+<details>
+<summary><b>Übersicht der Platinenfamilie</b></summary>
 
 Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des LED-Controller Mini mit einem Link auf den Ordner jeder Fassung.
+
+</details>
 
 </details>

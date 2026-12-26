@@ -1,8 +1,58 @@
+<img src="../../../images/banner/led-controller-lite.jpg" width="100%" alt="LED-Controller Lite V2.7">
+
 # LED-Controller Lite V2.7
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.7 is the first published revision of the [LED-Controller Lite](../README.md). It is based on the [Lite Dev V2.5](../../Lite-Dev/V2.5/README.md) and has a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). Date of the revision: 2026-12-08.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.7</td><td align="center">2026‑12‑08</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Lite_V2.7_3d.png" alt="3D view of the LED-Controller Lite V2.7" width="640">
+
+<table>
+<tr>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_3d_top.png" width="100%" alt="Top side of the LED-Controller Lite V2.7, 3D view"></td>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Lite V2.7, seen from below, 3D view"></td>
+<td width="20%"><img src="manufacturing/Assembly_LED-Controller-Lite_V2.7_top.png" width="100%" alt="Assembly drawing of the LED-Controller Lite, revision V2.7, top side"></td>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_top.png" width="100%" alt="Top side of the bare board LED-Controller Lite V2.7, rendered from the Gerber files"></td>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Lite V2.7, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Full description</b></summary>
+
+The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Lite S3". The name of this variant is now Lite.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*Assembly drawing of the design, top side. All parts are on the top side.*
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -21,44 +71,6 @@
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
-
-The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Lite S3". The name of this variant is now Lite.
-
-<img src="manufacturing/Assembly_LED-Controller-Lite_V2.7_top.png" alt="Assembly drawing of the LED-Controller Lite, revision V2.7, top side" width="640">
-
-*Assembly drawing of the design, top side. All parts are on the top side.*
-
-<img src="../../images/LED-Controller-Lite_V2.7_3d.png" alt="3D view of the LED-Controller Lite V2.7" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.7_3d_top.png" alt="Top side of the LED-Controller Lite V2.7, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.7_3d_bottom.png" alt="Bottom side of the LED-Controller Lite V2.7, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.7_top.png" alt="Top side of the bare board LED-Controller Lite V2.7, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.7_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.7, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V2.7 is the first published revision of the [LED-Controller Lite](../README.md). It is based on the [Lite Dev V2.5](../../Lite-Dev/V2.5/README.md) and has a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). Date of the revision: 2026-12-08.
-
-## Changes from the Lite Dev V2.5
-
-- ESP32-S3 module soldered onto the board instead of the plug-in ESP32 DevKitC. The onboard USB-C port J3 connects to the USB interface of the module and is used for the firmware.
-- Switching regulator LMR51610 (U21) with a 3.3 µH inductor for the 3.3 V supply instead of a linear regulator. It is the same circuit as on the [IR-RF-Controller Dev V2.6](../../../IR-RF-Controller/Dev/V2.6/README.md).
-- Own 12 V supply for the fan (LMR51606, U20). The firmware can switch it off through GPIO 46. Without firmware it is on.
-- Status LEDs with a common switching transistor that the firmware can dim through GPIO 16. Without firmware the status LEDs are off. The slide switch SW1 switches them off in any case. The two reverse polarity indicators LED1 and LED2 are not dimmed.
-- Measurement of the input voltage by the ESP32-S3 (GPIO 1, voltage divider R88, R8, R9), in addition to the INA226.
-- Filter (100 Ω and 22 µF) in the 3.3 V line of the microphone connector J9.
-- The DC socket J2 has its own fuse F2.
-- The corner at the top right of the board has a radius of 1.016 mm (the other three corners: 3.048 mm), so that the ESP32-S3 module stays inside the board outline.
-- The routing has been cleaned up (leftover track pieces removed). The circuit is unchanged.
 
 ## Technical data
 
@@ -94,20 +106,49 @@ V2.7 is the first published revision of the [LED-Controller Lite](../README.md).
 
 Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_LED-Controller-Lite_V2.7_top.pdf) shows all designators.
 
-## GPIO assignment
+## Details
+
+<a name="gpio-assignment" id="gpio-assignment"></a>
+
+<details>
+<summary><b>GPIO assignment</b></summary>
 
 The assignment of the pins is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
-## Circuit
+</details>
+
+<a name="circuit" id="circuit"></a>
+
+<details>
+<summary><b>Circuit</b></summary>
 
 The schematic is available as a PDF: [sheets (A4)](schematic/LED-Controller-Lite_V2.7_schematic_sheets_A4.pdf) and [overview of all parts (A3)](schematic/LED-Controller-Lite_V2.7_schematic_overview_A3.pdf). The netlist of the schematic was compared with the netlist of the board.
 
-## Open points
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (4)</b></summary>
 
 - The revision has not been tested in hardware. This includes the firmware, the dimming of the status LEDs, the switching of the fan supply and the entry into the download mode.
 - At the USB-C socket J3, the solder mask bridges between the pads are 0.12 mm wide in the Gerber archive. The automatic check of JLCPCB (JLCDFM) marks these bridges.
 - At the pad of the converter U10 (pin 9), a via lies inside the pad. This is intended for the thermal connection.
 - The Coilcraft inductor L2 (XAL5050-103MEC) and the ESP32-S3 module each have a single source.
+
+</details>
+
+## Changes from the Lite Dev V2.5
+
+- ESP32-S3 module soldered onto the board instead of the plug-in ESP32 DevKitC. The onboard USB-C port J3 connects to the USB interface of the module and is used for the firmware.
+- Switching regulator LMR51610 (U21) with a 3.3 µH inductor for the 3.3 V supply instead of a linear regulator. It is the same circuit as on the [IR-RF-Controller Dev V2.6](../../../IR-RF-Controller/Dev/V2.6/README.md).
+- Own 12 V supply for the fan (LMR51606, U20). The firmware can switch it off through GPIO 46. Without firmware it is on.
+- Status LEDs with a common switching transistor that the firmware can dim through GPIO 16. Without firmware the status LEDs are off. The slide switch SW1 switches them off in any case. The two reverse polarity indicators LED1 and LED2 are not dimmed.
+- Measurement of the input voltage by the ESP32-S3 (GPIO 1, voltage divider R88, R8, R9), in addition to the INA226.
+- Filter (100 Ω and 22 µF) in the 3.3 V line of the microphone connector J9.
+- The DC socket J2 has its own fuse F2.
+- The corner at the top right of the board has a radius of 1.016 mm (the other three corners: 3.048 mm), so that the ESP32-S3 module stays inside the board outline.
+- The routing has been cleaned up (leftover track pieces removed). The circuit is unchanged.
 
 ## Files
 
@@ -127,7 +168,56 @@ The schematic is available as a PDF: [sheets (A4)](schematic/LED-Controller-Lite
 
 # LED-Controller Lite V2.7
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite](../README.md#deutsch). Sie baut auf der [Lite Dev V2.5](../../Lite-Dev/V2.5/README.md#deutsch) auf und hat ein aufgelötetes ESP32-S3-Modul (ESP32-S3-WROOM-1-N8R2). Datum der Fassung: 08.12.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.7</td><td align="center">2026‑12‑08</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Lite_V2.7_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.7" width="640">
+
+<table>
+<tr>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Lite V2.7, 3D-Ansicht"></td>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Lite V2.7, von unten gesehen, 3D-Ansicht"></td>
+<td width="20%"><img src="manufacturing/Assembly_LED-Controller-Lite_V2.7_top.png" width="100%" alt="Bestückungsplan des LED-Controllers Lite, Fassung V2.7, Oberseite"></td>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.7, erzeugt aus den Gerber-Dateien"></td>
+<td width="20%"><img src="../../images/LED-Controller-Lite_V2.7_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Vollständige Beschreibung</b></summary>
+
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Lite S3“. Der Name dieser Variante lautet jetzt Lite.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*Bestückungsplan des Entwurfs, Oberseite. Alle Bauteile liegen auf der Oberseite.*
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -146,44 +236,6 @@ The schematic is available as a PDF: [sheets (A4)](schematic/LED-Controller-Lite
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
-
-Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Lite S3“. Der Name dieser Variante lautet jetzt Lite.
-
-<img src="manufacturing/Assembly_LED-Controller-Lite_V2.7_top.png" alt="Bestückungsplan des LED-Controllers Lite, Fassung V2.7, Oberseite" width="640">
-
-*Bestückungsplan des Entwurfs, Oberseite. Alle Bauteile liegen auf der Oberseite.*
-
-<img src="../../images/LED-Controller-Lite_V2.7_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.7" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.7_3d_top.png" alt="Oberseite des LED-Controllers Lite V2.7, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.7_3d_bottom.png" alt="Unterseite des LED-Controllers Lite V2.7, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.7_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.7, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.7_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.7, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite](../README.md#deutsch). Sie baut auf der [Lite Dev V2.5](../../Lite-Dev/V2.5/README.md#deutsch) auf und hat ein aufgelötetes ESP32-S3-Modul (ESP32-S3-WROOM-1-N8R2). Datum der Fassung: 08.12.2026.
-
-## Änderungen gegenüber der Lite Dev V2.5
-
-- ESP32-S3-Modul auf die Platine gelötet anstelle des gesteckten ESP32 DevKitC. Der Onboard-USB-C-Anschluss J3 ist mit der USB-Schnittstelle des Moduls verbunden und dient für die Firmware.
-- Schaltregler LMR51610 (U21) mit einer 3,3-µH-Spule für die 3,3-V-Versorgung anstelle eines Linearreglers. Es ist dieselbe Schaltung wie beim [IR-RF-Controller Dev V2.6](../../../IR-RF-Controller/Dev/V2.6/README.md#deutsch).
-- Eigene 12-V-Versorgung für den Lüfter (LMR51606, U20). Die Firmware kann sie über GPIO 46 abschalten. Ohne Firmware ist sie an.
-- Status-LEDs mit einem gemeinsamen Schalttransistor, den die Firmware über GPIO 16 dimmen kann. Ohne Firmware sind die Status-LEDs aus. Der Schiebeschalter SW1 schaltet sie in jedem Fall aus. Die beiden Verpolungsanzeigen LED1 und LED2 werden nicht gedimmt.
-- Messung der Eingangsspannung durch den ESP32-S3 (GPIO 1, Spannungsteiler R88, R8, R9), zusätzlich zum INA226.
-- Filter (100 Ω und 22 µF) in der 3,3-V-Leitung des Mikrofonanschlusses J9.
-- Die DC-Buchse J2 hat eine eigene Sicherung F2.
-- Die Ecke oben rechts der Platine hat den Radius 1,016 mm (die anderen drei Ecken: 3,048 mm), damit das ESP32-S3-Modul innerhalb des Platinenumrisses bleibt.
-- Die Leiterbahnführung wurde bereinigt (übrig gebliebene Leiterbahnstücke entfernt). Der Schaltplan ist unverändert.
 
 ## Technische Daten
 
@@ -219,20 +271,49 @@ Die V2.7 ist die erste veröffentlichte Fassung des [LED-Controllers Lite](../RE
 
 Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_LED-Controller-Lite_V2.7_top.pdf) zeigt alle Bezeichner.
 
-## GPIO-Belegung
+## Einzelheiten
+
+<a name="gpio-belegung" id="gpio-belegung"></a>
+
+<details>
+<summary><b>GPIO-Belegung</b></summary>
 
 Die Belegung der Pins ist auf der Platine gedruckt und in der [README der Firmware](firmware/README.md#deutsch) aufgelistet.
 
-## Schaltung
+</details>
+
+<a name="schaltung" id="schaltung"></a>
+
+<details>
+<summary><b>Schaltung</b></summary>
 
 Der Schaltplan liegt als PDF vor: [Blätter (A4)](schematic/LED-Controller-Lite_V2.7_schematic_sheets_A4.pdf) und [Übersicht aller Bauteile (A3)](schematic/LED-Controller-Lite_V2.7_schematic_overview_A3.pdf). Die Netzliste des Schaltplans wurde mit der Netzliste der Platine verglichen.
 
-## Offene Punkte
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (4)</b></summary>
 
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, das Dimmen der Status-LEDs, das Schalten der Lüfterversorgung und den Übergang in den Download-Modus.
 - An der USB-C-Buchse J3 sind die Lötstopplack-Stege zwischen den Pads im Gerber-Archiv 0,12 mm breit. Die automatische Prüfung von JLCPCB (JLCDFM) markiert diese Stege.
 - Am Pad des Wandlers U10 (Pin 9) liegt ein Via im Pad. Das ist für die thermische Anbindung vorgesehen.
 - Die Coilcraft-Spule L2 (XAL5050-103MEC) und das ESP32-S3-Modul haben jeweils nur eine Bezugsquelle.
+
+</details>
+
+## Änderungen gegenüber der Lite Dev V2.5
+
+- ESP32-S3-Modul auf die Platine gelötet anstelle des gesteckten ESP32 DevKitC. Der Onboard-USB-C-Anschluss J3 ist mit der USB-Schnittstelle des Moduls verbunden und dient für die Firmware.
+- Schaltregler LMR51610 (U21) mit einer 3,3-µH-Spule für die 3,3-V-Versorgung anstelle eines Linearreglers. Es ist dieselbe Schaltung wie beim [IR-RF-Controller Dev V2.6](../../../IR-RF-Controller/Dev/V2.6/README.md#deutsch).
+- Eigene 12-V-Versorgung für den Lüfter (LMR51606, U20). Die Firmware kann sie über GPIO 46 abschalten. Ohne Firmware ist sie an.
+- Status-LEDs mit einem gemeinsamen Schalttransistor, den die Firmware über GPIO 16 dimmen kann. Ohne Firmware sind die Status-LEDs aus. Der Schiebeschalter SW1 schaltet sie in jedem Fall aus. Die beiden Verpolungsanzeigen LED1 und LED2 werden nicht gedimmt.
+- Messung der Eingangsspannung durch den ESP32-S3 (GPIO 1, Spannungsteiler R88, R8, R9), zusätzlich zum INA226.
+- Filter (100 Ω und 22 µF) in der 3,3-V-Leitung des Mikrofonanschlusses J9.
+- Die DC-Buchse J2 hat eine eigene Sicherung F2.
+- Die Ecke oben rechts der Platine hat den Radius 1,016 mm (die anderen drei Ecken: 3,048 mm), damit das ESP32-S3-Modul innerhalb des Platinenumrisses bleibt.
+- Die Leiterbahnführung wurde bereinigt (übrig gebliebene Leiterbahnstücke entfernt). Der Schaltplan ist unverändert.
 
 ## Dateien
 

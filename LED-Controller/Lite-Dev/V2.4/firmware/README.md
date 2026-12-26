@@ -59,7 +59,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 4. The firmware is built with PlatformIO: `pio run -e led_controller_lite_dev`
 5. The firmware is installed, the first time through USB and later through the WLED web interface (manual OTA update).
 
-## Pin assignment (identical for V2.0 to V2.5)
+<a name="pin-assignment-identical-for-v20-to-v25" id="pin-assignment-identical-for-v20-to-v25"></a>
+
+<details>
+<summary><b>Pin assignment (identical for V2.0 to V2.5)</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -71,6 +74,8 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 | Motion sensor (pin header J11) | 15 |
 | Temperature sensor | 14 |
 | Fan: PWM / speed signal | 32 / 39 |
+
+</details>
 
 ---
 
@@ -124,6 +129,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 - **Strommessung:** Ab V2.1 hat der INA226 eigene Messleitungen zum Messwiderstand. Der Standardwert ist der Nennwert von 1,0 mΩ. Er wird geprüft, indem der von WLED angezeigte Strom mit dem Strom verglichen wird, der mit einem Multimeter gemessen wird.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite-Dev_V2.4_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist. Images der Lite Dev von vor dem 10.12.2026 tragen den Release-Namen `LED-Controller_Lite`; um eine Platine zu aktualisieren, auf der ein solches Image läuft, wird diese Option ausgewählt.
@@ -138,7 +145,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 4. Die Firmware wird mit PlatformIO übersetzt: `pio run -e led_controller_lite_dev`
 5. Die Firmware wird aufgespielt, beim ersten Mal über USB und später über die WLED-Oberfläche (manuelles OTA-Update).
 
-## Pin-Belegung (gleich für V2.0 bis V2.5)
+<a name="pin-belegung-gleich-für-v20-bis-v25" id="pin-belegung-gleich-für-v20-bis-v25"></a>
+
+<details>
+<summary><b>Pin-Belegung (gleich für V2.0 bis V2.5)</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -150,5 +160,7 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 | Bewegungsmelder (Stiftleiste J11) | 15 |
 | Temperatursensor | 14 |
 | Lüfter: PWM / Drehzahlsignal | 32 / 39 |
+
+</details>
 
 </details>

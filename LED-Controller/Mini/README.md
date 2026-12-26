@@ -1,14 +1,32 @@
+<img src="../../images/banner/led-controller-mini.jpg" width="100%" alt="LED-Controller Mini">
+
 # LED-Controller Mini
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 The LED-Controller Mini controls up to two addressable LED strips with a supply voltage of 12 to 24 V (revisions V2.1 to V2.6: 5 to 24 V). The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature.
 
+> [!WARNING]
+> **Prototype, work in progress.** No revision of the Mini has been tested in hardware. All revisions have the status design.
+>
+> **Manufacturing is not recommended for V2.1 to V2.8.2.** The reasons are on the pages of these revisions.
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V2.8.3/README.md">V2.8.3</a></td><td align="center">2026‑12‑26</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.8.3/schematic/">Schematic</a> · <a href="V2.8.3/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.3/firmware/README.md">Firmware</a> · <a href="V2.8.3/enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
 <img src="../images/LED-Controller-Mini_V2.8.3_3d.png" alt="3D view of the LED-Controller Mini V2.8.3" width="640">
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
 
 *Revision V2.8.3 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
-**Prototype, work in progress.** No revision of the Mini has been tested in hardware. All revisions have the status design.
+</details>
 
 ## Features
 
@@ -27,15 +45,11 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 | Data outputs protected against overvoltage <sub><sup>*10</sup></sub> | ✅ |
 | Power supply 12–24 V <sub><sup>*11</sup></sub> | ✅ |
 | Onboard USB-C port <sub><sup>*12</sup></sub> | ✅ |
-| Fan connector | ❌ |
-| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
-| LAN / PoE | ❌ |
-| Thread | ❌ |
-| Radio 433 / 868 MHz | ❌ |
-| DMX512 | ❌ |
-| Infrared transmitter | ❌ |
-| Relay output | ❌ |
-| Power supply via USB-C Power Delivery | ❌ |
+
+Not available: Fan connector · Bluetooth (\*13) · LAN / PoE · Thread · Radio 433 / 868 MHz · DMX512 · Infrared transmitter · Relay output · Power supply via USB-C Power Delivery.
+
+<details>
+<summary><b>Notes *1 to *13</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
 <sub>*2 Two outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter. From V2.8.1: calculated continuous rating 10 A in total, 5 A per output (printed: "MAX. 10A TOTAL").</sub><br>
@@ -51,6 +65,8 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 <sub>*12 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strips.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
+</details>
+
 Board size: 94 × 61 mm.
 
 A comparison with the other LED controllers (Nano, Lite, Max, Lite Dev, Max Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
@@ -59,28 +75,40 @@ A comparison with the other LED controllers (Nano, Lite, Max, Lite Dev, Max Dev,
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md) | 2026-11-08 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | oldest revision that is available: the first state (V2.0) with the corrections of the same day (separate measuring lines from the INA226 to the measuring resistor; capacitor C34 directly at the input of the 5 V converter) |
-| [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | resistor R25 changed from 24 kΩ to 24.9 kΩ (5 V supply of the control electronics at 5.0 V instead of 5.17 V); 240 vias removed from the power areas; text printed on the board changed to the scheme of the Lite Dev (larger text, fuse values printed, outputs also labelled on the bottom side) |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 1.25 mm, so that its front face is level with the outer side of the enclosure wall |
-| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
-| [V2.6](V2.6/README.md) | 2026-11-26 | design | manufacturing data, firmware settings and firmware images, enclosure | microphone connectors moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11 |
-| [V2.8](V2.8/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | supply voltage 12 to 24 V only; switching regulator LMR51610 for the 3.3 V supply instead of the linear regulator; own fuse for the DC socket; level shifter SN74AHCT540 and a protection stage in each data output; status LEDs dimmable by the firmware; copper weight 2 oz on all layers; text printed on the board in English |
-| [V2.8.1](V2.8.1/README.md) | 2026-12-19 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | ESD protection diodes directly at the output terminals; damping resistors of 33 ohm in the data outputs; input terminal J1 for 30 A; area in front of the antenna widened to 15 mm (reset button SW3 removed); more ground vias; four-wire current measurement; 5 V supply diodes with lower losses; X7R capacitors; discharge resistor at the USB supply line; new current ratings (10 A in total, 5 A per output) |
-| [V2.8.2](V2.8.2/README.md) | 2026-12-24 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | electronic fuse against overvoltage and overcurrent in the 5 V supply; basic ESD protection at the pin header J11; protection component of the USB port separated from the USB supply |
-| [V2.8.3](V2.8.3/README.md) | 2026-12-26 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | C73 at the 5 V regulator connected with a track of its own; overlapping copper areas; solder mask bridges of at least 0.20 mm (nominal) |
+| [V2.1](V2.1/README.md) | 2026‑11‑08 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | oldest revision that is available: the first state (V2.0) with the corrections of the same day (separate measuring lines from the INA226 to the measuring resistor; capacitor C34 directly at the input of the 5 V converter) |
+| [V2.2](V2.2/README.md) | 2026‑11‑21 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | schematic, manufacturing data, firmware settings and firmware images, enclosure | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current |
+| [V2.3](V2.3/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | schematic, manufacturing data, firmware settings and firmware images, enclosure | resistor R25 changed from 24 kΩ to 24.9 kΩ (5 V supply of the control electronics at 5.0 V instead of 5.17 V); 240 vias removed from the power areas; text printed on the board changed to the scheme of the Lite Dev (larger text, fuse values printed, outputs also labelled on the bottom side) |
+| [V2.4](V2.4/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 1.25 mm, so that its front face is level with the outer side of the enclosure wall |
+| [V2.5](V2.5/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
+| [V2.6](V2.6/README.md) | 2026‑11‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data, firmware settings and firmware images, enclosure | microphone connectors moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11 |
+| [V2.8](V2.8/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | supply voltage 12 to 24 V only; switching regulator LMR51610 for the 3.3 V supply instead of the linear regulator; own fuse for the DC socket; level shifter SN74AHCT540 and a protection stage in each data output; status LEDs dimmable by the firmware; copper weight 2 oz on all layers; text printed on the board in English |
+| [V2.8.1](V2.8.1/README.md) | 2026‑12‑19 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | ESD protection diodes directly at the output terminals; damping resistors of 33 ohm in the data outputs; input terminal J1 for 30 A; area in front of the antenna widened to 15 mm (reset button SW3 removed); more ground vias; four-wire current measurement; 5 V supply diodes with lower losses; X7R capacitors; discharge resistor at the USB supply line; new current ratings (10 A in total, 5 A per output) |
+| [V2.8.2](V2.8.2/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | electronic fuse against overvoltage and overcurrent in the 5 V supply; basic ESD protection at the pin header J11; protection component of the USB port separated from the USB supply |
+| [V2.8.3](V2.8.3/README.md) | 2026‑12‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | C73 at the 5 V regulator connected with a track of its own; overlapping copper areas; solder mask bridges of at least 0.20 mm (nominal) |
 
-**Electronic fuse in the 5 V supply (from V2.8.2):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed. To switch it on again, the 12–24 V supply and the USB cable have to be disconnected for at least 5 minutes (calculated, not measured). With supply over USB only, it is not in the current path. Details are on the [page of V2.8.2](V2.8.2/README.md).
+**Electronic fuse in the 5 V supply (from V2.8.2):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed.
 
 V2.8.3 is the current revision; the number V2.7 was not published. The open points of V2.8.3 are listed on the [page of V2.8.3](V2.8.3/README.md#open-points).
 
+**V2.8.2:** the output capacitor C73 of the 5 V regulator is connected only at the corner of its pad, and the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Manufacturing this revision is not recommended; both points are corrected in V2.8.3.
+
+<details>
+<summary><b>Notes on the revisions</b></summary>
+
+**Electronic fuse in the 5 V supply (from V2.8.2):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed. To switch it on again, the 12–24 V supply and the USB cable have to be disconnected for at least 5 minutes (calculated, not measured). With supply over USB only, it is not in the current path. Details are on the [page of V2.8.2](V2.8.2/README.md).
+
 **V2.8.2:** the output capacitor C73 of the 5 V regulator is connected only at the corner of its pad, and the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Manufacturing this revision is not recommended; both points are corrected in V2.8.3. The sections "Known issues" and "What has been tested" below describe V2.6.
+
+</details>
 
 ## Known Issues
 
 No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
-### V2.6
+<a name="v26" id="v26"></a>
+
+<details>
+<summary><b>V2.6 (15)</b></summary>
 
 - **Three places with a small distance between a track and a solder pad.** The distance is 4.3 to 5.0 mil (0.11 to 0.13 mm) at U11 pin 3, Q1 pin 9 and U3 pin 14. This is above the manufacturer's minimum of 3.5 mil (0.09 mm), and the design rule check reports no error.
 - **Name of the fuse holders in the placement file.** The fuse holders F1, F3 and F4 are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
@@ -106,6 +134,8 @@ Limits that apply to all revisions:
 
 All values in this section are calculated from the board data, the schematic and the datasheets. Nothing was measured on a board.
 
+</details>
+
 ## What has been tested
 
 - Nothing has been tested in hardware. All revisions have the status design.
@@ -115,11 +145,19 @@ All values in this section are calculated from the board data, the schematic and
 - Not checked: the voltage drop in the power path at a supply of 5 V and the heating in an enclosure. The current-carrying capacity of the copper areas was not recalculated. Electromagnetic compatibility was not examined.
 - These checks do not prove that the board works.
 
-## Firmware
+<a name="firmware" id="firmware"></a>
+
+<details>
+<summary><b>Firmware</b></summary>
 
 The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for the revisions V2.1 to V2.6. For this reason one pair of ready-made firmware images serves these revisions: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. They are stored in the `firmware` folder of [V2.6](V2.6/firmware/README.md); the README of the `firmware` folders of V2.1 to V2.5 links to them and lists their SHA256 values. V2.8 has its own pair of images in its [`firmware`](V2.8/firmware/README.md) folder, because the firmware of V2.8 also sets the brightness of the status LEDs (GPIO 16). V2.8.1 has the same pin assignment as V2.8 and its own pair of images in its [`firmware`](V2.8.1/firmware/README.md) folder. All images are built but have not yet been tested on real hardware. Details are in the README of each `firmware` folder.
 
-## Notes on the files
+</details>
+
+<a name="notes-on-the-files" id="notes-on-the-files"></a>
+
+<details>
+<summary><b>Notes on the files</b></summary>
 
 - The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - V2.1 to V2.6: the placement file (CPL) lists all 94 parts. The BOM lists 83 parts. The following 11 parts are missing in the BOM: the fuse holders F1, F3 and F4, the DC socket J2, the socket strips J8 and J9 for the microphone, the pin header J11, the output terminals J12 and J13, the slide switch SW1 and the push button SW2. The CPL file names these parts. All of them are through-hole parts, which are excluded from the BOM in the design.
@@ -128,6 +166,8 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 - Technical documentation: (coming soon)
 - 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
+
+</details>
 
 ---
 
@@ -140,11 +180,28 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V (Fassungen V2.1 bis V2.6: 5 bis 24 V). Die Firmware ist WLED. Das Modul ESP32-S3 (ESP32-S3-WROOM-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Die Platine misst die Versorgungsspannung, den Strom und die Temperatur.
 
+> **⚠️ Warnung**
+>
+> **Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
+>
+> **Von der Fertigung wird abgeraten: V2.1 bis V2.8.2.** Die Gründe stehen auf den Seiten dieser Fassungen.
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V2.8.3/README.md#deutsch">V2.8.3</a></td><td align="center">2026‑12‑26</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.3/schematic/">Schaltplan</a> · <a href="V2.8.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.3/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
 <img src="../images/LED-Controller-Mini_V2.8.3_3d.png" alt="3D-Ansicht des LED-Controllers Mini V2.8.3" width="640">
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
 
 *Fassung V2.8.3 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
-**Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
+</details>
 
 ## Funktionen
 
@@ -163,15 +220,11 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 | Datenausgänge gegen Überspannung geschützt <sub><sup>*10</sup></sub> | ✅ |
 | Stromversorgung 12–24 V <sub><sup>*11</sup></sub> | ✅ |
 | Onboard-USB-C-Anschluss <sub><sup>*12</sup></sub> | ✅ |
-| Lüfteranschluss | ❌ |
-| Bluetooth <sub><sup>*13</sup></sub> | ❌ |
-| LAN / PoE | ❌ |
-| Thread | ❌ |
-| Funk 433 / 868 MHz | ❌ |
-| DMX512 | ❌ |
-| Infrarot-Sender | ❌ |
-| Relaisausgang | ❌ |
-| Stromversorgung über USB-C Power Delivery | ❌ |
+
+Nicht vorhanden: Lüfteranschluss · Bluetooth (\*13) · LAN / PoE · Thread · Funk 433 / 868 MHz · DMX512 · Infrarot-Sender · Relaisausgang · Stromversorgung über USB-C Power Delivery.
+
+<details>
+<summary><b>Anmerkungen *1 bis *13</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
 <sub>*2 Zwei Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben. Ab V2.8.1: gerechneter Dauerwert 10 A gesamt, 5 A je Ausgang (Aufdruck „MAX. 10A TOTAL“).</sub><br>
@@ -187,6 +240,8 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 <sub>*12 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen.</sub><br>
 <sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
+</details>
+
 Größe der Platine: 94 × 61 mm.
 
 Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Max, Lite Dev, Max Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
@@ -195,28 +250,40 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Lite, Max, Lite Dev, Max De
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
-| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite Dev angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.6](V2.6/README.md#deutsch) | 26.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
-| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Versorgungsspannung nur noch 12 bis 24 V; Schaltregler LMR51610 für die 3,3-V-Versorgung anstelle des Linearreglers; eigene Sicherung für die DC-Buchse; Pegelwandler SN74AHCT540 und eine Schutzstufe in jedem Datenausgang; Status-LEDs von der Firmware dimmbar; Kupferstärke 2 oz auf allen Lagen; Aufdruck auf der Platine englisch |
-| [V2.8.1](V2.8.1/README.md#deutsch) | 19.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | ESD-Schutzdioden unmittelbar an den Ausgangsklemmen; Dämpfungswiderstände von 33 Ohm in den Datenausgängen; Eingangsklemme J1 für 30 A; Bereich vor der Antenne auf 15 mm verbreitert (Reset-Taster SW3 entfällt); mehr Masse-Vias; Vierleiter-Strommessung; 5-V-Versorgungsdioden mit geringeren Verlusten; X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; neue Stromwerte (10 A gesamt, 5 A je Ausgang) |
-| [V2.8.2](V2.8.2/README.md#deutsch) | 24.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | elektronische Sicherung gegen Überspannung und Überstrom in der 5-V-Versorgung; ESD-Grundschutz an der Stiftleiste J11; Schutzbaustein des USB-Anschlusses von der USB-Versorgung getrennt |
-| [V2.8.3](V2.8.3/README.md#deutsch) | 26.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | C73 am 5-V-Regler mit eigener Leiterbahn angeschlossen; überdeckte Kupferflächen; Lötstopplack-Stege von mindestens 0,20 mm (Nennmaß) |
+| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | älteste vorhandene Fassung: der erste Stand (V2.0) mit den Korrekturen desselben Tages (eigene Messleitungen vom INA226 zum Messwiderstand; Kondensator C34 direkt am Eingang des 5-V-Wandlers) |
+| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Widerstand R25 von 24 kΩ auf 24,9 kΩ geändert (5-V-Versorgung der Steuerelektronik bei 5,0 V statt 5,17 V); 240 Durchkontaktierungen aus den Leistungsflächen entfernt; Beschriftung auf der Platine an das Schema der Lite Dev angepasst (größere Beschriftung, Sicherungswerte aufgedruckt, Ausgänge zusätzlich auf der Unterseite beschriftet) |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 1,25 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.6](V2.6/README.md#deutsch) | 26.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Mikrofonanschlüsse um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt |
+| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Versorgungsspannung nur noch 12 bis 24 V; Schaltregler LMR51610 für die 3,3-V-Versorgung anstelle des Linearreglers; eigene Sicherung für die DC-Buchse; Pegelwandler SN74AHCT540 und eine Schutzstufe in jedem Datenausgang; Status-LEDs von der Firmware dimmbar; Kupferstärke 2 oz auf allen Lagen; Aufdruck auf der Platine englisch |
+| [V2.8.1](V2.8.1/README.md#deutsch) | 19.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | ESD-Schutzdioden unmittelbar an den Ausgangsklemmen; Dämpfungswiderstände von 33 Ohm in den Datenausgängen; Eingangsklemme J1 für 30 A; Bereich vor der Antenne auf 15 mm verbreitert (Reset-Taster SW3 entfällt); mehr Masse-Vias; Vierleiter-Strommessung; 5-V-Versorgungsdioden mit geringeren Verlusten; X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; neue Stromwerte (10 A gesamt, 5 A je Ausgang) |
+| [V2.8.2](V2.8.2/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | elektronische Sicherung gegen Überspannung und Überstrom in der 5-V-Versorgung; ESD-Grundschutz an der Stiftleiste J11; Schutzbaustein des USB-Anschlusses von der USB-Versorgung getrennt |
+| [V2.8.3](V2.8.3/README.md#deutsch) | 26.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | C73 am 5-V-Regler mit eigener Leiterbahn angeschlossen; überdeckte Kupferflächen; Lötstopplack-Stege von mindestens 0,20 mm (Nennmaß) |
 
-**Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.2):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist. Zum Wiedereinschalten müssen die 12–24-V-Versorgung und das USB-Kabel mindestens 5 Minuten getrennt sein (gerechnet, nicht gemessen). Bei Versorgung nur über USB liegt sie nicht im Stromweg. Einzelheiten stehen auf der [Seite der V2.8.2](V2.8.2/README.md#deutsch).
+**Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.2):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist.
 
 V2.8.3 ist die aktuelle Fassung; die Nummer V2.7 wurde nicht veröffentlicht. Die offenen Punkte der V2.8.3 stehen auf der [Seite der V2.8.3](V2.8.3/README.md#deutsch).
 
+**V2.8.2:** Der Ausgangskondensator C73 des 5-V-Reglers ist nur an der Ecke seines Pads angeschlossen, und die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Die Fertigung dieser Fassung wird nicht empfohlen; beide Punkte sind in der V2.8.3 behoben.
+
+<details>
+<summary><b>Hinweise zu den Fassungen</b></summary>
+
+**Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.2):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist. Zum Wiedereinschalten müssen die 12–24-V-Versorgung und das USB-Kabel mindestens 5 Minuten getrennt sein (gerechnet, nicht gemessen). Bei Versorgung nur über USB liegt sie nicht im Stromweg. Einzelheiten stehen auf der [Seite der V2.8.2](V2.8.2/README.md#deutsch).
+
 **V2.8.2:** Der Ausgangskondensator C73 des 5-V-Reglers ist nur an der Ecke seines Pads angeschlossen, und die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Die Fertigung dieser Fassung wird nicht empfohlen; beide Punkte sind in der V2.8.3 behoben. Die Abschnitte „Bekannte Punkte“ und „Was getestet ist“ unten beschreiben die V2.6.
+
+</details>
 
 ## Bekannte Fehler
 
 Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
-### V2.6
+<a name="v26-1" id="v26-1"></a>
+
+<details>
+<summary><b>V2.6 (15)</b></summary>
 
 - **Drei Stellen mit geringem Abstand zwischen einer Leiterbahn und einer Lötfläche.** Der Abstand beträgt 4,3 bis 5,0 mil (0,11 bis 0,13 mm) an U11 Pin 3, Q1 Pin 9 und U3 Pin 14. Das liegt über dem Mindestwert des Fertigers von 3,5 mil (0,09 mm), und die Prüfung der Entwurfsregeln meldet keinen Fehler.
 - **Name der Sicherungshalter in der Bestückungsdatei.** Die Sicherungshalter F1, F3 und F4 sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
@@ -242,6 +309,8 @@ Grenzen, die für alle Fassungen gelten:
 
 Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. An einer Platine wurde nichts gemessen.
 
+</details>
+
 ## Was getestet ist
 
 - In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
@@ -251,11 +320,19 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 - Nicht geprüft: der Spannungsabfall im Leistungsweg bei einer Versorgung mit 5 V und die Erwärmung in einem Gehäuse. Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Die elektromagnetische Verträglichkeit wurde nicht untersucht.
 - Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-## Firmware
+<a name="firmware-1" id="firmware-1"></a>
+
+<details>
+<summary><b>Firmware</b></summary>
 
 Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für die Fassungen V2.1 bis V2.6 gleich. Deshalb dient ein Paar fertiger Firmware-Images diesen Fassungen: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Sie liegen im Ordner `firmware` der [V2.6](V2.6/firmware/README.md#deutsch); die README der Ordner `firmware` der V2.1 bis V2.5 verweist darauf und nennt ihre SHA256-Werte. Die V2.8 hat ein eigenes Paar Images in ihrem Ordner [`firmware`](V2.8/firmware/README.md#deutsch), weil die Firmware der V2.8 zusätzlich die Helligkeit der Status-LEDs einstellt (GPIO 16). Die V2.8.1 hat dieselbe Pin-Belegung wie die V2.8 und ein eigenes Paar Images in ihrem Ordner [`firmware`](V2.8.1/firmware/README.md#deutsch). Alle Images sind gebaut, aber noch nicht auf echter Hardware getestet. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
-## Hinweise zu den Dateien
+</details>
+
+<a name="hinweise-zu-den-dateien" id="hinweise-zu-den-dateien"></a>
+
+<details>
+<summary><b>Hinweise zu den Dateien</b></summary>
 
 - Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - V2.1 bis V2.6: Die Bestückungsdatei (CPL) enthält alle 94 Bauteile. Die BOM enthält 83 Bauteile. Die folgenden 11 Bauteile fehlen in der BOM: die Sicherungshalter F1, F3 und F4, die DC-Buchse J2, die Buchsenleisten J8 und J9 für das Mikrofon, die Stiftleiste J11, die Ausgangsklemmen J12 und J13, der Schiebeschalter SW1 und der Taster SW2. Die CPL-Datei nennt diese Bauteile. Alle sind bedrahtete Bauteile, die im Entwurf von der BOM ausgenommen sind.
@@ -264,5 +341,7 @@ Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit
 - Technische Dokumentation: (folgt)
 - 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)
+
+</details>
 
 </details>

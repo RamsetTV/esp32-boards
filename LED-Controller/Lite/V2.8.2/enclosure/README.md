@@ -1,10 +1,9 @@
 # Enclosure for the LED-Controller Lite V2.8.2
 
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
 **Copy of the enclosure folder of [V2.8.1](../../V2.8.1/enclosure/README.md).** Outline, mounting holes and connectors of V2.8.2 are the same as in V2.8.1; the new parts are at most 1.8 mm high. The enclosure of V2.8.1 therefore applies unchanged; the text below describes it with the name V2.8.1.<br>
 *Kopie des Gehäuse-Ordners der V2.8.1. Umriss, Befestigungslöcher und Anschlüsse der V2.8.2 sind dieselben wie in der V2.8.1; die neuen Bauteile sind höchstens 1,8 mm hoch. Das Gehäuse der V2.8.1 gilt deshalb unverändert; der folgende Text beschreibt es mit dem Namen V2.8.1.*
-
-
-*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Lite V2.8.1](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
 
@@ -40,7 +39,10 @@ This folder contains the print files, the source files and the description for t
 
 Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123.6 mm in width with the wall tabs. The height is 36.6 mm with the flat lid and 46.6 mm with the lid for a fan.
 
-## Views
+<a name="views" id="views"></a>
+
+<details>
+<summary><b>Views</b></summary>
 
 ![Enclosure with the flat lid](images/lite_closed.png)
 
@@ -49,6 +51,8 @@ Outer dimensions of the enclosure: 99.6 × 99.6 mm without the wall tabs and 123
 ![Base with the board, without the lid](images/lite_open.png)
 
 The views are rendered from the print files and the body model of the board.
+
+</details>
 
 ## Print status
 
@@ -90,7 +94,10 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 - One wall has an opening for the cable to pin header J11.
 - The fuses and jumper JP3 are reachable when the lid is removed.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `lite_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `lite_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `lite_bauteile.scad` contains a simplified body model of all components of the V2.8.1 board. It is created from the layout data of V2.7; the parts that are new or moved on V2.8 and V2.8.1 (D17 to D20, FB3, C120, R9, R85, C71) are added at their V2.8.1 positions. It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English.
 
@@ -110,6 +117,8 @@ openscad -o lite_plug.stl -D "part=\"plug\"" lite_gehaeuse.scad
 ```
 
 The lids are modelled in the orientation for printing. The source file also contains light guides for the holes above the LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`) and the collision checks (`"check_..."`). This folder contains no print files for the light guides.
+
+</details>
 
 ## Known limitations
 
@@ -165,7 +174,10 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 
 Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Breite mit den Wandlaschen. Die Höhe beträgt 36,6 mm mit dem flachen Deckel und 46,6 mm mit dem Deckel für einen Lüfter.
 
-## Ansichten
+<a name="ansichten" id="ansichten"></a>
+
+<details>
+<summary><b>Ansichten</b></summary>
 
 ![Gehäuse mit dem flachen Deckel](images/lite_closed.png)
 
@@ -174,6 +186,8 @@ Außenmaße des Gehäuses: 99,6 × 99,6 mm ohne die Wandlaschen und 123,6 mm Bre
 ![Boden mit der Platine, ohne Deckel](images/lite_open.png)
 
 Die Ansichten sind aus den Druckdateien und dem Körpermodell der Platine erzeugt.
+
+</details>
 
 ## Druckstand
 
@@ -215,7 +229,10 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 - Eine Wand hat eine Öffnung für das Kabel zur Stiftleiste J11.
 - Die Sicherungen und der Jumper JP3 sind bei abgenommenem Deckel erreichbar.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `lite_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `lite_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `lite_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8.1. Es ist aus den Layoutdaten der V2.7 erzeugt; die Bauteile, die auf der V2.8 und V2.8.1 neu sind oder versetzt wurden (D17 bis D20, FB3, C120, R9, R85, C71), sind an ihrer Lage auf der V2.8.1 ergänzt. Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch.
 
@@ -235,6 +252,8 @@ openscad -o lite_plug.stl -D "part=\"plug\"" lite_gehaeuse.scad
 ```
 
 Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem Lichtleiter für die Löcher über den LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`) und die Kollisionsprüfungen (`"check_..."`). Für die Lichtleiter enthält dieser Ordner keine Druckdateien.
+
+</details>
 
 ## Bekannte Grenzen
 

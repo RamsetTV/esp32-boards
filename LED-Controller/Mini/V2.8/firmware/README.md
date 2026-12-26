@@ -76,7 +76,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 5. The full image is made with esptool 5 or later (with esptool 4 the command is `merge_bin`) from the files in the folder `.pio/build/led_controller_mini` and the file `boot_app0.bin` of the PlatformIO package `framework-arduinoespressif32` (folder `tools/partitions`):
    `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -91,6 +94,8 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 | USB D− / D+ (onboard USB-C port J3) | 19 / 20 |
 
 GPIO 0 is a strapping pin of the ESP32-S3 and is used as the BOOT button. GPIO 16 is not a strapping pin.
+
+</details>
 
 ---
 
@@ -160,6 +165,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche mit der Datei `LED-Controller-Mini_V2.8_WLED-16.0.1_update.bin` aufgespielt (manuelles OTA-Update). WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -175,7 +182,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 5. Das vollständige Image wird mit esptool 5 oder neuer (mit esptool 4 heißt der Befehl `merge_bin`) aus den Dateien im Ordner `.pio/build/led_controller_mini` und der Datei `boot_app0.bin` des PlatformIO-Pakets `framework-arduinoespressif32` (Ordner `tools/partitions`) erstellt:
    `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -190,5 +200,7 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 | USB D− / D+ (Onboard-USB-C-Anschluss J3) | 19 / 20 |
 
 GPIO 0 ist ein Strapping-Pin des ESP32-S3 und dient als BOOT-Taster. GPIO 16 ist kein Strapping-Pin.
+
+</details>
 
 </details>

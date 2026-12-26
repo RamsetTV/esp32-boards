@@ -91,7 +91,10 @@ The full image is made from the build results with esptool 5 or later (with espt
 - **Fan with 3 pins (jumper JP3 in position 2-3):** the PWM signal switches the ground connection of the fan. According to the circuit, the speed signal is then reliable only at 100 % speed.
 - **Standard WLED images:** an unmodified WLED image for the ESP32-S3 sends LED data on GPIO 16 until the LED outputs are set. On this board GPIO 16 controls the status LEDs, which flicker until then.
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -109,6 +112,8 @@ The full image is made from the build results with esptool 5 or later (with espt
 | USB D− / D+ (onboard USB-C port J3) | 19 / 20 |
 
 GPIO 0 and GPIO 46 are strapping pins of the ESP32-S3. The resistor R80 keeps GPIO 46 low during the start. The download mode with the BOOT button SW2 therefore works.
+
+</details>
 
 ---
 
@@ -183,6 +188,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Strommessung:** Der INA226 hat eigene Messleitungen zum Messwiderstand. Der Standardwert ist der Nennwert von 1,0 mΩ. Er wird geprüft, indem der von WLED angezeigte Strom mit dem Strom verglichen wird, der mit einem Multimeter gemessen wird.
 - **Status-LEDs:** Die Helligkeit wird unter „Usermods“, Gruppe „LED-Controller“, Feld „Status LED Brightness“ eingestellt.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Lite_V2.7_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -208,7 +215,10 @@ Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Ü
 - **Lüfter mit 3 Anschlüssen (Jumper JP3 in Stellung 2-3):** Das PWM-Signal schaltet die Masseverbindung des Lüfters. Nach der Schaltung ist das Drehzahlsignal dann nur bei 100 % Drehzahl verlässlich.
 - **Unveränderte WLED-Images:** Ein unverändertes WLED-Image für den ESP32-S3 sendet LED-Daten an GPIO 16, bis die LED-Ausgänge eingestellt sind. Auf dieser Platine steuert GPIO 16 die Status-LEDs, die bis dahin flackern.
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -226,5 +236,7 @@ Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Ü
 | USB D− / D+ (Onboard-USB-C-Anschluss J3) | 19 / 20 |
 
 GPIO 0 und GPIO 46 sind Strapping-Pins des ESP32-S3. Der Widerstand R80 hält GPIO 46 während des Starts auf Low. Dadurch funktioniert der Download-Modus mit dem BOOT-Taster SW2.
+
+</details>
 
 </details>

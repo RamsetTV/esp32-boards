@@ -73,7 +73,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 
 The full image is made from the build results with esptool 5 or later (with esptool 4 the command is `merge_bin`). The files `bootloader.bin`, `partitions.bin` and `firmware.bin` are in the folder `.pio/build/led_controller_mini` of the WLED folder. The file `boot_app0.bin` is in the folder `tools/partitions` of the PlatformIO package `framework-arduinoespressif32`. Command: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin assignment (identical for V2.1 to V2.6)
+<a name="pin-assignment-identical-for-v21-to-v26" id="pin-assignment-identical-for-v21-to-v26"></a>
+
+<details>
+<summary><b>Pin assignment (identical for V2.1 to V2.6)</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -85,6 +88,8 @@ The full image is made from the build results with esptool 5 or later (with espt
 | Motion sensor (pin header J11, pin 5) | 15 |
 | Temperature sensor U17 | 10 |
 | USB D− / D+ (onboard USB-C port) | 19 / 20 |
+
+</details>
 
 ---
 
@@ -150,6 +155,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 - **Strommessung:** Der INA226 hat eigene Messleitungen zum Messwiderstand. Der Standardwert ist der Nennwert von 1,0 mΩ. Er wird geprüft, indem der von WLED angezeigte Strom mit dem Strom verglichen wird, der mit einem Multimeter gemessen wird.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Mini_V2.6_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -166,7 +173,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 
 Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Übersetzens erstellt (mit esptool 4 heißt der Befehl `merge_bin`). Die Dateien `bootloader.bin`, `partitions.bin` und `firmware.bin` liegen im Ordner `.pio/build/led_controller_mini` des WLED-Ordners. Die Datei `boot_app0.bin` liegt im Ordner `tools/partitions` des PlatformIO-Pakets `framework-arduinoespressif32`. Befehl: `esptool --chip esp32s3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin-Belegung (gleich für V2.1 bis V2.6)
+<a name="pin-belegung-gleich-für-v21-bis-v26" id="pin-belegung-gleich-für-v21-bis-v26"></a>
+
+<details>
+<summary><b>Pin-Belegung (gleich für V2.1 bis V2.6)</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -178,5 +188,7 @@ Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Ü
 | Bewegungsmelder (Stiftleiste J11, Pin 5) | 15 |
 | Temperatursensor U17 | 10 |
 | USB D− / D+ (Onboard-USB-C-Anschluss) | 19 / 20 |
+
+</details>
 
 </details>

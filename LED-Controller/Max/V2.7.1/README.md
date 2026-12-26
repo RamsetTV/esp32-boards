@@ -1,8 +1,49 @@
+<img src="../../../images/banner/led-controller-max.jpg" width="100%" alt="LED-Controller Max V2.7.1">
+
 # LED-Controller Max V2.7.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.7.1 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7](../V2.7/README.md). Date of the revision: 2026-12-20.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+>
+> **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.7.1</td><td align="center">2026‑12‑20</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Max_V2.7.1_3d.png" alt="3D view of the LED-Controller Max V2.7.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_3d_top.png" width="100%" alt="Top side of the LED-Controller Max V2.7.1, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Max V2.7.1, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_top.png" width="100%" alt="Top side of the bare board LED-Controller Max V2.7.1, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Max V2.7.1, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -22,29 +63,68 @@
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
-**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+## Technical data
 
-<img src="../../images/LED-Controller-Max_V2.7.1_3d.png" alt="3D view of the LED-Controller Max V2.7.1" width="640">
+| Item | Value |
+|---|---|
+| ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB quad PSRAM), soldered; onboard USB-C port J20 for the firmware |
+| PCB | 4 copper layers, 2 oz on all layers, 100 × 100 mm, all parts on the top side |
+| Power supply | 12 to 24 V at the XT60 connector J1, at the screw terminal J21 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode 5.0SMDJ26A |
+| Outputs | eight outputs for LED strips at the screw terminals J12 to J19 (+, data, −), all at the supply voltage; outputs 1 to 4 and 5 to 8 form two groups, each with its own fuse (F1, F1b: 15 A) and its own current measurement; each output has a fuse F3 to F10 (7.5 A); the DC socket J2 has the fuse F11 (5 A) |
+| Level shifter | SN74HCT240 (U13) and a protection stage in each data output |
+| 5 V supply | LMR36520 (U10) for the control electronics |
+| 3.3 V supply | switching regulator LMR51610 (U21) |
+| Network | Wi-Fi; Ethernet with the W5500 (U23) at the RJ45 socket J22 |
+| Current measurement | two INA226 (U5 at 0x40, U9 at 0x41), one per group, each with a 1 mΩ measuring resistor (RS1, RS1b) |
+| Fan | connector J10 (4 pins, 12 V from its own converter LMR51606, U20, switchable through GPIO 46, PWM, tacho); jumper JP3 for a 4-pin or a 3-pin fan |
+| Sensors | temperature sensor DS18B20U (U17), infrared receiver TSOP4838 (U16), connectors for an INMP441 microphone module (J8, J9) and a motion sensor at the pin header J11 (which also carries I2C); input voltage on GPIO 3 |
+| Controls | slide switch SW1 (status LEDs), push buttons SW2 (BOOT, also the button for WLED) and SW3 (RESET); status LEDs and the LEDs of the RJ45 socket dimmable by the firmware |
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+## Currents
 
-<p>
-  <img src="../../images/LED-Controller-Max_V2.7.1_3d_top.png" alt="Top side of the LED-Controller Max V2.7.1, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Max_V2.7.1_3d_bottom.png" alt="Bottom side of the LED-Controller Max V2.7.1, seen from below, 3D view" width="49%">
-</p>
+- Each group of four outputs: at most 10 A continuous (group fuse F1 or F1b: 15 A). Each output: fuse 7.5 A.
+- In total at most 15.5 A continuous with the flat lid (no fan) and at most 19 A with the fan lid and a running fan, with the air inside the enclosure at up to 45 °C. Both limits hold for every split between the two groups as long as each group stays at or below 10 A. The limit is the temperature of the ESP32-S3 module on the warm board. <sub><sup>*11</sup></sub>
+- Planned in the firmware (not yet built): the brightness is reduced when the fan stops (no tacho signal while it should run) or when the temperature sensor U17 on the board reports overtemperature.
+- DC socket J2: 5 A (fuse F11).
+- The current values apply to 2 oz copper on all layers. They are calculated and have not been measured.
 
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+## Details
 
-<p>
-  <img src="../../images/LED-Controller-Max_V2.7.1_top.png" alt="Top side of the bare board LED-Controller Max V2.7.1, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Max_V2.7.1_bottom.png" alt="Bottom side of the bare board LED-Controller Max V2.7.1, seen from below, rendered from the Gerber files" width="49%">
-</p>
+<a name="gpio-assignment" id="gpio-assignment"></a>
 
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+<details>
+<summary><b>GPIO assignment</b></summary>
 
-V2.7.1 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7](../V2.7/README.md). Date of the revision: 2026-12-20.
+The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment). GPIO 35 drives LED output 8. For this reason the module must have quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
 
-## Changes from V2.7
+</details>
+
+<a name="circuit" id="circuit"></a>
+
+<details>
+<summary><b>Circuit</b></summary>
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (5)</b></summary>
+
+- The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection stage and the entry into the download mode.
+- Isolation of the network cable: the pins 9 and 10 of the RJ45 socket J22 are connected to the cable side inside the socket. On the board they are not used, but other copper is only about 0.64 mm away on all layers. By calculation, the isolation of 1500 V between network cable and board that the socket is specified for needs about 1.4 mm. The board therefore does not reach this value. The distance is taken from the Gerber files, not measured on a board. This is corrected in [V2.7.6](../V2.7.6/README.md).
+- The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter, the turn-on of the reverse-polarity protection, on the Max the crosstalk into the microphone, and the temperatures of the board at the current limits.
+- The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+
+</details>
+
+<a name="changes-from-v27" id="changes-from-v27"></a>
+
+<details>
+<summary><b>Changes from V2.7</b></summary>
 
 - ESD protection diodes sit directly at the output terminals. For outputs 1 to 4 the path was already short (5.95 mm) and stays. For outputs 5 to 8 the fuse column moves 1.14 mm to the left and the diodes move to the terminals. <sub><sup>*1</sup></sub>
 - Damping resistors of 1 kilohm in the data lines of outputs 7 and 8, at the source end, and the two data lines that ran next to the microphone line are moved away from it. <sub><sup>*2</sup></sub>
@@ -81,46 +161,7 @@ V2.7.1 is a revision of the [LED-Controller Max](../README.md). It is based on [
 <sub>*11 Calculated with a model of the four copper layers made from the board file: air inside the enclosure 45 °C, heat transfer 8 W/m²K per side with the flat lid and 11 W/m²K with the fan lid and a running fan, losses with the upper values of the datasheets. The limits hold for every split of the current between the two groups up to 10 A per group (worst case: one group at 10 A). Every part keeps its junction at least 15 K below its maximum temperature. For the ESP32-S3 module the data sheet gives a maximum ambient temperature of 85 °C; this value is used directly as the limit for the board under the module, without an extra margin, and the module sets the limit. The result depends strongly on the heat transfer: with 5 instead of 8 W/m²K the limit with the flat lid drops to about 6.5 A, with 8 instead of 11 W/m²K the limit with the fan lid drops to about 12 A. If the fan stands still, the values without fan apply. The values are calculated and have not been measured.</sub><br>
 <sub>*12 Capacitance values from the DC bias and temperature curves of the manufacturers, at the operating voltage and at the board temperature next to each capacitor at the current limits (67 to 78 °C, calculated). Each new capacitor reaches at least the effective capacitance of the earlier part, with two exceptions: the 22 µF capacitors at the 5 V regulator give 9.8 µF each at 5.3 V instead of 10.2 µF; with the loss of the earlier X5R parts at 77 °C both are about equal. The input capacitor C39 of the 3.3 V regulator changes from 22 µF (X5R) to 10 µF (X7R) and gives about 4.9 µF at 5.3 V instead of 10.1 µF; the data sheet of the regulator asks for at least 2.2 µF at the input, and C41 is connected in parallel. At the 3.3 V regulator (C42, C43) each 22 µF capacitor gives about 15 µF at 3.3 V and 77 °C (X5R before: 13.9 µF); the manufacturer specifies X7R with ±15 % over temperature, so the lowest possible value is 13.1 µF. All output capacitances stay above the minimum values in the data sheets of the regulators. Current loop at the output of the fan converter (capacitor, ground of the converter, inductor) for the nearest capacitor: 17.5 mm instead of 18.2 mm.</sub>
 
-## Technical data
-
-| Item | Value |
-|---|---|
-| ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB quad PSRAM), soldered; onboard USB-C port J20 for the firmware |
-| PCB | 4 copper layers, 2 oz on all layers, 100 × 100 mm, all parts on the top side |
-| Power supply | 12 to 24 V at the XT60 connector J1, at the screw terminal J21 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode 5.0SMDJ26A |
-| Outputs | eight outputs for LED strips at the screw terminals J12 to J19 (+, data, −), all at the supply voltage; outputs 1 to 4 and 5 to 8 form two groups, each with its own fuse (F1, F1b: 15 A) and its own current measurement; each output has a fuse F3 to F10 (7.5 A); the DC socket J2 has the fuse F11 (5 A) |
-| Level shifter | SN74HCT240 (U13) and a protection stage in each data output |
-| 5 V supply | LMR36520 (U10) for the control electronics |
-| 3.3 V supply | switching regulator LMR51610 (U21) |
-| Network | Wi-Fi; Ethernet with the W5500 (U23) at the RJ45 socket J22 |
-| Current measurement | two INA226 (U5 at 0x40, U9 at 0x41), one per group, each with a 1 mΩ measuring resistor (RS1, RS1b) |
-| Fan | connector J10 (4 pins, 12 V from its own converter LMR51606, U20, switchable through GPIO 46, PWM, tacho); jumper JP3 for a 4-pin or a 3-pin fan |
-| Sensors | temperature sensor DS18B20U (U17), infrared receiver TSOP4838 (U16), connectors for an INMP441 microphone module (J8, J9) and a motion sensor at the pin header J11 (which also carries I2C); input voltage on GPIO 3 |
-| Controls | slide switch SW1 (status LEDs), push buttons SW2 (BOOT, also the button for WLED) and SW3 (RESET); status LEDs and the LEDs of the RJ45 socket dimmable by the firmware |
-
-## Currents
-
-- Each group of four outputs: at most 10 A continuous (group fuse F1 or F1b: 15 A). Each output: fuse 7.5 A.
-- In total at most 15.5 A continuous with the flat lid (no fan) and at most 19 A with the fan lid and a running fan, with the air inside the enclosure at up to 45 °C. Both limits hold for every split between the two groups as long as each group stays at or below 10 A. The limit is the temperature of the ESP32-S3 module on the warm board. <sub><sup>*11</sup></sub>
-- Planned in the firmware (not yet built): the brightness is reduced when the fan stops (no tacho signal while it should run) or when the temperature sensor U17 on the board reports overtemperature.
-- DC socket J2: 5 A (fuse F11).
-- The current values apply to 2 oz copper on all layers. They are calculated and have not been measured.
-
-## GPIO assignment
-
-The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment). GPIO 35 drives LED output 8. For this reason the module must have quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
-
-## Circuit
-
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
-
-## Open points
-
-- The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection stage and the entry into the download mode.
-- Isolation of the network cable: the pins 9 and 10 of the RJ45 socket J22 are connected to the cable side inside the socket. On the board they are not used, but other copper is only about 0.64 mm away on all layers. By calculation, the isolation of 1500 V between network cable and board that the socket is specified for needs about 1.4 mm. The board therefore does not reach this value. The distance is taken from the Gerber files, not measured on a board. This is corrected in [V2.7.6](../V2.7.6/README.md).
-- The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
-- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter, the turn-on of the reverse-polarity protection, on the Max the crosstalk into the microphone, and the temperatures of the board at the current limits.
-- The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+</details>
 
 ## Files
 
@@ -140,7 +181,47 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Max V2.7.1
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.7.1 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7](../V2.7/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+>
+> **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.7.1</td><td align="center">2026‑12‑20</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Max_V2.7.1_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Max V2.7.1, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Max V2.7.1, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Max V2.7.1, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max_V2.7.1_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Max V2.7.1, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -160,29 +241,68 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
-**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+## Technische Daten
 
-<img src="../../images/LED-Controller-Max_V2.7.1_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.1" width="640">
+| Punkt | Wert |
+|---|---|
+| ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB Quad-PSRAM), aufgelötet; Onboard-USB-C-Anschluss J20 für die Firmware |
+| Platine | 4 Kupferlagen, 2 oz auf allen Lagen, 100 × 100 mm, alle Bauteile auf der Oberseite |
+| Versorgung | 12 bis 24 V am XT60-Anschluss J1, an der Schraubklemme J21 oder an der DC-Buchse J2; Verpolschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode 5.0SMDJ26A |
+| Ausgänge | acht Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J19 (+, Daten, −), alle mit der Versorgungsspannung; die Ausgänge 1 bis 4 und 5 bis 8 bilden zwei Gruppen mit je eigener Sicherung (F1, F1b: 15 A) und eigener Strommessung; jeder Ausgang hat eine Sicherung F3 bis F10 (7,5 A); die DC-Buchse J2 hat die Sicherung F11 (5 A) |
+| Pegelwandler | SN74HCT240 (U13) und eine Schutzstufe in jedem Datenausgang |
+| 5-V-Versorgung | LMR36520 (U10) für die Steuerelektronik |
+| 3,3-V-Versorgung | Schaltregler LMR51610 (U21) |
+| Netzwerk | WLAN; Ethernet mit dem W5500 (U23) an der RJ45-Buchse J22 |
+| Strommessung | zwei INA226 (U5 an 0x40, U9 an 0x41), einer je Gruppe, jeder mit einem 1-mΩ-Messwiderstand (RS1, RS1b) |
+| Lüfter | Anschluss J10 (4 Pins, 12 V aus einem eigenen Wandler LMR51606, U20, über GPIO 46 abschaltbar, PWM, Tacho); Jumper JP3 für einen Lüfter mit 4 oder 3 Anschlüssen |
+| Sensoren | Temperatursensor DS18B20U (U17), Infrarot-Empfänger TSOP4838 (U16), Anschlüsse für ein Mikrofonmodul INMP441 (J8, J9) und einen Bewegungsmelder an der Stiftleiste J11 (die auch I2C führt); Eingangsspannung an GPIO 3 |
+| Bedienung | Schiebeschalter SW1 (Status-LEDs), Taster SW2 (BOOT, zugleich Taster für WLED) und SW3 (RESET); Status-LEDs und die LEDs der RJ45-Buchse von der Firmware dimmbar |
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+## Ströme
 
-<p>
-  <img src="../../images/LED-Controller-Max_V2.7.1_3d_top.png" alt="Oberseite des LED-Controllers Max V2.7.1, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Max_V2.7.1_3d_bottom.png" alt="Unterseite des LED-Controllers Max V2.7.1, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
+- Jede Gruppe aus vier Ausgängen: höchstens 10 A Dauerstrom (Gruppensicherung F1 bzw. F1b: 15 A). Jeder Ausgang: Sicherung 7,5 A.
+- Insgesamt höchstens 15,5 A Dauerstrom mit flachem Deckel (ohne Lüfter) und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, bei Luft im Gehäuse bis 45 °C. Beide Grenzen gelten für jede Aufteilung auf die beiden Gruppen, solange jede Gruppe höchstens 10 A führt. Die Grenze ist die Temperatur des ESP32-S3-Moduls auf der warmen Platine. <sub><sup>*11</sup></sub>
+- In der Firmware geplant (noch nicht gebaut): Die Helligkeit wird gesenkt, wenn der Lüfter steht (kein Tachosignal, obwohl er laufen soll) oder wenn der Temperatursensor U17 auf der Platine Übertemperatur meldet.
+- DC-Buchse J2: 5 A (Sicherung F11).
+- Die Stromwerte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+## Einzelheiten
 
-<p>
-  <img src="../../images/LED-Controller-Max_V2.7.1_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max V2.7.1, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Max_V2.7.1_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max V2.7.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
+<a name="gpio-belegung" id="gpio-belegung"></a>
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+<details>
+<summary><b>GPIO-Belegung</b></summary>
 
-Die V2.7.1 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7](../V2.7/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch). GPIO 35 steuert den LED-Ausgang 8. Das Modul muss deshalb Quad-PSRAM haben (N8R2); ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
 
-## Änderungen gegenüber der V2.7
+</details>
+
+<a name="schaltung" id="schaltung"></a>
+
+<details>
+<summary><b>Schaltung</b></summary>
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (5)</b></summary>
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
+- Isolation des Netzwerkkabels: Die Stifte 9 und 10 der RJ45-Buchse J22 sind in der Buchse mit der Kabelseite verbunden. Auf der Platine sind sie nicht benutzt, anderes Kupfer liegt aber auf allen Lagen nur etwa 0,64 mm entfernt. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine, für die die Buchse angegeben ist, sind rechnerisch etwa 1,4 mm nötig. Die Platine erreicht diesen Wert deshalb nicht. Der Abstand stammt aus den Gerber-Dateien, nicht aus einer Messung an einer Platine. Das ist in der [V2.7.6](../V2.7.6/README.md#deutsch) berichtigt.
+- Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, beim Max das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen.
+- Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+</details>
+
+<a name="änderungen-gegenüber-der-v27" id="änderungen-gegenüber-der-v27"></a>
+
+<details>
+<summary><b>Änderungen gegenüber der V2.7</b></summary>
 
 - ESD-Schutzdioden sitzen unmittelbar an den Ausgangsklemmen. Bei den Ausgängen 1 bis 4 war der Weg schon kurz (5,95 mm) und bleibt. Bei den Ausgängen 5 bis 8 rückt die Sicherungsspalte 1,14 mm nach links, und die Dioden rücken an die Klemmen. <sub><sup>*1</sup></sub>
 - Dämpfungswiderstände von 1 Kiloohm in den Datenleitungen der Ausgänge 7 und 8, am Quellenende, und die beiden Datenleitungen, die neben der Mikrofonleitung verliefen, sind von ihr weggerückt. <sub><sup>*2</sup></sub>
@@ -219,46 +339,7 @@ Die V2.7.1 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 <sub>*11 Gerechnet mit einem Modell der vier Kupferlagen aus der Platinendatei: Luft im Gehäuse 45 °C, Wärmeübergang 8 W/m²K je Seite mit flachem Deckel und 11 W/m²K mit Lüfterdeckel und laufendem Lüfter, Verluste mit den oberen Datenblattwerten. Die Grenzen gelten für jede Aufteilung des Stroms auf die beiden Gruppen bis 10 A je Gruppe (ungünstigster Fall: eine Gruppe mit 10 A). Jedes Bauteil bleibt mit seiner Sperrschicht mindestens 15 K unter seiner Höchsttemperatur. Für das ESP32-S3-Modul nennt das Datenblatt eine höchste Umgebungstemperatur von 85 °C; dieser Wert gilt ohne zusätzliche Reserve als Grenze für die Platine unter dem Modul, und das Modul setzt die Grenze. Das Ergebnis hängt stark vom Wärmeübergang ab: Mit 5 statt 8 W/m²K sinkt die Grenze mit flachem Deckel auf etwa 6,5 A, mit 8 statt 11 W/m²K die Grenze mit Lüfterdeckel auf etwa 12 A. Steht der Lüfter still, gelten die Werte ohne Lüfter. Die Werte sind gerechnet und nicht gemessen.</sub><br>
 <sub>*12 Kapazitätswerte aus den Kennlinien der Hersteller für Gleichspannung und Temperatur, bei Betriebsspannung und bei der Platinentemperatur neben dem jeweiligen Kondensator an den Stromgrenzen (67 bis 78 °C, gerechnet). Jeder neue Kondensator erreicht mindestens die wirksame Kapazität des alten Teils, mit zwei Ausnahmen: Die 22-µF-Kondensatoren am 5-V-Regler liefern bei 5,3 V je 9,8 µF statt 10,2 µF; mit dem Verlust der alten X5R-Teile bei 77 °C sind beide etwa gleich. Der Eingangskondensator C39 des 3,3-V-Reglers wechselt von 22 µF (X5R) auf 10 µF (X7R) und liefert bei 5,3 V etwa 4,9 µF statt 10,1 µF; das Datenblatt des Reglers verlangt am Eingang mindestens 2,2 µF, und C41 liegt parallel. Am 3,3-V-Regler (C42, C43) liefert jeder 22-µF-Kondensator bei 3,3 V und 77 °C etwa 15 µF (X5R vorher: 13,9 µF); der Hersteller gibt X7R mit ±15 % über die Temperatur an, der kleinstmögliche Wert ist deshalb 13,1 µF. Alle Ausgangskapazitäten bleiben über den Mindestwerten in den Datenblättern der Regler. Stromkreis am Ausgang des Lüfterreglers (Kondensator, Masse des Reglers, Spule) für den nächsten Kondensator: 17,5 mm statt 18,2 mm.</sub>
 
-## Technische Daten
-
-| Punkt | Wert |
-|---|---|
-| ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB Quad-PSRAM), aufgelötet; Onboard-USB-C-Anschluss J20 für die Firmware |
-| Platine | 4 Kupferlagen, 2 oz auf allen Lagen, 100 × 100 mm, alle Bauteile auf der Oberseite |
-| Versorgung | 12 bis 24 V am XT60-Anschluss J1, an der Schraubklemme J21 oder an der DC-Buchse J2; Verpolschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode 5.0SMDJ26A |
-| Ausgänge | acht Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J19 (+, Daten, −), alle mit der Versorgungsspannung; die Ausgänge 1 bis 4 und 5 bis 8 bilden zwei Gruppen mit je eigener Sicherung (F1, F1b: 15 A) und eigener Strommessung; jeder Ausgang hat eine Sicherung F3 bis F10 (7,5 A); die DC-Buchse J2 hat die Sicherung F11 (5 A) |
-| Pegelwandler | SN74HCT240 (U13) und eine Schutzstufe in jedem Datenausgang |
-| 5-V-Versorgung | LMR36520 (U10) für die Steuerelektronik |
-| 3,3-V-Versorgung | Schaltregler LMR51610 (U21) |
-| Netzwerk | WLAN; Ethernet mit dem W5500 (U23) an der RJ45-Buchse J22 |
-| Strommessung | zwei INA226 (U5 an 0x40, U9 an 0x41), einer je Gruppe, jeder mit einem 1-mΩ-Messwiderstand (RS1, RS1b) |
-| Lüfter | Anschluss J10 (4 Pins, 12 V aus einem eigenen Wandler LMR51606, U20, über GPIO 46 abschaltbar, PWM, Tacho); Jumper JP3 für einen Lüfter mit 4 oder 3 Anschlüssen |
-| Sensoren | Temperatursensor DS18B20U (U17), Infrarot-Empfänger TSOP4838 (U16), Anschlüsse für ein Mikrofonmodul INMP441 (J8, J9) und einen Bewegungsmelder an der Stiftleiste J11 (die auch I2C führt); Eingangsspannung an GPIO 3 |
-| Bedienung | Schiebeschalter SW1 (Status-LEDs), Taster SW2 (BOOT, zugleich Taster für WLED) und SW3 (RESET); Status-LEDs und die LEDs der RJ45-Buchse von der Firmware dimmbar |
-
-## Ströme
-
-- Jede Gruppe aus vier Ausgängen: höchstens 10 A Dauerstrom (Gruppensicherung F1 bzw. F1b: 15 A). Jeder Ausgang: Sicherung 7,5 A.
-- Insgesamt höchstens 15,5 A Dauerstrom mit flachem Deckel (ohne Lüfter) und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, bei Luft im Gehäuse bis 45 °C. Beide Grenzen gelten für jede Aufteilung auf die beiden Gruppen, solange jede Gruppe höchstens 10 A führt. Die Grenze ist die Temperatur des ESP32-S3-Moduls auf der warmen Platine. <sub><sup>*11</sup></sub>
-- In der Firmware geplant (noch nicht gebaut): Die Helligkeit wird gesenkt, wenn der Lüfter steht (kein Tachosignal, obwohl er laufen soll) oder wenn der Temperatursensor U17 auf der Platine Übertemperatur meldet.
-- DC-Buchse J2: 5 A (Sicherung F11).
-- Die Stromwerte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
-
-## GPIO-Belegung
-
-Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch). GPIO 35 steuert den LED-Ausgang 8. Das Modul muss deshalb Quad-PSRAM haben (N8R2); ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
-
-## Schaltung
-
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
-
-## Offene Punkte
-
-- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
-- Isolation des Netzwerkkabels: Die Stifte 9 und 10 der RJ45-Buchse J22 sind in der Buchse mit der Kabelseite verbunden. Auf der Platine sind sie nicht benutzt, anderes Kupfer liegt aber auf allen Lagen nur etwa 0,64 mm entfernt. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine, für die die Buchse angegeben ist, sind rechnerisch etwa 1,4 mm nötig. Die Platine erreicht diesen Wert deshalb nicht. Der Abstand stammt aus den Gerber-Dateien, nicht aus einer Messung an einer Platine. Das ist in der [V2.7.6](../V2.7.6/README.md#deutsch) berichtigt.
-- Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
-- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, beim Max das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen.
-- Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+</details>
 
 ## Dateien
 

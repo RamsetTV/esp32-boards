@@ -1,10 +1,62 @@
+<img src="../../../images/banner/led-controller-lite.jpg" width="100%" alt="LED-Controller Lite V2.8.3">
+
 # LED-Controller Lite V2.8.3
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.8.3 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.2](../V2.8.2/README.md). Date of the revision: 2026-12-23.
 
-**Newer revision: [V2.8.4](../V2.8.4/README.md).** It adds blocking diodes for the status LEDs of the outputs. The 11 A named below require the fan lid and a running fan; the firmware of this folder does not react to a stopped fan. The firmware of V2.8.4 monitors the fan and also fits V2.8.3 (same pins). Manufacturing V2.8.4 is not recommended either; the current revision is [V2.8.5](../V2.8.5/README.md).
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+>
+> **Newer revision: [V2.8.4](../V2.8.4/README.md).** It adds blocking diodes for the status LEDs of the outputs. The 11 A named below require the fan lid and a running fan; the firmware of this folder does not react to a stopped fan. The firmware of V2.8.4 monitors the fan and also fits V2.8.3 (same pins). Manufacturing V2.8.4 is not recommended either; the current revision is [V2.8.5](../V2.8.5/README.md).
+>
+> **Note on the current measurement (2026-12-24): manufacturing this revision is not recommended.** [Details](#notes-on-this-revision)
+>
+> **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.8.3</td><td align="center">2026‑12‑23</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Lite_V2.8.3_3d.png" alt="3D view of the LED-Controller Lite V2.8.3" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_3d_top.png" width="100%" alt="Top side of the LED-Controller Lite V2.8.3, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Lite V2.8.3, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_top.png" width="100%" alt="Top side of the bare board LED-Controller Lite V2.8.3, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Lite V2.8.3, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<a name="notes-on-this-revision" id="notes-on-this-revision"></a>
+
+<details>
+<summary><b>Notes on this revision</b></summary>
+
+**Note on the current measurement (2026-12-24): manufacturing this revision is not recommended.** One measuring line of the current measurement (from the measuring resistor RS1 to U5) runs for about 5 mm at a distance of only 0.05 mm beside the supply copper of the same net. Such a narrow gap cannot be manufactured reliably. Where it closes, the displayed current and power are up to about 12 to 17 % too high (calculated, not measured). The current paths and the fuses are not affected. The fault is corrected in [V2.8.5](../V2.8.5/README.md). The design rule check does not report it, because it does not check distances within the same net.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -21,48 +73,18 @@
 | Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware built <sub><sup>*5</sup></sub> | ⚠️ | | |
 
+<details>
+<summary><b>Notes *1 to *5</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 All parts are the same as in V2.8.2 and were checked there. The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked without deviation.</sub><br>
 <sub>*2 Checked with the Gerber files of V2.8.2. Copper, solder mask, solder paste, holes and outline of V2.8.3 are identical to them; only the printed text has changed. Not passed: the gap at the measuring line, see the note below.</sub><br>
 <sub>*3 Calculated for V2.8.2, not measured; parts and copper are the same: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.3 are the same.</sub><br>
 <sub>*5 Image of V2.8.1; the pin assignment of V2.8.3 is the same.</sub>
+
+</details>
 <!-- /checks -->
-
-**Note on the current measurement (2026-12-24): manufacturing this revision is not recommended.** One measuring line of the current measurement (from the measuring resistor RS1 to U5) runs for about 5 mm at a distance of only 0.05 mm beside the supply copper of the same net. Such a narrow gap cannot be manufactured reliably. Where it closes, the displayed current and power are up to about 12 to 17 % too high (calculated, not measured). The current paths and the fuses are not affected. The fault is corrected in [V2.8.5](../V2.8.5/README.md). The design rule check does not report it, because it does not check distances within the same net.
-
-**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
-
-<img src="../../images/LED-Controller-Lite_V2.8.3_3d.png" alt="3D view of the LED-Controller Lite V2.8.3" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.8.3_3d_top.png" alt="Top side of the LED-Controller Lite V2.8.3, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.8.3_3d_bottom.png" alt="Bottom side of the LED-Controller Lite V2.8.3, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.8.3_top.png" alt="Top side of the bare board LED-Controller Lite V2.8.3, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.8.3_bottom.png" alt="Bottom side of the bare board LED-Controller Lite V2.8.3, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V2.8.3 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.2](../V2.8.2/README.md). Date of the revision: 2026-12-23.
-
-## Changes from V2.8.2
-
-- The placement file (CPL) for JLCPCB contains the correct rotation of the input capacitors C8 and C9. <sub><sup>*1</sup></sub>
-- Four corrections of the text printed on the board. <sub><sup>*2</sup></sub>
-- The new revision number is printed on the board.
-
-The circuit, the parts, the copper layers, the solder mask and the holes are the same as in V2.8.2.
-
-<sub>*1 270° instead of 90°. The JLCPCB library shows this capacitor (C542207) turned by 180° compared with the footprint of the board. In the files of V2.8.1 and V2.8.2 from before 2026-12-23 the value was 90°; assembled with these files, the capacitors would probably have been placed with reversed polarity.</sub><br>
-<sub>*2 The frame line at the outputs no longer runs through the text "OUTPUT 1-4". The minus sign at one output terminal, the text "J1 15A - J2 5A" and the designator J1 are moved by at most 0.5 mm and no longer touch the outlines of the parts beside them.</sub>
 
 ## Ratings
 
@@ -72,17 +94,45 @@ Calculated continuous ratings (design, not yet measured) in a closed enclosure (
 
 The technical data of [V2.8.1](../V2.8.1/README.md#technical-data) apply, with the [changes of V2.8.2](../V2.8.2/README.md#changes-from-v281). The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
-## Circuit
+## Details
+
+<a name="circuit" id="circuit"></a>
+
+<details>
+<summary><b>Circuit</b></summary>
 
 The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
 
-## Open points
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points (5)</b></summary>
 
 - The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
 - The enclosure is the one of V2.8.1 (outline, mounting holes and connectors are unchanged; the parts added since then are at most 1.8 mm high). It is in [`enclosure/`](enclosure/README.md) as a copy. It is a design and not verified by a print.
+
+</details>
+
+## Changes from V2.8.2
+
+- The placement file (CPL) for JLCPCB contains the correct rotation of the input capacitors C8 and C9. <sub><sup>*1</sup></sub>
+- Four corrections of the text printed on the board. <sub><sup>*2</sup></sub>
+- The new revision number is printed on the board.
+
+The circuit, the parts, the copper layers, the solder mask and the holes are the same as in V2.8.2.
+
+<details>
+<summary><b>Notes *1 to *2</b></summary>
+
+<sub>*1 270° instead of 90°. The JLCPCB library shows this capacitor (C542207) turned by 180° compared with the footprint of the board. In the files of V2.8.1 and V2.8.2 from before 2026-12-23 the value was 90°; assembled with these files, the capacitors would probably have been placed with reversed polarity.</sub><br>
+<sub>*2 The frame line at the outputs no longer runs through the text "OUTPUT 1-4". The minus sign at one output terminal, the text "J1 15A - J2 5A" and the designator J1 are moved by at most 0.5 mm and no longer touch the outlines of the parts beside them.</sub>
+
+</details>
 
 ## Files
 
@@ -102,9 +152,62 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Lite V2.8.3
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.8.3 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8.2](../V2.8.2/README.md#deutsch) auf. Datum der Fassung: 23.12.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+>
+> **Neuere Fassung: [V2.8.4](../V2.8.4/README.md#deutsch).** [Einzelheiten](#hinweise-zu-dieser-fassung)
+>
+> **Hinweis zur Strommessung (24.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** [Einzelheiten](#hinweise-zu-dieser-fassung)
+>
+> **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.8.3</td><td align="center">2026‑12‑23</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Lite_V2.8.3_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.3" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Lite V2.8.3, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Lite V2.8.3, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.8.3, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite_V2.8.3_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.8.3, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
+
+<details>
+<summary><b>Hinweise zu dieser Fassung</b></summary>
 
 **Neuere Fassung: [V2.8.4](../V2.8.4/README.md#deutsch).** Sie ergänzt Sperrdioden für die Kontroll-LEDs der Ausgänge. Die unten genannten 11 A setzen den Lüfterdeckel und einen laufenden Lüfter voraus; die Firmware dieses Ordners reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.8.4 überwacht den Lüfter und passt auch zur V2.8.3 (gleiche Pins). Auch die Fertigung der V2.8.4 wird nicht empfohlen; die aktuelle Fassung ist die [V2.8.5](../V2.8.5/README.md#deutsch).
+
+**Hinweis zur Strommessung (24.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Eine Messleitung der Strommessung (vom Messwiderstand RS1 zu U5) läuft auf rund 5 mm Länge mit nur 0,05 mm Abstand neben dem Versorgungskupfer desselben Netzes. Ein so schmaler Spalt lässt sich nicht zuverlässig fertigen. Wo er sich schließt, werden Strom und Leistung bis zu etwa 12 bis 17 % zu hoch angezeigt (gerechnet, nicht gemessen). Die Strompfade und die Sicherungen sind nicht betroffen. Der Fehler ist in der [V2.8.5](../V2.8.5/README.md#deutsch) behoben. Die Regelprüfung meldet ihn nicht, weil sie Abstände innerhalb desselben Netzes nicht prüft.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -121,48 +224,18 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 | Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware erstellt <sub><sup>*5</sup></sub> | ⚠️ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *5</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Alle Bauteile sind dieselben wie bei der V2.8.2 und dort geprüft. Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind ohne Abweichung geprüft.</sub><br>
 <sub>*2 Geprüft mit den Gerber-Dateien der V2.8.2. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss der V2.8.3 sind damit identisch; nur der Aufdruck ist geändert. Nicht bestanden: der Spalt an der Messleitung, siehe Hinweis unten.</sub><br>
 <sub>*3 Gerechnet für die V2.8.2, nicht gemessen; Bauteile und Kupfer sind gleich: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.3 sind gleich.</sub><br>
 <sub>*5 Image der V2.8.1; die Pinbelegung der V2.8.3 ist gleich.</sub>
+
+</details>
 <!-- /checks -->
-
-**Hinweis zur Strommessung (24.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Eine Messleitung der Strommessung (vom Messwiderstand RS1 zu U5) läuft auf rund 5 mm Länge mit nur 0,05 mm Abstand neben dem Versorgungskupfer desselben Netzes. Ein so schmaler Spalt lässt sich nicht zuverlässig fertigen. Wo er sich schließt, werden Strom und Leistung bis zu etwa 12 bis 17 % zu hoch angezeigt (gerechnet, nicht gemessen). Die Strompfade und die Sicherungen sind nicht betroffen. Der Fehler ist in der [V2.8.5](../V2.8.5/README.md#deutsch) behoben. Die Regelprüfung meldet ihn nicht, weil sie Abstände innerhalb desselben Netzes nicht prüft.
-
-**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
-
-<img src="../../images/LED-Controller-Lite_V2.8.3_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.3" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.8.3_3d_top.png" alt="Oberseite des LED-Controllers Lite V2.8.3, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.8.3_3d_bottom.png" alt="Unterseite des LED-Controllers Lite V2.8.3, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite_V2.8.3_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite V2.8.3, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Lite_V2.8.3_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite V2.8.3, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V2.8.3 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8.2](../V2.8.2/README.md#deutsch) auf. Datum der Fassung: 23.12.2026.
-
-## Änderungen gegenüber der V2.8.2
-
-- Die Bestückungsdatei (CPL) für JLCPCB enthält die richtige Drehung der Eingangskondensatoren C8 und C9. <sub><sup>*1</sup></sub>
-- Vier Korrekturen am Aufdruck der Platine. <sub><sup>*2</sup></sub>
-- Die neue Fassungsnummer ist auf der Platine gedruckt.
-
-Schaltung, Bauteile, Kupferlagen, Lötstopplack und Bohrungen sind dieselben wie bei der V2.8.2.
-
-<sub>*1 270° statt 90°. In der Bibliothek von JLCPCB ist dieser Kondensator (C542207) gegenüber dem Footprint der Platine um 180° gedreht. In den Dateien der V2.8.1 und der V2.8.2 vor dem 23.12.2026 stand 90°; mit diesen Dateien wären die Kondensatoren voraussichtlich verpolt bestückt worden.</sub><br>
-<sub>*2 Die Rahmenlinie an den Ausgängen läuft nicht mehr durch den Text „OUTPUT 1-4“. Das Minuszeichen an einer Ausgangsklemme, der Text „J1 15A - J2 5A“ und der Bezeichner J1 sind um höchstens 0,5 mm versetzt und berühren die Umrisse der benachbarten Bauteile nicht mehr.</sub>
 
 ## Belastbarkeit
 
@@ -172,17 +245,45 @@ Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (
 
 Es gelten die technischen Daten der [V2.8.1](../V2.8.1/README.md#deutsch) mit den [Änderungen der V2.8.2](../V2.8.2/README.md#deutsch). Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
 
-## Schaltung
+## Einzelheiten
+
+<a name="schaltung" id="schaltung"></a>
+
+<details>
+<summary><b>Schaltung</b></summary>
 
 Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
 
-## Offene Punkte
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte (5)</b></summary>
 
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
 - Das Gehäuse ist das der V2.8.1 (Umriss, Befestigungslöcher und Anschlüsse sind unverändert; die seither neuen Bauteile sind höchstens 1,8 mm hoch). Es liegt als Kopie in [`enclosure/`](enclosure/README.md#deutsch). Es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+</details>
+
+## Änderungen gegenüber der V2.8.2
+
+- Die Bestückungsdatei (CPL) für JLCPCB enthält die richtige Drehung der Eingangskondensatoren C8 und C9. <sub><sup>*1</sup></sub>
+- Vier Korrekturen am Aufdruck der Platine. <sub><sup>*2</sup></sub>
+- Die neue Fassungsnummer ist auf der Platine gedruckt.
+
+Schaltung, Bauteile, Kupferlagen, Lötstopplack und Bohrungen sind dieselben wie bei der V2.8.2.
+
+<details>
+<summary><b>Anmerkungen *1 bis *2</b></summary>
+
+<sub>*1 270° statt 90°. In der Bibliothek von JLCPCB ist dieser Kondensator (C542207) gegenüber dem Footprint der Platine um 180° gedreht. In den Dateien der V2.8.1 und der V2.8.2 vor dem 23.12.2026 stand 90°; mit diesen Dateien wären die Kondensatoren voraussichtlich verpolt bestückt worden.</sub><br>
+<sub>*2 Die Rahmenlinie an den Ausgängen läuft nicht mehr durch den Text „OUTPUT 1-4“. Das Minuszeichen an einer Ausgangsklemme, der Text „J1 15A - J2 5A“ und der Bezeichner J1 sind um höchstens 0,5 mm versetzt und berühren die Umrisse der benachbarten Bauteile nicht mehr.</sub>
+
+</details>
 
 ## Dateien
 

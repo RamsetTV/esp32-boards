@@ -72,7 +72,10 @@ The enclosure is designed for wall mounting with the output terminals J12 to J15
 - The lid has holes above the eleven LEDs and a group of small holes above the microphone.
 - The fuses are reachable when the lid is removed.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `max_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `max_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, shafts and support ribs. `max_bauteile.scad` contains a simplified body model of all components of the board. It is created from the layout data and is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English.
 
@@ -87,6 +90,8 @@ openscad -o max_lid_fan.stl -D "part=\"lid_fan\"" max_gehaeuse.scad
 ```
 
 The lids are generated in the orientation for printing. The source file also contains light guides for the holes above the LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`, and for LED4 next to the microphone module the inclined light guides `"light_pipe_led4_flat"` and `"light_pipe_led4_fan"`) and the collision checks (`"check_..."`). This folder contains no print files for the light guides.
+
+</details>
 
 ## Known limitations
 
@@ -178,7 +183,10 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen J12 bis J15 nach u
 - Der Deckel hat Löcher über den elf LEDs und eine Gruppe kleiner Löcher über dem Mikrofon.
 - Die Sicherungen sind bei abgenommenem Deckel erreichbar.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `max_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `max_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Schächte und Stützrippen. `max_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine. Es ist aus den Layoutdaten erzeugt und dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch.
 
@@ -193,6 +201,8 @@ openscad -o max_lid_fan.stl -D "part=\"lid_fan\"" max_gehaeuse.scad
 ```
 
 Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem Lichtleiter für die Löcher über den LEDs (`"light_pipe_flat"`, `"light_pipe_fan"` und für LED4 neben dem Mikrofonmodul die geneigten Lichtleiter `"light_pipe_led4_flat"` und `"light_pipe_led4_fan"`) und die Kollisionsprüfungen (`"check_..."`). Für die Lichtleiter enthält dieser Ordner keine Druckdateien.
+
+</details>
 
 ## Bekannte Grenzen
 

@@ -1,8 +1,54 @@
+<img src="../../../images/banner/led-controller-lite-dev.jpg" width="100%" alt="LED-Controller Lite Dev V2.4">
+
 # LED-Controller Lite Dev V2.4
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
+V2.4 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-22.
+
+> [!WARNING]
+> **Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The revisions of the Lite Dev with a plug-in ESP32 DevKit are not developed further and are not recommended for new builds. The successor is the [Lite](../../Lite/README.md).
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.4</td><td align="center">2026‑11‑22</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.4_3d.png" alt="3D view of the LED-Controller Lite Dev V2.4" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_top.png" width="100%" alt="Top side of the LED-Controller Lite Dev V2.4, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Lite Dev V2.4, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_top.png" width="100%" alt="Top side of the bare board LED-Controller Lite Dev V2.4, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Lite Dev V2.4, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Full description</b></summary>
+
+The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -22,37 +68,22 @@
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
-The text printed on the board, the schematic PDFs and the manufacturing files carry the earlier name "Light". The name of this variant is now Lite Dev.
+## Details
 
-<img src="../../images/LED-Controller-Lite-Dev_V2.4_3d.png" alt="3D view of the LED-Controller Lite Dev V2.4" width="640">
+<a name="circuit" id="circuit"></a>
 
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+<details>
+<summary><b>Circuit</b></summary>
 
-<p>
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_top.png" alt="Top side of the LED-Controller Lite Dev V2.4, 3D view" width="49%">
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_bottom.png" alt="Bottom side of the LED-Controller Lite Dev V2.4, seen from below, 3D view" width="49%">
-</p>
+This revision has no schematic PDF of its own. The circuit is the same as in [V2.3](../V2.3/README.md): the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.3. Schematic of V2.3: [`../V2.3/schematic/`](../V2.3/schematic/)
 
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_top.png" alt="Top side of the bare board LED-Controller Lite Dev V2.4, rendered from the Gerber files" width="49%">
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_bottom.png" alt="Bottom side of the bare board LED-Controller Lite Dev V2.4, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V2.4 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-22.
+</details>
 
 ## Changes from V2.3
 
 - The XT60 connector J1 and the DC socket J2 are moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it). The manufacturing data of [V2.3](../V2.3/README.md) in this repository already contain this change. Apart from the revision number in the title printed on the board, the manufacturing data of V2.3 and V2.4 are the same.
 
 A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Lite Dev: [Known issues of V2.0](../README.md#known-issues).
-
-## Circuit
-
-This revision has no schematic PDF of its own. The circuit is the same as in [V2.3](../V2.3/README.md): the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.3. Schematic of V2.3: [`../V2.3/schematic/`](../V2.3/schematic/)
 
 ## Files
 
@@ -71,7 +102,52 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 
 # LED-Controller Lite Dev V2.4
 
-**Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
+Die V2.4 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 22.11.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Fassungen der Lite Dev mit gestecktem ESP32 DevKit werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Lite](../../Lite/README.md#deutsch).
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.4</td><td align="center">2026‑11‑22</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/LED-Controller-Lite-Dev_V2.4_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.4" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Lite Dev V2.4, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Lite Dev V2.4, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.4, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Lite-Dev_V2.4_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Lite Dev V2.4, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Vollständige Beschreibung</b></summary>
+
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -91,37 +167,22 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
-Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den früheren Namen „Light“. Der Name dieser Variante lautet jetzt Lite Dev.
+## Einzelheiten
 
-<img src="../../images/LED-Controller-Lite-Dev_V2.4_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.4" width="640">
+<a name="schaltung" id="schaltung"></a>
 
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+<details>
+<summary><b>Schaltung</b></summary>
 
-<p>
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_top.png" alt="Oberseite des LED-Controllers Lite Dev V2.4, 3D-Ansicht" width="49%">
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_3d_bottom.png" alt="Unterseite des LED-Controllers Lite Dev V2.4, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
+Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe wie in der [V2.3](../V2.3/README.md#deutsch): Die Netzliste in den Fertigungsdaten und die Bauteile in BOM und CPL stimmen mit denen der V2.3 überein. Schaltplan der V2.3: [`../V2.3/schematic/`](../V2.3/schematic/)
 
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_top.png" alt="Oberseite der unbestückten Platine LED-Controller Lite Dev V2.4, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/LED-Controller-Lite-Dev_V2.4_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Lite Dev V2.4, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V2.4 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pin). Datum der Fassung: 22.11.2026.
+</details>
 
 ## Änderungen gegenüber der V2.3
 
 - Der XT60-Anschluss J1 und die DC-Buchse J2 sind nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter). Die Fertigungsdaten der [V2.3](../V2.3/README.md#deutsch) in diesem Repository enthalten diese Änderung bereits. Bis auf die Fassungsnummer im Titel auf der Platine sind die Fertigungsdaten von V2.3 und V2.4 gleich.
 
 Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Lite Dev: [Bekannte Fehler der V2.0](../README.md#deutsch).
-
-## Schaltung
-
-Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe wie in der [V2.3](../V2.3/README.md#deutsch): Die Netzliste in den Fertigungsdaten und die Bauteile in BOM und CPL stimmen mit denen der V2.3 überein. Schaltplan der V2.3: [`../V2.3/schematic/`](../V2.3/schematic/)
 
 ## Dateien
 

@@ -61,7 +61,10 @@ No file in this folder is verified by a print.
 - The lid has three holes for a screwdriver above the screws of the output terminal.
 - The USB-C socket of the board is accessible from outside.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and support ribs. The comments in both files are in English; the part names are German. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
 
@@ -77,6 +80,8 @@ openscad -o nano_stoessel.stl -D "teil=\"stoessel\"" nano_gehaeuse.scad
 
 The lid is generated in the orientation for printing.
 
+</details>
+
 ## Known limitations
 
 - No file in this folder is verified by a print. All files have the status design (see "Print status").
@@ -87,9 +92,14 @@ The lid is generated in the orientation for printing.
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
 
-## Overview of the board family
+<a name="overview-of-the-board-family" id="overview-of-the-board-family"></a>
+
+<details>
+<summary><b>Overview of the board family</b></summary>
 
 The page [`enclosure/`](../../enclosure/README.md) of the board family lists the enclosures of all revisions of the LED-Controller Nano with a link to the folder of each revision.
+
+</details>
 
 ---
 
@@ -159,7 +169,10 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 - Der Deckel hat drei Löcher für einen Schraubendreher über den Schrauben der Ausgangsklemme.
 - Die USB-C-Buchse der Platine ist von außen zugänglich.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
 
@@ -175,6 +188,8 @@ openscad -o nano_stoessel.stl -D "teil=\"stoessel\"" nano_gehaeuse.scad
 
 Der Deckel wird in der Lage für den Druck erzeugt.
 
+</details>
+
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft. Alle Dateien haben den Status Entwurf (siehe „Druckstand“).
@@ -185,8 +200,13 @@ Der Deckel wird in der Lage für den Druck erzeugt.
 
 Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
 
-## Überblick der Platinenfamilie
+<a name="überblick-der-platinenfamilie" id="überblick-der-platinenfamilie"></a>
+
+<details>
+<summary><b>Überblick der Platinenfamilie</b></summary>
 
 Die Seite [`enclosure/`](../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des LED-Controllers Nano mit einem Verweis auf den Ordner jeder Fassung auf.
+
+</details>
 
 </details>

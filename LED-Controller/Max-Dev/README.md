@@ -1,20 +1,45 @@
+<img src="../../images/banner/led-controller-max-dev.jpg" width="100%" alt="LED-Controller Max Dev">
+
 # LED-Controller Max Dev
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-> **⚠️ Do not build this board any more. The current version is the [Max](../Max/README.md).** On revision V2.6 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured. The older revisions have not been checked for this fault.
+The LED-Controller Max Dev has four outputs with the supply voltage (12 to 24 V) and four outputs with 5 V, a plug-in ESP32 DevKitC and an additional input for an external 5 V supply. The board size is 139.7 × 94 mm.
 
-**Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
+> [!WARNING]
+> **Do not build this board any more. The current version is the [Max](../Max/README.md).** [Details](#more-about-this-variant)
+>
+> **Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
+>
+> **Prototype, work in progress.** All revisions have the status design and have not been tested in hardware.
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V2.6/README.md">V2.6</a></td><td align="center">2026‑12‑12</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6/schematic/">Schematic</a> · <a href="V2.6/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6/firmware/README.md">Firmware</a></td></tr>
+</table>
 
 <img src="../images/LED-Controller-Max-Dev_V2.6_3d.png" alt="3D view of the LED-Controller Max Dev V2.6" width="640">
 
-*Revision V2.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+<a name="more-about-this-variant" id="more-about-this-variant"></a>
 
-The LED-Controller Max Dev has four outputs with the supply voltage (12 to 24 V) and four outputs with 5 V, a plug-in ESP32 DevKitC and an additional input for an external 5 V supply. The board size is 139.7 × 94 mm.
+<details>
+<summary><b>More about this variant</b></summary>
 
 Until 2026-12-10 the name of this variant was "Max". The schematic PDFs of V2.1 to V2.3 and the text printed on the boards of V2.1 to V2.5 use the earlier name or no variant name.
 
-**Prototype, work in progress.** All revisions have the status design and have not been tested in hardware.
+> **⚠️ Do not build this board any more. The current version is the [Max](../Max/README.md).** On revision V2.6 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured. The older revisions have not been checked for this fault.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*Revision V2.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+</details>
 
 ## Features
 
@@ -33,15 +58,11 @@ Until 2026-12-10 the name of this variant was "Max". The schematic PDFs of V2.1 
 | Status LEDs that can be switched off <sub><sup>*8</sup></sub> | ✅ |
 | Power supply 12–24 V <sub><sup>*9</sup></sub> | ✅ |
 | Input for an external 5 V supply <sub><sup>*10</sup></sub> | ✅ |
-| Data outputs protected against overvoltage | ❌ |
-| Bluetooth <sub><sup>*11</sup></sub> | ❌ |
-| LAN / PoE | ❌ |
-| Thread | ❌ |
-| Radio 433 / 868 MHz | ❌ |
-| DMX512 | ❌ |
-| Infrared transmitter | ❌ |
-| Relay output | ❌ |
-| Power supply via USB-C Power Delivery <sub><sup>*12</sup></sub> | ❌ |
+
+Not available: Data outputs protected against overvoltage · Bluetooth (\*11) · LAN / PoE · Thread · Radio 433 / 868 MHz · DMX512 · Infrared transmitter · Relay output · Power supply via USB-C Power Delivery (\*12).
+
+<details>
+<summary><b>Notes *1 to *12</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the plug-in ESP32 DevKitC.</sub><br>
 <sub>*2 Eight outputs, each with its own blade fuse (type Mini): outputs 1 to 4 with the supply voltage, outputs 5 to 8 with 5 V; the data lines are driven by a level shifter.</sub><br>
@@ -56,6 +77,8 @@ Until 2026-12-10 the name of this variant was "Max". The schematic PDFs of V2.1 
 <sub>*11 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
 <sub>*12 V2.6 has no input for USB-C Power Delivery. V2.1 to V2.5 had one (20 V, or 12 V with the jumper JP1 closed). The USB port of the DevKit is used for firmware updates only.</sub>
 
+</details>
+
 Board size: 139.7 × 94 mm.
 
 A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Max Eco Dev and Max Eco) is on the page [LED-Controller](../README.md).
@@ -64,19 +87,22 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Ma
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md) | 2026-11-08 | design, discontinued | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | oldest published revision: the first state (V2.0) with separate measuring lines from both INA226 to their measuring resistors and the capacitor C34 directly at the input of the 5 V converter U10 |
-| [V2.2](V2.2/README.md) | 2026-11-21 | design, discontinued | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diodes D8 and D9 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for the inputs |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design, discontinued | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side; second row "+ D -" above the output LEDs; fuse text also names the USB-C input J3 |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design, discontinued | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | XT60 connector and DC socket moved toward the board edge |
-| [V2.5](V2.5/README.md) | 2026-11-26 | design, discontinued | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | microphone connectors moved 5.08 mm away from the top edge, so that a round microphone module fits on the board |
-| [V2.6](V2.6/README.md) | 2026-12-12 | design, discontinued | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the plated holes and slots; text printed on the board in English; input for USB-C Power Delivery removed |
-| [Max V2.7](../Max/V2.7/README.md) | 2026-12-12 | design | see the page [Max](../Max/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit |
+| [V2.1](V2.1/README.md) | 2026‑11‑08 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | oldest published revision: the first state (V2.0) with separate measuring lines from both INA226 to their measuring resistors and the capacitor C34 directly at the input of the 5 V converter U10 |
+| [V2.2](V2.2/README.md) | 2026‑11‑21 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | corrections after a check against the datasheets: enable pin of U12; inductor L2 with a higher saturation current; Schottky diodes D8 and D9 for 3 A (PMEG4030ER); diode D11 in the speed signal line of the fan; fuse values printed for the inputs |
+| [V2.3](V2.3/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | larger text printed on the board; outputs also labelled on the bottom side; second row "+ D -" above the output LEDs; fuse text also names the USB-C input J3 |
+| [V2.4](V2.4/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | XT60 connector and DC socket moved toward the board edge |
+| [V2.5](V2.5/README.md) | 2026‑11‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | microphone connectors moved 5.08 mm away from the top edge, so that a round microphone module fits on the board |
+| [V2.6](V2.6/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the plated holes and slots; text printed on the board in English; input for USB-C Power Delivery removed |
+| [Max V2.7](../Max/V2.7/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | see the page [Max](../Max/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit |
 
 The revisions V2.1 to V2.6 with a plug-in ESP32 DevKit are discontinued and replaced by the [Max](../Max/README.md). They are not developed further and are not recommended for new builds. There is no enclosure for this variant.
 
 ## Known Issues
 
-### V2.1 to V2.5
+<a name="v21-to-v25" id="v21-to-v25"></a>
+
+<details>
+<summary><b>V2.1 to V2.5 (10)</b></summary>
 
 Faults that are corrected in a later revision:
 
@@ -96,19 +122,36 @@ Limits that apply to all revisions:
 
 All values above are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
 
-## Firmware
+</details>
+
+<a name="firmware" id="firmware"></a>
+
+<details>
+<summary><b>Firmware</b></summary>
 
 Every revision folder contains a `firmware` folder with the WLED build settings for this revision and the patches. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. Each `firmware` folder also contains two ready-made firmware images: one for the first installation through USB and one for updates through the WLED web interface. They have been compiled and have not been installed on a board yet. The pin assignment is the same in all revisions. Details are in the README of each `firmware` folder.
 
-## Notes on the files
+</details>
+
+<a name="notes-on-the-files" id="notes-on-the-files"></a>
+
+<details>
+<summary><b>Notes on the files</b></summary>
 
 - The manufacturing data are exports of the design. They have not been verified by a production run. Each `manufacturing` folder states this in a README.
 - In V2.1 to V2.5, the BOM and the CPL list all 218 parts.
 - The schematic PDFs of V2.1 to V2.3 are in German, those of V2.6 in English. V2.4 and V2.5 have no schematic PDF of their own; their circuit is the same as in V2.3.
 
-## Open points
+</details>
+
+<a name="open-points" id="open-points"></a>
+
+<details>
+<summary><b>Open points</b></summary>
 
 The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
+
+</details>
 
 ---
 
@@ -119,19 +162,43 @@ The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
 
 # LED-Controller Max Dev
 
-> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** Bei der Fassung V2.6 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. Die älteren Fassungen sind auf diesen Fehler nicht geprüft.
+Der LED-Controller Max Dev hat vier Ausgänge mit der Versorgungsspannung (12 bis 24 V) und vier Ausgänge mit 5 V, ein gestecktes ESP32 DevKitC und einen zusätzlichen Eingang für eine externe 5-V-Versorgung. Die Platine ist 139,7 × 94 mm groß.
 
-**Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+> **⚠️ Warnung**
+>
+> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** [Einzelheiten](#weiteres-zu-dieser-variante)
+>
+> **Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+>
+> **Prototyp, Work in Progress.** Alle Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V2.6/README.md#deutsch">V2.6</a></td><td align="center">2026‑12‑12</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6/schematic/">Schaltplan</a> · <a href="V2.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6/firmware/README.md#deutsch">Firmware</a></td></tr>
+</table>
 
 <img src="../images/LED-Controller-Max-Dev_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Dev V2.6" width="640">
 
-*Fassung V2.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+<a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
 
-Der LED-Controller Max Dev hat vier Ausgänge mit der Versorgungsspannung (12 bis 24 V) und vier Ausgänge mit 5 V, ein gestecktes ESP32 DevKitC und einen zusätzlichen Eingang für eine externe 5-V-Versorgung. Die Platine ist 139,7 × 94 mm groß.
+<details>
+<summary><b>Weiteres zu dieser Variante</b></summary>
 
 Bis zum 10.12.2026 hieß diese Variante „Max“. Die Schaltplan-PDF der V2.1 bis V2.3 und der Aufdruck auf den Platinen der V2.1 bis V2.5 verwenden den früheren Namen oder keinen Variantennamen.
 
-**Prototyp, Work in Progress.** Alle Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
+> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** Bei der Fassung V2.6 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. Die älteren Fassungen sind auf diesen Fehler nicht geprüft.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*Fassung V2.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+</details>
 
 ## Funktionen
 
@@ -150,15 +217,11 @@ Bis zum 10.12.2026 hieß diese Variante „Max“. Die Schaltplan-PDF der V2.1 b
 | Abschaltbare Status-LEDs <sub><sup>*8</sup></sub> | ✅ |
 | Stromversorgung 12–24 V <sub><sup>*9</sup></sub> | ✅ |
 | Eingang für eine externe 5-V-Versorgung <sub><sup>*10</sup></sub> | ✅ |
-| Datenausgänge gegen Überspannung geschützt | ❌ |
-| Bluetooth <sub><sup>*11</sup></sub> | ❌ |
-| LAN / PoE | ❌ |
-| Thread | ❌ |
-| Funk 433 / 868 MHz | ❌ |
-| DMX512 | ❌ |
-| Infrarot-Sender | ❌ |
-| Relaisausgang | ❌ |
-| Stromversorgung über USB-C Power Delivery <sub><sup>*12</sup></sub> | ❌ |
+
+Nicht vorhanden: Datenausgänge gegen Überspannung geschützt · Bluetooth (\*11) · LAN / PoE · Thread · Funk 433 / 868 MHz · DMX512 · Infrarot-Sender · Relaisausgang · Stromversorgung über USB-C Power Delivery (\*12).
+
+<details>
+<summary><b>Anmerkungen *1 bis *12</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das gesteckte ESP32 DevKitC.</sub><br>
 <sub>*2 Acht Ausgänge, jeder mit eigener Flachsicherung (Typ Mini): Ausgänge 1 bis 4 mit der Versorgungsspannung, Ausgänge 5 bis 8 mit 5 V; die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
@@ -173,6 +236,8 @@ Bis zum 10.12.2026 hieß diese Variante „Max“. Die Schaltplan-PDF der V2.1 b
 <sub>*11 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
 <sub>*12 Die V2.6 hat keinen Eingang für USB-C Power Delivery. Die V2.1 bis V2.5 hatten einen (20 V, oder 12 V mit geschlossenem Jumper JP1). Der USB-Anschluss des DevKits dient nur für Firmware-Updates.</sub>
 
+</details>
+
 Größe der Platine: 139,7 × 94 mm.
 
 Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, Max Eco Dev und Max Eco) steht auf der Seite [LED-Controller](../README.md#deutsch).
@@ -181,19 +246,22 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, 
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | Entwurf, eingestellt | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | älteste veröffentlichte Fassung: der erste Stand (V2.0) mit eigenen Messleitungen von beiden INA226 zu ihren Messwiderständen und dem Kondensator C34 direkt am Eingang des 5-V-Wandlers U10 |
-| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf, eingestellt | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Dioden D8 und D9 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für die Eingänge aufgedruckt |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf, eingestellt | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet; zweite Zeile „+ D -“ über den Ausgangs-LEDs; Sicherungstext nennt auch den USB-C-Eingang J3 |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf, eingestellt | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse zum Platinenrand hin versetzt |
-| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | Entwurf, eingestellt | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 5,08 mm von der oberen Kante weg versetzt, sodass ein rundes Mikrofonmodul auf die Platine passt |
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf, eingestellt | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an den durchkontaktierten Bohrungen und Schlitzen; Aufdruck auf der Platine englisch; Eingang für USB-C Power Delivery entfallen |
-| [Max V2.7](../Max/V2.7/README.md#deutsch) | 12.12.2026 | Entwurf | siehe die Seite [Max](../Max/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
+| [V2.1](V2.1/README.md#deutsch) | 08.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | älteste veröffentlichte Fassung: der erste Stand (V2.0) mit eigenen Messleitungen von beiden INA226 zu ihren Messwiderständen und dem Kondensator C34 direkt am Eingang des 5-V-Wandlers U10 |
+| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Korrekturen nach einer Prüfung gegen die Datenblätter: Freigabe-Pin von U12; Spule L2 mit höherem Sättigungsstrom; Schottky-Dioden D8 und D9 für 3 A (PMEG4030ER); Diode D11 in der Leitung des Drehzahlsignals des Lüfters; Sicherungswerte für die Eingänge aufgedruckt |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | größere Beschriftung auf der Platine; Ausgänge zusätzlich auf der Unterseite beschriftet; zweite Zeile „+ D -“ über den Ausgangs-LEDs; Sicherungstext nennt auch den USB-C-Eingang J3 |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse zum Platinenrand hin versetzt |
+| [V2.5](V2.5/README.md#deutsch) | 26.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 5,08 mm von der oberen Kante weg versetzt, sodass ein rundes Mikrofonmodul auf die Platine passt |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an den durchkontaktierten Bohrungen und Schlitzen; Aufdruck auf der Platine englisch; Eingang für USB-C Power Delivery entfallen |
+| [Max V2.7](../Max/V2.7/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | siehe die Seite [Max](../Max/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
 
 Die Fassungen V2.1 bis V2.6 mit gestecktem ESP32 DevKit sind eingestellt und werden durch die [Max](../Max/README.md#deutsch) ersetzt. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Für diese Variante gibt es kein Gehäuse.
 
 ## Bekannte Fehler
 
-### V2.1 bis V2.5
+<a name="v21-bis-v25" id="v21-bis-v25"></a>
+
+<details>
+<summary><b>V2.1 bis V2.5 (10)</b></summary>
 
 Fehler, die in einer späteren Fassung korrigiert sind:
 
@@ -213,18 +281,35 @@ Grenzen, die für alle Fassungen gelten:
 
 Alle oben genannten Werte sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
 
-## Firmware
+</details>
+
+<a name="firmware-1" id="firmware-1"></a>
+
+<details>
+<summary><b>Firmware</b></summary>
 
 Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung und den Patches. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Jeder Ordner `firmware` enthält außerdem zwei fertige Firmware-Images: eines für die erste Installation über USB und eines für Updates über die WLED-Oberfläche. Sie sind übersetzt und noch auf keiner Platine installiert worden. Die Pin-Belegung ist in allen Fassungen dieselbe. Einzelheiten stehen in der README des jeweiligen Ordners `firmware`.
 
-## Hinweise zu den Dateien
+</details>
+
+<a name="hinweise-zu-den-dateien" id="hinweise-zu-den-dateien"></a>
+
+<details>
+<summary><b>Hinweise zu den Dateien</b></summary>
 
 - Die Fertigungsdaten sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder Ordner `manufacturing` weist in einer README darauf hin.
 - In V2.1 bis V2.5 nennen BOM und CPL alle 218 Bauteile.
 - Die Schaltplan-PDF der V2.1 bis V2.3 sind in deutscher Sprache, die der V2.6 in englischer Sprache. V2.4 und V2.5 haben keinen eigenen Schaltplan als PDF; ihre Schaltung ist dieselbe wie in der V2.3.
 
-## Offene Punkte
+</details>
+
+<a name="offene-punkte" id="offene-punkte"></a>
+
+<details>
+<summary><b>Offene Punkte</b></summary>
 
 Die offenen Punkte stehen auf der [Seite der V2.6](V2.6/README.md#deutsch).
+
+</details>
 
 </details>

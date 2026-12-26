@@ -62,7 +62,10 @@ The files were compiled and checked with WLED 16.0.1 (commit `29b389df1c1aaec6ff
 
 The full image is made from the build results with esptool 5 or later (with esptool 4 the command is `merge_bin`). The files `bootloader.bin`, `partitions.bin` and `firmware.bin` are in the folder `.pio/build/led_controller_nano` of the WLED folder. The file `boot_app0.bin` is in the folder `tools/partitions` of the PlatformIO package `framework-arduinoespressif32`. Command: `esptool --chip esp32c3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin assignment (identical for V2.1 to V2.5)
+<a name="pin-assignment-identical-for-v21-to-v25" id="pin-assignment-identical-for-v21-to-v25"></a>
+
+<details>
+<summary><b>Pin assignment (identical for V2.1 to V2.5)</b></summary>
 
 | Function | GPIO |
 |---|---|
@@ -71,6 +74,8 @@ The full image is made from the build results with esptool 5 or later (with espt
 | USB D− / D+ (onboard USB-C port) | 18 / 19 |
 
 GPIO 2 and GPIO 8 have pull-up resistors (R9, R10) and are not used otherwise.
+
+</details>
 
 ---
 
@@ -126,6 +131,8 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **LED & Hardware:** Auf dieser Einstellungsseite werden der Typ, die Länge und die Farbreihenfolge des angeschlossenen LED-Streifens eingestellt.
 - **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über die WLED-Oberfläche aufgespielt (manuelles OTA-Update). Auf diesem Weg wird die Datei `LED-Controller-Nano_V2.5_WLED-16.0.1_update.bin` aufgespielt. WLED 16 weist eine Datei mit einem anderen Release-Namen zurück, wenn die Option „Ignore firmware validation“ nicht ausgewählt ist.
@@ -141,7 +148,10 @@ Die Dateien wurden mit WLED 16.0.1 übersetzt und geprüft (Commit `29b389df1c1a
 
 Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Übersetzens erstellt (mit esptool 4 heißt der Befehl `merge_bin`). Die Dateien `bootloader.bin`, `partitions.bin` und `firmware.bin` liegen im Ordner `.pio/build/led_controller_nano` des WLED-Ordners. Die Datei `boot_app0.bin` liegt im Ordner `tools/partitions` des PlatformIO-Pakets `framework-arduinoespressif32`. Befehl: `esptool --chip esp32c3 merge-bin -o full.bin 0x0 bootloader.bin 0x8000 partitions.bin 0xe000 boot_app0.bin 0x10000 firmware.bin`
 
-## Pin-Belegung (gleich für V2.1 bis V2.5)
+<a name="pin-belegung-gleich-für-v21-bis-v25" id="pin-belegung-gleich-für-v21-bis-v25"></a>
+
+<details>
+<summary><b>Pin-Belegung (gleich für V2.1 bis V2.5)</b></summary>
 
 | Funktion | GPIO |
 |---|---|
@@ -150,5 +160,7 @@ Das vollständige Image wird mit esptool 5 oder neuer aus den Ergebnissen des Ü
 | USB D− / D+ (Onboard-USB-C-Anschluss) | 18 / 19 |
 
 GPIO 2 und GPIO 8 haben Pull-up-Widerstände (R9, R10) und werden sonst nicht verwendet.
+
+</details>
 
 </details>

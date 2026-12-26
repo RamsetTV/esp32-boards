@@ -1,8 +1,8 @@
 # Enclosure for the LED-Controller Max V2.7.6
 
-**Copy of the enclosure folder of [V2.7.2](../../V2.7.2/enclosure/README.md).** Outline, mounting holes and connectors of V2.7.6 are the same as in V2.7.2. The parts added since then are at most 2.7 mm high; the diodes D45 and D46 inside the shaft of J11 are about 0.5 mm high. The enclosure therefore applies unchanged; the text below describes V2.7.2.
-
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Copy of the enclosure folder of [V2.7.2](../../V2.7.2/enclosure/README.md).** Outline, mounting holes and connectors of V2.7.6 are the same as in V2.7.2. The parts added since then are at most 2.7 mm high; the diodes D45 and D46 inside the shaft of J11 are about 0.5 mm high. The enclosure therefore applies unchanged; the text below describes V2.7.2.
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Max V2.7.2](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
 
@@ -39,7 +39,10 @@ On V2.7.2 the outline, the mounting holes and the connectors stay the same; some
 
 Outer dimensions of the enclosure: 105.6 × 105.6 mm without the wall tabs; with the wall tabs 129.6 mm in width and 119.8 mm in height. The height is 36.6 mm with the flat lid and 46.6 mm with the lid for a fan.
 
-## Views
+<a name="views" id="views"></a>
+
+<details>
+<summary><b>Views</b></summary>
 
 ![Enclosure with the flat lid](images/max_closed.png)
 
@@ -48,6 +51,8 @@ Outer dimensions of the enclosure: 105.6 × 105.6 mm without the wall tabs; with
 ![Base with the board, without the lid](images/max_open.png)
 
 The views are rendered from the print files and the body model of the board.
+
+</details>
 
 ## Print status
 
@@ -88,7 +93,10 @@ The enclosure is designed for wall mounting with the output terminals J12 to J15
 - The lid has holes above the eleven LEDs and a group of small holes above the microphone.
 - The fuses are reachable when the lid is removed.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `max_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `max_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, shafts and support ribs. `max_bauteile.scad` contains a simplified body model of all components of the V2.7.2 board, with all parts at their V2.7.2 positions, including the new resistor R136 and the pin ends of the fuse holders. It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English.
 
@@ -103,6 +111,8 @@ openscad -o max_lid_fan.stl -D "part=\"lid_fan\"" max_gehaeuse.scad
 ```
 
 The lids are generated in the orientation for printing. The source file also contains light guides for the holes above the LEDs (`"light_pipe_flat"`, `"light_pipe_fan"`, and for LED4 next to the microphone module the inclined light guides `"light_pipe_led4_flat"` and `"light_pipe_led4_fan"`) and the collision checks (`"check_..."`). This folder contains no print files for the light guides.
+
+</details>
 
 ## Known limitations
 
@@ -162,7 +172,10 @@ Auf der V2.7.2 bleiben Umriss, Befestigungslöcher und Anschlüsse gleich; einig
 
 Außenmaße des Gehäuses: 105,6 × 105,6 mm ohne die Wandlaschen; mit den Wandlaschen 129,6 mm breit und 119,8 mm hoch. Die Höhe beträgt 36,6 mm mit dem flachen Deckel und 46,6 mm mit dem Deckel für einen Lüfter.
 
-## Ansichten
+<a name="ansichten" id="ansichten"></a>
+
+<details>
+<summary><b>Ansichten</b></summary>
 
 ![Gehäuse mit dem flachen Deckel](images/max_closed.png)
 
@@ -171,6 +184,8 @@ Außenmaße des Gehäuses: 105,6 × 105,6 mm ohne die Wandlaschen; mit den Wandl
 ![Boden mit der Platine, ohne Deckel](images/max_open.png)
 
 Die Ansichten sind aus den Druckdateien und dem Körpermodell der Platine erzeugt.
+
+</details>
 
 ## Druckstand
 
@@ -211,7 +226,10 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen J12 bis J15 nach u
 - Der Deckel hat Löcher über den elf LEDs und eine Gruppe kleiner Löcher über dem Mikrofon.
 - Die Sicherungen sind bei abgenommenem Deckel erreichbar.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `max_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `max_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Schächte und Stützrippen. `max_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.7.2, alle Bauteile an ihrer Lage auf der V2.7.2, mit dem neuen Widerstand R136 und den Pinenden der Sicherungshalter. Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch.
 
@@ -226,6 +244,8 @@ openscad -o max_lid_fan.stl -D "part=\"lid_fan\"" max_gehaeuse.scad
 ```
 
 Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält außerdem Lichtleiter für die Löcher über den LEDs (`"light_pipe_flat"`, `"light_pipe_fan"` und für LED4 neben dem Mikrofonmodul die geneigten Lichtleiter `"light_pipe_led4_flat"` und `"light_pipe_led4_fan"`) und die Kollisionsprüfungen (`"check_..."`). Für die Lichtleiter enthält dieser Ordner keine Druckdateien.
+
+</details>
 
 ## Bekannte Grenzen
 

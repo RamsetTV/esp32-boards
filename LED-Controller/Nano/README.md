@@ -1,14 +1,32 @@
+<img src="../../images/banner/led-controller-nano.jpg" width="100%" alt="LED-Controller Nano">
+
 # LED-Controller Nano
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 The LED-Controller Nano controls one addressable LED strip with a supply voltage of 12 to 24 V (revisions V2.1 to V2.6: 5 to 24 V). The firmware is WLED. The ESP32-C3 module (ESP32-C3-MINI-1) is soldered onto the board. The firmware is installed through the onboard USB-C port. The Nano is the smallest LED controller. It has no measurement of voltage, current or temperature and no status LEDs.
 
+> [!WARNING]
+> **Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
+>
+> **USB and the supply voltage of the LED strip must not be connected at the same time.**
+
+## Newest revision
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center"><a href="V2.6.2/README.md">V2.6.2</a></td><td align="center">2026‑12‑23</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6.2/schematic/">Schematic</a> · <a href="V2.6.2/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.2/firmware/README.md">Firmware</a> · <a href="V2.6.2/enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
 <img src="../images/LED-Controller-Nano_V2.6.2_3d.png" alt="3D view of the LED-Controller Nano V2.6.2" width="480">
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
 
 *Revision V2.6.2 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
-**Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
+</details>
 
 ## Features
 
@@ -19,23 +37,11 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 | Push button <sub><sup>*3</sup></sub> | ✅ |
 | Power supply 12–24 V <sub><sup>*4</sup></sub> | ✅ |
 | Onboard USB-C port <sub><sup>*5</sup></sub> | ✅ |
-| Voltage, current and power measurement | ❌ |
-| Temperature sensor | ❌ |
-| Fan connector | ❌ |
-| Microphone connector | ❌ |
-| Motion sensor connector | ❌ |
-| Infrared receiver | ❌ |
-| Expansion header | ❌ |
-| Status LEDs | ❌ |
-| Data outputs protected against overvoltage | ❌ |
-| Bluetooth <sub><sup>*6</sup></sub> | ❌ |
-| LAN / PoE | ❌ |
-| Thread | ❌ |
-| Radio 433 / 868 MHz | ❌ |
-| DMX512 | ❌ |
-| Infrared transmitter | ❌ |
-| Relay output | ❌ |
-| Power supply via USB-C Power Delivery | ❌ |
+
+Not available: Voltage, current and power measurement · Temperature sensor · Fan connector · Microphone connector · Motion sensor connector · Infrared receiver · Expansion header · Status LEDs · Data outputs protected against overvoltage · Bluetooth (\*6) · LAN / PoE · Thread · Radio 433 / 868 MHz · DMX512 · Infrared transmitter · Relay output · Power supply via USB-C Power Delivery.
+
+<details>
+<summary><b>Notes *1 to *6</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
 <sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter. From V2.6.1: calculated continuous rating 3 A (printed: "OUTPUT - MAX. 3A", up to V2.6.1 in mixed case); data line to the first LED at most about 1.5 m.</sub><br>
@@ -43,6 +49,8 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 <sub>*4 12–24 V from V2.6.1 (V2.1 to V2.6: 5–24 V). DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
 <sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip. USB and the supply voltage of the LED strip must not be connected at the same time. If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).</sub><br>
 <sub>*6 The ESP32-C3 module has Bluetooth; WLED does not use it.</sub>
+
+</details>
 
 Board size: 45.7 × 36.8 mm.
 
@@ -52,22 +60,32 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md) | 2026-11-10 | design | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
-| [V2.2](V2.2/README.md) | 2026-11-21 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | correction after a check against the datasheets: inductor L1 with a higher saturation current |
-| [V2.3](V2.3/README.md) | 2026-11-22 | design | schematic, manufacturing data, firmware settings and firmware images, enclosure | text printed on the board changed to the scheme of the Lite Dev: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
-| [V2.4](V2.4/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
-| [V2.5](V2.5/README.md) | 2026-11-22 | design | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
-| [V2.6](V2.6/README.md) | 2026-12-12 | design | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | text printed on the board in English; designators of resistors, capacitors, diodes, transistors and inductors no longer printed; larger pads at the DC socket J1 and at the shield of the USB-C socket J3 |
-| [V2.6.1](V2.6.1/README.md) | 2026-12-20 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | supply voltage 12 to 24 V; ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X); X7R capacitors; discharge resistor at the USB supply line; data output protected against a short circuit to GND; proven fuse holder footprint; antenna keep-out zone added (6.8 mm wide); new current rating (3 A) |
-| [V2.6.2](V2.6.2/README.md) | 2026-12-23 | design | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | freely licensed font for all printed text; small octopus on the top side moved; circuit, parts and copper as in V2.6.1 |
+| [V2.1](V2.1/README.md) | 2026‑11‑10 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images, enclosure | first revision: first state of 2026-11-09 with the changes after a review on 2026-11-10 (step-down converter LMR51610 for an input voltage of up to 65 V; push button moved away from the antenna; vias added in the power areas) |
+| [V2.2](V2.2/README.md) | 2026‑11‑21 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware settings and firmware images, enclosure | correction after a check against the datasheets: inductor L1 with a higher saturation current |
+| [V2.3](V2.3/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware settings and firmware images, enclosure | text printed on the board changed to the scheme of the Lite Dev: output terminal labelled "+ D −"; output and fuse value printed on the bottom side; title on the bottom side was printed mirrored and is corrected; three ground vias moved and one removed, so that all ground vias have a distance of at least 10 mil (0.25 mm) to other copper |
+| [V2.4](V2.4/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware settings and firmware images, enclosure | DC socket moved outward by 2.77 mm, so that its front face is level with the outer side of the enclosure wall |
+| [V2.5](V2.5/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware settings and firmware images, enclosure | longer onboard USB-C socket (10.0 mm instead of 7.35 mm), so that its front face is level with the outer side of the enclosure wall |
+| [V2.6](V2.6/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | text printed on the board in English; designators of resistors, capacitors, diodes, transistors and inductors no longer printed; larger pads at the DC socket J1 and at the shield of the USB-C socket J3 |
+| [V2.6.1](V2.6.1/README.md) | 2026‑12‑20 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | supply voltage 12 to 24 V; ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X); X7R capacitors; discharge resistor at the USB supply line; data output protected against a short circuit to GND; proven fuse holder footprint; antenna keep-out zone added (6.8 mm wide); new current rating (3 A) |
+| [V2.6.2](V2.6.2/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | freely licensed font for all printed text; small octopus on the top side moved; circuit, parts and copper as in V2.6.1 |
+
+V2.6.2 is the current revision. It differs from V2.6.1 only in the printed text; the changes from V2.6 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6 differs from V2.5 only in the text printed on the board and in the pads of J1 and J3.
+
+<details>
+<summary><b>Notes on the revisions</b></summary>
 
 V2.6.2 is the current revision. It differs from V2.6.1 only in the printed text; the changes from V2.6 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6 differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
+
+</details>
 
 ## Known Issues
 
 No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
 
-### V2.5
+<a name="v25" id="v25"></a>
+
+<details>
+<summary><b>V2.5 (9)</b></summary>
 
 - **Capacitor C7 is very close to U2.** The distance between the two parts is about 0.3 mm. The distance between their solder pads is 19.5 mil (0.5 mm). This is not a fault, but it leaves little room for soldering by hand.
 - **Name of U2 in the placement file.** The step-down converter U2 is the LMR51610YDBVR. The BOM and the schematic PDFs name this part. In the column "Device" of the placement file (CPL), U2 still has the name TPS560430XDBVR. This is the part of the first state of 2026-11-09. Both parts have the same pin assignment.
@@ -87,6 +105,8 @@ Limits that apply to all revisions:
 
 All values in this section are calculated from the board data, the schematic and the datasheets. Nothing was measured on a board.
 
+</details>
+
 ## What has been tested
 
 - Nothing has been tested in hardware. All revisions have the status design.
@@ -95,11 +115,19 @@ All values in this section are calculated from the board data, the schematic and
 - Not checked: the current-carrying capacity of the copper areas was not recalculated. Heating and electromagnetic compatibility were not examined.
 - These checks do not prove that the board works.
 
-## Firmware
+<a name="firmware" id="firmware"></a>
+
+<details>
+<summary><b>Firmware</b></summary>
 
 The firmware is WLED. Every revision folder contains a `firmware` folder with the WLED build settings for this revision. These files are derived from WLED. They are licensed under the EUPL 1.2 and not under the licence of the boards. The ready-made firmware images are distributed under the GPLv3; the file `THIRD_PARTY_NOTICES.md` next to the images lists the components, their licences and the source code. The pin assignment is the same for all revisions. For this reason one pair of ready-made firmware images serves the revisions V2.1 to V2.5: one image for the first installation through the onboard USB-C port and one for updates through the WLED web interface. They are stored in the `firmware` folder of [V2.5](V2.5/firmware/README.md); the README of the `firmware` folders of V2.1 to V2.4 links to them and lists their SHA256 values. V2.6 has its own pair of images with the same pin assignment in its [`firmware`](V2.6/firmware/README.md) folder; they were built again so that the name and the version match this revision. The images have been compiled and have not been installed on a board yet. Details are in the README of each `firmware` folder.
 
-## Notes on the files
+</details>
+
+<a name="notes-on-the-files" id="notes-on-the-files"></a>
+
+<details>
+<summary><b>Notes on the files</b></summary>
 
 - The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - The BOM and the placement file (CPL) contain all 43 parts.
@@ -108,6 +136,8 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 - Technical documentation: (coming soon)
 - 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
+
+</details>
 
 ---
 
@@ -120,11 +150,28 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Versorgungsspannung von 12 bis 24 V (Fassungen V2.1 bis V2.6: 5 bis 24 V). Die Firmware ist WLED. Das Modul ESP32-C3 (ESP32-C3-MINI-1) ist auf die Platine gelötet. Die Firmware wird über den Onboard-USB-C-Anschluss installiert. Der Nano ist der kleinste LED-Controller. Er hat keine Messung von Spannung, Strom oder Temperatur und keine Status-LEDs.
 
+> **⚠️ Warnung**
+>
+> **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
+>
+> **USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein.**
+
+## Neueste Fassung
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center"><a href="V2.6.2/README.md#deutsch">V2.6.2</a></td><td align="center">2026‑12‑23</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.2/schematic/">Schaltplan</a> · <a href="V2.6.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.2/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
 <img src="../images/LED-Controller-Nano_V2.6.2_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.2" width="480">
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
 
 *Fassung V2.6.2 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
-**Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
+</details>
 
 ## Funktionen
 
@@ -135,23 +182,11 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 | Taster <sub><sup>*3</sup></sub> | ✅ |
 | Stromversorgung 12–24 V <sub><sup>*4</sup></sub> | ✅ |
 | Onboard-USB-C-Anschluss <sub><sup>*5</sup></sub> | ✅ |
-| Messung von Spannung, Strom und Leistung | ❌ |
-| Temperatursensor | ❌ |
-| Lüfteranschluss | ❌ |
-| Mikrofonanschluss | ❌ |
-| Anschluss für Bewegungsmelder | ❌ |
-| Infrarot-Empfänger | ❌ |
-| Erweiterungsanschluss | ❌ |
-| Status-LEDs | ❌ |
-| Datenausgänge gegen Überspannung geschützt | ❌ |
-| Bluetooth <sub><sup>*6</sup></sub> | ❌ |
-| LAN / PoE | ❌ |
-| Thread | ❌ |
-| Funk 433 / 868 MHz | ❌ |
-| DMX512 | ❌ |
-| Infrarot-Sender | ❌ |
-| Relaisausgang | ❌ |
-| Stromversorgung über USB-C Power Delivery | ❌ |
+
+Nicht vorhanden: Messung von Spannung, Strom und Leistung · Temperatursensor · Lüfteranschluss · Mikrofonanschluss · Anschluss für Bewegungsmelder · Infrarot-Empfänger · Erweiterungsanschluss · Status-LEDs · Datenausgänge gegen Überspannung geschützt · Bluetooth (\*6) · LAN / PoE · Thread · Funk 433 / 868 MHz · DMX512 · Infrarot-Sender · Relaisausgang · Stromversorgung über USB-C Power Delivery.
+
+<details>
+<summary><b>Anmerkungen *1 bis *6</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
 <sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben. Ab V2.6.1: gerechneter Dauerwert 3 A (Aufdruck „OUTPUT - MAX. 3A“, bis V2.6.1 in gemischter Schreibweise); Datenleitung bis zur ersten LED höchstens etwa 1,5 m.</sub><br>
@@ -159,6 +194,8 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 <sub>*4 12–24 V ab V2.6.1 (V2.1 bis V2.6: 5–24 V). DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
 <sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen. USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein. Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung abgeleitet, nicht getestet).</sub><br>
 <sub>*6 Das ESP32-C3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
+
+</details>
 
 Größe der Platine: 45,7 × 36,8 mm.
 
@@ -168,22 +205,32 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.1](V2.1/README.md#deutsch) | 10.11.2026 | Entwurf | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
-| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
-| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | Entwurf | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Beschriftung auf der Platine an das Schema der Lite Dev angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
-| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | Entwurf | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Aufdruck auf der Platine englisch; Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen nicht mehr gedruckt; größere Pads an der DC-Buchse J1 und an der Abschirmung der USB-C-Buchse J3 |
-| [V2.6.1](V2.6.1/README.md#deutsch) | 20.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Versorgungsspannung 12 bis 24 V; ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X); X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; Datenausgang gegen Kurzschluss nach GND geschützt; bewährter Footprint des Sicherungshalters; Antennen-Sperrzone ergänzt (6,8 mm breit); neuer Stromwert (3 A) |
-| [V2.6.2](V2.6.2/README.md#deutsch) | 23.12.2026 | Entwurf | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | frei lizenzierte Schrift für den gesamten Aufdruck; kleiner Oktopus auf der Oberseite versetzt; Schaltung, Bauteile und Kupfer wie bei der V2.6.1 |
+| [V2.1](V2.1/README.md#deutsch) | 10.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images, Gehäuse | erste Fassung: erster Stand vom 09.11.2026 mit den Änderungen nach einer Prüfung am 10.11.2026 (Abwärtswandler LMR51610 für eine Eingangsspannung bis 65 V; Taster von der Antenne weg versetzt; Durchkontaktierungen in den Leistungsflächen ergänzt) |
+| [V2.2](V2.2/README.md#deutsch) | 21.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Korrektur nach einer Prüfung gegen die Datenblätter: Spule L1 mit höherem Sättigungsstrom |
+| [V2.3](V2.3/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Beschriftung auf der Platine an das Schema der Lite Dev angepasst: Ausgangsklemme mit „+ D −“ beschriftet; Ausgang und Sicherungswert auf der Unterseite aufgedruckt; der Titel auf der Unterseite war spiegelverkehrt gedruckt und ist korrigiert; drei Masse-Durchkontaktierungen versetzt und eine entfernt, sodass alle Masse-Durchkontaktierungen mindestens 10 mil (0,25 mm) Abstand zu anderem Kupfer haben |
+| [V2.4](V2.4/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | DC-Buchse um 2,77 mm nach außen versetzt, sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.5](V2.5/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | längere Onboard-USB-C-Buchse (10,0 mm statt 7,35 mm), sodass ihre Vorderseite bündig mit der Außenseite der Gehäusewand ist |
+| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Aufdruck auf der Platine englisch; Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren und Spulen nicht mehr gedruckt; größere Pads an der DC-Buchse J1 und an der Abschirmung der USB-C-Buchse J3 |
+| [V2.6.1](V2.6.1/README.md#deutsch) | 20.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Versorgungsspannung 12 bis 24 V; ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X); X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; Datenausgang gegen Kurzschluss nach GND geschützt; bewährter Footprint des Sicherungshalters; Antennen-Sperrzone ergänzt (6,8 mm breit); neuer Stromwert (3 A) |
+| [V2.6.2](V2.6.2/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | frei lizenzierte Schrift für den gesamten Aufdruck; kleiner Oktopus auf der Oberseite versetzt; Schaltung, Bauteile und Kupfer wie bei der V2.6.1 |
+
+V2.6.2 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6 unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3.
+
+<details>
+<summary><b>Hinweise zu den Fassungen</b></summary>
 
 V2.6.2 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6 unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
+
+</details>
 
 ## Bekannte Fehler
 
 Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
 
-### V2.5
+<a name="v25-1" id="v25-1"></a>
+
+<details>
+<summary><b>V2.5 (9)</b></summary>
 
 - **Der Kondensator C7 liegt sehr nah an U2.** Der Abstand zwischen den beiden Bauteilen beträgt etwa 0,3 mm. Der Abstand zwischen ihren Lötflächen beträgt 19,5 mil (0,5 mm). Das ist kein Fehler, lässt aber wenig Platz für das Löten von Hand.
 - **Name von U2 in der Bestückungsdatei.** Der Abwärtswandler U2 ist der LMR51610YDBVR. Die BOM und die Schaltplan-PDFs nennen dieses Bauteil. In der Spalte „Device“ der Bestückungsdatei (CPL) trägt U2 noch den Namen TPS560430XDBVR. Das ist das Bauteil des ersten Stands vom 09.11.2026. Beide Bauteile haben dieselbe Anschlussbelegung.
@@ -203,6 +250,8 @@ Grenzen, die für alle Fassungen gelten:
 
 Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. An einer Platine wurde nichts gemessen.
 
+</details>
+
 ## Was getestet ist
 
 - In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
@@ -211,11 +260,19 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 - Nicht geprüft: Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Erwärmung und elektromagnetische Verträglichkeit wurden nicht untersucht.
 - Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-## Firmware
+<a name="firmware-1" id="firmware-1"></a>
+
+<details>
+<summary><b>Firmware</b></summary>
 
 Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstellungen für diese Fassung. Diese Dateien sind von WLED abgeleitet. Sie stehen unter der EUPL 1.2 und nicht unter der Lizenz der Platinen. Die fertigen Firmware-Images werden unter der GPLv3 weitergegeben; die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt die Komponenten, ihre Lizenzen und den Quellcode. Die Pin-Belegung ist für alle Fassungen gleich. Deshalb dient ein Paar fertiger Firmware-Images den Fassungen V2.1 bis V2.5: ein Image für die erste Installation über den Onboard-USB-C-Anschluss und eines für Updates über die WLED-Oberfläche. Sie liegen im Ordner `firmware` der [V2.5](V2.5/firmware/README.md#deutsch); die README der Ordner `firmware` der V2.1 bis V2.4 verweist darauf und nennt ihre SHA256-Werte. Die V2.6 hat ein eigenes Paar Images mit derselben Pin-Belegung in ihrem Ordner [`firmware`](V2.6/firmware/README.md#deutsch); sie wurden neu gebaut, damit Name und Version zu dieser Fassung passen. Die Images sind übersetzt und noch auf keiner Platine installiert worden. Einzelheiten stehen in der README des jeweiligen Ordners `firmware` (in englischer Sprache).
 
-## Hinweise zu den Dateien
+</details>
+
+<a name="hinweise-zu-den-dateien" id="hinweise-zu-den-dateien"></a>
+
+<details>
+<summary><b>Hinweise zu den Dateien</b></summary>
 
 - Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die BOM und die Bestückungsdatei (CPL) enthalten alle 43 Bauteile.
@@ -224,5 +281,7 @@ Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit
 - Technische Dokumentation: (folgt)
 - 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)
+
+</details>
 
 </details>
