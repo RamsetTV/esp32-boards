@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Note on manufacturing (2026-12-26): manufacturing this revision is not recommended.** One solder pad is connected only at the edge of a trace: the capacitor C52 at the crystal of the Ethernet controller overlaps its ground trace by only about 0.003 mm. After etching this connection can be missing or unreliable. Without C52 the clock frequency of the Ethernet controller can be off, and Ethernet may then not work or work with errors. Wi-Fi, radio, infrared and DMX are not affected. This was found in the manufacturing data and has not been tested on a board. It will be corrected in the next revision of the Pro.
+
 > **⚠️ Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). Boards with the earlier firmware should be updated; the current firmware can be recognised by the number "DMX hold time without Home Assistant". The correction has been checked in a simulation, not on a board.
 
 <!-- checks -->
@@ -191,6 +193,8 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 # IR-RF-Controller Pro V3.0
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Hinweis zur Fertigung (26.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Ein Lötpad ist nur am Rand einer Leiterbahn angeschlossen: Der Kondensator C52 am Quarz des Ethernet-Bausteins überdeckt seine Massebahn nur um etwa 0,003 mm. Nach dem Ätzen kann diese Verbindung fehlen oder unzuverlässig sein. Ohne C52 kann die Taktfrequenz des Ethernet-Bausteins abweichen, und Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern. WLAN, Funk, Infrarot und DMX sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Es wird in der nächsten Fassung der Pro behoben.
 
 > **⚠️ Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. Die Lücke ist in der aktuellen [Firmware dieser Fassung](firmware/README.md#deutsch) geschlossen. Platinen mit der früheren Firmware sollten aktualisiert werden; die aktuelle Firmware ist an der Zahl „DMX hold time without Home Assistant“ zu erkennen. Die Korrektur ist in einer Simulation geprüft, nicht an einer Platine.
 
