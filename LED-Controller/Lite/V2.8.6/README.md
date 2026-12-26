@@ -72,7 +72,7 @@ Calculated continuous ratings (design, not yet measured) in a closed enclosure (
 
 ## Technical data
 
-The technical data of [V2.8.1](../V2.8.1/README.md#technical-data) apply, with the [changes of V2.8.2](../V2.8.2/README.md#changes-from-v281). The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
+The technical data of [V2.8.1](../V2.8.1/README.md#technical-data) apply, with the [changes of V2.8.2](../V2.8.2/README.md#changes-from-v281), the [changes of V2.8.3](../V2.8.3/README.md#changes-from-v282), the [changes of V2.8.4](../V2.8.4/README.md#changes-from-v283), the [changes of V2.8.5](../V2.8.5/README.md#changes-from-v284) and the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
 ## Circuit
 
@@ -174,7 +174,7 @@ Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (
 
 ## Technische Daten
 
-Es gelten die technischen Daten der [V2.8.1](../V2.8.1/README.md#deutsch) mit den [Änderungen der V2.8.2](../V2.8.2/README.md#deutsch). Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
+Es gelten die technischen Daten der [V2.8.1](../V2.8.1/README.md#deutsch) mit den Änderungen der [V2.8.2](../V2.8.2/README.md#deutsch), der [V2.8.3](../V2.8.3/README.md#deutsch), der [V2.8.4](../V2.8.4/README.md#deutsch) und der [V2.8.5](../V2.8.5/README.md#deutsch) und den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
 
 ## Schaltung
 
