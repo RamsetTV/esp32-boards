@@ -1,0 +1,99 @@
+menu "Thread Border Router V1.2 board"
+
+    config TBR_LED_STAT_GPIO
+        int "GPIO of the status LED (net LED_STAT)"
+        default 48
+        help
+            ESP32-S3 GPIO that drives the status LED LED1 through R22.
+
+    config TBR_LAN_LED_GPIO
+        int "GPIO of the anodes of the RJ45 LEDs (net LAN_LED)"
+        default 47
+        help
+            ESP32-S3 GPIO that supplies the anodes of both LEDs of the RJ45 socket J3.
+            The cathodes are switched by the W5500 (link and activity).
+
+    config TBR_LED_STAT_BRIGHTNESS
+        int "Default brightness of the status LED in percent"
+        range 0 100
+        default 30
+
+    config TBR_LAN_LED_BRIGHTNESS
+        int "Default brightness of the RJ45 LEDs in percent"
+        range 5 100
+        default 30
+        help
+            The value is never lower than 5 percent. GPIO47 must not stay low, because the
+            LEDs of the socket would then see a reverse voltage whenever a W5500 output is high.
+
+    config TBR_LEDC_FREQUENCY_HZ
+        int "PWM frequency of both LED outputs in Hz"
+        range 500 20000
+        default 5000
+
+    config TBR_THREAD_CHANNEL
+        int "Thread channel for a new network formed by this board"
+        range 11 26
+        default 25
+        help
+            Used only when the board forms a new Thread network (no stored dataset).
+            A dataset received from Home Assistant or another commissioner keeps its own channel.
+            Channel 25 lies above Wi-Fi channel 11 and away from Wi-Fi channels 1 and 6.
+
+    config TBR_THREAD_TX_POWER_DBM
+        int "Transmit power of the ESP32-H2 (Thread) in dBm"
+        range -24 20
+        default 20
+        help
+            Sent to the radio co-processor after every start. The radio uses the next lower
+            step of its power table. 20 dBm is the default of the ESP32-H2 (top step of the
+            table). Lower values only after a measurement of the radiated power.
+
+    config TBR_WIFI_TX_POWER_DBM
+        int "Maximum transmit power of the ESP32-S3 Wi-Fi in dBm"
+        depends on EXAMPLE_CONNECT_WIFI
+        range 2 20
+        default 20
+        help
+            20 dBm is the default of ESP-IDF. Lower values only after a measurement.
+
+    config TBR_OTA_ENABLE
+        bool "Firmware update over the network (HTTP upload)"
+        default y
+        help
+            Starts a small HTTP server that accepts the update file ota_with_rcp_image.
+            The update is refused until a password has been set on the USB console
+            with the command "tbr ota-password".
+
+    config TBR_OTA_PORT
+        int "TCP port of the update server"
+        depends on TBR_OTA_ENABLE
+        range 1024 65535
+        default 8032
+
+    config TBR_GUARD_LIMIT
+        int "Restarts by a watchdog or a crash until the service mode"
+        range 2 20
+        default 3
+        help
+            After this number of restarts in a row the board starts only the backbone and the
+            update server, see tbr_guard.c.
+
+    config TBR_GUARD_STABLE_S
+        int "Seconds of operation after which the counter is cleared"
+        range 60 3600
+        default 300
+
+    config TBR_GUARD_SERVICE_MIN
+        int "Minutes in service mode until the next normal start"
+        range 5 1440
+        default 15
+
+    config TBR_HOSTNAME_PREFIX
+        string "mDNS host name prefix"
+        default "thread-br"
+        help
+            The host name is the prefix followed by the last four hex digits of the MAC address,
+            for example thread-br-1a2b.local.
+
+endmenu
