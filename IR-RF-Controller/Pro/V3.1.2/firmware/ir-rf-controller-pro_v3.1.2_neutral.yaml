@@ -1,0 +1,17 @@
+# =====================================================================
+#  IR-RF-Controller Pro V3.1.2 - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
+#
+#  First start: the board opens the access point "IR-RF-Controller Pro Setup" without a password. Connect to it,
+#  the setup page opens (captive portal), select the Wi-Fi network and enter its password. With a LAN cable this step is not needed.
+#  Home Assistant then finds the board and sets the encryption key of the API when the board is added.
+#  The image accepts OTA updates without a key, and the setup page of the access point also accepts a firmware
+#  file. Right after the first setup, replace the image with ir-rf-controller-pro_v3.1.2.yaml and an own key.
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller-pro_v3.1.2_board.yaml
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}

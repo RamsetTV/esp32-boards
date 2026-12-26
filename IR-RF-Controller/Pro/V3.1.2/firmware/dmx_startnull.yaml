@@ -1,0 +1,153 @@
+# ---------------------------------------------------------------------
+#  DMX OUT: value 0 after a restart (one block per DMX port)
+#
+#  Reason: many DMX receivers hold the last values when the signal ends. If the board restarts while it
+#  transmits (crash, watchdog, supply dip), the last frame on the line can be "fog on".
+#
+#  Function:
+#    - The board stores in flash whether the port is transmitting. The entry is written before the driver is
+#      switched on, and it is cleared after the driver has been switched off.
+#    - After every start the entry is read, before Wi-Fi, LAN and Bluetooth start. If the port was transmitting,
+#      the firmware first listens on the line. Without a foreign DMX signal it switches the transmitter on, sends
+#      10 frames with the value 0 on all channels at once (about 0.25 s) and continues for ${zero_s} s. Then the
+#      transmitter is switched off, as after every start before.
+#    - If the port was not transmitting (receive only, transmitter never used or switched off), the driver stays off.
+#    - Listening time: 0.1 s after a restart without loss of supply (crash, watchdog, OTA update, restart by software),
+#      1.3 s after switching on, reset or a supply dip, because the cabling may have been changed in the meantime.
+#      A transmitter has to send a BREAK at least once per second (ANSI E1.11-2024 table 6). A frame is recognised by
+#      its BREAK, the mark after it and the start code 0. After the first frame the firmware waits up to 1.1 s for a
+#      second one. If two are found, the driver stays off and the entry is cleared: the other transmitter then
+#      controls the line. In the 0.1 s after a crash a transmitter with less than about 10 frames per second can be missed.
+#    - During these ${zero_s} s the transmitter switch is on. If it is switched on by hand, it stays on.
+#
+#  Limits: nothing is sent while the board has no supply, while the firmware hangs (up to 5 s until the task
+#  watchdog) and during the start of the chip. A cable that is pulled out cannot be recognised. In the safe mode of
+#  ESPHome this package does not run.
+#
+#  The board configuration has to call the scripts of this package:
+#    transmitter switch, turn_on_action:  first action  "script.execute: dmx<k>_sending"
+#    after the driver was switched off:   last action   "script.execute: dmx<k>_silent"
+#    before the driver is switched off:   the value 0 (script "dmx<k>_zero_frames" or own actions)
+#  "on_boot" of the board configuration has to be a list, otherwise it replaces the entry of this package.
+#
+#  Use:
+#    packages:
+#      start_zero_1: !include
+#        file: dmx_startnull.yaml
+#        vars:
+#          k: "1"                            # port name in ids and log messages
+#          uart_num: "1"                     # UART of the dmx hub
+#          rx_pin: "1"                       # GPIO number of the receive line (transceiver pin R), number only
+#          sender_switch: dmx1_transmitter   # id of the transmitter switch
+#          zero_s: "10"                      # time in s in which the value 0 is sent after a restart
+# ---------------------------------------------------------------------
+
+esphome:
+  includes:
+    - <driver/gpio.h>
+    - <esp_system.h>
+    - <esp_timer.h>
+  on_boot:
+    # After the outputs and switches (800, 798) and the dmx hub (600), before Bluetooth (350), Wi-Fi and LAN (250).
+    - priority: 590
+      then:
+        - lambda: |-
+            id(dmx${k}_pref) = global_preferences->make_preference<uint8_t>(fnv1_hash("dmx_sending_${k}"), true);
+            uint8_t was_sending = 0;
+            const bool stored = id(dmx${k}_pref).load(&was_sending);
+            id(dmx${k}_start_done) = true;                     // from now on the scripts below write the entry
+            if (!stored || was_sending != 1) return;           // the port was not transmitting: driver stays off
+
+            const esp_reset_reason_t reason = esp_reset_reason();
+            const bool cold = reason == ESP_RST_POWERON || reason == ESP_RST_EXT || reason == ESP_RST_BROWNOUT ||
+                              reason == ESP_RST_PWR_GLITCH || reason == ESP_RST_UNKNOWN;
+
+            // Listen while the driver is off: BREAK (low, at least 80 us), mark, start code 0 (low for 9 bits = 36 us)
+            const gpio_num_t rx = (gpio_num_t) ${rx_pin};
+            const int64_t begin = esp_timer_get_time();
+            int64_t end = begin + (cold ? 1300000 : 100000);
+            int64_t edge = begin, now = begin;
+            int level = gpio_get_level(rx);
+            int hits = 0;                                      // two frames are needed, so that noise is not taken for DMX
+            bool after_break = false, foreign = false;
+            while (now < end && !foreign) {
+              now = esp_timer_get_time();
+              const int l = gpio_get_level(rx);
+              if (l == level) {
+                App.feed_wdt();
+                continue;
+              }
+              const int64_t len = now - edge;                  // length of the level that has just ended
+              edge = now;
+              if (level == 0) {
+                if (after_break && len >= 28 && len <= 46) {
+                  foreign = ++hits == 2;
+                  end = now + 1100000;                         // wait for the second frame
+                }
+                after_break = len >= 80 && len <= 1000000;
+              }
+              level = l;
+            }
+            if (foreign) {
+              ESP_LOGW("dmx_start", "DMX ${k}: another DMX transmitter is on the line, driver stays off");
+              id(dmx${k}_silent).execute();
+              return;
+            }
+
+            ESP_LOGW("dmx_start", "DMX ${k}: restart while transmitting (reason %d), sending the value 0 for ${zero_s} s",
+                     (int) reason);
+            id(${sender_switch}).turn_on();
+            id(dmx${k}_zero_frames).execute(10);
+            id(dmx${k}_start_end).execute();
+
+globals:
+  - id: dmx${k}_pref                # flash entry: 1 = the port is transmitting
+    type: ESPPreferenceObject
+    restore_value: no
+  - id: dmx${k}_start_done          # true = the entry of the last run has been read
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
+script:
+  # The port starts to transmit: written to flash at once, before the driver is switched on.
+  - id: dmx${k}_sending
+    then:
+      - script.stop: dmx${k}_start_end      # a transmitter that is switched on by hand stays on
+      - lambda: |-
+          if (!id(dmx${k}_start_done)) return;
+          const uint8_t v = 1;
+          id(dmx${k}_pref).save(&v);
+          global_preferences->sync();
+  # The driver is off, the last frames had the value 0. The switch runs its turn_off_action also during the start,
+  # before the entry has been read; this call is ignored.
+  - id: dmx${k}_silent
+    then:
+      - lambda: |-
+          if (!id(dmx${k}_start_done)) return;
+          const uint8_t v = 0;
+          id(dmx${k}_pref).save(&v);
+          global_preferences->sync();
+  # Sends frames with the value 0 on all channels and waits for them (about 23 ms per frame). The values of the
+  # hub are not changed. Only while the transmitter switch is on.
+  - id: dmx${k}_zero_frames
+    parameters:
+      frames: int
+    then:
+      - lambda: |-
+          if (!id(${sender_switch}).state) return;
+          static const uint8_t ZERO[DMX_PACKET_SIZE] = {};
+          const dmx_port_t port = (dmx_port_t) ${uart_num};
+          for (int i = 0; i < frames; i++) {
+            dmx_wait_sent(port, pdMS_TO_TICKS(40));            // a running frame ends
+            dmx_write(port, ZERO, DMX_PACKET_SIZE);
+            dmx_send_num(port, DMX_PACKET_SIZE);
+            dmx_wait_sent(port, pdMS_TO_TICKS(40));
+            App.feed_wdt();
+          }
+  # End of the time after a restart: transmitter off, as after every start.
+  - id: dmx${k}_start_end
+    mode: restart
+    then:
+      - delay: ${zero_s}s
+      - switch.turn_off: ${sender_switch}

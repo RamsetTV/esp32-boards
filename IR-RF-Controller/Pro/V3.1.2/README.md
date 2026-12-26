@@ -1,0 +1,428 @@
+# IR-RF-Controller Pro V3.1.2
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 50 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
+<sub>*2 Pending for this revision. The check last ran with the Gerber files of V3.1.1; its results led to this revision. Since then the following has changed: the connections of C52, R81 and Q4, the guide holes of the USB-C connector J1 and the two slots of the slide switch SW3.</sub><br>
+<sub>*3 Values of V3.1 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
+<sub>*4 Checked with the data of V3.1.1; positions, holes for the enclosure and part heights are the same; the infrared receiver reaches into its opening as intended, the solder pads of some part models differ in position from the manufacturing data.</sub>
+<!-- /checks -->
+
+<img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" alt="3D view of the IR-RF-Controller Pro V3.1.2" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_top.png" alt="Top side of the IR-RF-Controller Pro V3.1.2, 3D view" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Pro V3.1.2, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_top.png" alt="Top side of the bare board IR-RF-Controller Pro V3.1.2, rendered from the Gerber files" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Pro V3.1.2, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+Pro V3.1.2 (V3 Pro for short) is a variant of the [IR-RF-Controller](../../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1.1](../V3.1.1/README.md). Date of the revision: 2026-12-26.
+
+## Changes from V3.1.1
+
+- The capacitor C52 at the crystal of the Ethernet controller and the resistor R81 in the switchover between PoE and USB are connected with a track up to the middle of their solder pads. <sub><sup>*1</sup></sub> The transistor Q4 in the same switchover also has a wider connection.
+- The two guide holes of the USB-C connector J1 are moved by 0.06 mm to the position in the manufacturer drawing.
+- The two slots for the metal tabs of the slide switch SW3 are 1.85 mm long instead of 1.5 mm. <sub><sup>*2</sup></sub>
+- The new revision number is printed on the board.
+
+Circuit, parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.1. The firmware differs only in the revision number that it reports. The [changes of V3.1.1](../V3.1.1/README.md#changes-from-v31) compared with V3.1 apply, including the current measurement of DMX OUT.
+
+<sub>*1 In V3.0, V3.1 and V3.1.1, C52 overlaps its ground track by only about 0.003 mm. In V3.1 and V3.1.1, R81 overlaps its track only at one corner of the pad.</sub><br>
+<sub>*2 JLCPCB states that a slot should be at least twice as long as it is wide. The width of 0.9 mm is the one in the drawing of the switch; the drawing shows a length of 1.5 mm. The metal tabs are 0.4 mm × 1.0 mm (drawing). The six contact pins hold the switch in position; along the slots it can move by about 0.23 mm to each side before soldering instead of about 0.20 mm (calculated from the nominal dimensions).</sub>
+
+## Differences from V2.8.1
+
+| Item | V2.8.1 | V3 Pro |
+|---|---|---|
+| Preview | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.2"> |
+| ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
+| LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
+| Power over Ethernet | no | IEEE 802.3af |
+| USB-C | supply only | supply and data (firmware through USB) |
+| Supply protection | fuse (2 A hold current) and protection diode | one electronic fuse each for USB and PoE, protection diode |
+| BOOT button | on the DevKit | on the board |
+| Expansion header J4 | 3.3 V through a fuse (200 mA hold current), TX, input IO36 through JP1 | 3.3 V through a fuse (200 mA hold current), TX and RX (UART0) |
+| Measurement of the 5 V supply | through jumper JP1 | not available |
+
+## Technical data
+
+| Item | Value |
+|---|---|
+| ESP module | ESP32-S3-WROOM-1-N8 (8 MB flash, no PSRAM) |
+| PCB | 4 copper layers (outer layers 1 oz, inner layers 0.5 oz; 2 oz outer copper is not suitable; solder mask not in black or white, see the [README of the manufacturing data](manufacturing/README.md)), 94 × 94 mm, all parts on the top side |
+| Power supply | 5 V through USB-C (printed on the board: "Min. Supply: V:5 A:1.5") or PoE through the RJ45 socket |
+| LAN | W5500 on SPI, 10/100 Mbit/s with auto-negotiation, RJ45 socket HY931147C |
+| PoE | module DP9900MTB-5V1.8A (IEEE 802.3af, output 5 V) |
+| Radio | two modules E07-400MM10S (433 MHz) and E07-900MM10S (868 MHz) with CC1101, one SMA antenna connector each |
+| Infrared | four infrared LEDs on the board (two IR333-A, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
+| DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.8.1, with current measurement of DMX OUT |
+| Relay | SRD-05VDC-SL-C, changeover contact on a 3-pin terminal; printed on the board: "Relay: max 30 V DC / 2 A" |
+
+## Power supply
+
+- The board is supplied either through USB-C or through PoE. Both sources may be connected at the same time.
+- Each source has its own electronic fuse TPS259470A. It switches off at overvoltage and blocks reverse current into the source.
+- PoE has priority: as soon as the fuse of the PoE branch is switched on, it disconnects the USB branch. No firmware is needed for this.
+- A buck converter SY8089 generates the 3.3 V of the board.
+- The USB-C input has a protection diode SMAJ15CA, the input of the PoE module a protection diode SMBJ58CA.
+- **3.5 mm socket J7 (external infrared transmitter):** no contact of this socket is ground. According to the circuit, one contact carries 5 V through the resistor R7 (56 Ω); the others, including the sleeve, are the switched negative side of all infrared LEDs. Only a bare infrared LED at the end of a cable may be connected. No contact may be connected to ground, to a metal enclosure or to another device: a connection of the switched contacts to ground makes all infrared LEDs light continuously, past the time limit of the firmware, overloads LEDs and resistors (about 0.6 A and 3 W, calculated) and does not trip the fuse. The position of the contacts at tip, ring and sleeve has not been measured and has to be checked with a multimeter at the first build.
+
+## Connectors and controls
+
+| Designator | Type | Function |
+|---|---|---|
+| J1 | USB-C | Power supply 5 V and USB data of the ESP32-S3 (firmware, log) |
+| J4 | pin header, 5 pins | Expansion header, see below |
+| J5 | SMA | Antenna 433 MHz |
+| J6 | SMA | Antenna 868 MHz |
+| J7 | 3.5 mm socket | External infrared LED, with ESD protection diode; no contact is ground, see the note above |
+| J8 | terminal, 3 pins | Relay contact: COM, NO, NC |
+| J9 | XLR, 3 pins, male | DMX IN (pin 1 isolated ground, pin 2 B or Data −, pin 3 A or Data +; pin G not connected) |
+| J10 | XLR, 3 pins, female | DMX OUT (same assignment) |
+| J12 | RJ45 | LAN and PoE (printed "LAN / PoE"); the two LEDs of the socket are dimmable through GPIO3 |
+| SW1 | push button | Push button for the firmware (printed "Button") |
+| SW2 | push button | BOOT (GPIO0) |
+| SW3 | slide switch | DMX: TERM ON (slider to the left) or OFF / THRU; the direction is taken from the drawing of the switch and is not confirmed on a part |
+| LED1 | LED | Power LED (PWR), can be switched off through GPIO48 |
+| LED5, LED6 | LED | Status LEDs S1 and S2 |
+| TP1 to TP19 | test points | Measuring points for signals and supplies |
+
+Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) shows all designators.
+
+### Expansion header J4
+
+| Pin | Printed | Signal | Circuit |
+|---|---|---|---|
+| 1 | 3V3 | 3.3 V | resettable fuse SMD0805P020TF (200 mA hold current), ESD protection |
+| 2 | GND | Ground | |
+| 3 | TX | GPIO43 (TXD0) | 220 Ω in series, ESD protection |
+| 4 | RX | GPIO44 (RXD0) | 220 Ω in series, ESD protection |
+| 5 | GND | Ground | |
+
+The ESD protection on J4 is an SRV05-4 device.
+
+**J4 is a 3.3 V connector.** No pin may receive 5 V or a higher voltage. An accessory that is supplied from pin 1 may draw at most about 0.1 A, because the hold current of the fuse decreases with the temperature (0.14 A at 50 °C, 0.12 A at 60 °C).
+
+## DMX
+
+The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6](../../Dev/V2.6/README.md#dmx).
+
+- DMX IN and DMX OUT are galvanically isolated from the rest of the board (one common isolated supply for both ports). Pin 1 of both XLR connectors is the isolated DMX ground. The isolation breaks ground loops; it is not an isolation for mains voltage.
+- DMX IN is a 3-pin XLR plug (male), DMX OUT a 3-pin XLR socket (female). ANSI E1.11 specifies 5-pin XLR; 3-pin XLR is used here because many common devices use it.
+- **Switch SW3:** in the position TERM ON, 120 Ω are connected between Data + and Data − of DMX IN, and DMX OUT is a separate port. In the position OFF / THRU there is no termination, and DMX IN is connected straight through to the DMX OUT socket.
+- In the position THRU both transceivers are connected to the same line. There is no hardware lock, and the firmware cannot read the position of the switch. In this position the board must not send: the switch "DMX OUT transmitter" must stay off.
+- **DMX OUT:** after power-up the driver is off and no data are sent until the switch "DMX OUT transmitter" is turned on. The only exception: if the transmitter was on when the board lost its supply or restarted, it sends the value 0 for 10 seconds. While it is on, packets with start code 0 and all 512 channels are sent (BREAK 176 µs, MARK AFTER BREAK 20 µs). If the current of the driver is more than 85 mA above the learnt idle value, the current guard switches the driver off. The threshold is calculated and has not been checked on hardware. A short circuit between Data + and Data − is meant to be recognised. A short circuit of a single wire to the DMX common can remain unrecognised, depending on the transmitted values; the transceiver then limits the current itself, and its temperature stays within the limits (calculated).
+- **Fog safety and loss of Home Assistant:** the maximum fog time runs on the board and also applies without Home Assistant. In addition, the firmware checks every second that fog is sent only while this time is running. In earlier firmware the switch "Fog" was shown as on when its start had been blocked, and a change of the fog density could then start fog without the maximum time; this gap is closed. Without Home Assistant, DMX OUT continues to send the last values. After 15 minutes (adjustable) the fog is switched off and all channels are set to 0; the return of Home Assistant does not switch the fog on again. If the board restarts while DMX OUT is sending (crash, watchdog, supply dip, OTA update), it sends the value 0 on all channels for 10 seconds, before the network starts, and then switches the transmitter off. Many devices hold the last values when the DMX signal ends; without this step a fog machine could continue after a crash. I have checked this in a simulation, not on hardware. The firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. If the fog machine has a setting for the loss of the DMX signal, set it to "off" (blackout), not to "hold". See the [README of the firmware](firmware/README.md#operation).
+- **DMX IN:** only packets with start code 0 are evaluated. The values are reported to Home Assistant and do not switch any output. After 1.5 seconds without a valid packet the signal is reported as lost.
+- The 3-pin XLR socket DMX OUT connects its metal parts (flange and latch) to pin 1. In a conductive front panel that is connected to earth, this bridges the isolation of DMX OUT. To keep it, an insulating layer lies between the flange and the panel, and the socket is fastened with plastic screws or with screws in insulating bushes and washers. A non-conductive front panel needs no such measure.
+- A metal enclosure strongly attenuates Wi-Fi. It is only suitable when the board is operated through LAN.
+
+## Pin assignment (ESP32-S3)
+
+This assignment is also printed on the board ("GPIO (ESPHome)").
+
+| GPIO | Function | Note |
+|---|---|---|
+| 0 | BOOT button (SW2) | strapping pin, 10 kΩ to 3.3 V |
+| 1 | Infrared receiver | |
+| 2 | GDO2 433 MHz | |
+| 3 | LEDs of the RJ45 socket (anodes) | strapping pin |
+| 4 | CS 433 MHz | 10 kΩ to 3.3 V |
+| 5 | SPI MOSI | both radio modules |
+| 6 | Push button SW1 | 10 kΩ to 3.3 V |
+| 7 | GDO0 868 MHz | |
+| 8 | DMX OUT driver current | ADC input, filter 100 kΩ / 100 nF at the shunt |
+| 9 | LAN RST (W5500) | 10 kΩ to 3.3 V |
+| 10 | LAN CS (W5500) | |
+| 11 | LAN MOSI (W5500) | |
+| 12 | LAN SCK (W5500) | |
+| 13 | LAN MISO (W5500) | |
+| 14 | LAN INT (W5500) | 10 kΩ to 3.3 V |
+| 15 | GDO2 868 MHz | |
+| 16 | CS 868 MHz | 10 kΩ to 3.3 V |
+| 17 | DMX IN RX (U16) | 10 kΩ to 3.3 V |
+| 18 | DMX IN DE (U16) | 10 kΩ to GND |
+| 19 | USB D− | |
+| 20 | USB D+ | |
+| 21 | Relay | |
+| 35 | DMX OUT TX (U7) | |
+| 36 | DMX OUT DE (U7) | 10 kΩ to GND; the firmware keeps it low until the transmitter is switched on |
+| 37 | DMX OUT RX (U7) | 10 kΩ to 3.3 V; not used by the firmware |
+| 38 | Status LED S1 | |
+| 39 | Status LED S2 | |
+| 40 | SPI MISO | both radio modules |
+| 41 | SPI SCK | both radio modules |
+| 42 | GDO0 433 MHz | |
+| 43 | J4 pin 3 (TX) | TXD0 |
+| 44 | J4 pin 4 (RX) | RXD0 |
+| 47 | Infrared transmitter | |
+| 48 | Power LED (PWR) | 100 kΩ to GND |
+| 45, 46 | not used | strapping pins, not connected |
+
+## Notes for the firmware
+
+- **Module:** GPIO35, GPIO36 and GPIO37 are free only on modules with quad flash and without octal PSRAM. The board is designed for the ESP32-S3-WROOM-1-N8. Modules with octal PSRAM (for example N8R8 or N16R8) do not match this assignment.
+- **Download mode through USB-C:** needed only if esptool cannot connect over USB. The BOOT button SW2 is held while the board is switched on. The ESP32-S3 then starts in download mode. Without the button pressed it starts normally. This procedure is derived from the circuit and not yet tested on a board.
+- **Start-up messages on J4 pin 3:** the strapping pins GPIO45 and GPIO46 are not connected. In this state the ROM loader outputs messages at every start (115200 baud). J4 pin 3 is connected to TXD0 (GPIO43). A device on J4 pin 3 must tolerate these messages at start-up. The published configuration outputs the log of the firmware through the USB-C port, not through J4.
+- **LAN:** W5500 on its own SPI: CS 10, SCK 12, MOSI 11, MISO 13, INT 14, RST 9.
+- **GPIO3:** strapping pin with the LEDs of the LAN socket; the eFuse `EFUSE_STRAP_JTAG_SEL` must not be burnt.
+- **Wi-Fi:** used only while the LAN has no connection. Above a chip temperature of 81 °C the firmware lowers the transmit power step by step.
+- **Current guard:** the published configuration switches DMX OUT off on excess current, reports the fault and tests again after 30 seconds. Once after the first switch-on and then every 10 minutes the output pauses for about 100 to 120 ms while the idle value is learnt.
+- **DMX:** reception on DMX IN through GPIO17, sending on DMX OUT through GPIO35 with DE on GPIO36. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after a start and is switched on with the switch "DMX OUT transmitter". The only exception: if it was on when the board restarted, the firmware sends the value 0 for 10 seconds (see the [README of the firmware](firmware/README.md)).
+- The ESP32 errata on GPIO36 and GPIO39 does not apply to the ESP32-S3.
+- There is no measurement of the 5 V supply on this revision. All ADC-capable pins are in use.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, see the [README](manufacturing/README.md). Assembly drawing with all designators: [`Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) |
+| [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware image; the firmware has not been run on this board revision |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# IR-RF-Controller Pro V3.1.2
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 50 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
+<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V3.1.1; ihre Ergebnisse führten zu dieser Fassung. Seither sind geändert: die Anschlüsse von C52, R81 und Q4, die Führungslöcher der USB-C-Buchse J1 und die zwei Schlitze des Schiebeschalters SW3.</sub><br>
+<sub>*3 Werte der V3.1 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
+<sub>*4 Geprüft mit den Daten der V3.1.1; Lagen, Löcher für das Gehäuse und Bauteilhöhen sind gleich; der Infrarot-Empfänger ragt wie vorgesehen in seine Öffnung, einzelne Bauteilmodelle weichen in der Lage der Lötflächen von den Fertigungsdaten ab.</sub>
+<!-- /checks -->
+
+<img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.2" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_top.png" alt="Oberseite des IR-RF-Controllers Pro V3.1.2, 3D-Ansicht" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Pro V3.1.2, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.1.2, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/IR-RF-Controller-Pro_V3.1.2_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.1.2, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die Pro V3.1.2 (kurz V3 Pro) ist eine Variante des [IR-RF-Controllers](../../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.1](../V3.1.1/README.md#deutsch) auf. Datum der Fassung: 26.12.2026.
+
+## Änderungen gegenüber der V3.1.1
+
+- Der Kondensator C52 am Quarz des Ethernet-Bausteins und der Widerstand R81 in der Umschaltung zwischen PoE und USB sind mit einer Leiterbahn bis zur Mitte ihrer Lötpads angeschlossen. <sub><sup>*1</sup></sub> Der Transistor Q4 in derselben Umschaltung ist ebenfalls breiter angeschlossen.
+- Die zwei Führungslöcher der USB-C-Buchse J1 sind um 0,06 mm auf das Maß der Herstellerzeichnung versetzt.
+- Die zwei Schlitze für die Metalllaschen des Schiebeschalters SW3 sind 1,85 mm statt 1,5 mm lang. <sub><sup>*2</sup></sub>
+- Die neue Fassungsnummer ist auf der Platine aufgedruckt.
+
+Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V3.1.1](../V3.1.1/README.md#deutsch) gegenüber der V3.1 einschließlich der Strommessung von DMX OUT.
+
+<sub>*1 Bei der V3.0, der V3.1 und der V3.1.1 überdeckt C52 seine Massebahn nur um etwa 0,003 mm. Bei der V3.1 und der V3.1.1 überdeckt R81 seine Bahn nur an einer Padecke.</sub><br>
+<sub>*2 Nach Angabe von JLCPCB soll ein Schlitz mindestens doppelt so lang wie breit sein. Die Breite von 0,9 mm steht in der Zeichnung des Schalters; die Zeichnung zeigt eine Länge von 1,5 mm. Die Metalllaschen sind 0,4 mm × 1,0 mm groß (Zeichnung). Die sechs Kontaktstifte halten den Schalter in seiner Lage; in Richtung der Schlitze lässt er sich vor dem Löten um etwa 0,23 mm statt etwa 0,20 mm je Seite verschieben (gerechnet mit den Nennmaßen).</sub>
+
+## Unterschiede zur V2.8.1
+
+| Merkmal | V2.8.1 | V3 Pro |
+|---|---|---|
+| Vorschau | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.2"> |
+| ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
+| LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
+| Power over Ethernet | nein | IEEE 802.3af |
+| USB-C | nur Versorgung | Versorgung und Daten (Firmware über USB) |
+| Schutz der Versorgung | Sicherung (2 A Haltestrom) und Schutzdiode | je eine elektronische Sicherung für USB und PoE, Schutzdiode |
+| Taster BOOT | am DevKit | auf der Platine |
+| Erweiterungsanschluss J4 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX, Eingang IO36 über JP1 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX und RX (UART0) |
+| Messung der 5-V-Versorgung | über Jumper JP1 | nicht vorhanden |
+
+## Technische Daten
+
+| Merkmal | Wert |
+|---|---|
+| ESP-Modul | ESP32-S3-WROOM-1-N8 (8 MB Flash, ohne PSRAM) |
+| Leiterplatte | 4 Kupferlagen (Außenlagen 1 oz, Innenlagen 0,5 oz; 2 oz außen ist nicht geeignet; Lötstopplack nicht in Schwarz oder Weiß, siehe die [README der Fertigungsdaten](manufacturing/README.md#deutsch)), 94 × 94 mm, alle Bauteile auf der Oberseite |
+| Stromversorgung | 5 V über USB-C (Aufdruck „Min. Supply: V:5 A:1.5“) oder PoE über die RJ45-Buchse |
+| LAN | W5500 am SPI, 10/100 Mbit/s mit automatischer Aushandlung, RJ45-Buchse HY931147C |
+| PoE | Modul DP9900MTB-5V1.8A (IEEE 802.3af, Ausgang 5 V) |
+| Funk | zwei Module E07-400MM10S (433 MHz) und E07-900MM10S (868 MHz) mit CC1101, je ein SMA-Antennenanschluss |
+| Infrarot | vier Infrarot-LEDs auf der Platine (zwei IR333-A, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
+| DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.8.1, mit Strommessung von DMX OUT |
+| Relais | SRD-05VDC-SL-C, Wechselkontakt an einer 3-poligen Klemme; Aufdruck „Relay: max 30 V DC / 2 A“ |
+
+## Stromversorgung
+
+- Die Platine wird entweder über USB-C oder über PoE versorgt. Beide Quellen dürfen gleichzeitig angeschlossen sein.
+- Jede Quelle hat eine eigene elektronische Sicherung TPS259470A. Sie schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.
+- PoE hat Vorrang: Sobald die Sicherung des PoE-Zweigs eingeschaltet ist, trennt sie den USB-Zweig ab. Dafür ist keine Firmware nötig.
+- Ein Abwärtswandler SY8089 erzeugt die 3,3 V der Platine.
+- Am USB-C-Eingang liegt eine Schutzdiode SMAJ15CA, am Eingang des PoE-Moduls eine Schutzdiode SMBJ58CA.
+- **3,5-mm-Buchse J7 (externer Infrarotsender):** Kein Kontakt dieser Buchse ist Masse. Nach der Schaltung führt ein Kontakt 5 V über den Widerstand R7 (56 Ω); die übrigen, auch der Schaft, sind der geschaltete Minuspol aller Infrarot-LEDs. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. Kein Kontakt darf mit Masse, einem Metallgehäuse oder einem anderen Gerät verbunden werden: Eine Verbindung der geschalteten Kontakte mit Masse lässt alle Infrarot-LEDs dauernd leuchten, an der Zeitgrenze der Firmware vorbei, überlastet LEDs und Widerstände (etwa 0,6 A und 3 W, gerechnet) und löst die Sicherung nicht aus. Die Lage der Kontakte an Spitze, Ring und Schaft ist nicht gemessen und beim ersten Aufbau mit dem Multimeter zu prüfen.
+
+## Anschlüsse und Bedienelemente
+
+| Bezeichner | Art | Funktion |
+|---|---|---|
+| J1 | USB-C | Stromversorgung 5 V und USB-Daten des ESP32-S3 (Firmware, Protokoll) |
+| J4 | Stiftleiste, 5 Pin | Erweiterungsanschluss, siehe unten |
+| J5 | SMA | Antenne 433 MHz |
+| J6 | SMA | Antenne 868 MHz |
+| J7 | 3,5-mm-Buchse | externe Infrarot-LED, mit ESD-Schutzdiode; kein Kontakt ist Masse, siehe den Hinweis oben |
+| J8 | Klemme, 3 Pin | Relaiskontakt: COM, NO, NC |
+| J9 | XLR, 3 Pin, Stecker | DMX IN (Stift 1 getrennte Masse, Stift 2 B bzw. Data −, Stift 3 A bzw. Data +; Stift G nicht beschaltet) |
+| J10 | XLR, 3 Pin, Buchse | DMX OUT (gleiche Belegung) |
+| J12 | RJ45 | LAN und PoE (Aufdruck „LAN / PoE“); die beiden LEDs der Buchse sind über GPIO3 dimmbar |
+| SW1 | Taster | Taster für die Firmware (Aufdruck „Button“) |
+| SW2 | Taster | BOOT (GPIO0) |
+| SW3 | Schiebeschalter | DMX: TERM ON (Schieber links) oder OFF / THRU; die Richtung stammt aus der Zeichnung des Schalters und ist nicht am Bauteil bestätigt |
+| LED1 | LED | Betriebs-LED (PWR), über GPIO48 abschaltbar |
+| LED5, LED6 | LED | Status-LEDs S1 und S2 |
+| TP1 bis TP19 | Testpunkte | Messpunkte für Signale und Versorgungen |
+
+Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) zeigt alle Bezeichner.
+
+### Erweiterungsanschluss J4
+
+| Stift | Aufdruck | Signal | Schaltung |
+|---|---|---|---|
+| 1 | 3V3 | 3,3 V | rückstellende Sicherung SMD0805P020TF (200 mA Haltestrom), ESD-Schutz |
+| 2 | GND | Masse | |
+| 3 | TX | GPIO43 (TXD0) | 220 Ω in Reihe, ESD-Schutz |
+| 4 | RX | GPIO44 (RXD0) | 220 Ω in Reihe, ESD-Schutz |
+| 5 | GND | Masse | |
+
+Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
+
+**J4 ist ein 3,3-V-Anschluss.** An keinen Stift dürfen 5 V oder eine höhere Spannung gelegt werden. Zubehör, das aus Stift 1 versorgt wird, darf höchstens etwa 0,1 A aufnehmen, weil der Haltestrom der Sicherung mit der Temperatur sinkt (0,14 A bei 50 °C, 0,12 A bei 60 °C).
+
+## DMX
+
+Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6](../../Dev/V2.6/README.md#deutsch).
+
+- DMX IN und DMX OUT sind galvanisch vom Rest der Platine getrennt (eine gemeinsame getrennte Versorgung für beide Anschlüsse). Stift 1 beider XLR-Anschlüsse ist die getrennte DMX-Masse. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung.
+- DMX IN ist ein 3-poliger XLR-Stecker, DMX OUT eine 3-polige XLR-Buchse. ANSI E1.11 sieht 5-polige XLR vor; 3-polig wird hier verwendet, weil viele verbreitete Geräte so ausgeführt sind.
+- **Schalter SW3:** In Stellung TERM ON liegen 120 Ω zwischen Data + und Data − von DMX IN, und DMX OUT ist ein eigener Anschluss. In Stellung OFF / THRU gibt es keinen Abschluss, und DMX IN ist direkt zur Buchse DMX OUT durchgeschleift.
+- In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht, und die Firmware kann die Stellung des Schalters nicht lesen. In dieser Stellung darf die Platine nicht senden: Der Schalter „DMX OUT transmitter“ muss aus bleiben.
+- **DMX OUT:** Nach dem Einschalten ist der Treiber aus, und es werden keine Daten gesendet, bis der Schalter „DMX OUT transmitter“ eingeschaltet wird. Einzige Ausnahme: War der Sender an, als die Platine ihre Versorgung verlor oder neu startete, sendet sie 10 Sekunden lang den Wert 0. Solange er an ist, werden Pakete mit Startcode 0 und allen 512 Kanälen gesendet (BREAK 176 µs, MARK AFTER BREAK 20 µs). Liegt der Strom des Treibers mehr als 85 mA über dem gelernten Ruhewert, schaltet der Stromwächter den Treiber ab. Die Schwelle ist gerechnet und nicht an Hardware geprüft. Erkannt werden soll ein Kurzschluss zwischen Data + und Data −. Ein Kurzschluss einer einzelnen Ader gegen die DMX-Masse kann je nach gesendeten Werten unerkannt bleiben; der Transceiver begrenzt den Strom dann selbst, und seine Temperatur bleibt innerhalb der Grenzen (gerechnet).
+- **Nebelsicherheit und Ausfall von Home Assistant:** Die Höchstdauer des Nebels läuft auf der Platine und gilt auch ohne Home Assistant. Zusätzlich prüft die Firmware jede Sekunde, dass Nebel nur gesendet wird, solange diese Zeit läuft. In früherer Firmware wurde der Schalter „Fog“ als eingeschaltet angezeigt, wenn sein Start gesperrt war, und eine Änderung der Nebeldichte konnte dann Nebel ohne Höchstdauer starten; diese Lücke ist geschlossen. Ohne Home Assistant sendet DMX OUT die letzten Werte weiter. Nach 15 Minuten (einstellbar) wird der Nebel ausgeschaltet, und alle Kanäle werden auf 0 gesetzt; die Rückkehr von Home Assistant schaltet den Nebel nicht wieder ein. Startet die Platine neu, während DMX OUT sendet (Absturz, Watchdog, Spannungseinbruch, OTA-Update), sendet sie vor dem Start des Netzwerks und danach insgesamt 10 Sekunden lang auf allen Kanälen den Wert 0 und schaltet dann den Sender aus. Viele Geräte halten die letzten Werte, wenn das DMX-Signal endet; ohne diesen Schritt könnte eine Nebelmaschine nach einem Absturz weiterlaufen. Ich habe das in einer Simulation geprüft, nicht an Hardware. Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. Hat die Nebelmaschine eine Einstellung für den Ausfall des DMX-Signals, gehört sie auf „Aus“ (Blackout), nicht auf „Halten“. Siehe die [README der Firmware](firmware/README.md#deutsch).
+- **DMX IN:** Ausgewertet werden nur Pakete mit Startcode 0. Die Werte werden an Home Assistant gemeldet und schalten keinen Ausgang. Nach 1,5 Sekunden ohne gültiges Paket wird das Signal als verloren gemeldet.
+- Die 3-polige XLR-Buchse DMX OUT verbindet ihre Metallteile (Flansch und Verriegelung) mit Stift 1. In einer leitenden Frontplatte, die an Erde liegt, überbrückt das die Trennung von DMX OUT. Damit sie erhalten bleibt, liegt zwischen Flansch und Frontplatte eine isolierende Zwischenlage, und die Buchse wird mit Kunststoffschrauben oder mit Schrauben in Isolierbuchsen und -scheiben befestigt. Eine nicht leitende Frontplatte braucht keine dieser Maßnahmen.
+- Ein Metallgehäuse dämpft WLAN stark. Es eignet sich nur, wenn die Platine über LAN betrieben wird.
+
+## Pin-Belegung (ESP32-S3)
+
+Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
+
+| GPIO | Funktion | Hinweis |
+|---|---|---|
+| 0 | Taster BOOT (SW2) | Strapping-Pin, 10 kΩ nach 3,3 V |
+| 1 | Infrarot-Empfänger | |
+| 2 | GDO2 433 MHz | |
+| 3 | LEDs der RJ45-Buchse (Anoden) | Strapping-Pin |
+| 4 | CS 433 MHz | 10 kΩ nach 3,3 V |
+| 5 | SPI MOSI | beide Funkmodule |
+| 6 | Taster SW1 | 10 kΩ nach 3,3 V |
+| 7 | GDO0 868 MHz | |
+| 8 | Treiberstrom DMX OUT | ADC-Eingang, Filter 100 kΩ / 100 nF am Shunt |
+| 9 | LAN RST (W5500) | 10 kΩ nach 3,3 V |
+| 10 | LAN CS (W5500) | |
+| 11 | LAN MOSI (W5500) | |
+| 12 | LAN SCK (W5500) | |
+| 13 | LAN MISO (W5500) | |
+| 14 | LAN INT (W5500) | 10 kΩ nach 3,3 V |
+| 15 | GDO2 868 MHz | |
+| 16 | CS 868 MHz | 10 kΩ nach 3,3 V |
+| 17 | DMX IN RX (U16) | 10 kΩ nach 3,3 V |
+| 18 | DMX IN DE (U16) | 10 kΩ nach GND |
+| 19 | USB D− | |
+| 20 | USB D+ | |
+| 21 | Relais | |
+| 35 | DMX OUT TX (U7) | |
+| 36 | DMX OUT DE (U7) | 10 kΩ nach GND; die Firmware hält ihn auf low, bis der Sender eingeschaltet wird |
+| 37 | DMX OUT RX (U7) | 10 kΩ nach 3,3 V; von der Firmware nicht verwendet |
+| 38 | Status-LED S1 | |
+| 39 | Status-LED S2 | |
+| 40 | SPI MISO | beide Funkmodule |
+| 41 | SPI SCK | beide Funkmodule |
+| 42 | GDO0 433 MHz | |
+| 43 | J4 Stift 3 (TX) | TXD0 |
+| 44 | J4 Stift 4 (RX) | RXD0 |
+| 47 | Infrarot-Sender | |
+| 48 | Betriebs-LED (PWR) | 100 kΩ nach GND |
+| 45, 46 | nicht belegt | Strapping-Pins, nicht beschaltet |
+
+## Hinweise für die Firmware
+
+- **Modul:** GPIO35, GPIO36 und GPIO37 sind nur bei den Modulen mit Quad-Flash und ohne Octal-PSRAM frei. Die Platine ist für das ESP32-S3-WROOM-1-N8 ausgelegt. Module mit Octal-PSRAM (zum Beispiel N8R8 oder N16R8) passen nicht zu dieser Belegung.
+- **Download-Modus über USB-C:** nur nötig, wenn esptool keine Verbindung über USB herstellen kann. Der Taster BOOT (SW2) wird gedrückt gehalten, während die Platine eingeschaltet wird. Der ESP32-S3 startet dann im Download-Modus. Ohne gedrückten Taster startet er normal. Dieser Ablauf ist aus der Schaltung abgeleitet und noch nicht an einer Platine getestet.
+- **Startmeldungen an J4 Stift 3:** Die Strapping-Pins GPIO45 und GPIO46 sind nicht beschaltet. In diesem Zustand gibt der ROM-Lader bei jedem Start Meldungen aus (115200 Baud). J4 Stift 3 ist mit TXD0 (GPIO43) verbunden. Ein Gerät an J4 Stift 3 muss diese Meldungen beim Start dulden. Die veröffentlichte Konfiguration gibt das Protokoll der Firmware über den USB-C-Anschluss aus, nicht über J4.
+- **LAN:** W5500 an einem eigenen SPI: CS 10, SCK 12, MOSI 11, MISO 13, INT 14, RST 9.
+- **GPIO3:** Strapping-Pin mit den LEDs der LAN-Buchse; die eFuse `EFUSE_STRAP_JTAG_SEL` darf nicht gebrannt werden.
+- **WLAN:** Es wird nur genutzt, solange keine LAN-Verbindung besteht. Ab einer Chiptemperatur von 81 °C senkt die Firmware die Sendeleistung stufenweise.
+- **Stromwächter:** Die veröffentlichte Konfiguration schaltet DMX OUT bei Überstrom ab, meldet den Fehler und prüft nach 30 Sekunden erneut. Einmal nach dem ersten Einschalten und danach alle 10 Minuten pausiert der Ausgang für etwa 100 bis 120 ms, während der Ruhewert gelernt wird.
+- **DMX:** Empfang an DMX IN über GPIO17, Senden an DMX OUT über GPIO35 mit DE an GPIO36. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach einem Start aus und wird mit dem Schalter „DMX OUT transmitter“ eingeschaltet. Einzige Ausnahme: War er beim Neustart der Platine an, sendet die Firmware 10 Sekunden lang den Wert 0 (siehe die [README der Firmware](firmware/README.md#deutsch)).
+- Das Errata des ESP32 zu GPIO36 und GPIO39 betrifft den ESP32-S3 nicht.
+- Eine Messung der 5-V-Versorgung gibt es auf dieser Fassung nicht. Alle ADC-fähigen Pins sind belegt.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertiges Firmware-Abbild; auf dieser Fassung der Platine wurde die Firmware noch nicht betrieben |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
