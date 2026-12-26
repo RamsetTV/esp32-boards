@@ -17,12 +17,12 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | [Nano](Nano/) | 1 output, 12 to 24 V (V2.1 to V2.6: 5 to 24 V), soldered ESP32-C3 module | Revisions V2.1 to V2.6, V2.6.1 and V2.6.2, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
 | [Mini](Mini/) | 2 outputs, 12 to 24 V (V2.1 to V2.6: 5 to 24 V), soldered ESP32-S3 module | Revisions V2.1 to V2.6, V2.8, V2.8.1, V2.8.2 and V2.8.3, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
 | [Lite](Lite/) | 4 outputs, 12 to 24 V, soldered ESP32-S3 module | Revisions V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 and V2.8.6 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
-| [Max](Max/) | 8 outputs, 12 to 24 V, soldered ESP32-S3 module, Ethernet | Revisions V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4 and V2.7.5 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
+| [Max](Max/) | 8 outputs, 12 to 24 V, soldered ESP32-S3 module, Ethernet | Revisions V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5 and V2.7.6 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Nano_V2.6.2_3d.png" width="130" alt="3D view of the LED-Controller Nano V2.6.2"> | <img src="images/LED-Controller-Mini_V2.8.3_3d.png" width="130" alt="3D view of the LED-Controller Mini V2.8.3"> | <img src="images/LED-Controller-Lite_V2.8.6_3d.png" width="130" alt="3D view of the LED-Controller Lite V2.8.6"> | <img src="images/LED-Controller-Max_V2.7.5_3d.png" width="130" alt="3D view of the LED-Controller Max V2.7.5"> |
-| Revision in this table | V2.6.2 | V2.8.3 | V2.8.6 | V2.7.5 |
+| Preview | <img src="images/LED-Controller-Nano_V2.6.2_3d.png" width="130" alt="3D view of the LED-Controller Nano V2.6.2"> | <img src="images/LED-Controller-Mini_V2.8.3_3d.png" width="130" alt="3D view of the LED-Controller Mini V2.8.3"> | <img src="images/LED-Controller-Lite_V2.8.6_3d.png" width="130" alt="3D view of the LED-Controller Lite V2.8.6"> | <img src="images/LED-Controller-Max_V2.7.6_3d.png" width="130" alt="3D view of the LED-Controller Max V2.7.6"> |
+| Revision in this table | V2.6.2 | V2.8.3 | V2.8.6 | V2.7.6 |
 | Status | design | design | design | design |
 | ESP module | ESP32-C3, soldered <sub><sup>*9</sup></sub> | ESP32-S3, soldered <sub><sup>*9</sup></sub> | ESP32-S3, soldered <sub><sup>*9</sup></sub> | ESP32-S3, soldered |
 | Outputs with the supply voltage | 1 | 2 | 4 | 8 |
@@ -97,7 +97,7 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 
 ## Notes on the tables
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6.2, the Mini V2.8.3, the Lite V2.8.6 and the Max V2.7.5 apply to the copper weight that the README in the folder `manufacturing/` of each revision states together with the other order settings.
+- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6.2, the Mini V2.8.3, the Lite V2.8.6 and the Max V2.7.6 apply to the copper weight that the README in the folder `manufacturing/` of each revision states together with the other order settings.
 - The preview pictures are 3D views of these revisions, rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
 
 ## Licence
@@ -128,12 +128,12 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | [Nano](Nano/README.md#deutsch) | 1 Ausgang, 12 bis 24 V (V2.1 bis V2.6: 5 bis 24 V), aufgelötetes ESP32-C3-Modul | Fassungen V2.1 bis V2.6, V2.6.1 und V2.6.2, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
 | [Mini](Mini/README.md#deutsch) | 2 Ausgänge, 12 bis 24 V (V2.1 bis V2.6: 5 bis 24 V), aufgelötetes ESP32-S3-Modul | Fassungen V2.1 bis V2.6, V2.8, V2.8.1, V2.8.2 und V2.8.3, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
 | [Lite](Lite/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul | Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 und V2.8.6 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
-| [Max](Max/README.md#deutsch) | 8 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul, Ethernet | Fassungen V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4 und V2.7.5 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
+| [Max](Max/README.md#deutsch) | 8 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul, Ethernet | Fassungen V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5 und V2.7.6 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Nano_V2.6.2_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Nano V2.6.2"> | <img src="images/LED-Controller-Mini_V2.8.3_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Mini V2.8.3"> | <img src="images/LED-Controller-Lite_V2.8.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Lite V2.8.6"> | <img src="images/LED-Controller-Max_V2.7.5_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max V2.7.5"> |
-| Fassung in dieser Tabelle | V2.6.2 | V2.8.3 | V2.8.6 | V2.7.5 |
+| Vorschau | <img src="images/LED-Controller-Nano_V2.6.2_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Nano V2.6.2"> | <img src="images/LED-Controller-Mini_V2.8.3_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Mini V2.8.3"> | <img src="images/LED-Controller-Lite_V2.8.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Lite V2.8.6"> | <img src="images/LED-Controller-Max_V2.7.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max V2.7.6"> |
+| Fassung in dieser Tabelle | V2.6.2 | V2.8.3 | V2.8.6 | V2.7.6 |
 | Status | Entwurf | Entwurf | Entwurf | Entwurf |
 | ESP-Modul | ESP32-C3, aufgelötet <sub><sup>*9</sup></sub> | ESP32-S3, aufgelötet <sub><sup>*9</sup></sub> | ESP32-S3, aufgelötet <sub><sup>*9</sup></sub> | ESP32-S3, aufgelötet |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 8 |
@@ -208,7 +208,7 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 
 ## Hinweise zu den Tabellen
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte des Nano V2.6.2, des Mini V2.8.3, der Lite V2.8.6 und der Max V2.7.5 gelten für die Kupferstärke, die die README im Ordner `manufacturing/` der jeweiligen Fassung zusammen mit den übrigen Bestelleinstellungen nennt.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte des Nano V2.6.2, des Mini V2.8.3, der Lite V2.8.6 und der Max V2.7.6 gelten für die Kupferstärke, die die README im Ordner `manufacturing/` der jeweiligen Fassung zusammen mit den übrigen Bestelleinstellungen nennt.
 - Die Vorschaubilder sind 3D-Ansichten dieser Fassungen, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
 
 ## Lizenz

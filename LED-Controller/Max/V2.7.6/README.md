@@ -1,0 +1,196 @@
+# LED-Controller Max V2.7.6
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware built <sub><sup>*5</sup></sub> | ⚠️ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
+<sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts taken over from V2.7.3 were checked without deviation. The semiconductors, the fuse and the resistor R87 added in V2.7.4 were checked against their datasheets.</sub><br>
+<sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.7.4. Since then the following has changed: in V2.7.5 two ground connections, the solder mask openings and the printed outlines of 9 parts, and the guide holes of the USB-C connector; in this revision the copper around the RJ45 socket J22.</sub><br>
+<sub>*3 Calculated for V2.7.1 and carried over; the influence of the changes is only estimated. The electronic fuse U24 replaces the diode D13; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
+<sub>*4 Checked with the data of V2.7.2; outline, mounting holes and connectors are the same, and the new parts are at most 2.7 mm high.</sub><br>
+<sub>*5 Images of V2.7.5 with the file names of this revision (same content, same pins), checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
+<!-- /checks -->
+
+**Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
+
+<img src="../../images/LED-Controller-Max_V2.7.6_3d.png" alt="3D view of the LED-Controller Max V2.7.6" width="640">
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.6_3d_top.png" alt="Top side of the LED-Controller Max V2.7.6, 3D view" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.6_3d_bottom.png" alt="Bottom side of the LED-Controller Max V2.7.6, seen from below, 3D view" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.6_top.png" alt="Top side of the bare board LED-Controller Max V2.7.6, rendered from the Gerber files" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.6_bottom.png" alt="Bottom side of the bare board LED-Controller Max V2.7.6, seen from below, rendered from the Gerber files" width="49%">
+</p>
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+V2.7.6 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7.5](../V2.7.5/README.md). Date of the revision: 2026-12-26.
+
+## Changes from V2.7.5
+
+- The pins 9 and 10 of the RJ45 socket J22 keep a larger distance to other copper: at least 1.7 mm on all layers instead of about 0.64 mm. <sub><sup>*1</sup></sub>
+- For this purpose the ground areas and the 3.3 V area around these pins are smaller, two ground vias are moved and two tracks of the Ethernet connection run in a different way.
+- The new revision number is printed on the board.
+
+Circuit, parts, part positions, the current paths of the LED outputs, the holes for all parts and the outline are the same as in V2.7.5. The [changes of V2.7.5](../V2.7.5/README.md#changes-from-v274) and the [changes of V2.7.4](../V2.7.4/README.md#changes-from-v273) apply, including the electronic fuse in the 5 V supply and its notes on operation. The board has 328 parts.
+
+<sub>*1 The two pins are connected to the cable side inside the socket and are not used on this board. For the isolation of 1500 V between network cable and board that the socket is specified for, about 1.4 mm are needed by calculation. The distance to the unused pins 7 and 8 of the same socket is 1.04 mm and is given by the socket; see also the [open points](#open-points). The distances are taken from the Gerber files, not measured on a board. The isolation has not been tested.</sub>
+
+## Currents
+
+The current limits of [V2.7.1](../V2.7.1/README.md#currents) stay unchanged: each group of four outputs at most 10 A continuous, in total at most 15.5 A with the flat lid and at most 19 A with the fan lid and a running fan, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured.
+
+**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it by reducing the brightness: to 19 A while the fan runs at full speed and its speed signal is plausible, in all other cases to 15.5 A. The lower value therefore also applies without a fan, with a fan without a speed signal and after a fan failure. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan". The brightness is also reduced if the board becomes too warm. Details are in the [README of the firmware](firmware/README.md#functions). The function has been tested with a model on a computer, not on hardware. It does not replace the fuses.
+
+**USB-C port J20:** it is intended only for installing the firmware. The capacitance at the port is about 45 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
+
+## Technical data
+
+The technical data of [V2.7.1](../V2.7.1/README.md#technical-data) apply, with the [changes of V2.7.2](../V2.7.2/README.md#changes-from-v271), the [changes of V2.7.3](../V2.7.3/README.md#changes-from-v272), the [changes of V2.7.4](../V2.7.4/README.md#changes-from-v273), the [changes of V2.7.5](../V2.7.5/README.md#changes-from-v274) and the changes listed above. The pin assignment is the same as in V2.7.1. It is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment). GPIO 35 drives LED output 8. For this reason the module must have quad PSRAM (N8R2); a module with octal PSRAM (for example N8R8) does not fit this board.
+
+## Circuit
+
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The netlist of the schematic was compared with the netlist of the board in EasyEDA Pro; the design rule check reports no errors.
+
+## Open points
+
+- The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection of the 5 V rail, the protection stage and the entry into the download mode.
+- Isolation of the network cable: the circuit diagram in the datasheet of the RJ45 socket J22 does not show the pins 7 and 8. The isolation assumes that these pins are not connected inside the socket. This has to be checked with a continuity tester on a socket. If they are connected to the cable side, only about 0.62 mm remain to other copper (pin 7 to a track on the top side, taken from the Gerber files) instead of the about 1.4 mm that are needed by calculation.
+- The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
+- Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter, the turn-on of the reverse-polarity protection, the crosstalk into the microphone and the temperatures of the board at the current limits. Without a cable at J20 the voltage at VBUS falls to 0 V within a few milliseconds.
+- One fuse holder should be test-fitted before soldering.
+- The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`LED-Controller-Max_V2.7.6_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max_V2.7.6_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`LED-Controller-Max_V2.7.6_schematic_overview_A3.pdf`](schematic/LED-Controller-Max_V2.7.6_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). [Assembly drawing](manufacturing/Assembly_LED-Controller-Max_V2.7.6_top.pdf) of the top side with all designators |
+| [`firmware/`](firmware/README.md) | WLED build settings, patches and ready-made firmware images with fan monitoring and current limit (as in V2.7.3) |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+# LED-Controller Max V2.7.6
+
+**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
+| Firmware erstellt <sub><sup>*5</sup></sub> | ⚠️ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
+<sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen aus der V2.7.3 übernommenen Teile sind ohne Abweichung geprüft. Die mit der V2.7.4 neuen Halbleiter, die Sicherung und der Widerstand R87 sind anhand ihrer Datenblätter geprüft.</sub><br>
+<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.7.4. Seither sind geändert: bei der V2.7.5 zwei Masseverbindungen, die Lötstopplack-Öffnungen und die gedruckten Umrisse von 9 Bauteilen sowie die Führungslöcher der USB-C-Buchse; bei dieser Fassung das Kupfer um die RJ45-Buchse J22.</sub><br>
+<sub>*3 Gerechnet für die V2.7.1 und übernommen; der Einfluss der Änderungen ist nur abgeschätzt. Die elektronische Sicherung U24 ersetzt die Diode D13; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
+<sub>*4 Geprüft mit den Daten der V2.7.2; Umriss, Befestigungslöcher und Anschlüsse sind gleich, und die neuen Bauteile sind höchstens 2,7 mm hoch.</sub><br>
+<sub>*5 Images der V2.7.5 mit den Dateinamen dieser Fassung (gleicher Inhalt, gleiche Pins), auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>
+<!-- /checks -->
+
+**Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
+
+<img src="../../images/LED-Controller-Max_V2.7.6_3d.png" alt="3D-Ansicht des LED-Controllers Max V2.7.6" width="640">
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.6_3d_top.png" alt="Oberseite des LED-Controllers Max V2.7.6, 3D-Ansicht" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.6_3d_bottom.png" alt="Unterseite des LED-Controllers Max V2.7.6, von unten gesehen, 3D-Ansicht" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+<p>
+  <img src="../../images/LED-Controller-Max_V2.7.6_top.png" alt="Oberseite der unbestückten Platine LED-Controller Max V2.7.6, erzeugt aus den Gerber-Dateien" width="49%">
+  <img src="../../images/LED-Controller-Max_V2.7.6_bottom.png" alt="Unterseite der unbestückten Platine LED-Controller Max V2.7.6, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
+</p>
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+Die V2.7.6 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7.5](../V2.7.5/README.md#deutsch) auf. Datum der Fassung: 26.12.2026.
+
+## Änderungen gegenüber der V2.7.5
+
+- Die Stifte 9 und 10 der RJ45-Buchse J22 haben mehr Abstand zu anderem Kupfer: auf allen Lagen mindestens 1,7 mm statt etwa 0,64 mm. <sub><sup>*1</sup></sub>
+- Dafür sind die Masseflächen und die 3,3-V-Fläche um diese Stifte kleiner, zwei Masse-Vias sind versetzt, und zwei Leiterbahnen der Ethernet-Verbindung laufen anders.
+- Die neue Fassungsnummer ist auf der Platine gedruckt.
+
+Schaltung, Bauteile, Bauteillagen, die Strompfade der LED-Ausgänge, die Löcher aller Bauteile und der Umriss sind dieselben wie bei der V2.7.5. Es gelten die [Änderungen der V2.7.5](../V2.7.5/README.md#deutsch) und die [Änderungen der V2.7.4](../V2.7.4/README.md#deutsch) einschließlich der elektronischen Sicherung in der 5-V-Versorgung und der Hinweise zu ihrem Betrieb. Die Platine hat 328 Bauteile.
+
+<sub>*1 Die beiden Stifte sind in der Buchse mit der Kabelseite verbunden und auf dieser Platine nicht benutzt. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine, für die die Buchse angegeben ist, sind rechnerisch etwa 1,4 mm nötig. Der Abstand zu den unbenutzten Stiften 7 und 8 derselben Buchse beträgt 1,04 mm und ist durch die Buchse vorgegeben; siehe auch die offenen Punkte. Die Abstände stammen aus den Gerber-Dateien, nicht aus einer Messung an einer Platine. Die Isolation ist nicht geprüft.</sub>
+
+## Ströme
+
+Die Stromgrenzen der [V2.7.1](../V2.7.1/README.md#deutsch) gelten unverändert: jede Gruppe aus vier Ausgängen höchstens 10 A Dauerstrom, insgesamt höchstens 15,5 A mit flachem Deckel und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
+
+**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit: auf 19 A, solange der Lüfter mit voller Drehzahl läuft und sein Drehzahlsignal plausibel ist, in allen anderen Fällen auf 15,5 A. Der niedrigere Wert gilt deshalb auch ohne Lüfter, bei einem Lüfter ohne Drehzahlsignal und nach einem Lüfterausfall. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt. Die Helligkeit wird auch gesenkt, wenn die Platine zu warm wird. Einzelheiten stehen in der [README der Firmware](firmware/README.md#deutsch). Die Funktion ist mit einem Modell am Computer getestet, nicht auf Hardware. Sie ersetzt die Sicherungen nicht.
+
+**USB-C-Anschluss J20:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 45 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
+
+## Technische Daten
+
+Es gelten die technischen Daten der [V2.7.1](../V2.7.1/README.md#deutsch) mit den Änderungen der [V2.7.2](../V2.7.2/README.md#deutsch), der [V2.7.3](../V2.7.3/README.md#deutsch), der [V2.7.4](../V2.7.4/README.md#deutsch) und der [V2.7.5](../V2.7.5/README.md#deutsch) und den oben genannten Änderungen. Die Pin-Belegung ist dieselbe wie in der V2.7.1. Sie ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch). GPIO 35 steuert den LED-Ausgang 8. Das Modul muss deshalb Quad-PSRAM haben (N8R2); ein Modul mit Octal-PSRAM (zum Beispiel N8R8) passt nicht zu dieser Platine.
+
+## Schaltung
+
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste des Schaltplans wurde in EasyEDA Pro mit der Netzliste der Platine verglichen; die Entwurfsprüfung meldet keine Fehler.
+
+## Offene Punkte
+
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, den Schutz der 5-V-Schiene, die Schutzstufe und den Wechsel in den Download-Modus.
+- Isolation des Netzwerkkabels: Das Schaltbild im Datenblatt der RJ45-Buchse J22 zeigt die Stifte 7 und 8 nicht. Die Isolation setzt voraus, dass diese Stifte in der Buchse nicht verbunden sind. Das ist mit einem Durchgangsprüfer an einer Buchse zu klären. Sind sie mit der Kabelseite verbunden, bleiben zu anderem Kupfer nur etwa 0,62 mm (Stift 7 zu einer Leiterbahn auf der Oberseite, aus den Gerber-Dateien) statt der rechnerisch nötigen etwa 1,4 mm.
+- Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
+- Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen. Ohne Kabel an J20 fällt die Spannung an VBUS innerhalb weniger Millisekunden auf 0 V.
+- Ein Sicherungshalter sollte vor dem Löten probegesteckt werden.
+- Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`LED-Controller-Max_V2.7.6_schematic_sheets_A4.pdf`](schematic/LED-Controller-Max_V2.7.6_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`LED-Controller-Max_V2.7.6_schematic_overview_A3.pdf`](schematic/LED-Controller-Max_V2.7.6_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Max_V2.7.6_top.pdf) der Oberseite mit allen Bezeichnern |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen, Patches und fertige Firmware-Images mit Lüfterüberwachung und Strombegrenzung (wie V2.7.3) |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+</details>
