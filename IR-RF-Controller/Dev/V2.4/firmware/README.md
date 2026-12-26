@@ -37,13 +37,18 @@ DMX uses the component `dmx` of the open ESPHome pull request [esphome/esphome#2
 - Relay, push button (short press: fog burst; press of 1 to 5 seconds: relay), power LED and two status LEDs. All three LEDs can be dimmed.
 - Bluetooth proxy for Home Assistant.
 
-## Differences from the configuration of V2.6
+<a name="differences-from-the-configuration-of-v26" id="differences-from-the-configuration-of-v26"></a>
+
+<details>
+<summary><b>Differences from the configuration of V2.6</b></summary>
 
 - GPIO assignment of these revisions (table "Pin assignment" below).
 - No DMX IN: these revisions have one DMX transceiver for both connectors. The component `dmx512_rx` and the DMX IN sensors are removed.
 - No measurement of the 5 V supply. These revisions have no voltage divider for it.
 - The logger uses UART0: the log is output on the USB port of the DevKitC (115200 baud) and through the network. GPIO1 and GPIO3 are not connected on these boards.
 - The option for a temperature sensor DS18B20 uses J4 pin 3 (GPIO22).
+
+</details>
 
 ## Firmware for the first setup
 
@@ -96,7 +101,10 @@ The configuration needs ESPHome 2026.12.0 or newer. The ready-made image was com
 - **Warning during the compilation:** ESPHome shows "dmx: transmitter mode without rts_pin". It does not apply here, because the switch "DMX OUT transmitter" controls the direction.
 - The names of the entities are in English (section [Changes](#changes)).
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 Taken from the netlists in the manufacturing data of the revisions V2.1, V2.2, V2.3, V2.4 and V2.5.
 
@@ -127,12 +135,19 @@ Taken from the netlists in the manufacturing data of the revisions V2.1, V2.2, V
 
 Expansion header J4: pin 1 = 3.3 V, pin 2 = GND, pin 3 = GPIO22, pin 4 = GPIO36, pin 5 = GPIO39.
 
-## Changes
+</details>
+
+<a name="changes" id="changes"></a>
+
+<details>
+<summary><b>Changes</b></summary>
 
 - December 2026 (loss of Home Assistant): the firmware no longer restarts because of a missing connection. DMX OUT continues to send; after the hold time the fog is switched off and all channels are set to 0. The switch "Fog" is no longer shown as on when its start was blocked; before, a change of the fog density could then switch the fog on without the maximum time. A second check switches off fog that is not limited by the maximum time.
 - December 2026 (DMX, infrared): the DMX transmitter uses the component `dmx` of the ESPHome pull request #23521 instead of `dmx512`; the frames now always contain all 512 channels. BREAK 176 µs and MAB 20 µs instead of the minimum values of the standard (ANSI E1.11-2024). At the start of an OTA update the driver is switched off after the last frame. Limit of the infrared send time. This has not been tested on a board of this revision.
 - December 2026: the names of the entities, the options of the selectors, the status messages and the comments of the YAML file are in English, and the internal IDs of the configuration have English names. Home Assistant derives the entity IDs from the names of the entities, so the entity IDs change as well. Automations, scripts and dashboards that use the previous entity IDs have to be adapted. After an update from the previous configuration, the board does not take over its stored settings (for example fog density, warm-up time and the names of the IR keys) and the IR codes that were learned on the board. The settings are entered again, and the IR codes are learned again.
 - December 2026 (radio): the two radio modules are coordinated (see "Functions") and `output_power` is set explicitly to 10 dBm. The reception range is not changed. This has not been tested on a board; the behaviour of the idle receiver and the first received symbols after the return to receive have to be checked on hardware.
+
+</details>
 
 ## Sources and licences
 
@@ -189,13 +204,18 @@ DMX verwendet die Komponente `dmx` des offenen ESPHome-Pull-Requests [esphome/es
 - Relais, Taster (kurz gedrückt: Nebelstoß; 1 bis 5 Sekunden gedrückt: Relais), Betriebs-LED und zwei Status-LEDs. Alle drei LEDs lassen sich dimmen.
 - Bluetooth-Proxy für Home Assistant.
 
-## Unterschiede zur Konfiguration der V2.6
+<a name="unterschiede-zur-konfiguration-der-v26" id="unterschiede-zur-konfiguration-der-v26"></a>
+
+<details>
+<summary><b>Unterschiede zur Konfiguration der V2.6</b></summary>
 
 - GPIO-Belegung dieser Fassungen (Tabelle „Pin-Belegung“ unten).
 - Kein DMX IN: Diese Fassungen haben einen DMX-Baustein für beide Anschlüsse. Die Komponente `dmx512_rx` und die Sensoren von DMX IN sind entfernt.
 - Keine Messung der 5-V-Versorgung. Diese Fassungen haben dafür keinen Spannungsteiler.
 - Der Logger verwendet die UART0: Das Protokoll wird am USB-Anschluss des DevKitC (115200 Baud) und über das Netzwerk ausgegeben. GPIO1 und GPIO3 sind auf diesen Platinen nicht angeschlossen.
 - Die Option für einen Temperatursensor DS18B20 verwendet J4 Stift 3 (GPIO22).
+
+</details>
 
 ## Firmware für die erste Einrichtung
 
@@ -221,6 +241,8 @@ Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange
 2. Die Platine speichert diese Daten und verbindet sich mit dem WLAN.
 3. Home Assistant findet die Platine über die ESPHome-Integration. Beim Hinzufügen setzt Home Assistant den Schlüssel für die Verschlüsselung der API.
 4. Diese Firmware wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
+
+<a name="update-1" id="update-1"></a>
 
 ## Update
 
@@ -248,7 +270,10 @@ Die Konfiguration braucht ESPHome 2026.12.0 oder neuer. Das fertige Abbild wurde
 - **Warnung beim Übersetzen:** ESPHome zeigt „dmx: transmitter mode without rts_pin“. Sie trifft hier nicht zu, weil der Schalter „DMX OUT transmitter“ die Richtung steuert.
 - Die Namen der Entitäten sind englisch (Abschnitt „Änderungen“).
 
-## Pin-Belegung
+<a name="pin-belegung" id="pin-belegung"></a>
+
+<details>
+<summary><b>Pin-Belegung</b></summary>
 
 Aus den Netzlisten in den Fertigungsdaten der Fassungen V2.1, V2.2, V2.3, V2.4 und V2.5 übernommen.
 
@@ -279,12 +304,19 @@ Aus den Netzlisten in den Fertigungsdaten der Fassungen V2.1, V2.2, V2.3, V2.4 u
 
 Erweiterungsanschluss J4: Stift 1 = 3,3 V, Stift 2 = GND, Stift 3 = GPIO22, Stift 4 = GPIO36, Stift 5 = GPIO39.
 
-## Änderungen
+</details>
+
+<a name="änderungen" id="änderungen"></a>
+
+<details>
+<summary><b>Änderungen</b></summary>
 
 - Dezember 2026 (Ausfall von Home Assistant): Die Firmware startet wegen einer fehlenden Verbindung nicht mehr neu. DMX OUT sendet weiter; nach der Haltezeit wird der Nebel ausgeschaltet, und alle Kanäle werden auf 0 gesetzt. Der Schalter „Fog“ wird nicht mehr als eingeschaltet angezeigt, wenn sein Start gesperrt war; vorher konnte eine Änderung der Nebeldichte den Nebel dann ohne Höchstdauer einschalten. Eine zweite Prüfung schaltet Nebel aus, der nicht durch die Höchstdauer begrenzt ist.
 - Dezember 2026 (DMX, Infrarot): Der DMX-Sender verwendet die Komponente `dmx` des ESPHome-Pull-Requests #23521 statt `dmx512`; die Rahmen enthalten jetzt immer alle 512 Kanäle. BREAK 176 µs und MAB 20 µs statt der Mindestwerte der Norm (ANSI E1.11-2024). Zu Beginn eines OTA-Updates wird der Treiber nach dem letzten Rahmen abgeschaltet. Begrenzung der IR-Sendezeit. Auf einer Platine dieser Fassung wurde das nicht getestet.
 - Dezember 2026: Die Namen der Entitäten, die Optionen der Auswahlfelder, die Statusmeldungen und die Kommentare der YAML-Datei sind englisch, und die internen IDs der Konfiguration haben englische Namen. Home Assistant bildet die Entity-IDs aus den Namen der Entitäten, deshalb ändern sich auch die Entity-IDs. Automationen, Skripte und Dashboards, die die bisherigen Entity-IDs verwenden, müssen angepasst werden. Nach einem Update von der bisherigen Konfiguration übernimmt die Platine ihre gespeicherten Einstellungen (zum Beispiel Nebeldichte, Aufheizzeit und die Namen der IR-Tasten) und die auf der Platine angelernten IR-Codes nicht. Die Einstellungen werden neu eingegeben, und die IR-Codes werden neu angelernt.
 - Dezember 2026 (Funk): Die beiden Funkmodule werden abgestimmt (siehe „Funktionen“), und `output_power` ist ausdrücklich auf 10 dBm gesetzt. Die Empfangsreichweite ändert sich nicht. Das ist auf einer Platine nicht erprobt; das Verhalten des ruhenden Empfängers und die ersten empfangenen Symbole nach der Rückkehr in den Empfang müssen an der Hardware geprüft werden.
+
+</details>
 
 ## Quellen und Lizenzen
 

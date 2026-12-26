@@ -1,10 +1,69 @@
+<img src="../../../images/banner/ir-rf-controller-dev.jpg" width="100%" alt="IR-RF-Controller Dev V1.1">
+
 # IR-RF-Controller Dev V1.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: hardware-verified revision (partly).** The known issues of V1.1 and the functions that have been tested are listed on the page of the IR-RF-Controller Dev: [Known issues of V1.1](../README.md#known-issues), [What has been tested on V1.1](../README.md#what-has-been-tested-on-v11).
+V1.1 is the first revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-02.
+
+> [!WARNING]
+> **Status: hardware-verified revision (partly).** The known issues of V1.1 and the functions that have been tested are listed on the page of the IR-RF-Controller Dev: [Known issues of V1.1](../README.md#known-issues), [What has been tested on V1.1](../README.md#what-has-been-tested-on-v11).
+>
+> **Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). [Details](#notes-on-this-revision)
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V1.1</td><td align="center">2026‑11‑02</td><td align="center"><img src="../../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V1.1_3d.png" alt="3D view of the IR-RF-Controller Dev V1.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Dev V1.1, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Dev V1.1, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Dev V1.1, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Dev V1.1, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="640">
+
+<a name="notes-on-this-revision" id="notes-on-this-revision"></a>
+
+<details>
+<summary><b>Notes on this revision</b></summary>
 
 > **⚠️ Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). Boards with the earlier firmware should be updated; the current firmware can be recognised by the number "DMX hold time without Home Assistant". The correction has been checked in a simulation, not on a board.
+
+</details>
+
+<details>
+<summary><b>Full description</b></summary>
+
+The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*Photo of revision V1.1 with the ESP32 module and the antennas.*
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -21,38 +80,17 @@
 | Enclosure fit check | ❌ | | |
 | Firmware built | ✅ | | |
 
+<details>
+<summary><b>Notes *1 to *4</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Compared without deviation before the last layout change; after that, the netlist of the manufacturing data was checked pin by pin.</sub><br>
 <sub>*2 Checked afterwards; the deviations found (among others R7 and the DMX transceiver) are listed in the known issues and are corrected in newer revisions.</sub><br>
 <sub>*3 Operated with ESPHome, using radio, infrared and DMX; the ready-made image in this folder has not yet run on a board.</sub><br>
 <sub>*4 The base and the lid are printed and fit; the current state of the button extension and of the plug has not been verified by a print.</sub>
+
+</details>
 <!-- /checks -->
-
-The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
-
-<img src="../../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="640">
-
-*Photo of revision V1.1 with the ESP32 module and the antennas.*
-
-<img src="../../images/IR-RF-Controller-Dev_V1.1_3d.png" alt="3D view of the IR-RF-Controller Dev V1.1" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_top.png" alt="Top side of the IR-RF-Controller Dev V1.1, 3D view" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Dev V1.1, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_top.png" alt="Top side of the bare board IR-RF-Controller Dev V1.1, rendered from the Gerber files" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V1.1, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V1.1 is the first revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-02.
 
 ## Files
 
@@ -72,9 +110,67 @@ V1.1 is the first revision of the [IR-RF-Controller Dev](../README.md) with a pl
 
 # IR-RF-Controller Dev V1.1
 
-**Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler der V1.1 und die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers Dev: [Bekannte Fehler der V1.1](../README.md#deutsch), [Was auf der V1.1 getestet ist](../README.md#deutsch).
+Die V1.1 ist die erste Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 02.11.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler der V1.1 und die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers Dev: [Bekannte Fehler der V1.1](../README.md#deutsch), [Was auf der V1.1 getestet ist](../README.md#deutsch).
+>
+> **Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. [Einzelheiten](#hinweise-zu-dieser-fassung)
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V1.1</td><td align="center">2026‑11‑02</td><td align="center"><img src="../../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V1.1_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V1.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Dev V1.1, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Dev V1.1, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.1, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V1.1_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V1.1, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="640">
+
+<a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
+
+<details>
+<summary><b>Hinweise zu dieser Fassung</b></summary>
 
 > **⚠️ Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. Die Lücke ist in der aktuellen [Firmware dieser Fassung](firmware/README.md#deutsch) geschlossen. Platinen mit der früheren Firmware sollten aktualisiert werden; die aktuelle Firmware ist an der Zahl „DMX hold time without Home Assistant“ zu erkennen. Die Korrektur ist in einer Simulation geprüft, nicht an einer Platine.
+
+</details>
+
+<details>
+<summary><b>Vollständige Beschreibung</b></summary>
+
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*Foto der Fassung V1.1 mit dem ESP32-Modul und den Antennen.*
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -91,38 +187,17 @@ V1.1 is the first revision of the [IR-RF-Controller Dev](../README.md) with a pl
 | Passformprüfung Gehäuse | ❌ | | |
 | Firmware erstellt | ✅ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *4</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Vor der letzten Layoutänderung ohne Abweichung verglichen; danach wurde die Netzliste der Fertigungsdaten Pin für Pin geprüft.</sub><br>
 <sub>*2 Nachträglich geprüft; die gefundenen Abweichungen (unter anderem R7 und der DMX-Treiber) stehen unter den bekannten Fehlern und sind in neueren Fassungen berichtigt.</sub><br>
 <sub>*3 Mit ESPHome betrieben, dabei Funk, Infrarot und DMX benutzt; das fertige Image in diesem Ordner lief noch nicht auf einer Platine.</sub><br>
 <sub>*4 Boden und Deckel sind gedruckt und passen; Tasterverlängerung und Stopfen sind im aktuellen Stand nicht durch einen Druck geprüft.</sub>
+
+</details>
 <!-- /checks -->
-
-Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
-
-<img src="../../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="640">
-
-*Foto der Fassung V1.1 mit dem ESP32-Modul und den Antennen.*
-
-<img src="../../images/IR-RF-Controller-Dev_V1.1_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V1.1" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_top.png" alt="Oberseite des IR-RF-Controllers Dev V1.1, 3D-Ansicht" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Dev V1.1, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V1.1, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V1.1_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V1.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V1.1 ist die erste Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Datum der Fassung: 02.11.2026.
 
 ## Dateien
 

@@ -104,15 +104,25 @@ Later updates are installed over Wi-Fi (OTA update or setup page of the access p
 - Check the idle value and the extra current of the sensor "DMX OUT driver current" with a terminated line, and the trip with a short circuit between the two data lines for a short time only.
 - The current measurement uses the ADC of the ESP32 on a pin that is shared with the push button. The error budget leaves a margin of 8.4 mA below the limit of 100 mA for load steps; it has been calculated, not measured.
 
-## Pin assignment and notes
+<a name="pin-assignment-and-notes" id="pin-assignment-and-notes"></a>
+
+<details>
+<summary><b>Pin assignment and notes</b></summary>
 
 The pin assignment is in the table [Pin assignment](../../V2.6/README.md#pin-assignment-esp32-devkitc) on the page of V2.6. The only difference is GPIO39: on V2.8.1 it carries the push button SW1 (through R_SW 100 kΩ) and the measurement of the driver current of DMX OUT (R13 470 kΩ to 3.3 V, R_F 100 kΩ from the shunt, C13 100 nF). The notes in the section [Notes for the firmware](../../V2.6/README.md#notes-for-the-firmware) apply to this configuration.
 
-## Changes
+</details>
+
+<a name="changes" id="changes"></a>
+
+<details>
+<summary><b>Changes</b></summary>
 
 - Compared with [V2.8](../../V2.8/firmware/README.md): the names of the files and the project version refer to V2.8.1. Current guard of DMX OUT with the push button on GPIO39. BREAK 176 µs and MAB 20 µs instead of the minimum values of the standard (ANSI E1.11-2024), a DMX frame every 30 ms also without a change. DMX IN reports a lost signal after 1.5 s instead of 1 s. At the start of an OTA update the driver is switched off after the last frame. Thermal safety net for the Wi-Fi transmit power. Limit of the infrared send time. DMX OUT uses the component `dmx` of the ESPHome pull request #23521 instead of `dmx512`; the frames now always contain all 512 channels.
 - December 2026 (loss of Home Assistant): the firmware no longer restarts because of a missing connection. DMX OUT continues to send; after the hold time the fog is switched off and all channels are set to 0. The switch "Fog" is no longer shown as on when its start was blocked; before, a change of the fog density could then switch the fog on without the maximum time. A second check switches off fog that is not limited by the maximum time.
 - December 2026 (restart while sending): if the board restarts while DMX OUT is sending, it sends the value 0 for 10 seconds and then switches the transmitter off. Before, the line stayed silent after a crash, and a device that holds the last values could continue to fog. At the start of an OTA update five frames with the value 0 are sent instead of one. Not tested on hardware.
+
+</details>
 
 ## Sources and licences
 
@@ -202,6 +212,8 @@ Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt. Solange
 
 Eine Einrichtung über die serielle Schnittstelle (Improv über USB) ist auf dieser Platine nicht möglich, weil der Logger dieser Konfiguration keine UART verwendet.
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseite des Zugangspunkts). Die Datei `..._ota.bin` ist die Datei für ein OTA-Update.
@@ -236,15 +248,25 @@ Spätere Updates werden über WLAN aufgespielt (OTA-Update oder Einrichtungsseit
 - Ruhewert und Mehrstrom des Sensors „DMX OUT driver current“ an einer abgeschlossenen Leitung prüfen, und das Auslösen mit einem Kurzschluss zwischen den beiden Datenadern nur kurz.
 - Die Strommessung verwendet den ADC des ESP32 an einem Pin, den sich der Taster teilt. Das Fehlerbudget lässt unter der Grenze von 100 mA einen Abstand von 8,4 mA für Laststufen; er ist berechnet, nicht gemessen.
 
-## Pin-Belegung und Hinweise
+<a name="pin-belegung-und-hinweise" id="pin-belegung-und-hinweise"></a>
+
+<details>
+<summary><b>Pin-Belegung und Hinweise</b></summary>
 
 Die Pin-Belegung steht in der Tabelle [Pin-Belegung](../../V2.6/README.md#deutsch) auf der Seite der V2.6. Der einzige Unterschied ist GPIO39: Bei der V2.8.1 liegen dort der Taster SW1 (über R_SW 100 kΩ) und die Messung des Treiberstroms von DMX OUT (R13 470 kΩ nach 3,3 V, R_F 100 kΩ vom Shunt, C13 100 nF). Die Hinweise im Abschnitt [Hinweise für die Firmware](../../V2.6/README.md#deutsch) gelten für diese Konfiguration.
 
-## Änderungen
+</details>
+
+<a name="änderungen" id="änderungen"></a>
+
+<details>
+<summary><b>Änderungen</b></summary>
 
 - Gegenüber der [V2.8](../../V2.8/firmware/README.md#deutsch): Die Dateinamen und die Projektversion beziehen sich auf die V2.8.1. Stromwächter von DMX OUT mit dem Taster an GPIO39. BREAK 176 µs und MAB 20 µs statt der Mindestwerte der Norm (ANSI E1.11-2024), alle 30 ms ein DMX-Rahmen auch ohne Änderung. DMX IN meldet ein verlorenes Signal nach 1,5 s statt nach 1 s. Zu Beginn eines OTA-Updates wird der Treiber nach dem letzten Rahmen abgeschaltet. Thermisches Sicherheitsnetz für die WLAN-Sendeleistung. Begrenzung der IR-Sendezeit. DMX OUT verwendet die Komponente `dmx` des ESPHome-Pull-Requests #23521 statt `dmx512`; die Rahmen enthalten jetzt immer alle 512 Kanäle.
 - Dezember 2026 (Ausfall von Home Assistant): Die Firmware startet wegen einer fehlenden Verbindung nicht mehr neu. DMX OUT sendet weiter; nach der Haltezeit wird der Nebel ausgeschaltet, und alle Kanäle werden auf 0 gesetzt. Der Schalter „Fog“ wird nicht mehr als eingeschaltet angezeigt, wenn sein Start gesperrt war; vorher konnte eine Änderung der Nebeldichte den Nebel dann ohne Höchstdauer einschalten. Eine zweite Prüfung schaltet Nebel aus, der nicht durch die Höchstdauer begrenzt ist.
 - Dezember 2026 (Neustart während des Sendens): Startet die Platine neu, während DMX OUT sendet, sendet sie 10 Sekunden lang den Wert 0 und schaltet danach den Sender aus. Vorher blieb die Leitung nach einem Absturz still, und ein Gerät, das die letzten Werte hält, konnte weiternebeln. Zu Beginn eines OTA-Updates werden fünf Rahmen mit dem Wert 0 gesendet statt einem. An Hardware nicht getestet.
+
+</details>
 
 ## Quellen und Lizenzen
 

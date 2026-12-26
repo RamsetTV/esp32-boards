@@ -1,8 +1,53 @@
+<img src="../../../images/banner/ir-rf-controller-dev.jpg" width="100%" alt="IR-RF-Controller Dev V2.8.1">
+
 # IR-RF-Controller Dev V2.8.1
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.8.1 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8](../V2.8/README.md). The pin assignment of the ESP32 is the one of V2.8, with one exception: GPIO39 now carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-21.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.8.1</td><td align="center">2026‑12‑21</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Dev V2.8.1, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Dev V2.8.1, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Dev V2.8.1, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Dev V2.8.1, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+## Before the first use
+
+> [!CAUTION]
+> - **3.5 mm socket J7:** no contact is ground. Only a bare infrared LED at the end of a cable may be connected. [Details](#technical-data)
+> - **Fog machine on DMX OUT:** the firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. [Details](#technical-data)
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -19,42 +64,17 @@
 | Enclosure fit check <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware built | ✅ | | |
 
+<details>
+<summary><b>Notes *1 to *4</b></summary>
+
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The infrared LEDs LED2 and LED3 are still open: the calculated pulse current of 167 mA at 50 % duty cycle is not covered by the datasheet (100 mA continuous current). All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. All messages have been evaluated. The two slots of the slide switch SW2 are 0.9 mm wide and 1.5 mm long; JLCPCB states a length of at least twice the width. The reported gaps below 0.09 mm are between copper of the same net. The printed text and outlines partly reach into openings of the solder mask and may be incomplete there.</sub><br>
 <sub>*3 Values of V2.8 carried over, changes calculated in addition; the calculation requires the limit of the infrared transmission time in the firmware.</sub><br>
 <sub>*4 Checked with the data of V2.8; the changes of V2.8.1 concern only parts inside the enclosure.</sub>
+
+</details>
 <!-- /checks -->
-
-<img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8.1" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_top.png" alt="Top side of the IR-RF-Controller Dev V2.8.1, 3D view" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Dev V2.8.1, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_top.png" alt="Top side of the bare board IR-RF-Controller Dev V2.8.1, rendered from the Gerber files" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V2.8.1, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V2.8.1 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8](../V2.8/README.md). The pin assignment of the ESP32 is the one of V2.8, with one exception: GPIO39 now carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-21.
-
-## Changes from V2.8
-
-- **Current measurement of DMX OUT:** the current of the isolated DC/DC converter U6 is measured at a shunt (R_S1 and R_S2, 2 × 1 Ω in parallel) in its ground return. The voltage goes through a divider to GPIO39, which the push button SW1 shares with the measurement (R13 470 kΩ to 3.3 V, R_F 100 kΩ from the shunt, R_SW 100 kΩ in series with the button). The firmware switches the DMX OUT transmitter off when the extra current exceeds 100 mA.
-- **DMX ports:** the two ports are marked ISO on the board. Pin G of the DMX IN connector J9 (NC3MAAH) is no longer connected to the isolated ground. The text at the slide switch SW2 reads "TERM ON", "OFF" and "THRU"; TERM ON is the position with the slider to the left. The ESD protection diodes D2 and D4 on the DMX lines are replaced by a type with a lower capacitance (HXY PSM712), so that the capacitance of the line stays below 125 pF per wire in the position THRU.
-- **Supply of the board:** the ceramic capacitors are X7R instead of X5R and are rated up to 125 °C. The ESD protection on the expansion header J4 has a working voltage of 5 V (PESD5V0S1BB, D6 to D8, bidirectional), so that the 3.3 V rail stays below the working voltage in every tolerance case. *1
-- **Layout:** the Y capacitor C34 and the resistor R9 sit slightly further from their neighbours, so that the assembly spacing of JLCPCB is met. Vias were moved away from solder pads. The ground connection of the USB-C socket is wider.
-- **Silk screen:** the silk screen no longer prints on pads, and the title is also printed on the bottom side.
-
-<sub>*1 The previous type is no longer stocked at JLCPCB.</sub>
 
 ## Technical data
 
@@ -75,9 +95,31 @@ The technical data, the connectors, the pin assignment and the notes for the fir
 - **Board:** two copper layers with 1 oz. The board is not suitable for 2 oz, nor for black or white solder mask, because the solder mask bridges between the pins of U9 and of J1 are 0.12 mm wide (published limits of JLCPCB: 0.20 mm for 2 oz, 0.13 mm for black and white).
 - **DevKit:** a DevKit with an ESP32-WROVER module is not suitable, because this module uses GPIO16 and GPIO17 for its own memory; the board uses both pins for DMX.
 
-## Circuit
+## Details
+
+<a name="circuit" id="circuit"></a>
+
+<details>
+<summary><b>Circuit</b></summary>
 
 The schematic is available as PDF in the folder [`schematic/`](schematic/). Compared with V2.8 the circuit has the shunt R_S1 and R_S2 with the divider R_F, R_SW and R13 for the current measurement, and the changed parts listed above.
+
+</details>
+
+<a name="changes-from-v28" id="changes-from-v28"></a>
+
+<details>
+<summary><b>Changes from V2.8</b></summary>
+
+- **Current measurement of DMX OUT:** the current of the isolated DC/DC converter U6 is measured at a shunt (R_S1 and R_S2, 2 × 1 Ω in parallel) in its ground return. The voltage goes through a divider to GPIO39, which the push button SW1 shares with the measurement (R13 470 kΩ to 3.3 V, R_F 100 kΩ from the shunt, R_SW 100 kΩ in series with the button). The firmware switches the DMX OUT transmitter off when the extra current exceeds 100 mA.
+- **DMX ports:** the two ports are marked ISO on the board. Pin G of the DMX IN connector J9 (NC3MAAH) is no longer connected to the isolated ground. The text at the slide switch SW2 reads "TERM ON", "OFF" and "THRU"; TERM ON is the position with the slider to the left. The ESD protection diodes D2 and D4 on the DMX lines are replaced by a type with a lower capacitance (HXY PSM712), so that the capacitance of the line stays below 125 pF per wire in the position THRU.
+- **Supply of the board:** the ceramic capacitors are X7R instead of X5R and are rated up to 125 °C. The ESD protection on the expansion header J4 has a working voltage of 5 V (PESD5V0S1BB, D6 to D8, bidirectional), so that the 3.3 V rail stays below the working voltage in every tolerance case. *1
+- **Layout:** the Y capacitor C34 and the resistor R9 sit slightly further from their neighbours, so that the assembly spacing of JLCPCB is met. Vias were moved away from solder pads. The ground connection of the USB-C socket is wider.
+- **Silk screen:** the silk screen no longer prints on pads, and the title is also printed on the bottom side.
+
+<sub>*1 The previous type is no longer stocked at JLCPCB.</sub>
+
+</details>
 
 ## Files
 
@@ -97,7 +139,50 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 
 # IR-RF-Controller Dev V2.8.1
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.8.1 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Die Pin-Belegung des ESP32 ist die der V2.8, mit einer Ausnahme: GPIO39 trägt jetzt den Taster und die Messung des Treiberstroms von DMX OUT. Datum der Fassung: 21.12.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.8.1</td><td align="center">2026‑12‑21</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Dev V2.8.1, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Dev V2.8.1, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.8.1, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.8.1_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V2.8.1, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+## Vor der ersten Verwendung
+
+> - **3,5-mm-Buchse J7:** Kein Kontakt liegt an Masse. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. [Einzelheiten](#technische-daten)
+> - **Nebelmaschine an DMX OUT:** Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. [Einzelheiten](#technische-daten)
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -114,42 +199,17 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 | Passformprüfung Gehäuse <sub><sup>*4</sup></sub> | ⚠️ | | |
 | Firmware erstellt | ✅ | | |
 
+<details>
+<summary><b>Anmerkungen *1 bis *4</b></summary>
+
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die Infrarot-LEDs LED2 und LED3 sind offen: Der gerechnete Impulsstrom von 167 mA bei 50 % Tastgrad ist vom Datenblatt nicht gedeckt (100 mA Dauerstrom). Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Alle Meldungen sind ausgewertet. Die zwei Langlöcher des Schiebeschalters SW2 sind 0,9 mm breit und 1,5 mm lang; JLCPCB nennt als Länge mindestens das Doppelte der Breite. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Der Aufdruck reicht an einigen Stellen in Öffnungen des Lötstopplacks und kann dort unvollständig sein.</sub><br>
 <sub>*3 Werte der V2.8 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8; die Änderungen der V2.8.1 betreffen nur Teile im Inneren des Gehäuses.</sub>
+
+</details>
 <!-- /checks -->
-
-<img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_top.png" alt="Oberseite des IR-RF-Controllers Dev V2.8.1, 3D-Ansicht" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Dev V2.8.1, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.8.1, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.8.1_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V2.8.1, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V2.8.1 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Die Pin-Belegung des ESP32 ist die der V2.8, mit einer Ausnahme: GPIO39 trägt jetzt den Taster und die Messung des Treiberstroms von DMX OUT. Datum der Fassung: 21.12.2026.
-
-## Änderungen gegenüber der V2.8
-
-- **Strommessung von DMX OUT:** Der Strom des getrennten DC/DC-Wandlers U6 wird an einem Shunt (R_S1 und R_S2, 2 × 1 Ω parallel) in dessen Masserückleitung gemessen. Die Spannung geht über einen Teiler an GPIO39, den sich der Taster SW1 mit der Messung teilt (R13 470 kΩ nach 3,3 V, R_F 100 kΩ vom Shunt, R_SW 100 kΩ in Reihe mit dem Taster). Die Firmware schaltet den Sender von DMX OUT ab, wenn der Mehrstrom 100 mA überschreitet.
-- **DMX-Anschlüsse:** Beide Anschlüsse sind auf der Platine mit ISO gekennzeichnet. Der Stift G des DMX-IN-Steckers J9 (NC3MAAH) ist nicht mehr mit der getrennten Masse verbunden. Der Text am Schiebeschalter SW2 lautet „TERM ON“, „OFF“ und „THRU“; TERM ON ist die Stellung mit dem Schieber links. Die ESD-Schutzdioden D2 und D4 an den DMX-Leitungen sind durch einen Typ mit kleinerer Kapazität ersetzt (HXY PSM712), damit die Kapazität der Leitung in der Stellung THRU unter 125 pF je Ader bleibt.
-- **Versorgung der Platine:** Die Keramikkondensatoren sind X7R statt X5R und bis 125 °C spezifiziert. Der ESD-Schutz an der Erweiterungsleiste J4 hat eine Arbeitsspannung von 5 V (PESD5V0S1BB, D6 bis D8, bidirektional), damit die 3,3-V-Schiene in jedem Toleranzfall darunter bleibt. *1
-- **Layout:** Der Y-Kondensator C34 und der Widerstand R9 sitzen etwas weiter von ihren Nachbarn entfernt, damit der Bestückungsabstand von JLCPCB eingehalten ist. Vias wurden von Lötpads abgerückt. Die Masseanbindung der USB-C-Buchse ist breiter.
-- **Bestückungsdruck:** Der Bestückungsdruck liegt nicht mehr auf Pads, und der Titel steht zusätzlich auf der Unterseite.
-
-<sub>*1 Der bisherige Typ ist bei JLCPCB nicht mehr vorrätig.</sub>
 
 ## Technische Daten
 
@@ -170,9 +230,31 @@ Die technischen Daten, die Anschlüsse, die Pin-Belegung und die Hinweise für d
 - **Leiterplatte:** zwei Kupferlagen mit 1 oz. Für 2 oz und für schwarzen oder weißen Lötstopplack ist die Platine nicht geeignet, weil die Lötstoppstege zwischen den Anschlüssen von U9 und von J1 0,12 mm breit sind (veröffentlichte Grenzen von JLCPCB: 0,20 mm bei 2 oz, 0,13 mm bei Schwarz und Weiß).
 - **DevKit:** Ein DevKit mit dem Modul ESP32-WROVER ist nicht geeignet, weil dieses Modul GPIO16 und GPIO17 für seinen eigenen Speicher belegt; die Platine nutzt beide Pins für DMX.
 
-## Schaltung
+## Einzelheiten
+
+<a name="schaltung" id="schaltung"></a>
+
+<details>
+<summary><b>Schaltung</b></summary>
 
 Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Gegenüber der V2.8 hat die Schaltung den Shunt R_S1 und R_S2 mit dem Teiler R_F, R_SW und R13 für die Strommessung und die oben genannten geänderten Bauteile.
+
+</details>
+
+<a name="änderungen-gegenüber-der-v28" id="änderungen-gegenüber-der-v28"></a>
+
+<details>
+<summary><b>Änderungen gegenüber der V2.8</b></summary>
+
+- **Strommessung von DMX OUT:** Der Strom des getrennten DC/DC-Wandlers U6 wird an einem Shunt (R_S1 und R_S2, 2 × 1 Ω parallel) in dessen Masserückleitung gemessen. Die Spannung geht über einen Teiler an GPIO39, den sich der Taster SW1 mit der Messung teilt (R13 470 kΩ nach 3,3 V, R_F 100 kΩ vom Shunt, R_SW 100 kΩ in Reihe mit dem Taster). Die Firmware schaltet den Sender von DMX OUT ab, wenn der Mehrstrom 100 mA überschreitet.
+- **DMX-Anschlüsse:** Beide Anschlüsse sind auf der Platine mit ISO gekennzeichnet. Der Stift G des DMX-IN-Steckers J9 (NC3MAAH) ist nicht mehr mit der getrennten Masse verbunden. Der Text am Schiebeschalter SW2 lautet „TERM ON“, „OFF“ und „THRU“; TERM ON ist die Stellung mit dem Schieber links. Die ESD-Schutzdioden D2 und D4 an den DMX-Leitungen sind durch einen Typ mit kleinerer Kapazität ersetzt (HXY PSM712), damit die Kapazität der Leitung in der Stellung THRU unter 125 pF je Ader bleibt.
+- **Versorgung der Platine:** Die Keramikkondensatoren sind X7R statt X5R und bis 125 °C spezifiziert. Der ESD-Schutz an der Erweiterungsleiste J4 hat eine Arbeitsspannung von 5 V (PESD5V0S1BB, D6 bis D8, bidirektional), damit die 3,3-V-Schiene in jedem Toleranzfall darunter bleibt. *1
+- **Layout:** Der Y-Kondensator C34 und der Widerstand R9 sitzen etwas weiter von ihren Nachbarn entfernt, damit der Bestückungsabstand von JLCPCB eingehalten ist. Vias wurden von Lötpads abgerückt. Die Masseanbindung der USB-C-Buchse ist breiter.
+- **Bestückungsdruck:** Der Bestückungsdruck liegt nicht mehr auf Pads, und der Titel steht zusätzlich auf der Unterseite.
+
+<sub>*1 Der bisherige Typ ist bei JLCPCB nicht mehr vorrätig.</sub>
+
+</details>
 
 ## Dateien
 

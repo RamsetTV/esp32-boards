@@ -1,10 +1,72 @@
+<img src="../../../images/banner/ir-rf-controller-dev.jpg" width="100%" alt="IR-RF-Controller Dev V2.6">
+
 # IR-RF-Controller Dev V2.6
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+V2.6 is the revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It has two separate DMX ports: DMX IN and DMX OUT. A switch connects both ports to one loop-through line, or separates them and terminates the input.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+>
+> **Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). [Details](#notes-on-this-revision)
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.6</td><td align="center">2026‑12‑06</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D view of the IR-RF-Controller Dev V2.6" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Dev V2.6, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Dev V2.6, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Dev V2.6, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Dev V2.6, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+## Before the first use
+
+> [!CAUTION]
+> - **Expansion header J4:** 3.3 V only. No pin may receive 5 V or a higher voltage. [Details](#expansion-header-j4)
+> - **DMX switch in the position THRU:** the board must not send; the switch “DMX OUT transmitter” must stay off. [Details](#switch-sw2)
+> - **Relay:** max 30 V DC / 2 A. [Details](#technical-data)
+
+<a name="notes-on-this-revision" id="notes-on-this-revision"></a>
+
+<details>
+<summary><b>Notes on this revision</b></summary>
 
 > **⚠️ Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). Boards with the earlier firmware should be updated; the current firmware can be recognised by the number "DMX hold time without Home Assistant". The correction has been checked in a simulation, not on a board.
+
+</details>
+
+<details>
+<summary><b>Full description</b></summary>
+
+The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -24,40 +86,6 @@
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
-The text printed on the board, the schematic PDFs and the manufacturing files carry the name "IR-RF-Controller" without the addition "Dev". The name of this variant is now IR-RF-Controller Dev.
-
-<img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D view of the IR-RF-Controller Dev V2.6" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_3d_top.png" alt="Top side of the IR-RF-Controller Dev V2.6, 3D view" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Dev V2.6, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_top.png" alt="Top side of the bare board IR-RF-Controller Dev V2.6, rendered from the Gerber files" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Dev V2.6, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-V2.6 is the revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It has two separate DMX ports: DMX IN and DMX OUT. A switch connects both ports to one loop-through line, or separates them and terminates the input.
-
-## Changes from V2.5
-
-- Separate DMX ports for input and output, each with its own ISO3088 transceiver. Before, both XLR connectors shared one transceiver.
-- Switch for DMX with the positions TERM and THRU.
-- Voltage regulator TLV76750 for the isolated 5 V supply of both DMX transceivers.
-- Synchronous buck converter LMR51610 with a 3.3 µH inductor for the 3.3 V supply, instead of a linear regulator AMS1117-3.3.
-- Fuse (2 A hold current) and protection diode at the USB-C input.
-- Measurement of the 5 V supply on GPIO36. Jumper JP1 selects between this measurement and an input on the expansion header J4.
-- Expansion header J4 with a new pin assignment: 3.3 V, GND, TX (GPIO1), IO36 (through JP1), GND. Each signal pin and the 3.3 V pin have an ESD protection diode. The 3.3 V pin is supplied through a resettable fuse (200 mA hold current).
-- ESD protection diode at the 3.5 mm socket for an external infrared transmitter.
-- Changed GPIO assignment, see the table below.
-
 ## Technical data
 
 | Item | Value |
@@ -69,15 +97,6 @@ V2.6 is the revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 | Infrared | four infrared LEDs on the board (two IR333-A, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
 | DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3 |
 | Relay | SRD-05VDC-SL-C, changeover contact on a 3-pin terminal; printed on the board: "Relay: max 30 V DC / 2 A" |
-
-## Power supply
-
-- The board is supplied with 5 V through USB-C (J1). The connector identifies itself as a sink with 5.1 kΩ on CC1 and CC2.
-- Behind the connector there are a resettable fuse (1812L200/16GR, 2 A hold current) and a protection diode SMF5.0A.
-- A synchronous buck converter LMR51610YDBVR (U10, switching frequency 1.1 MHz) with a 3.3 µH inductor (L1) generates the 3.3 V of the board. A divider of 15 kΩ and 4.7 kΩ with a feed-forward capacitor of 3.3 nF (C0G) sets the output voltage. The calculated output voltage is 3.353 V nominal and between 3.204 V and 3.542 V with all tolerances. At the full load of 0.47 A the calculated power loss of U10 is 0.24 W.
-- A supply of at least 5 V is a prerequisite for the board. If the voltage at the converter falls below about 4.7 V to 4.9 V at a load of 0.47 A, the converter lowers its switching frequency. This is the intended behaviour of the component.
-- The DevKit is supplied through its 3.3 V pin. A LM66100 switch between them blocks reverse current from the DevKit to the board. The 5 V pin of the DevKit is not connected. If only the USB port of the DevKit is connected, the other parts of the board are not supplied.
-- The DMX transceivers are supplied with galvanic isolation through the DC/DC converter B0505S-1WR3 and the voltage regulator TLV76750.
 
 ## Connectors and controls
 
@@ -123,7 +142,26 @@ GPIO1 is also connected to the USB-to-serial converter of the DevKit. Pin 3 ther
 | pins 1 and 2 | EXT | GPIO36 is connected to J4 pin 4. The voltage divider is disconnected. |
 | no jumper | | GPIO36 is open. |
 
-## DMX
+## Details
+
+<a name="power-supply" id="power-supply"></a>
+
+<details>
+<summary><b>Power supply</b></summary>
+
+- The board is supplied with 5 V through USB-C (J1). The connector identifies itself as a sink with 5.1 kΩ on CC1 and CC2.
+- Behind the connector there are a resettable fuse (1812L200/16GR, 2 A hold current) and a protection diode SMF5.0A.
+- A synchronous buck converter LMR51610YDBVR (U10, switching frequency 1.1 MHz) with a 3.3 µH inductor (L1) generates the 3.3 V of the board. A divider of 15 kΩ and 4.7 kΩ with a feed-forward capacitor of 3.3 nF (C0G) sets the output voltage. The calculated output voltage is 3.353 V nominal and between 3.204 V and 3.542 V with all tolerances. At the full load of 0.47 A the calculated power loss of U10 is 0.24 W.
+- A supply of at least 5 V is a prerequisite for the board. If the voltage at the converter falls below about 4.7 V to 4.9 V at a load of 0.47 A, the converter lowers its switching frequency. This is the intended behaviour of the component.
+- The DevKit is supplied through its 3.3 V pin. A LM66100 switch between them blocks reverse current from the DevKit to the board. The 5 V pin of the DevKit is not connected. If only the USB port of the DevKit is connected, the other parts of the board are not supplied.
+- The DMX transceivers are supplied with galvanic isolation through the DC/DC converter B0505S-1WR3 and the voltage regulator TLV76750.
+
+</details>
+
+<a name="dmx" id="dmx"></a>
+
+<details>
+<summary><b>DMX</b></summary>
 
 - **J9 DMX IN** (male XLR) is connected to transceiver U8. **J10 DMX OUT** (female XLR) is connected to transceiver U7.
 - Both transceivers are supplied through the DC/DC converter B0505S-1WR3 and the voltage regulator TLV76750, and are galvanically isolated from the rest of the board (printed "DMX galvanically isolated").
@@ -135,12 +173,17 @@ GPIO1 is also connected to the USB-to-serial converter of the DevKit. Pin 3 ther
 
 | Position | Printed | Effect |
 |---|---|---|
-| TERM | "<TERM" | The ports are separate. DMX IN is terminated with 120 Ω (two 240 Ω resistors in parallel). DMX OUT is a separate output. |
+| TERM | "&lt;TERM" | The ports are separate. DMX IN is terminated with 120 Ω (two 240 Ω resistors in parallel). DMX OUT is a separate output. |
 | THRU | "THRU>" | A and B of DMX IN are connected directly to A and B of DMX OUT. There is no termination resistor. The path from connector to connector passes through no resistor. |
 
 In the THRU position both transceivers are connected to the same line. There is no hardware lock that prevents sending in this position. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT transmitter" must stay off.
 
-## Pin assignment (ESP32 DevKitC)
+</details>
+
+<a name="pin-assignment-esp32-devkitc" id="pin-assignment-esp32-devkitc"></a>
+
+<details>
+<summary><b>Pin assignment (ESP32 DevKitC)</b></summary>
 
 This assignment is also printed on the board ("GPIO (ESPHome)").
 
@@ -173,7 +216,12 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 | 39 | Push button SW1 | input only, 10 kΩ to 3.3 V, 100 nF, errata, see below |
 | 0 | not used | strapping pin |
 
-## Notes for the firmware
+</details>
+
+<a name="notes-for-the-firmware" id="notes-for-the-firmware"></a>
+
+<details>
+<summary><b>Notes for the firmware</b></summary>
 
 - **Start-up messages on J4 pin 3:** after every reset the ROM loader of the ESP32 outputs text on GPIO1 (115200 baud, 8N1, idle level high). This happens as long as GPIO15 is high at start-up. GPIO15 drives status LED S2, and its level at start-up is not certain, so the messages must be expected. The bootloader also writes its messages to GPIO1, and after a crash the error report appears there. A device on J4 pin 3 must tolerate these characters. For the firmware to use the pin itself during operation, the serial output of the logger must be switched off (in ESPHome `logger:` with `baud_rate: 0`, as in the published configuration). The messages at start-up remain.
 - **GPIO36 and GPIO39 (ESP32 errata):** according to the ESP32 errata (version 3.1, section GPIO-3.11) the inputs GPIO36 and GPIO39 are pulled low for about 80 ns when certain internal blocks are switched on (SAR ADC, also by Wi-Fi). Workaround according to Espressif: the SAR ADC is kept switched on permanently. An ADC sensor in ESPHome keeps the SAR ADC switched on from start-up.
@@ -183,6 +231,20 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 - **Measurement of the 5 V supply (JP1 set to 5V):** ADC sensor on GPIO36 with the measuring range up to about 2.45 V (in ESPHome `attenuation: 12db`) and the factor 2.5. The value includes the errors of the ESP32 ADC and the tolerance of the resistors (1 %).
 - **GPIO34 to GPIO39** are inputs only and have no internal pull-up or pull-down resistors.
 - **DMX:** reception on DMX IN through GPIO34, sending on DMX OUT through GPIO22 with DE on GPIO12. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT transmitter" (see the [README of the firmware](firmware/README.md)).
+
+</details>
+
+## Changes from V2.5
+
+- Separate DMX ports for input and output, each with its own ISO3088 transceiver. Before, both XLR connectors shared one transceiver.
+- Switch for DMX with the positions TERM and THRU.
+- Voltage regulator TLV76750 for the isolated 5 V supply of both DMX transceivers.
+- Synchronous buck converter LMR51610 with a 3.3 µH inductor for the 3.3 V supply, instead of a linear regulator AMS1117-3.3.
+- Fuse (2 A hold current) and protection diode at the USB-C input.
+- Measurement of the 5 V supply on GPIO36. Jumper JP1 selects between this measurement and an input on the expansion header J4.
+- Expansion header J4 with a new pin assignment: 3.3 V, GND, TX (GPIO1), IO36 (through JP1), GND. Each signal pin and the 3.3 V pin have an ESD protection diode. The 3.3 V pin is supplied through a resettable fuse (200 mA hold current).
+- ESD protection diode at the 3.5 mm socket for an external infrared transmitter.
+- Changed GPIO assignment, see the table below.
 
 ## Files
 
@@ -202,9 +264,69 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 # IR-RF-Controller Dev V2.6
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die V2.6 ist die Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie hat zwei getrennte DMX-Anschlüsse: DMX IN und DMX OUT. Ein Schalter verbindet beide Anschlüsse zu einer durchgeschleiften Leitung oder trennt sie und schließt den Eingang ab.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+>
+> **Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. [Einzelheiten](#hinweise-zu-dieser-fassung)
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.6</td><td align="center">2026‑12‑06</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.6" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Dev V2.6, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Dev V2.6, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.6, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Dev_V2.6_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V2.6, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+## Vor der ersten Verwendung
+
+> - **Erweiterungsanschluss J4:** nur 3,3 V. An keinen Stift dürfen 5 V oder eine höhere Spannung gelegt werden. [Einzelheiten](#erweiterungsanschluss-j4)
+> - **DMX-Schalter in Stellung THRU:** Die Platine darf nicht senden; der Schalter „DMX OUT transmitter“ muss aus bleiben. [Einzelheiten](#schalter-sw2)
+> - **Relais:** max 30 V DC / 2 A. [Einzelheiten](#technische-daten)
+
+<a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
+
+<details>
+<summary><b>Hinweise zu dieser Fassung</b></summary>
 
 > **⚠️ Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. Die Lücke ist in der aktuellen [Firmware dieser Fassung](firmware/README.md#deutsch) geschlossen. Platinen mit der früheren Firmware sollten aktualisiert werden; die aktuelle Firmware ist an der Zahl „DMX hold time without Home Assistant“ zu erkennen. Die Korrektur ist in einer Simulation geprüft, nicht an einer Platine.
+
+</details>
+
+<details>
+<summary><b>Vollständige Beschreibung</b></summary>
+
+Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -224,40 +346,6 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
-Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“. Der Name dieser Variante lautet jetzt IR-RF-Controller Dev.
-
-<img src="../../images/IR-RF-Controller-Dev_V2.6_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.6" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_3d_top.png" alt="Oberseite des IR-RF-Controllers Dev V2.6, 3D-Ansicht" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Dev V2.6, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Dev V2.6, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/IR-RF-Controller-Dev_V2.6_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Dev V2.6, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die V2.6 ist die Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie hat zwei getrennte DMX-Anschlüsse: DMX IN und DMX OUT. Ein Schalter verbindet beide Anschlüsse zu einer durchgeschleiften Leitung oder trennt sie und schließt den Eingang ab.
-
-## Änderungen gegenüber V2.5
-
-- Getrennte DMX-Anschlüsse für Eingang und Ausgang mit je einem eigenen Baustein ISO3088. Bisher teilten sich beide XLR-Anschlüsse einen Baustein.
-- Schalter für DMX mit den Stellungen TERM und THRU.
-- Spannungsregler TLV76750 für die isolierte 5-V-Versorgung beider DMX-Bausteine.
-- Synchroner Abwärtswandler LMR51610 mit einer Spule von 3,3 µH für die 3,3-V-Versorgung, anstelle eines Linearreglers AMS1117-3.3.
-- Sicherung (2 A Haltestrom) und Schutzdiode am USB-C-Eingang.
-- Messung der 5-V-Versorgung an GPIO36. Der Jumper JP1 wählt zwischen dieser Messung und einem Eingang am Erweiterungsanschluss J4.
-- Erweiterungsanschluss J4 neu belegt: 3,3 V, GND, TX (GPIO1), IO36 (über JP1), GND. Jeder Signalstift und der 3,3-V-Stift haben eine ESD-Schutzdiode. Der 3,3-V-Stift wird über eine rückstellende Sicherung (200 mA Haltestrom) versorgt.
-- ESD-Schutzdiode an der 3,5-mm-Buchse für einen externen Infrarot-Sender.
-- Geänderte GPIO-Belegung, siehe die Tabelle unten.
-
 ## Technische Daten
 
 | Merkmal | Wert |
@@ -269,15 +357,6 @@ Die V2.6 ist die Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit ge
 | Infrarot | vier Infrarot-LEDs auf der Platine (zwei IR333-A, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
 | DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3 |
 | Relais | SRD-05VDC-SL-C, Wechselkontakt an einer 3-poligen Klemme; Aufdruck „Relay: max 30 V DC / 2 A“ |
-
-## Stromversorgung
-
-- Die Platine wird über USB-C (J1) mit 5 V versorgt. Die Buchse meldet sich mit 5,1 kΩ an CC1 und CC2 als Verbraucher an.
-- Hinter der Buchse liegen eine rückstellende Sicherung (1812L200/16GR, 2 A Haltestrom) und eine Schutzdiode SMF5.0A.
-- Ein synchroner Abwärtswandler LMR51610YDBVR (U10, Schaltfrequenz 1,1 MHz) mit einer Spule von 3,3 µH (L1) erzeugt die 3,3 V der Platine. Ein Teiler aus 15 kΩ und 4,7 kΩ mit einem Vorwärtskondensator von 3,3 nF (C0G) stellt die Ausgangsspannung ein. Die berechnete Ausgangsspannung beträgt nominal 3,353 V und liegt mit allen Toleranzen zwischen 3,204 V und 3,542 V. Bei der vollen Last von 0,47 A beträgt die berechnete Verlustleistung von U10 0,24 W.
-- Eine Versorgung von mindestens 5 V ist Voraussetzung für die Platine. Fällt die Spannung am Wandler bei einer Last von 0,47 A unter etwa 4,7 V bis 4,9 V, senkt der Wandler seine Schaltfrequenz. Das ist das vorgesehene Verhalten des Bauteils.
-- Das DevKit wird über seinen 3,3-V-Pin versorgt. Ein Schalter LM66100 dazwischen sperrt den Rückstrom vom DevKit zur Platine. Der 5-V-Pin des DevKits ist nicht angeschlossen. Ist nur der USB-Anschluss des DevKits verbunden, sind die übrigen Teile der Platine nicht versorgt.
-- Die DMX-Bausteine werden über den DC/DC-Wandler B0505S-1WR3 und den Spannungsregler TLV76750 galvanisch getrennt versorgt.
 
 ## Anschlüsse und Bedienelemente
 
@@ -323,7 +402,26 @@ GPIO1 ist auch mit dem USB-Seriell-Wandler des DevKits verbunden. Stift 3 gibt d
 | Stifte 1 und 2 | EXT | GPIO36 ist mit J4 Stift 4 verbunden. Der Spannungsteiler ist abgetrennt. |
 | ohne Jumper | | GPIO36 ist offen. |
 
-## DMX
+## Einzelheiten
+
+<a name="stromversorgung" id="stromversorgung"></a>
+
+<details>
+<summary><b>Stromversorgung</b></summary>
+
+- Die Platine wird über USB-C (J1) mit 5 V versorgt. Die Buchse meldet sich mit 5,1 kΩ an CC1 und CC2 als Verbraucher an.
+- Hinter der Buchse liegen eine rückstellende Sicherung (1812L200/16GR, 2 A Haltestrom) und eine Schutzdiode SMF5.0A.
+- Ein synchroner Abwärtswandler LMR51610YDBVR (U10, Schaltfrequenz 1,1 MHz) mit einer Spule von 3,3 µH (L1) erzeugt die 3,3 V der Platine. Ein Teiler aus 15 kΩ und 4,7 kΩ mit einem Vorwärtskondensator von 3,3 nF (C0G) stellt die Ausgangsspannung ein. Die berechnete Ausgangsspannung beträgt nominal 3,353 V und liegt mit allen Toleranzen zwischen 3,204 V und 3,542 V. Bei der vollen Last von 0,47 A beträgt die berechnete Verlustleistung von U10 0,24 W.
+- Eine Versorgung von mindestens 5 V ist Voraussetzung für die Platine. Fällt die Spannung am Wandler bei einer Last von 0,47 A unter etwa 4,7 V bis 4,9 V, senkt der Wandler seine Schaltfrequenz. Das ist das vorgesehene Verhalten des Bauteils.
+- Das DevKit wird über seinen 3,3-V-Pin versorgt. Ein Schalter LM66100 dazwischen sperrt den Rückstrom vom DevKit zur Platine. Der 5-V-Pin des DevKits ist nicht angeschlossen. Ist nur der USB-Anschluss des DevKits verbunden, sind die übrigen Teile der Platine nicht versorgt.
+- Die DMX-Bausteine werden über den DC/DC-Wandler B0505S-1WR3 und den Spannungsregler TLV76750 galvanisch getrennt versorgt.
+
+</details>
+
+<a name="dmx-1" id="dmx-1"></a>
+
+<details>
+<summary><b>DMX</b></summary>
 
 - **J9 DMX IN** (XLR-Stecker) ist mit dem Baustein U8 verbunden. **J10 DMX OUT** (XLR-Buchse) ist mit dem Baustein U7 verbunden.
 - Beide Bausteine sind über den DC/DC-Wandler B0505S-1WR3 und den Spannungsregler TLV76750 versorgt und galvanisch von der übrigen Platine getrennt (Aufdruck „DMX galvanically isolated“).
@@ -335,12 +433,17 @@ GPIO1 ist auch mit dem USB-Seriell-Wandler des DevKits verbunden. Stift 3 gibt d
 
 | Stellung | Aufdruck | Wirkung |
 |---|---|---|
-| TERM | „<TERM“ | Die Anschlüsse sind getrennt. DMX IN ist mit 120 Ω abgeschlossen (zwei Widerstände 240 Ω parallel). DMX OUT ist ein eigener Ausgang. |
+| TERM | „&lt;TERM“ | Die Anschlüsse sind getrennt. DMX IN ist mit 120 Ω abgeschlossen (zwei Widerstände 240 Ω parallel). DMX OUT ist ein eigener Ausgang. |
 | THRU | „THRU>“ | A und B von DMX IN sind direkt mit A und B von DMX OUT verbunden. Es gibt keinen Abschlusswiderstand. Der Weg von Buchse zu Buchse führt durch keinen Widerstand. |
 
 In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware, die das Senden in dieser Stellung verhindert, gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT transmitter“ dann aus bleiben.
 
-## Pin-Belegung (ESP32 DevKitC)
+</details>
+
+<a name="pin-belegung-esp32-devkitc" id="pin-belegung-esp32-devkitc"></a>
+
+<details>
+<summary><b>Pin-Belegung (ESP32 DevKitC)</b></summary>
 
 Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
@@ -373,7 +476,12 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 | 39 | Taster SW1 | nur Eingang, 10 kΩ nach 3,3 V, 100 nF, Errata, siehe unten |
 | 0 | nicht belegt | Strapping-Pin |
 
-## Hinweise für die Firmware
+</details>
+
+<a name="hinweise-für-die-firmware" id="hinweise-für-die-firmware"></a>
+
+<details>
+<summary><b>Hinweise für die Firmware</b></summary>
 
 - **Startmeldungen an J4 Stift 3:** Nach jedem Reset gibt der ROM-Lader des ESP32 Text auf GPIO1 aus (115200 Baud, 8N1, Ruhepegel high). Das geschieht, solange GPIO15 beim Start high ist. GPIO15 steuert die Status-LED S2, und sein Pegel beim Start ist nicht sicher; mit den Meldungen ist deshalb zu rechnen. Auch der Bootloader schreibt seine Meldungen auf GPIO1, und nach einem Absturz erscheint dort der Fehlerbericht. Ein Gerät an J4 Stift 3 muss diese Zeichen dulden. Damit die Firmware den Stift im Betrieb selbst nutzen kann, muss die serielle Ausgabe des Loggers abgeschaltet sein (in ESPHome `logger:` mit `baud_rate: 0`, wie in der veröffentlichten Konfiguration). Die Meldungen beim Start bleiben trotzdem.
 - **GPIO36 und GPIO39 (Errata des ESP32):** Laut Errata des ESP32 (Version 3.1, Abschnitt GPIO-3.11) werden die Eingänge GPIO36 und GPIO39 für etwa 80 ns auf low gezogen, wenn bestimmte interne Baugruppen eingeschaltet werden (SAR-ADC, auch durch das WLAN). Abhilfe laut Espressif: Der SAR-ADC bleibt dauerhaft eingeschaltet. Ein ADC-Sensor in ESPHome hält den SAR-ADC ab dem Start eingeschaltet.
@@ -383,6 +491,20 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 - **Messung der 5-V-Versorgung (JP1 auf 5V):** ADC-Sensor an GPIO36 mit dem Messbereich bis etwa 2,45 V (in ESPHome `attenuation: 12db`) und dem Faktor 2,5. Der Messwert enthält die Fehler des ADC des ESP32 und die Toleranz der Widerstände (1 %).
 - **GPIO34 bis GPIO39** sind nur Eingänge und haben keine internen Pull-up- oder Pull-down-Widerstände.
 - **DMX:** Empfang an DMX IN über GPIO34, Senden an DMX OUT über GPIO22 mit DE an GPIO12. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach jedem Start aus und wird mit dem Schalter „DMX OUT transmitter“ eingeschaltet (siehe die [README der Firmware](firmware/README.md#deutsch)).
+
+</details>
+
+## Änderungen gegenüber V2.5
+
+- Getrennte DMX-Anschlüsse für Eingang und Ausgang mit je einem eigenen Baustein ISO3088. Bisher teilten sich beide XLR-Anschlüsse einen Baustein.
+- Schalter für DMX mit den Stellungen TERM und THRU.
+- Spannungsregler TLV76750 für die isolierte 5-V-Versorgung beider DMX-Bausteine.
+- Synchroner Abwärtswandler LMR51610 mit einer Spule von 3,3 µH für die 3,3-V-Versorgung, anstelle eines Linearreglers AMS1117-3.3.
+- Sicherung (2 A Haltestrom) und Schutzdiode am USB-C-Eingang.
+- Messung der 5-V-Versorgung an GPIO36. Der Jumper JP1 wählt zwischen dieser Messung und einem Eingang am Erweiterungsanschluss J4.
+- Erweiterungsanschluss J4 neu belegt: 3,3 V, GND, TX (GPIO1), IO36 (über JP1), GND. Jeder Signalstift und der 3,3-V-Stift haben eine ESD-Schutzdiode. Der 3,3-V-Stift wird über eine rückstellende Sicherung (200 mA Haltestrom) versorgt.
+- ESD-Schutzdiode an der 3,5-mm-Buchse für einen externen Infrarot-Sender.
+- Geänderte GPIO-Belegung, siehe die Tabelle unten.
 
 ## Dateien
 

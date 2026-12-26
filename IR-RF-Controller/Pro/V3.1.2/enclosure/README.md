@@ -29,7 +29,7 @@ The file names are German: `boden` is the base, `deckel` is the lid and `stoesse
 - **RJ45 socket J12:** in the right wall. Its front face lies 2.94 mm behind the outer side of the wall. The opening (16.6 mm wide, up to 14.3 mm above the board) leaves the whole front face with both LEDs visible. The latch of the plug points downward. Below the latch the wall of the base is lowered to 4 mm below the top side of the board over a width of 8 mm, so that a fingertip reaches the latch.
 - **Pin header J4:** it lies 1.78 mm from the edge of the board. The wall has no opening for it, and this revision has no plug. Instead, the lid has a shaft above J4, and the cable leaves the enclosure through the lid. The shaft leaves 2 mm of space on the left side and 1.75 mm at the lower end of the pin header. Its right side is the wall of the enclosure (1.1 mm from the pin header), and its upper side is the RJ45 socket (0.54 mm from the shield springs of the socket). The pin header is 13.2 mm long according to its datasheet.
 - **Markings (engraved, 0.6 mm deep):** below the XLR connectors the front shows `DMX OUT` / `ISO` (J10) and `DMX IN` / `ISO` (J9). ISO means that the DMX ports are electrically isolated from the rest of the board. The isolation interrupts ground loops; it is not an isolation for mains voltage.
-- **Slide switch SW3:** the board shows the positions `<TERM ON` and `THRU>`, the lid `<TERM ON | OFF>` below the shaft: TERM ON connects the termination of 120 Ω to DMX IN, THRU (OFF on the lid) leaves DMX IN without termination. The direction was taken from the drawing of the switch and is not yet confirmed on a part. The lid has a shaft above the switch.
+- **Slide switch SW3:** the board shows the positions `&lt;TERM ON` and `THRU>`, the lid `&lt;TERM ON | OFF>` below the shaft: TERM ON connects the termination of 120 Ω to DMX IN, THRU (OFF on the lid) leaves DMX IN without termination. The direction was taken from the drawing of the switch and is not yet confirmed on a part. The lid has a shaft above the switch.
 - **Push button SW2 (BOOT):** it is pressed with a second button extension through its own hole in the lid.
 - **Shafts:** a printed wall with a thickness of 1.6 mm around each of the two openings of the lid, one above the slide switch SW3 and one above pin header J4. Each shaft reaches from the top of the lid down to 1.2 mm to 1.5 mm above the board. Next to the slide switch the wall ends 0.4 mm above the chip U16, and at the shaft above J4 it ends 1.9 mm above the board. The opening and the shaft leave about 2 mm of space for a small screwdriver, a pen or pliers on each side, unless the wall of the enclosure or a tall connector forms that side.
 - **PoE module U9:** maximum height 13.9 mm according to the datasheet. Its top lies 15.1 mm below the inner side of the lid.
@@ -84,7 +84,10 @@ To open the enclosure, the three XLR screws are removed first, then the screws M
 - The slide switch SW3 is set through its shaft.
 - The USB-C port and the RJ45 socket are accessible from outside.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German. The source file also contains the parts for the other board revisions of the IR-RF-Controller. They are not needed for this revision.
 
@@ -112,6 +115,8 @@ The source file contains one further part. This folder contains no print file fo
 
 - **Light guide** for the holes above the LEDs (`lichtleiter`). In the current model the stem of the light guide has a diameter of 2.7 mm. The hole above the LED PWR has a diameter of 2.6 mm, and the holes above the LEDs S1 and S2 have a diameter of 2.0 mm. No print result has been recorded for the light guide.
 
+</details>
+
 ## Known limitations
 
 - No file in this folder is verified by a print.
@@ -124,17 +129,27 @@ The source file contains one further part. This folder contains no print file fo
 - The screws M3 × 16 cut their own thread in the screw posts of the lid, the XLR screws in the ears of the connectors.
 - The XLR front panels with the screws are not verified by a print. Neutrik gives no panel thickness for these connectors; the 2.0 mm are derived from the travel of the release lever and the length of the screw.
 
-## Tools
+<a name="tools" id="tools"></a>
+
+<details>
+<summary><b>Tools</b></summary>
 
 The folder [`tools/`](tools/README.md) contains a bending block and a soldering jig for the horizontal infrared LEDs of this board revision. The bending block forms the leads of every LED with the same distance between the LED and the bend. The soldering jig holds all horizontal infrared LEDs at the same height and in the same direction while they are soldered.
+
+</details>
 
 ## Licence
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
 
-## Overview of the board family
+<a name="overview-of-the-board-family" id="overview-of-the-board-family"></a>
+
+<details>
+<summary><b>Overview of the board family</b></summary>
 
 The page [`enclosure/`](../../../enclosure/README.md) of the board family lists the enclosures of all revisions of the IR-RF-Controller with a link to the folder of each revision.
+
+</details>
 
 ---
 
@@ -172,7 +187,7 @@ Die Dateinamen sind deutsch: `boden` bedeutet Boden, `deckel` Deckel und `stoess
 - **RJ45-Buchse J12:** in der rechten Wand. Ihre Vorderseite liegt 2,94 mm hinter der Außenseite der Wand. Die Öffnung (16,6 mm breit, bis 14,3 mm über der Platine) lässt die ganze Vorderseite mit beiden LEDs frei. Die Rastnase des Steckers zeigt nach unten. Unter der Rastnase ist die Mauer des Bodens auf 8 mm Breite bis 4 mm unter die Oberseite der Platine abgesenkt, damit eine Fingerkuppe die Rastnase erreicht.
 - **Stiftleiste J4:** Sie liegt 1,78 mm vom Rand der Platine. Die Wand hat dafür keine Öffnung, und diese Fassung hat keinen Blindstopfen. Stattdessen hat der Deckel über J4 einen Schacht, und das Kabel verlässt das Gehäuse durch den Deckel. Der Schacht lässt links 2 mm und am unteren Ende der Stiftleiste 1,75 mm Platz. Seine rechte Seite ist die Wand des Gehäuses (1,1 mm von der Stiftleiste), seine obere Seite die RJ45-Buchse (0,54 mm bis zu den Schirmfedern der Buchse). Die Stiftleiste ist laut Datenblatt 13,2 mm lang.
 - **Beschriftung (vertieft, 0,6 mm):** unter den XLR-Anschlüssen steht auf der Vorderseite `DMX OUT` / `ISO` (J10) und `DMX IN` / `ISO` (J9). ISO bedeutet, dass die DMX-Anschlüsse galvanisch vom Rest der Platine getrennt sind. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung.
-- **Schiebeschalter SW3:** Die Platine zeigt die Stellungen `<TERM ON` und `THRU>`, der Deckel unter dem Schacht `<TERM ON | OFF>`: TERM ON schaltet den Abschluss von 120 Ω an DMX IN ein, THRU (auf dem Deckel OFF) lässt DMX IN ohne Abschluss. Die Richtung stammt aus der Zeichnung des Schalters und ist noch nicht an einem Bauteil bestätigt. Der Deckel hat über dem Schalter einen Schacht.
+- **Schiebeschalter SW3:** Die Platine zeigt die Stellungen `&lt;TERM ON` und `THRU>`, der Deckel unter dem Schacht `&lt;TERM ON | OFF>`: TERM ON schaltet den Abschluss von 120 Ω an DMX IN ein, THRU (auf dem Deckel OFF) lässt DMX IN ohne Abschluss. Die Richtung stammt aus der Zeichnung des Schalters und ist noch nicht an einem Bauteil bestätigt. Der Deckel hat über dem Schalter einen Schacht.
 - **Taster SW2 (BOOT):** Er wird mit einer zweiten Tasterverlängerung durch ein eigenes Loch im Deckel gedrückt.
 - **Schächte:** eine gedruckte, 1,6 mm dicke Wand um jede der beiden Öffnungen des Deckels, eine über dem Schiebeschalter SW3 und eine über der Stiftleiste J4. Jeder Schacht reicht von der Deckelfläche bis 1,2 mm bis 1,5 mm über die Platine. Neben dem Schiebeschalter endet die Wand 0,4 mm über dem Chip U16, am Schacht über J4 endet sie 1,9 mm über der Platine. Öffnung und Schacht lassen auf jeder Seite etwa 2 mm Platz für einen kleinen Schraubendreher, einen Stift oder eine Zange, außer wenn die Wand des Gehäuses oder ein hoher Anschluss diese Seite bildet.
 - **PoE-Modul U9:** laut Datenblatt höchstens 13,9 mm hoch. Seine Oberseite liegt 15,1 mm unter der Innenseite des Deckels.
@@ -227,7 +242,10 @@ Zum Öffnen werden zuerst die drei XLR-Schrauben gelöst, dann die Schrauben M3 
 - Der Schiebeschalter SW3 wird durch seinen Schacht umgestellt.
 - Die USB-C-Buchse und die RJ45-Buchse sind von außen zugänglich.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Teile für die anderen Fassungen des IR-RF-Controllers. Sie werden für diese Fassung nicht gebraucht.
 
@@ -255,6 +273,8 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 
 - **Lichtleiter** für die Löcher über den LEDs (`lichtleiter`). Im jetzigen Modell hat der Schaft des Lichtleiters einen Durchmesser von 2,7 mm. Das Loch über der LED PWR hat einen Durchmesser von 2,6 mm, und die Löcher über den LEDs S1 und S2 haben einen Durchmesser von 2,0 mm. Für den Lichtleiter ist kein Druckergebnis festgehalten.
 
+</details>
+
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft.
@@ -267,16 +287,26 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 - Die Schrauben M3 × 16 schneiden ihr Gewinde selbst in die Schraubdome des Deckels, die XLR-Schrauben in die Ohren der Anschlüsse.
 - Die XLR-Frontplatten mit den Schrauben sind nicht durch einen Druck geprüft. Neutrik nennt für diese Anschlüsse keine Frontplattenstärke; die 2,0 mm sind aus dem Weg des Entriegelungshebels und der Länge der Schraube abgeleitet.
 
-## Werkzeuge
+<a name="werkzeuge" id="werkzeuge"></a>
+
+<details>
+<summary><b>Werkzeuge</b></summary>
 
 Der Ordner [`tools/`](tools/README.md) enthält einen Biegeblock und eine Einlötlehre für die liegenden Infrarot-LEDs dieser Fassung der Platine. Der Biegeblock biegt die Beine jeder LED mit demselben Abstand zwischen LED und Biegung. Die Einlötlehre hält beim Löten alle liegenden Infrarot-LEDs in derselben Höhe und Richtung.
+
+</details>
 
 ## Lizenz
 
 Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
 
-## Überblick der Platinenfamilie
+<a name="überblick-der-platinenfamilie" id="überblick-der-platinenfamilie"></a>
+
+<details>
+<summary><b>Überblick der Platinenfamilie</b></summary>
 
 Die Seite [`enclosure/`](../../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des IR-RF-Controllers mit einem Verweis auf den Ordner jeder Fassung auf.
+
+</details>
 
 </details>

@@ -1,12 +1,69 @@
+<img src="../../../images/banner/ir-rf-controller-pro.jpg" width="100%" alt="IR-RF-Controller Pro V3.0">
+
 # IR-RF-Controller Pro V3.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+Pro V3.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.7](../../Dev/V2.7/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
+
+> [!WARNING]
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+>
+> **Note on manufacturing (2026-12-26): the corrected revision is [V3.1.2](../V3.1.2/README.md).** [Details](#notes-on-this-revision)
+>
+> **Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). [Details](#notes-on-this-revision)
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V3.0</td><td align="center">2026‑12‑06</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D view of the IR-RF-Controller Pro V3.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Pro V3.0, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Pro V3.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Pro V3.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Pro V3.0, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+## Before the first use
+
+> [!CAUTION]
+> - **Expansion header J4:** 3.3 V only. No pin may receive 5 V or a higher voltage. [Details](#expansion-header-j4)
+> - **DMX switch in the position THRU:** the board must not send; the switch “DMX OUT transmitter” must stay off. [Details](#dmx)
+> - **Relay:** max 30 V DC / 2 A. [Details](#technical-data)
+
+<a name="notes-on-this-revision" id="notes-on-this-revision"></a>
+
+<details>
+<summary><b>Notes on this revision</b></summary>
 
 **Note on manufacturing (2026-12-26): the corrected revision is [V3.1.2](../V3.1.2/README.md).** One solder pad is connected only at its edge. The pad of the capacitor C52 at the crystal of the Ethernet controller and its ground trace overlap by only about 0.003 mm, but they touch over a width of about 0.24 mm. After manufacturing they are probably connected, but this is not proven. Without this connection the clock frequency of the Ethernet controller can be off, and Ethernet may then not work or work with errors. Wi-Fi, radio, infrared and DMX are not affected. This was found in the manufacturing data and has not been tested on a board.
 
 > **⚠️ Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). Boards with the earlier firmware should be updated; the current firmware can be recognised by the number "DMX hold time without Home Assistant". The correction has been checked in a simulation, not on a board.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -26,39 +83,6 @@
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
-<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D view of the IR-RF-Controller Pro V3.0" width="640">
-
-*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_3d_top.png" alt="Top side of the IR-RF-Controller Pro V3.0, 3D view" width="49%">
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_3d_bottom.png" alt="Bottom side of the IR-RF-Controller Pro V3.0, seen from below, 3D view" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Top side of the bare board IR-RF-Controller Pro V3.0, rendered from the Gerber files" width="49%">
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Bottom side of the bare board IR-RF-Controller Pro V3.0, seen from below, rendered from the Gerber files" width="49%">
-</p>
-
-*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
-
-Pro V3.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.7](../../Dev/V2.7/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
-
-## Differences from V2.7
-
-| Item | V2.7 | Pro V3.0 |
-|---|---|---|
-| ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
-| LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
-| Power over Ethernet | no | IEEE 802.3af |
-| USB-C | supply only | supply and data (firmware through USB) |
-| Supply protection | fuse (2 A hold current) and protection diode | one electronic fuse each for USB and PoE, protection diode |
-| BOOT button | on the DevKit | on the board |
-| Expansion header J4 | 3.3 V through a fuse (200 mA hold current), TX, input IO36 through JP1 | 3.3 V through a fuse (200 mA hold current), TX and RX (UART0) |
-| Measurement of the 5 V supply | through jumper JP1 | not available |
-
 ## Technical data
 
 | Item | Value |
@@ -72,14 +96,6 @@ Pro V3.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the s
 | Infrared | four infrared LEDs on the board (two IR333-A, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
 | DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.7 |
 | Relay | SRD-05VDC-SL-C, changeover contact on a 3-pin terminal; printed on the board: "Relay: max 30 V DC / 2 A" |
-
-## Power supply
-
-- The board is supplied either through USB-C or through PoE. Both sources may be connected at the same time.
-- Each source has its own electronic fuse TPS259470A. It switches off at overvoltage and blocks reverse current into the source.
-- PoE has priority: as soon as the fuse of the PoE branch is switched on, it disconnects the USB branch. No firmware is needed for this.
-- A buck converter SY8089 generates the 3.3 V of the board.
-- The USB-C input has a protection diode SMAJ15CA, the input of the PoE module a protection diode SMBJ58CA.
 
 ## Connectors and controls
 
@@ -117,13 +133,54 @@ The ESD protection on J4 is an SRV05-4 device.
 
 **J4 is a 3.3 V connector.** No pin may receive 5 V or a higher voltage. An accessory that is supplied from pin 1 may draw at most about 0.1 A, because the hold current of the fuse decreases with the temperature (0.14 A at 50 °C, 0.12 A at 60 °C).
 
-## DMX
+## Details
+
+<a name="differences-from-v27" id="differences-from-v27"></a>
+
+<details>
+<summary><b>Differences from V2.7</b></summary>
+
+| Item | V2.7 | Pro V3.0 |
+|---|---|---|
+| ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
+| LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
+| Power over Ethernet | no | IEEE 802.3af |
+| USB-C | supply only | supply and data (firmware through USB) |
+| Supply protection | fuse (2 A hold current) and protection diode | one electronic fuse each for USB and PoE, protection diode |
+| BOOT button | on the DevKit | on the board |
+| Expansion header J4 | 3.3 V through a fuse (200 mA hold current), TX, input IO36 through JP1 | 3.3 V through a fuse (200 mA hold current), TX and RX (UART0) |
+| Measurement of the 5 V supply | through jumper JP1 | not available |
+
+</details>
+
+<a name="power-supply" id="power-supply"></a>
+
+<details>
+<summary><b>Power supply</b></summary>
+
+- The board is supplied either through USB-C or through PoE. Both sources may be connected at the same time.
+- Each source has its own electronic fuse TPS259470A. It switches off at overvoltage and blocks reverse current into the source.
+- PoE has priority: as soon as the fuse of the PoE branch is switched on, it disconnects the USB branch. No firmware is needed for this.
+- A buck converter SY8089 generates the 3.3 V of the board.
+- The USB-C input has a protection diode SMAJ15CA, the input of the PoE module a protection diode SMBJ58CA.
+
+</details>
+
+<a name="dmx" id="dmx"></a>
+
+<details>
+<summary><b>DMX</b></summary>
 
 The DMX part has the same design as on V2.7: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.7](../../Dev/V2.6/README.md#dmx).
 
 In the THRU position both transceivers are connected to the same line. There is no hardware lock. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT transmitter" must stay off.
 
-## Pin assignment (ESP32-S3)
+</details>
+
+<a name="pin-assignment-esp32-s3" id="pin-assignment-esp32-s3"></a>
+
+<details>
+<summary><b>Pin assignment (ESP32-S3)</b></summary>
 
 This assignment is also printed on the board ("GPIO (ESPHome)").
 
@@ -164,7 +221,12 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 | 48 | Power LED (PWR) | 100 kΩ to GND |
 | 3, 45, 46 | not used | strapping pins, not connected |
 
-## Notes for the firmware
+</details>
+
+<a name="notes-for-the-firmware" id="notes-for-the-firmware"></a>
+
+<details>
+<summary><b>Notes for the firmware</b></summary>
 
 - **Module:** GPIO35, GPIO36 and GPIO37 are free only on modules with quad flash and without octal PSRAM. The board is designed for the ESP32-S3-WROOM-1-N8. Modules with octal PSRAM (for example N8R8 or N16R8) do not match this assignment.
 - **Download mode through USB-C:** needed only if esptool cannot connect over USB. The BOOT button SW2 is held while the board is switched on. The ESP32-S3 then starts in download mode. Without the button pressed it starts normally. This procedure is derived from the circuit and not yet tested on a board.
@@ -173,6 +235,8 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 - **DMX:** reception on DMX IN through GPIO17, sending on DMX OUT through GPIO35 with DE on GPIO36. In the THRU position of the switch the firmware must not send through either transceiver. In the published configuration the transmitter of DMX OUT is off after every start and is switched on with the switch "DMX OUT transmitter" (see the [README of the firmware](firmware/README.md)).
 - The ESP32 errata on GPIO36 and GPIO39 does not apply to the ESP32-S3.
 - There is no measurement of the 5 V supply on this revision. All ADC-capable pins except the strapping pin GPIO3 are in use.
+
+</details>
 
 ## Files
 
@@ -192,11 +256,66 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 # IR-RF-Controller Pro V3.0
 
-**Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+Die Pro V3.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.7](../../Dev/V2.7/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+>
+> **Hinweis zur Fertigung (26.12.2026): Die berichtigte Fassung ist die [V3.1.2](../V3.1.2/README.md#deutsch).** [Einzelheiten](#hinweise-zu-dieser-fassung)
+>
+> **Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. [Einzelheiten](#hinweise-zu-dieser-fassung)
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V3.0</td><td align="center">2026‑12‑06</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Pro V3.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Pro V3.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+## Vor der ersten Verwendung
+
+> - **Erweiterungsanschluss J4:** nur 3,3 V. An keinen Stift dürfen 5 V oder eine höhere Spannung gelegt werden. [Einzelheiten](#erweiterungsanschluss-j4)
+> - **DMX-Schalter in Stellung THRU:** Die Platine darf nicht senden; der Schalter „DMX OUT transmitter“ muss aus bleiben. [Einzelheiten](#dmx-1)
+> - **Relais:** max 30 V DC / 2 A. [Einzelheiten](#technische-daten)
+
+<a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
+
+<details>
+<summary><b>Hinweise zu dieser Fassung</b></summary>
 
 **Hinweis zur Fertigung (26.12.2026): Die berichtigte Fassung ist die [V3.1.2](../V3.1.2/README.md#deutsch).** Ein Lötpad ist nur an seinem Rand angeschlossen. Das Pad des Kondensators C52 am Quarz des Ethernet-Bausteins und seine Massebahn überdecken sich nur um etwa 0,003 mm, berühren sich aber auf einer Breite von etwa 0,24 mm. Nach der Fertigung sind sie wahrscheinlich verbunden, belegt ist das nicht. Ohne diese Verbindung kann die Taktfrequenz des Ethernet-Bausteins abweichen, und Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern. WLAN, Funk, Infrarot und DMX sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft.
 
 > **⚠️ Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. Die Lücke ist in der aktuellen [Firmware dieser Fassung](firmware/README.md#deutsch) geschlossen. Platinen mit der früheren Firmware sollten aktualisiert werden; die aktuelle Firmware ist an der Zahl „DMX hold time without Home Assistant“ zu erkennen. Die Korrektur ist in einer Simulation geprüft, nicht an einer Platine.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
 
 <!-- checks -->
 ## Prüfungen
@@ -216,39 +335,6 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
-<img src="../../images/IR-RF-Controller-Pro_V3.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.0" width="640">
-
-*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_3d_top.png" alt="Oberseite des IR-RF-Controllers Pro V3.0, 3D-Ansicht" width="49%">
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_3d_bottom.png" alt="Unterseite des IR-RF-Controllers Pro V3.0, von unten gesehen, 3D-Ansicht" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
-
-<p>
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_top.png" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.0, erzeugt aus den Gerber-Dateien" width="49%">
-  <img src="../../images/IR-RF-Controller-Pro_V3.0_bottom.png" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.0, von unten gesehen, erzeugt aus den Gerber-Dateien" width="49%">
-</p>
-
-*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
-
-Die Pro V3.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.7](../../Dev/V2.7/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
-
-## Unterschiede zur V2.7
-
-| Merkmal | V2.7 | Pro V3.0 |
-|---|---|---|
-| ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
-| LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
-| Power over Ethernet | nein | IEEE 802.3af |
-| USB-C | nur Versorgung | Versorgung und Daten (Firmware über USB) |
-| Schutz der Versorgung | Sicherung (2 A Haltestrom) und Schutzdiode | je eine elektronische Sicherung für USB und PoE, Schutzdiode |
-| Taster BOOT | am DevKit | auf der Platine |
-| Erweiterungsanschluss J4 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX, Eingang IO36 über JP1 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX und RX (UART0) |
-| Messung der 5-V-Versorgung | über Jumper JP1 | nicht vorhanden |
-
 ## Technische Daten
 
 | Merkmal | Wert |
@@ -262,14 +348,6 @@ Die Pro V3.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch).
 | Infrarot | vier Infrarot-LEDs auf der Platine (zwei IR333-A, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
 | DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.7 |
 | Relais | SRD-05VDC-SL-C, Wechselkontakt an einer 3-poligen Klemme; Aufdruck „Relay: max 30 V DC / 2 A“ |
-
-## Stromversorgung
-
-- Die Platine wird entweder über USB-C oder über PoE versorgt. Beide Quellen dürfen gleichzeitig angeschlossen sein.
-- Jede Quelle hat eine eigene elektronische Sicherung TPS259470A. Sie schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.
-- PoE hat Vorrang: Sobald die Sicherung des PoE-Zweigs eingeschaltet ist, trennt sie den USB-Zweig ab. Dafür ist keine Firmware nötig.
-- Ein Abwärtswandler SY8089 erzeugt die 3,3 V der Platine.
-- Am USB-C-Eingang liegt eine Schutzdiode SMAJ15CA, am Eingang des PoE-Moduls eine Schutzdiode SMBJ58CA.
 
 ## Anschlüsse und Bedienelemente
 
@@ -307,13 +385,54 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 
 **J4 ist ein 3,3-V-Anschluss.** An keinen Stift dürfen 5 V oder eine höhere Spannung gelegt werden. Zubehör, das aus Stift 1 versorgt wird, darf höchstens etwa 0,1 A aufnehmen, weil der Haltestrom der Sicherung mit der Temperatur sinkt (0,14 A bei 50 °C, 0,12 A bei 60 °C).
 
-## DMX
+## Einzelheiten
+
+<a name="unterschiede-zur-v27" id="unterschiede-zur-v27"></a>
+
+<details>
+<summary><b>Unterschiede zur V2.7</b></summary>
+
+| Merkmal | V2.7 | Pro V3.0 |
+|---|---|---|
+| ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
+| LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
+| Power over Ethernet | nein | IEEE 802.3af |
+| USB-C | nur Versorgung | Versorgung und Daten (Firmware über USB) |
+| Schutz der Versorgung | Sicherung (2 A Haltestrom) und Schutzdiode | je eine elektronische Sicherung für USB und PoE, Schutzdiode |
+| Taster BOOT | am DevKit | auf der Platine |
+| Erweiterungsanschluss J4 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX, Eingang IO36 über JP1 | 3,3 V über eine Sicherung (200 mA Haltestrom), TX und RX (UART0) |
+| Messung der 5-V-Versorgung | über Jumper JP1 | nicht vorhanden |
+
+</details>
+
+<a name="stromversorgung" id="stromversorgung"></a>
+
+<details>
+<summary><b>Stromversorgung</b></summary>
+
+- Die Platine wird entweder über USB-C oder über PoE versorgt. Beide Quellen dürfen gleichzeitig angeschlossen sein.
+- Jede Quelle hat eine eigene elektronische Sicherung TPS259470A. Sie schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.
+- PoE hat Vorrang: Sobald die Sicherung des PoE-Zweigs eingeschaltet ist, trennt sie den USB-Zweig ab. Dafür ist keine Firmware nötig.
+- Ein Abwärtswandler SY8089 erzeugt die 3,3 V der Platine.
+- Am USB-C-Eingang liegt eine Schutzdiode SMAJ15CA, am Eingang des PoE-Moduls eine Schutzdiode SMBJ58CA.
+
+</details>
+
+<a name="dmx-1" id="dmx-1"></a>
+
+<details>
+<summary><b>DMX</b></summary>
 
 Der DMX-Teil ist wie bei der V2.7 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.7](../../Dev/V2.7/README.md#deutsch).
 
 In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT transmitter“ dann aus bleiben.
 
-## Pin-Belegung (ESP32-S3)
+</details>
+
+<a name="pin-belegung-esp32-s3" id="pin-belegung-esp32-s3"></a>
+
+<details>
+<summary><b>Pin-Belegung (ESP32-S3)</b></summary>
 
 Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
@@ -354,7 +473,12 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 | 48 | Betriebs-LED (PWR) | 100 kΩ nach GND |
 | 3, 45, 46 | nicht belegt | Strapping-Pins, nicht beschaltet |
 
-## Hinweise für die Firmware
+</details>
+
+<a name="hinweise-für-die-firmware" id="hinweise-für-die-firmware"></a>
+
+<details>
+<summary><b>Hinweise für die Firmware</b></summary>
 
 - **Modul:** GPIO35, GPIO36 und GPIO37 sind nur bei den Modulen mit Quad-Flash und ohne Octal-PSRAM frei. Die Platine ist für das ESP32-S3-WROOM-1-N8 ausgelegt. Module mit Octal-PSRAM (zum Beispiel N8R8 oder N16R8) passen nicht zu dieser Belegung.
 - **Download-Modus über USB-C:** nur nötig, wenn esptool keine Verbindung über USB herstellen kann. Der Taster BOOT (SW2) wird gedrückt gehalten, während die Platine eingeschaltet wird. Der ESP32-S3 startet dann im Download-Modus. Ohne gedrückten Taster startet er normal. Dieser Ablauf ist aus der Schaltung abgeleitet und noch nicht an einer Platine getestet.
@@ -363,6 +487,8 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 - **DMX:** Empfang an DMX IN über GPIO17, Senden an DMX OUT über GPIO35 mit DE an GPIO36. In Stellung THRU des Schalters darf die Firmware über keinen der beiden Bausteine senden. In der veröffentlichten Konfiguration ist der Sender von DMX OUT nach jedem Start aus und wird mit dem Schalter „DMX OUT transmitter“ eingeschaltet (siehe die [README der Firmware](firmware/README.md#deutsch)).
 - Das Errata des ESP32 zu GPIO36 und GPIO39 betrifft den ESP32-S3 nicht.
 - Eine Messung der 5-V-Versorgung gibt es auf dieser Fassung nicht. Alle ADC-fähigen Pins außer dem Strapping-Pin GPIO3 sind belegt.
+
+</details>
 
 ## Dateien
 

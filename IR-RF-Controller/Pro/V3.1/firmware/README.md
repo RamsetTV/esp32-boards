@@ -93,16 +93,26 @@ The configuration needs ESPHome 2026.12.0 or newer. The ready-made image was com
 - **Warning during the compilation:** ESPHome shows "dmx: transmitter mode without rts_pin". It does not apply here, because the switch "DMX OUT transmitter" controls the direction.
 - The names of the entities are in English (section [Changes](#changes)).
 
-## Pin assignment and notes
+<a name="pin-assignment-and-notes" id="pin-assignment-and-notes"></a>
+
+<details>
+<summary><b>Pin assignment and notes</b></summary>
 
 The pin assignment is in the table [Pin assignment](../README.md#pin-assignment-esp32-s3) on the page of the revision. The notes in the section [Notes for the firmware](../README.md#notes-for-the-firmware) apply to this configuration.
 
-## Changes
+</details>
+
+<a name="changes" id="changes"></a>
+
+<details>
+<summary><b>Changes</b></summary>
 
 - December 2026 (loss of Home Assistant): the firmware no longer restarts because of a missing connection. DMX OUT continues to send; after the hold time the fog is switched off and all channels are set to 0. The switch "Fog" is no longer shown as on when its start was blocked; before, a change of the fog density could then switch the fog on without the maximum time. A second check switches off fog that is not limited by the maximum time.
 - December 2026 (DMX, infrared): the DMX transmitter uses the component `dmx` of the ESPHome pull request #23521 instead of `dmx512`; the frames now always contain all 512 channels. BREAK 176 µs and MAB 20 µs instead of the minimum values of the standard (ANSI E1.11-2024). DMX IN reports a lost signal after 1.5 s instead of 1 s. At the start of an OTA update the driver is switched off after the last frame. Limit of the infrared send time. This has not been tested on a board of this revision.
 - December 2026: the names of the entities, the options of the selectors, the status messages and the comments of the YAML file are in English, and the internal IDs of the configuration have English names. Home Assistant derives the entity IDs from the names of the entities, so the entity IDs change as well. Automations, scripts and dashboards that use the previous entity IDs have to be adapted. After an update from the previous configuration, the board does not take over its stored settings (for example fog density, warm-up time and the names of the IR keys) and the IR codes that were learned on the board. The settings are entered again, and the IR codes are learned again.
 - December 2026 (radio): the two radio modules are coordinated (see "Functions") and `output_power` is set explicitly to 10 dBm. The reception range is not changed. This has not been tested on a board; the behaviour of the idle receiver and the first received symbols after the return to receive have to be checked on hardware.
+
+</details>
 
 ## Sources and licences
 
@@ -187,6 +197,8 @@ Der Download-Modus wird nur gebraucht, wenn esptool keine Verbindung über USB h
 2. Home Assistant findet die Platine über die ESPHome-Integration. Beim Hinzufügen setzt Home Assistant den Schlüssel für die Verschlüsselung der API.
 3. Diese Firmware wird durch eine eigene Konfiguration ersetzt (Abschnitt „Firmware übersetzen“).
 
+<a name="update-1" id="update-1"></a>
+
 ## Update
 
 Spätere Updates werden über das Netzwerk aufgespielt (OTA-Update).
@@ -215,16 +227,26 @@ Die Konfiguration braucht ESPHome 2026.12.0 oder neuer. Das fertige Abbild wurde
 - **Warnung beim Übersetzen:** ESPHome zeigt „dmx: transmitter mode without rts_pin“. Sie trifft hier nicht zu, weil der Schalter „DMX OUT transmitter“ die Richtung steuert.
 - Die Namen der Entitäten sind englisch (Abschnitt „Änderungen“).
 
-## Pin-Belegung und Hinweise
+<a name="pin-belegung-und-hinweise" id="pin-belegung-und-hinweise"></a>
+
+<details>
+<summary><b>Pin-Belegung und Hinweise</b></summary>
 
 Die Pin-Belegung steht in der Tabelle [Pin-Belegung](../README.md#deutsch) auf der Seite der Fassung. Die Hinweise im Abschnitt [Hinweise für die Firmware](../README.md#deutsch) gelten für diese Konfiguration.
 
-## Änderungen
+</details>
+
+<a name="änderungen" id="änderungen"></a>
+
+<details>
+<summary><b>Änderungen</b></summary>
 
 - Dezember 2026 (Ausfall von Home Assistant): Die Firmware startet wegen einer fehlenden Verbindung nicht mehr neu. DMX OUT sendet weiter; nach der Haltezeit wird der Nebel ausgeschaltet, und alle Kanäle werden auf 0 gesetzt. Der Schalter „Fog“ wird nicht mehr als eingeschaltet angezeigt, wenn sein Start gesperrt war; vorher konnte eine Änderung der Nebeldichte den Nebel dann ohne Höchstdauer einschalten. Eine zweite Prüfung schaltet Nebel aus, der nicht durch die Höchstdauer begrenzt ist.
 - Dezember 2026 (DMX, Infrarot): Der DMX-Sender verwendet die Komponente `dmx` des ESPHome-Pull-Requests #23521 statt `dmx512`; die Rahmen enthalten jetzt immer alle 512 Kanäle. BREAK 176 µs und MAB 20 µs statt der Mindestwerte der Norm (ANSI E1.11-2024). DMX IN meldet ein verlorenes Signal nach 1,5 s statt nach 1 s. Zu Beginn eines OTA-Updates wird der Treiber nach dem letzten Rahmen abgeschaltet. Begrenzung der IR-Sendezeit. Auf einer Platine dieser Fassung wurde das nicht getestet.
 - Dezember 2026: Die Namen der Entitäten, die Optionen der Auswahlfelder, die Statusmeldungen und die Kommentare der YAML-Datei sind englisch, und die internen IDs der Konfiguration haben englische Namen. Home Assistant bildet die Entity-IDs aus den Namen der Entitäten, deshalb ändern sich auch die Entity-IDs. Automationen, Skripte und Dashboards, die die bisherigen Entity-IDs verwenden, müssen angepasst werden. Nach einem Update von der bisherigen Konfiguration übernimmt die Platine ihre gespeicherten Einstellungen (zum Beispiel Nebeldichte, Aufheizzeit und die Namen der IR-Tasten) und die auf der Platine angelernten IR-Codes nicht. Die Einstellungen werden neu eingegeben, und die IR-Codes werden neu angelernt.
 - Dezember 2026 (Funk): Die beiden Funkmodule werden abgestimmt (siehe „Funktionen“), und `output_power` ist ausdrücklich auf 10 dBm gesetzt. Die Empfangsreichweite ändert sich nicht. Das ist auf einer Platine nicht erprobt; das Verhalten des ruhenden Empfängers und die ersten empfangenen Symbole nach der Rückkehr in den Empfang müssen an der Hardware geprüft werden.
+
+</details>
 
 ## Quellen und Lizenzen
 

@@ -71,7 +71,10 @@ No file in this folder is verified by a print.
 - One wall has an opening for a cable to pin header J4.
 - The USB socket of the ESP32 module is not accessible when the lid is mounted.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `irrf_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls, plug and support ribs. The comments in both files are in English; the part names are German. The source file also contains the parts for the other board revisions of the IR-RF-Controller. They are not needed for this revision.
 
@@ -101,6 +104,8 @@ The source file contains one further part. This folder contains no print file fo
 
 - **Light guide** for the holes above the LEDs (`lichtleiter`). In the current model the stem of the light guide has a diameter of 2.7 mm. The hole above the LED PWR has a diameter of 2.6 mm, and the holes above the LEDs S1 and S2 have a diameter of 2.0 mm. No print result has been recorded for the light guide.
 
+</details>
+
 ## Known limitations
 
 - No file in this folder is verified by a print.
@@ -109,17 +114,27 @@ The source file contains one further part. This folder contains no print file fo
 - One wall tab of the base is located directly below the antenna connectors.
 - The screws cut their own thread in the screw posts of the lid.
 
-## Tools
+<a name="tools" id="tools"></a>
+
+<details>
+<summary><b>Tools</b></summary>
 
 The folder [`tools/`](tools/README.md) contains a bending block and a soldering jig for the horizontal infrared LEDs of this board revision. The bending block forms the leads of every LED with the same distance between the LED and the bend. The soldering jig holds all horizontal infrared LEDs at the same height and in the same direction while they are soldered.
+
+</details>
 
 ## Licence
 
 The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The licence text is in the file `LICENSE` in the root folder of the repository.
 
-## Overview of the board family
+<a name="overview-of-the-board-family" id="overview-of-the-board-family"></a>
+
+<details>
+<summary><b>Overview of the board family</b></summary>
 
 The page [`enclosure/`](../../../enclosure/README.md) of the board family lists the enclosures of all revisions of the IR-RF-Controller with a link to the folder of each revision.
+
+</details>
 
 ---
 
@@ -199,7 +214,10 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 - Eine Wand hat eine Öffnung für ein Kabel zur Stiftleiste J4.
 - Die USB-Buchse des ESP32-Moduls ist bei montiertem Deckel nicht zugänglich.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `irrf_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. Die Kommentare in beiden Dateien sind englisch, die Namen der Teile deutsch. Die Quelldatei enthält auch die Teile für die anderen Fassungen des IR-RF-Controllers. Sie werden für diese Fassung nicht gebraucht.
 
@@ -229,6 +247,8 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 
 - **Lichtleiter** für die Löcher über den LEDs (`lichtleiter`). Im jetzigen Modell hat der Schaft des Lichtleiters einen Durchmesser von 2,7 mm. Das Loch über der LED PWR hat einen Durchmesser von 2,6 mm, und die Löcher über den LEDs S1 und S2 haben einen Durchmesser von 2,0 mm. Für den Lichtleiter ist kein Druckergebnis festgehalten.
 
+</details>
+
 ## Bekannte Grenzen
 
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft.
@@ -237,16 +257,26 @@ Die Quelldatei enthält ein weiteres Teil. Für dieses Teil enthält dieser Ordn
 - Eine Wandlasche des Bodens befindet sich direkt unter den Antennenanschlüssen.
 - Die Schrauben schneiden ihr Gewinde selbst in die Schraubdome des Deckels.
 
-## Werkzeuge
+<a name="werkzeuge" id="werkzeuge"></a>
+
+<details>
+<summary><b>Werkzeuge</b></summary>
 
 Der Ordner [`tools/`](tools/README.md) enthält einen Biegeblock und eine Einlötlehre für die liegenden Infrarot-LEDs dieser Fassung der Platine. Der Biegeblock biegt die Beine jeder LED mit demselben Abstand zwischen LED und Biegung. Die Einlötlehre hält beim Löten alle liegenden Infrarot-LEDs in derselben Höhe und Richtung.
+
+</details>
 
 ## Lizenz
 
 Die Dateien in diesem Ordner stehen wie die Platine unter CC BY-NC-SA 4.0. Der Lizenztext steht in der Datei `LICENSE` im Hauptordner des Repositorys.
 
-## Überblick der Platinenfamilie
+<a name="überblick-der-platinenfamilie" id="überblick-der-platinenfamilie"></a>
+
+<details>
+<summary><b>Überblick der Platinenfamilie</b></summary>
 
 Die Seite [`enclosure/`](../../../enclosure/README.md#deutsch) der Platinenfamilie listet die Gehäuse aller Fassungen des IR-RF-Controllers mit einem Verweis auf den Ordner jeder Fassung auf.
+
+</details>
 
 </details>
