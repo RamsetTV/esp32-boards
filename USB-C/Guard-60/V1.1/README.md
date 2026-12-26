@@ -56,7 +56,7 @@ V1.1 is the second revision of the [USB-C Guard 60](../README.md). The USB-C Gua
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -68,7 +68,7 @@ V1.1 is the second revision of the [USB-C Guard 60](../README.md). The USB-C Gua
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The circuit and the pin assignment of the semiconductors and connectors are checked against the datasheets. The datasheet of the plug J2 states no operating voltage; some body dimensions are not taken from a datasheet.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V1.0; its results led to this revision. Since then the ground connections at the USB-C plug J2, the size of the vias and the printed outline of U4 have changed.</sub><br>
+<sub>*2 Checked with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net. The printed text and outlines partly reach into openings of the solder mask and may be incomplete there.</sub><br>
 <sub>*3 Calculated, not measured: 2.5 A continuous at up to 25 °C ambient temperature, lying free. In the closed enclosure 2.5 A are not assured; the temperature shutdown of the firmware protects the board there.</sub><br>
 <sub>*4 Checked with the 3D model, not with a print.</sub><br>
 <sub>*5 Compiled and simulated on a computer, not checked on hardware.</sub>
@@ -225,7 +225,7 @@ Die V1.1 ist die zweite Fassung des [USB-C Guard 60](../README.md#deutsch). Der 
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V1.1</td><td align="center">2026‑12‑26</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V1.1</td><td align="center">26.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -269,7 +269,7 @@ Die V1.1 ist die zweite Fassung des [USB-C Guard 60](../README.md#deutsch). Der 
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -281,7 +281,7 @@ Die V1.1 ist die zweite Fassung des [USB-C Guard 60](../README.md#deutsch). Der 
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Schaltung und Pinbelegung der Halbleiter und Steckverbinder sind gegen die Datenblätter geprüft. Das Datenblatt des Steckers J2 nennt keine Betriebsspannung; einige Körpermaße stammen nicht aus einem Datenblatt.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V1.0; ihre Ergebnisse führten zu dieser Fassung. Seither sind die Masseverbindungen am USB-C-Stecker J2, die Maße der Vias und der gedruckte Umriss von U4 geändert.</sub><br>
+<sub>*2 Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Der Aufdruck reicht an einigen Stellen in Öffnungen des Lötstopplacks und kann dort unvollständig sein.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 2,5 A dauernd bis 25 °C Umgebungstemperatur, frei liegend. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert; dort schützt die Temperaturabschaltung der Firmware.</sub><br>
 <sub>*4 Am 3D-Modell geprüft, nicht an einem Druck.</sub><br>
 <sub>*5 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>

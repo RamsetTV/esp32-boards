@@ -105,7 +105,7 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">24.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.1/schematic/">Schaltplan</a> · <a href="V1.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -167,8 +167,8 @@ Nicht vorhanden: USB 3, Bildübertragung, SBU-Leitungen (\*10) · Erweiterter Le
 
 | Fassung | Datum | Status | Änderungen und vorhandene Dateien |
 |---|---|---|---|
-| [V1.0](V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung; die Laschen der Buchse J1 müssen von Hand gelötet werden; ersetzt durch die V1.1 |
-| [**V1.1**](V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Lotpaste an den Laschen der Buchse, Watchdog in der Firmware; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
+| [V1.0](V1.0/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung; die Laschen der Buchse J1 müssen von Hand gelötet werden; ersetzt durch die V1.1 |
+| [**V1.1**](V1.1/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Lotpaste an den Laschen der Buchse, Watchdog in der Firmware; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
 
 ## Lizenz
 

@@ -93,7 +93,7 @@ Strom je Port: Die Firmware gibt 2,3 A an allen vier Ports gleichzeitig im Mitte
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.0/README.md#deutsch">V1.0</a></td><td align="center">2026‑12‑25</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V1.0/README.md#deutsch">V1.0</a></td><td align="center">25.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.0/schematic/">Schaltplan</a> · <a href="V1.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -144,7 +144,7 @@ Nicht vorhanden: Spannungen über 5 V an den Ports · Betrieb ohne das Netzteil.
 
 | Fassung | Datum | Status | Änderungen und vorhandene Dateien |
 |---|---|---|---|
-| [**V1.0**](V1.0/README.md#deutsch) | 2026‑12‑25 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf); Fertigungsdaten, Bestückungsplan und Schaltplan |
+| [**V1.0**](V1.0/README.md#deutsch) | 25.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf); Fertigungsdaten, Bestückungsplan und Schaltplan |
 
 ## Lizenz
 

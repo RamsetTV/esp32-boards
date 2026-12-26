@@ -108,7 +108,7 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V1.1/README.md#deutsch">V1.1</a></td><td align="center">24.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.1/schematic/">Schaltplan</a> · <a href="V1.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -173,8 +173,8 @@ Nicht vorhanden: Erweiterter Leistungsbereich (EPR, 28 bis 48 V) (\*11).
 
 | Fassung | Datum | Status | Änderungen und vorhandene Dateien |
 |---|---|---|---|
-| [V1.0](V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung, braucht einen gefrästen Kühlkörper; ersetzt durch die V1.1 |
-| [**V1.1**](V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, Gehäuse mit Luftkanal; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration |
+| [V1.0](V1.0/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung, braucht einen gefrästen Kühlkörper; ersetzt durch die V1.1 |
+| [**V1.1**](V1.1/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, Gehäuse mit Luftkanal; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration |
 
 ## Lizenz
 

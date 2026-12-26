@@ -358,15 +358,15 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 
 | Platine | Fassung | Datum | Status |
 |---|---|---|---|
-| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.0](Guard-60-ECO/V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.1](Guard-60-ECO/V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/README.md#deutsch) | [V1.0](Guard-60/V1.0/README.md#deutsch) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/README.md#deutsch) | [V1.1](Guard-60/V1.1/README.md#deutsch) | 2026‑12‑26 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/README.md#deutsch) | [V1.0](Guard-100/V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/README.md#deutsch) | [V1.1](Guard-100/V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/README.md#deutsch) | [V1.0](Guard-240/V1.0/README.md#deutsch) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/README.md#deutsch) | [V1.1](Guard-240/V1.1/README.md#deutsch) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Smart Hub](Smart-Hub/README.md#deutsch) | [V1.0](Smart-Hub/V1.0/README.md#deutsch) | 2026‑12‑25 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.0](Guard-60-ECO/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.1](Guard-60-ECO/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60](Guard-60/README.md#deutsch) | [V1.0](Guard-60/V1.0/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 60](Guard-60/README.md#deutsch) | [V1.1](Guard-60/V1.1/README.md#deutsch) | 26.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 100](Guard-100/README.md#deutsch) | [V1.0](Guard-100/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 100](Guard-100/README.md#deutsch) | [V1.1](Guard-100/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 240](Guard-240/README.md#deutsch) | [V1.0](Guard-240/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Guard 240](Guard-240/README.md#deutsch) | [V1.1](Guard-240/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Smart Hub](Smart-Hub/README.md#deutsch) | [V1.0](Smart-Hub/V1.0/README.md#deutsch) | 25.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
 Alle Fassungen haben den Status Entwurf. Jeder Fassungsordner enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Fertiger, den Bestückungsplan, die Firmware mit fertigen Images und das 3D-gedruckte Gehäuse (Entwurf).
 
