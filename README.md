@@ -64,6 +64,8 @@ Thread border router for Home Assistant with Ethernet, Power over Ethernet and W
 Checked by calculation and design tools, not tested in hardware.<br><br>
 <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 A part of the functions is tested in hardware. Known faults are listed.<br><br>
+<img src="images/status/tested.svg" height="20" alt="TESTED"><br>
+All functions are tested in hardware.<br><br>
 <img src="images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
 No longer developed, not recommended for new builds.<br><br>
 Further boards are in preparation.
@@ -90,6 +92,13 @@ Further boards are in preparation.
 <summary><b>What "prototype" means here</b></summary>
 
 **Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board passes through design, hardware test and improvement. Not every revision has completed all of these steps.
+
+| Mark | Status in the text | Meaning |
+|---|---|---|
+| <img src="images/status/design.svg" height="20" alt="DESIGN"> | Design | Checked, not tested in hardware. |
+| <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> | Hardware-verified revision (partly) | Only a part of the functions is tested in hardware. |
+| <img src="images/status/tested.svg" height="20" alt="TESTED"> | Hardware-verified revision | All functions are tested in hardware. |
+| <img src="images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | Discontinued | No longer developed, not recommended for new builds. |
 
 - Every revision has a **status**. "Hardware-verified revision" means: the revision has been tested in hardware, and the page of the board lists what has been tested. The addition "(partly)" means: only a part of the functions has been tested. "Design" means: the revision has passed the automatic checks of the design and has not been tested in hardware.
 - **"Hardware-verified" does not mean "without faults".** Such a revision works, but it has known faults and weaknesses, in the same way as an early version of a software. These faults are listed on the page of the board and are corrected in the newer revisions.
@@ -220,6 +229,8 @@ Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und W
 Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.<br><br>
 <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.<br><br>
+<img src="images/status/tested.svg" height="20" alt="TESTED"><br>
+Alle Funktionen sind in Hardware geprüft.<br><br>
 <img src="images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
 Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.<br><br>
 Weitere Platinen sind in Vorbereitung.
@@ -246,6 +257,13 @@ Weitere Platinen sind in Vorbereitung.
 <summary><b>Was „Prototyp“ hier bedeutet</b></summary>
 
 **Work in Progress.** Alle Inhalte dieses Repositorys befinden sich noch in der Entwicklung. Die Platinen sind **Prototypen**. Jede Platine durchläuft Entwurf, Hardwaretest und Verbesserung. Nicht jede Fassung hat alle diese Schritte durchlaufen.
+
+| Marke | Status im Text | Bedeutung |
+|---|---|---|
+| <img src="images/status/design.svg" height="20" alt="DESIGN"> | Entwurf | Geprüft, nicht in Hardware getestet. |
+| <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> | In Hardware geprüfte Fassung (teilweise) | Nur ein Teil der Funktionen ist in Hardware geprüft. |
+| <img src="images/status/tested.svg" height="20" alt="TESTED"> | In Hardware geprüfte Fassung | Alle Funktionen sind in Hardware geprüft. |
+| <img src="images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | Eingestellt | Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen. |
 
 - Jede Fassung hat einen **Status**. „In Hardware geprüfte Fassung“ bedeutet: Die Fassung ist in Hardware getestet, und auf der Seite der Platine steht, was getestet ist. Der Zusatz „(teilweise)“ bedeutet: Nur ein Teil der Funktionen ist getestet. „Entwurf“ bedeutet: Die Fassung hat die automatischen Prüfungen des Entwurfs bestanden und ist nicht in Hardware getestet.
 - **„In Hardware geprüft“ bedeutet nicht „fehlerfrei“.** Eine solche Fassung funktioniert, sie hat aber bekannte Fehler und Schwächen, so wie eine frühe Version einer Software. Diese Fehler stehen auf der Seite der jeweiligen Platine und sind in den neueren Fassungen korrigiert.
