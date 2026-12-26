@@ -84,7 +84,10 @@ The enclosure should not be mounted directly on metal, and no metal objects shou
 - The push button SW1 (BOOT) is pressed with the button extension.
 - The antenna of the ESP32-H2 module is mounted outside on the right wall.
 
-## OpenSCAD source files
+<a name="openscad-source-files" id="openscad-source-files"></a>
+
+<details>
+<summary><b>OpenSCAD source files</b></summary>
 
 `tbr_gehaeuse.scad` contains the enclosure of the Thread Border Router V1.1 as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and the supports of the connectors by connector type (XLR, RJ45, USB-C). The comments in both files are in English; some identifiers of the library are German. The width of the free space in front of the S3 antenna is set with the variable `s3_clear` (15 mm).
 
@@ -104,11 +107,18 @@ openscad -o tbr_v11_lid.stl -D "part=\"lid\"" tbr_gehaeuse.scad
 openscad -o tbr_v11_plunger.stl -D "part=\"plunger\"" tbr_gehaeuse.scad
 ```
 
-## Checks of the design
+</details>
+
+<a name="checks-of-the-design" id="checks-of-the-design"></a>
+
+<details>
+<summary><b>Checks of the design</b></summary>
 
 - Base, lid and button extension were checked against the board with all part bodies and against the plugs: no part touches the enclosure. The smallest gap between a part and the enclosure is 0.25 mm (RJ45 socket, USB-C shell). Each support above or behind a connector was checked as a block down from the lid against the nearest part bodies. The bulkhead jack with flange, nut and antenna hinge was checked against the part bodies and the base.
 - The part heights are the largest values of the datasheets.
 - The positions of the parts, the holes and the antenna areas were checked against the manufacturing data of this board revision (Gerber, BOM and placement file).
+
+</details>
 
 ## Known limitations
 
@@ -215,7 +225,10 @@ Das Gehäuse sollte nicht direkt auf Metall montiert werden, und innerhalb von 1
 - Der Taster SW1 (BOOT) wird mit der Tasterverlängerung gedrückt.
 - Die Antenne des ESP32-H2-Moduls sitzt außen an der rechten Wand.
 
-## OpenSCAD-Quelldateien
+<a name="openscad-quelldateien" id="openscad-quelldateien"></a>
+
+<details>
+<summary><b>OpenSCAD-Quelldateien</b></summary>
 
 `tbr_gehaeuse.scad` enthält das Gehäuse des Thread Border Router V1.1 als parametrisches Modell. Die Datei braucht `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Wände und die Stützen der Anschlüsse je Anschlusstyp (XLR, RJ45, USB-C). Die Kommentare in beiden Dateien sind englisch; einige Bezeichner der Bibliothek sind deutsch. Die Breite des freien Raums vor der S3-Antenne wird mit der Variablen `s3_clear` eingestellt (15 mm).
 
@@ -229,11 +242,18 @@ Die Variable `part` wählt das Teil:
 
 Der Standardwert `"all"` zeigt eine Übersicht und ist nicht zum Drucken gedacht. Die Befehle für die Kommandozeile stehen in der englischen Fassung oben.
 
-## Prüfungen des Entwurfs
+</details>
+
+<a name="prüfungen-des-entwurfs" id="prüfungen-des-entwurfs"></a>
+
+<details>
+<summary><b>Prüfungen des Entwurfs</b></summary>
 
 - Boden, Deckel und Tasterverlängerung wurden gegen die Platine mit allen Bauteilkörpern und gegen die Stecker geprüft: kein Bauteil berührt das Gehäuse. Der kleinste Abstand zwischen einem Bauteil und dem Gehäuse ist 0,25 mm (RJ45-Buchse, USB-C-Blech). Jede Stütze auf oder hinter einem Anschluss wurde als Block vom Deckel abwärts gegen die nächsten Bauteilkörper geprüft. Die Einbaubuchse mit Flansch, Mutter und Antennengelenk wurde gegen die Bauteilkörper und den Boden geprüft.
 - Die Bauteilhöhen sind die Größtwerte der Datenblätter.
 - Die Lagen der Bauteile, der Bohrungen und der Antennenflächen wurden gegen die Fertigungsdaten dieser Fassung geprüft (Gerber, Stückliste, Bestückungsdatei).
+
+</details>
 
 ## Bekannte Grenzen
 

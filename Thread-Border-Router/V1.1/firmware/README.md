@@ -53,7 +53,10 @@ Each build contains its own RCP image for the ESP32-H2. The ESP32-S3 compares th
 
 The images contain no Wi-Fi network, no Thread network key and no password. A new Thread network is formed with random keys at the first start (section "Thread network and channel").
 
-## Pin assignment
+<a name="pin-assignment" id="pin-assignment"></a>
+
+<details>
+<summary><b>Pin assignment</b></summary>
 
 ESP32-S3-WROOM-1-N8R2 (U5) and ESP32-H2-MINI-1U (U9), net names as in the schematic of the board.
 
@@ -78,6 +81,8 @@ ESP32-S3-WROOM-1-N8R2 (U5) and ESP32-H2-MINI-1U (U9), net names as in the schema
 | 19 / 20 | USB_DN / USB_DP | USB-C J1 (USB-Serial/JTAG): console, log and first installation | – |
 | 0 | BOOT | BOOT button SW1, test pad TP3. Strapping pin. Not used by the firmware. | – |
 | 43 / 44 | U0TX / U0RX | UART0, test pads TP5 / TP6. Boot messages of the ROM. Not used by the firmware. | – |
+
+</details>
 
 ## Functions
 
@@ -196,7 +201,10 @@ Why no release of esp-thread-br: the newest release `v1.3` (January 2026) recomm
    On Windows the work folder and the component cache need short paths (for example `C:\tbr\work`), because ESP-IDF builds exceed the Windows path limit of 260 characters otherwise. For the same reason esp-serial-flasher is taken from its git tag: the archive of version 1.11.0 in the component registry contains test files with very long paths.
 3. The settings are in `host/sdkconfig.defaults` (common), `host/sdkconfig.defaults.eth` and `host/sdkconfig.defaults.wifi` (backbone), `rcp/sdkconfig.defaults*` and in the menu "Thread Border Router V1.1 board" (`idf.py menuconfig`).
 
-## Changes against the examples of Espressif
+<a name="changes-against-the-examples-of-espressif" id="changes-against-the-examples-of-espressif"></a>
+
+<details>
+<summary><b>Changes against the examples of Espressif</b></summary>
 
 - Ethernet build as default, with the W5500 pins of this board (identical to the Sub-Ethernet board of Espressif); Wi-Fi is not started.
 - Wi-Fi build with external coexistence on both chips; no Wi-Fi network in the image, setup through the console command `tbr wifi` instead of the open setup access point; no immediate restart loop while no network is stored.
@@ -205,6 +213,8 @@ Why no release of esp-thread-br: the newest release `v1.3` (January 2026) recomm
 - LEDC dimming of LED_STAT (GPIO48) and LAN_LED (GPIO47) with status patterns.
 - Network update through HTTP upload with password; the command `ot ota` (download from an HTTPS server with a certificate built into the image) is switched off.
 - mDNS host name with the MAC address, so that several boards in one network have different names.
+
+</details>
 
 ## Not tested
 
@@ -283,7 +293,10 @@ Jede Variante enthält ihr eigenes RCP-Abbild für den ESP32-H2. Der ESP32-S3 ve
 
 Die Abbilder enthalten kein WLAN, keinen Thread-Netzwerkschlüssel und kein Passwort. Beim ersten Start entsteht ein neues Thread-Netz mit zufälligen Schlüsseln (Abschnitt „Thread-Netz und Kanal“).
 
-## Pinbelegung
+<a name="pinbelegung" id="pinbelegung"></a>
+
+<details>
+<summary><b>Pinbelegung</b></summary>
 
 ESP32-S3-WROOM-1-N8R2 (U5) und ESP32-H2-MINI-1U (U9), Netznamen wie im Schaltplan der Platine.
 
@@ -308,6 +321,8 @@ ESP32-S3-WROOM-1-N8R2 (U5) und ESP32-H2-MINI-1U (U9), Netznamen wie im Schaltpla
 | 19 / 20 | USB_DN / USB_DP | USB-C J1 (USB-Serial/JTAG): Konsole, Log und Erstinstallation | – |
 | 0 | BOOT | Taster BOOT SW1, Testpad TP3. Strapping-Pin. Von der Firmware nicht genutzt. | – |
 | 43 / 44 | U0TX / U0RX | UART0, Testpads TP5 / TP6. Startmeldungen des ROM. Von der Firmware nicht genutzt. | – |
+
+</details>
 
 ## Funktionen
 
@@ -345,6 +360,8 @@ In der WLAN-Variante senden beide Chips im selben Band. Die externe Koexistenz v
 Die erzeugte Konfiguration enthält außerdem `CONFIG_EXTERNAL_COEX_ENABLE=y`; das ist der ältere Name von `CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE`, den ESP-IDF zur Verträglichkeit weiterführt (`sdkconfig.rename`).
 
 In der Ethernet-Variante ist die Koexistenz auf beiden Chips aus, weil das WLAN des ESP32-S3 nicht sendet.
+
+<a name="leds-1" id="leds-1"></a>
 
 ## LEDs
 
@@ -426,7 +443,10 @@ Warum kein Release von esp-thread-br: Das neueste Release `v1.3` (Januar 2026) e
    Unter Windows brauchen Arbeitsordner und Komponenten-Cache kurze Pfade (zum Beispiel `C:\tbr\work`), sonst überschreiten ESP-IDF-Bauten die Windows-Pfadgrenze von 260 Zeichen. Aus demselben Grund kommt esp-serial-flasher aus seinem Git-Tag: Das Archiv der Version 1.11.0 in der Component Registry enthält Testdateien mit sehr langen Pfaden.
 3. Die Einstellungen stehen in `host/sdkconfig.defaults` (gemeinsam), `host/sdkconfig.defaults.eth` und `host/sdkconfig.defaults.wifi` (Backbone), `rcp/sdkconfig.defaults*` und im Menü „Thread Border Router V1.1 board“ (`idf.py menuconfig`).
 
-## Änderungen gegenüber den Beispielen von Espressif
+<a name="änderungen-gegenüber-den-beispielen-von-espressif" id="änderungen-gegenüber-den-beispielen-von-espressif"></a>
+
+<details>
+<summary><b>Änderungen gegenüber den Beispielen von Espressif</b></summary>
 
 - Ethernet-Variante als Standard, mit den W5500-Pins dieser Platine (gleich der Sub-Ethernet-Platine von Espressif); das WLAN wird nicht gestartet.
 - WLAN-Variante mit externer Koexistenz auf beiden Chips; kein WLAN im Abbild, Einrichtung über den Konsolenbefehl `tbr wifi` statt über den offenen Einrichtungs-Zugangspunkt; keine sofortige Neustartschleife, solange kein Netz gespeichert ist.
@@ -435,6 +455,8 @@ Warum kein Release von esp-thread-br: Das neueste Release `v1.3` (Januar 2026) e
 - LEDC-Dimmung von LED_STAT (GPIO48) und LAN_LED (GPIO47) mit Statusmustern.
 - Aktualisierung über das Netz per HTTP-Upload mit Passwort; der Befehl `ot ota` (Download von einem HTTPS-Server mit einem im Abbild eingebauten Zertifikat) ist abgeschaltet.
 - mDNS-Hostname mit MAC-Adresse, damit mehrere Platinen in einem Netz verschiedene Namen haben.
+
+</details>
 
 ## Nicht getestet
 
