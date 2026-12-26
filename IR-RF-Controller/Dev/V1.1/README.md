@@ -120,7 +120,7 @@ Die V1.1 ist die erste Fassung des [IR-RF-Controller Dev](../README.md#deutsch) 
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V1.1</td><td align="center">2026‑11‑02</td><td align="center"><img src="../../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"></td></tr>
+<tr><td align="center">V1.1</td><td align="center">02.11.2026</td><td align="center"><img src="../../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 

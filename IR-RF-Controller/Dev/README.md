@@ -160,7 +160,7 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.1/README.md#deutsch">V2.8.1</a></td><td align="center">2026‑12‑21</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V2.8.1/README.md#deutsch">V2.8.1</a></td><td align="center">21.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.1/schematic/">Schaltplan</a> · <a href="V2.8.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.1/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 

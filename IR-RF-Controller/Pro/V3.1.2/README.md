@@ -61,7 +61,7 @@ Pro V3.1.2 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -73,7 +73,7 @@ Pro V3.1.2 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 50 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V3.1.1; its results led to this revision. Since then the following has changed: the connections of C52, R81 and Q4, the guide holes of the USB-C connector J1 and the two slots of the slide switch SW3.</sub><br>
+<sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
 <sub>*3 Values of V3.1 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
 <sub>*4 Checked with the data of V3.1.1; positions, holes for the enclosure and part heights are the same; the infrared receiver reaches into its opening as intended, the solder pads of some part models differ in position from the manufacturing data.</sub>
 
@@ -293,7 +293,7 @@ Die Pro V3.1.2 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V3.1.2</td><td align="center">2026‑12‑26</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V3.1.2</td><td align="center">26.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -349,7 +349,7 @@ Die Pro V3.1.2 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -361,7 +361,7 @@ Die Pro V3.1.2 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 50 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V3.1.1; ihre Ergebnisse führten zu dieser Fassung. Seither sind geändert: die Anschlüsse von C52, R81 und Q4, die Führungslöcher der USB-C-Buchse J1 und die zwei Schlitze des Schiebeschalters SW3.</sub><br>
+<sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
 <sub>*3 Werte der V3.1 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V3.1.1; Lagen, Löcher für das Gehäuse und Bauteilhöhen sind gleich; der Infrarot-Empfänger ragt wie vorgesehen in seine Öffnung, einzelne Bauteilmodelle weichen in der Lage der Lötflächen von den Fertigungsdaten ab.</sub>
 
