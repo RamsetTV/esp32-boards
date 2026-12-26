@@ -57,6 +57,8 @@ The circuit, the parts, the copper layers, the solder mask and the holes are the
 
 <sub>*1 The files of V2.6.1 contain letter outlines of a font that is not freely licensed. Font size 59 mil. The designator U5 is moved.</sub>
 
+**Known deviation:** the two guide holes of the USB-C connector J3 are 0.06 mm away from the position in the manufacturer drawing. Measured in the manufacturing data, their distances to the slots for the shell are 3.680 mm and 0.500 mm; the drawing states 3.62 mm and 0.56 mm. By calculation with the nominal dimensions the connector still fits. This will be corrected in the next revision.
+
 ## Ratings
 
 Input 12–24 V. Calculated continuous output current (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 3 A, with a 5 A fuse. Semiconductors keep 15 K below their limit, the fuse follows the manufacturer's derating. Keep the data line to the first LED at most about 1.5 m long.
@@ -139,6 +141,8 @@ Die V2.6.2 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 Schaltung, Bauteile, Kupferlagen, Lötstopplack und Bohrungen sind dieselben wie bei der V2.6.1. Es gelten die [Änderungen der V2.6.1](../V2.6.1/README.md#deutsch).
 
 <sub>*1 Die Dateien der V2.6.1 enthalten Buchstabenumrisse einer Schrift, die nicht frei lizenziert ist. Schriftgröße 59 mil. Der Bezeichner U5 ist versetzt.</sub>
+
+**Bekannte Abweichung:** Die zwei Führungslöcher der USB-C-Buchse J3 liegen 0,06 mm neben dem Maß der Herstellerzeichnung. An den Fertigungsdaten gemessen betragen ihre Abstände zu den Langlöchern für das Gehäuse 3,680 mm und 0,500 mm; die Zeichnung nennt 3,62 mm und 0,56 mm. Nach der Rechnung mit den Nennmaßen passt die Buchse trotzdem. Das wird in der nächsten Fassung behoben.
 
 ## Belastbarkeit
 
