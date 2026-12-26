@@ -6,6 +6,8 @@
 
 **Discontinued, replaced by the [Max V2.7](../../Max/V2.7/README.md).** Status: design. This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
+**Note on manufacturing (2026-12-26):** two more connections are faulty in the manufacturing data. The trace from the suppressor diode D3 at the supply input touches the copper area of the supply only at one point and does not overlap it. In the manufacturing data the diode is therefore not connected to the supply; after etching a connection is not to be expected. The surge protection of the input is then missing. The gate of the transistor Q9 at the input for the external 5 V supply overlaps its trace by only about 0.01 mm. If this connection is missing, the current flows through the body diode of Q9 or the transistor is only partly switched on; it can then become too hot. When the board is supplied through this input, the voltage at the outputs 5 to 8 is lower, and the protection of this input against reverse current and reverse polarity is not assured. This was found in the manufacturing data and has not been tested on a board. The successor Max V2.7 does not have these two faults.
+
 <!-- checks -->
 ## Checks
 
@@ -87,6 +89,8 @@ The revision has not been tested in hardware. This variant is not developed furt
 > **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../../Max/README.md#deutsch).** Bei dieser Fassung sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen.
 
 **Eingestellt, ersetzt durch die [Max V2.7](../../Max/V2.7/README.md#deutsch).** Status: Entwurf. Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
+
+**Hinweis zur Fertigung (26.12.2026):** Zwei weitere Verbindungen sind in den Fertigungsdaten fehlerhaft. Die Bahn der Schutzdiode D3 am Versorgungseingang berührt die Kupferfläche der Versorgung nur in einem Punkt und überlappt sie nicht. In den Fertigungsdaten ist die Diode damit nicht an die Versorgung angeschlossen; nach dem Ätzen ist keine Verbindung zu erwarten. Der Überspannungsschutz des Eingangs fehlt dann. Das Gate des Transistors Q9 am Eingang für die externe 5-V-Versorgung überdeckt seine Bahn nur um etwa 0,01 mm. Fehlt diese Verbindung, fließt der Strom über die Body-Diode von Q9, oder der Transistor ist nur teilweise eingeschaltet; er kann dann zu heiß werden. Bei Versorgung über diesen Eingang ist die Spannung an den Ausgängen 5 bis 8 niedriger, und der Schutz dieses Eingangs gegen Rückstrom und Verpolung ist nicht gesichert. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger Max V2.7 hat diese beiden Fehler nicht.
 
 <!-- checks -->
 ## Prüfungen
