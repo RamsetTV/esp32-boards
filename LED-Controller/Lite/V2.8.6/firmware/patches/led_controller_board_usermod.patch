@@ -1,0 +1,926 @@
+Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
+Modified by RamsetTV. Date of the modification: 2026-12-07, fan monitor 2026-12-23.
+Change: New usermod LED_Controller_board (status LEDs, 12 V fan supply, input voltage, fan monitor with current limit).
+Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
+
+The patch also adds an interface for the fan monitor to the usermod PWM_fan and a brightness factor to wled00/led.cpp.
+
+diff --git a/usermods/LED_Controller_board/LED_Controller_board.cpp b/usermods/LED_Controller_board/LED_Controller_board.cpp
+new file mode 100644
+index 00000000..3e06c84e
+--- /dev/null
++++ b/usermods/LED_Controller_board/LED_Controller_board.cpp
+@@ -0,0 +1,553 @@
++/*
++ * LED-Controller board functions
++ *
++ * Copyright (c) 2026 RamsetTV
++ * Licensed under the EUPL-1.2 (the licence of WLED). Usermod for WLED 16.0.1.
++ *
++ * This usermod controls three circuits of the LED-Controller boards that no other usermod covers:
++ * - Status LEDs: PWM on the gate of the transistor that switches the status LEDs.
++ *   A HIGH level switches the LEDs on. Without firmware a pull-down resistor on the board keeps them off.
++ * - 12 V fan supply: a HIGH level on the control pin switches the supply off.
++ *   Without firmware a pull-down resistor on the board keeps the supply on.
++ * - Input voltage: ADC input behind a voltage divider. The measured voltage is multiplied by the divider factor.
++ *
++ * - Fan monitor and current limit (build flags LEDCTRL_LIMIT_NOFAN_MA and LEDCTRL_LIMIT_FAN_MA, file fan_guard.h): the
++ *   total current is measured with the INA226 and limited by reducing the brightness. The higher value applies only
++ *   while the fan really runs. If a fan that was seen since the start stops, an alarm is shown on the information page,
++ *   in /json/info (object "LED-Controller") and over MQTT (topics <device topic>/fan_fault, fan_rpm, current_limit,
++ *   brightness_limit). The brightness is also reduced if the board is too warm. The stored brightness is not changed.
++ *
++ * Settings: page "Usermods", group "LED-Controller". A pin value of -1 switches the function off.
++ * JSON API (state object): {"LED-Controller":{"status-LED-brightness":0..255,"fan-supply-on":true|false}}
++ * Values set through the JSON API are not stored. After a restart the values of the settings page apply.
++ */
++#include "wled.h"
++#include "soc/soc_caps.h"
++
++#ifndef ARDUINO_ARCH_ESP32
++  #error The usermod LED_Controller_board supports only ESP32 chips.
++#endif
++
++// Default values. The build settings (platformio_override.ini) set the pins of the board.
++#ifndef LEDCTRL_LED_DIM_PIN
++  #define LEDCTRL_LED_DIM_PIN -1     // status LEDs, PWM output, HIGH = on
++#endif
++#ifndef LEDCTRL_LED_BRIGHTNESS
++  #define LEDCTRL_LED_BRIGHTNESS 32  // 0 = off, 255 = full brightness
++#endif
++#ifndef LEDCTRL_FAN_OFF_PIN
++  #define LEDCTRL_FAN_OFF_PIN -1     // 12 V fan supply, HIGH = off
++#endif
++#ifndef LEDCTRL_VIN_PIN
++  #define LEDCTRL_VIN_PIN -1         // ADC input of the voltage divider (ADC1 only)
++#endif
++#ifndef LEDCTRL_VIN_FACTOR
++  #define LEDCTRL_VIN_FACTOR 11.0    // (sum of all divider resistors) / (lower resistor)
++#endif
++
++// Fan monitor and current limit (see fan_guard.h). Active if the build settings give both limits.
++#if defined(LEDCTRL_LIMIT_NOFAN_MA) && defined(LEDCTRL_LIMIT_FAN_MA)
++  #define LEDCTRL_FAN_GUARD
++  #include "fan_guard.h"
++  #include <nvs.h>
++  #ifndef LEDCTRL_INA_A_ADDR
++    #define LEDCTRL_INA_A_ADDR 0x40
++  #endif
++  #ifndef LEDCTRL_INA_A_SHUNT_UOHM
++    #ifdef INA226_SHUNT_UOHM
++      #define LEDCTRL_INA_A_SHUNT_UOHM INA226_SHUNT_UOHM
++    #else
++      #define LEDCTRL_INA_A_SHUNT_UOHM 1000
++    #endif
++  #endif
++  #ifndef LEDCTRL_TEMP_LIMIT_C
++    #define LEDCTRL_TEMP_LIMIT_C 75       // above this board temperature the brightness is reduced
++  #endif
++  // interface in PWM_fan.cpp
++  uint32_t lcFanPulseCount();
++  uint8_t  lcFanPulsesPerRev();
++  uint8_t  lcFanDuty();
++  void     lcFanRequestFull(bool on);
++  float    lcFanTemperature(bool &ok);
++#endif
++
++class LEDControllerBoardUsermod : public Usermod {
++
++  private:
++    // Two neighbouring LEDC channels share one timer. Frequency and resolution are therefore the same
++    // as in the usermod PWM_fan (25 kHz, 8 bit), so that the order of the channels does not matter.
++    static constexpr uint32_t ledPwmFreq       = 25000;  // Hz
++    static constexpr uint8_t  ledPwmBits       = 8;
++    static constexpr unsigned long vinInterval = 2000;   // ms between two voltage measurements
++    static constexpr uint8_t  vinSamples       = 16;
++
++    // settings (cfg.json)
++    int8_t  ledPin    = LEDCTRL_LED_DIM_PIN;
++    uint8_t ledBri    = LEDCTRL_LED_BRIGHTNESS;
++    int8_t  fanPin    = LEDCTRL_FAN_OFF_PIN;
++    bool    fanOn     = true;
++    int8_t  vinPin    = LEDCTRL_VIN_PIN;
++    float   vinFactor = LEDCTRL_VIN_FACTOR;
++
++    // current state
++    uint8_t ledBriNow  = LEDCTRL_LED_BRIGHTNESS;
++    bool    fanOnNow   = true;
++    uint8_t ledChannel = 255;
++    bool    ledReady   = false;
++    bool    ledPwmFail = false;  // the pin was free, but no PWM channel could be set up
++    bool    fanReady   = false;
++    bool    vinReady   = false;
++    float   vinVolts   = -1.0f;
++    unsigned long vinLast = 0;
++    bool    initDone   = false;
++
++#ifdef LEDCTRL_FAN_GUARD
++    fanguard::FanGuard guard;
++    fanguard::Config   guardCfg = {fanguard::MODE_AUTO, LEDCTRL_LIMIT_NOFAN_MA / 1000.0f, LEDCTRL_LIMIT_FAN_MA / 1000.0f, (float)LEDCTRL_TEMP_LIMIT_C};
++    bool     guardStored   = false;      // content of the mark "a fan has been measured" in the NVS
++    uint8_t  guardTries    = 0;
++    unsigned long guardStoreLast = 0;
++    bool     guardHass     = false;      // discovery messages for Home Assistant
++    bool     guardHassSend = false;
++    bool     guardSendAll  = true;
++    uint32_t guardSeq      = 0;
++    bool     guardAmpsOk   = false;
++    float    guardAmps     = 0.0f;
++    float    guardAmpsA    = 0.0f;
++    unsigned long guardLast    = 0;
++    unsigned long guardMeasure = 0;
++    unsigned long guardMqtt    = 0;
++    int      guardSentFault = -1, guardSentRpm = -1, guardSentLimit = -1, guardSentScale = -1;
++    static constexpr unsigned long guardInterval    = 100;   // ms
++    static constexpr unsigned long guardMeasureTime = 600;   // ms, longer than one averaged conversion of the INA226 (128 x 2.2 ms)
++#endif
++
++    static const char _name[];
++    static const char _ledPin[];
++    static const char _ledBri[];
++    static const char _fanPin[];
++    static const char _fanOn[];
++    static const char _vinPin[];
++    static const char _vinFactor[];
++#ifdef LEDCTRL_FAN_GUARD
++    static const char _fanMode[];
++    static const char _limNoFan[];
++    static const char _limFan[];
++    static const char _tempLim[];
++    static const char _hass[];
++#endif
++
++    void writeLed() {
++      if (ledReady) ledcWrite(ledChannel, ledBriNow);    // 255 = permanently on
++    }
++
++    void initLed() {
++      ledPwmFail = false;
++      if (ledPin < 0 || !PinManager::allocatePin(ledPin, true, PinOwner::UM_Unspecified)) return;
++      ledChannel = PinManager::allocateLedc(1);
++      if (ledChannel != 255 && ledcSetup(ledChannel, ledPwmFreq, ledPwmBits) == 0) {   // 0 = setup failed
++        PinManager::deallocateLedc(ledChannel, 1);
++        ledChannel = 255;
++      }
++      if (ledChannel == 255) {                           // no PWM: release the pin, the pull-down resistor keeps the LEDs off
++        PinManager::deallocatePin(ledPin, PinOwner::UM_Unspecified);
++        ledPwmFail = true;
++        return;
++      }
++      ledcAttachPin(ledPin, ledChannel);
++      ledReady = true;
++      writeLed();
++    }
++
++    void deinitLed() {
++      if (!ledReady) return;
++      ledcDetachPin(ledPin);
++      pinMode(ledPin, INPUT);                            // the pull-down resistor switches the LEDs off
++      PinManager::deallocateLedc(ledChannel, 1);
++      PinManager::deallocatePin(ledPin, PinOwner::UM_Unspecified);
++      ledChannel = 255;
++      ledReady = false;
++    }
++
++    void writeFan() {
++      if (fanReady) digitalWrite(fanPin, fanOnNow ? LOW : HIGH);
++    }
++
++    void initFan() {
++      if (fanPin < 0 || !PinManager::allocatePin(fanPin, true, PinOwner::UM_Unspecified)) return;
++      fanReady = true;
++      writeFan();                                        // level first, then output, so that no short pulse occurs
++      pinMode(fanPin, OUTPUT);
++    }
++
++    void deinitFan() {
++      if (!fanReady) return;
++      pinMode(fanPin, INPUT);                            // the pull-down resistor switches the supply on
++      PinManager::deallocatePin(fanPin, PinOwner::UM_Unspecified);
++      fanReady = false;
++    }
++
++    void readVin() {
++      uint32_t sum = 0;
++      for (unsigned i = 0; i < vinSamples; i++) sum += analogReadMilliVolts(vinPin);
++      vinVolts = (float)sum / (float)vinSamples / 1000.0f * vinFactor;
++      vinLast = millis();
++    }
++
++    void initVin() {
++      if (vinPin < 0) return;
++      int8_t channel = digitalPinToAnalogChannel(vinPin);
++      if (channel < 0 || channel >= SOC_ADC_MAX_CHANNEL_NUM) return;   // ADC2 is not usable while Wi-Fi is active
++      if (!PinManager::allocatePin(vinPin, false, PinOwner::UM_Unspecified)) return;
++      analogSetPinAttenuation(vinPin, ADC_11db);
++      vinReady = true;
++      readVin();
++    }
++
++    void deinitVin() {
++      if (!vinReady) return;
++      PinManager::deallocatePin(vinPin, PinOwner::UM_Unspecified);
++      vinReady = false;
++      vinVolts = -1.0f;
++    }
++
++#ifdef LEDCTRL_FAN_GUARD
++    static bool guardRead16(uint8_t addr, uint8_t reg, uint16_t &value) {
++      Wire.beginTransmission(addr);
++      Wire.write(reg);
++      if (Wire.endTransmission(false) != 0) return false;
++      if (Wire.requestFrom((uint16_t)addr, (uint8_t)2) != 2) return false;
++      value = (uint16_t)Wire.read() << 8;
++      value |= Wire.read();
++      return true;
++    }
++
++    // Current of group A. The usermod INA226_v2 may leave the chip in the triggered mode (one measurement per minute).
++    // The limit needs a new value about twice per second, so only the mode bits are set to continuous; the averaging stays.
++    bool guardReadA(float &amps) {
++      if (i2c_sda < 0 || i2c_scl < 0) return false;
++      uint16_t cfg, raw;
++      if (!guardRead16(LEDCTRL_INA_A_ADDR, 0x00, cfg)) return false;
++      if ((cfg & 0x0007) != 0x0007) {
++        cfg |= 0x0007;
++        Wire.beginTransmission((uint8_t)LEDCTRL_INA_A_ADDR);
++        Wire.write((uint8_t)0x00); Wire.write((uint8_t)(cfg >> 8)); Wire.write((uint8_t)(cfg & 0xFF));
++        if (Wire.endTransmission() != 0) return false;
++      }
++      if (!guardRead16(LEDCTRL_INA_A_ADDR, 0x01, raw)) return false;
++      amps = fabsf((float)(int16_t)raw) * 2.5f / (float)LEDCTRL_INA_A_SHUNT_UOHM;   // 2.5 uV/LSB, uV / uOhm = A; the sign does not matter
++      return true;
++    }
++
++    // The mark is stored in the NVS area of the flash, separate from the WLED configuration. It is written only when it
++    // changes: once after the first fan has been measured, and once when "no fan" is selected.
++    void guardLoad() {
++      nvs_handle_t h; uint32_t v = 0;
++      if (nvs_open("ledctrl", NVS_READONLY, &h) != ESP_OK) return;       // not there yet
++      if (nvs_get_u32(h, "fan", &v) != ESP_OK) v = 0;
++      nvs_close(h);
++      guardStored = guard.remembered = fanguard::markValid(v);
++    }
++
++    void guardStore() {
++      if (guard.remembered == guardStored) { guardTries = 0; return; }
++      if (guardTries >= 3 || strip.isUpdating() || (guardTries && millis() - guardStoreLast < 60000)) return;
++      guardTries++; guardStoreLast = millis();
++      nvs_handle_t h;
++      if (nvs_open("ledctrl", NVS_READWRITE, &h) != ESP_OK) return;
++      esp_err_t e = guard.remembered ? nvs_set_u32(h, "fan", fanguard::kMarkPresent) : nvs_erase_key(h, "fan");
++      if (e == ESP_ERR_NVS_NOT_FOUND) e = ESP_OK;
++      if (e == ESP_OK) e = nvs_commit(h);
++      nvs_close(h);
++      if (e == ESP_OK) guardStored = guard.remembered;
++    }
++
++    void guardLoop() {
++      const unsigned long now = millis();
++      if (now - guardLast < guardInterval) return;
++      guardLast = now;
++      if (now - guardMeasure >= guardMeasureTime) {
++        guardMeasure = now;
++        guardAmpsOk = guardReadA(guardAmpsA);
++        guardAmps   = guardAmpsA;
++        guardSeq++;
++      }
++      fanguard::Input in;
++      in.now = now; in.pulses = lcFanPulseCount(); in.pulsesPerRev = lcFanPulsesPerRev(); in.duty = lcFanDuty();
++      in.supplyOn = !fanReady || fanOnNow;                  // without the control pin the supply is always on
++      in.ampsSeq = guardSeq; in.ampsOk = guardAmpsOk; in.amps = guardAmps;
++      in.tempC = lcFanTemperature(in.tempOk);
++      guard.update(guardCfg, in);
++      guardStore();
++      lcFanRequestFull(guard.wantFull);
++      if ((int)lcPowerScale != guard.scale) {
++        const byte before = scaledBri(strip.getBrightness());
++        lcPowerScale = (uint16_t)guard.scale;
++        const byte after = scaledBri(strip.getBrightness());
++        if (before != after) { BusManager::setBrightness(after); if (!realtimeMode) strip.trigger(); }
++      }
++    }
++
++    const __FlashStringHelper *guardStateText() const {
++      switch (guard.state) {
++        case fanguard::STATE_OFF:      return F("off (setting: no fan)");
++        case fanguard::STATE_IDLE:     return F("idle");
++        case fanguard::STATE_STARTING: return F("starting");
++        case fanguard::STATE_RUNNING:  return F("running");
++        case fanguard::STATE_FAILED:   return F("FAILED: no speed signal. If the fan has been removed, select 'no fan' under Usermods.");
++        default:                       return F("no speed signal");
++      }
++    }
++
++    const __FlashStringHelper *guardReasonText() const {
++      if (guard.scale >= 256) return F("none");
++      if (guard.noAmps)       return F("current measurement not available");
++      if (guard.byTemp)       return F("temperature");
++      if (guard.byCurrent)    return F("current");
++      return F("returning");
++    }
++
++#ifndef WLED_DISABLE_MQTT
++    void guardPublish(const __FlashStringHelper *name, const char *value) {
++      char topic[MQTT_MAX_TOPIC_LEN + 24];
++      snprintf_P(topic, sizeof(topic), PSTR("%s/%s"), mqttDeviceTopic, (const char *)name);
++      mqtt->publish(topic, 0, true, value);
++    }
++
++    void guardDiscovery(const __FlashStringHelper *id, const __FlashStringHelper *name, bool binary, const __FlashStringHelper *unit) {
++      StaticJsonDocument<768> doc;
++      char topic[MQTT_MAX_TOPIC_LEN + 24], uid[64], out[560];
++      snprintf_P(topic, sizeof(topic), PSTR("%s/%s"), mqttDeviceTopic, (const char *)id);
++      snprintf_P(uid, sizeof(uid), PSTR("%s-%s"), mqttClientID, (const char *)id);
++      doc[F("name")] = name; doc[F("state_topic")] = topic; doc[F("unique_id")] = uid;
++      if (binary) { doc[F("payload_on")] = "true"; doc[F("payload_off")] = "false"; doc[F("device_class")] = F("problem"); }
++      else doc[F("unit_of_measurement")] = unit;
++      JsonObject device = doc.createNestedObject(F("device"));
++      char dev[64]; snprintf_P(dev, sizeof(dev), PSTR("wled-sensor-%s"), mqttClientID);
++      device[F("name")] = serverDescription; device[F("identifiers")] = dev;
++      if (doc.overflowed() || measureJson(doc) >= sizeof(out)) return;
++      serializeJson(doc, out, sizeof(out));
++      char t[MQTT_MAX_TOPIC_LEN + 96];
++      snprintf_P(t, sizeof(t), PSTR("homeassistant/%s/%s/config"), binary ? "binary_sensor" : "sensor", uid);
++      mqtt->publish(t, 0, true, out);
++    }
++
++    // The callback onMqttConnect() runs in another task; it only sets flags. Everything is sent from here.
++    void guardMqttLoop() {
++      if (millis() - guardMqtt < 2000 || !WLED_MQTT_CONNECTED) return;
++      guardMqtt = millis();
++      if (guardSendAll) { guardSendAll = false; guardSentFault = guardSentRpm = guardSentLimit = guardSentScale = -1; guardHassSend = guardHass; }
++      if (guardHassSend) {
++        guardHassSend = false;
++        guardDiscovery(F("fan_fault"), F("Fan fault"), true, nullptr);
++        guardDiscovery(F("fan_rpm"), F("Fan speed"), false, F("rpm"));
++        guardDiscovery(F("current_limit"), F("Current limit"), false, F("A"));
++        guardDiscovery(F("brightness_limit"), F("Brightness limit"), false, F("%"));
++      }
++      char b[16];
++      if (guardSentFault != (int)guard.fault) { guardSentFault = guard.fault; guardPublish(F("fan_fault"), guard.fault ? "true" : "false"); }
++      const int rpm = (int)guard.rpm;
++      if (guardSentRpm < 0 || abs(rpm - guardSentRpm) > 50 || (rpm == 0 && guardSentRpm != 0)) { guardSentRpm = rpm; snprintf_P(b, sizeof(b), PSTR("%d"), rpm); guardPublish(F("fan_rpm"), b); }
++      const int lim = (int)(guard.limitA * 10.0f + 0.5f);
++      if (guardSentLimit != lim) { guardSentLimit = lim; snprintf_P(b, sizeof(b), PSTR("%d.%d"), lim / 10, lim % 10); guardPublish(F("current_limit"), b); }
++      const int pct = (guard.scale * 100 + 128) / 256;
++      if (guardSentScale != pct && (guardSentScale < 0 || pct == 100 || abs(pct - guardSentScale) >= 3)) { guardSentScale = pct; snprintf_P(b, sizeof(b), PSTR("%d"), pct); guardPublish(F("brightness_limit"), b); }
++    }
++#endif
++#endif
++
++  public:
++
++    void setup() override {
++#ifdef LEDCTRL_FAN_GUARD
++      guardLoad();
++#endif
++      initLed();
++      initFan();
++      initVin();
++      initDone = true;
++    }
++
++    void loop() override {
++#ifdef LEDCTRL_FAN_GUARD
++      guardLoop();                                         // also while the LEDs are being updated
++#endif
++      if (strip.isUpdating()) return;
++      if (vinReady && millis() - vinLast >= vinInterval) readVin();
++#if defined(LEDCTRL_FAN_GUARD) && !defined(WLED_DISABLE_MQTT)
++      guardMqttLoop();
++#endif
++    }
++
++#if defined(LEDCTRL_FAN_GUARD) && !defined(WLED_DISABLE_MQTT)
++    void onMqttConnect(bool sessionPresent) override { guardSendAll = true; }
++#endif
++
++    void addToJsonInfo(JsonObject& root) override {
++      JsonObject user = root["u"];
++      if (user.isNull()) user = root.createNestedObject("u");
++
++      if (ledPin >= 0) {
++        JsonArray info = user.createNestedArray(F("Status LEDs"));
++        if (ledReady) {
++          info.add((ledBriNow * 100 + 127) / 255);
++          info.add(F(" %"));
++        } else info.add(ledPwmFail ? F("PWM not available") : F("pin not available"));
++      }
++      if (fanPin >= 0) {
++        JsonArray info = user.createNestedArray(F("Fan supply 12 V"));
++        if (fanReady) info.add(fanOnNow ? F("on") : F("off"));
++        else          info.add(F("pin not available"));
++      }
++#ifdef LEDCTRL_FAN_GUARD
++      {
++        const int pct = (guard.scale * 100 + 128) / 256;
++        JsonArray info = user.createNestedArray(F("Fan monitor"));
++        info.add(guardStateText());
++        info = user.createNestedArray(F("Current limit"));
++        info.add(roundf(guard.limitA * 10.0f) / 10.0f);
++        info.add(guard.limitA > guardCfg.limitNoFanA + 0.01f ? F(" A (fan running)") : F(" A (without running fan)"));
++        info = user.createNestedArray(F("Brightness limit"));
++        info.add(pct);
++        info.add(F(" %"));
++        JsonObject o = root.createNestedObject(FPSTR(_name));   // for programs: /json/info
++        o[F("fan")]              = guardStateText();
++        o[F("fan-fault")]        = guard.fault;
++        o[F("fan-known")]        = guard.remembered;
++        o[F("fan-rpm")]          = (int)guard.rpm;
++        o[F("current-limit-A")]  = roundf(guard.limitA * 10.0f) / 10.0f;
++        if (guardAmpsOk) o[F("current-A")] = roundf(guardAmps * 100.0f) / 100.0f;
++        o[F("brightness-limit")] = pct;
++        o[F("limited-by")]       = guardReasonText();
++      }
++#endif
++      if (vinPin >= 0) {
++        JsonArray info = user.createNestedArray(F("Input voltage"));
++        if (vinReady && vinVolts >= 0.0f) {
++          info.add(roundf(vinVolts * 10.0f) / 10.0f);
++          info.add(F(" V"));
++        } else info.add(F("pin not available"));
++      }
++    }
++
++    void addToJsonState(JsonObject& root) override {
++      if (!ledReady && !fanReady) return;
++      JsonObject state = root.createNestedObject(FPSTR(_name));
++      if (ledReady) state[FPSTR(_ledBri)] = ledBriNow;
++      if (fanReady) state[FPSTR(_fanOn)]  = fanOnNow;
++    }
++
++    void readFromJsonState(JsonObject& root) override {
++      if (!initDone) return;
++      JsonObject state = root[FPSTR(_name)];
++      if (state.isNull()) return;
++      int bri;
++      if (getJsonValue(state[FPSTR(_ledBri)], bri)) {
++        ledBriNow = (uint8_t)constrain(bri, 0, 255);
++        writeLed();
++      }
++      if (state[FPSTR(_fanOn)].is<bool>()) {
++        fanOnNow = state[FPSTR(_fanOn)].as<bool>();
++        writeFan();
++      }
++    }
++
++    void addToConfig(JsonObject& root) override {
++      JsonObject top = root.createNestedObject(FPSTR(_name));
++      top[FPSTR(_ledPin)]    = ledPin;
++      top[FPSTR(_ledBri)]    = ledBri;
++      top[FPSTR(_fanPin)]    = fanPin;
++      top[FPSTR(_fanOn)]     = fanOn;
++      top[FPSTR(_vinPin)]    = vinPin;
++      top[FPSTR(_vinFactor)] = vinFactor;
++#ifdef LEDCTRL_FAN_GUARD
++      top[FPSTR(_fanMode)]   = guardCfg.mode;
++      top[FPSTR(_limNoFan)]  = guardCfg.limitNoFanA;
++      top[FPSTR(_limFan)]    = guardCfg.limitFanA;
++      top[FPSTR(_tempLim)]   = guardCfg.tempLimitC;
++      top[FPSTR(_hass)]      = guardHass;
++#endif
++    }
++
++    void appendConfigData(Print& uiScript) override {
++      uiScript.print(F("addInfo('LED-Controller:status-LED-brightness',1,'0 = off, 255 = full');"));
++      uiScript.print(F("addInfo('LED-Controller:fan-supply-on',1,'12 V supply of the fan connector');"));
++      uiScript.print(F("addInfo('LED-Controller:VIN-divider-factor',1,'sum of the divider resistors / lower resistor');"));
++#ifdef LEDCTRL_FAN_GUARD
++      uiScript.print(F("dd=addDropdown('LED-Controller','fan-mode');addOption(dd,'automatic',0);addOption(dd,'fan present',1);addOption(dd,'no fan',2);"));
++      uiScript.print(F("addInfo('LED-Controller:fan-mode',1,'no fan: clears the stored fan and the alarm');"));
++      uiScript.print(F("addInfo('LED-Controller:current-limit-without-fan',1,'A, can only be lowered');"));
++      uiScript.print(F("addInfo('LED-Controller:current-limit-with-fan',1,'A, only while the fan is running');"));
++      uiScript.print(F("addInfo('LED-Controller:temperature-limit',1,'&deg;C, above this the brightness is reduced');"));
++#endif
++    }
++
++    bool readFromConfig(JsonObject& root) override {
++      JsonObject top = root[FPSTR(_name)];
++      if (top.isNull()) return false;                    // defaults of the build settings apply
++
++      int8_t newLedPin = ledPin;
++      int8_t newFanPin = fanPin;
++      int8_t newVinPin = vinPin;
++      int    bri       = ledBri;
++      getJsonValue(top[FPSTR(_ledPin)], newLedPin);
++      getJsonValue(top[FPSTR(_fanPin)], newFanPin);
++      getJsonValue(top[FPSTR(_vinPin)], newVinPin);
++      getJsonValue(top[FPSTR(_ledBri)], bri);
++      getJsonValue(top[FPSTR(_fanOn)], fanOn);
++      getJsonValue(top[FPSTR(_vinFactor)], vinFactor);
++#ifdef LEDCTRL_FAN_GUARD
++      // The limits can only be lowered. The highest values are the calculated ratings of the board (build settings).
++      int mode = guardCfg.mode;
++      getJsonValue(top[FPSTR(_fanMode)], mode);
++      guardCfg.mode = (mode == fanguard::MODE_PRESENT || mode == fanguard::MODE_NONE) ? mode : fanguard::MODE_AUTO;
++      getJsonValue(top[FPSTR(_limNoFan)], guardCfg.limitNoFanA);
++      getJsonValue(top[FPSTR(_limFan)], guardCfg.limitFanA);
++      getJsonValue(top[FPSTR(_tempLim)], guardCfg.tempLimitC);
++      getJsonValue(top[FPSTR(_hass)], guardHass);
++      if (!(guardCfg.limitNoFanA >= 0.5f && guardCfg.limitNoFanA <= LEDCTRL_LIMIT_NOFAN_MA / 1000.0f)) guardCfg.limitNoFanA = LEDCTRL_LIMIT_NOFAN_MA / 1000.0f;
++      if (!(guardCfg.limitFanA >= guardCfg.limitNoFanA && guardCfg.limitFanA <= LEDCTRL_LIMIT_FAN_MA / 1000.0f)) guardCfg.limitFanA = LEDCTRL_LIMIT_FAN_MA / 1000.0f;
++      if (!(guardCfg.tempLimitC >= 50.0f && guardCfg.tempLimitC <= 85.0f)) guardCfg.tempLimitC = LEDCTRL_TEMP_LIMIT_C;
++      guardSendAll = true;
++#endif
++      ledBri = (uint8_t)constrain(bri, 0, 255);
++      if (!(vinFactor > 0.0f)) vinFactor = LEDCTRL_VIN_FACTOR;
++      ledBriNow = ledBri;
++      fanOnNow  = fanOn;
++
++      if (!initDone) {                                   // first call at boot, before setup()
++        ledPin = newLedPin;
++        fanPin = newFanPin;
++        vinPin = newVinPin;
++      } else {                                           // settings page saved
++        if (newLedPin != ledPin) { deinitLed(); ledPin = newLedPin; initLed(); }
++        if (newFanPin != fanPin) { deinitFan(); fanPin = newFanPin; initFan(); }
++        if (newVinPin != vinPin) { deinitVin(); vinPin = newVinPin; initVin(); }
++        writeLed();
++        writeFan();
++        if (vinReady) readVin();
++      }
++#ifdef LEDCTRL_FAN_GUARD
++      if (top[FPSTR(_hass)].isNull()) return false;         // write missing keys
++#endif
++      return !top[FPSTR(_vinFactor)].isNull();
++    }
++};
++
++const char LEDControllerBoardUsermod::_name[]      PROGMEM = "LED-Controller";
++const char LEDControllerBoardUsermod::_ledPin[]    PROGMEM = "status-LED-pin";
++const char LEDControllerBoardUsermod::_ledBri[]    PROGMEM = "status-LED-brightness";
++const char LEDControllerBoardUsermod::_fanPin[]    PROGMEM = "fan-supply-off-pin";
++const char LEDControllerBoardUsermod::_fanOn[]     PROGMEM = "fan-supply-on";
++const char LEDControllerBoardUsermod::_vinPin[]    PROGMEM = "VIN-pin";
++const char LEDControllerBoardUsermod::_vinFactor[] PROGMEM = "VIN-divider-factor";
++#ifdef LEDCTRL_FAN_GUARD
++const char LEDControllerBoardUsermod::_fanMode[]   PROGMEM = "fan-mode";
++const char LEDControllerBoardUsermod::_limNoFan[]  PROGMEM = "current-limit-without-fan";
++const char LEDControllerBoardUsermod::_limFan[]    PROGMEM = "current-limit-with-fan";
++const char LEDControllerBoardUsermod::_tempLim[]   PROGMEM = "temperature-limit";
++const char LEDControllerBoardUsermod::_hass[]      PROGMEM = "HA-discovery";
++#endif
++
++static LEDControllerBoardUsermod led_controller_board;
++REGISTER_USERMOD(led_controller_board);
+diff --git a/usermods/LED_Controller_board/fan_guard.h b/usermods/LED_Controller_board/fan_guard.h
+new file mode 100644
+index 00000000..23a234c8
+--- /dev/null
++++ b/usermods/LED_Controller_board/fan_guard.h
+@@ -0,0 +1,231 @@
++/*
++ * LED-Controller boards: fan monitor and current limit
++ *
++ * Copyright (c) 2026 RamsetTV
++ * Licensed under the EUPL-1.2 (the licence of WLED).
++ *
++ * This file contains only the decisions. It uses no function of WLED or of the ESP32, so that it can be tested on a
++ * computer. The usermod LED_Controller_board calls update() about ten times per second with the measured values and
++ * applies the result (brightness scale, request for full fan speed).
++ *
++ * Rules:
++ * - The higher total current applies only while a plausible fan speed is measured and the fan runs at full speed.
++ *   In every other case (no fan, fan without speed signal, fan switched off or stopped, start-up) the lower value applies.
++ * - A fan counts as present if a plausible speed has been measured for 10 s without a gap. The usermod stores this once,
++ *   so that a fan that already stands still at the next start is reported as well. The setting "no fan" clears it.
++ * - After every start the fan is tested at full speed for a short time.
++ * - A fan counts as failed if it is present, should run and gives no plausible speed for 10 s (after a start-up time of 5 s).
++ *   At partial speed the firmware first requests full speed and reports a fault only if there is still no speed. Fans
++ *   with three wires are switched on and off quickly at partial speed and then often give no usable speed signal.
++ *   A board on which no speed has ever been measured gives no alarm, unless the setting is "fan present".
++ * - The alarm clears itself as soon as a plausible speed is measured again.
++ * - The brightness changes only in small steps. The stored brightness is never changed.
++ */
++#pragma once
++#include <stdint.h>
++#include <math.h>
++
++namespace fanguard {
++
++enum State : uint8_t { STATE_OFF = 0, STATE_NO_SIGNAL, STATE_IDLE, STATE_STARTING, STATE_RUNNING, STATE_FAILED };
++
++enum Mode : uint8_t { MODE_AUTO = 0, MODE_PRESENT = 1, MODE_NONE = 2 };
++
++// Stored mark "a fan has been measured". Every other value (missing, erased, damaged) means: not known, no alarm.
++static constexpr uint32_t kMarkPresent = 0x46414E31;   // "FAN1"
++inline bool markValid(uint32_t value) { return value == kMarkPresent; }
++
++struct Config {
++  uint8_t mode;              // MODE_NONE: the speed signal is ignored, the lower limit always applies, no alarm
++  float limitNoFanA;         // total current without a running fan
++  float limitFanA;           // total current with a running fan
++  float tempLimitC;          // above this board temperature the brightness is reduced
++};
++
++struct Input {
++  uint32_t now;              // ms
++  uint32_t pulses;           // counter of the speed signal, runs through
++  uint8_t  pulsesPerRev;
++  uint8_t  duty;             // present PWM value of the fan, 0 to 255
++  bool     supplyOn;         // 12 V supply of the fan connector
++  uint32_t ampsSeq;          // changes with every new current measurement
++  bool     ampsOk;
++  float    amps;
++  bool     tempOk;
++  float    tempC;
++};
++
++class FanGuard {
++  public:
++    static constexpr uint32_t kWindow       = 2000;    // ms, window for the speed
++    static constexpr uint8_t  kGoodWindows  = 2;       // plausible windows in a row until the fan counts as running
++    static constexpr uint8_t  kLearnWindows = 5;       // plausible windows in a row (10 s) until the fan is remembered
++    static constexpr uint32_t kLearnMax     = 30000;   // ms, longest test after the start
++    static constexpr uint32_t kLost         = 10000;   // ms without a plausible speed
++    static constexpr uint32_t kSpinUp       = 5000;    // ms after switching on
++    static constexpr float    kRpmMin       = 200.0f;
++    static constexpr float    kRpmMax       = 12000.0f;
++    static constexpr uint8_t  kDutyRun      = 51;      // 20 %: from this value on the fan has to run
++    static constexpr uint8_t  kDutyFull     = 230;     // 90 %: the higher current needs full speed
++    static constexpr uint32_t kProbePause   = 600000;  // ms between two tests at full speed
++    static constexpr uint32_t kReleaseTime  = 60000;   // ms with a low current until the request for full speed ends
++    static constexpr uint32_t kAmpsTimeout  = 5000;    // ms without a valid current measurement
++    static constexpr int      kScaleNoAmps  = 128;     // half brightness if the current cannot be measured
++    static constexpr float    kTempRange    = 15.0f;   // K, from full to the lowest brightness
++    static constexpr float    kTempFloor    = 0.30f;
++    static constexpr uint32_t kTempStart    = 120000;  // ms, the sensor may report its reset value 85.0 after the start
++    static constexpr uint32_t kTempConfirm  = 70000;   // ms, a jump of more than 15 K has to last for two readings
++    static constexpr int      kScaleMin     = 8;
++    static constexpr int      kStepDown     = 10;      // of 256 per 100 ms
++    static constexpr int      kStepUp       = 2;
++
++    // results
++    State state      = STATE_NO_SIGNAL;
++    bool  fault      = false;     // alarm
++    bool  seen       = false;     // a plausible speed has been measured since the start
++    bool  running    = false;
++    bool  remembered = false;     // a fan is known; loaded before the first update() and stored by the usermod when it changes
++    bool  wantFull   = false;     // the fan has to run at full speed
++    float rpm        = 0.0f;
++    float limitA     = 0.0f;
++    int   scale      = 256;       // 256 = no reduction
++    bool  byCurrent  = false;     // reduced because of the current
++    bool  byTemp     = false;     // reduced because of the temperature
++    bool  noAmps     = false;     // reduced because the current cannot be measured
++
++    void update(const Config &c, const Input &in) {
++      if (!started) {
++        started = true; t0 = tWindow = tStep = tAmps = tLow = tLastGood = tRunCmd = in.now;
++        p0 = in.pulses; seq = in.ampsSeq; limitA = c.limitNoFanA;
++      }
++      speed(in);
++      decide(c, in);
++      current(in);
++      temperature(c, in);
++      apply(in);
++    }
++
++  private:
++    bool     started = false, runCmd = false, fullCmd = false, haveTemp = false;
++    bool     needFull = false, probing = false, probed = false, tested = false;
++    uint32_t tFull = 0, tPart = 0, tProbe = 0;
++    uint32_t t0 = 0, tWindow = 0, tStep = 0, tAmps = 0, tLow = 0, tLastGood = 0, tRunCmd = 0, tJump = 0;
++    uint32_t p0 = 0, seq = 0;
++    uint8_t  good = 0, streak = 0;
++    float    target = 1.0f;      // from the current control
++    float    tempScale = 1.0f, temp = 0.0f, jump = 0.0f;
++    bool     jumping = false;
++
++    static uint32_t since(uint32_t now, uint32_t t) { return now - t; }     // also correct when millis() overflows
++
++    void speed(const Input &in) {
++      const uint32_t dt = since(in.now, tWindow);
++      if (dt < kWindow) return;
++      const uint32_t dp = in.pulses - p0;
++      p0 = in.pulses; tWindow = in.now;
++      rpm = (float)dp * 60000.0f / ((float)(in.pulsesPerRev ? in.pulsesPerRev : 2) * (float)dt);
++      if (rpm >= kRpmMin && rpm <= kRpmMax) {
++        if (good < kGoodWindows) good++;
++        if (streak < kLearnWindows) streak++;
++        if (good >= kGoodWindows) { running = true; tLastGood = in.now; }
++      } else {
++        good = 0; streak = 0;
++        if (running && since(in.now, tLastGood) >= kLost) running = false;
++      }
++    }
++
++    void decide(const Config &c, const Input &in) {
++      const bool cmd = in.supplyOn && in.duty >= kDutyRun;
++      if (cmd && !runCmd) tRunCmd = in.now;
++      runCmd = cmd;
++      if (c.mode == MODE_NONE) {
++        fault = false; seen = false; remembered = false; streak = 0; wantFull = needFull = probing = probed = tested = false; state = STATE_OFF; limitA = c.limitNoFanA; return;
++      }
++      const bool full = cmd && in.duty >= kDutyFull;
++      if (full && !fullCmd) tFull = in.now;
++      if (!full && fullCmd) tPart = in.now;
++      fullCmd = full;
++      if (running && cmd && !full && good >= kGoodWindows && since(in.now, tPart) >= kSpinUp) probed = false;   // the signal is usable at partial speed: no pause needed
++      if (in.supplyOn && !tested) { tested = probing = probed = true; tProbe = in.now; }                       // test after the start
++      if (running && streak >= kLearnWindows) remembered = true;
++      const bool present = c.mode == MODE_PRESENT || remembered || seen || running;
++      if (running) { seen = true; fault = false; if (full && since(in.now, tFull) >= kSpinUp && (remembered || since(in.now, tProbe) >= kLearnMax)) probing = false; }
++      else if (!in.supplyOn) { fault = false; probing = false; tested = false; }
++      else if (!present) { if (since(in.now, tProbe) >= kSpinUp + kLost) probing = false; }
++      else if (cmd && since(in.now, tRunCmd) >= kSpinUp + kLost) {
++        if (!full) { if (!probed || since(in.now, tProbe) >= kProbePause) { probing = probed = true; tProbe = in.now; } }
++        else if (since(in.now, tFull) >= kSpinUp + kLost) { fault = true; probing = false; }
++      }
++
++      // full speed is requested before the lower limit is reached, and released only after a longer time with less current
++      if (!in.supplyOn) needFull = false;
++      else if (ampsValid(in) && in.amps > 0.85f * c.limitNoFanA) { needFull = true; tLow = in.now; }
++      else if (ampsValid(in) && in.amps > 0.70f * c.limitNoFanA) tLow = in.now;
++      else if (since(in.now, tLow) >= kReleaseTime) needFull = false;
++      wantFull = needFull || probing || fault;               // after a failure full speed stays on: attempt to restart the fan
++
++      if (fault)            state = STATE_FAILED;
++      else if (running)     state = STATE_RUNNING;
++      else if (!cmd)        state = present ? STATE_IDLE : STATE_NO_SIGNAL;
++      else if (since(in.now, tRunCmd) < kSpinUp + kLost) state = STATE_STARTING;
++      else                  state = STATE_NO_SIGNAL;
++
++      limitA = (running && !fault && in.supplyOn && in.duty >= kDutyFull) ? c.limitFanA : c.limitNoFanA;
++    }
++
++    bool ampsValid(const Input &in) const { return in.ampsOk && isfinite(in.amps); }
++
++    void current(const Input &in) {
++      if (in.ampsSeq != seq) {
++        seq = in.ampsSeq;
++        if (ampsValid(in)) {
++          tAmps = in.now;
++          const float a = in.amps < 0.1f ? 0.1f : in.amps;
++          if (a > limitA) {                                  // too much: down at once, at most 30 % per measurement
++            float f = 0.97f * limitA / a;
++            if (f < 0.70f) f = 0.70f;
++            const float base = target < (float)scale / 256.0f ? target : (float)scale / 256.0f;   // start from what is really applied
++            target = base * f;
++          } else if (target < 1.0f && a < 0.965f * limitA) {  // room: up slowly
++            float f = 0.975f * limitA / a;
++            if (f > 1.03f) f = 1.03f;
++            target *= f;
++          }
++          if (target > 1.0f) target = 1.0f;
++          if (target < 0.03f) target = 0.03f;
++        }
++      }
++      noAmps = since(in.now, tAmps) >= kAmpsTimeout;
++    }
++
++    void temperature(const Config &c, const Input &in) {
++      if (!in.tempOk || !isfinite(in.tempC) || in.tempC < -40.0f || in.tempC > 125.0f) return;       // the last valid value stays
++      if (in.tempC == 85.0f && since(in.now, t0) < kTempStart) return;
++      if (haveTemp && fabsf(in.tempC - temp) > 15.0f) {
++        if (!jumping || fabsf(in.tempC - jump) > 5.0f) { jumping = true; jump = in.tempC; tJump = in.now; }
++        if (since(in.now, tJump) < kTempConfirm) return;
++      }
++      jumping = false; haveTemp = true; temp = in.tempC;
++      const float over = temp - c.tempLimitC;
++      tempScale = over <= 0.0f ? 1.0f : 1.0f - (1.0f - kTempFloor) * over / kTempRange;
++      if (tempScale < kTempFloor) tempScale = kTempFloor;
++    }
++
++    void apply(const Input &in) {
++      float t = target < tempScale ? target : tempScale;
++      byTemp = tempScale < 0.995f && tempScale <= target;
++      byCurrent = target < 0.995f && !byTemp;
++      int want = (int)(t * 256.0f + 0.5f);
++      if (noAmps && want > kScaleNoAmps) want = kScaleNoAmps;
++      if (want < kScaleMin) want = kScaleMin;
++      uint32_t steps = since(in.now, tStep) / 100;
++      if (!steps) return;
++      tStep += steps * 100;
++      if (steps > 5) steps = 5;                              // after a pause no large jump
++      const int down = kStepDown * (int)steps, up = kStepUp * (int)steps;
++      if (want < scale)      scale = scale - want > down ? scale - down : want;
++      else if (want > scale) scale = want - scale > up ? scale + up : want;
++    }
++};
++
++}  // namespace fanguard
+diff --git a/usermods/LED_Controller_board/library.json b/usermods/LED_Controller_board/library.json
+new file mode 100644
+index 00000000..c9ced38b
+--- /dev/null
++++ b/usermods/LED_Controller_board/library.json
+@@ -0,0 +1,4 @@
++{
++  "name": "LED_Controller_board",
++  "build": { "libArchive": false }
++}
+diff --git a/usermods/PWM_fan/PWM_fan.cpp b/usermods/PWM_fan/PWM_fan.cpp
+index a0939f08..bd710bb9 100644
+--- a/usermods/PWM_fan/PWM_fan.cpp
++++ b/usermods/PWM_fan/PWM_fan.cpp
+@@ -26,8 +26,10 @@
+ static volatile unsigned long counter_rpm = 0;
+ // Interrupt counting every rotation of the fan
+ // https://desire.giesecke.tk/index.php/2018/01/30/change-global-variables-from-isr/
++static volatile uint32_t lc_fan_pulses = 0;   // LED-Controller boards: is never reset (fan monitor)
+ static void IRAM_ATTR rpm_fan() {
+   counter_rpm++;
++  lc_fan_pulses++;
+ }
+ 
+ 
+@@ -43,6 +45,8 @@ class PWMFanUsermod : public Usermod {
+     uint8_t pwmChannel = 255;
+     #endif
+     bool lockFan = false;
++    uint8_t lcWanted = 0;          // LED-Controller boards: value of the normal control
++    bool    lcFull   = false;      // LED-Controller boards: the fan monitor requests full speed
+ 
+     #ifdef USERMOD_DALLASTEMPERATURE
+     UsermodTemperature* tempUM;
+@@ -133,6 +137,7 @@ class PWMFanUsermod : public Usermod {
+       ledcSetup(pwmChannel, 25000, 8);
+       // attach the channel to the GPIO to be controlled
+       ledcAttachPin(pwmPin, pwmChannel);
++      if (lcFull) ledcWrite(pwmChannel, _pwmMaxValue);     // LED-Controller boards: keep the request after new settings
+       #endif
+       DEBUG_PRINTLN(F("Fan PWM sucessfully initialized."));
+     }
+@@ -149,6 +154,8 @@ class PWMFanUsermod : public Usermod {
+ 
+     void updateFanSpeed(uint8_t pwmValue){
+       if (!enabled || pwmPin < 0) return;
++      lcWanted = pwmValue;
++      if (lcFull) pwmValue = _pwmMaxValue;
+ 
+       #ifdef ESP8266
+       analogWrite(pwmPin, pwmValue);
+@@ -190,6 +197,21 @@ class PWMFanUsermod : public Usermod {
+ 
+   public:
+ 
++    // --- LED-Controller boards: interface for the fan monitor ---
++    uint8_t lcPulsesPerRev() const { return numberOfInterrupsInOneSingleRotation; }
++    // Without a PWM output the pull-up resistor on the board sets full speed.
++    uint8_t lcDuty() const { return (pwmPin < 0 || pwmChannel == 255 || lcFull) ? _pwmMaxValue : lcWanted; }
++    void lcSetFull(bool on) {
++      if (on == lcFull) return;
++      lcFull = on;
++      if (pwmPin >= 0 && pwmChannel != 255) ledcWrite(pwmChannel, on ? _pwmMaxValue : lcWanted);   // also if the usermod is switched off
++    }
++    float lcTemperature(bool &ok) {
++      const float t = initDone ? getActualTemperature() : -127.0f;
++      ok = t > -100.0f;
++      return t;
++    }
++
+     // gets called once at boot. Do all initialization that doesn't depend on
+     // network here
+     void setup() override {
+@@ -404,4 +426,11 @@ const char PWMFanUsermod::_lock[]           PROGMEM = "lock";
+ 
+ 
+ static PWMFanUsermod pwm_fan;
+-REGISTER_USERMOD(pwm_fan);
+\ No newline at end of file
++REGISTER_USERMOD(pwm_fan);
++
++// --- LED-Controller boards: interface for the fan monitor of the usermod LED_Controller_board ---
++uint32_t lcFanPulseCount()        { return lc_fan_pulses; }
++uint8_t  lcFanPulsesPerRev()      { return pwm_fan.lcPulsesPerRev(); }
++uint8_t  lcFanDuty()              { return pwm_fan.lcDuty(); }
++void     lcFanRequestFull(bool on) { pwm_fan.lcSetFull(on); }
++float    lcFanTemperature(bool &ok) { return pwm_fan.lcTemperature(ok); }
+\ No newline at end of file
+diff --git a/wled00/fcn_declare.h b/wled00/fcn_declare.h
+index 6201a191..246a6916 100644
+--- a/wled00/fcn_declare.h
++++ b/wled00/fcn_declare.h
+@@ -195,6 +195,7 @@ void stateUpdated(byte callMode);
+ void updateInterfaces(uint8_t callMode);
+ void handleTransitions();
+ void handleNightlight();
++extern uint16_t lcPowerScale;   // LED-Controller boards: factor of the current limit (256 = no reduction)
+ byte scaledBri(byte in);
+ 
+ #ifdef WLED_ENABLE_LOXONE
+diff --git a/wled00/led.cpp b/wled00/led.cpp
+index 131ff95b..dba2afa6 100644
+--- a/wled00/led.cpp
++++ b/wled00/led.cpp
+@@ -54,11 +54,18 @@ void toggleOnOff()
+ }
+ 
+ 
++// LED-Controller boards: factor of the current limit, 256 = no reduction (set by the usermod LED_Controller_board, never stored)
++uint16_t lcPowerScale = 256;
++
+ //scales the brightness with the briMultiplier factor
+ byte scaledBri(byte in)
+ {
+   unsigned val = ((unsigned)in*briMultiplier)/100;
+   if (val > 255) val = 255;
++  if (lcPowerScale < 256 && val > 0) {
++    val = (val * lcPowerScale) >> 8;
++    if (val == 0) val = 1;
++  }
+   return (byte)val;
+ }
+ 
