@@ -89,6 +89,7 @@ Faults that are corrected in a later revision:
 
 Limits that apply to all revisions:
 
+- **Copper areas of the 5 V supply without overlap (V2.1 to V2.6):** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../Max/README.md) does not have this fault.
 - **Temperature sensor:** U17 is the same type as on the [Lite Dev](../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 - **Fuses:** the fuse holders are made for blade fuses of the type Mini. The fuse values printed next to F1 (from V2.2) apply to the main fuse F1: 15 A with the XT60 connector J1, 5 A or less with the DC socket J2 (from V2.3 the text also names the USB-C input J3 for 5 A).
 - **Name of the fuse holders in the placement file (V2.1 to V2.5):** the fuse holders are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
@@ -205,6 +206,7 @@ Fehler, die in einer späteren Fassung korrigiert sind:
 
 Grenzen, die für alle Fassungen gelten:
 
+- **Kupferflächen der 5-V-Versorgung ohne Überlappung (V2.1 bis V2.6):** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../Max/README.md#deutsch) hat diesen Fehler nicht.
 - **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 - **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Für die Hauptsicherung F1 gelten die neben F1 aufgedruckten Werte (ab V2.2): 15 A am XT60-Anschluss J1, höchstens 5 A an der DC-Buchse J2 (ab V2.3 nennt der Text auch den USB-C-Eingang J3 mit 5 A).
 - **Name der Sicherungshalter in der Bestückungsdatei (V2.1 bis V2.5):** Die Sicherungshalter sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.

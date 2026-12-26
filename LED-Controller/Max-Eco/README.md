@@ -66,6 +66,8 @@ V2.6 is the only published revision. There is no enclosure for this variant.
 
 ## Open points
 
+**Copper areas of the 5 V supply without overlap (V2.6):** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../Max/README.md) does not have this fault.
+
 The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
 
 ---
@@ -140,6 +142,8 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, 
 Die V2.6 ist die einzige veröffentlichte Fassung. Für diese Variante gibt es kein Gehäuse.
 
 ## Offene Punkte
+
+**Kupferflächen der 5-V-Versorgung ohne Überlappung (V2.6):** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../Max/README.md#deutsch) hat diesen Fehler nicht.
 
 Die offenen Punkte stehen auf der [Seite der V2.6](V2.6/README.md#deutsch).
 
