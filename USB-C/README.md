@@ -17,7 +17,7 @@ The number in the name of a Guard is the power class in watts.
 | Board | Short description | State |
 |---|---|---|
 | [Guard 60 ECO](Guard-60-ECO/) | up to 20 V and 3 A, charging and USB 2.0, 74 × 18 mm; the lower-priced variant | Revision V1.1 with the status design. |
-| [Guard 60](Guard-60/) | up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family | Revision V1.0 with the status design. |
+| [Guard 60](Guard-60/) | up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family | Revision V1.1 with the status design. |
 | [Guard 100](Guard-100/) | up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.1 with the status design. |
 | [Guard 240](Guard-240/) | up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.1 with the status design. |
 | [Smart Hub](Smart-Hub/) | hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan | Revision V1.0 with the status design. |
@@ -26,8 +26,8 @@ The number in the name of a Guard is the power class in watts.
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
-| Preview | <img src="images/USB-C-Guard-60-ECO_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 60 ECO V1.1"> | <img src="images/USB-C-Guard-60_V1.0_3d.png" width="130" alt="3D view of the USB-C Guard 60 V1.0"> | <img src="images/USB-C-Guard-100_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 100 V1.1"> | <img src="images/USB-C-Guard-240_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 240 V1.1"> |
-| Revision in this table | V1.1 | V1.0 | V1.1 | V1.1 |
+| Preview | <img src="images/USB-C-Guard-60-ECO_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 60 ECO V1.1"> | <img src="images/USB-C-Guard-60_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 60 V1.1"> | <img src="images/USB-C-Guard-100_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 100 V1.1"> | <img src="images/USB-C-Guard-240_V1.1_3d.png" width="130" alt="3D view of the USB-C Guard 240 V1.1"> |
+| Revision in this table | V1.1 | V1.1 | V1.1 | V1.1 |
 | Status | design | design | design | design |
 | Voltage | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 48 V (EPR) |
 | Largest current <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
@@ -95,7 +95,7 @@ The functions and limits are described on the page of the [Smart Hub](Smart-Hub/
 
 | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 | Smart Hub |
 |:---:|:---:|:---:|:---:|:---:|
-| [**V1.1**](Guard-60-ECO/V1.1/README.md) | [**V1.0**](Guard-60/V1.0/README.md) | [**V1.1**](Guard-100/V1.1/README.md) | [**V1.1**](Guard-240/V1.1/README.md) | [**V1.0**](Smart-Hub/V1.0/README.md) |
+| [**V1.1**](Guard-60-ECO/V1.1/README.md) | [**V1.1**](Guard-60/V1.1/README.md) | [**V1.1**](Guard-100/V1.1/README.md) | [**V1.1**](Guard-240/V1.1/README.md) | [**V1.0**](Smart-Hub/V1.0/README.md) |
 
 All revisions have the status design. Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers, the assembly drawing, the firmware with ready-made images and the 3D-printed enclosure (design).
 
@@ -127,7 +127,7 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 | Platine | Kurzbeschreibung | Stand |
 |---|---|---|
 | [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | bis 20 V und 3 A, Laden und USB 2.0, 74 × 18 mm; die günstigere Variante | Fassung V1.1 mit dem Status Entwurf. |
-| [Guard 60](Guard-60/README.md#deutsch) | bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie | Fassung V1.0 mit dem Status Entwurf. |
+| [Guard 60](Guard-60/README.md#deutsch) | bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie | Fassung V1.1 mit dem Status Entwurf. |
 | [Guard 100](Guard-100/README.md#deutsch) | bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.1 mit dem Status Entwurf. |
 | [Guard 240](Guard-240/README.md#deutsch) | bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.1 mit dem Status Entwurf. |
 | [Smart Hub](Smart-Hub/README.md#deutsch) | Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter | Fassung V1.0 mit dem Status Entwurf. |
@@ -136,8 +136,8 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
-| Vorschau | <img src="images/USB-C-Guard-60-ECO_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1"> | <img src="images/USB-C-Guard-60_V1.0_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 60 V1.0"> | <img src="images/USB-C-Guard-100_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 100 V1.1"> | <img src="images/USB-C-Guard-240_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 240 V1.1"> |
-| Fassung in dieser Tabelle | V1.1 | V1.0 | V1.1 | V1.1 |
+| Vorschau | <img src="images/USB-C-Guard-60-ECO_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1"> | <img src="images/USB-C-Guard-60_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 60 V1.1"> | <img src="images/USB-C-Guard-100_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 100 V1.1"> | <img src="images/USB-C-Guard-240_V1.1_3d.png" width="130" alt="3D-Ansicht des USB-C Guard 240 V1.1"> |
+| Fassung in dieser Tabelle | V1.1 | V1.1 | V1.1 | V1.1 |
 | Status | Entwurf | Entwurf | Entwurf | Entwurf |
 | Spannung | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 48 V (EPR) |
 | Größter Strom <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
@@ -205,7 +205,7 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 
 | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 | Smart Hub |
 |:---:|:---:|:---:|:---:|:---:|
-| [**V1.1**](Guard-60-ECO/V1.1/README.md#deutsch) | [**V1.0**](Guard-60/V1.0/README.md#deutsch) | [**V1.1**](Guard-100/V1.1/README.md#deutsch) | [**V1.1**](Guard-240/V1.1/README.md#deutsch) | [**V1.0**](Smart-Hub/V1.0/README.md#deutsch) |
+| [**V1.1**](Guard-60-ECO/V1.1/README.md#deutsch) | [**V1.1**](Guard-60/V1.1/README.md#deutsch) | [**V1.1**](Guard-100/V1.1/README.md#deutsch) | [**V1.1**](Guard-240/V1.1/README.md#deutsch) | [**V1.0**](Smart-Hub/V1.0/README.md#deutsch) |
 
 Alle Fassungen haben den Status Entwurf. Jeder Fassungsordner enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Fertiger, den Bestückungsplan, die Firmware mit fertigen Images und das 3D-gedruckte Gehäuse (Entwurf).
 
