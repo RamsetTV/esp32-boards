@@ -1,8 +1,13 @@
+<img src="images/banner/start.jpg" width="100%" alt="RamsetTV: boards for the smart home with Home Assistant, ESPHome and WLED">
+
 # Boards for Home Assistant – work in progress
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board passes through design, hardware test and improvement. Not every revision has completed all of these steps.
+Circuit boards for radio, infrared, DMX512, LED strips, USB-C power and Thread. Each revision has its own folder with the published files, for example manufacturing data and firmware.
+
+> [!WARNING]
+> **Prototypes, not finished products.** Only these revisions have been tested in hardware, each of them partly: IR-RF-Controller Dev V1.1, LED-Controller Lite Dev V2.0. They have known faults. All other revisions have the status design and have not been tested in hardware. The firmware of the newest revisions is built but has not yet been tested on real hardware. Rebuilding a board is at the builder's own risk. [Details](#what-prototype-means-here)
 
 <p>
   <a href="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen"><img src="images/donate_gofundme.png" height="38" alt="Donate on GoFundMe"></a>
@@ -12,6 +17,63 @@
 
 ## Boards
 
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="IR-RF-Controller/"><img src="images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller"></a><br>
+<b><a href="IR-RF-Controller/">IR-RF-Controller</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant.<br>
+<sub>Newest: Dev V2.8.1, Pro V3.1.2 · ESPHome<br>Dev V1.1 is partly tested and has known faults.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="LED-Controller/"><img src="images/tiles/led-controller.jpg" width="100%" alt="3D: LED-Controller"></a><br>
+<b><a href="LED-Controller/">LED-Controller</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Controllers for addressable LED strips with 1 to 8 outputs.<br>
+<sub>Newest: Nano V2.6.2, Mini V2.8.3, Lite V2.8.6, Max V2.7.6 · WLED<br>Lite Dev V2.0 is partly tested and has known faults.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="DMX/"><img src="images/tiles/dmx.jpg" width="100%" alt="3D: DMX"></a><br>
+<b><a href="DMX/">DMX</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+DMX512 boards with a galvanically isolated DMX port, connected through Wi-Fi, LAN or Power over Ethernet.<br>
+<sub>Newest: Nano USB V1.3, Mini USB V1.3, Duo USB V1.1, Nano LAN V1.2, Mini LAN V1.3, Duo LAN V1.1 · ESPHome</sub>
+</td>
+<td width="50%" valign="top">
+<a href="USB-C/"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
+<b><a href="USB-C/">USB-C</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+A smart plug for USB-C (Guard) and a hub that switches and measures four USB-C ports (Smart Hub).<br>All currents are calculated and have not been measured.<br>
+<sub>Newest: Guard 60 ECO V1.1, Guard 60 V1.1, Guard 100 V1.1, Guard 240 V1.1, Smart Hub V1.0 · ESPHome</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Thread-Border-Router/"><img src="images/tiles/thread-border-router.jpg" width="100%" alt="3D: Thread-Border-Router"></a><br>
+<b><a href="Thread-Border-Router/">Thread Border Router</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi. Alpha, in development.<br>
+<sub>Newest: V1.2</sub>
+</td>
+<td width="50%" valign="top">
+<b>Status marks</b><br><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Checked by calculation and design tools, not tested in hardware.<br><br>
+<img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
+A part of the functions is tested in hardware. Known faults are listed.<br><br>
+<img src="images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
+No longer developed, not recommended for new builds.<br><br>
+Further boards are in preparation.
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Purpose and state of every board in detail</b></summary>
+
 | Board | Purpose | State |
 |---|---|---|
 | [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro additionally has LAN and PoE. Firmware: ESPHome | [Dev](IR-RF-Controller/Dev/) and [Pro](IR-RF-Controller/Pro/) are published, each with ready-made firmware images. Dev V1.1 is partly verified in hardware and has known faults. All other revisions have the status design. The newest revisions are Dev V2.8.1 and Pro V3.1.2; their firmware is built but has not yet been tested on real hardware. |
@@ -20,19 +82,31 @@
 | [USB-C](USB-C/) | Boards for USB-C power supplies, controlled from Home Assistant. The USB-C Guard is a smart plug for USB-C: it is plugged in between a power supply and a device, is switched on and off from Home Assistant, sends telemetry (voltage, current, power, temperatures) and switches off in the event of a fault. Variants (design values): [Guard 60 ECO](USB-C/Guard-60-ECO/) (20 V, 3 A, USB 2.0), [Guard 60](USB-C/Guard-60/) (20 V, 3 A, USB 3), [Guard 100](USB-C/Guard-100/) (20 V, 5 A) and [Guard 240](USB-C/Guard-240/) (48 V, 5 A). The [Smart Hub](USB-C/Smart-Hub/) distributes the power of one power supply to four USB-C ports, switches and measures every port and works as a USB 3.2 Gen 1 hub. Firmware: ESPHome | The Guards have the revision V1.1 with the status design. The Smart Hub has the revision V1.0 with the status design. All currents are calculated and have not been measured. The firmware is built but has not yet been tested on real hardware. |
 | [Thread Border Router](Thread-Border-Router/) | Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi (ESP32-S3 with ESP32-H2 as Thread radio) | Alpha, in development: V1.0, V1.1 and V1.2 are designs; the firmware for V1.2 is built but has not yet run on a board. |
 
-Further boards are in preparation.
+</details>
 
-## Language
+<a name="what-prototype-means-here" id="what-prototype-means-here"></a>
 
-This repository is written in English. Each page has a German translation in a collapsible block at the end. Older revisions keep their published state: their silkscreen, their schematic PDFs and some documents and file names are in German. Newer revisions are labelled in English.
+<details>
+<summary><b>What "prototype" means here</b></summary>
 
-## What "prototype" means here
+**Work in progress.** All content of this repository is still under development. The boards are **prototypes**. Each board passes through design, hardware test and improvement. Not every revision has completed all of these steps.
 
 - Every revision has a **status**. "Hardware-verified revision" means: the revision has been tested in hardware, and the page of the board lists what has been tested. The addition "(partly)" means: only a part of the functions has been tested. "Design" means: the revision has passed the automatic checks of the design and has not been tested in hardware.
 - **"Hardware-verified" does not mean "without faults".** Such a revision works, but it has known faults and weaknesses, in the same way as an early version of a software. These faults are listed on the page of the board and are corrected in the newer revisions.
 - **"Newer" does not mean "tested".** The newer revisions contain these corrections, but they have the status design. Their changes are calculated and checked. They are not tested in hardware and can contain faults that are not known yet.
 - A person who builds a board therefore chooses between a tested revision with known faults and a corrected revision without a practical test.
 - Rebuilding a board is at the builder's own risk. The revision table is to be read before an order is placed.
+
+</details>
+
+<a name="language" id="language"></a>
+
+<details>
+<summary><b>Language</b></summary>
+
+This repository is written in English. Each page has a German translation in a collapsible block at the end. Older revisions keep their published state: their silkscreen, their schematic PDFs and some documents and file names are in German. Newer revisions are labelled in English.
+
+</details>
 
 ## Support
 
@@ -48,6 +122,13 @@ Feedback, bug reports and build experience are equally valuable.
 
 All content is licensed under [CC BY-NC-SA 4.0](LICENSE). You may build, change and share it if you name the author and use the same licence. **Commercial use is not permitted.**
 
+The 3D views of the boards (`*_3d*.png`) are rendered with part models of the KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and with simple bodies drawn from the datasheets. The credit for the KiCad library is given voluntarily.
+
+Author: RamsetTV · Schematics and boards created with EasyEDA Pro
+
+<details>
+<summary><b>Exceptions: firmware, logo and artwork</b></summary>
+
 Exceptions:
 
 - The `firmware` folders of the LED-Controller contain build settings and patches that are derived from WLED. For these files the licence of WLED applies, the EUPL 1.2. The ready-made firmware images in these folders also contain third-party libraries, some of them under the GNU General Public License version 3 (GPLv3). The images are therefore distributed under the GPLv3. The file `THIRD_PARTY_NOTICES.md` next to the images lists all components, their licences and the source code.
@@ -58,13 +139,16 @@ Exceptions:
 
 Each `firmware` folder contains its own `LICENSE` file.
 
-The 3D views of the boards (`*_3d*.png`) are rendered with part models of the KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and with simple bodies drawn from the datasheets. The credit for the KiCad library is given voluntarily.
+</details>
 
-Author: RamsetTV · Schematics and boards created with EasyEDA Pro
+<a name="names-and-trademarks" id="names-and-trademarks"></a>
 
-## Names and trademarks
+<details>
+<summary><b>Names and trademarks</b></summary>
 
 WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are names or trademarks of their respective owners. They are used here only to describe the software, the parts and the tools that the boards work with. This project is not affiliated with, endorsed by or sponsored by any of these projects or companies.
+
+</details>
 
 ---
 
@@ -75,7 +159,11 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 
 # Platinen für Home Assistant – Arbeitsstand
 
-**Work in Progress.** Alle Inhalte dieses Repositorys befinden sich noch in der Entwicklung. Die Platinen sind **Prototypen**. Jede Platine durchläuft Entwurf, Hardwaretest und Verbesserung. Nicht jede Fassung hat alle diese Schritte durchlaufen.
+Platinen für Funk, Infrarot, DMX512, LED-Streifen, USB-C-Versorgung und Thread. Jede Fassung hat einen eigenen Ordner mit den veröffentlichten Dateien, zum Beispiel Fertigungsdaten und Firmware.
+
+> **⚠️ Warnung**
+>
+> **Prototypen, keine fertigen Produkte.** Nur diese Fassungen sind in Hardware geprüft, jeweils teilweise: IR-RF-Controller Dev V1.1, LED-Controller Lite Dev V2.0. Sie haben bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf und sind nicht in Hardware getestet. Die Firmware der neuesten Fassungen ist gebaut, aber noch nicht auf echter Hardware getestet. Der Nachbau erfolgt auf eigene Verantwortung. [Einzelheiten](#was-prototyp-hier-bedeutet)
 
 <p>
   <a href="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen"><img src="images/donate_gofundme_de.png" height="38" alt="Spenden auf GoFundMe"></a>
@@ -85,6 +173,63 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 
 ## Platinen
 
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="IR-RF-Controller/README.md#deutsch"><img src="images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller"></a><br>
+<b><a href="IR-RF-Controller/README.md#deutsch">IR-RF-Controller</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant.<br>
+<sub>Neueste: Dev V2.8.1, Pro V3.1.2 · ESPHome<br>Dev V1.1 ist teilweise geprüft und hat bekannte Fehler.</sub>
+</td>
+<td width="50%" valign="top">
+<a href="LED-Controller/README.md#deutsch"><img src="images/tiles/led-controller.jpg" width="100%" alt="3D: LED-Controller"></a><br>
+<b><a href="LED-Controller/README.md#deutsch">LED-Controller</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Controller für adressierbare LED-Streifen mit 1 bis 8 Ausgängen.<br>
+<sub>Neueste: Nano V2.6.2, Mini V2.8.3, Lite V2.8.6, Max V2.7.6 · WLED<br>Lite Dev V2.0 ist teilweise geprüft und hat bekannte Fehler.</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="DMX/README.md#deutsch"><img src="images/tiles/dmx.jpg" width="100%" alt="3D: DMX"></a><br>
+<b><a href="DMX/README.md#deutsch">DMX</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, angebunden über WLAN, LAN oder Power over Ethernet.<br>
+<sub>Neueste: Nano USB V1.3, Mini USB V1.3, Duo USB V1.1, Nano LAN V1.2, Mini LAN V1.3, Duo LAN V1.1 · ESPHome</sub>
+</td>
+<td width="50%" valign="top">
+<a href="USB-C/README.md#deutsch"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
+<b><a href="USB-C/README.md#deutsch">USB-C</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Ein smarter Stecker für USB-C (Guard) und ein Hub, der vier USB-C-Ports schaltet und misst (Smart Hub).<br>Alle Ströme sind gerechnet und nicht gemessen.<br>
+<sub>Neueste: Guard 60 ECO V1.1, Guard 60 V1.1, Guard 100 V1.1, Guard 240 V1.1, Smart Hub V1.0 · ESPHome</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="Thread-Border-Router/README.md#deutsch"><img src="images/tiles/thread-border-router.jpg" width="100%" alt="3D: Thread-Border-Router"></a><br>
+<b><a href="Thread-Border-Router/README.md#deutsch">Thread Border Router</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN. Alpha, in Entwicklung.<br>
+<sub>Neueste: V1.2</sub>
+</td>
+<td width="50%" valign="top">
+<b>Statusmarken</b><br><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.<br><br>
+<img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
+Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.<br><br>
+<img src="images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
+Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.<br><br>
+Weitere Platinen sind in Vorbereitung.
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Zweck und Stand jeder Platine im Einzelnen</b></summary>
+
 | Platine | Zweck | Stand |
 |---|---|---|
 | [IR-RF-Controller](IR-RF-Controller/README.md#deutsch) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro hat zusätzlich LAN und PoE. Firmware: ESPHome | [Dev](IR-RF-Controller/Dev/README.md#deutsch) und [Pro](IR-RF-Controller/Pro/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Dev V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Die neuesten Fassungen sind Dev V2.8.1 und Pro V3.1.2; ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
@@ -93,19 +238,31 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 | [USB-C](USB-C/README.md#deutsch) | Platinen für USB-C-Netzteile, gesteuert aus Home Assistant. Der USB-C Guard ist ein smarter Stecker für USB-C: Er wird zwischen ein Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet, liefert Telemetrie (Spannung, Strom, Leistung, Temperaturen) und schaltet im Fehlerfall ab. Varianten (Entwurfswerte): [Guard 60 ECO](USB-C/Guard-60-ECO/README.md#deutsch) (20 V, 3 A, USB 2.0), [Guard 60](USB-C/Guard-60/README.md#deutsch) (20 V, 3 A, USB 3), [Guard 100](USB-C/Guard-100/README.md#deutsch) (20 V, 5 A) und [Guard 240](USB-C/Guard-240/README.md#deutsch) (48 V, 5 A). Der [Smart Hub](USB-C/Smart-Hub/README.md#deutsch) verteilt die Leistung eines Netzteils auf vier USB-C-Ports, schaltet und misst jeden Port und arbeitet als USB-3.2-Gen-1-Hub. Firmware: ESPHome | Die Guards haben die Fassung V1.1 mit dem Status Entwurf. Der Smart Hub hat die Fassung V1.0 mit dem Status Entwurf. Alle Ströme sind gerechnet und nicht gemessen. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
 | [Thread Border Router](Thread-Border-Router/README.md#deutsch) | Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN (ESP32-S3 mit ESP32-H2 als Thread-Funk) | Alpha, in Entwicklung: Die V1.0, die V1.1 und die V1.2 sind Entwürfe; die Firmware der V1.2 ist übersetzt, aber noch auf keiner Platine gelaufen. |
 
-Weitere Platinen sind in Vorbereitung.
+</details>
 
-## Sprache
+<a name="was-prototyp-hier-bedeutet" id="was-prototyp-hier-bedeutet"></a>
 
-Dieses Repository ist auf Englisch geschrieben. Jede Seite hat am Ende eine deutsche Übersetzung zum Aufklappen. Ältere Fassungen bleiben im veröffentlichten Stand: Ihre Beschriftung auf der Platine, ihre Schaltplan-PDFs sowie einige Dokumente und Dateinamen sind deutsch. Neuere Fassungen sind englisch beschriftet.
+<details>
+<summary><b>Was „Prototyp“ hier bedeutet</b></summary>
 
-## Was „Prototyp“ hier bedeutet
+**Work in Progress.** Alle Inhalte dieses Repositorys befinden sich noch in der Entwicklung. Die Platinen sind **Prototypen**. Jede Platine durchläuft Entwurf, Hardwaretest und Verbesserung. Nicht jede Fassung hat alle diese Schritte durchlaufen.
 
 - Jede Fassung hat einen **Status**. „In Hardware geprüfte Fassung“ bedeutet: Die Fassung ist in Hardware getestet, und auf der Seite der Platine steht, was getestet ist. Der Zusatz „(teilweise)“ bedeutet: Nur ein Teil der Funktionen ist getestet. „Entwurf“ bedeutet: Die Fassung hat die automatischen Prüfungen des Entwurfs bestanden und ist nicht in Hardware getestet.
 - **„In Hardware geprüft“ bedeutet nicht „fehlerfrei“.** Eine solche Fassung funktioniert, sie hat aber bekannte Fehler und Schwächen, so wie eine frühe Version einer Software. Diese Fehler stehen auf der Seite der jeweiligen Platine und sind in den neueren Fassungen korrigiert.
 - **„Neuer“ bedeutet nicht „getestet“.** Die neueren Fassungen enthalten diese Korrekturen, sie haben aber den Status Entwurf. Ihre Änderungen sind berechnet und geprüft. Sie sind nicht in Hardware getestet und können Fehler enthalten, die noch nicht bekannt sind.
 - Wer eine Platine nachbaut, wählt deshalb zwischen einer getesteten Fassung mit bekannten Fehlern und einer korrigierten Fassung ohne praktischen Test.
 - Der Nachbau erfolgt auf eigene Verantwortung. Vor einer Bestellung ist die Tabelle der Fassungen zu lesen.
+
+</details>
+
+<a name="sprache" id="sprache"></a>
+
+<details>
+<summary><b>Sprache</b></summary>
+
+Dieses Repository ist auf Englisch geschrieben. Jede Seite hat am Ende eine deutsche Übersetzung zum Aufklappen. Ältere Fassungen bleiben im veröffentlichten Stand: Ihre Beschriftung auf der Platine, ihre Schaltplan-PDFs sowie einige Dokumente und Dateinamen sind deutsch. Neuere Fassungen sind englisch beschriftet.
+
+</details>
 
 ## Unterstützen
 
@@ -121,6 +278,13 @@ Rückmeldungen, Fehlerberichte und Erfahrungen aus dem Nachbau sind ebenso wertv
 
 Alle Inhalte stehen unter der Lizenz [CC BY-NC-SA 4.0](LICENSE). Die Inhalte dürfen nachgebaut, geändert und weitergegeben werden, wenn der Verfasser genannt und dieselbe Lizenz verwendet wird. **Eine kommerzielle Nutzung ist nicht erlaubt.**
 
+Die 3D-Ansichten der Platinen (`*_3d*.png`) sind mit Bauteilmodellen der KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und mit einfachen Körpern nach Datenblatt gerendert. Der Hinweis auf die KiCad-Bibliothek erfolgt freiwillig.
+
+Verfasser: RamsetTV · Schaltpläne und Platinen erstellt mit EasyEDA Pro
+
+<details>
+<summary><b>Ausnahmen: Firmware, Logo und Grafik</b></summary>
+
 Ausnahmen:
 
 - Die Ordner `firmware` des LED-Controllers enthalten Build-Einstellungen und Patches, die von WLED abgeleitet sind. Für diese Dateien gilt die Lizenz von WLED, die EUPL 1.2. Die fertigen Firmware-Images in diesen Ordnern enthalten außerdem Bibliotheken anderer Autoren, einige davon unter der GNU General Public License Version 3 (GPLv3). Die Images werden deshalb unter der GPLv3 weitergegeben. Die Datei `THIRD_PARTY_NOTICES.md` neben den Images nennt alle Komponenten, ihre Lizenzen und den Quellcode.
@@ -131,12 +295,15 @@ Ausnahmen:
 
 Jeder Ordner `firmware` enthält eine eigene Datei `LICENSE`.
 
-Die 3D-Ansichten der Platinen (`*_3d*.png`) sind mit Bauteilmodellen der KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und mit einfachen Körpern nach Datenblatt gerendert. Der Hinweis auf die KiCad-Bibliothek erfolgt freiwillig.
+</details>
 
-Verfasser: RamsetTV · Schaltpläne und Platinen erstellt mit EasyEDA Pro
+<a name="namen-und-marken" id="namen-und-marken"></a>
 
-## Namen und Marken
+<details>
+<summary><b>Namen und Marken</b></summary>
 
 WLED, ESPHome, Home Assistant, Espressif und ESP32, EasyEDA, JLCPCB und LCSC sind Namen oder Marken ihrer jeweiligen Inhaber. Sie werden hier nur verwendet, um die Software, die Bauteile und die Werkzeuge zu beschreiben, mit denen die Platinen arbeiten. Dieses Projekt ist mit keinem dieser Projekte oder Unternehmen verbunden und wird von ihnen weder unterstützt noch gefördert.
+
+</details>
 
 </details>
