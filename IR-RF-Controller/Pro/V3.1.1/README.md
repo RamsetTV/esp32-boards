@@ -4,6 +4,8 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+**Note on manufacturing (2026-12-26): manufacturing this revision is not recommended.** Two solder pads are connected only at the edge of a trace: the capacitor C52 at the crystal of the Ethernet controller overlaps its ground trace by only about 0.003 mm, and the resistor R81 overlaps its trace only at one corner of the pad (about 0.03 mm). After etching these connections can be missing or unreliable. Without C52 the clock frequency of the Ethernet controller can be off, and Ethernet may then not work or work with errors. R81 is an additional pull-down resistor in the switchover between PoE and USB; according to the circuit the switchover probably also works without it. Wi-Fi, radio, infrared and DMX are not affected. This was found in the manufacturing data and has not been tested on a board. It will be corrected in the next revision.
+
 <!-- checks -->
 ## Checks
 
@@ -227,6 +229,8 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 # IR-RF-Controller Pro V3.1.1
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+**Hinweis zur Fertigung (26.12.2026): Die Fertigung dieser Fassung wird nicht empfohlen.** Zwei Lötpads sind nur am Rand einer Leiterbahn angeschlossen: Der Kondensator C52 am Quarz des Ethernet-Bausteins überdeckt seine Massebahn nur um etwa 0,003 mm, und der Widerstand R81 überdeckt seine Bahn nur an einer Padecke (etwa 0,03 mm). Nach dem Ätzen können diese Verbindungen fehlen oder unzuverlässig sein. Ohne C52 kann die Taktfrequenz des Ethernet-Bausteins abweichen, und Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern. R81 ist ein zusätzlicher Pull-down-Widerstand in der Umschaltung zwischen PoE und USB; nach der Schaltung arbeitet die Umschaltung voraussichtlich auch ohne ihn. WLAN, Funk, Infrarot und DMX sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Es wird in der nächsten Fassung behoben.
 
 <!-- checks -->
 ## Prüfungen
