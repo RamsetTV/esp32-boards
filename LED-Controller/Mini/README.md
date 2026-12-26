@@ -93,6 +93,7 @@ Faults of older revisions that are corrected in a later revision:
 
 Limits that apply to all revisions:
 
+- **Copper areas without overlap (V2.1 to V2.8.2):** several copper areas of the supply only touch at their edges. Manufacturing these revisions is not recommended; the note on the page of each revision names the places. This will be corrected in the next revision of the Mini.
 - **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 15 A. The fuses F3 and F4 of the outputs have a value of 7.5 A each. Each output is designed for a continuous current of 5 A, and both outputs together for 10 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
 - **R47 and R48 up to V2.6** (330 Ω in the data lines) are protective resistors. If a data line touches a supply voltage of 24 V, the resistor is destroyed and the other parts remain intact. The resistor must then be replaced. From V2.8 on, a protection stage takes over this task; see the pages of these revisions.
 - **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
@@ -225,6 +226,7 @@ Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
 
 Grenzen, die für alle Fassungen gelten:
 
+- **Kupferflächen ohne Überlappung (V2.1 bis V2.8.2):** Mehrere Kupferflächen der Versorgung berühren sich nur an ihren Kanten. Die Fertigung dieser Fassungen wird nicht empfohlen; der Hinweis auf der Seite der jeweiligen Fassung nennt die Stellen. Das wird in der nächsten Fassung des Mini behoben.
 - **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 15 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 10 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
 - **R47 und R48 bis V2.6** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung eine Versorgungsspannung von 24 V berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden. Ab V2.8 übernimmt eine Schutzstufe diese Aufgabe; siehe die Seiten dieser Fassungen.
 - **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
