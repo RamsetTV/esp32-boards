@@ -4,7 +4,7 @@
 
 **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
-**Note on manufacturing (2026-12-26):** several solder mask bridges at the parts added or moved in this revision are narrower than the 0.20 mm that JLCPCB states for 2 oz copper. The smallest one is 0.132 mm (between R137 and R138). The manufacturer may omit these bridges or send a question about them. The copper of the pads concerned is at least 0.23 mm apart, and the circuit is not affected. This will be corrected in the next revision.
+**Note on manufacturing (2026-12-26):** several solder mask bridges at the parts added or moved in this revision are narrower than the 0.20 mm that JLCPCB states for 2 oz copper. The smallest one is 0.132 mm (between R137 and R138). The manufacturer may omit these bridges or send a question about them. The copper of the pads concerned is at least 0.23 mm apart, and the circuit is not affected. This is corrected in [V2.7.5](../V2.7.5/README.md).
 
 <!-- checks -->
 ## Checks
@@ -111,7 +111,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
-**Hinweis zur Fertigung (26.12.2026):** Mehrere Lötstopplack-Stege an den in dieser Fassung ergänzten oder versetzten Teilen sind schmaler als die 0,20 mm, die JLCPCB für 2 oz Kupfer nennt. Der kleinste ist 0,132 mm breit (zwischen R137 und R138). Der Hersteller kann diese Stege weglassen oder dazu nachfragen. Das Kupfer der betroffenen Pads liegt mindestens 0,23 mm auseinander, und die Schaltung ist nicht betroffen. Das wird in der nächsten Fassung behoben.
+**Hinweis zur Fertigung (26.12.2026):** Mehrere Lötstopplack-Stege an den in dieser Fassung ergänzten oder versetzten Teilen sind schmaler als die 0,20 mm, die JLCPCB für 2 oz Kupfer nennt. Der kleinste ist 0,132 mm breit (zwischen R137 und R138). Der Hersteller kann diese Stege weglassen oder dazu nachfragen. Das Kupfer der betroffenen Pads liegt mindestens 0,23 mm auseinander, und die Schaltung ist nicht betroffen. Das ist in der [V2.7.5](../V2.7.5/README.md#deutsch) behoben.
 
 <!-- checks -->
 ## Prüfungen
@@ -192,7 +192,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 
 ## Offene Punkte
 
-- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, die Schutzstufe und den Wechsel in den Download-Modus.
+- Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, den Schutz der 5-V-Schiene, die Schutzstufe und den Wechsel in den Download-Modus.
 - Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen. Ohne Kabel an J20 fällt die Spannung an VBUS innerhalb weniger Millisekunden auf 0 V.
 - Ein Sicherungshalter sollte vor dem Löten probegesteckt werden.
