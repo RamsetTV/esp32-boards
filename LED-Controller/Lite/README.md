@@ -7,7 +7,7 @@
 The LED-Controller Lite controls up to four addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1-N8R2) is soldered onto the board, and the firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature. It is the successor of the [LED-Controller Lite Dev](../Lite-Dev/README.md) with a plug-in ESP32 DevKit.
 
 > [!WARNING]
-> **Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 and V2.8.6 have the status design.
+> **Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 and V2.8.7 have the status design.
 >
 > **Manufacturing is not recommended for V2.8.2 to V2.8.4.** The reasons are on the pages of these revisions.
 
@@ -15,11 +15,11 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.6/README.md">V2.8.6</a></td><td align="center">2026‑12‑26</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.8.6/schematic/">Schematic</a> · <a href="V2.8.6/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.6/firmware/README.md">Firmware</a> · <a href="V2.8.6/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V2.8.7/README.md">V2.8.7</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.8.7/schematic/">Schematic</a> · <a href="V2.8.7/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.7/firmware/README.md">Firmware</a> · <a href="V2.8.7/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Lite_V2.8.6_3d.png" alt="3D view of the LED-Controller Lite V2.8.6" width="640">
+<img src="../images/LED-Controller-Lite_V2.8.7_3d.png" alt="3D view of the LED-Controller Lite V2.8.7" width="640">
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
 
@@ -33,7 +33,7 @@ The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, t
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.8.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.8.7 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -93,6 +93,7 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 | [V2.8.4](V2.8.4/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.8.1), schematic | blocking diodes for the status LEDs of the outputs; firmware with fan monitoring and current limit; freely licensed font for all printed text |
 | [V2.8.5](V2.8.5/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | measuring lines of the current measurement moved away from the supply copper; protection component of the USB port connected to 3.3 V; electronic fuse against overvoltage and overcurrent in the 5 V supply; basic ESD protection at the pin header J11 |
 | [V2.8.6](V2.8.6/README.md) | 2026‑12‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | solder mask bridges of at least 0.20 mm (nominal); no printed lines on pads; overlapping copper areas; circuit and parts as in V2.8.5 |
+| [V2.8.7](V2.8.7/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | wider copper rings of the vias; two larger copper distances; no print on pads; circuit and parts as in V2.8.6 |
 
 **Electronic fuse in the 5 V supply (from V2.8.5):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed.
 
@@ -111,6 +112,7 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 - V2.8.1 and V2.8.2: placement files for JLCPCB downloaded before 2026-12-23 contain a wrong rotation of C8 and C9 and must not be used. The files in the folders are corrected.
 - V2.8.2, V2.8.3 and V2.8.4: a measuring line of the current measurement runs too close to the supply copper, and the displayed current can be too high. Manufacturing these revisions is not recommended; the fault is corrected in V2.8.5.
 - V2.8.5: the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Use of V2.8.6 is recommended.
+- V2.8.6: use of V2.8.7 is recommended for a new order: the copper rings of the vias are wider, and two copper distances meet the stricter value that JLCPCB names for 2 oz copper (0.16 mm).
 - The manufacturing data are exports of the design. They have not been verified by a production run. The folder `manufacturing` of the revision states this in a README.
 - The documents are in English. The collapsible German block at the end of each page contains the German text.
 
@@ -133,7 +135,7 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 > **⚠️ Warnung**
 >
-> **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 und V2.8.6 haben den Status Entwurf.
+> **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 und V2.8.7 haben den Status Entwurf.
 >
 > **Von der Fertigung wird abgeraten: V2.8.2 bis V2.8.4.** Die Gründe stehen auf den Seiten dieser Fassungen.
 
@@ -141,11 +143,11 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.6/README.md#deutsch">V2.8.6</a></td><td align="center">26.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.6/schematic/">Schaltplan</a> · <a href="V2.8.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.6/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.6/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V2.8.7/README.md#deutsch">V2.8.7</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.7/schematic/">Schaltplan</a> · <a href="V2.8.7/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.7/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.7/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Lite_V2.8.6_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.6" width="640">
+<img src="../images/LED-Controller-Lite_V2.8.7_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.7" width="640">
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
 
@@ -159,7 +161,7 @@ Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, d
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.8.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.8.7 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -219,6 +221,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 | [V2.8.4](V2.8.4/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.8.1), Schaltplan | Sperrdioden für die Kontroll-LEDs der Ausgänge; Firmware mit Lüfterüberwachung und Strombegrenzung; frei lizenzierte Schrift für den gesamten Aufdruck |
 | [V2.8.5](V2.8.5/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | Messleitungen der Strommessung vom Versorgungskupfer abgerückt; Schutzbaustein des USB-Anschlusses an 3,3 V; elektronische Sicherung gegen Überspannung und Überstrom in der 5-V-Versorgung; ESD-Grundschutz an der Stiftleiste J11 |
 | [V2.8.6](V2.8.6/README.md#deutsch) | 26.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | Lötstopplack-Stege von mindestens 0,20 mm (Nennmaß); keine gedruckten Linien auf Pads; überdeckte Kupferflächen; Schaltung und Bauteile wie bei der V2.8.5 |
+| [V2.8.7](V2.8.7/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | breitere Kupferringe der Vias; zwei größere Kupferabstände; kein Aufdruck auf Pads; Schaltung und Bauteile wie bei der V2.8.6 |
 
 **Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.5):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist.
 
@@ -237,6 +240,7 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 - V2.8.1 und V2.8.2: Vor dem 23.12.2026 heruntergeladene Bestückungsdateien für JLCPCB enthalten eine falsche Drehung von C8 und C9 und dürfen nicht verwendet werden. Die Dateien in den Ordnern sind berichtigt.
 - V2.8.2, V2.8.3 und V2.8.4: Eine Messleitung der Strommessung läuft zu nah am Versorgungskupfer, der angezeigte Strom kann zu hoch sein. Die Fertigung dieser Fassungen wird nicht empfohlen; der Fehler ist in der V2.8.5 behoben.
 - V2.8.5: Die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Empfohlen wird die V2.8.6.
+- V2.8.6: Für eine neue Bestellung wird die V2.8.7 empfohlen: Die Kupferringe der Vias sind breiter, und zwei Kupferabstände halten den strengeren Wert ein, den JLCPCB für 2 oz Kupfer nennt (0,16 mm).
 - Die Fertigungsdaten sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Der Ordner `manufacturing` der Fassung weist in einer README darauf hin.
 - Die Dokumente sind in englischer Sprache. Der aufklappbare deutsche Block am Ende jeder Seite enthält den deutschen Text.
 

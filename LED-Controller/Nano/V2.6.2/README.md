@@ -108,7 +108,7 @@ The circuit, the parts, the copper layers, the solder mask and the holes are the
 <details>
 <summary><b>Changes from V2.6.1: Notes</b></summary>
 
-**Known deviation:** the two guide holes of the USB-C connector J3 are 0.06 mm away from the position in the manufacturer drawing. Measured in the manufacturing data, their distances to the slots for the shell are 3.680 mm and 0.500 mm; the drawing states 3.62 mm and 0.56 mm. By calculation with the nominal dimensions the connector still fits. This will be corrected in the next revision.
+**Known deviation:** the two guide holes of the USB-C connector J3 are 0.06 mm away from the position in the manufacturer drawing. Measured in the manufacturing data, their distances to the slots for the shell are 3.680 mm and 0.500 mm; the drawing states 3.62 mm and 0.56 mm. By calculation with the nominal dimensions the connector still fits. This is corrected in [V2.6.3](../V2.6.3/README.md).
 
 </details>
 
@@ -235,7 +235,7 @@ Schaltung, Bauteile, Kupferlagen, Lötstopplack und Bohrungen sind dieselben wie
 <details>
 <summary><b>Änderungen gegenüber der V2.6.1: Anmerkungen</b></summary>
 
-**Bekannte Abweichung:** Die zwei Führungslöcher der USB-C-Buchse J3 liegen 0,06 mm neben dem Maß der Herstellerzeichnung. An den Fertigungsdaten gemessen betragen ihre Abstände zu den Langlöchern für das Gehäuse 3,680 mm und 0,500 mm; die Zeichnung nennt 3,62 mm und 0,56 mm. Nach der Rechnung mit den Nennmaßen passt die Buchse trotzdem. Das wird in der nächsten Fassung behoben.
+**Bekannte Abweichung:** Die zwei Führungslöcher der USB-C-Buchse J3 liegen 0,06 mm neben dem Maß der Herstellerzeichnung. An den Fertigungsdaten gemessen betragen ihre Abstände zu den Langlöchern für das Gehäuse 3,680 mm und 0,500 mm; die Zeichnung nennt 3,62 mm und 0,56 mm. Nach der Rechnung mit den Nennmaßen passt die Buchse trotzdem. Das ist in der [V2.6.3](../V2.6.3/README.md#deutsch) behoben.
 
 </details>
 
