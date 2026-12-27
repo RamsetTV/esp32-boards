@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V1.1 is the current revision of the [USB-C Guard 100](../README.md). Compared with [V1.0](../V1.0/README.md) it is cooled with stock parts: seven small heatsinks and a fan replace the milled heatsink, printed frames on the bottom side show the position of the heatsinks, and the enclosure contains the air duct. New on the board are the supply and the control of the fan and one digital temperature sensor at each connector.
+V1.1 is the second revision of the [USB-C Guard 100](../README.md). Compared with [V1.0](../V1.0/README.md) it is cooled with stock parts: seven small heatsinks and a fan replace the milled heatsink, printed frames on the bottom side show the position of the heatsinks, and the enclosure contains the air duct. New on the board are the supply and the control of the fan and one digital temperature sensor at each connector.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -42,7 +42,7 @@ V1.1 is the current revision of the [USB-C Guard 100](../README.md). Compared wi
 <details>
 <summary><b>Full description</b></summary>
 
-V1.1 is the current revision of the [USB-C Guard 100](../README.md). Compared with [V1.0](../V1.0/README.md) it is cooled with stock parts: seven small heatsinks and a fan replace the milled heatsink, printed frames on the bottom side show the position of the heatsinks, and the enclosure contains the air duct. New on the board are the supply and the control of the fan and one digital temperature sensor at each connector. The power path and the USB lines are the same as in V1.0. The USB-C Guard 100 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan.
+V1.1 is the second revision of the [USB-C Guard 100](../README.md). Compared with [V1.0](../V1.0/README.md) it is cooled with stock parts: seven small heatsinks and a fan replace the milled heatsink, printed frames on the bottom side show the position of the heatsinks, and the enclosure contains the air duct. New on the board are the supply and the control of the fan and one digital temperature sensor at each connector. The power path and the USB lines are the same as in V1.0. The USB-C Guard 100 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan.
 
 </details>
 
@@ -254,7 +254,7 @@ All other GPIOs are not connected.
 
 # USB-C Guard 100 V1.1
 
-Die V1.1 ist die aktuelle Fassung des [USB-C Guard 100](../README.md#deutsch). Gegenüber der [V1.0](../V1.0/README.md#deutsch) wird sie mit handelsüblichen Teilen gekühlt: Sieben kleine Kühlkörper und ein Lüfter ersetzen den gefrästen Kühlkörper, aufgedruckte Rahmen auf der Unterseite zeigen die Lage der Kühlkörper, und das Gehäuse enthält den Luftkanal.
+Die V1.1 ist die zweite Fassung des [USB-C Guard 100](../README.md#deutsch). Gegenüber der [V1.0](../V1.0/README.md#deutsch) wird sie mit handelsüblichen Teilen gekühlt: Sieben kleine Kühlkörper und ein Lüfter ersetzen den gefrästen Kühlkörper, aufgedruckte Rahmen auf der Unterseite zeigen die Lage der Kühlkörper, und das Gehäuse enthält den Luftkanal.
 
 > **⚠️ Warnung**
 >
@@ -292,7 +292,7 @@ Die V1.1 ist die aktuelle Fassung des [USB-C Guard 100](../README.md#deutsch). G
 <details>
 <summary><b>Vollständige Beschreibung</b></summary>
 
-Die V1.1 ist die aktuelle Fassung des [USB-C Guard 100](../README.md#deutsch). Gegenüber der [V1.0](../V1.0/README.md#deutsch) wird sie mit handelsüblichen Teilen gekühlt: Sieben kleine Kühlkörper und ein Lüfter ersetzen den gefrästen Kühlkörper, aufgedruckte Rahmen auf der Unterseite zeigen die Lage der Kühlkörper, und das Gehäuse enthält den Luftkanal. Neu auf der Platine sind die Versorgung und die Steuerung des Lüfters und je ein digitaler Temperaturfühler an beiden Steckverbindern. Der Strompfad und die USB-Leitungen sind gleich wie bei der V1.0. Der USB-C Guard 100 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht sieben kleine Kühlkörper und einen Lüfter.
+Die V1.1 ist die zweite Fassung des [USB-C Guard 100](../README.md#deutsch). Gegenüber der [V1.0](../V1.0/README.md#deutsch) wird sie mit handelsüblichen Teilen gekühlt: Sieben kleine Kühlkörper und ein Lüfter ersetzen den gefrästen Kühlkörper, aufgedruckte Rahmen auf der Unterseite zeigen die Lage der Kühlkörper, und das Gehäuse enthält den Luftkanal. Neu auf der Platine sind die Versorgung und die Steuerung des Lüfters und je ein digitaler Temperaturfühler an beiden Steckverbindern. Der Strompfad und die USB-Leitungen sind gleich wie bei der V1.0. Der USB-C Guard 100 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht sieben kleine Kühlkörper und einen Lüfter.
 
 </details>
 
