@@ -13,8 +13,8 @@ The DMX Mini LAN connects one DMX512 line to the network. The DMX port is galvan
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3/README.md">V1.3</a></td><td align="center">2026‑12‑24</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V1.3/schematic/">Schematic</a> · <a href="V1.3/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3/firmware/README.md">Firmware</a> · <a href="V1.3/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V1.4/README.md">V1.4</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.4/schematic/">Schematic</a> · <a href="V1.4/manufacturing/README.md">Manufacturing data</a> · <a href="V1.4/firmware/README.md">Firmware</a> · <a href="V1.4/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
@@ -78,8 +78,9 @@ Not available: Second DMX channel · Relay, infrared, radio · Bluetooth (\*13).
 | [V1.1](V1.1/README.md) | 2026‑12‑18 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 | [V1.2](V1.2/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 | [V1.3](V1.3/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.4](V1.4/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
-V1.3 is the current revision. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.3/firmware/README.md) of this revision.
+V1.4 is the current revision; circuit and parts are the same as in V1.3. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.4/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -104,8 +105,8 @@ Der DMX Mini LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3/README.md#deutsch">V1.3</a></td><td align="center">24.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V1.3/schematic/">Schaltplan</a> · <a href="V1.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V1.4/README.md#deutsch">V1.4</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.4/schematic/">Schaltplan</a> · <a href="V1.4/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.4/firmware/README.md#deutsch">Firmware</a> · <a href="V1.4/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
@@ -169,8 +170,9 @@ Nicht vorhanden: Zweiter DMX-Kanal · Relais, Infrarot, Funk · Bluetooth (\*13)
 | [V1.1](V1.1/README.md#deutsch) | 18.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 | [V1.2](V1.2/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 | [V1.3](V1.3/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.4](V1.4/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 
-Die V1.3 ist die aktuelle Fassung. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.3/firmware/README.md#deutsch) dieser Fassung.
+Die V1.4 ist die aktuelle Fassung; Schaltung und Bauteile sind dieselben wie bei der V1.3. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.4/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 

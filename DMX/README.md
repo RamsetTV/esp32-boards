@@ -64,7 +64,7 @@ Checked by calculation and design tools, not tested in hardware.
 <b><a href="Mini-LAN/">Mini LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 As Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection<br>
-<sub>Newest revision: V1.3</sub>
+<sub>Newest revision: V1.4</sub>
 </td>
 </tr>
 <tr>
@@ -90,7 +90,7 @@ The values are design values of the revisions in the table and have not been mea
 
 | | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Revision in this table | V1.3 | V1.3 | V1.1 | V1.2 | V1.3 | V1.1 |
+| Revision in this table | V1.3 | V1.3 | V1.1 | V1.2 | V1.4 | V1.1 |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Firmware | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome |
 | DMX channels | 1 | 1 | 2 | 1 | 1 | 2 |
@@ -153,7 +153,7 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 | Variant | Short description | State |
 |---|---|---|
 | [Nano LAN](Nano-LAN/) | 1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3 | Revision V1.2 with the status design. |
-| [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.3 with the status design. |
+| [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.4 with the status design. |
 | [Duo LAN](Duo-LAN/) | as Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.1 with the status design. |
 
 </details>
@@ -208,6 +208,7 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 | [Mini LAN](Mini-LAN/) | [V1.1](Mini-LAN/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/) | [V1.2](Mini-LAN/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/) | [V1.3](Mini-LAN/V1.3/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Mini LAN](Mini-LAN/) | [V1.4](Mini-LAN/V1.4/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/) | [V1.0](Duo-LAN/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/) | [V1.1](Duo-LAN/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
@@ -311,7 +312,7 @@ Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.
 <b><a href="Mini-LAN/README.md#deutsch">Mini LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung<br>
-<sub>Neueste Fassung: V1.3</sub>
+<sub>Neueste Fassung: V1.4</sub>
 </td>
 </tr>
 <tr>
@@ -337,7 +338,7 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 
 | | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Fassung in dieser Tabelle | V1.3 | V1.3 | V1.1 | V1.2 | V1.3 | V1.1 |
+| Fassung in dieser Tabelle | V1.3 | V1.3 | V1.1 | V1.2 | V1.4 | V1.1 |
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Firmware | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome |
 | DMX-Kanäle | 1 | 1 | 2 | 1 | 1 | 2 |
@@ -400,7 +401,7 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
 | [Nano LAN](Nano-LAN/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3 | Fassung V1.2 mit dem Status Entwurf. |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.3 mit dem Status Entwurf. |
+| [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.4 mit dem Status Entwurf. |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.1 mit dem Status Entwurf. |
 
 </details>
@@ -455,6 +456,7 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.1](Mini-LAN/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.2](Mini-LAN/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.3](Mini-LAN/V1.3/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.4](Mini-LAN/V1.4/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.0](Duo-LAN/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.1](Duo-LAN/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
