@@ -18,7 +18,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 <b><a href="Dev/">Dev</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"> <img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Plug-in ESP32 DevKitC (38 pins), supply through USB-C; from V2.6 separate DMX ports for input and output<br>
-<sub>Newest revision: V2.8.1<br>V1.1 is partly tested and has known faults.</sub>
+<sub>Newest revision: V2.8.2<br>V1.1 is partly tested and has known faults.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Pro/"><img src="../images/tiles/ir-rf-controller-pro.jpg" width="100%" alt="3D: Pro"></a><br>
@@ -40,7 +40,7 @@ The values are design values of the revisions in the table and have not been mea
 
 | | Dev | Pro |
 |---|:---:|:---:|
-| Revision in this table | V2.8.1 | V3.1.2 |
+| Revision in this table | V2.8.2 | V3.1.2 |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3, soldered |
 | 3.3 V supply of the board | switching regulator | switching regulator |
 | Size in mm | 94 × 94 | 94 × 94 |
@@ -88,11 +88,11 @@ Not available: Thread · Outputs for addressable LED strips · Current and power
 <details>
 <summary><b>Revisions and available files of each variant</b></summary>
 
-The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.8.1), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (revisions V3.0 to V3.1.2) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
+The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. In the variant IR-RF-Controller Dev (revisions V1.1 to V2.8.2), the ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6 the board has separate DMX ports for input and output. The variant IR-RF-Controller Pro (revisions V3.0 to V3.1.2) carries a soldered ESP32-S3 module instead of the plug-in DevKit and additionally has a network port with Power over Ethernet.
 
 | Variant | Short description | State |
 |---|---|---|
-| [Dev](Dev/) | plug-in ESP32 DevKitC (38 pins), supply through USB-C; from V2.6 separate DMX ports for input and output | Revisions V1.1 (partly verified in hardware), V1.2, V1.3, V1.4, V2.0, V2.1, V2.2, V2.3, V2.4, V2.5, V2.6, V2.7, V2.8 and V2.8.1; all except V1.1 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available for every revision. |
+| [Dev](Dev/) | plug-in ESP32 DevKitC (38 pins), supply through USB-C; from V2.6 separate DMX ports for input and output | Revisions V1.1 (partly verified in hardware), V1.2, V1.3, V1.4, V2.0, V2.1, V2.2, V2.3, V2.4, V2.5, V2.6, V2.7, V2.8, V2.8.1 and V2.8.2; all except V1.1 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available for every revision. |
 | [Pro](Pro/) | soldered ESP32-S3 module, LAN with Power over Ethernet; separate DMX ports for input and output | Revisions V3.0, V3.1, V3.1.1 and V3.1.2, all with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available for every revision. |
 
 </details>
@@ -112,7 +112,7 @@ The IR-RF-Controller controls devices by radio (433 and 868 MHz), by infrared an
 <details>
 <summary><b>Names changed on 2026-12-10, older links</b></summary>
 
-**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/) contains the revisions V1.1 to V2.8.1 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/`](Pro/) contains the revisions V3.0 to V3.1.2 with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards and the manufacturing files of the revisions V1.1 to V2.8, as well as the schematic PDFs of V1.1 to V2.6, carry the name "IR-RF-Controller" without the addition "Dev".
+**Names changed on 2026-12-10.** The revisions are now grouped by variant: the folder [`Dev/`](Dev/) contains the revisions V1.1 to V2.8.2 with a plug-in ESP32 DevKit (IR-RF-Controller Dev, formerly "IR-RF-Controller"), and the folder [`Pro/`](Pro/) contains the revisions V3.0 to V3.1.2 with a soldered ESP32-S3 module (IR-RF-Controller Pro, formerly the folder `V3.0-Pro`). Older links to the folders `V1.1` to `V2.6` and `V3.0-Pro` no longer work. The text printed on the boards and the manufacturing files of the revisions V1.1 to V2.8, as well as the schematic PDFs of V1.1 to V2.6, carry the name "IR-RF-Controller" without the addition "Dev".
 
 </details>
 
@@ -144,7 +144,7 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 <b><a href="Dev/README.md#deutsch">Dev</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"> <img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Gestecktes ESP32 DevKitC (38 Pin), Versorgung über USB-C; ab V2.6 getrennte DMX-Anschlüsse für Eingang und Ausgang<br>
-<sub>Neueste Fassung: V2.8.1<br>V1.1 ist teilweise geprüft und hat bekannte Fehler.</sub>
+<sub>Neueste Fassung: V2.8.2<br>V1.1 ist teilweise geprüft und hat bekannte Fehler.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Pro/README.md#deutsch"><img src="../images/tiles/ir-rf-controller-pro.jpg" width="100%" alt="3D: Pro"></a><br>
@@ -164,7 +164,7 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 
 | | Dev | Pro |
 |---|:---:|:---:|
-| Fassung in dieser Tabelle | V2.8.1 | V3.1.2 |
+| Fassung in dieser Tabelle | V2.8.2 | V3.1.2 |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3, aufgelötet |
 | 3,3-V-Versorgung der Platine | Schaltregler | Schaltregler |
 | Größe in mm | 94 × 94 | 94 × 94 |
@@ -212,11 +212,11 @@ Nicht vorhanden: Thread · Ausgänge für adressierbare LED-Streifen · Messung 
 <details>
 <summary><b>Fassungen und vorhandene Dateien jeder Variante</b></summary>
 
-Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. In der Variante IR-RF-Controller Dev (Fassungen V1.1 bis V2.8.1) wird das Modul ESP32 DevKitC (38 Pin) auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (Fassungen V3.0 bis V3.1.2) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
+Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infrarot und über DMX512. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome. In der Variante IR-RF-Controller Dev (Fassungen V1.1 bis V2.8.2) wird das Modul ESP32 DevKitC (38 Pin) auf Buchsenleisten der Platine gesteckt. Die Platine wird über USB-C mit 5 V versorgt. Ab der Fassung V2.6 hat die Platine getrennte DMX-Anschlüsse für Eingang und Ausgang. Die Variante IR-RF-Controller Pro (Fassungen V3.0 bis V3.1.2) trägt statt des gesteckten DevKits ein aufgelötetes ESP32-S3-Modul und hat zusätzlich einen Netzwerkanschluss mit Power over Ethernet.
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Dev](Dev/README.md#deutsch) | gestecktes ESP32 DevKitC (38 Pin), Versorgung über USB-C; ab V2.6 getrennte DMX-Anschlüsse für Eingang und Ausgang | Fassungen V1.1 (teilweise in Hardware geprüft), V1.2, V1.3, V1.4, V2.0, V2.1, V2.2, V2.3, V2.4, V2.5, V2.6, V2.7, V2.8 und V2.8.1; alle außer der V1.1 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind für jede Fassung vorhanden. |
+| [Dev](Dev/README.md#deutsch) | gestecktes ESP32 DevKitC (38 Pin), Versorgung über USB-C; ab V2.6 getrennte DMX-Anschlüsse für Eingang und Ausgang | Fassungen V1.1 (teilweise in Hardware geprüft), V1.2, V1.3, V1.4, V2.0, V2.1, V2.2, V2.3, V2.4, V2.5, V2.6, V2.7, V2.8, V2.8.1 und V2.8.2; alle außer der V1.1 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind für jede Fassung vorhanden. |
 | [Pro](Pro/README.md#deutsch) | aufgelötetes ESP32-S3-Modul, LAN mit Power over Ethernet; getrennte DMX-Anschlüsse für Eingang und Ausgang | Fassungen V3.0, V3.1, V3.1.1 und V3.1.2, alle mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind für jede Fassung vorhanden. |
 
 </details>
@@ -236,7 +236,7 @@ Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 <details>
 <summary><b>Umbenennung am 10.12.2026, ältere Links</b></summary>
 
-**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/README.md#deutsch) enthält die Fassungen V1.1 bis V2.8.1 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/`](Pro/README.md#deutsch) enthält die Fassungen V3.0 bis V3.1.2 mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen und die Fertigungsdateien der Fassungen V1.1 bis V2.8 sowie die Schaltplan-PDF der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
+**Umbenennung am 10.12.2026.** Die Fassungen sind jetzt nach Varianten geordnet: Der Ordner [`Dev/`](Dev/README.md#deutsch) enthält die Fassungen V1.1 bis V2.8.2 mit gestecktem ESP32 DevKit (IR-RF-Controller Dev, früher „IR-RF-Controller“), und der Ordner [`Pro/`](Pro/README.md#deutsch) enthält die Fassungen V3.0 bis V3.1.2 mit aufgelötetem ESP32-S3-Modul (IR-RF-Controller Pro, früher der Ordner `V3.0-Pro`). Ältere Links auf die Ordner `V1.1` bis `V2.6` und `V3.0-Pro` funktionieren nicht mehr. Der Aufdruck auf den Platinen und die Fertigungsdateien der Fassungen V1.1 bis V2.8 sowie die Schaltplan-PDF der Fassungen V1.1 bis V2.6 tragen den Namen „IR-RF-Controller“ ohne den Zusatz „Dev“.
 
 </details>
 

@@ -13,18 +13,18 @@ The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrare
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.1/README.md">V2.8.1</a></td><td align="center">2026‑12‑21</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.8.1/schematic/">Schematic</a> · <a href="V2.8.1/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.1/firmware/README.md">Firmware</a> · <a href="V2.8.1/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V2.8.2/README.md">V2.8.2</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.8.2/schematic/">Schematic</a> · <a href="V2.8.2/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.2/firmware/README.md">Firmware</a> · <a href="V2.8.2/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/IR-RF-Controller-Dev_V2.8.1_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8.1" width="640">
+<img src="../images/IR-RF-Controller-Dev_V2.8.2_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8.2" width="640">
 
 <img src="../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="480">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.8.1 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.8.2 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 *Photo of revision V1.1 with the ESP32 DevKit and the antennas. Pictures of the other revisions are on the pages of these revisions.*
 
@@ -32,9 +32,9 @@ The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrare
 
 ## Features
 
-| Feature | V1.1 to V2.5 | V2.6 to V2.8.1 |
+| Feature | V1.1 to V2.5 | V2.6 to V2.8.2 |
 |---|:---:|:---:|
-| Preview <sub><sup>*1</sup></sub> | <img src="../images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.5"> | <img src="../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> |
+| Preview <sub><sup>*1</sup></sub> | <img src="../images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.5"> | <img src="../images/IR-RF-Controller-Dev_V2.8.2_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.2"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32 DevKitC (38 pins), plug-in |
 | 3.3 V supply of the board | linear regulator | switching regulator |
 | Wi-Fi (2.4 GHz) | ✅ | ✅ |
@@ -59,17 +59,17 @@ Not available: LAN · Power over Ethernet · Thread · Outputs for addressable L
 <details>
 <summary><b>Notes *1 to *13</b></summary>
 
-<sub>*1 3D view of the newest revision of each column: V2.5 and V2.8.1 (design). The other revisions of a column may look different; their pictures are on the pages of these revisions.</sub><br>
+<sub>*1 3D view of the newest revision of each column: V2.5 and V2.8.2 (design). The other revisions of a column may look different; their pictures are on the pages of these revisions.</sub><br>
 <sub>*2 Bluetooth of the ESP32 module; ESPHome can use it as a Bluetooth proxy for Home Assistant.</sub><br>
 <sub>*3 One CC1101 radio module per frequency, each with its own antenna connector.</sub><br>
 <sub>*4 XLR connectors, galvanically isolated from the rest of the board. V1.1 to V2.5: one transceiver for input and output, the board either sends or receives. From V2.6: separate ports DMX IN and DMX OUT, each with its own transceiver. From V2.8: the isolated DMX supply has a filter (inductor before the DC/DC converter, capacitor across the isolation barrier).</sub><br>
 <sub>*5 Infrared LEDs on the board; from V2.6 four LEDs.</sub><br>
-<sub>*6 V2.6 to V2.8.1: From V2.6 the socket is protected against electrostatic discharge (ESD).</sub><br>
+<sub>*6 V2.6 to V2.8.2: From V2.6 the socket is protected against electrostatic discharge (ESD).</sub><br>
 <sub>*7 For learning the codes of remote controls.</sub><br>
 <sub>*8 Changeover contact (COM, NO, NC) on a 3-pin terminal, for low voltage only. V1.1 to V2.5: up to 24 V. From V2.6, printed on the board: max 30 V DC / 2 A.</sub><br>
-<sub>*9 Pin header J4 for accessories with 3.3 V. V1.1 to V2.5: three GPIOs and 3.3 V. V2.6 to V2.8.1: 3.3 V through a resettable fuse (200 mA hold current), one output (TX), one input (EXT), ESD protection.</sub><br>
-<sub>*10 V1.1 to V2.8.1: supply only, no data. V2.6 to V2.8.1: resettable fuse (2 A hold current) and a protection diode against voltage spikes; a supply of at least 5 V is required.</sub><br>
-<sub>*11 V1.1 to V2.8.1: through the USB port of the plug-in DevKit.</sub><br>
+<sub>*9 Pin header J4 for accessories with 3.3 V. V1.1 to V2.5: three GPIOs and 3.3 V. V2.6 to V2.8.2: 3.3 V through a resettable fuse (200 mA hold current), one output (TX), one input (EXT), ESD protection.</sub><br>
+<sub>*10 V1.1 to V2.8.2: supply only, no data. V2.6 to V2.8.2: resettable fuse (2 A hold current) and a protection diode against voltage spikes; a supply of at least 5 V is required.</sub><br>
+<sub>*11 V1.1 to V2.8.2: through the USB port of the plug-in DevKit.</sub><br>
 <sub>*12 The board measures the current of the isolated supply of DMX OUT. On a short circuit or a wiring fault the firmware switches the transmitter off and tries again after 30 seconds. Only from V2.8.1, not on V2.6 to V2.8; design values, not measured.</sub><br>
 <sub>*13 GPIO36 measures the 5 V supply through a voltage divider; the jumper JP1 selects between this measurement and an input on the expansion header.</sub>
 
@@ -77,7 +77,7 @@ Not available: LAN · Power over Ethernet · Thread · Outputs for addressable L
 
 Board size: 94 × 94 mm (all revisions).
 
-The values for V2.6 to V2.8.1 are design values. Connectors, pin assignment and notes are on the page [V2.6](V2.6/README.md); V2.7 has the same circuit as V2.6; V2.8 adds the filter in the isolated DMX supply, V2.8.1 the current measurement of DMX OUT.
+The values for V2.6 to V2.8.2 are design values. Connectors, pin assignment and notes are on the page [V2.6](V2.6/README.md); V2.7 has the same circuit as V2.6; V2.8 adds the filter in the isolated DMX supply, V2.8.1 the current measurement of DMX OUT.
 
 A comparison with the variant [Pro](../Pro/README.md) is on the page [IR-RF-Controller](../README.md).
 
@@ -99,6 +99,7 @@ A comparison with the variant [Pro](../Pro/README.md) is on the page [IR-RF-Cont
 | [V2.7](V2.7/README.md) | 2026‑12‑13 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna, also for a DevKitC with the wide module; smaller solder mask openings at the USB-C socket; larger pads at J1 and SW2; one ground track of the DMX part wider |
 | [V2.8](V2.8/README.md) | 2026‑12‑17 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | no tracks on the top side below the radio modules, more ground vias at the modules, additional capacitor at a radio module, filter in the supply of the isolated DMX converter, land pattern of the 868 MHz module per data sheet, polarity marks of the infrared LEDs, new silkscreen |
 | [V2.8.1](V2.8.1/README.md) | 2026‑12‑21 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | current measurement of DMX OUT with switch-off on a short circuit, DMX ports marked ISO, protection diodes with a lower capacitance, X7R ceramic capacitors, silk screen no longer on pads |
+| [V2.8.2](V2.8.2/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V2.8.1; longer slots for the metal tabs of the slide switch SW2; guide holes of the USB-C connector corrected |
 
 The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3. The newest revision of the line V1 is [V1.4](V1.4/README.md).
 
@@ -132,8 +133,8 @@ The revisions V1.x and V2.x are two development lines. V1.3 continues the line o
 - The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - The technical documentation in [`docs/`](../docs/) describes V1.2 and lists the differences from V1.1.
 - Each revision has its own folder `enclosure/` with the print files and source files for the 3D-printed enclosure of this revision. The overview of all enclosures of the Dev and the Pro is in the folder [`IR-RF-Controller/enclosure/`](../enclosure/README.md).
-- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V1.1 to V2.0, V2.1 to V2.5 and V2.6 to V2.8; the file names carry the first revision of each group. V2.8.1 has its own configuration with the current measurement of DMX OUT. The configurations of V1.1 to V2.5 are derived from that of V2.6. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
-- The schematic PDFs of V1.1 to V2.1 and the technical documentation in [`docs/`](../docs/) are in German. The schematic PDFs of V1.4 and V2.6 to V2.8.1 and the calculations of V2.0 and V2.1 are in English; the pages and the calculations contain the German text in a collapsible block.
+- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V1.1 to V2.0, V2.1 to V2.5 and V2.6 to V2.8; the file names carry the first revision of each group. V2.8.1 and V2.8.2 have their own configuration with the current measurement of DMX OUT. The configurations of V1.1 to V2.5 are derived from that of V2.6. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
+- The schematic PDFs of V1.1 to V2.1 and the technical documentation in [`docs/`](../docs/) are in German. The schematic PDFs of V1.4 and V2.6 to V2.8.2 and the calculations of V2.0 and V2.1 are in English; the pages and the calculations contain the German text in a collapsible block.
 
 </details>
 
@@ -160,18 +161,18 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.1/README.md#deutsch">V2.8.1</a></td><td align="center">21.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.1/schematic/">Schaltplan</a> · <a href="V2.8.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.1/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V2.8.2/README.md#deutsch">V2.8.2</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.2/schematic/">Schaltplan</a> · <a href="V2.8.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.2/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/IR-RF-Controller-Dev_V2.8.1_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1" width="640">
+<img src="../images/IR-RF-Controller-Dev_V2.8.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.2" width="640">
 
 <img src="../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Foto des IR-RF-Controllers, Fassung V1.1" width="480">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.8.1 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.8.2 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 *Foto der Fassung V1.1 mit dem ESP32 DevKit und den Antennen. Bilder der übrigen Fassungen stehen auf den Seiten dieser Fassungen.*
 
@@ -179,9 +180,9 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 ## Funktionen
 
-| Funktion | V1.1 bis V2.5 | V2.6 bis V2.8.1 |
+| Funktion | V1.1 bis V2.5 | V2.6 bis V2.8.2 |
 |---|:---:|:---:|
-| Vorschau <sub><sup>*1</sup></sub> | <img src="../images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.5"> | <img src="../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> |
+| Vorschau <sub><sup>*1</sup></sub> | <img src="../images/IR-RF-Controller-Dev_V2.5_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.5"> | <img src="../images/IR-RF-Controller-Dev_V2.8.2_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.2"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32 DevKitC (38 Pin), gesteckt |
 | 3,3-V-Versorgung der Platine | Linearregler | Schaltregler |
 | WLAN (2,4 GHz) | ✅ | ✅ |
@@ -206,17 +207,17 @@ Nicht vorhanden: LAN · Power over Ethernet · Thread · Ausgänge für adressie
 <details>
 <summary><b>Anmerkungen *1 bis *13</b></summary>
 
-<sub>*1 3D-Ansicht der neuesten Fassung jeder Spalte: V2.5 und V2.8.1 (Entwurf). Die anderen Fassungen einer Spalte können abweichen; ihre Bilder stehen auf den Seiten dieser Fassungen.</sub><br>
+<sub>*1 3D-Ansicht der neuesten Fassung jeder Spalte: V2.5 und V2.8.2 (Entwurf). Die anderen Fassungen einer Spalte können abweichen; ihre Bilder stehen auf den Seiten dieser Fassungen.</sub><br>
 <sub>*2 Bluetooth des ESP32-Moduls; ESPHome kann es als Bluetooth-Proxy für Home Assistant nutzen.</sub><br>
 <sub>*3 Ein Funkmodul CC1101 je Frequenz, jedes mit eigenem Antennenanschluss.</sub><br>
 <sub>*4 XLR-Anschlüsse, galvanisch vom Rest der Platine getrennt. V1.1 bis V2.5: ein Baustein für Eingang und Ausgang, die Platine sendet oder empfängt. Ab V2.6: getrennte Anschlüsse DMX IN und DMX OUT mit je einem eigenen Baustein. Ab V2.8: Die getrennte DMX-Versorgung hat ein Filter (Spule vor dem Gleichspannungswandler, Kondensator über die Trennstelle).</sub><br>
 <sub>*5 Infrarot-LEDs auf der Platine; ab V2.6 vier LEDs.</sub><br>
-<sub>*6 V2.6 bis V2.8.1: Ab V2.6 ist die Buchse gegen elektrostatische Entladung (ESD) geschützt.</sub><br>
+<sub>*6 V2.6 bis V2.8.2: Ab V2.6 ist die Buchse gegen elektrostatische Entladung (ESD) geschützt.</sub><br>
 <sub>*7 Zum Anlernen der Codes von Fernbedienungen.</sub><br>
 <sub>*8 Wechselkontakt (COM, NO, NC) an einer 3-poligen Klemme, nur für Kleinspannung. V1.1 bis V2.5: bis 24 V. Ab V2.6 Aufdruck auf der Platine: max. 30 V DC / 2 A.</sub><br>
-<sub>*9 Stiftleiste J4 für Zubehör mit 3,3 V. V1.1 bis V2.5: drei GPIOs und 3,3 V. V2.6 bis V2.8.1: 3,3 V über eine rückstellende Sicherung (Haltestrom 200 mA), ein Ausgang (TX), ein Eingang (EXT), ESD-Schutz.</sub><br>
-<sub>*10 V1.1 bis V2.8.1: nur Versorgung, keine Daten. V2.6 bis V2.8.1: rückstellende Sicherung (Haltestrom 2 A) und eine Schutzdiode gegen Spannungsspitzen; eine Versorgung von mindestens 5 V ist erforderlich.</sub><br>
-<sub>*11 V1.1 bis V2.8.1: über den USB-Anschluss des gesteckten DevKits.</sub><br>
+<sub>*9 Stiftleiste J4 für Zubehör mit 3,3 V. V1.1 bis V2.5: drei GPIOs und 3,3 V. V2.6 bis V2.8.2: 3,3 V über eine rückstellende Sicherung (Haltestrom 200 mA), ein Ausgang (TX), ein Eingang (EXT), ESD-Schutz.</sub><br>
+<sub>*10 V1.1 bis V2.8.2: nur Versorgung, keine Daten. V2.6 bis V2.8.2: rückstellende Sicherung (Haltestrom 2 A) und eine Schutzdiode gegen Spannungsspitzen; eine Versorgung von mindestens 5 V ist erforderlich.</sub><br>
+<sub>*11 V1.1 bis V2.8.2: über den USB-Anschluss des gesteckten DevKits.</sub><br>
 <sub>*12 Die Platine misst den Strom der getrennten Versorgung von DMX OUT. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Sender ab und versucht es nach 30 Sekunden erneut. Erst ab der V2.8.1, nicht bei der V2.6 bis V2.8; Auslegungswerte, nicht gemessen.</sub><br>
 <sub>*13 GPIO36 misst die 5-V-Versorgung über einen Spannungsteiler; der Jumper JP1 wählt zwischen dieser Messung und einem Eingang am Erweiterungsanschluss.</sub>
 
@@ -224,7 +225,7 @@ Nicht vorhanden: LAN · Power over Ethernet · Thread · Ausgänge für adressie
 
 Größe der Platine: 94 × 94 mm (alle Fassungen).
 
-Die Werte für V2.6 bis V2.8.1 sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf der Seite [V2.6](V2.6/README.md#deutsch); die V2.7 hat dieselbe Schaltung wie die V2.6, die V2.8 hat zusätzlich das Filter in der getrennten DMX-Versorgung, die V2.8.1 die Strommessung an DMX OUT.
+Die Werte für V2.6 bis V2.8.2 sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf der Seite [V2.6](V2.6/README.md#deutsch); die V2.7 hat dieselbe Schaltung wie die V2.6, die V2.8 hat zusätzlich das Filter in der getrennten DMX-Versorgung, die V2.8.1 die Strommessung an DMX OUT.
 
 Ein Vergleich mit der Variante [Pro](../Pro/README.md#deutsch) steht auf der Seite [IR-RF-Controller](../README.md#deutsch).
 
@@ -246,6 +247,7 @@ Ein Vergleich mit der Variante [Pro](../Pro/README.md#deutsch) steht auf der Sei
 | [V2.7](V2.7/README.md#deutsch) | 13.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; kleinere Lötstopplack-Öffnungen an der USB-C-Buchse; größere Pads an J1 und SW2; eine Masseleitung des DMX-Teils breiter |
 | [V2.8](V2.8/README.md#deutsch) | 17.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | keine Leitungen auf der Oberseite unter den Funkmodulen, mehr Masse-Vias an den Modulen, zusätzlicher Kondensator an einem Funkmodul, Filter in der Versorgung des getrennten DMX-Wandlers, Lötpads des 868-MHz-Moduls nach Datenblatt, Polungsmarken der Infrarot-LEDs, neue Beschriftung |
 | [V2.8.1](V2.8.1/README.md#deutsch) | 21.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | Strommessung an DMX OUT mit Abschaltung bei Kurzschluss, DMX-Anschlüsse mit ISO beschriftet, Schutzdioden mit kleinerer Kapazität, Keramikkondensatoren X7R, Beschriftung nicht mehr auf Lötflächen |
+| [V2.8.2](V2.8.2/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V2.8.1; längere Schlitze für die Metalllaschen des Schiebeschalters SW2; Führungslöcher der USB-C-Buchse berichtigt |
 
 Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3 führt die Linie der V1.1 fort. Die V2.0 ist ein überarbeiteter Entwurf, der von der V1.3 ausgeht. Die neueste Fassung der Linie V1 ist die [V1.4](V1.4/README.md#deutsch).
 
@@ -279,8 +281,8 @@ Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3 führt die Li
 - Die Fertigungsdaten der Fassungen mit dem Status Entwurf sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die technische Dokumentation im Ordner [`docs/`](../docs/) beschreibt die V1.2 und nennt die Unterschiede zur V1.1.
 - Jede Fassung hat einen eigenen Ordner `enclosure/` mit den Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung. Die Übersicht über alle Gehäuse der Dev und der Pro steht im Ordner [`IR-RF-Controller/enclosure/`](../enclosure/README.md#deutsch).
-- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V1.1 bis V2.0, V2.1 bis V2.5 und V2.6 bis V2.8; die Dateinamen tragen die erste Fassung der jeweiligen Gruppe. Die V2.8.1 hat eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Konfigurationen der V1.1 bis V2.5 sind von der Konfiguration der V2.6 abgeleitet. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
-- Die Schaltplan-PDF der V1.1 bis V2.1 und die technische Dokumentation in [`docs/`](../docs/) sind deutsch. Die Schaltplan-PDF der V1.4 und V2.6 bis V2.8.1 und die Berechnungen der V2.0 und V2.1 sind englisch; die Seiten und die Berechnungen enthalten den deutschen Text in einem Block zum Aufklappen.
+- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V1.1 bis V2.0, V2.1 bis V2.5 und V2.6 bis V2.8; die Dateinamen tragen die erste Fassung der jeweiligen Gruppe. Die V2.8.1 und die V2.8.2 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Konfigurationen der V1.1 bis V2.5 sind von der Konfiguration der V2.6 abgeleitet. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
+- Die Schaltplan-PDF der V1.1 bis V2.1 und die technische Dokumentation in [`docs/`](../docs/) sind deutsch. Die Schaltplan-PDF der V1.4 und V2.6 bis V2.8.2 und die Berechnungen der V2.0 und V2.1 sind englisch; die Seiten und die Berechnungen enthalten den deutschen Text in einem Block zum Aufklappen.
 
 </details>
 
