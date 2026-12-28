@@ -17,16 +17,6 @@ The DMX Duo LAN connects two DMX512 lines to the network. Both DMX ports are gal
 <tr><td colspan="3"><b>Files:</b> <a href="V1.2/schematic/">Schematic</a> · <a href="V1.2/manufacturing/README.md">Manufacturing data</a> · <a href="V1.2/firmware/README.md">Firmware</a> · <a href="V1.2/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<table>
-<tr><td colspan="4"><b>Status marks</b></td></tr>
-<tr>
-<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
-</tr>
-</table>
-
 <img src="../images/DMX-Duo-LAN_V1.2_3d.png" alt="3D view of the DMX Duo LAN V1.2" width="640">
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
@@ -126,16 +116,6 @@ Der DMX Duo LAN verbindet zwei DMX512-Leitungen mit dem Netzwerk. Beide DMX-Ansc
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
 <tr><td align="center"><a href="V1.2/README.md#deutsch">V1.2</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.2/schematic/">Schaltplan</a> · <a href="V1.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.2/firmware/README.md#deutsch">Firmware</a> · <a href="V1.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
-</table>
-
-<table>
-<tr><td colspan="4"><b>Statusmarken</b></td></tr>
-<tr>
-<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
-</tr>
 </table>
 
 <img src="../images/DMX-Duo-LAN_V1.2_3d.png" alt="3D-Ansicht des DMX Duo LAN V1.2" width="640">

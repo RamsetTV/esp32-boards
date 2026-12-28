@@ -48,16 +48,6 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 </tr>
 </table>
 
-<table>
-<tr><td colspan="4"><b>Status marks</b></td></tr>
-<tr>
-<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
-</tr>
-</table>
-
 ## Comparison
 
 The values are design values of the revisions in the table and have not been measured on a board.
@@ -254,16 +244,6 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 8 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul, Ethernet<br>
 <sub>Neueste Fassung: V2.7.7</sub>
 </td>
-</tr>
-</table>
-
-<table>
-<tr><td colspan="4"><b>Statusmarken</b></td></tr>
-<tr>
-<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
 </tr>
 </table>
 

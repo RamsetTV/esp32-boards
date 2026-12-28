@@ -55,15 +55,6 @@ Hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V)
 <sub>Newest revision: V1.0</sub>
 </td>
 <td width="50%" valign="top">
-<b>Status marks</b><br><br>
-<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Checked by calculation and design tools, not tested in hardware.<br><br>
-<img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
-A part of the functions is tested in hardware. Known faults are listed.<br><br>
-<img src="../images/status/tested.svg" height="20" alt="TESTED"><br>
-All functions are tested in hardware.<br><br>
-<img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
-No longer developed, not recommended for new builds.
 </td>
 </tr>
 </table>
@@ -265,15 +256,6 @@ Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), US
 <sub>Neueste Fassung: V1.0</sub>
 </td>
 <td width="50%" valign="top">
-<b>Statusmarken</b><br><br>
-<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.<br><br>
-<img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
-Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.<br><br>
-<img src="../images/status/tested.svg" height="20" alt="TESTED"><br>
-Alle Funktionen sind in Hardware geprüft.<br><br>
-<img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
-Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.
 </td>
 </tr>
 </table>

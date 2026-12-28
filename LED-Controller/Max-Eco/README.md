@@ -19,16 +19,6 @@ The LED-Controller Max Eco is the Max Eco Dev with a soldered ESP32-S3 module an
 <tr><td colspan="3"><b>Files:</b> <a href="V2.6/schematic/">Schematic</a> · <a href="V2.6/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6/firmware/README.md">Firmware</a></td></tr>
 </table>
 
-<table>
-<tr><td colspan="4"><b>Status marks</b></td></tr>
-<tr>
-<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
-</tr>
-</table>
-
 <img src="../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D view of the LED-Controller Max Eco V2.6" width="640">
 
 <details>
@@ -132,16 +122,6 @@ Der LED-Controller Max Eco ist die Max Eco Dev mit aufgelötetem Modul ESP32-S3 
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
 <tr><td align="center"><a href="V2.6/README.md#deutsch">V2.6</a></td><td align="center">12.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.6/schematic/">Schaltplan</a> · <a href="V2.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6/firmware/README.md#deutsch">Firmware</a></td></tr>
-</table>
-
-<table>
-<tr><td colspan="4"><b>Statusmarken</b></td></tr>
-<tr>
-<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
-</tr>
 </table>
 
 <img src="../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco V2.6" width="640">
