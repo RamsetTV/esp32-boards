@@ -29,7 +29,7 @@ No further parts are needed.
 ## Properties of this board revision
 
 - **Plug J2 (XUNPU TYPE-C-978-WFRP24):** a closed collar in one piece with the base surrounds the metal shell of the plug. It takes forces from the cable into the enclosure and relieves the solder joints. The collar alone withstands about 6 N at the cable end (calculated). 7.5 mm of the plug are free; at least 6.55 mm are required (GCT drawing USB4155).
-- **Receptacle J1 (Hirose CX90B2-24P):** the face of the receptacle lies 0.7 mm behind the end face of the enclosure (permitted: 1.85 mm, GCT drawing USB4105). The housing of the cable plug stays completely outside, so its size is not limited.
+- **Receptacle J1 (Hirose CX90B2-24P):** the receptacle lies in the middle of a recess in the end face. The recess is a rectangle with rounded corners, 12.8 × 6.8 mm and 0.5 mm deep, with a chamfered edge. At the top it is open towards the face of the lid, because the enclosure is not high enough for a closed edge. The face of the receptacle lies 0.2 mm behind the bottom of the recess and 0.7 mm behind the end face (permitted: 1.85 mm, GCT drawing USB4105). A cable plug with the largest housing according to the USB Type-C specification (12.35 × 6.5 mm) fits into the recess. A larger housing stays in front of the end face and can still be plugged in completely.
 - **Antenna:** the antenna of the ESP module lies in a nose on the long side that consists only of plastic. The air gap is 1.5 mm at the sides and in front, 1.2 mm above and 1.6 mm below.
 - **Programming pads TP1 to TP6:** 6 holes with a diameter of 1.7 mm in the base, pitch 2.54 mm, for spring contacts up to about 1.5 mm. An engraved arrow marks the first hole (GND); then follow 3V3, EN, IO9, RX and TX.
 - **LED1:** a light shaft with a bore of 1.8 mm reaches from the lid down to 0.4 mm above the LED.
@@ -93,6 +93,7 @@ openscad -o guard60_lid.stl -D "part=\"lid\"" guard60.scad
 
 - Base and lid were checked against the 3D model of the assembled board and all part bodies with their maximum dimensions: no part touches the enclosure. The smallest gap between a part and the enclosure is 0.30 mm, without the connectors.
 - The receptacle and the plug were checked with their nominal and their maximum dimensions from the drawings of the manufacturers.
+- The recess at the receptacle was checked with a plug housing of 12.35 × 6.5 mm.
 - The insertion of the board into the base was checked in 7 positions; the shell of the plug can graze the collar.
 
 </details>
@@ -144,7 +145,7 @@ Weitere Teile sind nicht nötig.
 ## Eigenschaften dieser Fassung der Platine
 
 - **Stecker J2 (XUNPU TYPE-C-978-WFRP24):** ein geschlossener Kragen, der mit dem Boden ein Stück bildet, umfasst die Blechhülse des Steckers. Er leitet Kräfte vom Kabel in das Gehäuse und entlastet die Lötstellen. Der Kragen allein hält etwa 6 N am Kabelende aus (berechnet). 7,5 mm des Steckers sind frei; mindestens 6,55 mm sind nötig (Zeichnung GCT USB4155).
-- **Buchse J1 (Hirose CX90B2-24P):** die Vorderkante der Buchse liegt 0,7 mm hinter der Stirnfläche des Gehäuses (zulässig: 1,85 mm, Zeichnung GCT USB4105). Das Gehäuse des Kabelsteckers bleibt ganz außen, seine Größe ist deshalb nicht begrenzt.
+- **Buchse J1 (Hirose CX90B2-24P):** die Buchse liegt in der Mitte einer Mulde in der Stirnfläche. Die Mulde ist ein Rechteck mit runden Ecken, 12,8 × 6,8 mm groß und 0,5 mm tief, mit gefaster Kante. Oben ist sie zur Deckfläche hin offen, weil das Gehäuse für einen geschlossenen Rand nicht hoch genug ist. Die Vorderkante der Buchse liegt 0,2 mm hinter dem Boden der Mulde und 0,7 mm hinter der Stirnfläche (zulässig: 1,85 mm, Zeichnung GCT USB4105). Ein Kabelstecker mit dem größten Griff nach der USB-Type-C-Spezifikation (12,35 × 6,5 mm) passt in die Mulde. Ein größerer Griff bleibt vor der Stirnfläche und lässt sich trotzdem ganz einstecken.
 - **Antenne:** die Antenne des ESP-Moduls liegt in einer Nase an der Längsseite, die nur aus Kunststoff besteht. Der Luftspalt ist seitlich und vorn 1,5 mm, oben 1,2 mm und unten 1,6 mm groß.
 - **Programmierpads TP1 bis TP6:** 6 Löcher mit 1,7 mm Durchmesser im Boden, Raster 2,54 mm, für Federkontakte bis etwa 1,5 mm. Ein vertiefter Pfeil markiert das erste Loch (GND); danach folgen 3V3, EN, IO9, RX und TX.
 - **LED1:** ein Lichtschacht mit 1,8 mm Bohrung reicht vom Deckel bis 0,4 mm über die LED.
@@ -208,6 +209,7 @@ openscad -o guard60_lid.stl -D "part=\"lid\"" guard60.scad
 
 - Boden und Deckel wurden mit dem 3D-Modell der bestückten Platine und allen Bauteilkörpern in ihren Höchstmaßen verglichen: kein Bauteil berührt das Gehäuse. Der kleinste Abstand zwischen einem Bauteil und dem Gehäuse beträgt 0,30 mm, ohne die Steckverbinder.
 - Buchse und Stecker wurden mit den Nennmaßen und den Höchstmaßen aus den Zeichnungen der Hersteller geprüft.
+- Die Mulde an der Buchse wurde mit einem Steckergriff von 12,35 × 6,5 mm geprüft.
 - Das Einschieben der Platine in den Boden wurde in 7 Stellungen geprüft; die Hülse des Steckers kann den Kragen streifen.
 
 </details>

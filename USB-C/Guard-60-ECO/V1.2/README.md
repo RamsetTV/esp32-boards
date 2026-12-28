@@ -189,8 +189,9 @@ All other GPIOs are not connected.
 - The two ground pads next to the guide holes of the USB-C connector J1 are 0.03 mm shorter. The distance between hole and copper is 0.205 mm instead of 0.175 mm; JLCPCB requires 0.20 mm.
 - A printed mark or line of a neighbouring part no longer lies on a solder pad (one place). <sub><sup>*1</sup></sub>
 - The new revision number is printed on the board.
+- Enclosure: the receptacle J1 lies in a recess with rounded corners. Base and lid are new, the outer dimensions are unchanged.
 
-The circuit, the parts, the part positions, the dimensions and the enclosure are the same as in V1.1. The firmware differs only in the revision number that it reports. The [changes of V1.1](../V1.1/README.md#changes-compared-with-v10) compared with V1.0 apply: solder paste on the shell tabs of J1 and a watchdog in the firmware.
+The circuit, the parts, the part positions and the dimensions are the same as in V1.1. The firmware differs only in the revision number that it reports. The [changes of V1.1](../V1.1/README.md#changes-compared-with-v10) compared with V1.0 apply: solder paste on the shell tabs of J1 and a watchdog in the firmware.
 
 <details>
 <summary><b>Notes *1</b></summary>
@@ -403,8 +404,9 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - Die zwei Massepads neben den Führungslöchern der USB-C-Buchse J1 sind 0,03 mm kürzer. Der Abstand zwischen Loch und Kupfer beträgt 0,205 mm statt 0,175 mm; JLCPCB verlangt 0,20 mm.
 - Eine gedruckte Marke oder Linie eines Nachbarbauteils liegt nicht mehr auf einer Lötfläche (eine Stelle). <sub><sup>*1</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine gedruckt.
+- Gehäuse: die Buchse J1 liegt in einer Mulde mit runden Ecken. Boden und Deckel sind neu, die Außenmaße sind unverändert.
 
-Schaltung, Bauteile, Bauteillagen, Maße und Gehäuse sind dieselben wie bei der V1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V1.1](../V1.1/README.md#deutsch) gegenüber der V1.0: Lotpaste an den Laschen von J1 und ein Watchdog in der Firmware.
+Schaltung, Bauteile, Bauteillagen und Maße sind dieselben wie bei der V1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V1.1](../V1.1/README.md#deutsch) gegenüber der V1.0: Lotpaste an den Laschen von J1 und ein Watchdog in der Firmware.
 
 <details>
 <summary><b>Anmerkungen *1</b></summary>

@@ -187,8 +187,9 @@ All other GPIOs are not connected.
 - Four vias at the connector J1 have an outer diameter of 0.452 mm instead of 0.447 mm and are moved by a few micrometres. JLCPCB charges extra below 0.45 mm.
 - A printed mark or line of a neighbouring part no longer lies on a solder pad (3 places). The mark for pin 1 is moved and smaller. <sub><sup>*1</sup></sub>
 - The new revision number is printed on the board.
+- Enclosure: the receptacle J1 lies in a recess with rounded corners. Base and lid are new, the outer dimensions are unchanged.
 
-The circuit, the parts, the part positions, the dimensions and the enclosure are the same as in V1.1. The firmware differs only in the revision number that it reports. The [changes of V1.1](../V1.1/README.md#changes-compared-with-v10) compared with V1.0 apply, including the connected ground contacts of the plug J2.
+The circuit, the parts, the part positions and the dimensions are the same as in V1.1. The firmware differs only in the revision number that it reports. The [changes of V1.1](../V1.1/README.md#changes-compared-with-v10) compared with V1.0 apply, including the connected ground contacts of the plug J2.
 
 <details>
 <summary><b>Notes *1</b></summary>
@@ -398,8 +399,9 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - Vier Vias an der Buchse J1 haben 0,452 mm statt 0,447 mm Außendurchmesser und sind um wenige Mikrometer versetzt. Unter 0,45 mm berechnet JLCPCB einen Aufpreis.
 - Eine gedruckte Marke oder Linie eines Nachbarbauteils liegt nicht mehr auf einer Lötfläche (3 Stellen). Die Marke für Stift 1 ist versetzt und kleiner. <sub><sup>*1</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine gedruckt.
+- Gehäuse: die Buchse J1 liegt in einer Mulde mit runden Ecken. Boden und Deckel sind neu, die Außenmaße sind unverändert.
 
-Schaltung, Bauteile, Bauteillagen, Maße und Gehäuse sind dieselben wie bei der V1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V1.1](../V1.1/README.md#deutsch) gegenüber der V1.0 einschließlich der angeschlossenen Massekontakte des Steckers J2.
+Schaltung, Bauteile, Bauteillagen und Maße sind dieselben wie bei der V1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V1.1](../V1.1/README.md#deutsch) gegenüber der V1.0 einschließlich der angeschlossenen Massekontakte des Steckers J2.
 
 <details>
 <summary><b>Anmerkungen *1</b></summary>

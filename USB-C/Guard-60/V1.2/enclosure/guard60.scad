@@ -5,6 +5,7 @@ heatsink = false;
 BX = 54; BY = 16;
 H_in = 3.6;                       // inner height above the board
 j1_y = 6.0; j1_top = 3.17;        // receptacle CX90B2-24P: centre line, height
+j1_face = -0.5; j1_zc = 1.59;       // receptacle: x of the face, height of its centre above the board
 j2_y = 6.0; plug = "XUNPU";       // plug TYPE-C-978-WFRP24
 ant_x = 40.95; ant_yb = 4.8;      // module centre line, inner module edge
 led = [39.5, 1.0];

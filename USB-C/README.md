@@ -85,6 +85,7 @@ The values are design values of the revisions in the table and have not been mea
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
+| Preview | <a href="Guard-60-ECO/"><img src="images/preview/Guard-60-ECO.png" width="130" alt="3D view: USB-C Guard 60 ECO V1.2"></a> | <a href="Guard-60/"><img src="images/preview/Guard-60.png" width="130" alt="3D view: USB-C Guard 60 V1.2"></a> | <a href="Guard-100/"><img src="images/preview/Guard-100.png" width="130" alt="3D view: USB-C Guard 100 V1.2"></a> | <a href="Guard-240/"><img src="images/preview/Guard-240.png" width="130" alt="3D view: USB-C Guard 240 V1.2"></a> |
 | Revision in this table | V1.2 | V1.2 | V1.2 | V1.2 |
 | Voltage | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 48 V (EPR) |
 | Largest current <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
@@ -278,6 +279,7 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
+| Vorschau | <a href="Guard-60-ECO/README.md#deutsch"><img src="images/preview/Guard-60-ECO.png" width="130" alt="3D-Ansicht: USB-C Guard 60 ECO V1.2"></a> | <a href="Guard-60/README.md#deutsch"><img src="images/preview/Guard-60.png" width="130" alt="3D-Ansicht: USB-C Guard 60 V1.2"></a> | <a href="Guard-100/README.md#deutsch"><img src="images/preview/Guard-100.png" width="130" alt="3D-Ansicht: USB-C Guard 100 V1.2"></a> | <a href="Guard-240/README.md#deutsch"><img src="images/preview/Guard-240.png" width="130" alt="3D-Ansicht: USB-C Guard 240 V1.2"></a> |
 | Fassung in dieser Tabelle | V1.2 | V1.2 | V1.2 | V1.2 |
 | Spannung | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 48 V (EPR) |
 | Größter Strom <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |

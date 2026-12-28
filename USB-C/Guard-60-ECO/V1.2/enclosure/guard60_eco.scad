@@ -5,6 +5,7 @@ heatsink = false;
 BX = 74; BY = 18;
 H_in = 3.7;
 j1_y = 5.2; j1_top = 3.31;        // receptacle GCT USB4105-GF-A-120
+j1_face = 0; j1_zc = 1.73;       // receptacle: x of the face, height of its centre above the board
 j2_y = 5.2; plug = "XUNPU";
 ant_x = 42.0; ant_yb = 6.8;
 led = [49.6, 12.6];

@@ -30,6 +30,13 @@ joint_z = 0.15;   // vertical gap between base and lid at the end walls
 snap_h  = 0.30;   // height of the snap ridge (overlap = snap_h - lap_g)
 snap_l  = 10;
 j1_wall = 1.0;    // end wall at the receptacle; the receptacle face stays at most 1.2 mm behind it
+// recess around the receptacle opening: rounded rectangle centred on the receptacle, for cable plugs up to 12.35 x 6.5 mm (USB Type-C specification)
+rec_w = 12.8; rec_h = 6.8; rec_r = 2.0;
+rec_ch   = 0.3;                                  // chamfer of the outer edge
+rec_gap  = 0.2;                                  // the receptacle face lies this far behind the bottom of the recess
+rec_lip  = 0.5;                                  // smallest wall between the recess and the edge of the board
+rec_wall = 0.8;                                  // wall behind the bottom of the recess, beside and above the receptacle
+j1_corner = 1.0;                                 // radius of the two outer corners at the receptacle end: keeps the end face flat beside the recess
 
 z_pb = heatsink ? 3.05 : 1.85;      // board bottom side
 z_pt = z_pb + pcb_h;                // board top side
@@ -44,15 +51,18 @@ plug_free = 7.5;                                 // free length of the plug shel
 slide_in  = plug_over + 0.5;                     // travel of the board when it is slid into the collar
 z_s2 = z_ri - 0.2;                               // the base carries the whole end wall at the plug
 xo0 = -c_x - j1_wall;
+rec_x = j1_face - rec_gap;                       // bottom of the recess
+rec_z = z_pt + j1_zc;                            // centre of the recess = centre of the receptacle
 xo1 = BX + plug_over - plug_free;
 yo0 = -c_y - wall_y;
+j1_s0 = j1_y - rec_w / 2 - 0.6 < yo0 + 0.9 ? yo0 - 1 : min(-c_y, j1_y - rec_w / 2 - 0.6);   // the joint between base and lid runs straight across the recess
 yo1 = BY + c_y + wall_y;
 nx0 = ant_x - 6.6 - air_n;  nx1 = ant_x + 6.6 + air_n;
 ny1 = BY + 5.4 + air_n;
 
 // ---------- 2D ----------
 module cav2d() { translate([-c_x, -c_y]) square([BX + 2 * c_x, BY + 2 * c_y]); translate([nx0, BY - 1]) square([nx1 - nx0, ny1 - BY + 1]); }
-module body2d(e = 0) { hull() { rsq(xo0 + e, yo0 + e, xo1 - e, yo1 - e, 2.0); translate([xo1 - e - 3, yo0 + e]) square([1, 1]); } }
+module body2d(e = 0) { hull() { rsq(xo0 + 2 + e, yo0 + e, xo1 - e, yo1 - e, 2.0); rsq(xo0 + e, yo0 + e, xo0 + 6 + e, yo1 - e, j1_corner); translate([xo1 - e - 3, yo0 + e]) square([1, 1]); } }
 module nose2d(e = 0) { rsq(nx0 - wall_n + e, BY - 6 + e, nx1 + wall_n - e, ny1 + wall_n - e, 2.0); }
 module cham(h0, h1, lo, hi) {      // prism with chamfered lower / upper edge
   for (k = [0, 1]) hull() {
@@ -68,7 +78,20 @@ module box3(x0, y0, z0, x1, y1, z1) { translate([x0, y0, z0]) cube([x1 - x0, y1 
 module slot_yz(x0, x1, yc, w, z0, z1, r) {
   translate([x0, yc, 0]) rotate([90, 0, 90]) linear_extrude(x1 - x0) translate([0, 0]) rsq(-w / 2, z0, w / 2, z1, min(r, (z1 - z0) / 2 - 0.01));
 }
+module recess() {
+  difference() {
+    slot_yz(xo0 - 1, rec_x + 0.001, j1_y, rec_w, rec_z - rec_h / 2, rec_z + rec_h / 2, rec_r);
+    // at the height of the board the wall stays rec_lip thick and covers the edge of the board; slope of 45 degrees above it
+    if (rec_x > -c_x - rec_lip + 0.01) translate([0, j1_y + rec_w, 0]) rotate([90, 0, 0]) linear_extrude(2 * rec_w)
+      polygon([[-c_x - rec_lip, 0], [1, 0], [1, z_pt + 0.2 + rec_x + c_x + rec_lip], [rec_x, z_pt + 0.2 + rec_x + c_x + rec_lip], [-c_x - rec_lip, z_pt + 0.2]]);
+  }
+  hull() {
+    slot_yz(xo0 + rec_ch, xo0 + rec_ch + 0.01, j1_y, rec_w, rec_z - rec_h / 2, rec_z + rec_h / 2, rec_r);
+    slot_yz(xo0 - 0.51, xo0 - 0.5, j1_y, rec_w + 2 * rec_ch + 1, rec_z - rec_h / 2 - rec_ch - 0.5, rec_z + rec_h / 2 + rec_ch + 0.5, rec_r + rec_ch + 0.5);
+  }
+}
 module openings() {
+  recess();
   // receptacle: shell 8.94 mm wide + 0.2 mm per side, 0.3 mm above
   slot_yz(xo0 - 1, 1, j1_y, 8.94 + 0.4, z_pt - 0.2, z_pt + j1_top + 0.3, 1.5);
   if (plug == "GCT") {
@@ -111,11 +134,12 @@ module base() {
         translate([0, 0, heatsink ? floor_t : floor_t]) linear_extrude(50) cav2d();
       }
       intersection() { union() { for (r = rails) box3(r[0], r[1], floor_t - 0.01, r[2], r[3], z_pb); } translate([0, 0, 0]) linear_extrude(50) offset(0.05) cav2d(); }
+      box3(-c_x - 0.01, max(0, j1_y - rec_w / 2 - 1), floor_t - 0.01, 0.3, min(BY, j1_y + rec_w / 2 + 1), z_pb);      // carries the end wall behind the recess
       base_upper();
       if (heatsink) sink_rim();
     }
     openings();
-    box3(xo0 - 1, -c_y, z_pb, -c_x + 0.1, BY + c_y, 50);       // the board slides in over the end wall at the receptacle
+    box3(xo0 - 1, j1_s0, z_pb, -c_x + 0.1, BY + c_y, 50);       // the board slides in over the end wall at the receptacle
     if (heatsink) sink_opening();
     for (p = pockets) box3(p[0], p[1], floor_t - 0.4, p[2], p[3], 50);
     if (!heatsink) prog_holes(-1, floor_t + 1);
@@ -134,7 +158,9 @@ module lid() {
         base_upper(lap_g);
       }
       for (n = snaps) snap(n);
-      box3(xo0, -c_y + 0.15, z_pb + 0.15, -c_x, BY + c_y - 0.15, z_ri);     // end wall at the receptacle down to the base
+      intersection() { box3(xo0, j1_s0 + 0.15, z_pb + 0.15, -c_x, BY + c_y - 0.15, z_ri); translate([0, 0, z_pb]) linear_extrude(z_ri - z_pb) body2d(); }     // end wall at the receptacle down to the base
+      box3(-c_x - 0.01, max(0.15 - c_y, j1_y - rec_w / 2 - 1), z_pt + 0.2, rec_x + rec_wall, min(BY + c_y - 0.15, j1_y + rec_w / 2 + 1), z_ri + 0.1);   // wall behind the recess, above the board
+      box3(-c_x - 0.01, max(-c_y - 0.01, j1_y - rec_w / 2 - 1), z_pt + 0.2, 0.3, min(BY + c_y + 0.01, j1_y + rec_w / 2 + 1), z_ri + 0.1);
       box3(BX - 2.2, j2_y - 3, z_pt + (plug == "GCT" ? 1.60 : 1.45) + 0.15, BX + 0.05, j2_y + 3, z_ri + 0.1);
       intersection() {
         union() {
@@ -151,7 +177,7 @@ module lid() {
       }
     }
     openings();
-    box3(xo0 - 1, j1_y - 4.67, z_pb - 1, 0.2, j1_y + 4.67, z_pt + 1.5);
+    box3(xo0 - 1, j1_y - 4.67, z_pb - 1, 1, j1_y + 4.67, z_pt + 1.5);
     translate([led[0], led[1], z_pt]) cylinder(d = 1.8, h = 60, $fn = 32);
     for (v = vents) for (x = [v[0] : 3 : v[2]]) hull() for (y = [v[1], v[3]]) translate([x, y, z_ri - 0.5]) cylinder(d = 1.4, h = 5, $fn = 24);
     for (l = labels) { assert(l[3] >= marking_min); translate([l[1], l[2], z_top - marking_depth]) linear_extrude(1) text(l[0], size = l[3], font = marking_font, halign = "center", valign = "center", $fn = 12); }

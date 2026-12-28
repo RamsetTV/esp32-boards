@@ -243,8 +243,9 @@ All other GPIOs are not connected.
 - Copper areas of the supply voltage that only touched each other at the edge now overlap.
 - A printed mark or line of a neighbouring part no longer lies on a solder pad (11 places). The mark for pin 1 is moved. <sub><sup>*1</sup></sub>
 - The new revision number is printed on the board.
+- Enclosure: the receptacle J1 lies in a recess with rounded corners. Base and lid are new, the outer dimensions are unchanged.
 
-The circuit, the parts, the part positions, the dimensions, the cooling and the enclosure are the same as in [V1.1](../V1.1/README.md). The firmware differs only in the revision number that it reports.
+The circuit, the parts, the part positions, the dimensions and the cooling are the same as in [V1.1](../V1.1/README.md). The firmware differs only in the revision number that it reports.
 
 <details>
 <summary><b>Notes *1</b></summary>
@@ -510,8 +511,9 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - Kupferflächen der Versorgungsspannung, die nur mit der Kante aneinander lagen, überdecken sich jetzt.
 - Eine gedruckte Marke oder Linie eines Nachbarbauteils liegt nicht mehr auf einer Lötfläche (11 Stellen). Die Marke für Stift 1 ist versetzt. <sub><sup>*1</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine gedruckt.
+- Gehäuse: die Buchse J1 liegt in einer Mulde mit runden Ecken. Boden und Deckel sind neu, die Außenmaße sind unverändert.
 
-Schaltung, Bauteile, Bauteillagen, Maße, Kühlung und Gehäuse sind dieselben wie bei der [V1.1](../V1.1/README.md#deutsch). Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet.
+Schaltung, Bauteile, Bauteillagen, Maße und Kühlung sind dieselben wie bei der [V1.1](../V1.1/README.md#deutsch). Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet.
 
 <details>
 <summary><b>Anmerkungen *1</b></summary>

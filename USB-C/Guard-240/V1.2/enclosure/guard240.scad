@@ -5,6 +5,7 @@ heatsink = true;
 BX = 80; BY = 30;
 H_in = 3.6;
 j1_y = 15; j1_top = 3.17;         // receptacle CX90B2-24P
+j1_face = -0.5; j1_zc = 1.59;       // receptacle: x of the face, height of its centre above the board
 j2_y = 15; plug = "GCT";
 ant_x = 50.5; ant_yb = 18.795;
 led = [61.5, 22.6];
