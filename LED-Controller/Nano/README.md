@@ -15,16 +15,16 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.3/README.md">V2.6.3</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.6.3/schematic/">Schematic</a> · <a href="V2.6.3/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.3/firmware/README.md">Firmware</a> · <a href="V2.6.3/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V2.6.4/README.md">V2.6.4</a></td><td align="center">2026‑12‑28</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6.4/schematic/">Schematic</a> · <a href="V2.6.4/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.4/firmware/README.md">Firmware</a> · <a href="V2.6.4/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Nano_V2.6.3_3d.png" alt="3D view of the LED-Controller Nano V2.6.3" width="480">
+<img src="../images/LED-Controller-Nano_V2.6.4_3d.png" alt="3D view of the LED-Controller Nano V2.6.4" width="480">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.6.3 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.6.4 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -69,6 +69,7 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 | [V2.6.1](V2.6.1/README.md) | 2026‑12‑20 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | supply voltage 12 to 24 V; ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X); X7R capacitors; discharge resistor at the USB supply line; data output protected against a short circuit to GND; proven fuse holder footprint; antenna keep-out zone added (6.8 mm wide); new current rating (3 A) |
 | [V2.6.2](V2.6.2/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | freely licensed font for all printed text; small octopus on the top side moved; circuit, parts and copper as in V2.6.1 |
 | [V2.6.3](V2.6.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | guide holes of the USB-C connector corrected; overlapping copper areas; no print on pads; circuit and parts as in V2.6.2 |
+| [V2.6.4](V2.6.4/README.md) | 2026‑12‑28 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.6), schematic | fuse value 4 A on the board, current limit of WLED preset to 3 A; logo centred on the bottom side; circuit, parts and copper as in V2.6.3 |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -80,12 +81,12 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 </tr>
 </table>
 
-V2.6.3 is the current revision. It corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6 are listed on the [page of V2.6.1](V2.6.1/README.md).
+V2.6.4 is the current revision. It differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1.
 
 <details>
 <summary><b>Notes on the revisions</b></summary>
 
-V2.6.3 is the current revision. It corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6 differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
+V2.6.4 is the current revision. It differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6 differs from V2.5 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5 and apply to V2.6 in the same way.
 
 </details>
 
@@ -171,16 +172,16 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.3/README.md#deutsch">V2.6.3</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.3/schematic/">Schaltplan</a> · <a href="V2.6.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.3/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V2.6.4/README.md#deutsch">V2.6.4</a></td><td align="center">28.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.4/schematic/">Schaltplan</a> · <a href="V2.6.4/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.4/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.4/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Nano_V2.6.3_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.3" width="480">
+<img src="../images/LED-Controller-Nano_V2.6.4_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.4" width="480">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.6.3 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.6.4 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -225,6 +226,7 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 | [V2.6.1](V2.6.1/README.md#deutsch) | 20.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Versorgungsspannung 12 bis 24 V; ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X); X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; Datenausgang gegen Kurzschluss nach GND geschützt; bewährter Footprint des Sicherungshalters; Antennen-Sperrzone ergänzt (6,8 mm breit); neuer Stromwert (3 A) |
 | [V2.6.2](V2.6.2/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | frei lizenzierte Schrift für den gesamten Aufdruck; kleiner Oktopus auf der Oberseite versetzt; Schaltung, Bauteile und Kupfer wie bei der V2.6.1 |
 | [V2.6.3](V2.6.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Führungslöcher der USB-C-Buchse berichtigt; überdeckte Kupferflächen; kein Aufdruck auf Pads; Schaltung und Bauteile wie bei der V2.6.2 |
+| [V2.6.4](V2.6.4/README.md#deutsch) | 28.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.6), Schaltplan | Sicherungswert 4 A auf der Platine, Stromgrenze von WLED auf 3 A voreingestellt; Logo auf der Unterseite mittig; Schaltung, Bauteile und Kupfer wie bei der V2.6.3 |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -236,12 +238,12 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 </tr>
 </table>
 
-V2.6.3 ist die aktuelle Fassung. Sie berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch).
+V2.6.4 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1.
 
 <details>
 <summary><b>Hinweise zu den Fassungen</b></summary>
 
-V2.6.3 ist die aktuelle Fassung. Sie berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6 unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
+V2.6.4 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6 unterscheidet sich von der V2.5 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5 geschrieben und gelten für die V2.6 ebenso.
 
 </details>
 
