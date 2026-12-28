@@ -163,21 +163,40 @@ The functions and limits are described on the page of the [Smart Hub](Smart-Hub/
 
 ## Revisions
 
-| Board | Revision | Date | Status |
-|---|---|---|---|
-| [Guard 60 ECO](Guard-60-ECO/) | [V1.0](Guard-60-ECO/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60 ECO](Guard-60-ECO/) | [V1.1](Guard-60-ECO/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60 ECO](Guard-60-ECO/) | [V1.2](Guard-60-ECO/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/) | [V1.0](Guard-60/V1.0/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/) | [V1.1](Guard-60/V1.1/README.md) | 2026‑12‑26 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/) | [V1.2](Guard-60/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/) | [V1.0](Guard-100/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/) | [V1.1](Guard-100/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/) | [V1.2](Guard-100/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/) | [V1.0](Guard-240/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/) | [V1.1](Guard-240/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/) | [V1.2](Guard-240/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Smart Hub](Smart-Hub/) | [V1.0](Smart-Hub/V1.0/README.md) | 2026‑12‑25 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+<table>
+<tr>
+<th width="138">Revision</th>
+<th width="138"><a href="Guard-60-ECO/">Guard 60 ECO</a></th>
+<th width="138"><a href="Guard-60/">Guard 60</a></th>
+<th width="138"><a href="Guard-100/">Guard 100</a></th>
+<th width="138"><a href="Guard-240/">Guard 240</a></th>
+<th width="138"><a href="Smart-Hub/">Smart Hub</a></th>
+</tr>
+<tr>
+<td align="center"><b>V1.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.0/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Hub/V1.0/README.md">2026‑12‑25</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.1</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.1/README.md">2026‑12‑26</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+<tr>
+<td align="center"><b>V1.2</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+</table>
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -366,21 +385,40 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 
 ## Fassungen
 
-| Platine | Fassung | Datum | Status |
-|---|---|---|---|
-| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.0](Guard-60-ECO/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.1](Guard-60-ECO/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | [V1.2](Guard-60-ECO/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/README.md#deutsch) | [V1.0](Guard-60/V1.0/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/README.md#deutsch) | [V1.1](Guard-60/V1.1/README.md#deutsch) | 26.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 60](Guard-60/README.md#deutsch) | [V1.2](Guard-60/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/README.md#deutsch) | [V1.0](Guard-100/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/README.md#deutsch) | [V1.1](Guard-100/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 100](Guard-100/README.md#deutsch) | [V1.2](Guard-100/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/README.md#deutsch) | [V1.0](Guard-240/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/README.md#deutsch) | [V1.1](Guard-240/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Guard 240](Guard-240/README.md#deutsch) | [V1.2](Guard-240/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Smart Hub](Smart-Hub/README.md#deutsch) | [V1.0](Smart-Hub/V1.0/README.md#deutsch) | 25.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+<table>
+<tr>
+<th width="138">Fassung</th>
+<th width="138"><a href="Guard-60-ECO/README.md#deutsch">Guard 60 ECO</a></th>
+<th width="138"><a href="Guard-60/README.md#deutsch">Guard 60</a></th>
+<th width="138"><a href="Guard-100/README.md#deutsch">Guard 100</a></th>
+<th width="138"><a href="Guard-240/README.md#deutsch">Guard 240</a></th>
+<th width="138"><a href="Smart-Hub/README.md#deutsch">Smart Hub</a></th>
+</tr>
+<tr>
+<td align="center"><b>V1.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.0/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Hub/V1.0/README.md#deutsch">25.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.1</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.1/README.md#deutsch">26.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+<tr>
+<td align="center"><b>V1.2</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+</table>
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>

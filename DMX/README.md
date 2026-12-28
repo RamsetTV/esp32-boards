@@ -187,34 +187,87 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 
 ## Revisions
 
-| Board | Revision | Date | Status |
-|---|---|---|---|
-| [Nano USB](Nano-USB/) | [V1.0](Nano-USB/V1.0/README.md) | 2026‑12‑16 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/) | [V1.1](Nano-USB/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/) | [V1.2](Nano-USB/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/) | [V1.3](Nano-USB/V1.3/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/) | [V1.4](Nano-USB/V1.4/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/) | [V1.0](Mini-USB/V1.0/README.md) | 2026‑12‑16 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/) | [V1.1](Mini-USB/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/) | [V1.2](Mini-USB/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/) | [V1.3](Mini-USB/V1.3/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/) | [V1.4](Mini-USB/V1.4/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/) | [V1.0](Duo-USB/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/) | [V1.1](Duo-USB/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/) | [V1.2](Duo-USB/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/) | [V1.3](Duo-USB/V1.3/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/) | [V1.0](Nano-LAN/V1.0/README.md) | 2026‑12‑19 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/) | [V1.1](Nano-LAN/V1.1/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/) | [V1.2](Nano-LAN/V1.2/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/) | [V1.3](Nano-LAN/V1.3/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/) | [V1.0](Mini-LAN/V1.0/README.md) | 2026‑12‑15 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/) | [V1.1](Mini-LAN/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/) | [V1.2](Mini-LAN/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/) | [V1.3](Mini-LAN/V1.3/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/) | [V1.4](Mini-LAN/V1.4/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo LAN](Duo-LAN/) | [V1.0](Duo-LAN/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo LAN](Duo-LAN/) | [V1.1](Duo-LAN/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo LAN](Duo-LAN/) | [V1.2](Duo-LAN/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+**USB-C**
+
+<table>
+<tr>
+<th width="208">Revision</th>
+<th width="208"><a href="Nano-USB/">Nano USB</a></th>
+<th width="208"><a href="Mini-USB/">Mini USB</a></th>
+<th width="208"><a href="Duo-USB/">Duo USB</a></th>
+</tr>
+<tr>
+<td align="center"><b>V1.0</b></td>
+<td align="center"><a href="Nano-USB/V1.0/README.md">2026‑12‑16</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.0/README.md">2026‑12‑16</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.1</b></td>
+<td align="center"><a href="Nano-USB/V1.1/README.md">2026‑12‑18</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.1/README.md">2026‑12‑18</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.2</b></td>
+<td align="center"><a href="Nano-USB/V1.2/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.2/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.3</b></td>
+<td align="center"><a href="Nano-USB/V1.3/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.3/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.3/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.4</b></td>
+<td align="center"><a href="Nano-USB/V1.4/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.4/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+</table>
+
+**LAN**
+
+<table>
+<tr>
+<th width="208">Revision</th>
+<th width="208"><a href="Nano-LAN/">Nano LAN</a></th>
+<th width="208"><a href="Mini-LAN/">Mini LAN</a></th>
+<th width="208"><a href="Duo-LAN/">Duo LAN</a></th>
+</tr>
+<tr>
+<td align="center"><b>V1.0</b></td>
+<td align="center"><a href="Nano-LAN/V1.0/README.md">2026‑12‑19</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.0/README.md">2026‑12‑15</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-LAN/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.1</b></td>
+<td align="center"><a href="Nano-LAN/V1.1/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.1/README.md">2026‑12‑18</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-LAN/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.2</b></td>
+<td align="center"><a href="Nano-LAN/V1.2/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.2/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-LAN/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.3</b></td>
+<td align="center"><a href="Nano-LAN/V1.3/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.3/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+<tr>
+<td align="center"><b>V1.4</b></td>
+<td align="center">–</td>
+<td align="center"><a href="Mini-LAN/V1.4/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+</table>
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -449,34 +502,87 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 
 ## Fassungen
 
-| Platine | Fassung | Datum | Status |
-|---|---|---|---|
-| [Nano USB](Nano-USB/README.md#deutsch) | [V1.0](Nano-USB/V1.0/README.md#deutsch) | 16.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/README.md#deutsch) | [V1.1](Nano-USB/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/README.md#deutsch) | [V1.2](Nano-USB/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/README.md#deutsch) | [V1.3](Nano-USB/V1.3/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano USB](Nano-USB/README.md#deutsch) | [V1.4](Nano-USB/V1.4/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/README.md#deutsch) | [V1.0](Mini-USB/V1.0/README.md#deutsch) | 16.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/README.md#deutsch) | [V1.1](Mini-USB/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/README.md#deutsch) | [V1.2](Mini-USB/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/README.md#deutsch) | [V1.3](Mini-USB/V1.3/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini USB](Mini-USB/README.md#deutsch) | [V1.4](Mini-USB/V1.4/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/README.md#deutsch) | [V1.0](Duo-USB/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/README.md#deutsch) | [V1.1](Duo-USB/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/README.md#deutsch) | [V1.2](Duo-USB/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo USB](Duo-USB/README.md#deutsch) | [V1.3](Duo-USB/V1.3/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.0](Nano-LAN/V1.0/README.md#deutsch) | 19.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.1](Nano-LAN/V1.1/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.2](Nano-LAN/V1.2/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.3](Nano-LAN/V1.3/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.0](Mini-LAN/V1.0/README.md#deutsch) | 15.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.1](Mini-LAN/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.2](Mini-LAN/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.3](Mini-LAN/V1.3/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.4](Mini-LAN/V1.4/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.0](Duo-LAN/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.1](Duo-LAN/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
-| [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.2](Duo-LAN/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+**USB-C**
+
+<table>
+<tr>
+<th width="208">Fassung</th>
+<th width="208"><a href="Nano-USB/README.md#deutsch">Nano USB</a></th>
+<th width="208"><a href="Mini-USB/README.md#deutsch">Mini USB</a></th>
+<th width="208"><a href="Duo-USB/README.md#deutsch">Duo USB</a></th>
+</tr>
+<tr>
+<td align="center"><b>V1.0</b></td>
+<td align="center"><a href="Nano-USB/V1.0/README.md#deutsch">16.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.0/README.md#deutsch">16.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.1</b></td>
+<td align="center"><a href="Nano-USB/V1.1/README.md#deutsch">18.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.1/README.md#deutsch">18.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.2</b></td>
+<td align="center"><a href="Nano-USB/V1.2/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.2/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.3</b></td>
+<td align="center"><a href="Nano-USB/V1.3/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.3/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-USB/V1.3/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.4</b></td>
+<td align="center"><a href="Nano-USB/V1.4/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-USB/V1.4/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+</table>
+
+**LAN**
+
+<table>
+<tr>
+<th width="208">Fassung</th>
+<th width="208"><a href="Nano-LAN/README.md#deutsch">Nano LAN</a></th>
+<th width="208"><a href="Mini-LAN/README.md#deutsch">Mini LAN</a></th>
+<th width="208"><a href="Duo-LAN/README.md#deutsch">Duo LAN</a></th>
+</tr>
+<tr>
+<td align="center"><b>V1.0</b></td>
+<td align="center"><a href="Nano-LAN/V1.0/README.md#deutsch">19.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.0/README.md#deutsch">15.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-LAN/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.1</b></td>
+<td align="center"><a href="Nano-LAN/V1.1/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.1/README.md#deutsch">18.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-LAN/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.2</b></td>
+<td align="center"><a href="Nano-LAN/V1.2/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.2/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Duo-LAN/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+</tr>
+<tr>
+<td align="center"><b>V1.3</b></td>
+<td align="center"><a href="Nano-LAN/V1.3/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Mini-LAN/V1.3/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+<tr>
+<td align="center"><b>V1.4</b></td>
+<td align="center">–</td>
+<td align="center"><a href="Mini-LAN/V1.4/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+</table>
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
