@@ -11,6 +11,19 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 >
 > **Manufacturing is not recommended for:** [Lite](Lite/) V2.8.2 to V2.8.4; [Mini](Mini/) V2.1 to V2.8.2. The reasons are on the pages of these revisions.
 
+> [!CAUTION]
+> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
+>
+> | Variant | Main fuse | Continuous current, no more than |
+> |---|---|---|
+> | Nano | F1 with 4 A | 3 A |
+> | Mini | F1 with 7.5 A | 6 A in total |
+> | Lite | F1 with 10 A | 8 A in total |
+> | Max | F1 and F1b with 5 A each | 8 A in total and 4 A per input group |
+> | Lite Dev | F1 with 7.5 A | 6 A in total |
+>
+> The calculation covers the newest revisions; the same values are recommended for all earlier revisions. The variants Max Dev, Max Eco and Max Eco Dev have not been checked for this case yet. All other current and fuse values on these pages are being revised.
+
 ## Variants that are developed further
 
 <table>
@@ -197,6 +210,20 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 > **Prototypen, Work in Progress.** Nur die Lite Dev hat eine Fassung, die in Hardware geprüft ist (V2.0, teilweise). Alle anderen Varianten und Fassungen haben den Status Entwurf und sind nicht in Hardware getestet. Die Firmware der neuesten Fassungen ist gebaut, aber noch nicht auf echter Hardware getestet.
 >
 > **Von der Fertigung wird abgeraten bei:** [Lite](Lite/README.md#deutsch) V2.8.2 bis V2.8.4; [Mini](Mini/README.md#deutsch) V2.1 bis V2.8.2. Die Gründe stehen auf den Seiten dieser Fassungen.
+
+> **⚠️ Achtung**
+>
+> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
+>
+> | Variante | Hauptsicherung | Dauerstrom höchstens |
+> |---|---|---|
+> | Nano | F1 mit 4 A | 3 A |
+> | Mini | F1 mit 7,5 A | insgesamt 6 A |
+> | Lite | F1 mit 10 A | insgesamt 8 A |
+> | Max | F1 und F1b mit je 5 A | insgesamt 8 A und 4 A je Eingangsgruppe |
+> | Lite Dev | F1 mit 7,5 A | insgesamt 6 A |
+>
+> Berechnet wurden die neuesten Fassungen; für alle früheren Fassungen werden dieselben Werte empfohlen. Die Varianten Max Dev, Max Eco und Max Eco Dev sind für diesen Fall noch nicht geprüft. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
 
 ## Varianten, die weiterentwickelt werden
 

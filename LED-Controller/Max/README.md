@@ -9,6 +9,11 @@ The LED-Controller Max controls up to eight addressable LED strips with a supply
 > [!WARNING]
 > **Prototype, work in progress.** The Max has not been tested in hardware. Revisions V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 and V2.7.7 have the status design.
 
+> [!CAUTION]
+> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
+>
+> **Recommended until further notice:** F1 and F1b with 5 A each and a continuous current of no more than 8 A in total and 4 A per input group. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
+
 ## Newest revision
 
 <table>
@@ -133,6 +138,12 @@ Der LED-Controller Max steuert bis zu acht adressierbare LED-Streifen mit einer 
 > **⚠️ Warnung**
 >
 > **Prototyp, Work in Progress.** Die Max ist nicht in Hardware getestet. Die Fassungen V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 und V2.7.7 haben den Status Entwurf.
+
+> **⚠️ Achtung**
+>
+> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
+>
+> **Bis auf Weiteres empfohlen:** F1 und F1b mit je 5 A und ein Dauerstrom von höchstens insgesamt 8 A und 4 A je Eingangsgruppe. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
 
 ## Neueste Fassung
 

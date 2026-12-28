@@ -13,6 +13,11 @@ The LED-Controller Lite Dev controls up to four addressable LED strips with a su
 >
 > **Discontinued.** The Lite Dev with a plug-in ESP32 DevKit is replaced by the [Lite](../Lite/README.md). The Lite has a soldered ESP32-S3 module with an onboard USB-C port, a switching regulator for the 3.3 V supply, a 12 V supply for the fan and status LEDs that the firmware can dim. [Details](#more-about-this-variant)
 
+> [!CAUTION]
+> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
+>
+> **Recommended until further notice:** F1 with 7.5 A and a continuous current of no more than 6 A in total. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
+
 ## Newest revision
 
 <table>
@@ -177,6 +182,12 @@ Der LED-Controller Lite Dev steuert bis zu vier adressierbare LED-Streifen mit e
 > **Prototyp, Work in Progress.** Nur die Fassung V2.0 ist in Hardware geprüft (teilweise). Die V2.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf und sind nicht in Hardware getestet.
 >
 > **Eingestellt.** Die Lite Dev mit gestecktem ESP32 DevKit wird durch die [Lite](../Lite/README.md#deutsch) ersetzt. Die Lite hat ein aufgelötetes ESP32-S3-Modul mit Onboard-USB-C-Anschluss, einen Schaltregler für die 3,3-V-Versorgung, eine 12-V-Versorgung für den Lüfter und Status-LEDs, die die Firmware dimmen kann. [Einzelheiten](#weiteres-zu-dieser-variante)
+
+> **⚠️ Achtung**
+>
+> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
+>
+> **Bis auf Weiteres empfohlen:** F1 mit 7,5 A und ein Dauerstrom von höchstens insgesamt 6 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
 
 ## Neueste Fassung
 

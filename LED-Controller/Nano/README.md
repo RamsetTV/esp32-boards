@@ -11,6 +11,11 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 >
 > **USB and the supply voltage of the LED strip must not be connected at the same time.**
 
+> [!CAUTION]
+> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
+>
+> **Recommended until further notice:** F1 with 4 A and a continuous current of no more than 3 A. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
+
 ## Newest revision
 
 <table>
@@ -156,6 +161,12 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 > **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 >
 > **USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein.**
+
+> **⚠️ Achtung**
+>
+> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
+>
+> **Bis auf Weiteres empfohlen:** F1 mit 4 A und ein Dauerstrom von höchstens 3 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
 
 ## Neueste Fassung
 

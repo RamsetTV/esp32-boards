@@ -11,6 +11,11 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 >
 > **Manufacturing is not recommended for V2.1 to V2.8.2.** The reasons are on the pages of these revisions.
 
+> [!CAUTION]
+> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
+>
+> **Recommended until further notice:** F1 with 7.5 A and a continuous current of no more than 6 A in total. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
+
 ## Newest revision
 
 <table>
@@ -188,6 +193,12 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 > **Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
 >
 > **Von der Fertigung wird abgeraten: V2.1 bis V2.8.2.** Die Gründe stehen auf den Seiten dieser Fassungen.
+
+> **⚠️ Achtung**
+>
+> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
+>
+> **Bis auf Weiteres empfohlen:** F1 mit 7,5 A und ein Dauerstrom von höchstens insgesamt 6 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
 
 ## Neueste Fassung
 

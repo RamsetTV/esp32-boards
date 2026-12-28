@@ -11,6 +11,11 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 >
 > **Manufacturing is not recommended for V2.8.2 to V2.8.4.** The reasons are on the pages of these revisions.
 
+> [!CAUTION]
+> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
+>
+> **Recommended until further notice:** F1 with 10 A and a continuous current of no more than 8 A in total. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
+
 ## Newest revision
 
 <table>
@@ -138,6 +143,12 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 > **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 und V2.8.7 haben den Status Entwurf.
 >
 > **Von der Fertigung wird abgeraten: V2.8.2 bis V2.8.4.** Die Gründe stehen auf den Seiten dieser Fassungen.
+
+> **⚠️ Achtung**
+>
+> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
+>
+> **Bis auf Weiteres empfohlen:** F1 mit 10 A und ein Dauerstrom von höchstens insgesamt 8 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
 
 ## Neueste Fassung
 
