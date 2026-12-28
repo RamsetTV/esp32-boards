@@ -11,11 +11,6 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 >
 > **Manufacturing is not recommended for V2.8.2 to V2.8.4.** The reasons are on the pages of these revisions.
 
-> [!CAUTION]
-> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
->
-> **Recommended until further notice:** F1 with 10 A and a continuous current of no more than 8 A in total. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
-
 ## Newest revision
 
 <table>
@@ -67,7 +62,7 @@ Not available: Bluetooth (\*13) · LAN / PoE · Thread · Radio 433 / 868 MHz ·
 <summary><b>Notes *1 to *13</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
-<sub>*2 Four outputs, each with its own blade fuse (type Mini, 7.5 A); printed on the board: at most 5 A per output and 10 A in total (up to V2.8.1: 12 A in total); calculated continuous rating from V2.8.2: 10 A in total, 11 A with the fan lid and a running fan (from V2.8.4 the firmware monitors the fan and limits the current); the data lines are driven by a level shifter.</sub><br>
+<sub>*2 Four outputs, each with its own blade fuse (type Mini, 7.5 A); calculated continuous rating: at most 5 A per output and 8 A in total (the printed value of 10 A, up to V2.8.1 of 12 A, no longer applies); the data lines are driven by a level shifter.</sub><br>
 <sub>*3 Supply voltage and total current at the input, measured with a 1 mΩ measuring resistor and a measuring circuit that also reports the power; the ESP32-S3 also measures the input voltage.</sub><br>
 <sub>*4 4-pin fan connector with its own 12 V supply, PWM speed control and speed signal; the firmware can switch the 12 V supply off; the jumper JP3 selects a 4-pin or a 3-pin fan.</sub><br>
 <sub>*5 Two socket strips for an I2S microphone module (INMP441), with a filter in its 3.3 V line, for audio-reactive effects in WLED.</sub><br>
@@ -76,7 +71,7 @@ Not available: Bluetooth (\*13) · LAN / PoE · Thread · Radio 433 / 868 MHz ·
 <sub>*8 Pin header J11 with 3.3 V, GND, I2C (SDA, SCL), IO15 and 5 V.</sub><br>
 <sub>*9 The firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
 <sub>*10 From V2.8: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested. From V2.8.1: ESD protection diodes sit directly at the output terminals.</sub><br>
-<sub>*11 XT60 connector and DC socket, both with reverse polarity protection and their own fuse (printed: 15 A for the XT60 connector, 5 A for the DC socket).</sub><br>
+<sub>*11 XT60 connector and DC socket, both with reverse polarity protection and their own fuse (10 A for the XT60 connector, 5 A for the DC socket; the printed value of 15 A no longer applies).</sub><br>
 <sub>*12 USB-C port for installing the firmware; it supplies only the control electronics and not the LED strips. The capacitance at the port (about 57 µF) is above the 10 µF of USB 2.0; a weak port can switch off briefly.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
@@ -144,12 +139,6 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 >
 > **Von der Fertigung wird abgeraten: V2.8.2 bis V2.8.4.** Die Gründe stehen auf den Seiten dieser Fassungen.
 
-> **⚠️ Achtung**
->
-> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
->
-> **Bis auf Weiteres empfohlen:** F1 mit 10 A und ein Dauerstrom von höchstens insgesamt 8 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
-
 ## Neueste Fassung
 
 <table>
@@ -201,7 +190,7 @@ Nicht vorhanden: Bluetooth (\*13) · LAN / PoE · Thread · Funk 433 / 868 MHz �
 <summary><b>Anmerkungen *1 bis *13</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
-<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini, 7,5 A); Aufdruck auf der Platine: höchstens 5 A je Ausgang und 10 A insgesamt (bis V2.8.1: 12 A insgesamt); gerechneter Dauerwert ab V2.8.2: 10 A insgesamt, 11 A mit Lüfterdeckel und laufendem Lüfter (ab V2.8.4 überwacht die Firmware den Lüfter und begrenzt den Strom); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini, 7,5 A); gerechneter Dauerwert: höchstens 5 A je Ausgang und 8 A insgesamt (der aufgedruckte Wert von 10 A, bis V2.8.1 von 12 A, gilt nicht mehr); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
 <sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand von 1 mΩ und einer Messschaltung, die auch die Leistung meldet; der ESP32-S3 misst die Eingangsspannung zusätzlich.</sub><br>
 <sub>*4 4-poliger Lüfteranschluss mit eigener 12-V-Versorgung, PWM-Drehzahlregelung und Drehzahlsignal; die Firmware kann die 12-V-Versorgung abschalten; der Jumper JP3 wählt einen 4-poligen oder einen 3-poligen Lüfter.</sub><br>
 <sub>*5 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), mit einem Filter in seiner 3,3-V-Leitung, für musikgesteuerte Effekte in WLED.</sub><br>
@@ -210,7 +199,7 @@ Nicht vorhanden: Bluetooth (\*13) · LAN / PoE · Thread · Funk 433 / 868 MHz �
 <sub>*8 Stiftleiste J11 mit 3,3 V, GND, I2C (SDA, SCL), IO15 und 5 V.</sub><br>
 <sub>*9 Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
 <sub>*10 Ab V2.8: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet. Ab V2.8.1: ESD-Schutzdioden sitzen unmittelbar an den Ausgangsklemmen.</sub><br>
-<sub>*11 XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz und eigener Sicherung (Aufdruck: 15 A für den XT60-Anschluss, 5 A für die DC-Buchse).</sub><br>
+<sub>*11 XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz und eigener Sicherung (10 A für den XT60-Anschluss, 5 A für die DC-Buchse; der aufgedruckte Wert von 15 A gilt nicht mehr).</sub><br>
 <sub>*12 USB-C-Anschluss zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen. Die Kapazität am Anschluss (rund 57 µF) liegt über den 10 µF von USB 2.0; ein schwacher Anschluss kann kurz abschalten.</sub><br>
 <sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 

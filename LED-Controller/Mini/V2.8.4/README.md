@@ -66,7 +66,7 @@ V2.8.4 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts taken over from V2.8.1 were checked without deviation. The semiconductors, the fuse and the resistor R87 added in V2.8.2 were checked against their datasheets.</sub><br>
 <sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.8.3; its results led to this revision. Since then the following has changed: the diameter of 7 vias, the position of one of them, and the printed marks for pin 1 of Q14, Q15 and U17.</sub><br>
-<sub>*3 Calculated for V2.8.1, not measured; the current paths of the outputs are the same: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside; the margin is small. The electronic fuse U22 replaces the diode D12; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
+<sub>*3 Calculated for V2.8.1, not measured; the current paths of the outputs are the same: 6 A in total and 5 A per output in a closed enclosure with 45 °C air inside. The electronic fuse U22 replaces the diode D12; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors are the same, and the new parts are at most 2.7 mm high.</sub><br>
 <sub>*5 Images of V2.8.2 with the file names of this revision (same content, same pins), checked for private data; not installed on a board.</sub>
 
@@ -75,8 +75,8 @@ V2.8.4 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 
 ## Currents
 
-- Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output. J11 pin 6 (5 V) supplies at most 0.3 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
-- Fuses: main fuse F1 15 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A continuous; its fuse F2 has 5 A (printed on the board: "FUSE 5 A").
+- Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 6 A total, 5 A per output (the printed value of 10 A no longer applies). J11 pin 6 (5 V) supplies at most 0.3 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+- Fuses: main fuse F1 7.5 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A continuous; its fuse F2 has 5 A (printed on the board: "FUSE 5 A").
 - The values are calculated with little reserve at two places (output fuses, ambient of the module). They are to be measured on the first build.
 
 **USB-C port J3:** it is intended only for installing the firmware. The capacitance at the port is about 56 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
@@ -209,7 +209,7 @@ Die V2.8.4 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen aus der V2.8.1 übernommenen Teile sind ohne Abweichung geprüft. Die mit der V2.8.2 neuen Halbleiter, die Sicherung und der Widerstand R87 sind anhand ihrer Datenblätter geprüft.</sub><br>
 <sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.8.3; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: der Durchmesser von 7 Vias, die Lage von einem davon sowie die gedruckten Marken für Stift 1 an Q14, Q15 und U17.</sub><br>
-<sub>*3 Gerechnet für die V2.8.1, nicht gemessen; die Strompfade der Ausgänge sind gleich: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft; die Reserve ist klein. Die elektronische Sicherung U22 ersetzt die Diode D12; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
+<sub>*3 Gerechnet für die V2.8.1, nicht gemessen; die Strompfade der Ausgänge sind gleich: 6 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft. Die elektronische Sicherung U22 ersetzt die Diode D12; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse sind gleich, und die neuen Bauteile sind höchstens 2,7 mm hoch.</sub><br>
 <sub>*5 Images der V2.8.2 mit den Dateinamen dieser Fassung (gleicher Inhalt, gleiche Pins), auf private Angaben geprüft; auf keiner Platine installiert.</sub>
 
@@ -218,8 +218,8 @@ Die V2.8.4 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 
 ## Ströme
 
-- Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang. J11 Pin 6 (5 V) liefert höchstens 0,3 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
-- Sicherungen: Hauptsicherung F1 15 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A dauerhaft; ihre Sicherung F2 hat 5 A (Aufdruck „FUSE 5 A“).
+- Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 6 A gesamt, 5 A je Ausgang (der aufgedruckte Wert von 10 A gilt nicht mehr). J11 Pin 6 (5 V) liefert höchstens 0,3 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+- Sicherungen: Hauptsicherung F1 7,5 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A dauerhaft; ihre Sicherung F2 hat 5 A (Aufdruck „FUSE 5 A“).
 - Die Werte sind an zwei Stellen mit wenig Reserve gerechnet (Ausgangssicherungen, Umgebung des Moduls). Sie sind am ersten Aufbau zu messen.
 
 **USB-C-Anschluss J3:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 56 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.

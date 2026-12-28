@@ -75,7 +75,7 @@ V2.7.7 is a revision of the [LED-Controller Max](../README.md). It is based on [
 
 ## Currents
 
-The current limits of [V2.7.1](../V2.7.1/README.md#currents) stay unchanged: each group of four outputs at most 10 A continuous, in total at most 15.5 A with the flat lid and at most 19 A with the fan lid and a running fan, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured.
+Current limits: each group of four outputs at most 4 A continuous with a fuse of 5 A, in total at most 8 A, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. The higher values that are printed on the board and set in the firmware of this revision no longer apply. They are calculated and have not been measured.
 
 **Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it by reducing the brightness: to 19 A while the fan runs at full speed and its speed signal is plausible, in all other cases to 15.5 A. The lower value therefore also applies without a fan, with a fan without a speed signal and after a fan failure. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan".
 
@@ -237,7 +237,7 @@ Die V2.7.7 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 
 ## Ströme
 
-Die Stromgrenzen der [V2.7.1](../V2.7.1/README.md#deutsch) gelten unverändert: jede Gruppe aus vier Ausgängen höchstens 10 A Dauerstrom, insgesamt höchstens 15,5 A mit flachem Deckel und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
+Stromgrenzen: jede Gruppe aus vier Ausgängen höchstens 4 A Dauerstrom mit einer Sicherung mit 5 A, insgesamt höchstens 8 A, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Die höheren Werte, die auf der Platine aufgedruckt und in der Firmware dieser Fassung eingestellt sind, gelten nicht mehr. Sie sind gerechnet und nicht gemessen.
 
 **Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit: auf 19 A, solange der Lüfter mit voller Drehzahl läuft und sein Drehzahlsignal plausibel ist, in allen anderen Fällen auf 15,5 A. Der niedrigere Wert gilt deshalb auch ohne Lüfter, bei einem Lüfter ohne Drehzahlsignal und nach einem Lüfterausfall. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt.
 

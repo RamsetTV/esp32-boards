@@ -11,19 +11,6 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 >
 > **Manufacturing is not recommended for:** [Lite](Lite/) V2.8.2 to V2.8.4; [Mini](Mini/) V2.1 to V2.8.2. The reasons are on the pages of these revisions.
 
-> [!CAUTION]
-> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
->
-> | Variant | Main fuse | Continuous current, no more than |
-> |---|---|---|
-> | Nano | F1 with 4 A | 3 A |
-> | Mini | F1 with 7.5 A | 6 A in total |
-> | Lite | F1 with 10 A | 8 A in total |
-> | Max | F1 and F1b with 5 A each | 8 A in total and 4 A per input group |
-> | Lite Dev | F1 with 7.5 A | 6 A in total |
->
-> The calculation covers the newest revisions; the same values are recommended for all earlier revisions. The variants Max Dev, Max Eco and Max Eco Dev have not been checked for this case yet. All other current and fuse values on these pages are being revised.
-
 ## Variants that are developed further
 
 <table>
@@ -74,7 +61,8 @@ LED strips with 5 V need their own external 5 V power supply (note \*1).
 | Outputs with the supply voltage | 1 | 2 | 4 | 8 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | LED strip voltage <sub><sup>*1</sup></sub> | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Maximum total current at the input <sub><sup>*2, *3</sup></sub> | 3 A | 10 A | 10 A (11 A with running fan) | 15.5 A (19 A with running fan) |
+| Maximum total current at the input <sub><sup>*2, *3</sup></sub> | 3 A | 6 A | 8 A | 8 A |
+| Main fuse (blade fuse, type Mini) | 4 A | 7.5 A | 10 A | 2 × 5 A |
 | USB-C port (firmware only, no supply) | onboard | onboard | onboard | onboard |
 | Size in mm | 45.7 × 36.8 | 94 × 61 | 94 × 94 | 100 × 100 |
 | Push button | ✅ | ✅ | ✅ | ✅ |
@@ -93,8 +81,8 @@ Not available: Additional outputs with 5 V · Separate 5 V supply for LED strips
 <summary><b>Notes *1 to *9</b></summary>
 
 <sub>*1 LED strips with 5 V can be used only with an external 5 V power supply for the strips; the data line and GND come from the board, and the plus terminal of the output (12 to 24 V) stays unconnected.</sub><br>
-<sub>*2 Design values of the revision in the table, calculated for the copper weight that the README in the folder `manufacturing/` of this revision states; not measured on a board. Continuous values in a closed enclosure with the air inside at up to 45 °C; the semiconductors keep 15 K below their limit, the fuses follow the derating of the manufacturer. Nano: fuse 5 A. Mini and Lite: at most 5 A per output.</sub><br>
-<sub>*3 Max: Two groups of four outputs with at most 10 A continuous each; in total at most 15.5 A continuous with the flat lid and 19 A with the fan lid and a running fan, with the air inside the enclosure at up to 45 °C, for every split between the two groups; pin 6 of the pin header J11 (5 V) at most 0.3 A. If the fan stands still, 15.5 A applies.</sub><br>
+<sub>*2 Design values of the revision in the table, calculated for the copper weight that the README in the folder `manufacturing/` of this revision states; not measured on a board. Continuous values in a closed enclosure with the air inside at up to 45 °C; the semiconductors keep 15 K below their limit, the fuses follow the derating of the manufacturer. Mini and Lite: at most 5 A per output. The higher values that are printed on the boards or set in the firmware of these revisions no longer apply.</sub><br>
+<sub>*3 Max: Two groups of four outputs with at most 4 A continuous each and a fuse of 5 A each; in total at most 8 A continuous, with the air inside the enclosure at up to 45 °C; pin 6 of the pin header J11 (5 V) at most 0.3 A.</sub><br>
 <sub>*4 Max: Two measurements of current and voltage, one for each group of four outputs.</sub><br>
 <sub>*5 The firmware sets the brightness of the status LEDs; the slide switch SW1 on the board switches them off.</sub><br>
 <sub>*6 Protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips. This has not been tested. From Lite V2.8.1 and Mini V2.8.1, ESD protection diodes also sit directly at the output terminals.</sub><br>
@@ -148,7 +136,7 @@ These variants are not recommended for new builds. Their files stay online.
 | Outputs with the supply voltage | 4 | 4 | 4 | 4 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | LED strip voltage | 12–24 V | 12–24 V and 5 V | 12–24 V and 5 V | 12–24 V and 5 V |
-| Maximum total current at the input <sub><sup>*1</sup></sub> | 12 A | 12 A | 12 A | 12 A |
+| Maximum total current at the input <sub><sup>*1</sup></sub> | 6 A (main fuse 7.5 A) | 12 A | 12 A | 12 A |
 | USB-C port (firmware only, no supply) | on DevKit | on DevKit | on DevKit | onboard |
 | Size in mm | 94 × 94 | 139.7 × 94 | 139.7 × 94 | 139.7 × 94 |
 | Push button | ✅ | ✅ | ✅ | ✅ |
@@ -211,20 +199,6 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 >
 > **Von der Fertigung wird abgeraten bei:** [Lite](Lite/README.md#deutsch) V2.8.2 bis V2.8.4; [Mini](Mini/README.md#deutsch) V2.1 bis V2.8.2. Die Gründe stehen auf den Seiten dieser Fassungen.
 
-> **⚠️ Achtung**
->
-> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
->
-> | Variante | Hauptsicherung | Dauerstrom höchstens |
-> |---|---|---|
-> | Nano | F1 mit 4 A | 3 A |
-> | Mini | F1 mit 7,5 A | insgesamt 6 A |
-> | Lite | F1 mit 10 A | insgesamt 8 A |
-> | Max | F1 und F1b mit je 5 A | insgesamt 8 A und 4 A je Eingangsgruppe |
-> | Lite Dev | F1 mit 7,5 A | insgesamt 6 A |
->
-> Berechnet wurden die neuesten Fassungen; für alle früheren Fassungen werden dieselben Werte empfohlen. Die Varianten Max Dev, Max Eco und Max Eco Dev sind für diesen Fall noch nicht geprüft. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
-
 ## Varianten, die weiterentwickelt werden
 
 <table>
@@ -275,7 +249,8 @@ LED-Streifen mit 5 V brauchen ein eigenes externes 5-V-Netzteil (Anmerkung \*1).
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 8 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | Spannung der LED-Streifen <sub><sup>*1</sup></sub> | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
-| Höchster Gesamtstrom am Eingang <sub><sup>*2, *3</sup></sub> | 3 A | 10 A | 10 A (11 A mit laufendem Lüfter) | 15,5 A (19 A mit laufendem Lüfter) |
+| Höchster Gesamtstrom am Eingang <sub><sup>*2, *3</sup></sub> | 3 A | 6 A | 8 A | 8 A |
+| Hauptsicherung (Flachsicherung, Typ Mini) | 4 A | 7,5 A | 10 A | 2 × 5 A |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | onboard | onboard | onboard | onboard |
 | Größe in mm | 45,7 × 36,8 | 94 × 61 | 94 × 94 | 100 × 100 |
 | Taster | ✅ | ✅ | ✅ | ✅ |
@@ -294,8 +269,8 @@ Nicht vorhanden: Zusätzliche Ausgänge mit 5 V · Eigene 5-V-Versorgung für LE
 <summary><b>Anmerkungen *1 bis *9</b></summary>
 
 <sub>*1 LED-Streifen mit 5 V lassen sich nur mit einem externen 5-V-Netzteil für die Streifen betreiben; Datenleitung und GND kommen von der Platine, die Plusklemme des Ausgangs (12 bis 24 V) bleibt unbeschaltet.</sub><br>
-<sub>*2 Auslegungswerte der Fassung in der Tabelle, berechnet für die Kupferstärke, die die README im Ordner `manufacturing/` dieser Fassung nennt; nicht an einer Platine gemessen. Dauerwerte im geschlossenen Gehäuse bei Luft im Gehäuse bis 45 °C; die Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherungen folgen dem Derating des Herstellers. Nano: Sicherung 5 A. Mini und Lite: höchstens 5 A je Ausgang.</sub><br>
-<sub>*3 Max: Zwei Gruppen zu je vier Ausgängen mit jeweils höchstens 10 A Dauerstrom; insgesamt höchstens 15,5 A Dauerstrom mit flachem Deckel und 19 A mit Lüfterdeckel und laufendem Lüfter, bei Luft im Gehäuse bis 45 °C, bei jeder Aufteilung auf die beiden Gruppen; Pin 6 der Stiftleiste J11 (5 V) höchstens 0,3 A. Steht der Lüfter still, gelten 15,5 A.</sub><br>
+<sub>*2 Auslegungswerte der Fassung in der Tabelle, berechnet für die Kupferstärke, die die README im Ordner `manufacturing/` dieser Fassung nennt; nicht an einer Platine gemessen. Dauerwerte im geschlossenen Gehäuse bei Luft im Gehäuse bis 45 °C; die Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherungen folgen dem Derating des Herstellers. Mini und Lite: höchstens 5 A je Ausgang. Die höheren Werte, die auf den Platinen aufgedruckt oder in der Firmware dieser Fassungen eingestellt sind, gelten nicht mehr.</sub><br>
+<sub>*3 Max: Zwei Gruppen zu je vier Ausgängen mit jeweils höchstens 4 A Dauerstrom und je einer Sicherung mit 5 A; insgesamt höchstens 8 A Dauerstrom, bei Luft im Gehäuse bis 45 °C; Pin 6 der Stiftleiste J11 (5 V) höchstens 0,3 A.</sub><br>
 <sub>*4 Max: Zwei Messungen von Strom und Spannung, eine für jede Gruppe von vier Ausgängen.</sub><br>
 <sub>*5 Die Firmware stellt die Helligkeit der Status-LEDs ein; der Schiebeschalter SW1 auf der Platine schaltet sie ab.</sub><br>
 <sub>*6 Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus. Das ist nicht getestet. Ab der Lite V2.8.1 und dem Mini V2.8.1 sitzen außerdem ESD-Schutzdioden unmittelbar an den Ausgangsklemmen.</sub><br>
@@ -349,7 +324,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 | 4 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | Spannung der LED-Streifen | 12–24 V | 12–24 V und 5 V | 12–24 V und 5 V | 12–24 V und 5 V |
-| Höchster Gesamtstrom am Eingang <sub><sup>*1</sup></sub> | 12 A | 12 A | 12 A | 12 A |
+| Höchster Gesamtstrom am Eingang <sub><sup>*1</sup></sub> | 6 A (Hauptsicherung 7,5 A) | 12 A | 12 A | 12 A |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | auf dem DevKit | auf dem DevKit | auf dem DevKit | onboard |
 | Größe in mm | 94 × 94 | 139,7 × 94 | 139,7 × 94 | 139,7 × 94 |
 | Taster | ✅ | ✅ | ✅ | ✅ |

@@ -9,11 +9,6 @@ The LED-Controller Max controls up to eight addressable LED strips with a supply
 > [!WARNING]
 > **Prototype, work in progress.** The Max has not been tested in hardware. Revisions V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 and V2.7.7 have the status design.
 
-> [!CAUTION]
-> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
->
-> **Recommended until further notice:** F1 and F1b with 5 A each and a continuous current of no more than 8 A in total and 4 A per input group. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
-
 ## Newest revision
 
 <table>
@@ -68,7 +63,7 @@ Not available: Bluetooth (\*14) · Power over Ethernet · Thread · Radio 433 / 
 <summary><b>Notes *1 to *14</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
-<sub>*2 Eight outputs in two groups of four, all with the supply voltage; each output has its own blade fuse (type Mini, 7.5 A), each group has its own fuse (15 A); the data lines are driven by a level shifter.</sub><br>
+<sub>*2 Eight outputs in two groups of four, all with the supply voltage; each output has its own blade fuse (type Mini, 7.5 A), each group has its own fuse (5 A); the data lines are driven by a level shifter.</sub><br>
 <sub>*3 Two measuring circuits for current, voltage and power, one for each group of four outputs, each with a 1 mΩ measuring resistor; the ESP32-S3 also measures the input voltage.</sub><br>
 <sub>*4 4-pin fan connector with its own 12 V supply, PWM speed control and speed signal; the firmware can switch the 12 V supply off; the jumper JP3 selects a 4-pin or a 3-pin fan.</sub><br>
 <sub>*5 Two socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
@@ -139,12 +134,6 @@ Der LED-Controller Max steuert bis zu acht adressierbare LED-Streifen mit einer 
 >
 > **Prototyp, Work in Progress.** Die Max ist nicht in Hardware getestet. Die Fassungen V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 und V2.7.7 haben den Status Entwurf.
 
-> **⚠️ Achtung**
->
-> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
->
-> **Bis auf Weiteres empfohlen:** F1 und F1b mit je 5 A und ein Dauerstrom von höchstens insgesamt 8 A und 4 A je Eingangsgruppe. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
-
 ## Neueste Fassung
 
 <table>
@@ -199,7 +188,7 @@ Nicht vorhanden: Bluetooth (\*14) · Power over Ethernet · Thread · Funk 433 /
 <summary><b>Anmerkungen *1 bis *14</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
-<sub>*2 Acht Ausgänge in zwei Gruppen zu je vier, alle mit der Versorgungsspannung; jeder Ausgang hat eine eigene Flachsicherung (Typ Mini, 7,5 A), jede Gruppe eine eigene Sicherung (15 A); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
+<sub>*2 Acht Ausgänge in zwei Gruppen zu je vier, alle mit der Versorgungsspannung; jeder Ausgang hat eine eigene Flachsicherung (Typ Mini, 7,5 A), jede Gruppe eine eigene Sicherung (5 A); die Datenleitungen werden über einen Pegelwandler getrieben.</sub><br>
 <sub>*3 Zwei Messschaltungen für Strom, Spannung und Leistung, eine je Gruppe aus vier Ausgängen, jede mit einem Messwiderstand von 1 mΩ; der ESP32-S3 misst zusätzlich die Eingangsspannung.</sub><br>
 <sub>*4 4-poliger Lüfteranschluss mit eigener 12-V-Versorgung, PWM-Drehzahlregelung und Drehzahlsignal; die Firmware kann die 12-V-Versorgung abschalten; der Jumper JP3 wählt einen 4-poligen oder einen 3-poligen Lüfter.</sub><br>
 <sub>*5 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>

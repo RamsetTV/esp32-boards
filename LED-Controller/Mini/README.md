@@ -11,11 +11,6 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 >
 > **Manufacturing is not recommended for V2.1 to V2.8.2.** The reasons are on the pages of these revisions.
 
-> [!CAUTION]
-> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
->
-> **Recommended until further notice:** F1 with 7.5 A and a continuous current of no more than 6 A in total. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
-
 ## Newest revision
 
 <table>
@@ -57,7 +52,7 @@ Not available: Fan connector · Bluetooth (\*13) · LAN / PoE · Thread · Radio
 <summary><b>Notes *1 to *13</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-S3 module.</sub><br>
-<sub>*2 Two outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter. From V2.8.1: calculated continuous rating 10 A in total, 5 A per output (printed: "MAX. 10A TOTAL").</sub><br>
+<sub>*2 Two outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter. From V2.8.1: calculated continuous rating 6 A in total, 5 A per output (the printed value "MAX. 10A TOTAL" no longer applies).</sub><br>
 <sub>*3 Supply voltage and total current at the input, measured with a measuring resistor and a measuring circuit that also reports the power.</sub><br>
 <sub>*4 Two socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
 <sub>*5 PIR motion sensor at the pin header J11.</sub><br>
@@ -133,7 +128,7 @@ Faults of older revisions that are corrected in a later revision:
 Limits that apply to all revisions:
 
 - **Copper areas without overlap (V2.1 to V2.8.2):** several copper areas of the supply only touch at their edges. Manufacturing these revisions is not recommended; the note on the page of each revision names the places. This is corrected in V2.8.3.
-- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 15 A. The fuses F3 and F4 of the outputs have a value of 7.5 A each. Each output is designed for a continuous current of 5 A, and both outputs together for 10 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
+- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 7.5 A. The fuses F3 and F4 of the outputs have a value of 7.5 A each. Each output is designed for a continuous current of 5 A, and both outputs together for 6 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
 - **R47 and R48 up to V2.6** (330 Ω in the data lines) are protective resistors. If a data line touches a supply voltage of 24 V, the resistor is destroyed and the other parts remain intact. The resistor must then be replaced. From V2.8 on, a protection stage takes over this task; see the pages of these revisions.
 - **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
 - **Operation with 5 V:** at least about 4.6 V must arrive at the input of the board. With long, thin supply lines and a high current, the supply of the level shifter otherwise falls below 4.5 V.
@@ -194,12 +189,6 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 >
 > **Von der Fertigung wird abgeraten: V2.1 bis V2.8.2.** Die Gründe stehen auf den Seiten dieser Fassungen.
 
-> **⚠️ Achtung**
->
-> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
->
-> **Bis auf Weiteres empfohlen:** F1 mit 7,5 A und ein Dauerstrom von höchstens insgesamt 6 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
-
 ## Neueste Fassung
 
 <table>
@@ -241,7 +230,7 @@ Nicht vorhanden: Lüfteranschluss · Bluetooth (\*13) · LAN / PoE · Thread · 
 <summary><b>Anmerkungen *1 bis *13</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-S3-Modul.</sub><br>
-<sub>*2 Zwei Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben. Ab V2.8.1: gerechneter Dauerwert 10 A gesamt, 5 A je Ausgang (Aufdruck „MAX. 10A TOTAL“).</sub><br>
+<sub>*2 Zwei Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben. Ab V2.8.1: gerechneter Dauerwert 6 A gesamt, 5 A je Ausgang (der Aufdruck „MAX. 10A TOTAL“ gilt nicht mehr).</sub><br>
 <sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand und einer Messschaltung, die auch die Leistung meldet.</sub><br>
 <sub>*4 Zwei Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
 <sub>*5 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
@@ -317,7 +306,7 @@ Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
 Grenzen, die für alle Fassungen gelten:
 
 - **Kupferflächen ohne Überlappung (V2.1 bis V2.8.2):** Mehrere Kupferflächen der Versorgung berühren sich nur an ihren Kanten. Die Fertigung dieser Fassungen wird nicht empfohlen; der Hinweis auf der Seite der jeweiligen Fassung nennt die Stellen. Das ist in der V2.8.3 behoben.
-- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 15 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 10 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
+- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 7,5 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 6 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
 - **R47 und R48 bis V2.6** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung eine Versorgungsspannung von 24 V berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden. Ab V2.8 übernimmt eine Schutzstufe diese Aufgabe; siehe die Seiten dieser Fassungen.
 - **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
 - **Betrieb mit 5 V:** Am Eingang der Platine müssen mindestens etwa 4,6 V ankommen. Bei langen, dünnen Zuleitungen und hohem Strom sinkt die Versorgung des Pegelwandlers sonst unter 4,5 V.

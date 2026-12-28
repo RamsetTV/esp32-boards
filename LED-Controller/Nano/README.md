@@ -11,11 +11,6 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 >
 > **USB and the supply voltage of the LED strip must not be connected at the same time.**
 
-> [!CAUTION]
-> **Use a smaller main fuse than stated so far.** A blade fuse carries a current above its rating for a very long time. According to a calculation, connectors, terminals and the reverse polarity protection become too hot in this range. No measurement is available yet.
->
-> **Recommended until further notice:** F1 with 4 A and a continuous current of no more than 3 A. The calculation covers the newest revision; the same values are recommended for all earlier revisions. All other current and fuse values on these pages are being revised.
-
 ## Newest revision
 
 <table>
@@ -49,7 +44,7 @@ Not available: Voltage, current and power measurement · Temperature sensor · F
 <summary><b>Notes *1 to *6</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the soldered ESP32-C3 module.</sub><br>
-<sub>*2 One output with a blade fuse (type Mini, 5 A or less); the data line is driven by a level shifter. From V2.6.1: calculated continuous rating 3 A (printed: "OUTPUT - MAX. 3A", up to V2.6.1 in mixed case); data line to the first LED at most about 1.5 m.</sub><br>
+<sub>*2 One output with a blade fuse (type Mini, 4 A); the data line is driven by a level shifter. From V2.6.1: calculated continuous rating 3 A (printed: "OUTPUT - MAX. 3A", up to V2.6.1 in mixed case); data line to the first LED at most about 1.5 m.</sub><br>
 <sub>*3 BOOT button, also used as the button for WLED; the board has no reset button.</sub><br>
 <sub>*4 12–24 V from V2.6.1 (V2.1 to V2.6: 5–24 V). DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
 <sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip. USB and the supply voltage of the LED strip must not be connected at the same time. If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).</sub><br>
@@ -104,7 +99,7 @@ Faults of older revisions that are corrected in a later revision:
 
 Limits that apply to all revisions:
 
-- **Fuse:** the fuse holder F1 is made for blade fuses of the type Mini. A fuse of 5 A or less is used. The DC socket is the only input. The value of 5 A comes from the part number of the DC socket (DC-005K-5A-2.0). Its datasheet does not state a current value.
+- **Fuse:** the fuse holder F1 is made for blade fuses of the type Mini. A fuse of 4 A is used. The DC socket is the only input. It is designed for 5 A according to its part number (DC-005K-5A-2.0). Its datasheet does not state a current value.
 - **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V.
 - **Operation with 5 V:** with a 5 V power supply, the level shifter receives about 4.5 V. This is the lower limit of its supply range (4.5 to 5.5 V).
 - **No buffer capacitor:** the board has no electrolytic capacitor at the input. For a long LED strip, a capacitor of 470 to 1000 µF is recommended directly at the start of the strip.
@@ -162,12 +157,6 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 >
 > **USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein.**
 
-> **⚠️ Achtung**
->
-> **Eine kleinere Hauptsicherung als bisher angegeben verwenden.** Eine Flachsicherung führt einen Strom oberhalb ihres Nennwerts sehr lange. Nach einer Berechnung werden Stecker, Klemmen und Verpolschutz in diesem Bereich zu heiß. Eine Messung liegt noch nicht vor.
->
-> **Bis auf Weiteres empfohlen:** F1 mit 4 A und ein Dauerstrom von höchstens 3 A. Berechnet wurde die neueste Fassung; für alle früheren Fassungen werden dieselben Werte empfohlen. Alle anderen Strom- und Sicherungswerte auf diesen Seiten werden überarbeitet.
-
 ## Neueste Fassung
 
 <table>
@@ -201,7 +190,7 @@ Nicht vorhanden: Messung von Spannung, Strom und Leistung · Temperatursensor ·
 <summary><b>Anmerkungen *1 bis *6</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das aufgelötete ESP32-C3-Modul.</sub><br>
-<sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 5 A oder weniger); die Datenleitung wird über einen Pegelwandler getrieben. Ab V2.6.1: gerechneter Dauerwert 3 A (Aufdruck „OUTPUT - MAX. 3A“, bis V2.6.1 in gemischter Schreibweise); Datenleitung bis zur ersten LED höchstens etwa 1,5 m.</sub><br>
+<sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 4 A); die Datenleitung wird über einen Pegelwandler getrieben. Ab V2.6.1: gerechneter Dauerwert 3 A (Aufdruck „OUTPUT - MAX. 3A“, bis V2.6.1 in gemischter Schreibweise); Datenleitung bis zur ersten LED höchstens etwa 1,5 m.</sub><br>
 <sub>*3 BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster.</sub><br>
 <sub>*4 12–24 V ab V2.6.1 (V2.1 bis V2.6: 5–24 V). DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
 <sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen. USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein. Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung abgeleitet, nicht getestet).</sub><br>
@@ -256,7 +245,7 @@ Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
 
 Grenzen, die für alle Fassungen gelten:
 
-- **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Es wird eine Sicherung mit höchstens 5 A eingesetzt. Die DC-Buchse ist der einzige Eingang. Der Wert von 5 A stammt aus der Typenbezeichnung der DC-Buchse (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
+- **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Es wird eine Sicherung mit 4 A eingesetzt. Die DC-Buchse ist der einzige Eingang. Sie ist laut ihrer Typenbezeichnung für 5 A ausgelegt (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V.
 - **Betrieb mit 5 V:** Mit einem 5-V-Netzteil erhält der Pegelwandler etwa 4,5 V. Das ist die untere Grenze seines Versorgungsbereichs (4,5 bis 5,5 V).
 - **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
