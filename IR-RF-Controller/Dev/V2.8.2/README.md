@@ -68,7 +68,7 @@ V2.8.2 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 <summary><b>Notes *1 to *4</b></summary>
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
-<sub>*1 The infrared LEDs LED2 and LED3 are still open: the calculated pulse current of 167 mA at 50 % duty cycle is not covered by the datasheet (100 mA continuous current). All other parts were checked on the final state without deviation.</sub><br>
+<sub>*1 The infrared LEDs LED2 and LED3 are still open: the calculated pulse current of 167 mA at 50 % duty cycle is not covered by the datasheet (100 mA continuous current). All other parts were checked on the final state without deviation. In [V2.8.3](../V2.8.3/README.md) both are replaced by TSAL6100 and the duty cycle is 33 %; the firmware of V2.8.3 can also be used on this board and then reports the version 2.8.3.</sub><br>
 <sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.8.1; its results led to this revision. Since then the following has changed: the two slots of the slide switch SW2, the guide holes of the USB-C connector J1 and the printed mark for pin 1 of U10.</sub><br>
 <sub>*3 Values of V2.8 carried over, changes calculated in addition; the calculation requires the limit of the infrared transmission time in the firmware.</sub><br>
 <sub>*4 Checked with the data of V2.8; the changes of V2.8.1 and V2.8.2 concern only parts inside the enclosure.</sub>
@@ -204,7 +204,7 @@ Die V2.8.2 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 <summary><b>Anmerkungen *1 bis *4</b></summary>
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
-<sub>*1 Die Infrarot-LEDs LED2 und LED3 sind offen: Der gerechnete Impulsstrom von 167 mA bei 50 % Tastgrad ist vom Datenblatt nicht gedeckt (100 mA Dauerstrom). Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
+<sub>*1 Die Infrarot-LEDs LED2 und LED3 sind offen: Der gerechnete Impulsstrom von 167 mA bei 50 % Tastgrad ist vom Datenblatt nicht gedeckt (100 mA Dauerstrom). Alle übrigen Teile sind am Endstand ohne Abweichung geprüft. In der [V2.8.3](../V2.8.3/README.md#deutsch) sind beide durch TSAL6100 ersetzt und der Tastgrad beträgt 33 %; die Firmware der V2.8.3 läuft auch auf dieser Platine und meldet dann die Fassung 2.8.3.</sub><br>
 <sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.8.1; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: die zwei Langlöcher des Schiebeschalters SW2, die Führungslöcher der USB-C-Buchse J1 und die gedruckte Marke für Stift 1 an U10.</sub><br>
 <sub>*3 Werte der V2.8 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8; die Änderungen der V2.8.1 und der V2.8.2 betreffen nur Teile im Inneren des Gehäuses.</sub>

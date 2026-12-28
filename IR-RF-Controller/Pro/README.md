@@ -7,22 +7,22 @@
 The IR-RF-Controller Pro controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. The ESP32-S3 module is soldered onto the board. The board has separate DMX ports for input and output and a network port with Power over Ethernet.
 
 > [!WARNING]
-> **Prototype, work in progress.** The Pro has not been tested in hardware. Revisions V3.0, V3.1, V3.1.1 and V3.1.2 have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
+> **Prototype, work in progress.** The Pro has not been tested in hardware. Revisions V3.0, V3.1, V3.1.1, V3.1.2 and V3.1.3 have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
 
 ## Newest revision
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V3.1.2/README.md">V3.1.2</a></td><td align="center">2026‑12‑26</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V3.1.2/schematic/">Schematic</a> · <a href="V3.1.2/manufacturing/README.md">Manufacturing data</a> · <a href="V3.1.2/firmware/README.md">Firmware</a> · <a href="V3.1.2/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V3.1.3/README.md">V3.1.3</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V3.1.3/schematic/">Schematic</a> · <a href="V3.1.3/manufacturing/README.md">Manufacturing data</a> · <a href="V3.1.3/firmware/README.md">Firmware</a> · <a href="V3.1.3/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/IR-RF-Controller-Pro_V3.1.2_3d.png" alt="3D view of the IR-RF-Controller Pro V3.1.2" width="640">
+<img src="../images/IR-RF-Controller-Pro_V3.1.3_3d.png" alt="3D view of the IR-RF-Controller Pro V3.1.3" width="640">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V3.1.2 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V3.1.3 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -73,7 +73,7 @@ Not available: Measurement of the 5 V supply · Thread · Outputs for addressabl
 
 Board size: 94 × 94 mm (all revisions).
 
-The values are design values. Connectors, pin assignment and notes are on the page [V3.1.2](V3.1.2/README.md).
+The values are design values. Connectors, pin assignment and notes are on the page [V3.1.3](V3.1.3/README.md).
 
 A comparison with the variant [Dev](../Dev/README.md) is on the page [IR-RF-Controller](../README.md).
 
@@ -85,6 +85,7 @@ A comparison with the variant [Dev](../Dev/README.md) is on the page [IR-RF-Cont
 | [V3.1](V3.1/README.md) | 2026‑12‑17 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware, enclosure, assembly drawing | as V2.8 for the DMX filter; capacitors at the electronic fuses per data sheet; corrected fallback from PoE to USB-C; see the page of the revision |
 | [V3.1.1](V3.1.1/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V2.8.1 for the current measurement and the DMX ports; dimmable LEDs of the LAN socket, capacitor at the overvoltage input of the USB fuse, larger clearances at the PoE input; see the page of the revision |
 | [V3.1.2](V3.1.2/README.md) | 2026‑12‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V3.1.1; the capacitor C52 at the crystal of the Ethernet controller and the resistor R81 are properly connected; guide holes of the USB-C connector and slots of the switch SW3 corrected |
+| [V3.1.3](V3.1.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V3.1.2; larger distance around the unused pins 7 and 8 of the RJ45 socket; push buttons specified up to 85 °C; infrared LEDs LED2 and LED3 changed; logo centred on the bottom side |
 
 The Pro is a variant of V2.6 to V2.8.1 of the [Dev](../Dev/README.md#revisions) with a soldered ESP32-S3, LAN and PoE.
 
@@ -96,7 +97,7 @@ The Pro is a variant of V2.6 to V2.8.1 of the [Dev](../Dev/README.md#revisions) 
 - The folder `manufacturing/` contains two subfolders with the same file names: `JLCPCB/` with the files for the upload at JLCPCB, and `Other/` with the same board data for other manufacturers. In addition, the folder contains an assembly drawing with all designators, because not every designator is printed on the board. The README in the folder `manufacturing/` explains the differences.
 - The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - Each revision has its own folder `enclosure/` with the print files and source files for the 3D-printed enclosure of this revision. The overview of all enclosures of the Dev and the Pro is in the folder [`IR-RF-Controller/enclosure/`](../enclosure/README.md).
-- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V3.0 and V3.1; the file names carry the first revision of the group. V3.1.1 and V3.1.2 have their own configuration with the current measurement of DMX OUT. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
+- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V3.0 and V3.1; the file names carry the first revision of the group. V3.1.1, V3.1.2 and V3.1.3 have their own configuration with the current measurement of DMX OUT. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
 - The schematic PDFs are in English; the pages contain the German text in a collapsible block.
 
 </details>
@@ -118,22 +119,22 @@ Der IR-RF-Controller Pro steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 > **⚠️ Warnung**
 >
-> **Prototyp, Work in Progress.** Die Pro ist nicht in Hardware getestet. Die Fassungen V3.0, V3.1, V3.1.1 und V3.1.2 haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
+> **Prototyp, Work in Progress.** Die Pro ist nicht in Hardware getestet. Die Fassungen V3.0, V3.1, V3.1.1, V3.1.2 und V3.1.3 haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
 
 ## Neueste Fassung
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V3.1.2/README.md#deutsch">V3.1.2</a></td><td align="center">26.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V3.1.2/schematic/">Schaltplan</a> · <a href="V3.1.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V3.1.2/firmware/README.md#deutsch">Firmware</a> · <a href="V3.1.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V3.1.3/README.md#deutsch">V3.1.3</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V3.1.3/schematic/">Schaltplan</a> · <a href="V3.1.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V3.1.3/firmware/README.md#deutsch">Firmware</a> · <a href="V3.1.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/IR-RF-Controller-Pro_V3.1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.2" width="640">
+<img src="../images/IR-RF-Controller-Pro_V3.1.3_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.3" width="640">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V3.1.2 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V3.1.3 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -184,7 +185,7 @@ Nicht vorhanden: Messung der 5-V-Versorgung · Thread · Ausgänge für adressie
 
 Größe der Platine: 94 × 94 mm (alle Fassungen).
 
-Die Werte sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf der Seite [V3.1.2](V3.1.2/README.md#deutsch).
+Die Werte sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf der Seite [V3.1.3](V3.1.3/README.md#deutsch).
 
 Ein Vergleich mit der Variante [Dev](../Dev/README.md#deutsch) steht auf der Seite [IR-RF-Controller](../README.md#deutsch).
 
@@ -196,6 +197,7 @@ Ein Vergleich mit der Variante [Dev](../Dev/README.md#deutsch) steht auf der Sei
 | [V3.1](V3.1/README.md#deutsch) | 17.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware, Gehäuse, Bestückungsplan | wie V2.8 beim DMX-Filter; Kondensatoren an den elektronischen Sicherungen nach Datenblatt; korrigierter Rückfall von PoE auf USB-C; siehe Seite der Fassung |
 | [V3.1.1](V3.1.1/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V2.8.1 bei Strommessung und DMX-Anschlüssen; LEDs der LAN-Buchse dimmbar, Kondensator am Überspannungseingang der USB-Sicherung, größere Abstände am PoE-Eingang; siehe Seite der Fassung |
 | [V3.1.2](V3.1.2/README.md#deutsch) | 26.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V3.1.1; der Kondensator C52 am Quarz des Ethernet-Bausteins und der Widerstand R81 sind richtig angeschlossen; Führungslöcher der USB-C-Buchse und Schlitze des Schalters SW3 berichtigt |
+| [V3.1.3](V3.1.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V3.1.2; größerer Abstand um die unbenutzten Stifte 7 und 8 der RJ45-Buchse; Taster für bis zu 85 °C; Infrarot-LEDs LED2 und LED3 geändert; Logo auf der Unterseite mittig |
 
 Die Pro ist eine Variante der V2.6 bis V2.8.1 der [Dev](../Dev/README.md#deutsch) mit aufgelötetem ESP32-S3, LAN und PoE.
 
@@ -207,7 +209,7 @@ Die Pro ist eine Variante der V2.6 bis V2.8.1 der [Dev](../Dev/README.md#deutsch
 - Der Ordner `manufacturing/` enthält zwei Unterordner mit gleichen Dateinamen: `JLCPCB/` mit den Dateien für das Hochladen bei JLCPCB und `Other/` mit denselben Platinendaten für andere Hersteller. Dazu enthält der Ordner einen Bestückungsplan mit allen Bezeichnern, weil nicht alle Bezeichner auf der Platine gedruckt sind. Die README im Ordner `manufacturing/` erklärt die Unterschiede.
 - Die Fertigungsdaten der Fassungen mit dem Status Entwurf sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Jede Fassung hat einen eigenen Ordner `enclosure/` mit den Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung. Die Übersicht über alle Gehäuse der Dev und der Pro steht im Ordner [`IR-RF-Controller/enclosure/`](../enclosure/README.md#deutsch).
-- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V3.0 und V3.1; die Dateinamen tragen die erste Fassung der Gruppe. Die V3.1.1 und die V3.1.2 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
+- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V3.0 und V3.1; die Dateinamen tragen die erste Fassung der Gruppe. Die V3.1.1, die V3.1.2 und die V3.1.3 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
 - Die Schaltplan-PDF sind englisch; die Seiten enthalten den deutschen Text in einem Block zum Aufklappen.
 
 </details>
