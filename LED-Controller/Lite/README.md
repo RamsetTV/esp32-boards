@@ -7,7 +7,7 @@
 The LED-Controller Lite controls up to four addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32-S3 module (ESP32-S3-WROOM-1-N8R2) is soldered onto the board, and the firmware is installed through the onboard USB-C port. The board measures the supply voltage, the current and the temperature. It is the successor of the [LED-Controller Lite Dev](../Lite-Dev/README.md) with a plug-in ESP32 DevKit.
 
 > [!WARNING]
-> **Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 and V2.8.8 have the status design.
+> **Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 and V2.8.8 have the status design.
 >
 > **Manufacturing is not recommended for V2.8.2 to V2.8.4.** The reasons are on the pages of these revisions.
 
@@ -26,7 +26,7 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 <details>
 <summary><b>More about this variant</b></summary>
 
-The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0 to V2.6; V2.0 to V2.5 were formerly called "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
+The Lite was called "Lite S3" until 2026-12-10. The text printed on the board, the schematic PDFs and the manufacturing files of revision V2.7.0 still use this name. The variant with a plug-in ESP32 DevKit is the [Lite Dev](../Lite-Dev/README.md) (revisions V2.0.0 to V2.6.0; V2.0.0 to V2.5.0 were formerly called "Lite"). Older links to `Lite/V2.0` to `Lite/V2.5` no longer work; these revisions are now in the folder [Lite-Dev](../Lite-Dev/README.md).
 
 </details>
 
@@ -70,7 +70,7 @@ Not available: Bluetooth (\*13) · LAN / PoE · Thread · Radio 433 / 868 MHz ·
 <sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
 <sub>*8 Pin header J11 with 3.3 V, GND, I2C (SDA, SCL), IO15 and 5 V.</sub><br>
 <sub>*9 The firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
-<sub>*10 From V2.8: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested. From V2.8.1: ESD protection diodes sit directly at the output terminals.</sub><br>
+<sub>*10 From V2.8.0: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested. From V2.8.1: ESD protection diodes sit directly at the output terminals.</sub><br>
 <sub>*11 XT60 connector and DC socket, both with reverse polarity protection and their own fuse (10 A for the XT60 connector, 5 A for the DC socket).</sub><br>
 <sub>*12 USB-C port for installing the firmware; it supplies only the control electronics and not the LED strips. The capacitance at the port (about 57 µF) is above the 10 µF of USB 2.0; a weak port can switch off briefly.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
@@ -83,10 +83,12 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 
 ## Revisions
 
+Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links; the same applies to V2.7.0.
+
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V2.7](V2.7/README.md) | 2026‑12‑08 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, assembly drawing, firmware settings and firmware image, enclosure | first published revision of the Lite |
-| [V2.8](V2.8/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | protection stage in each data output with the inverting level shifter SN74AHCT540; transistor Q11 for 60 V; footprint of the push buttons SW2 and SW3 with the pins 3 and 4 at GND; larger pads at J1, J2, J3, J10 and JP3; copper weight 2 oz on all layers; name "Lite" printed on the board |
+| [V2.7.0](V2.7.0/README.md) | 2026‑12‑08 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, assembly drawing, firmware settings and firmware image, enclosure | first published revision of the Lite |
+| [V2.8.0](V2.8.0/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | protection stage in each data output with the inverting level shifter SN74AHCT540; transistor Q11 for 60 V; footprint of the push buttons SW2 and SW3 with the pins 3 and 4 at GND; larger pads at J1, J2, J3, J10 and JP3; copper weight 2 oz on all layers; name "Lite" printed on the board |
 | [V2.8.1](V2.8.1/README.md) | 2026‑12‑19 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | ESD protection diodes directly at the output terminals; damping resistors of 33 ohm in the data outputs; ferrite bead in the supply of the fan regulator; area in front of the antenna widened to 15 mm (one mounting hole moved); more ground vias; four-wire current measurement; thermal pad of the regulator per land pattern; new lettering |
 | [V2.8.2](V2.8.2/README.md) | 2026‑12‑20 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | 5 V supply diodes with lower losses; X7R capacitors; proven fuse holder footprint; solder paste on the current-sense shunt; discharge resistor at the USB supply line; USB-C rear slots per datasheet; new current ratings |
 | [V2.8.3](V2.8.3/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | corrected rotation of the input capacitors C8 and C9 in the placement file for JLCPCB; corrections of the printed text; circuit, parts and copper as in V2.8.2 |
@@ -146,7 +148,7 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 
 > **⚠️ Warnung**
 >
-> **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7, V2.8, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 und V2.8.8 haben den Status Entwurf.
+> **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 und V2.8.8 haben den Status Entwurf.
 >
 > **Von der Fertigung wird abgeraten: V2.8.2 bis V2.8.4.** Die Gründe stehen auf den Seiten dieser Fassungen.
 
@@ -165,7 +167,7 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 <details>
 <summary><b>Weiteres zu dieser Variante</b></summary>
 
-Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0 bis V2.6; V2.0 bis V2.5 hießen früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
+Die Lite hieß bis zum 10.12.2026 „Lite S3“. Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien der Fassung V2.7.0 tragen noch diesen Namen. Die Variante mit gestecktem ESP32 DevKit ist die [Lite Dev](../Lite-Dev/README.md#deutsch) (Fassungen V2.0.0 bis V2.6.0; V2.0.0 bis V2.5.0 hießen früher „Lite“). Ältere Links auf `Lite/V2.0` bis `Lite/V2.5` funktionieren nicht mehr; diese Fassungen liegen jetzt im Ordner [Lite-Dev](../Lite-Dev/README.md#deutsch).
 
 </details>
 
@@ -209,7 +211,7 @@ Nicht vorhanden: Bluetooth (\*13) · LAN / PoE · Thread · Funk 433 / 868 MHz �
 <sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
 <sub>*8 Stiftleiste J11 mit 3,3 V, GND, I2C (SDA, SCL), IO15 und 5 V.</sub><br>
 <sub>*9 Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
-<sub>*10 Ab V2.8: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet. Ab V2.8.1: ESD-Schutzdioden sitzen unmittelbar an den Ausgangsklemmen.</sub><br>
+<sub>*10 Ab V2.8.0: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet. Ab V2.8.1: ESD-Schutzdioden sitzen unmittelbar an den Ausgangsklemmen.</sub><br>
 <sub>*11 XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz und eigener Sicherung (10 A für den XT60-Anschluss, 5 A für die DC-Buchse).</sub><br>
 <sub>*12 USB-C-Anschluss zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen. Die Kapazität am Anschluss (rund 57 µF) liegt über den 10 µF von USB 2.0; ein schwacher Anschluss kann kurz abschalten.</sub><br>
 <sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
@@ -222,10 +224,12 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 
 ## Fassungen
 
+Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Links als V2.8 bezeichnet; das gilt entsprechend für die Fassung V2.7.0.
+
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V2.7](V2.7/README.md#deutsch) | 08.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Bestückungsplan, Firmware-Einstellungen und Firmware-Image, Gehäuse | erste veröffentlichte Fassung der Lite |
-| [V2.8](V2.8/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Schutzstufe in jedem Datenausgang mit dem invertierenden Pegelwandler SN74AHCT540; Transistor Q11 für 60 V; Footprint der Taster SW2 und SW3 mit den Pins 3 und 4 an GND; größere Pads an J1, J2, J3, J10 und JP3; Kupferstärke 2 oz auf allen Lagen; Name „Lite“ auf der Platine gedruckt |
+| [V2.7.0](V2.7.0/README.md#deutsch) | 08.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Bestückungsplan, Firmware-Einstellungen und Firmware-Image, Gehäuse | erste veröffentlichte Fassung der Lite |
+| [V2.8.0](V2.8.0/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Schutzstufe in jedem Datenausgang mit dem invertierenden Pegelwandler SN74AHCT540; Transistor Q11 für 60 V; Footprint der Taster SW2 und SW3 mit den Pins 3 und 4 an GND; größere Pads an J1, J2, J3, J10 und JP3; Kupferstärke 2 oz auf allen Lagen; Name „Lite“ auf der Platine gedruckt |
 | [V2.8.1](V2.8.1/README.md#deutsch) | 19.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | ESD-Schutzdioden unmittelbar an den Ausgangsklemmen; Dämpfungswiderstände von 33 Ohm in den Datenausgängen; Ferrit in der Versorgung des Lüfterreglers; Bereich vor der Antenne auf 15 mm verbreitert (ein Befestigungsloch versetzt); mehr Masse-Vias; Vierleitermessung des Stroms; Wärmepad des Reglers nach Landmuster; neue Beschriftung |
 | [V2.8.2](V2.8.2/README.md#deutsch) | 20.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | 5-V-Versorgungsdioden mit geringeren Verlusten; X7R-Kondensatoren; bewährter Footprint der Sicherungshalter; Lotpaste auf dem Strommesswiderstand; Ableitwiderstand an der USB-Versorgung; hintere USB-C-Schlitze nach Datenblatt; neue Stromwerte |
 | [V2.8.3](V2.8.3/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | berichtigte Drehung der Eingangskondensatoren C8 und C9 in der Bestückungsdatei für JLCPCB; Korrekturen am Aufdruck; Schaltung, Bauteile und Kupfer wie bei der V2.8.2 |

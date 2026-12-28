@@ -7,7 +7,7 @@
 The IR-RF-Controller Pro controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. The ESP32-S3 module is soldered onto the board. The board has separate DMX ports for input and output and a network port with Power over Ethernet.
 
 > [!WARNING]
-> **Prototype, work in progress.** The Pro has not been tested in hardware. Revisions V3.0, V3.1, V3.1.1, V3.1.2 and V3.1.3 have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
+> **Prototype, work in progress.** The Pro has not been tested in hardware. Revisions V3.0.0, V3.1.0, V3.1.1, V3.1.2 and V3.1.3 have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
 
 ## Newest revision
 
@@ -57,7 +57,7 @@ Not available: Measurement of the 5 V supply · Thread · Outputs for addressabl
 
 <sub>*1 Bluetooth of the ESP32 module; ESPHome can use it as a Bluetooth proxy for Home Assistant.</sub><br>
 <sub>*2 One CC1101 radio module per frequency, each with its own antenna connector.</sub><br>
-<sub>*3 XLR connectors, galvanically isolated from the rest of the board. Separate ports DMX IN and DMX OUT, each with its own transceiver. From V3.1: the isolated DMX supply has a filter (inductor before the DC/DC converter, capacitor across the isolation barrier).</sub><br>
+<sub>*3 XLR connectors, galvanically isolated from the rest of the board. Separate ports DMX IN and DMX OUT, each with its own transceiver. From V3.1.0: the isolated DMX supply has a filter (inductor before the DC/DC converter, capacitor across the isolation barrier).</sub><br>
 <sub>*4 Four infrared LEDs on the board.</sub><br>
 <sub>*5 The socket is protected against electrostatic discharge (ESD).</sub><br>
 <sub>*6 For learning the codes of remote controls.</sub><br>
@@ -65,7 +65,7 @@ Not available: Measurement of the 5 V supply · Thread · Outputs for addressabl
 <sub>*8 Pin header J4 for accessories with 3.3 V. 3.3 V through a resettable fuse (200 mA hold current), UART (TX, RX), ESD protection.</sub><br>
 <sub>*9 Supply and USB data; electronic fuse that switches off at overvoltage and blocks reverse current into the source; protection diode against voltage spikes.</sub><br>
 <sub>*10 Through the USB-C port of the board.</sub><br>
-<sub>*11 The board measures the current of the isolated supply of DMX OUT. On a short circuit or a wiring fault the firmware switches the transmitter off and tries again after 30 seconds. Only from V3.1.1, not on V3.0 and V3.1; design values, not measured.</sub><br>
+<sub>*11 The board measures the current of the isolated supply of DMX OUT. On a short circuit or a wiring fault the firmware switches the transmitter off and tries again after 30 seconds. Only from V3.1.1, not on V3.0.0 and V3.1.0; design values, not measured.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
 <sub>*13 IEEE 802.3af through the RJ45 socket; USB-C and PoE may be connected at the same time, PoE has priority.</sub>
 
@@ -79,10 +79,12 @@ A comparison with the variant [Dev](../Dev/README.md) is on the page [IR-RF-Cont
 
 ## Revisions
 
+Revision V3.1.0 is named V3.1 on the board, in the schematics and in older links; the same applies to V3.0.0.
+
 | Revision | Date | Status | Available here | Changes |
 |---|---|---|---|---|
-| [V3.0](V3.0/README.md) | 2026‑12‑06 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware, enclosure, assembly drawing | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6 and V2.7; see the page of the revision |
-| [V3.1](V3.1/README.md) | 2026‑12‑17 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware, enclosure, assembly drawing | as V2.8 for the DMX filter; capacitors at the electronic fuses per data sheet; corrected fallback from PoE to USB-C; see the page of the revision |
+| [V3.0.0](V3.0.0/README.md) | 2026‑12‑06 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware, enclosure, assembly drawing | variant with a soldered ESP32-S3, LAN and PoE; DMX part as in V2.6.0 and V2.7.0; see the page of the revision |
+| [V3.1.0](V3.1.0/README.md) | 2026‑12‑17 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware, enclosure, assembly drawing | as V2.8.0 for the DMX filter; capacitors at the electronic fuses per data sheet; corrected fallback from PoE to USB-C; see the page of the revision |
 | [V3.1.1](V3.1.1/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V2.8.1 for the current measurement and the DMX ports; dimmable LEDs of the LAN socket, capacitor at the overvoltage input of the USB fuse, larger clearances at the PoE input; see the page of the revision |
 | [V3.1.2](V3.1.2/README.md) | 2026‑12‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V3.1.1; the capacitor C52 at the crystal of the Ethernet controller and the resistor R81 are properly connected; guide holes of the USB-C connector and slots of the switch SW3 corrected |
 | [V3.1.3](V3.1.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V3.1.2; larger distance around the unused pins 7 and 8 of the RJ45 socket; push buttons specified up to 85 °C; infrared LEDs LED2 and LED3 changed; logo centred on the bottom side |
@@ -97,7 +99,7 @@ A comparison with the variant [Dev](../Dev/README.md) is on the page [IR-RF-Cont
 </tr>
 </table>
 
-The Pro is a variant of V2.6 to V2.8.1 of the [Dev](../Dev/README.md#revisions) with a soldered ESP32-S3, LAN and PoE.
+The Pro is a variant of V2.6.0 to V2.8.1 of the [Dev](../Dev/README.md#revisions) with a soldered ESP32-S3, LAN and PoE.
 
 <a name="notes-on-the-files" id="notes-on-the-files"></a>
 
@@ -107,7 +109,7 @@ The Pro is a variant of V2.6 to V2.8.1 of the [Dev](../Dev/README.md#revisions) 
 - The folder `manufacturing/` contains two subfolders with the same file names: `JLCPCB/` with the files for the upload at JLCPCB, and `Other/` with the same board data for other manufacturers. In addition, the folder contains an assembly drawing with all designators, because not every designator is printed on the board. The README in the folder `manufacturing/` explains the differences.
 - The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - Each revision has its own folder `enclosure/` with the print files and source files for the 3D-printed enclosure of this revision. The overview of all enclosures of the Dev and the Pro is in the folder [`IR-RF-Controller/enclosure/`](../enclosure/README.md).
-- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V3.0 and V3.1; the file names carry the first revision of the group. V3.1.1, V3.1.2 and V3.1.3 have their own configuration with the current measurement of DMX OUT. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
+- The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V3.0.0 and V3.1.0; the file names carry the first revision of the group. V3.1.1, V3.1.2 and V3.1.3 have their own configuration with the current measurement of DMX OUT. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
 - The schematic PDFs are in English; the pages contain the German text in a collapsible block.
 
 </details>
@@ -129,7 +131,7 @@ Der IR-RF-Controller Pro steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 > **⚠️ Warnung**
 >
-> **Prototyp, Work in Progress.** Die Pro ist nicht in Hardware getestet. Die Fassungen V3.0, V3.1, V3.1.1, V3.1.2 und V3.1.3 haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
+> **Prototyp, Work in Progress.** Die Pro ist nicht in Hardware getestet. Die Fassungen V3.0.0, V3.1.0, V3.1.1, V3.1.2 und V3.1.3 haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
 
 ## Neueste Fassung
 
@@ -179,7 +181,7 @@ Nicht vorhanden: Messung der 5-V-Versorgung · Thread · Ausgänge für adressie
 
 <sub>*1 Bluetooth des ESP32-Moduls; ESPHome kann es als Bluetooth-Proxy für Home Assistant nutzen.</sub><br>
 <sub>*2 Ein Funkmodul CC1101 je Frequenz, jedes mit eigenem Antennenanschluss.</sub><br>
-<sub>*3 XLR-Anschlüsse, galvanisch vom Rest der Platine getrennt. Getrennte Anschlüsse DMX IN und DMX OUT mit je einem eigenen Baustein. Ab V3.1: Die getrennte DMX-Versorgung hat ein Filter (Spule vor dem Gleichspannungswandler, Kondensator über die Trennstelle).</sub><br>
+<sub>*3 XLR-Anschlüsse, galvanisch vom Rest der Platine getrennt. Getrennte Anschlüsse DMX IN und DMX OUT mit je einem eigenen Baustein. Ab V3.1.0: Die getrennte DMX-Versorgung hat ein Filter (Spule vor dem Gleichspannungswandler, Kondensator über die Trennstelle).</sub><br>
 <sub>*4 Vier Infrarot-LEDs auf der Platine.</sub><br>
 <sub>*5 Die Buchse ist gegen elektrostatische Entladung (ESD) geschützt.</sub><br>
 <sub>*6 Zum Anlernen der Codes von Fernbedienungen.</sub><br>
@@ -187,7 +189,7 @@ Nicht vorhanden: Messung der 5-V-Versorgung · Thread · Ausgänge für adressie
 <sub>*8 Stiftleiste J4 für Zubehör mit 3,3 V. 3,3 V über eine rückstellende Sicherung (Haltestrom 200 mA), UART (TX, RX), ESD-Schutz.</sub><br>
 <sub>*9 Versorgung und USB-Daten; elektronische Sicherung, die bei Überspannung abschaltet und Rückstrom in die Quelle sperrt; Schutzdiode gegen Spannungsspitzen.</sub><br>
 <sub>*10 Über den USB-C-Anschluss der Platine.</sub><br>
-<sub>*11 Die Platine misst den Strom der getrennten Versorgung von DMX OUT. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Sender ab und versucht es nach 30 Sekunden erneut. Erst ab der V3.1.1, nicht bei der V3.0 und der V3.1; Auslegungswerte, nicht gemessen.</sub><br>
+<sub>*11 Die Platine misst den Strom der getrennten Versorgung von DMX OUT. Bei einem Kurzschluss oder Verdrahtungsfehler schaltet die Firmware den Sender ab und versucht es nach 30 Sekunden erneut. Erst ab der V3.1.1, nicht bei der V3.0.0 und der V3.1.0; Auslegungswerte, nicht gemessen.</sub><br>
 <sub>*12 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
 <sub>*13 IEEE 802.3af über die RJ45-Buchse; USB-C und PoE dürfen gleichzeitig angeschlossen sein, PoE hat Vorrang.</sub>
 
@@ -201,10 +203,12 @@ Ein Vergleich mit der Variante [Dev](../Dev/README.md#deutsch) steht auf der Sei
 
 ## Fassungen
 
+Die Fassung V3.1.0 ist auf der Platine, in den Schaltplänen und in älteren Links als V3.1 bezeichnet; das gilt entsprechend für die Fassung V3.0.0.
+
 | Fassung | Datum | Status | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [V3.0](V3.0/README.md#deutsch) | 06.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware, Gehäuse, Bestückungsplan | Variante mit aufgelötetem ESP32-S3, LAN und PoE; DMX-Teil wie V2.6 und V2.7; siehe Seite der Fassung |
-| [V3.1](V3.1/README.md#deutsch) | 17.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware, Gehäuse, Bestückungsplan | wie V2.8 beim DMX-Filter; Kondensatoren an den elektronischen Sicherungen nach Datenblatt; korrigierter Rückfall von PoE auf USB-C; siehe Seite der Fassung |
+| [V3.0.0](V3.0.0/README.md#deutsch) | 06.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware, Gehäuse, Bestückungsplan | Variante mit aufgelötetem ESP32-S3, LAN und PoE; DMX-Teil wie V2.6.0 und V2.7.0; siehe Seite der Fassung |
+| [V3.1.0](V3.1.0/README.md#deutsch) | 17.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware, Gehäuse, Bestückungsplan | wie V2.8.0 beim DMX-Filter; Kondensatoren an den elektronischen Sicherungen nach Datenblatt; korrigierter Rückfall von PoE auf USB-C; siehe Seite der Fassung |
 | [V3.1.1](V3.1.1/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V2.8.1 bei Strommessung und DMX-Anschlüssen; LEDs der LAN-Buchse dimmbar, Kondensator am Überspannungseingang der USB-Sicherung, größere Abstände am PoE-Eingang; siehe Seite der Fassung |
 | [V3.1.2](V3.1.2/README.md#deutsch) | 26.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V3.1.1; der Kondensator C52 am Quarz des Ethernet-Bausteins und der Widerstand R81 sind richtig angeschlossen; Führungslöcher der USB-C-Buchse und Schlitze des Schalters SW3 berichtigt |
 | [V3.1.3](V3.1.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V3.1.2; größerer Abstand um die unbenutzten Stifte 7 und 8 der RJ45-Buchse; Taster für bis zu 85 °C; Infrarot-LEDs LED2 und LED3 geändert; Logo auf der Unterseite mittig |
@@ -219,7 +223,7 @@ Ein Vergleich mit der Variante [Dev](../Dev/README.md#deutsch) steht auf der Sei
 </tr>
 </table>
 
-Die Pro ist eine Variante der V2.6 bis V2.8.1 der [Dev](../Dev/README.md#deutsch) mit aufgelötetem ESP32-S3, LAN und PoE.
+Die Pro ist eine Variante der V2.6.0 bis V2.8.1 der [Dev](../Dev/README.md#deutsch) mit aufgelötetem ESP32-S3, LAN und PoE.
 
 <a name="hinweise-zu-den-dateien" id="hinweise-zu-den-dateien"></a>
 
@@ -229,7 +233,7 @@ Die Pro ist eine Variante der V2.6 bis V2.8.1 der [Dev](../Dev/README.md#deutsch
 - Der Ordner `manufacturing/` enthält zwei Unterordner mit gleichen Dateinamen: `JLCPCB/` mit den Dateien für das Hochladen bei JLCPCB und `Other/` mit denselben Platinendaten für andere Hersteller. Dazu enthält der Ordner einen Bestückungsplan mit allen Bezeichnern, weil nicht alle Bezeichner auf der Platine gedruckt sind. Die README im Ordner `manufacturing/` erklärt die Unterschiede.
 - Die Fertigungsdaten der Fassungen mit dem Status Entwurf sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Jede Fassung hat einen eigenen Ordner `enclosure/` mit den Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung. Die Übersicht über alle Gehäuse der Dev und der Pro steht im Ordner [`IR-RF-Controller/enclosure/`](../enclosure/README.md#deutsch).
-- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V3.0 und V3.1; die Dateinamen tragen die erste Fassung der Gruppe. Die V3.1.1, die V3.1.2 und die V3.1.3 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
+- Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V3.0.0 und V3.1.0; die Dateinamen tragen die erste Fassung der Gruppe. Die V3.1.1, die V3.1.2 und die V3.1.3 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
 - Die Schaltplan-PDF sind englisch; die Seiten enthalten den deutschen Text in einem Block zum Aufklappen.
 
 </details>

@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1-H4X). It is based on [V2.6](../V2.6/README.md). Date of the revision: 2026-12-20.
+V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1-H4X). It is based on [V2.6.0](../V2.6.0/README.md). Date of the revision: 2026-12-20.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -78,7 +78,7 @@ V2.6.1 is a revision of the [LED-Controller Nano](../README.md) with a soldered 
 <sub>*2 All messages of the check have been evaluated; none of them requires a change to the board.</sub><br>
 <sub>*3 Calculated, not measured: 3 A continuous in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked on an earlier design state; outline, mounting holes and connectors are the same, some small parts were moved slightly afterwards.</sub><br>
-<sub>*5 Image of V2.6 with the same pin assignment; the start on the newer chip revision of the module has not been tested.</sub>
+<sub>*5 Image of V2.6.0 with the same pin assignment; the start on the newer chip revision of the module has not been tested.</sub>
 
 </details>
 <!-- /checks -->
@@ -94,14 +94,14 @@ Input 12–24 V. Calculated continuous output current (design, not yet measured)
 <details>
 <summary><b>Circuit</b></summary>
 
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the changes listed above. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6.0](../V2.6.0/README.md#circuit) with the changes listed above. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
 
 </details>
 
-<a name="changes-from-v26" id="changes-from-v26"></a>
+<a name="changes-from-v26" id="changes-from-v26"></a><a name="changes-from-v260" id="changes-from-v260"></a>
 
 <details>
-<summary><b>Changes from V2.6</b></summary>
+<summary><b>Changes from V2.6.0</b></summary>
 
 - Supply voltage 12 to 24 V (before: 5 to 24 V). <sub><sup>*4</sup></sub>
 - ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X, up to 105 °C). <sub><sup>*1</sup></sub>
@@ -142,7 +142,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Nano V2.6.1
 
-Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1-H4X). Sie baut auf der [V2.6](../V2.6/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit aufgelötetem Modul ESP32-C3 (ESP32-C3-MINI-1-H4X). Sie baut auf der [V2.6.0](../V2.6.0/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
 
 > **⚠️ Warnung**
 >
@@ -217,7 +217,7 @@ Die V2.6.1 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 <sub>*2 Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 3 A Dauerstrom im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft an einem früheren Planungsstand; Umriss, Befestigungslöcher und Anschlüsse sind gleich, einige kleine Bauteile sind danach geringfügig verschoben worden.</sub><br>
-<sub>*5 Image der V2.6 mit gleicher Pinbelegung; der Start auf der neueren Chip-Revision des Moduls ist nicht getestet.</sub>
+<sub>*5 Image der V2.6.0 mit gleicher Pinbelegung; der Start auf der neueren Chip-Revision des Moduls ist nicht getestet.</sub>
 
 </details>
 <!-- /checks -->
@@ -233,14 +233,14 @@ Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemess
 <details>
 <summary><b>Schaltung</b></summary>
 
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6](../V2.6/README.md#deutsch) mit den oben genannten Änderungen. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6.0](../V2.6.0/README.md#deutsch) mit den oben genannten Änderungen. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 </details>
 
-<a name="änderungen-gegenüber-der-v26" id="änderungen-gegenüber-der-v26"></a>
+<a name="änderungen-gegenüber-der-v26" id="änderungen-gegenüber-der-v26"></a><a name="änderungen-gegenüber-der-v260" id="änderungen-gegenüber-der-v260"></a>
 
 <details>
-<summary><b>Änderungen gegenüber der V2.6</b></summary>
+<summary><b>Änderungen gegenüber der V2.6.0</b></summary>
 
 - Versorgungsspannung 12 bis 24 V (bisher: 5 bis 24 V). <sub><sup>*4</sup></sub>
 - ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X, bis 105 °C). <sub><sup>*1</sup></sub>

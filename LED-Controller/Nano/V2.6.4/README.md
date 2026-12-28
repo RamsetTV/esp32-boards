@@ -94,7 +94,7 @@ Input 12–24 V. Calculated continuous output current (design, not yet measured)
 <details>
 <summary><b>Circuit</b></summary>
 
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the [changes of V2.6.1](../V2.6.1/README.md#changes-from-v26); V2.6.2 to V2.6.4 did not change it. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6.0](../V2.6.0/README.md#circuit) with the [changes of V2.6.1](../V2.6.1/README.md#changes-from-v260); V2.6.2 to V2.6.4 did not change it. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
 
 </details>
 
@@ -107,7 +107,7 @@ The print and the presettings of the firmware are changed.
 - The logo and the octopus on the bottom side are centred on the board.
 - The new revision number is printed on the board.
 
-Circuit, parts, part positions, copper and the outline are the same as in V2.6.3. The changes of [V2.6.3](../V2.6.3/README.md#changes-from-v262), of [V2.6.2](../V2.6.2/README.md#changes-from-v261) and of [V2.6.1](../V2.6.1/README.md#changes-from-v26) apply.
+Circuit, parts, part positions, copper and the outline are the same as in V2.6.3. The changes of [V2.6.3](../V2.6.3/README.md#changes-from-v262), of [V2.6.2](../V2.6.2/README.md#changes-from-v261) and of [V2.6.1](../V2.6.1/README.md#changes-from-v260) apply.
 
 ## Files
 
@@ -218,7 +218,7 @@ Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemess
 <details>
 <summary><b>Schaltung</b></summary>
 
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6](../V2.6/README.md#deutsch) mit den [Änderungen der V2.6.1](../V2.6.1/README.md#deutsch); die V2.6.2 bis V2.6.4 haben sie nicht geändert. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6.0](../V2.6.0/README.md#deutsch) mit den [Änderungen der V2.6.1](../V2.6.1/README.md#deutsch); die V2.6.2 bis V2.6.4 haben sie nicht geändert. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 </details>
 

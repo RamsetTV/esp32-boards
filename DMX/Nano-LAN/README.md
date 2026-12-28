@@ -13,8 +13,8 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3/README.md">V1.3</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V1.3/schematic/">Schematic</a> · <a href="V1.3/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3/firmware/README.md">Firmware</a> · <a href="V1.3/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V1.3.0/README.md">V1.3.0</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.3.0/schematic/">Schematic</a> · <a href="V1.3.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3.0/firmware/README.md">Firmware</a> · <a href="V1.3.0/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
@@ -62,22 +62,24 @@ Not available: Second DMX channel · Relay, infrared, radio · Bluetooth (\*13).
 <sub>*7 5 V without negotiation (5.1 kohm at the CC lines); USB Power Delivery is not supported.</sub><br>
 <sub>*8 One electronic fuse each for USB-C and PoE; each limits the current to about 2 A (design value, not measured), switches off at overvoltage and blocks reverse current into the source.</sub><br>
 <sub>*9 Protection diodes against voltage spikes at the USB-C input (designed for operation at 5 V) and at the input of the PoE module.</sub><br>
-<sub>*10 Wi-Fi of the ESP32-C3 module (2.4 GHz) as second connection in addition to LAN; from V1.1 the firmware switches it off while the LAN is connected.</sub><br>
+<sub>*10 Wi-Fi of the ESP32-C3 module (2.4 GHz) as second connection in addition to LAN; from V1.1.0 the firmware switches it off while the LAN is connected.</sub><br>
 <sub>*11 The LEDs show link and activity; the firmware dims them as a pair, with at least 5 % brightness.</sub><br>
 <sub>*12 10 test points for supplies and signals.</sub><br>
 <sub>*13 The ESP32-C3 module has Bluetooth; the firmware does not use it.</sub><br>
-<sub>*14 The board measures the current of the DMX side while sending. On a short circuit between the two data wires the firmware switches the driver off, reports a fault and tries again every 30 seconds. A short circuit of a single wire to the DMX common, or another wiring fault, is recognised only when the average current exceeds the threshold; this depends on the transmitted values (design values, not measured). From V1.1.</sub>
+<sub>*14 The board measures the current of the DMX side while sending. On a short circuit between the two data wires the firmware switches the driver off, reports a fault and tries again every 30 seconds. A short circuit of a single wire to the DMX common, or another wiring fault, is recognised only when the average current exceeds the threshold; this depends on the transmitted values (design values, not measured). From V1.1.0.</sub>
 
 </details>
 
 ## Revisions
 
+Revision V1.3.0 is named V1.3 on the board, in the schematics and in older links; the same applies to V1.0.0 to V1.2.0.
+
 | Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V1.0](V1.0/README.md) | 2026‑12‑19 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
-| [V1.1](V1.1/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
-| [V1.2](V1.2/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
-| [V1.3](V1.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.0.0](V1.0.0/README.md) | 2026‑12‑19 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.1.0](V1.1.0/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.2.0](V1.2.0/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.3.0](V1.3.0/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -89,7 +91,7 @@ Not available: Second DMX channel · Relay, infrared, radio · Bluetooth (\*13).
 </tr>
 </table>
 
-V1.3 is the current revision; circuit and parts are the same as in V1.2. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.3/firmware/README.md) of this revision.
+V1.3.0 is the current revision; circuit and parts are the same as in V1.2.0. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.3.0/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -114,8 +116,8 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3/README.md#deutsch">V1.3</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V1.3/schematic/">Schaltplan</a> · <a href="V1.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V1.3.0/README.md#deutsch">V1.3.0</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.3.0/schematic/">Schaltplan</a> · <a href="V1.3.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
@@ -163,22 +165,24 @@ Nicht vorhanden: Zweiter DMX-Kanal · Relais, Infrarot, Funk · Bluetooth (\*13)
 <sub>*7 5 V ohne Aushandlung (5,1 kOhm an den CC-Leitungen); USB Power Delivery wird nicht unterstützt.</sub><br>
 <sub>*8 Je eine elektronische Sicherung für USB-C und PoE; jede begrenzt den Strom auf etwa 2 A (Auslegungswert, nicht gemessen), schaltet bei Überspannung ab und sperrt Rückstrom in die Quelle.</sub><br>
 <sub>*9 Schutzdioden gegen Spannungsspitzen am USB-C-Eingang (ausgelegt für den Betrieb mit 5 V) und am Eingang des PoE-Moduls.</sub><br>
-<sub>*10 WLAN des ESP32-C3-Moduls (2,4 GHz) als zweite Verbindung neben LAN; ab der V1.1 schaltet die Firmware es aus, solange das LAN verbunden ist.</sub><br>
+<sub>*10 WLAN des ESP32-C3-Moduls (2,4 GHz) als zweite Verbindung neben LAN; ab der V1.1.0 schaltet die Firmware es aus, solange das LAN verbunden ist.</sub><br>
 <sub>*11 Die LEDs zeigen Verbindung und Aktivität; die Firmware dimmt sie als Paar, mit mindestens 5 % Helligkeit.</sub><br>
 <sub>*12 10 Testpunkte für Versorgungen und Signale.</sub><br>
 <sub>*13 Das ESP32-C3-Modul hat Bluetooth; die Firmware nutzt es nicht.</sub><br>
-<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss zwischen den beiden Datenadern schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut. Ein Kurzschluss einer einzelnen Ader gegen die DMX-Masse oder ein anderer Verdrahtungsfehler wird nur erkannt, wenn der mittlere Strom die Schwelle überschreitet; das hängt von den gesendeten Werten ab (Auslegungswerte, nicht gemessen). Ab der V1.1.</sub>
+<sub>*14 Die Platine misst beim Senden den Strom der DMX-Seite. Bei einem Kurzschluss zwischen den beiden Datenadern schaltet die Firmware den Treiber ab, meldet eine Störung und versucht es alle 30 Sekunden erneut. Ein Kurzschluss einer einzelnen Ader gegen die DMX-Masse oder ein anderer Verdrahtungsfehler wird nur erkannt, wenn der mittlere Strom die Schwelle überschreitet; das hängt von den gesendeten Werten ab (Auslegungswerte, nicht gemessen). Ab der V1.1.0.</sub>
 
 </details>
 
 ## Fassungen
 
+Die Fassung V1.3.0 ist auf der Platine, in den Schaltplänen und in älteren Links als V1.3 bezeichnet; das gilt entsprechend für die Fassungen V1.0.0 bis V1.2.0.
+
 | Fassung | Datum | Status | Hier verfügbar |
 |---|---|---|---|
-| [V1.0](V1.0/README.md#deutsch) | 19.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
-| [V1.1](V1.1/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
-| [V1.2](V1.2/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
-| [V1.3](V1.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.0.0](V1.0.0/README.md#deutsch) | 19.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.1.0](V1.1.0/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.2.0](V1.2.0/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.3.0](V1.3.0/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -190,7 +194,7 @@ Nicht vorhanden: Zweiter DMX-Kanal · Relais, Infrarot, Funk · Bluetooth (\*13)
 </tr>
 </table>
 
-Die V1.3 ist die aktuelle Fassung; Schaltung und Bauteile sind dieselben wie bei der V1.2. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.3/firmware/README.md#deutsch) dieser Fassung.
+Die V1.3.0 ist die aktuelle Fassung; Schaltung und Bauteile sind dieselben wie bei der V1.2.0. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.3.0/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 

@@ -4,7 +4,7 @@
 
 **The images are those of V2.8.1:** only the file names carry the new revision, the content is identical and contains no revision number. The pin assignment is the same.
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.8, including the brightness control of the status LEDs (GPIO 16). New: the build switch for the Wi-Fi transmit power (see "Functions") and the RESET button SW3 is no longer fitted (see "Download mode").
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.8.0, including the brightness control of the status LEDs (GPIO 16). New: the build switch for the Wi-Fi transmit power (see "Functions") and the RESET button SW3 is no longer fitted (see "Download mode").
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -114,7 +114,7 @@ GPIO 0 is a strapping pin of the ESP32-S3 and is used as the BOOT button. GPIO 1
 
 **Die Images sind die der V2.8.1:** Nur die Dateinamen tragen die neue Fassung, der Inhalt ist gleich und enthält keine Fassungsnummer. Die Pin-Belegung ist dieselbe.
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.8, einschließlich der Helligkeitsregelung der Status-LEDs (GPIO 16). Neu: der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“); der RESET-Taster SW3 ist nicht mehr bestückt (siehe „Download-Modus“).
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.8.0, einschließlich der Helligkeitsregelung der Status-LEDs (GPIO 16). Neu: der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“); der RESET-Taster SW3 ist nicht mehr bestückt (siehe „Download-Modus“).
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

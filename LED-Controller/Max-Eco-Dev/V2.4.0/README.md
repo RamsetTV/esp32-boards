@@ -1,0 +1,225 @@
+<img src="../../../images/banner/led-controller-max-eco-dev.jpg" width="100%" alt="LED-Controller Max Eco Dev V2.4.0">
+
+<a name="led-controller-max-eco-dev-v24" id="led-controller-max-eco-dev-v24"></a>
+
+# LED-Controller Max Eco Dev V2.4.0
+
+*Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
+
+V2.4.0 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-22.
+
+> [!WARNING]
+> **Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Eco Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
+
+<table>
+<tr><th>Revision</th><th>Date</th><th>Status</th></tr>
+<tr><td align="center">V2.4.0</td><td align="center">2026‑11‑22</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a></td></tr>
+</table>
+
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
+<img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_3d.png" alt="3D view of the LED-Controller Max Eco Dev V2.4.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_3d_top.png" width="100%" alt="Top side of the LED-Controller Max Eco Dev V2.4.0, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_3d_bottom.png" width="100%" alt="Bottom side of the LED-Controller Max Eco Dev V2.4.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_top.png" width="100%" alt="Top side of the bare board LED-Controller Max Eco Dev V2.4.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_bottom.png" width="100%" alt="Bottom side of the bare board LED-Controller Max Eco Dev V2.4.0, seen from below, rendered from the Gerber files"></td>
+</tr>
+<tr>
+<td>Top side, 3D</td>
+<td>Bottom side, 3D</td>
+<td>Top side, bare board</td>
+<td>Bottom side, bare board</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Full description</b></summary>
+
+The text printed on the board carries the earlier name "Max Eco". The name of this variant is now Max Eco Dev.
+
+</details>
+
+<details>
+<summary><b>Origin of the pictures</b></summary>
+
+*3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
+*Top side (left) and bottom side (right, seen from below), rendered in the same way.*
+
+*Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision in [`manufacturing/`](manufacturing/). No parts are shown.*
+
+</details>
+
+<!-- checks -->
+## Checks
+
+| Design verification | | Hardware verification | |
+|---|:---:|---|:---:|
+| Design rules (DRC) | ❌ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ❌ | Firmware test | ❌ |
+| Datasheet check | ❌ | Voltage / current measurement | ❌ |
+| PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
+| Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
+| Thermal calculation | ❌ | | |
+| Thermal simulation | ❌ | | |
+| Enclosure fit check | ❌ | | |
+| Firmware built | ✅ | | |
+
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
+<!-- /checks -->
+
+## Details
+
+<a name="circuit" id="circuit"></a>
+
+<details>
+<summary><b>Circuit</b></summary>
+
+This revision has no schematic PDF of its own. The circuit is the same as in [V2.3.0](../V2.3.0/README.md): the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.3.0. Schematic of V2.3.0: [`../V2.3.0/schematic/`](../V2.3.0/schematic/)
+
+</details>
+
+<a name="changes-from-v23" id="changes-from-v23"></a>
+
+## Changes from V2.3.0
+
+- The XT60 connector J1 is moved 1.06 mm and the DC socket J2 1.25 mm toward the board edge. One GND via next to the DC socket is removed.
+
+The circuit and the parts are unchanged: the netlist in the manufacturing data and the parts in BOM and CPL agree with those of V2.3.0.
+
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1.0 to V2.5.0](../README.md#known-issues).
+
+## Files
+
+| Folder | Content |
+|---|---|
+| [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
+| [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
+
+---
+
+<a name="deutsch" id="deutsch"></a>
+
+<details>
+<summary><b>Deutsch</b></summary>
+
+<a name="led-controller-max-eco-dev-v24-1" id="led-controller-max-eco-dev-v24-1"></a>
+
+# LED-Controller Max Eco Dev V2.4.0
+
+Die V2.4.0 ist eine Fassung des [LED-Controllers Max Eco Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC (38 Pins). Datum der Fassung: 22.11.2026.
+
+> **⚠️ Warnung**
+>
+> **Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Eco Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
+
+<table>
+<tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
+<tr><td align="center">V2.4.0</td><td align="center">22.11.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a></td></tr>
+</table>
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
+
+<img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.4.0" width="640">
+
+<table>
+<tr>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_3d_top.png" width="100%" alt="Oberseite des LED-Controllers Max Eco Dev V2.4.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_3d_bottom.png" width="100%" alt="Unterseite des LED-Controllers Max Eco Dev V2.4.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_top.png" width="100%" alt="Oberseite der unbestückten Platine LED-Controller Max Eco Dev V2.4.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/LED-Controller-Max-Eco-Dev_V2.4.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine LED-Controller Max Eco Dev V2.4.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+</tr>
+<tr>
+<td>Oberseite, 3D</td>
+<td>Unterseite, 3D</td>
+<td>Oberseite, leere Platine</td>
+<td>Unterseite, leere Platine</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Vollständige Beschreibung</b></summary>
+
+Der Aufdruck auf der Platine trägt den früheren Namen „Max Eco“. Der Name dieser Variante lautet jetzt Max Eco Dev.
+
+</details>
+
+<details>
+<summary><b>Herkunft der Bilder</b></summary>
+
+*3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
+
+*Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
+
+<!-- checks -->
+## Prüfungen
+
+| Entwurfsprüfung | | Hardwarekontrolle | |
+|---|:---:|---|:---:|
+| Entwurfsregeln (DRC) | ❌ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ❌ | Firmwaretest | ❌ |
+| Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
+| Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
+| Wärmekalkulation | ❌ | | |
+| Temperatursimulation | ❌ | | |
+| Passformprüfung Gehäuse | ❌ | | |
+| Firmware erstellt | ✅ | | |
+
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
+<!-- /checks -->
+
+## Einzelheiten
+
+<a name="schaltung" id="schaltung"></a>
+
+<details>
+<summary><b>Schaltung</b></summary>
+
+Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe wie in der [V2.3.0](../V2.3.0/README.md#deutsch): Die Netzliste in den Fertigungsdaten und die Bauteile in BOM und CPL stimmen mit denen der V2.3.0 überein. Schaltplan der V2.3.0: [`../V2.3.0/schematic/`](../V2.3.0/schematic/)
+
+</details>
+
+<a name="änderungen-gegenüber-der-v23" id="änderungen-gegenüber-der-v23"></a>
+
+## Änderungen gegenüber der V2.3.0
+
+- Der XT60-Anschluss J1 ist um 1,06 mm und die DC-Buchse J2 um 1,25 mm zum Platinenrand hin versetzt. Ein GND-Via neben der DC-Buchse entfällt.
+
+Schaltung und Bauteile sind unverändert: Die Netzliste in den Fertigungsdaten und die Bauteile in BOM und CPL stimmen mit denen der V2.3.0 überein.
+
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Max Eco Dev: [Bekannte Fehler der V2.1.0 bis V2.5.0](../README.md#deutsch).
+
+## Dateien
+
+| Ordner | Inhalt |
+|---|---|
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
+
+</details>

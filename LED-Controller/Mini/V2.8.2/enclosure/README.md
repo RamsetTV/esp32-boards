@@ -18,31 +18,31 @@ This folder contains the print files, the source files and the description for t
 
 ## Properties of this board revision
 
-**This enclosure is 3 mm higher than the enclosure for V2.8, and the enclosures for earlier revisions do not fit V2.8.1.** The outline and the mounting holes are the same as on the Mini V2.8. The enclosure is the enclosure of the Mini V2.8 with the following changes:
+**This enclosure is 3 mm higher than the enclosure for V2.8.0, and the enclosures for earlier revisions do not fit V2.8.1.** The outline and the mounting holes are the same as on the Mini V2.8.0. The enclosure is the enclosure of the Mini V2.8.0 with the following changes:
 
 - **Input terminal block J1:** V2.8.1 carries a larger screw terminal (DEGSON DG636-7.62-02P, pitch 7.62 mm). It is 21.5 mm high, 21.57 mm with the screw heads. The inner height of the enclosure is therefore 25 mm instead of 22 mm; 3.43 mm remain above the screw heads. The front face of the terminal block (wire entry) lies 1.26 mm beyond the edge of the board up to 11.5 mm above the board; above this height the body is set back according to the drawing of the manufacturer. The common cutout for the input terminal block and the DC socket keeps its height of 12.5 mm; above the terminal block (x = 38.2 mm to 54.8 mm) it reaches 14.0 mm, so that the body clears the wall by at least 0.37 mm. The wires enter horizontally through the cutout.
 - **Screwdriver access to J1:** the lid has two holes with a diameter of 5.0 mm above the two screws of J1. The screws lie 1.2 mm in front of the pin row. Each hole continues as a tube (inner diameter 5.0 mm, wall 1.2 mm) from the lid down to 22.0 mm above the board, 0.43 mm above the screw heads. The tube guides the screwdriver onto the screw. The two slots of the earlier input terminal block are omitted.
 - **RESET button removed:** V2.8.1 has no RESET button (SW3). The opening in the upper wall now ends at x = 59.6 mm and contains the slide switch SW1 and the push button SW2. A restart is done by switching the supply off and on.
-- **Push button SW2 (BOOT, also the button for WLED):** 1.5 mm further left than on V2.8 (centre x = 54.38 mm). It remains inside the opening of the upper wall.
+- **Push button SW2 (BOOT, also the button for WLED):** 1.5 mm further left than on V2.8.0 (centre x = 54.38 mm). It remains inside the opening of the upper wall.
 
-The following properties were introduced with V2.8 and are unchanged:
+The following properties were introduced with V2.8.0 and are unchanged:
 
 - **Fuse F2:** the new fuse holder F2 lies behind the DC socket. With a Mini blade fuse it reaches at most 21.0 mm above the board, like the other fuse holders; 4.0 mm remain up to the lid. Like the other fuses, F2 is reachable when the lid is removed.
 - **LED2:** the hole in the lid lies 1.016 mm further right (x = 72.136 mm), at the new position of the LED.
 - **Push button SW2:** part B3F-3152. According to the footprint data the plunger protrudes about 1.06 mm beyond the outer side of the wall.
 - **Holes for a screwdriver:** according to the body models of the output terminals their screws lie 0.6 mm behind the pin row. The holes in the lid are therefore slots that reach from the pin row to the screw axis.
-- **USB-C socket J3:** around the opening the outer side of the wall has a recess of 13.15 × 7.3 mm and 0.5 mm depth, as on the Lite V2.8. The front face of the socket lies 0.08 mm behind the outer side of the wall. The overmould of a USB-C plug (up to 12.35 × 6.5 mm according to the USB-C specification) fits into this recess.
+- **USB-C socket J3:** around the opening the outer side of the wall has a recess of 13.15 × 7.3 mm and 0.5 mm depth, as on the Lite V2.8.0. The front face of the socket lies 0.08 mm behind the outer side of the wall. The overmould of a USB-C plug (up to 12.35 × 6.5 mm according to the USB-C specification) fits into this recess.
 - **Light guide:** the foot of the light guide stands 1.4 mm above the board instead of 1.1 mm, so that its collar clears the parts next to the LEDs.
 
-The plug is the same as for the Mini V2.6 and V2.8.
+The plug is the same as for the Mini V2.6.0 and V2.8.0.
 
-Further properties (unchanged from V2.6):
+Further properties (unchanged from V2.6.0):
 
 - **Connector side:** the lower wall has one opening for the two output terminals, one common opening for the input terminal and the DC socket, and one opening for the USB-C socket. The front face of the DC socket lies 0.15 mm behind the outer side of the wall. The plugs remain outside the enclosure.
 - **Sound opening:** the lid has a group of seven small holes above the microphone module. The centre of the group is at x = 31.75 mm.
 - **Left wall:** an opening for the cable to pin header J11 (17 mm wide, up to 18 mm above the top side of the board).
 - **Upper wall:** one window for the infrared receiver in socket J4 and one opening for the slide switch SW1 and the push button SW2.
-- **ESP32-S3 module:** the module is soldered to the board at the right edge; its antenna end lies at the upper edge of the board. The upper wall has only ventilation slots there. The upper wall tab on the right side lies about 6.5 mm below the antenna end, outside the wall. Its position is the same as on the Mini V2.6.
+- **ESP32-S3 module:** the module is soldered to the board at the right edge; its antenna end lies at the upper edge of the board. The upper wall has only ventilation slots there. The upper wall tab on the right side lies about 6.5 mm below the antenna end, outside the wall. Its position is the same as on the Mini V2.6.0.
 - **Walls of the base:** the base has walls below all openings of the lid. They end 0.3 mm below the top side of the board and cover the bottom side of the board and the solder joints.
 - **Support ribs:** two ribs reach from the lid down to the DC socket, and one rib reaches down to the USB-C socket. At nominal dimensions the clearance above the sockets is 0.15 mm.
 
@@ -110,7 +110,7 @@ The enclosure is designed for wall mounting with the connectors pointing downwar
 <details>
 <summary><b>OpenSCAD source files</b></summary>
 
-`mini_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `mini_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `mini_bauteile.scad` contains a simplified body model of all components of the V2.8.1 board. It is created from the layout data of V2.8; the changed parts of V2.8.1 are entered at their new positions (J1 as a stepped body after the side view of the manufacturer drawing, SW2, D7, D8, C1, C120; SW3 removed). It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English. The source file also contains the settings for the earlier board revisions of the Mini (V2.1 to V2.6 and V2.8). With `board = "V2.8"` it generates the same geometry as the print files for V2.8, with `board = "V2.6"` the same geometry as the print files for V2.6.
+`mini_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `mini_bauteile.scad` in the same folder. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `mini_bauteile.scad` contains a simplified body model of all components of the V2.8.1 board. It is created from the layout data of V2.8.0; the changed parts of V2.8.1 are entered at their new positions (J1 as a stepped body after the side view of the manufacturer drawing, SW2, D7, D8, C1, C120; SW3 removed). It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English. The source file also contains the settings for the earlier board revisions of the Mini (V2.1.0 to V2.6.0 and V2.8.0). With `board = "V2.8"` it generates the same geometry as the print files for V2.8.0, with `board = "V2.6"` the same geometry as the print files for V2.6.0.
 
 Two variables at the top of `mini_gehaeuse.scad` select what is generated:
 
@@ -177,31 +177,31 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 
 ## Eigenschaften dieser Fassung der Platine
 
-**Dieses Gehäuse ist 3 mm höher als das Gehäuse für V2.8, und die Gehäuse für frühere Fassungen passen nicht auf V2.8.1.** Der Umriss und die Befestigungslöcher sind dieselben wie auf der Mini V2.8. Das Gehäuse ist das Gehäuse der Mini V2.8 mit diesen Änderungen:
+**Dieses Gehäuse ist 3 mm höher als das Gehäuse für V2.8.0, und die Gehäuse für frühere Fassungen passen nicht auf V2.8.1.** Der Umriss und die Befestigungslöcher sind dieselben wie auf der Mini V2.8.0. Das Gehäuse ist das Gehäuse der Mini V2.8.0 mit diesen Änderungen:
 
 - **Eingangsklemme J1:** Die V2.8.1 trägt eine größere Schraubklemme (DEGSON DG636-7.62-02P, Raster 7,62 mm). Sie ist 21,5 mm hoch, mit den Schraubenköpfen 21,57 mm. Die Innenhöhe des Gehäuses beträgt deshalb 25 mm statt 22 mm; über den Schraubenköpfen bleiben 3,43 mm. Die Vorderseite der Klemme (Leitungseintritt) liegt bis 11,5 mm über der Platine 1,26 mm vor dem Rand der Platine; darüber springt der Körper nach der Zeichnung des Herstellers zurück. Die gemeinsame Öffnung für die Eingangsklemme und die DC-Buchse behält ihre Höhe von 12,5 mm; über der Klemme (x = 38,2 mm bis 54,8 mm) reicht sie bis 14,0 mm, damit der Körper mindestens 0,37 mm Abstand zur Wand hat. Die Leitungen treten waagerecht durch die Öffnung ein.
 - **Schraubendreher an J1:** Der Deckel hat über den beiden Schrauben von J1 zwei Löcher mit 5,0 mm Durchmesser. Die Schrauben liegen 1,2 mm vor der Pinreihe. Jedes Loch setzt sich als Rohr (Innendurchmesser 5,0 mm, Wand 1,2 mm) vom Deckel bis 22,0 mm über der Platine fort, 0,43 mm über den Schraubenköpfen. Das Rohr führt den Schraubendreher auf die Schraube. Die beiden Langlöcher der bisherigen Eingangsklemme entfallen.
 - **RESET-Taster entfällt:** Die V2.8.1 hat keinen RESET-Taster (SW3). Die Öffnung in der oberen Wand endet jetzt bei x = 59,6 mm und enthält den Schiebeschalter SW1 und den Taster SW2. Ein Neustart erfolgt durch Aus- und Einschalten der Versorgung.
-- **Taster SW2 (BOOT, zugleich Taster für WLED):** 1,5 mm weiter links als auf der V2.8 (Mitte x = 54,38 mm). Er bleibt innerhalb der Öffnung der oberen Wand.
+- **Taster SW2 (BOOT, zugleich Taster für WLED):** 1,5 mm weiter links als auf der V2.8.0 (Mitte x = 54,38 mm). Er bleibt innerhalb der Öffnung der oberen Wand.
 
-Diese Eigenschaften kamen mit der V2.8 und sind unverändert:
+Diese Eigenschaften kamen mit der V2.8.0 und sind unverändert:
 
 - **Sicherung F2:** Der neue Sicherungshalter F2 liegt hinter der DC-Buchse. Mit einer Mini-Flachsicherung reicht er wie die anderen Sicherungshalter höchstens 21,0 mm über die Platine; bis zum Deckel bleiben 4,0 mm. Wie die anderen Sicherungen ist F2 bei abgenommenem Deckel erreichbar.
 - **LED2:** Das Loch im Deckel liegt 1,016 mm weiter rechts (x = 72,136 mm), an der neuen Stelle der LED.
 - **Taster SW2:** Bauteil B3F-3152. Nach den Daten des Footprints ragt der Stößel etwa 1,06 mm über die Außenseite der Wand hinaus.
 - **Löcher für einen Schraubendreher:** Nach den Körpermodellen der Ausgangsklemmen liegen ihre Schrauben 0,6 mm hinter der Pinreihe. Die Löcher im Deckel sind deshalb Langlöcher von der Pinreihe bis zur Schraubenachse.
-- **USB-C-Buchse J3:** Um die Öffnung hat die Außenseite der Wand eine Mulde von 13,15 × 7,3 mm und 0,5 mm Tiefe, wie bei der Lite V2.8. Die Vorderseite der Buchse liegt 0,08 mm hinter der Außenseite der Wand. Die Umspritzung eines USB-C-Steckers (nach der USB-C-Spezifikation bis 12,35 × 6,5 mm) passt in diese Mulde.
+- **USB-C-Buchse J3:** Um die Öffnung hat die Außenseite der Wand eine Mulde von 13,15 × 7,3 mm und 0,5 mm Tiefe, wie bei der Lite V2.8.0. Die Vorderseite der Buchse liegt 0,08 mm hinter der Außenseite der Wand. Die Umspritzung eines USB-C-Steckers (nach der USB-C-Spezifikation bis 12,35 × 6,5 mm) passt in diese Mulde.
 - **Lichtleiter:** Der Fuß des Lichtleiters steht 1,4 mm statt 1,1 mm über der Platine, damit sein Kragen die Bauteile neben den LEDs nicht berührt.
 
-Der Blindstopfen ist derselbe wie bei der Mini V2.6 und V2.8.
+Der Blindstopfen ist derselbe wie bei der Mini V2.6.0 und V2.8.0.
 
-Weitere Eigenschaften (unverändert gegenüber V2.6):
+Weitere Eigenschaften (unverändert gegenüber V2.6.0):
 
 - **Anschlussseite:** Die untere Wand hat eine Öffnung für die beiden Ausgangsklemmen, eine gemeinsame Öffnung für die Eingangsklemme und die DC-Buchse und eine Öffnung für die USB-C-Buchse. Die Vorderseite der DC-Buchse liegt 0,15 mm hinter der Außenseite der Wand. Die Stecker bleiben außerhalb des Gehäuses.
 - **Schallöffnung:** Der Deckel hat über dem Mikrofonmodul eine Gruppe von sieben kleinen Löchern. Die Mitte der Gruppe liegt bei x = 31,75 mm.
 - **Linke Wand:** eine Öffnung für das Kabel zur Stiftleiste J11 (17 mm breit, bis 18 mm über der Oberseite der Platine).
 - **Obere Wand:** ein Fenster für den Infrarot-Empfänger im Sockel J4 und eine Öffnung für den Schiebeschalter SW1 und den Taster SW2.
-- **ESP32-S3-Modul:** Das Modul ist am rechten Rand auf die Platine gelötet; sein Antennenende liegt am oberen Rand der Platine. Die obere Wand hat dort nur Lüftungsschlitze. Die obere Wandlasche der rechten Seite liegt außerhalb der Wand etwa 6,5 mm unterhalb des Antennenendes. Ihre Lage ist dieselbe wie bei der Mini V2.6.
+- **ESP32-S3-Modul:** Das Modul ist am rechten Rand auf die Platine gelötet; sein Antennenende liegt am oberen Rand der Platine. Die obere Wand hat dort nur Lüftungsschlitze. Die obere Wandlasche der rechten Seite liegt außerhalb der Wand etwa 6,5 mm unterhalb des Antennenendes. Ihre Lage ist dieselbe wie bei der Mini V2.6.0.
 - **Mauern des Bodens:** Der Boden hat Mauern unter allen Öffnungen des Deckels. Sie enden 0,3 mm unter der Oberseite der Platine und verdecken die Unterseite der Platine und die Lötstellen.
 - **Stützrippen:** Zwei Rippen reichen vom Deckel bis auf die DC-Buchse und eine Rippe bis auf die USB-C-Buchse. Beim Nennmaß beträgt der Abstand über den Buchsen 0,15 mm.
 
@@ -269,7 +269,7 @@ Das Gehäuse ist für die Wandmontage mit den Anschlüssen nach unten ausgelegt.
 <details>
 <summary><b>OpenSCAD-Quelldateien</b></summary>
 
-`mini_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `mini_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `mini_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8.1. Es ist aus den Layoutdaten der V2.8 erzeugt; die geänderten Bauteile der V2.8.1 sind an ihrer neuen Lage eingetragen (J1 als Stufenkörper nach der Seitenansicht der Herstellerzeichnung, SW2, D7, D8, C1, C120; SW3 entfernt). Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Quelldatei enthält auch die Einstellungen für die früheren Fassungen der Mini (V2.1 bis V2.6 und V2.8). Mit `board = "V2.8"` entsteht dieselbe Geometrie wie die der Druckdateien für V2.8, mit `board = "V2.6"` dieselbe wie die der Druckdateien für V2.6.
+`mini_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `mini_bauteile.scad` im selben Ordner. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `mini_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8.1. Es ist aus den Layoutdaten der V2.8.0 erzeugt; die geänderten Bauteile der V2.8.1 sind an ihrer neuen Lage eingetragen (J1 als Stufenkörper nach der Seitenansicht der Herstellerzeichnung, SW2, D7, D8, C1, C120; SW3 entfernt). Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Quelldatei enthält auch die Einstellungen für die früheren Fassungen der Mini (V2.1.0 bis V2.6.0 und V2.8.0). Mit `board = "V2.8"` entsteht dieselbe Geometrie wie die der Druckdateien für V2.8.0, mit `board = "V2.6"` dieselbe wie die der Druckdateien für V2.6.0.
 
 Zwei Variablen am Anfang von `mini_gehaeuse.scad` legen fest, was erzeugt wird:
 

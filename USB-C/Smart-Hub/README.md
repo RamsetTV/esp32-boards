@@ -15,11 +15,11 @@ Current per port: the firmware releases 2.3 A at all four ports at the same time
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.0/README.md">V1.0</a></td><td align="center">2026‑12‑25</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V1.0/schematic/">Schematic</a> · <a href="V1.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.0/firmware/README.md">Firmware</a> · <a href="V1.0/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V1.0.0/README.md">V1.0.0</a></td><td align="center">2026‑12‑25</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.0.0/schematic/">Schematic</a> · <a href="V1.0.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.0.0/firmware/README.md">Firmware</a> · <a href="V1.0.0/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/Smart-Hub_V1.0_3d.png" alt="3D view of the Smart Hub V1.0" width="640">
+<img src="../images/Smart-Hub_V1.0.0_3d.png" alt="3D view of the Smart Hub V1.0.0" width="640">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
@@ -64,9 +64,11 @@ Not available: Voltages above 5 V at the ports · Operation without the power su
 
 ## Revisions
 
+Revision V1.0.0 is named V1.0 on the board, in the schematics and in older links.
+
 | Revision | Date | Status | Changes and available files |
 |---|---|---|---|
-| [**V1.0**](V1.0/README.md) | 2026‑12‑25 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | firmware image and ESPHome configuration; enclosure (3D-printed, design); manufacturing data, assembly drawing and schematic |
+| [**V1.0.0**](V1.0.0/README.md) | 2026‑12‑25 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | firmware image and ESPHome configuration; enclosure (3D-printed, design); manufacturing data, assembly drawing and schematic |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -103,11 +105,11 @@ Strom je Port: Die Firmware gibt 2,3 A an allen vier Ports gleichzeitig im Mitte
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.0/README.md#deutsch">V1.0</a></td><td align="center">25.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V1.0/schematic/">Schaltplan</a> · <a href="V1.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V1.0.0/README.md#deutsch">V1.0.0</a></td><td align="center">25.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.0.0/schematic/">Schaltplan</a> · <a href="V1.0.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.0.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.0.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/Smart-Hub_V1.0_3d.png" alt="3D-Ansicht des Smart Hub V1.0" width="640">
+<img src="../images/Smart-Hub_V1.0.0_3d.png" alt="3D-Ansicht des Smart Hub V1.0.0" width="640">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
@@ -152,9 +154,11 @@ Nicht vorhanden: Spannungen über 5 V an den Ports · Betrieb ohne das Netzteil.
 
 ## Fassungen
 
+Die Fassung V1.0.0 ist auf der Platine, in den Schaltplänen und in älteren Links als V1.0 bezeichnet.
+
 | Fassung | Datum | Status | Änderungen und vorhandene Dateien |
 |---|---|---|---|
-| [**V1.0**](V1.0/README.md#deutsch) | 25.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf); Fertigungsdaten, Bestückungsplan und Schaltplan |
+| [**V1.0.0**](V1.0.0/README.md#deutsch) | 25.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf); Fertigungsdaten, Bestückungsplan und Schaltplan |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>

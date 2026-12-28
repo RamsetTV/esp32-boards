@@ -20,14 +20,14 @@ The number in the name of a Guard is the power class in watts.
 <b><a href="Guard-60-ECO/">Guard 60 ECO</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Up to 20 V and 3 A, charging and USB 2.0, 74 × 18 mm; the lower-priced variant<br>
-<sub>Newest revision: V1.2</sub>
+<sub>Newest revision: V1.2.0</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Guard-60/"><img src="../images/tiles/usb-c-guard-60.jpg" width="100%" alt="3D: Guard 60"></a><br>
 <b><a href="Guard-60/">Guard 60</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family<br>
-<sub>Newest revision: V1.2</sub>
+<sub>Newest revision: V1.2.0</sub>
 </td>
 </tr>
 <tr>
@@ -36,14 +36,14 @@ Up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board 
 <b><a href="Guard-100/">Guard 100</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan<br>
-<sub>Newest revision: V1.2</sub>
+<sub>Newest revision: V1.2.0</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Guard-240/"><img src="../images/tiles/usb-c-guard-240.jpg" width="100%" alt="3D: Guard 240"></a><br>
 <b><a href="Guard-240/">Guard 240</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan<br>
-<sub>Newest revision: V1.2</sub>
+<sub>Newest revision: V1.2.0</sub>
 </td>
 </tr>
 <tr>
@@ -52,7 +52,7 @@ Up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small he
 <b><a href="Smart-Hub/">Smart Hub</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan<br>
-<sub>Newest revision: V1.0</sub>
+<sub>Newest revision: V1.0.0</sub>
 </td>
 <td width="50%" valign="top">
 </td>
@@ -68,11 +68,11 @@ The Smart Hub is a USB-C hub with four ports. It distributes the power of one US
 
 | Board | Short description | State |
 |---|---|---|
-| [Guard 60 ECO](Guard-60-ECO/) | up to 20 V and 3 A, charging and USB 2.0, 74 × 18 mm; the lower-priced variant | Revision V1.2 with the status design. |
-| [Guard 60](Guard-60/) | up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family | Revision V1.2 with the status design. |
-| [Guard 100](Guard-100/) | up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.2 with the status design. |
-| [Guard 240](Guard-240/) | up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.2 with the status design. |
-| [Smart Hub](Smart-Hub/) | hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan | Revision V1.0 with the status design. |
+| [Guard 60 ECO](Guard-60-ECO/) | up to 20 V and 3 A, charging and USB 2.0, 74 × 18 mm; the lower-priced variant | Revision V1.2.0 with the status design. |
+| [Guard 60](Guard-60/) | up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board of the family | Revision V1.2.0 with the status design. |
+| [Guard 100](Guard-100/) | up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.2.0 with the status design. |
+| [Guard 240](Guard-240/) | up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan | Revision V1.2.0 with the status design. |
+| [Smart Hub](Smart-Hub/) | hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V), USB 3.2 Gen 1 for a computer, 100 × 100 mm, with a fan | Revision V1.0.0 with the status design. |
 
 </details>
 
@@ -82,8 +82,8 @@ The values are design values of the revisions in the table and have not been mea
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
-| Preview | <a href="Guard-60-ECO/"><img src="images/preview/Guard-60-ECO.png" width="130" alt="3D view: USB-C Guard 60 ECO V1.2"></a> | <a href="Guard-60/"><img src="images/preview/Guard-60.png" width="130" alt="3D view: USB-C Guard 60 V1.2"></a> | <a href="Guard-100/"><img src="images/preview/Guard-100.png" width="130" alt="3D view: USB-C Guard 100 V1.2"></a> | <a href="Guard-240/"><img src="images/preview/Guard-240.png" width="130" alt="3D view: USB-C Guard 240 V1.2"></a> |
-| Revision in this table | V1.2 | V1.2 | V1.2 | V1.2 |
+| Preview | <a href="Guard-60-ECO/"><img src="images/preview/Guard-60-ECO.png" width="130" alt="3D view: USB-C Guard 60 ECO V1.2.0"></a> | <a href="Guard-60/"><img src="images/preview/Guard-60.png" width="130" alt="3D view: USB-C Guard 60 V1.2.0"></a> | <a href="Guard-100/"><img src="images/preview/Guard-100.png" width="130" alt="3D view: USB-C Guard 100 V1.2.0"></a> | <a href="Guard-240/"><img src="images/preview/Guard-240.png" width="130" alt="3D view: USB-C Guard 240 V1.2.0"></a> |
+| Revision in this table | V1.2.0 | V1.2.0 | V1.2.0 | V1.2.0 |
 | Voltage | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 48 V (EPR) |
 | Largest current <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
 | Continuous current, calculated <sub><sup>*1</sup></sub> | 2.5 A | 2.5 A | at least 4.6 A at 25 °C, target 5 A | at least 4.5 A at 25 °C, target 5 A |
@@ -152,7 +152,7 @@ The values are design values of the revisions in the table and have not been mea
 
 ## Smart Hub
 
-<img src="images/Smart-Hub_V1.0_3d.png" alt="3D view of the Smart Hub V1.0" width="480">
+<img src="images/Smart-Hub_V1.0.0_3d.png" alt="3D view of the Smart Hub V1.0.0" width="480">
 
 - **Supply:** a power supply with USB Power Delivery up to 20 V. The ports deliver 5 V. Without the power supply the board does not work; a computer is only needed for data.
 - **Current:** the firmware releases 2.3 A at all four ports at the same time as a mean value of 10 s, with the fan and up to 45 °C air temperature in the enclosure (calculated, not measured). Without a running fan it is at most 0.9 A per port and 2.2 A for all ports together.
@@ -173,27 +173,27 @@ The functions and limits are described on the page of the [Smart Hub](Smart-Hub/
 <th width="138"><a href="Smart-Hub/">Smart Hub</a></th>
 </tr>
 <tr>
-<td align="center"><b>V1.0</b></td>
-<td align="center"><a href="Guard-60-ECO/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-60/V1.0/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-100/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-240/V1.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Smart-Hub/V1.0/README.md">2026‑12‑25</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><b>V1.0.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.0.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.0.0/README.md">2026‑12‑22</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.0.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.0.0/README.md">2026‑12‑23</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Hub/V1.0.0/README.md">2026‑12‑25</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 </tr>
 <tr>
-<td align="center"><b>V1.1</b></td>
-<td align="center"><a href="Guard-60-ECO/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-60/V1.1/README.md">2026‑12‑26</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-100/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-240/V1.1/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><b>V1.1.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.1.0/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.1.0/README.md">2026‑12‑26</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.1.0/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.1.0/README.md">2026‑12‑24</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center">–</td>
 </tr>
 <tr>
-<td align="center"><b>V1.2</b></td>
-<td align="center"><a href="Guard-60-ECO/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-60/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-100/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-240/V1.2/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><b>V1.2.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center">–</td>
 </tr>
 </table>
@@ -240,14 +240,14 @@ Die Zahl im Namen eines Guard ist die Leistungsklasse in Watt.
 <b><a href="Guard-60-ECO/README.md#deutsch">Guard 60 ECO</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Bis 20 V und 3 A, Laden und USB 2.0, 74 × 18 mm; die günstigere Variante<br>
-<sub>Neueste Fassung: V1.2</sub>
+<sub>Neueste Fassung: V1.2.0</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Guard-60/README.md#deutsch"><img src="../images/tiles/usb-c-guard-60.jpg" width="100%" alt="3D: Guard 60"></a><br>
 <b><a href="Guard-60/README.md#deutsch">Guard 60</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie<br>
-<sub>Neueste Fassung: V1.2</sub>
+<sub>Neueste Fassung: V1.2.0</sub>
 </td>
 </tr>
 <tr>
@@ -256,14 +256,14 @@ Bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Plati
 <b><a href="Guard-100/README.md#deutsch">Guard 100</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter<br>
-<sub>Neueste Fassung: V1.2</sub>
+<sub>Neueste Fassung: V1.2.0</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Guard-240/README.md#deutsch"><img src="../images/tiles/usb-c-guard-240.jpg" width="100%" alt="3D: Guard 240"></a><br>
 <b><a href="Guard-240/README.md#deutsch">Guard 240</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter<br>
-<sub>Neueste Fassung: V1.2</sub>
+<sub>Neueste Fassung: V1.2.0</sub>
 </td>
 </tr>
 <tr>
@@ -272,7 +272,7 @@ Bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen
 <b><a href="Smart-Hub/README.md#deutsch">Smart Hub</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter<br>
-<sub>Neueste Fassung: V1.0</sub>
+<sub>Neueste Fassung: V1.0.0</sub>
 </td>
 <td width="50%" valign="top">
 </td>
@@ -288,11 +288,11 @@ Der Smart Hub ist ein USB-C-Hub mit vier Ports. Er verteilt die Leistung eines U
 
 | Platine | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | bis 20 V und 3 A, Laden und USB 2.0, 74 × 18 mm; die günstigere Variante | Fassung V1.2 mit dem Status Entwurf. |
-| [Guard 60](Guard-60/README.md#deutsch) | bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie | Fassung V1.2 mit dem Status Entwurf. |
-| [Guard 100](Guard-100/README.md#deutsch) | bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.2 mit dem Status Entwurf. |
-| [Guard 240](Guard-240/README.md#deutsch) | bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.2 mit dem Status Entwurf. |
-| [Smart Hub](Smart-Hub/README.md#deutsch) | Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter | Fassung V1.0 mit dem Status Entwurf. |
+| [Guard 60 ECO](Guard-60-ECO/README.md#deutsch) | bis 20 V und 3 A, Laden und USB 2.0, 74 × 18 mm; die günstigere Variante | Fassung V1.2.0 mit dem Status Entwurf. |
+| [Guard 60](Guard-60/README.md#deutsch) | bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Platine der Familie | Fassung V1.2.0 mit dem Status Entwurf. |
+| [Guard 100](Guard-100/README.md#deutsch) | bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.2.0 mit dem Status Entwurf. |
+| [Guard 240](Guard-240/README.md#deutsch) | bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter | Fassung V1.2.0 mit dem Status Entwurf. |
+| [Smart Hub](Smart-Hub/README.md#deutsch) | Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter | Fassung V1.0.0 mit dem Status Entwurf. |
 
 </details>
 
@@ -302,8 +302,8 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 
 | | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
 |---|:---:|:---:|:---:|:---:|
-| Vorschau | <a href="Guard-60-ECO/README.md#deutsch"><img src="images/preview/Guard-60-ECO.png" width="130" alt="3D-Ansicht: USB-C Guard 60 ECO V1.2"></a> | <a href="Guard-60/README.md#deutsch"><img src="images/preview/Guard-60.png" width="130" alt="3D-Ansicht: USB-C Guard 60 V1.2"></a> | <a href="Guard-100/README.md#deutsch"><img src="images/preview/Guard-100.png" width="130" alt="3D-Ansicht: USB-C Guard 100 V1.2"></a> | <a href="Guard-240/README.md#deutsch"><img src="images/preview/Guard-240.png" width="130" alt="3D-Ansicht: USB-C Guard 240 V1.2"></a> |
-| Fassung in dieser Tabelle | V1.2 | V1.2 | V1.2 | V1.2 |
+| Vorschau | <a href="Guard-60-ECO/README.md#deutsch"><img src="images/preview/Guard-60-ECO.png" width="130" alt="3D-Ansicht: USB-C Guard 60 ECO V1.2.0"></a> | <a href="Guard-60/README.md#deutsch"><img src="images/preview/Guard-60.png" width="130" alt="3D-Ansicht: USB-C Guard 60 V1.2.0"></a> | <a href="Guard-100/README.md#deutsch"><img src="images/preview/Guard-100.png" width="130" alt="3D-Ansicht: USB-C Guard 100 V1.2.0"></a> | <a href="Guard-240/README.md#deutsch"><img src="images/preview/Guard-240.png" width="130" alt="3D-Ansicht: USB-C Guard 240 V1.2.0"></a> |
+| Fassung in dieser Tabelle | V1.2.0 | V1.2.0 | V1.2.0 | V1.2.0 |
 | Spannung | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 48 V (EPR) |
 | Größter Strom <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
 | Dauerstrom, gerechnet <sub><sup>*1</sup></sub> | 2,5 A | 2,5 A | mindestens 4,6 A bei 25 °C, Ziel 5 A | mindestens 4,5 A bei 25 °C, Ziel 5 A |
@@ -374,7 +374,7 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 
 ## Smart Hub
 
-<img src="images/Smart-Hub_V1.0_3d.png" alt="3D-Ansicht des Smart Hub V1.0" width="480">
+<img src="images/Smart-Hub_V1.0.0_3d.png" alt="3D-Ansicht des Smart Hub V1.0.0" width="480">
 
 - **Versorgung:** ein Netzteil mit USB Power Delivery bis 20 V. Die Ports liefern 5 V. Ohne das Netzteil arbeitet die Platine nicht; ein Computer ist nur für Daten nötig.
 - **Strom:** Die Firmware gibt 2,3 A an allen vier Ports gleichzeitig im Mittel über 10 s frei, mit Lüfter und bis 45 °C Lufttemperatur im Gehäuse (gerechnet, nicht gemessen). Ohne laufenden Lüfter sind es höchstens 0,9 A je Port und 2,2 A für alle Ports zusammen.
@@ -395,27 +395,27 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 <th width="138"><a href="Smart-Hub/README.md#deutsch">Smart Hub</a></th>
 </tr>
 <tr>
-<td align="center"><b>V1.0</b></td>
-<td align="center"><a href="Guard-60-ECO/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-60/V1.0/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-100/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-240/V1.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Smart-Hub/V1.0/README.md#deutsch">25.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><b>V1.0.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.0.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.0.0/README.md#deutsch">22.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.0.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.0.0/README.md#deutsch">23.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Hub/V1.0.0/README.md#deutsch">25.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 </tr>
 <tr>
-<td align="center"><b>V1.1</b></td>
-<td align="center"><a href="Guard-60-ECO/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-60/V1.1/README.md#deutsch">26.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-100/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-240/V1.1/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><b>V1.1.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.1.0/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.1.0/README.md#deutsch">26.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.1.0/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.1.0/README.md#deutsch">24.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center">–</td>
 </tr>
 <tr>
-<td align="center"><b>V1.2</b></td>
-<td align="center"><a href="Guard-60-ECO/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-60/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-100/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
-<td align="center"><a href="Guard-240/V1.2/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><b>V1.2.0</b></td>
+<td align="center"><a href="Guard-60-ECO/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-60/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-100/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Guard-240/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center">–</td>
 </tr>
 </table>

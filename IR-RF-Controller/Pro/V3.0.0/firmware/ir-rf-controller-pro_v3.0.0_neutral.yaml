@@ -1,0 +1,15 @@
+# =====================================================================
+#  IR-RF-Controller Pro V3.0 - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
+#
+#  First start: connect the LAN cable. The board gets its address by DHCP. Home Assistant then finds the board and
+#  sets the encryption key of the API when the board is added. The image accepts OTA updates without a key. Right
+#  after the first setup, replace the image with ir-rf-controller-pro_v3.0.0.yaml and an own key.
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller-pro_v3.0.0_board.yaml
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}

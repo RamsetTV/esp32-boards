@@ -4,7 +4,7 @@
 
 The pin assignment is the same as in V2.8.4. The images were built again: the firmware now limits the measured current to 6 A, and the current limit of WLED is preset to 6 A.
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.8, including the brightness control of the status LEDs (GPIO 16). New: the build switch for the Wi-Fi transmit power (see "Functions") and the RESET button SW3 is no longer fitted (see "Download mode").
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.8.0, including the brightness control of the status LEDs (GPIO 16). New: the build switch for the Wi-Fi transmit power (see "Functions") and the RESET button SW3 is no longer fitted (see "Download mode").
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -120,7 +120,7 @@ GPIO 0 is a strapping pin of the ESP32-S3 and is used as the BOOT button. GPIO 1
 
 Die Pin-Belegung ist dieselbe wie bei der V2.8.4. Die Images sind neu übersetzt: Die Firmware begrenzt jetzt den gemessenen Strom auf 6 A, und die Stromgrenze von WLED ist auf 6 A voreingestellt.
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.8, einschließlich der Helligkeitsregelung der Status-LEDs (GPIO 16). Neu: der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“); der RESET-Taster SW3 ist nicht mehr bestückt (siehe „Download-Modus“).
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.8.0, einschließlich der Helligkeitsregelung der Status-LEDs (GPIO 16). Neu: der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“); der RESET-Taster SW3 ist nicht mehr bestückt (siehe „Download-Modus“).
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

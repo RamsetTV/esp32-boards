@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1](../V3.1/README.md). Date of the revision: 2026-12-22.
+Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1.0](../V3.1.0/README.md). Date of the revision: 2026-12-22.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -95,7 +95,7 @@ Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 50 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. All messages have been evaluated. The note on manufacturing at the top of this page applies. The two slots of the slide switch SW3 are 0.9 mm wide and 1.5 mm long; JLCPCB states a length of at least twice the width. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
-<sub>*3 Values of V3.1 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
+<sub>*3 Values of V3.1.0 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
 <sub>*4 Checked with the data of V3.1.1; the infrared receiver reaches into its opening as intended, the solder pads of some part models differ in position from the manufacturing data.</sub>
 
 </details>
@@ -191,7 +191,7 @@ The ESD protection on J4 is an SRV05-4 device.
 <details>
 <summary><b>DMX</b></summary>
 
-The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6](../../Dev/V2.6/README.md#dmx).
+The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6.0](../../Dev/V2.6.0/README.md#dmx).
 
 - DMX IN and DMX OUT are galvanically isolated from the rest of the board (one common isolated supply for both ports). Pin 1 of both XLR connectors is the isolated DMX ground. The isolation breaks ground loops; it is not an isolation for mains voltage.
 - DMX IN is a 3-pin XLR plug (male), DMX OUT a 3-pin XLR socket (female). ANSI E1.11 specifies 5-pin XLR; 3-pin XLR is used here because many common devices use it.
@@ -270,10 +270,10 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 </details>
 
-<a name="changes-from-v31" id="changes-from-v31"></a>
+<a name="changes-from-v31" id="changes-from-v31"></a><a name="changes-from-v310" id="changes-from-v310"></a>
 
 <details>
-<summary><b>Changes from V3.1</b></summary>
+<summary><b>Changes from V3.1.0</b></summary>
 
 - **Current measurement of DMX OUT:** the current of the isolated DC/DC converter U6 is measured at a shunt in its ground return and read by GPIO8. If the current rises clearly above the learnt idle value, as in a short circuit between the data wires, the firmware switches the DMX OUT transmitter off. <sub><sup>*1</sup></sub>
 - **DMX ports:** both ports are marked ISO on the board. Pin G of the DMX IN connector J9 (NC3MAAH) is no longer connected to the isolated ground. The text at the slide switch SW3 reads "&lt;TERM ON", "OFF>" and "THRU>". The ESD protection diodes D2 and D6 on the DMX lines are replaced by a type with a lower capacitance. <sub><sup>*2</sup></sub>
@@ -285,7 +285,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 - **Layout:** several parts, tracks and vias are moved so that solder pads and the assembly spacing of JLCPCB are respected; the parts around the PoE fuse are rearranged.
 - **Silk screen:** it no longer prints on pads. The back carries the RamsetTV logo and the octopus.
 - **Enclosure:** the enclosure is marked like the board and is intended to be printed in ASA or ABS.
-- The pin assignment of the ESP32-S3 is the one of V3.1 with two additions: GPIO3 (LEDs of the LAN socket) and GPIO8 (current measurement of DMX OUT).
+- The pin assignment of the ESP32-S3 is the one of V3.1.0 with two additions: GPIO3 (LEDs of the LAN socket) and GPIO8 (current measurement of DMX OUT).
 
 <sub>*1 Shunt R_S1 and R_S2 (2 × 1 Ω in parallel), filter R_F 100 kΩ / C_F 100 nF. R_PU (10 kΩ) holds the unused data input of the DMX IN transceiver high. In the published firmware the output is switched off when the extra current exceeds 85 mA and is tested again after 30 seconds; the current of the first board must be measured.</sub><br>
 <sub>*2 HXY PSM712 (LCSC C5451662). The capacitance of each line stays below 125 pF also in the position THRU (typically 102 to 104 pF, calculated).</sub><br>
@@ -313,7 +313,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 # IR-RF-Controller Pro V3.1.1
 
-Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1](../V3.1/README.md#deutsch) auf.
+Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.0](../V3.1.0/README.md#deutsch) auf.
 
 > **⚠️ Warnung**
 >
@@ -375,7 +375,7 @@ Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <details>
 <summary><b>Vollständige Beschreibung</b></summary>
 
-Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1](../V3.1/README.md#deutsch) auf. Datum der Fassung: 22.12.2026.
+Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.0](../V3.1.0/README.md#deutsch) auf. Datum der Fassung: 22.12.2026.
 
 </details>
 
@@ -411,7 +411,7 @@ Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 50 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Alle Meldungen sind ausgewertet. Es gilt der Hinweis zur Fertigung oben auf dieser Seite. Die zwei Langlöcher des Schiebeschalters SW3 sind 0,9 mm breit und 1,5 mm lang; JLCPCB nennt als Länge mindestens das Doppelte der Breite. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
-<sub>*3 Werte der V3.1 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
+<sub>*3 Werte der V3.1.0 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V3.1.1; der Infrarot-Empfänger ragt wie vorgesehen in seine Öffnung, einzelne Bauteilmodelle weichen in der Lage der Lötflächen von den Fertigungsdaten ab.</sub>
 
 </details>
@@ -507,7 +507,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 <details>
 <summary><b>DMX</b></summary>
 
-Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6](../../Dev/V2.6/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6.0](../../Dev/V2.6.0/README.md#deutsch).
 
 - DMX IN und DMX OUT sind galvanisch vom Rest der Platine getrennt (eine gemeinsame getrennte Versorgung für beide Anschlüsse). Stift 1 beider XLR-Anschlüsse ist die getrennte DMX-Masse. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung.
 - DMX IN ist ein 3-poliger XLR-Stecker, DMX OUT eine 3-polige XLR-Buchse. ANSI E1.11 sieht 5-polige XLR vor; 3-polig wird hier verwendet, weil viele verbreitete Geräte so ausgeführt sind.
@@ -586,10 +586,10 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
 </details>
 
-<a name="änderungen-gegenüber-der-v31" id="änderungen-gegenüber-der-v31"></a>
+<a name="änderungen-gegenüber-der-v31" id="änderungen-gegenüber-der-v31"></a><a name="änderungen-gegenüber-der-v310" id="änderungen-gegenüber-der-v310"></a>
 
 <details>
-<summary><b>Änderungen gegenüber der V3.1</b></summary>
+<summary><b>Änderungen gegenüber der V3.1.0</b></summary>
 
 - **Strommessung von DMX OUT:** Der Strom des getrennten DC/DC-Wandlers U6 wird an einem Shunt in seiner Masserückleitung gemessen und über GPIO8 gelesen. Steigt der Strom deutlich über den gelernten Ruhewert, wie bei einem Kurzschluss zwischen den Datenadern, schaltet die Firmware den Sender von DMX OUT ab. <sub><sup>*1</sup></sub>
 - **DMX-Anschlüsse:** Beide Anschlüsse sind auf der Platine mit ISO gekennzeichnet. Stift G des DMX-IN-Steckers J9 (NC3MAAH) ist nicht mehr mit der getrennten Masse verbunden. Am Schiebeschalter SW3 stehen „&lt;TERM ON“, „OFF>“ und „THRU>“. Die ESD-Schutzdioden D2 und D6 an den DMX-Leitungen sind durch einen Typ mit kleinerer Kapazität ersetzt. <sub><sup>*2</sup></sub>
@@ -601,7 +601,7 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 - **Layout:** Mehrere Bauteile, Leiterbahnen und Vias sind versetzt, damit Lötpads und Bestückungsabstände von JLCPCB eingehalten werden; die Teile um die PoE-Sicherung sind neu angeordnet.
 - **Bestückungsdruck:** Er liegt nicht mehr auf Pads. Die Rückseite trägt das RamsetTV-Logo und den Oktopus.
 - **Gehäuse:** Das Gehäuse ist wie die Platine beschriftet und für den Druck in ASA oder ABS vorgesehen.
-- Die Pin-Belegung des ESP32-S3 ist die der V3.1 mit zwei Ergänzungen: GPIO3 (LEDs der LAN-Buchse) und GPIO8 (Strommessung von DMX OUT).
+- Die Pin-Belegung des ESP32-S3 ist die der V3.1.0 mit zwei Ergänzungen: GPIO3 (LEDs der LAN-Buchse) und GPIO8 (Strommessung von DMX OUT).
 
 <sub>*1 Shunt R_S1 und R_S2 (2 × 1 Ω parallel), Filter R_F 100 kΩ / C_F 100 nF. R_PU (10 kΩ) hält den unbenutzten Dateneingang des DMX-IN-Bausteins auf High. In der veröffentlichten Firmware wird der Ausgang abgeschaltet, wenn der Zusatzstrom 85 mA übersteigt, und nach 30 Sekunden erneut geprüft; der Strom der ersten Platine ist zu messen.</sub><br>
 <sub>*2 HXY PSM712 (LCSC C5451662). Die Kapazität je Ader bleibt auch in Stellung THRU unter 125 pF (typisch 102 bis 104 pF, gerechnet).</sub><br>

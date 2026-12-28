@@ -7,7 +7,7 @@
 The LED-Controller Max Eco is the Max Eco Dev with a soldered ESP32-S3 module and an onboard USB-C port for the firmware instead of the plug-in DevKit: four outputs with the supply voltage (12 to 24 V) and four outputs with 5 V.
 
 > [!WARNING]
-> **Do not build this board any more. The current version is the [Max](../Max/README.md).** On revision V2.6 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured.
+> **Do not build this board any more. The current version is the [Max](../Max/README.md).** On revision V2.6.0 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured.
 >
 > **Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
@@ -15,16 +15,16 @@ The LED-Controller Max Eco is the Max Eco Dev with a soldered ESP32-S3 module an
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6/README.md">V2.6</a></td><td align="center">2026‑12‑12</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.6/schematic/">Schematic</a> · <a href="V2.6/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6/firmware/README.md">Firmware</a></td></tr>
+<tr><td align="center"><a href="V2.6.0/README.md">V2.6.0</a></td><td align="center">2026‑12‑12</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6.0/schematic/">Schematic</a> · <a href="V2.6.0/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.0/firmware/README.md">Firmware</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D view of the LED-Controller Max Eco V2.6" width="640">
+<img src="../images/LED-Controller-Max-Eco_V2.6.0_3d.png" alt="3D view of the LED-Controller Max Eco V2.6.0" width="640">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.6.0 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -72,9 +72,11 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Ma
 
 ## Revisions
 
+Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links.
+
 | Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V2.6](V2.6/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) |
+| [V2.6.0](V2.6.0/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -86,16 +88,16 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Max, Lite Dev, Ma
 </tr>
 </table>
 
-V2.6 is the only published revision. There is no enclosure for this variant.
+V2.6.0 is the only published revision. There is no enclosure for this variant.
 
 <a name="open-points" id="open-points"></a>
 
 <details>
 <summary><b>Open points</b></summary>
 
-**Copper areas of the 5 V supply without overlap (V2.6):** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../Max/README.md) does not have this fault.
+**Copper areas of the 5 V supply without overlap (V2.6.0):** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../Max/README.md) does not have this fault.
 
-The open points are listed on the [page of V2.6](V2.6/README.md#open-points).
+The open points are listed on the [page of V2.6.0](V2.6.0/README.md#open-points).
 
 </details>
 
@@ -112,7 +114,7 @@ Der LED-Controller Max Eco ist die Max Eco Dev mit aufgelötetem Modul ESP32-S3 
 
 > **⚠️ Warnung**
 >
-> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** Bei der Fassung V2.6 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen.
+> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** Bei der Fassung V2.6.0 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen.
 >
 > **Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
 
@@ -120,16 +122,16 @@ Der LED-Controller Max Eco ist die Max Eco Dev mit aufgelötetem Modul ESP32-S3 
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6/README.md#deutsch">V2.6</a></td><td align="center">12.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6/schematic/">Schaltplan</a> · <a href="V2.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6/firmware/README.md#deutsch">Firmware</a></td></tr>
+<tr><td align="center"><a href="V2.6.0/README.md#deutsch">V2.6.0</a></td><td align="center">12.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.0/schematic/">Schaltplan</a> · <a href="V2.6.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.0/firmware/README.md#deutsch">Firmware</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Max-Eco_V2.6_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco V2.6" width="640">
+<img src="../images/LED-Controller-Max-Eco_V2.6.0_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco V2.6.0" width="640">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.6.0 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -177,9 +179,11 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, 
 
 ## Fassungen
 
+Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Links als V2.6 bezeichnet.
+
 | Fassung | Datum | Status | Hier vorhanden |
 |---|---|---|---|
-| [V2.6](V2.6/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) |
+| [V2.6.0](V2.6.0/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -191,16 +195,16 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Max, Lite Dev, 
 </tr>
 </table>
 
-Die V2.6 ist die einzige veröffentlichte Fassung. Für diese Variante gibt es kein Gehäuse.
+Die V2.6.0 ist die einzige veröffentlichte Fassung. Für diese Variante gibt es kein Gehäuse.
 
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
 <summary><b>Offene Punkte</b></summary>
 
-**Kupferflächen der 5-V-Versorgung ohne Überlappung (V2.6):** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../Max/README.md#deutsch) hat diesen Fehler nicht.
+**Kupferflächen der 5-V-Versorgung ohne Überlappung (V2.6.0):** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../Max/README.md#deutsch) hat diesen Fehler nicht.
 
-Die offenen Punkte stehen auf der [Seite der V2.6](V2.6/README.md#deutsch).
+Die offenen Punkte stehen auf der [Seite der V2.6.0](V2.6.0/README.md#deutsch).
 
 </details>
 

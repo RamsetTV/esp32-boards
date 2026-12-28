@@ -4,7 +4,7 @@
 
 The pin assignment is the same as in V2.6.3. The images were built again: the current limit of WLED is preset to 3 A. V2.6.4 uses the module ESP32-C3-MINI-1-H4X (chip revision v1.1). Whether the image starts on this chip revision is not yet tested; this must be clarified before an order.
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.5.
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.5.0.
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -97,7 +97,7 @@ GPIO 9 is a strapping pin of the ESP32-C3 and is used here as the BOOT button. G
 
 Die Pin-Belegung ist dieselbe wie bei der V2.6.3. Die Images sind neu übersetzt: Die Stromgrenze von WLED ist auf 3 A voreingestellt. Die V2.6.4 verwendet das Modul ESP32-C3-MINI-1-H4X (Chip-Revision v1.1). Ob das Image auf dieser Chip-Revision startet, ist noch nicht getestet; das muss vor einer Bestellung geklärt werden.
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.5.
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.5.0.
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

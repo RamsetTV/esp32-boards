@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V2.8.2 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8.1](../V2.8.1/README.md). The pin assignment of the ESP32 is the one of V2.8, with one exception: from V2.8.1, GPIO39 carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-27.
+V2.8.2 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8.1](../V2.8.1/README.md). The pin assignment of the ESP32 is the one of V2.8.0, with one exception: from V2.8.1, GPIO39 carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-27.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -80,15 +80,15 @@ V2.8.2 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The infrared LEDs LED2 and LED3 are still open: the calculated pulse current of 167 mA at 50 % duty cycle is not covered by the datasheet (100 mA continuous current). All other parts were checked on the final state without deviation. In [V2.8.3](../V2.8.3/README.md) both are replaced by TSAL6100 and the duty cycle is 33 %; the firmware of V2.8.3 can also be used on this board and then reports the version 2.8.3.</sub><br>
 <sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.8.1; its results led to this revision. Since then the following has changed: the two slots of the slide switch SW2, the guide holes of the USB-C connector J1 and the printed mark for pin 1 of U10.</sub><br>
-<sub>*3 Values of V2.8 carried over, changes calculated in addition; the calculation requires the limit of the infrared transmission time in the firmware.</sub><br>
-<sub>*4 Checked with the data of V2.8; the changes of V2.8.1 and V2.8.2 concern only parts inside the enclosure.</sub>
+<sub>*3 Values of V2.8.0 carried over, changes calculated in addition; the calculation requires the limit of the infrared transmission time in the firmware.</sub><br>
+<sub>*4 Checked with the data of V2.8.0; the changes of V2.8.1 and V2.8.2 concern only parts inside the enclosure.</sub>
 
 </details>
 <!-- /checks -->
 
 ## Technical data
 
-The technical data, the connectors, the pin assignment and the notes for the firmware of [V2.6](../V2.6/README.md#technical-data) apply, with the changes listed above and in [V2.7](../V2.7/README.md), [V2.8](../V2.8/README.md) and [V2.8.1](../V2.8.1/README.md).
+The technical data, the connectors, the pin assignment and the notes for the firmware of [V2.6.0](../V2.6.0/README.md#technical-data) apply, with the changes listed above and in [V2.7.0](../V2.7.0/README.md), [V2.8.0](../V2.8.0/README.md) and [V2.8.1](../V2.8.1/README.md).
 
 - DMX IN and DMX OUT are galvanically isolated from the rest of the board (one common isolated supply for both ports); both ports are marked ISO on the board. Pin 1 of both XLR connectors is the isolated DMX common.
 - DMX IN is a 3-pin XLR plug (male), DMX OUT a 3-pin XLR socket (female). The DMX standard specifies 5-pin XLR; 3-pin XLR is used here because most devices in this class use it. Pin 1 is common, pin 2 Data −, pin 3 Data +, as in the 5-pin assignment.
@@ -112,7 +112,7 @@ The technical data, the connectors, the pin assignment and the notes for the fir
 <details>
 <summary><b>Circuit</b></summary>
 
-The schematic is available as PDF in the folder [`schematic/`](schematic/). Compared with V2.8 the circuit has the shunt R_S1 and R_S2 with the divider R_F, R_SW and R13 for the current measurement, and the changed parts listed on the page of [V2.8.1](../V2.8.1/README.md).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). Compared with V2.8.0 the circuit has the shunt R_S1 and R_S2 with the divider R_F, R_SW and R13 for the current measurement, and the changed parts listed on the page of [V2.8.1](../V2.8.1/README.md).
 
 </details>
 
@@ -123,7 +123,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 - A printed mark or line of a neighbouring part no longer lies on a solder pad (one place). The mark for pin 1 is moved. <sub><sup>*1</sup></sub>
 - The new revision number is printed on the board.
 
-Circuit, parts, part positions, pin assignment, enclosure and the outline are the same as in V2.8.1. The firmware differs only in the revision number that it reports. The [changes of V2.8.1](../V2.8.1/README.md#changes-from-v28) compared with V2.8 apply, including the current measurement of DMX OUT.
+Circuit, parts, part positions, pin assignment, enclosure and the outline are the same as in V2.8.1. The firmware differs only in the revision number that it reports. The [changes of V2.8.1](../V2.8.1/README.md#changes-from-v280) compared with V2.8.0 apply, including the current measurement of DMX OUT.
 
 <details>
 <summary><b>Notes *1</b></summary>
@@ -139,7 +139,7 @@ Circuit, parts, part positions, pin assignment, enclosure and the outline are th
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Dev_V2.8.2_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.8.2_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Dev_V2.8.2_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.8.2_schematic_overview_A3.pdf)). The PDFs are in English. |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing with all designators: [`Assembly_IR-RF-Controller-Dev_V2.8.2_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Dev_V2.8.2_top.pdf) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration with current guard, and a ready-made neutral firmware image for the first setup; the firmware has not been run on this board revision |
-| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure (the files of V2.8, unchanged), with the full description |
+| [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure (the files of V2.8.0, unchanged), with the full description |
 
 ---
 
@@ -150,7 +150,7 @@ Circuit, parts, part positions, pin assignment, enclosure and the outline are th
 
 # IR-RF-Controller Dev V2.8.2
 
-Die V2.8.2 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.8.1](../V2.8.1/README.md#deutsch) auf. Die Pin-Belegung des ESP32 ist die der V2.8, mit einer Ausnahme: GPIO39 trägt ab der V2.8.1 den Taster und die Messung des Treiberstroms von DMX OUT. Datum der Fassung: 27.12.2026.
+Die V2.8.2 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mit gestecktem ESP32 DevKitC. Sie baut auf der [V2.8.1](../V2.8.1/README.md#deutsch) auf. Die Pin-Belegung des ESP32 ist die der V2.8.0, mit einer Ausnahme: GPIO39 trägt ab der V2.8.1 den Taster und die Messung des Treiberstroms von DMX OUT. Datum der Fassung: 27.12.2026.
 
 > **⚠️ Warnung**
 >
@@ -226,15 +226,15 @@ Die V2.8.2 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die Infrarot-LEDs LED2 und LED3 sind offen: Der gerechnete Impulsstrom von 167 mA bei 50 % Tastgrad ist vom Datenblatt nicht gedeckt (100 mA Dauerstrom). Alle übrigen Teile sind am Endstand ohne Abweichung geprüft. In der [V2.8.3](../V2.8.3/README.md#deutsch) sind beide durch TSAL6100 ersetzt und der Tastgrad beträgt 33 %; die Firmware der V2.8.3 läuft auch auf dieser Platine und meldet dann die Fassung 2.8.3.</sub><br>
 <sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.8.1; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: die zwei Langlöcher des Schiebeschalters SW2, die Führungslöcher der USB-C-Buchse J1 und die gedruckte Marke für Stift 1 an U10.</sub><br>
-<sub>*3 Werte der V2.8 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit durch die Firmware voraus.</sub><br>
-<sub>*4 Geprüft mit den Daten der V2.8; die Änderungen der V2.8.1 und der V2.8.2 betreffen nur Teile im Inneren des Gehäuses.</sub>
+<sub>*3 Werte der V2.8.0 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit durch die Firmware voraus.</sub><br>
+<sub>*4 Geprüft mit den Daten der V2.8.0; die Änderungen der V2.8.1 und der V2.8.2 betreffen nur Teile im Inneren des Gehäuses.</sub>
 
 </details>
 <!-- /checks -->
 
 ## Technische Daten
 
-Die technischen Daten, die Anschlüsse, die Pin-Belegung und die Hinweise für die Firmware der [V2.6](../V2.6/README.md#deutsch) gelten, mit den oben genannten Änderungen und denen der [V2.7](../V2.7/README.md#deutsch), [V2.8](../V2.8/README.md#deutsch) und [V2.8.1](../V2.8.1/README.md#deutsch).
+Die technischen Daten, die Anschlüsse, die Pin-Belegung und die Hinweise für die Firmware der [V2.6.0](../V2.6.0/README.md#deutsch) gelten, mit den oben genannten Änderungen und denen der [V2.7.0](../V2.7.0/README.md#deutsch), [V2.8.0](../V2.8.0/README.md#deutsch) und [V2.8.1](../V2.8.1/README.md#deutsch).
 
 - DMX IN und DMX OUT sind galvanisch vom Rest der Platine getrennt (eine gemeinsame getrennte Versorgung für beide Anschlüsse); beide Anschlüsse sind auf der Platine mit ISO gekennzeichnet. Pin 1 beider XLR-Anschlüsse ist die getrennte DMX-Masse.
 - DMX IN ist ein 3-poliger XLR-Stecker, DMX OUT eine 3-polige XLR-Buchse. Die DMX-Norm sieht 5-polige XLR vor; 3-polig wird hier verwendet, weil die meisten Geräte dieser Klasse 3-polig ausgeführt sind. Pin 1 ist die Masse, Pin 2 Data −, Pin 3 Data +, wie bei der 5-poligen Belegung.
@@ -258,7 +258,7 @@ Die technischen Daten, die Anschlüsse, die Pin-Belegung und die Hinweise für d
 <details>
 <summary><b>Schaltung</b></summary>
 
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Gegenüber der V2.8 hat die Schaltung den Shunt R_S1 und R_S2 mit dem Teiler R_F, R_SW und R13 für die Strommessung und die geänderten Bauteile, die auf der Seite der [V2.8.1](../V2.8.1/README.md#deutsch) stehen.
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Gegenüber der V2.8.0 hat die Schaltung den Shunt R_S1 und R_S2 mit dem Teiler R_F, R_SW und R13 für die Strommessung und die geänderten Bauteile, die auf der Seite der [V2.8.1](../V2.8.1/README.md#deutsch) stehen.
 
 </details>
 
@@ -269,7 +269,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Gegenüber de
 - Eine gedruckte Marke oder Linie eines Nachbarbauteils liegt nicht mehr auf einer Lötfläche (eine Stelle). Die Marke für Stift 1 ist versetzt. <sub><sup>*1</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine gedruckt.
 
-Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss sind dieselben wie bei der V2.8.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V2.8.1](../V2.8.1/README.md#deutsch) gegenüber der V2.8 einschließlich der Strommessung von DMX OUT.
+Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss sind dieselben wie bei der V2.8.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V2.8.1](../V2.8.1/README.md#deutsch) gegenüber der V2.8.0 einschließlich der Strommessung von DMX OUT.
 
 <details>
 <summary><b>Anmerkungen *1</b></summary>
@@ -285,6 +285,6 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss sind di
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Dev_V2.8.2_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.8.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Dev_V2.8.2_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.8.2_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Dev_V2.8.2_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Dev_V2.8.2_top.pdf) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration mit Stromwächter und ein fertiges neutrales Firmware-Abbild für die erste Einrichtung; die Firmware wurde auf dieser Fassung der Platine nicht betrieben |
-| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse (die Dateien der V2.8, unverändert), mit vollständiger Beschreibung |
+| [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse (die Dateien der V2.8.0, unverändert), mit vollständiger Beschreibung |
 
 </details>

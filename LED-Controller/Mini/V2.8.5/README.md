@@ -112,7 +112,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - Several places with a distance of 0.17 to 0.19 mm between traces and pads of different nets. The design rule check with the rules for 2 oz copper reports no error.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
-- The enclosures of V2.6 and V2.8 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure of V2.8.1 fits this revision and is in [`enclosure/`](enclosure/README.md) as a copy; it is a design and not verified by a print.
+- The enclosures of V2.6.0 and V2.8.0 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure of V2.8.1 fits this revision and is in [`enclosure/`](enclosure/README.md) as a copy; it is a design and not verified by a print.
 
 </details>
 
@@ -260,7 +260,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Mehrere Stellen mit 0,17 bis 0,19 mm Abstand zwischen Bahnen und Pads verschiedener Netze. Die Entwurfsprüfung mit den Regeln für 2 oz Kupfer meldet keinen Fehler.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
-- Die Gehäuse der V2.6 und der V2.8 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse der V2.8.1 passt zu dieser Fassung und liegt in [`enclosure/`](enclosure/README.md#deutsch) als Kopie; es ist ein Entwurf und nicht durch einen Druck geprüft.
+- Die Gehäuse der V2.6.0 und der V2.8.0 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse der V2.8.1 passt zu dieser Fassung und liegt in [`enclosure/`](enclosure/README.md#deutsch) als Kopie; es ist ein Entwurf und nicht durch einen Druck geprüft.
 
 </details>
 

@@ -76,7 +76,7 @@ V2.6.3 is a revision of the [LED-Controller Nano](../README.md) with a soldered 
 <sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.6.2; its results led to this revision. Since then the following has changed: the guide holes of the USB-C connector J3, four additional copper areas and the printed mark for pin 1 of U2.</sub><br>
 <sub>*3 Calculated, not measured: 3 A continuous in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked on an earlier design state; outline, mounting holes and connectors are the same, some small parts were moved slightly afterwards.</sub><br>
-<sub>*5 Image of V2.6 with the same pin assignment; the start on the newer chip revision of the module has not been tested.</sub>
+<sub>*5 Image of V2.6.0 with the same pin assignment; the start on the newer chip revision of the module has not been tested.</sub>
 
 </details>
 <!-- /checks -->
@@ -94,7 +94,7 @@ Input 12–24 V. Calculated continuous output current (design, not yet measured)
 <details>
 <summary><b>Circuit</b></summary>
 
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6](../V2.6/README.md#circuit) with the [changes of V2.6.1](../V2.6.1/README.md#changes-from-v26); V2.6.2 and V2.6.3 did not change it. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the one of [V2.6.0](../V2.6.0/README.md#circuit) with the [changes of V2.6.1](../V2.6.1/README.md#changes-from-v260); V2.6.2 and V2.6.3 did not change it. The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
 
 </details>
 
@@ -105,7 +105,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - A printed mark or line of a neighbouring part no longer lies on a solder pad (one place). The mark for pin 1 is moved and smaller. <sub><sup>*1</sup></sub>
 - The new revision number is printed on the board.
 
-Circuit, parts, part positions and the outline are the same as in V2.6.2. The [changes of V2.6.2](../V2.6.2/README.md#changes-from-v261) and of [V2.6.1](../V2.6.1/README.md#changes-from-v26) apply.
+Circuit, parts, part positions and the outline are the same as in V2.6.2. The [changes of V2.6.2](../V2.6.2/README.md#changes-from-v261) and of [V2.6.1](../V2.6.1/README.md#changes-from-v260) apply.
 
 <details>
 <summary><b>Notes *1</b></summary>
@@ -205,7 +205,7 @@ Die V2.6.3 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 <sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.6.2; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: die Führungslöcher der USB-C-Buchse J3, vier zusätzliche Kupferflächen und die gedruckte Marke für Stift 1 an U2.</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 3 A Dauerstrom im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft an einem früheren Planungsstand; Umriss, Befestigungslöcher und Anschlüsse sind gleich, einige kleine Bauteile sind danach geringfügig verschoben worden.</sub><br>
-<sub>*5 Image der V2.6 mit gleicher Pinbelegung; der Start auf der neueren Chip-Revision des Moduls ist nicht getestet.</sub>
+<sub>*5 Image der V2.6.0 mit gleicher Pinbelegung; der Start auf der neueren Chip-Revision des Moduls ist nicht getestet.</sub>
 
 </details>
 <!-- /checks -->
@@ -223,7 +223,7 @@ Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemess
 <details>
 <summary><b>Schaltung</b></summary>
 
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6](../V2.6/README.md#deutsch) mit den [Änderungen der V2.6.1](../V2.6.1/README.md#deutsch); die V2.6.2 und die V2.6.3 haben sie nicht geändert. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist die der [V2.6.0](../V2.6.0/README.md#deutsch) mit den [Änderungen der V2.6.1](../V2.6.1/README.md#deutsch); die V2.6.2 und die V2.6.3 haben sie nicht geändert. Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
 
 </details>
 

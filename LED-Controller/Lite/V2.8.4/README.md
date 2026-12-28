@@ -151,7 +151,7 @@ All other parts, the current paths, the holes and the outline are the same as in
 <details>
 <summary><b>Notes *1 to *2</b></summary>
 
-<sub>*1 Up to V2.8.3 the cathodes of these LEDs are connected directly. If the status LEDs are switched off and one output has no voltage (for example with its fuse removed), the LED of this output receives a reverse voltage above its limit of 5 V; the current is at most 0.8 mA (calculated). The Mini (from V2.8) and the Max already have such diodes.</sub><br>
+<sub>*1 Up to V2.8.3 the cathodes of these LEDs are connected directly. If the status LEDs are switched off and one output has no voltage (for example with its fuse removed), the LED of this output receives a reverse voltage above its limit of 5 V; the current is at most 0.8 mA (calculated). The Mini (from V2.8.0) and the Max already have such diodes.</sub><br>
 <sub>*2 In the files of earlier revisions the designators contain letter outlines of a font that is not freely licensed. Font size 59 mil, some labels are smaller. The designators LED8, LED9 and LED10 are moved.</sub>
 
 </details>
@@ -322,7 +322,7 @@ Alle übrigen Bauteile, die Strompfade, die Bohrungen und der Umriss sind diesel
 <details>
 <summary><b>Anmerkungen *1 bis *2</b></summary>
 
-<sub>*1 Bis zur V2.8.3 sind die Kathoden dieser LEDs unmittelbar verbunden. Sind die Kontroll-LEDs ausgeschaltet und ist ein Ausgang spannungslos (zum Beispiel bei gezogener Sicherung), liegt an der LED dieses Ausgangs eine Sperrspannung über ihrer Grenze von 5 V; der Strom beträgt höchstens 0,8 mA (gerechnet). Der Mini (ab V2.8) und die Max haben solche Dioden bereits.</sub><br>
+<sub>*1 Bis zur V2.8.3 sind die Kathoden dieser LEDs unmittelbar verbunden. Sind die Kontroll-LEDs ausgeschaltet und ist ein Ausgang spannungslos (zum Beispiel bei gezogener Sicherung), liegt an der LED dieses Ausgangs eine Sperrspannung über ihrer Grenze von 5 V; der Strom beträgt höchstens 0,8 mA (gerechnet). Der Mini (ab V2.8.0) und die Max haben solche Dioden bereits.</sub><br>
 <sub>*2 In den Dateien der früheren Fassungen enthalten die Bezeichner Buchstabenumrisse einer Schrift, die nicht frei lizenziert ist. Schriftgröße 59 mil, einige Beschriftungen sind kleiner. Die Bezeichner LED8, LED9 und LED10 sind versetzt.</sub>
 
 </details>

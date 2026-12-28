@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the ESPHome configuration for revision Pro V3.1.1. It is based on the configuration of [V3.0](../../V3.0/firmware/README.md). Two pins differ from V3.0: GPIO8 measures the driver current of DMX OUT, and GPIO3 supplies the LEDs of the LAN socket.
+This folder contains the ESPHome configuration for revision Pro V3.1.1. It is based on the configuration of [V3.0.0](../../V3.0.0/firmware/README.md). Two pins differ from V3.0.0: GPIO8 measures the driver current of DMX OUT, and GPIO3 supplies the LEDs of the LAN socket.
 
 **Status:** this revision has the status design. The configuration passes the check `esphome config`. The ready-made image was compiled with ESPHome 2026.12.2. It has not been run on this board revision.
 
@@ -111,7 +111,7 @@ The pin assignment is in the table [Pin assignment](../README.md#pin-assignment-
 <details>
 <summary><b>Changes</b></summary>
 
-- Compared with [V3.1](../../V3.1/firmware/README.md): current guard of DMX OUT on GPIO8, output for the LEDs of the LAN socket on GPIO3, Wi-Fi while the LAN has no connection, thermal safety net for the Wi-Fi transmit power.
+- Compared with [V3.1.0](../../V3.1.0/firmware/README.md): current guard of DMX OUT on GPIO8, output for the LEDs of the LAN socket on GPIO3, Wi-Fi while the LAN has no connection, thermal safety net for the Wi-Fi transmit power.
 - December 2026 (loss of Home Assistant): the firmware no longer restarts because of a missing connection. DMX OUT continues to send; after the hold time the fog is switched off and all channels are set to 0. The switch "Fog" is no longer shown as on when its start was blocked; before, a change of the fog density could then switch the fog on without the maximum time. A second check switches off fog that is not limited by the maximum time.
 - December 2026 (restart while sending): if the board restarts while DMX OUT is sending, it sends the value 0 for 10 seconds and then switches the transmitter off. Before, the line stayed silent after a crash, and a device that holds the last values could continue to fog. At the start of an OTA update five frames with the value 0 are sent instead of one. Not tested on hardware.
 - December 2026 (DMX, infrared): the DMX transmitter uses the component `dmx` of the ESPHome pull request #23521 instead of `dmx512`; the frames now always contain all 512 channels. BREAK 176 µs and MAB 20 µs instead of the minimum values of the standard (ANSI E1.11-2024). DMX IN reports a lost signal after 1.5 s instead of 1 s. At the start of an OTA update the driver is switched off after the last frame. Limit of the infrared send time. This has not been tested on a board of this revision.
@@ -140,7 +140,7 @@ The firmware images contain these parts in compiled form. Their source code is a
 
 # Firmware für den IR-RF-Controller Pro V3.1.1
 
-Dieser Ordner enthält die ESPHome-Konfiguration für die Fassung Pro V3.1.1. Sie baut auf der Konfiguration der [V3.0](../../V3.0/firmware/README.md#deutsch) auf. Zwei Pins unterscheiden sich von der V3.0: GPIO8 misst den Treiberstrom von DMX OUT, und GPIO3 versorgt die LEDs der LAN-Buchse.
+Dieser Ordner enthält die ESPHome-Konfiguration für die Fassung Pro V3.1.1. Sie baut auf der Konfiguration der [V3.0.0](../../V3.0.0/firmware/README.md#deutsch) auf. Zwei Pins unterscheiden sich von der V3.0.0: GPIO8 misst den Treiberstrom von DMX OUT, und GPIO3 versorgt die LEDs der LAN-Buchse.
 
 **Status:** Diese Fassung hat den Status Entwurf. Die Konfiguration besteht die Prüfung `esphome config`. Das fertige Abbild wurde mit ESPHome 2026.12.2 übersetzt. Auf dieser Fassung der Platine wurde sie noch nicht betrieben.
 
@@ -251,7 +251,7 @@ Die Pin-Belegung steht in der Tabelle [Pin-Belegung](../README.md#deutsch) auf d
 <details>
 <summary><b>Änderungen</b></summary>
 
-- Gegenüber der [V3.1](../../V3.1/firmware/README.md#deutsch): Stromwächter von DMX OUT an GPIO8, Ausgang für die LEDs der LAN-Buchse an GPIO3, WLAN solange das LAN keine Verbindung hat, thermisches Sicherheitsnetz für die WLAN-Sendeleistung.
+- Gegenüber der [V3.1.0](../../V3.1.0/firmware/README.md#deutsch): Stromwächter von DMX OUT an GPIO8, Ausgang für die LEDs der LAN-Buchse an GPIO3, WLAN solange das LAN keine Verbindung hat, thermisches Sicherheitsnetz für die WLAN-Sendeleistung.
 - Dezember 2026 (Ausfall von Home Assistant): Die Firmware startet wegen einer fehlenden Verbindung nicht mehr neu. DMX OUT sendet weiter; nach der Haltezeit wird der Nebel ausgeschaltet, und alle Kanäle werden auf 0 gesetzt. Der Schalter „Fog“ wird nicht mehr als eingeschaltet angezeigt, wenn sein Start gesperrt war; vorher konnte eine Änderung der Nebeldichte den Nebel dann ohne Höchstdauer einschalten. Eine zweite Prüfung schaltet Nebel aus, der nicht durch die Höchstdauer begrenzt ist.
 - Dezember 2026 (Neustart während des Sendens): Startet die Platine neu, während DMX OUT sendet, sendet sie 10 Sekunden lang den Wert 0 und schaltet danach den Sender aus. Vorher blieb die Leitung nach einem Absturz still, und ein Gerät, das die letzten Werte hält, konnte weiternebeln. Zu Beginn eines OTA-Updates werden fünf Rahmen mit dem Wert 0 gesendet statt einem. An Hardware nicht getestet.
 - Dezember 2026 (DMX, Infrarot): Der DMX-Sender verwendet die Komponente `dmx` des ESPHome-Pull-Requests #23521 statt `dmx512`; die Rahmen enthalten jetzt immer alle 512 Kanäle. BREAK 176 µs und MAB 20 µs statt der Mindestwerte der Norm (ANSI E1.11-2024). DMX IN meldet ein verlorenes Signal nach 1,5 s statt nach 1 s. Zu Beginn eines OTA-Updates wird der Treiber nach dem letzten Rahmen abgeschaltet. Begrenzung der IR-Sendezeit. Auf einer Platine dieser Fassung wurde das nicht getestet.

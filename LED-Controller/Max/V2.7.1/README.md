@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V2.7.1 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7](../V2.7/README.md). Date of the revision: 2026-12-20.
+V2.7.1 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7.0](../V2.7.0/README.md). Date of the revision: 2026-12-20.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -131,14 +131,14 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 </details>
 
-<a name="changes-from-v27" id="changes-from-v27"></a>
+<a name="changes-from-v27" id="changes-from-v27"></a><a name="changes-from-v270" id="changes-from-v270"></a>
 
 <details>
-<summary><b>Changes from V2.7</b></summary>
+<summary><b>Changes from V2.7.0</b></summary>
 
 - ESD protection diodes sit directly at the output terminals. For outputs 1 to 4 the path was already short (5.95 mm) and stays. For outputs 5 to 8 the fuse column moves 1.14 mm to the left and the diodes move to the terminals. <sub><sup>*1</sup></sub>
 - Damping resistors of 1 kilohm in the data lines of outputs 7 and 8, at the source end, and the two data lines that ran next to the microphone line are moved away from it. <sub><sup>*2</sup></sub>
-- The 15 ground vias in the thermal pad of the 5 V regulator are replaced by 12 vias next to the pad, under the solder mask; the pad is connected to the ground copper without thermal relief and follows the land pattern of the manufacturer. By calculation the regulator runs about 1 K warmer than in V2.7 at a load of 1 A on the 5 V rail.
+- The 15 ground vias in the thermal pad of the 5 V regulator are replaced by 12 vias next to the pad, under the solder mask; the pad is connected to the ground copper without thermal relief and follows the land pattern of the manufacturer. By calculation the regulator runs about 1 K warmer than in V2.7.0 at a load of 1 A on the 5 V rail.
 - The 9 ground vias in the exposed pad of the ESP32 module stay. They are the only vias in a pad on this board; elsewhere every via keeps at least 0.10 mm from the pads of surface-mounted parts.
 - The area in front of the antenna of the ESP32 module, on the side opposite the feed point, is free of copper, parts and holes on all layers over a width of 15 mm (before: about 4.6 mm).
 - Additional ground vias along the board edge and around the antenna of the ESP32 module. <sub><sup>*3</sup></sub>
@@ -191,7 +191,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Max V2.7.1
 
-Die V2.7.1 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7](../V2.7/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
+Die V2.7.1 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7.0](../V2.7.0/README.md#deutsch) auf. Datum der Fassung: 20.12.2026.
 
 > **⚠️ Warnung**
 >
@@ -319,14 +319,14 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 
 </details>
 
-<a name="änderungen-gegenüber-der-v27" id="änderungen-gegenüber-der-v27"></a>
+<a name="änderungen-gegenüber-der-v27" id="änderungen-gegenüber-der-v27"></a><a name="änderungen-gegenüber-der-v270" id="änderungen-gegenüber-der-v270"></a>
 
 <details>
-<summary><b>Änderungen gegenüber der V2.7</b></summary>
+<summary><b>Änderungen gegenüber der V2.7.0</b></summary>
 
 - ESD-Schutzdioden sitzen unmittelbar an den Ausgangsklemmen. Bei den Ausgängen 1 bis 4 war der Weg schon kurz (5,95 mm) und bleibt. Bei den Ausgängen 5 bis 8 rückt die Sicherungsspalte 1,14 mm nach links, und die Dioden rücken an die Klemmen. <sub><sup>*1</sup></sub>
 - Dämpfungswiderstände von 1 Kiloohm in den Datenleitungen der Ausgänge 7 und 8, am Quellenende, und die beiden Datenleitungen, die neben der Mikrofonleitung verliefen, sind von ihr weggerückt. <sub><sup>*2</sup></sub>
-- Die 15 Masse-Vias im Wärmepad des 5-V-Reglers werden durch 12 Vias neben dem Pad unter dem Lötstopplack ersetzt; das Pad ist ohne Wärmefalle an die Massefläche angebunden und folgt dem Landmuster des Herstellers. Laut Rechnung wird der Regler bei 1 A Last an der 5-V-Schiene etwa 1 K wärmer als in der V2.7.
+- Die 15 Masse-Vias im Wärmepad des 5-V-Reglers werden durch 12 Vias neben dem Pad unter dem Lötstopplack ersetzt; das Pad ist ohne Wärmefalle an die Massefläche angebunden und folgt dem Landmuster des Herstellers. Laut Rechnung wird der Regler bei 1 A Last an der 5-V-Schiene etwa 1 K wärmer als in der V2.7.0.
 - Die 9 Masse-Vias im freiliegenden Pad des ESP32-Moduls bleiben. Sie sind die einzigen Vias in einem Pad auf dieser Platine; sonst hält jedes Via mindestens 0,10 mm Abstand zu den Pads oberflächenmontierter Bauteile.
 - Der Bereich vor der Antenne des ESP32-Moduls, auf der dem Speisepunkt gegenüberliegenden Seite, ist auf allen Lagen auf 15 mm Breite frei von Kupfer, Bauteilen und Löchern (vorher: etwa 4,6 mm).
 - Zusätzliche Masse-Vias am Platinenrand und rund um die Antenne des ESP32-Moduls. <sub><sup>*3</sup></sub>

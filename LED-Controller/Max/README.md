@@ -7,7 +7,7 @@
 The LED-Controller Max controls up to eight addressable LED strips with a supply voltage of 12 to 24 V. The firmware is WLED. The ESP32-S3 module is soldered onto the board; the firmware is installed through the onboard USB-C port. The board has an Ethernet port (W5500), two current measurements (one for each group of four outputs), a temperature sensor, a 12 V fan supply, connectors for a microphone and a motion sensor and an infrared receiver.
 
 > [!WARNING]
-> **Prototype, work in progress.** The Max has not been tested in hardware. Revisions V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 and V2.7.7 have the status design.
+> **Prototype, work in progress.** The Max has not been tested in hardware. Revisions V2.7.0, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 and V2.7.7 have the status design.
 
 ## Newest revision
 
@@ -85,9 +85,11 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Lite Dev, Max Dev
 
 ## Revisions
 
+Revision V2.7.0 is named V2.7 on the board, in the schematics and in older links.
+
 | Revision | Date | Status | Available here |
 |---|---|---|---|
-| [V2.7](V2.7/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) |
+| [V2.7.0](V2.7.0/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) |
 | [V2.7.1](V2.7.1/README.md) | 2026‑12‑20 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic |
 | [V2.7.2](V2.7.2/README.md) | 2026‑12‑21 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.7.1), enclosure, schematic |
 | [V2.7.3](V2.7.3/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.7.2), schematic |
@@ -110,18 +112,18 @@ A comparison with the other LED controllers (Nano, Mini, Lite, Lite Dev, Max Dev
 
 **V2.7.6:** use of V2.7.7 is recommended for a new order: the copper rings of 45 vias are wider, and no print lies on the pads.
 
-**V2.7 to V2.7.5:** the pins 9 and 10 of the RJ45 socket J22, which are connected to the cable side inside the socket, are only about 0.64 mm away from other copper, on V2.7 about 0.53 mm from the shield. The isolation of 1500 V between network cable and board needs about 1.4 mm by calculation.
+**V2.7.0 to V2.7.5:** the pins 9 and 10 of the RJ45 socket J22, which are connected to the cable side inside the socket, are only about 0.64 mm away from other copper, on V2.7.0 about 0.53 mm from the shield. The isolation of 1500 V between network cable and board needs about 1.4 mm by calculation.
 
 **V2.7.4:** the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. This is corrected from V2.7.5.
 
-V2.7 is the first published revision. The number continues the numbering of the Max Dev.
+V2.7.0 is the first published revision. The number continues the numbering of the Max Dev.
 
 <details>
 <summary><b>Notes on the revisions</b></summary>
 
 **Electronic fuse in the 5 V supply (from V2.7.4):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed. To switch it on again, the 12–24 V supply and the USB cable have to be disconnected for at least 5 minutes (calculated, not measured). With supply over USB only, it is not in the current path. Details are on the [page of V2.7.4](V2.7.4/README.md).
 
-**V2.7 to V2.7.5:** the pins 9 and 10 of the RJ45 socket J22, which are connected to the cable side inside the socket, are only about 0.64 mm away from other copper, on V2.7 about 0.53 mm from the shield. The isolation of 1500 V between network cable and board needs about 1.4 mm by calculation. Use of V2.7.6 or a later revision is recommended.
+**V2.7.0 to V2.7.5:** the pins 9 and 10 of the RJ45 socket J22, which are connected to the cable side inside the socket, are only about 0.64 mm away from other copper, on V2.7.0 about 0.53 mm from the shield. The isolation of 1500 V between network cable and board needs about 1.4 mm by calculation. Use of V2.7.6 or a later revision is recommended.
 
 </details>
 
@@ -142,7 +144,7 @@ Der LED-Controller Max steuert bis zu acht adressierbare LED-Streifen mit einer 
 
 > **⚠️ Warnung**
 >
-> **Prototyp, Work in Progress.** Die Max ist nicht in Hardware getestet. Die Fassungen V2.7, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 und V2.7.7 haben den Status Entwurf.
+> **Prototyp, Work in Progress.** Die Max ist nicht in Hardware getestet. Die Fassungen V2.7.0, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 und V2.7.7 haben den Status Entwurf.
 
 ## Neueste Fassung
 
@@ -220,9 +222,11 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Lite Dev, Max D
 
 ## Fassungen
 
+Die Fassung V2.7.0 ist auf der Platine, in den Schaltplänen und in älteren Links als V2.7 bezeichnet.
+
 | Fassung | Datum | Status | Hier vorhanden |
 |---|---|---|---|
-| [V2.7](V2.7/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) |
+| [V2.7.0](V2.7.0/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) |
 | [V2.7.1](V2.7.1/README.md#deutsch) | 20.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan |
 | [V2.7.2](V2.7.2/README.md#deutsch) | 21.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.7.1), Gehäuse, Schaltplan |
 | [V2.7.3](V2.7.3/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.7.2), Schaltplan |
@@ -245,18 +249,18 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Lite, Lite Dev, Max D
 
 **V2.7.6:** Für eine neue Bestellung wird die V2.7.7 empfohlen: Die Kupferringe von 45 Vias sind breiter, und auf den Pads liegt kein Aufdruck.
 
-**V2.7 bis V2.7.5:** Die Stifte 9 und 10 der RJ45-Buchse J22, die in der Buchse mit der Kabelseite verbunden sind, liegen nur etwa 0,64 mm neben anderem Kupfer, bei der V2.7 etwa 0,53 mm neben dem Schirm. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine sind rechnerisch etwa 1,4 mm nötig.
+**V2.7.0 bis V2.7.5:** Die Stifte 9 und 10 der RJ45-Buchse J22, die in der Buchse mit der Kabelseite verbunden sind, liegen nur etwa 0,64 mm neben anderem Kupfer, bei der V2.7.0 etwa 0,53 mm neben dem Schirm. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine sind rechnerisch etwa 1,4 mm nötig.
 
 **V2.7.4:** Die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Das ist ab der V2.7.5 behoben.
 
-Die V2.7 ist die erste veröffentlichte Fassung. Die Nummer setzt die Zählung der Max Dev fort.
+Die V2.7.0 ist die erste veröffentlichte Fassung. Die Nummer setzt die Zählung der Max Dev fort.
 
 <details>
 <summary><b>Hinweise zu den Fassungen</b></summary>
 
 **Elektronische Sicherung in der 5-V-Versorgung (ab der V2.7.4):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist. Zum Wiedereinschalten müssen die 12–24-V-Versorgung und das USB-Kabel mindestens 5 Minuten getrennt sein (gerechnet, nicht gemessen). Bei Versorgung nur über USB liegt sie nicht im Stromweg. Einzelheiten stehen auf der [Seite der V2.7.4](V2.7.4/README.md#deutsch).
 
-**V2.7 bis V2.7.5:** Die Stifte 9 und 10 der RJ45-Buchse J22, die in der Buchse mit der Kabelseite verbunden sind, liegen nur etwa 0,64 mm neben anderem Kupfer, bei der V2.7 etwa 0,53 mm neben dem Schirm. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine sind rechnerisch etwa 1,4 mm nötig. Empfohlen wird die V2.7.6 oder eine neuere Fassung.
+**V2.7.0 bis V2.7.5:** Die Stifte 9 und 10 der RJ45-Buchse J22, die in der Buchse mit der Kabelseite verbunden sind, liegen nur etwa 0,64 mm neben anderem Kupfer, bei der V2.7.0 etwa 0,53 mm neben dem Schirm. Für die Isolation von 1500 V zwischen Netzwerkkabel und Platine sind rechnerisch etwa 1,4 mm nötig. Empfohlen wird die V2.7.6 oder eine neuere Fassung.
 
 </details>
 

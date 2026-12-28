@@ -84,7 +84,7 @@ Pro V3.1.2 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 50 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
-<sub>*3 Values of V3.1 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
+<sub>*3 Values of V3.1.0 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
 <sub>*4 Checked with the data of V3.1.1; positions, holes for the enclosure and part heights are the same; the infrared receiver reaches into its opening as intended, the solder pads of some part models differ in position from the manufacturing data.</sub>
 
 </details>
@@ -181,7 +181,7 @@ The ESD protection on J4 is an SRV05-4 device.
 <details>
 <summary><b>DMX</b></summary>
 
-The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6](../../Dev/V2.6/README.md#dmx).
+The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6.0](../../Dev/V2.6.0/README.md#dmx).
 
 - DMX IN and DMX OUT are galvanically isolated from the rest of the board (one common isolated supply for both ports). Pin 1 of both XLR connectors is the isolated DMX ground. The isolation breaks ground loops; it is not an isolation for mains voltage.
 - DMX IN is a 3-pin XLR plug (male), DMX OUT a 3-pin XLR socket (female). ANSI E1.11 specifies 5-pin XLR; 3-pin XLR is used here because many common devices use it.
@@ -267,12 +267,12 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 - The two slots for the metal tabs of the slide switch SW3 are 1.85 mm long instead of 1.5 mm. <sub><sup>*2</sup></sub>
 - The new revision number is printed on the board.
 
-Circuit, parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.1. The firmware differs only in the revision number that it reports. The [changes of V3.1.1](../V3.1.1/README.md#changes-from-v31) compared with V3.1 apply, including the current measurement of DMX OUT.
+Circuit, parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.1. The firmware differs only in the revision number that it reports. The [changes of V3.1.1](../V3.1.1/README.md#changes-from-v310) compared with V3.1.0 apply, including the current measurement of DMX OUT.
 
 <details>
 <summary><b>Notes *1 to *2</b></summary>
 
-<sub>*1 In V3.0, V3.1 and V3.1.1, C52 overlaps its ground track by only about 0.003 mm. In V3.1 and V3.1.1, R81 overlaps its track only at one corner of the pad.</sub><br>
+<sub>*1 In V3.0.0, V3.1.0 and V3.1.1, C52 overlaps its ground track by only about 0.003 mm. In V3.1.0 and V3.1.1, R81 overlaps its track only at one corner of the pad.</sub><br>
 <sub>*2 JLCPCB states that a slot should be at least twice as long as it is wide. The width of 0.9 mm is the one in the drawing of the switch; the drawing shows a length of 1.5 mm. The metal tabs are 0.4 mm × 1.0 mm (drawing). The six contact pins hold the switch in position; along the slots it can move by about 0.23 mm to each side before soldering instead of about 0.20 mm (calculated from the nominal dimensions).</sub>
 
 </details>
@@ -382,7 +382,7 @@ Die Pro V3.1.2 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 50 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
-<sub>*3 Werte der V3.1 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
+<sub>*3 Werte der V3.1.0 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V3.1.1; Lagen, Löcher für das Gehäuse und Bauteilhöhen sind gleich; der Infrarot-Empfänger ragt wie vorgesehen in seine Öffnung, einzelne Bauteilmodelle weichen in der Lage der Lötflächen von den Fertigungsdaten ab.</sub>
 
 </details>
@@ -479,7 +479,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 <details>
 <summary><b>DMX</b></summary>
 
-Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6](../../Dev/V2.6/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6.0](../../Dev/V2.6.0/README.md#deutsch).
 
 - DMX IN und DMX OUT sind galvanisch vom Rest der Platine getrennt (eine gemeinsame getrennte Versorgung für beide Anschlüsse). Stift 1 beider XLR-Anschlüsse ist die getrennte DMX-Masse. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung.
 - DMX IN ist ein 3-poliger XLR-Stecker, DMX OUT eine 3-polige XLR-Buchse. ANSI E1.11 sieht 5-polige XLR vor; 3-polig wird hier verwendet, weil viele verbreitete Geräte so ausgeführt sind.
@@ -565,12 +565,12 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 - Die zwei Schlitze für die Metalllaschen des Schiebeschalters SW3 sind 1,85 mm statt 1,5 mm lang. <sub><sup>*2</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine aufgedruckt.
 
-Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V3.1.1](../V3.1.1/README.md#deutsch) gegenüber der V3.1 einschließlich der Strommessung von DMX OUT.
+Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V3.1.1](../V3.1.1/README.md#deutsch) gegenüber der V3.1.0 einschließlich der Strommessung von DMX OUT.
 
 <details>
 <summary><b>Anmerkungen *1 bis *2</b></summary>
 
-<sub>*1 Bei der V3.0, der V3.1 und der V3.1.1 überdeckt C52 seine Massebahn nur um etwa 0,003 mm. Bei der V3.1 und der V3.1.1 überdeckt R81 seine Bahn nur an einer Padecke.</sub><br>
+<sub>*1 Bei der V3.0.0, der V3.1.0 und der V3.1.1 überdeckt C52 seine Massebahn nur um etwa 0,003 mm. Bei der V3.1.0 und der V3.1.1 überdeckt R81 seine Bahn nur an einer Padecke.</sub><br>
 <sub>*2 Nach Angabe von JLCPCB soll ein Schlitz mindestens doppelt so lang wie breit sein. Die Breite von 0,9 mm steht in der Zeichnung des Schalters; die Zeichnung zeigt eine Länge von 1,5 mm. Die Metalllaschen sind 0,4 mm × 1,0 mm groß (Zeichnung). Die sechs Kontaktstifte halten den Schalter in seiner Lage; in Richtung der Schlitze lässt er sich vor dem Löten um etwa 0,23 mm statt etwa 0,20 mm je Seite verschieben (gerechnet mit den Nennmaßen).</sub>
 
 </details>

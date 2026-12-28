@@ -2,10 +2,10 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Copy of the enclosure folder of [V2.6](../../V2.6/enclosure/README.md).** Outline, mounting holes and connectors of V2.6.3 are the same as in V2.6; the new parts are at most 1 mm high. The enclosure of V2.6 therefore applies unchanged; the text below describes it with the name V2.6.<br>
-*Kopie des Gehäuse-Ordners der V2.6. Umriss, Befestigungslöcher und Anschlüsse der V2.6.3 sind dieselben wie in der V2.6; die neuen Bauteile sind höchstens 1 mm hoch. Das Gehäuse der V2.6 gilt deshalb unverändert; der folgende Text beschreibt es mit dem Namen V2.6.*
+**Copy of the enclosure folder of [V2.6.0](../../V2.6.0/enclosure/README.md).** Outline, mounting holes and connectors of V2.6.3 are the same as in V2.6.0; the new parts are at most 1 mm high. The enclosure of V2.6.0 therefore applies unchanged; the text below describes it with the name V2.6.0.<br>
+*Kopie des Gehäuse-Ordners der V2.6.0. Umriss, Befestigungslöcher und Anschlüsse der V2.6.3 sind dieselben wie in der V2.6.0; die neuen Bauteile sind höchstens 1 mm hoch. Das Gehäuse der V2.6.0 gilt deshalb unverändert; der folgende Text beschreibt es mit dem Namen V2.6.0.*
 
-This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Nano V2.6](../README.md). The enclosure consists of a base, a lid and a button extension. The board lies between the base and the lid. The board has two mounting holes in opposite corners. Two screws hold the base, the board and the lid together. In the other two corners the board rests on support posts of the base. The base has two tabs for mounting on a wall.
+This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Nano V2.6.0](../README.md). The enclosure consists of a base, a lid and a button extension. The board lies between the base and the lid. The board has two mounting holes in opposite corners. Two screws hold the base, the board and the lid together. In the other two corners the board rests on support posts of the base. The base has two tabs for mounting on a wall.
 
 **Prototype, work in progress.** All files in this folder have the status design, like the board revision they belong to. They are not verified by a print. Their dimensions are taken from the manufacturing data of the board and from the datasheets of the parts.
 
@@ -71,7 +71,7 @@ No file in this folder is verified by a print.
 <details>
 <summary><b>OpenSCAD source files</b></summary>
 
-`nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
+`nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5.0. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
 
 The variable `part` at the top of `nano_gehaeuse.scad` selects the part: `"base"` (base), `"lid"` (lid) or `"plunger"` (button extension). The default `"all"` shows an overview of the parts and is not intended for printing. The variable `board` selects the board revision. For this revision `"V2.6"` is used; it gives the same parts as `"V2.5"`, because the positions of the connectors and of the button are unchanged.
 
@@ -115,7 +115,7 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 
 # Gehäuse für den LED-Controller Nano V2.6.3
 
-Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Nano V2.6](../README.md#deutsch). Das Gehäuse besteht aus einem Boden, einem Deckel und einer Tasterverlängerung. Die Platine liegt zwischen Boden und Deckel. Die Platine hat zwei Befestigungslöcher in gegenüberliegenden Ecken. Zwei Schrauben halten Boden, Platine und Deckel zusammen. In den beiden anderen Ecken liegt die Platine auf Stützpfosten des Bodens auf. Der Boden hat zwei Laschen für die Befestigung an einer Wand.
+Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Nano V2.6.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden, einem Deckel und einer Tasterverlängerung. Die Platine liegt zwischen Boden und Deckel. Die Platine hat zwei Befestigungslöcher in gegenüberliegenden Ecken. Zwei Schrauben halten Boden, Platine und Deckel zusammen. In den beiden anderen Ecken liegt die Platine auf Stützpfosten des Bodens auf. Der Boden hat zwei Laschen für die Befestigung an einer Wand.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind nicht durch einen Druck geprüft. Ihre Maße stammen aus den Fertigungsdaten der Platine und aus den Datenblättern der Bauteile.
 
@@ -181,7 +181,7 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 <details>
 <summary><b>OpenSCAD-Quelldateien</b></summary>
 
-`nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
+`nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5.0. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
 
 Die Variable `part` am Anfang von `nano_gehaeuse.scad` legt das Teil fest: `"base"`, `"lid"` oder `"plunger"`. Die Vorgabe `"all"` zeigt eine Übersicht der Teile und ist nicht für den Druck gedacht. Die Variable `board` legt die Fassung der Platine fest. Für diese Fassung wird `"V2.6"` verwendet; es ergibt dieselben Teile wie `"V2.5"`, weil die Lage der Anschlüsse und des Tasters unverändert ist.
 

@@ -2,10 +2,10 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Copy of the firmware folder of [V2.6](../../V2.6/firmware/README.md).** The pins of V2.6.2 are the same as in V2.6, so the build settings and the images of V2.6 apply. The image files carry the name of V2.6.2; their content is identical to the images of V2.6, which contain no revision number. The text below describes V2.6. V2.6.2 uses the module ESP32-C3-MINI-1-H4X (chip revision v1.1). Whether the image starts on this chip revision is not yet tested; this must be clarified before an order.<br>
-*Kopie des Firmware-Ordners der V2.6. Die Pins der V2.6.2 sind dieselben wie in der V2.6; die Build-Einstellungen und die Images der V2.6 gelten. Die Image-Dateien tragen den Namen der V2.6.2; ihr Inhalt ist gleich mit den Images der V2.6, die keine Fassungsnummer enthalten. Der folgende Text beschreibt die V2.6. Die V2.6.2 verwendet das Modul ESP32-C3-MINI-1-H4X (Chip-Revision v1.1). Ob das Image auf dieser Chip-Revision startet, ist noch nicht getestet; das muss vor einer Bestellung geklärt werden.*
+**Copy of the firmware folder of [V2.6.0](../../V2.6.0/firmware/README.md).** The pins of V2.6.2 are the same as in V2.6.0, so the build settings and the images of V2.6.0 apply. The image files carry the name of V2.6.2; their content is identical to the images of V2.6.0, which contain no revision number. The text below describes V2.6.0. V2.6.2 uses the module ESP32-C3-MINI-1-H4X (chip revision v1.1). Whether the image starts on this chip revision is not yet tested; this must be clarified before an order.<br>
+*Kopie des Firmware-Ordners der V2.6.0. Die Pins der V2.6.2 sind dieselben wie in der V2.6.0; die Build-Einstellungen und die Images der V2.6.0 gelten. Die Image-Dateien tragen den Namen der V2.6.2; ihr Inhalt ist gleich mit den Images der V2.6.0, die keine Fassungsnummer enthalten. Der folgende Text beschreibt die V2.6.0. Die V2.6.2 verwendet das Modul ESP32-C3-MINI-1-H4X (Chip-Revision v1.1). Ob das Image auf dieser Chip-Revision startet, ist noch nicht getestet; das muss vor einer Bestellung geklärt werden.*
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.5. The images were built again so that the name and the version match this revision.
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.5.0. The images were built again so that the name and the version match this revision.
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -94,7 +94,7 @@ GPIO 9 is a strapping pin of the ESP32-C3 and is used here as the BOOT button. G
 
 # Firmware für den LED-Controller Nano V2.6.2
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.5. Die Images wurden neu übersetzt, damit Name und Version zu dieser Fassung passen.
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.5.0. Die Images wurden neu übersetzt, damit Name und Version zu dieser Fassung passen.
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8](../V2.8/README.md). Date of the revision: 2026-12-19.
+V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.0](../V2.8.0/README.md). Date of the revision: 2026-12-19.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -123,27 +123,27 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - 16 places with a distance of 6.94 to 7.45 mil (0.18 to 0.19 mm) between copper of different nets. The design rule check with the rules for 2 oz copper reports no error.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
-- The enclosures of V2.6 and V2.8 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+- The enclosures of V2.6.0 and V2.8.0 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
 
 </details>
 
-<a name="changes-from-v28" id="changes-from-v28"></a>
+<a name="changes-from-v28" id="changes-from-v28"></a><a name="changes-from-v280" id="changes-from-v280"></a>
 
 <details>
-<summary><b>Changes from V2.8</b></summary>
+<summary><b>Changes from V2.8.0</b></summary>
 
 - ESD protection diodes sit directly at the two output terminals, so that a discharge at a terminal is diverted over a short path. On the top layer the copper of the output voltage is led around the diode. <sub><sup>*1</sup></sub>
 - Damping resistors of 33 ohm in the two data outputs instead of 0 ohm. They slow the edges of the data signals and reduce radiated interference. <sub><sup>*2</sup></sub>
 - The microphone word-select line no longer runs between the pads of the current-measuring shunt; this section is routed on an inner layer.
 - The input terminal J1 is a DG636-7.62-02P (C581337, the same terminal as J21 on the Max) with a rated current of 30 A (UL) instead of 10 A. It is taller (21.5 mm instead of 14 mm), so the enclosure is 3 mm higher and has new shafts for the screwdriver in the lid. <sub><sup>*3</sup></sub>
-- The bill of materials of the ferrite bead FB2 is corrected: the export of V2.8 listed another part than the one drawn. <sub><sup>*4</sup></sub>
+- The bill of materials of the ferrite bead FB2 is corrected: the export of V2.8.0 listed another part than the one drawn. <sub><sup>*4</sup></sub>
 - The area in front of the antenna of the ESP32 module, on the side opposite the feed point, is free of copper, parts and holes on all layers over a width of 15 mm (before: about 1.4 mm).
 - The reset button SW3 is removed, and the boot button SW2 moves 1.5 mm to the left, so that the area in front of the antenna stays free. To restart the board, switch the supply off and on. For a firmware update over USB-C the bootloader starts automatically. If this does not work, hold the BOOT button SW2 while switching on the supply.
 - Additional ground vias along the board edge and around the antenna of the ESP32 module. <sub><sup>*5</sup></sub>
 - The footprint of the current-measuring shunt follows the land pattern of the manufacturer, and the sense lines of the current measurement are connected at the inner edges of the pads (four-wire measurement). <sub><sup>*6</sup></sub>
 - A 100 nF capacitor at the output of the reverse-polarity controller in addition to the existing ones.
 - The power-good pin of the regulator is tied to ground, as the manufacturer recommends for an unused pin.
-- The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8 at a load of 1 A on the 5 V rail.
+- The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8.0 at a load of 1 A on the 5 V rail.
 - The protection diode against overvoltage at the supply is replaced by a type with a higher pulse rating, with new pads. <sub><sup>*7</sup></sub>
 - Lower on-resistance of the switching transistor Q1 of the reverse-polarity protection at the input J1 and a larger capacitor at its gate. The turn-on behaviour of the transistor must be measured on the first build. <sub><sup>*8</sup></sub>
 - The main fuse F1 stays 15 A. The fuse holder (XF-506P) is rated 15 A per contact, so with a 15 A fuse it runs at its limit; at the rated current of 10 A it is loaded to 67 %.
@@ -165,7 +165,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 <sub>*1 The path from the terminal to the diode is 6.0 mm for both outputs (measured from the centre of the terminal pad to the centre of the diode); before it was 28.5 and 16.4 mm. The copper area of the output voltage on the top layer has a recess for the diode; its narrowest point is 82 mil (before: 95 mil at the connection to the terminal pad, which is unchanged). The copper area of the output voltage on the bottom layer runs in parallel over the full width as before.</sub><br>
 <sub>*2 Edge time about 33 to 51 ns (calculated). A clock line of an SPI-type LED strip should stay below about 5 MHz. Resistors R47 and R48.</sub><br>
-<sub>*3 The rated current of the terminal used up to V2.8 (KF128-7.5, UL 10 A) leaves no reserve at the input current of the board.</sub><br>
+<sub>*3 The rated current of the terminal used up to V2.8.0 (KF128-7.5, UL 10 A) leaves no reserve at the input current of the board.</sub><br>
 <sub>*4 Correct part: C56066; the BOM of this revision lists it.</sub><br>
 <sub>*5 37 new ground vias along the board edge and around the antenna. In total the board has 42 ground vias more than the previous revision (including the vias next to the thermal pad of the regulator).</sub><br>
 <sub>*6 The measurement of the current must be compared with a multimeter on the first build.</sub><br>
@@ -179,10 +179,10 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 </details>
 
-<a name="changes-of-v28-from-v26-kept-for-the-description-of-the-board" id="changes-of-v28-from-v26-kept-for-the-description-of-the-board"></a>
+<a name="changes-of-v28-from-v26-kept-for-the-description-of-the-board" id="changes-of-v28-from-v26-kept-for-the-description-of-the-board"></a><a name="changes-of-v280-from-v260-kept-for-the-description-of-the-board" id="changes-of-v280-from-v260-kept-for-the-description-of-the-board"></a>
 
 <details>
-<summary><b>Changes of V2.8 from V2.6 (kept for the description of the board)</b></summary>
+<summary><b>Changes of V2.8.0 from V2.6.0 (kept for the description of the board)</b></summary>
 
 - **Supply voltage 12 to 24 V.** Operation with 5 V is no longer intended. The text printed at the inputs reads "12-24V".
 - Switching regulator LMR51610 (U21) with a 3.3 µH inductor for the 3.3 V supply, as on the [Lite](../../Lite/README.md). The linear regulator U11 (TLV76733) and the part U12 (LM66100) are removed.
@@ -216,7 +216,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Mini V2.8.1
 
-Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
+Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8.0](../V2.8.0/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
 
 > **⚠️ Warnung**
 >
@@ -336,27 +336,27 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - 16 Stellen mit 6,94 bis 7,45 mil (0,18 bis 0,19 mm) Abstand zwischen Kupfer verschiedener Netze. Die Entwurfsprüfung mit den Regeln für 2 oz Kupfer meldet keinen Fehler.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
-- Die Gehäuse der V2.6 und der V2.8 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+- Die Gehäuse der V2.6.0 und der V2.8.0 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
 
 </details>
 
-<a name="änderungen-gegenüber-der-v28" id="änderungen-gegenüber-der-v28"></a>
+<a name="änderungen-gegenüber-der-v28" id="änderungen-gegenüber-der-v28"></a><a name="änderungen-gegenüber-der-v280" id="änderungen-gegenüber-der-v280"></a>
 
 <details>
-<summary><b>Änderungen gegenüber der V2.8</b></summary>
+<summary><b>Änderungen gegenüber der V2.8.0</b></summary>
 
 - ESD-Schutzdioden sitzen unmittelbar an den beiden Ausgangsklemmen, damit eine Entladung über einen kurzen Weg abgeleitet wird. Auf der Oberseite ist das Kupfer der Ausgangsspannung um die Diode herumgeführt. <sub><sup>*1</sup></sub>
 - Dämpfungswiderstände von 33 Ohm in den beiden Datenausgängen statt 0 Ohm. Sie verlangsamen die Flanken der Datensignale und verringern Störabstrahlung. <sub><sup>*2</sup></sub>
 - Die Wortauswahl-Leitung des Mikrofons läuft nicht mehr zwischen den Pads des Messwiderstands hindurch; dieses Stück ist auf einer Innenlage verlegt.
 - Die Eingangsklemme J1 ist eine DG636-7.62-02P (C581337, dieselbe Klemme wie J21 auf der Max) mit 30 A Nennstrom (UL) statt 10 A. Sie ist höher (21,5 mm statt 14 mm); das Gehäuse wird deshalb 3 mm höher und bekommt neue Schächte für den Schraubendreher im Deckel. <sub><sup>*3</sup></sub>
-- Die Stückliste des Ferrits FB2 ist berichtigt: Der Export der V2.8 führte ein anderes Teil als das gezeichnete. <sub><sup>*4</sup></sub>
+- Die Stückliste des Ferrits FB2 ist berichtigt: Der Export der V2.8.0 führte ein anderes Teil als das gezeichnete. <sub><sup>*4</sup></sub>
 - Der Bereich vor der Antenne des ESP32-Moduls, auf der dem Speisepunkt gegenüberliegenden Seite, ist auf allen Lagen auf 15 mm Breite frei von Kupfer, Bauteilen und Löchern (vorher: etwa 1,4 mm).
 - Der Reset-Taster SW3 entfällt, und der BOOT-Taster SW2 rückt 1,5 mm nach links, damit der Bereich vor der Antenne frei bleibt. Neustart: Versorgung aus- und wieder einschalten. Für ein Firmware-Update über USB-C startet der Bootloader automatisch. Gelingt das nicht, den BOOT-Taster SW2 gedrückt halten und dabei die Versorgung einschalten.
 - Zusätzliche Masse-Vias am Platinenrand und rund um die Antenne des ESP32-Moduls. <sub><sup>*5</sup></sub>
 - Der Footprint des Messwiderstands für die Strommessung folgt dem Landmuster des Herstellers, und die Messleitungen der Strommessung sind an den inneren Padkanten angeschlossen (Vierleitermessung). <sub><sup>*6</sup></sub>
 - Ein Kondensator 100 nF am Ausgang des Verpolschutz-Controllers zusätzlich zu den vorhandenen.
 - Der Power-Good-Pin des Reglers liegt auf Masse, wie der Hersteller es für einen unbenutzten Pin empfiehlt.
-- Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.
+- Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.0.
 - Die Schutzdiode gegen Überspannung an der Versorgung ist durch einen Typ mit höherer Impulsleistung ersetzt, mit neuen Pads. <sub><sup>*7</sup></sub>
 - Geringerer Durchlasswiderstand des Schalttransistors Q1 im Verpolschutz am Eingang J1 und ein größerer Kondensator an seinem Gate. Das Einschaltverhalten des Transistors ist am ersten Aufbau zu messen. <sub><sup>*8</sup></sub>
 - Die Hauptsicherung F1 bleibt bei 15 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; mit einer 15-A-Sicherung läuft er also an seiner Grenze. Beim Nennstrom von 10 A ist er zu 67 % belastet.
@@ -378,7 +378,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 
 <sub>*1 Der Weg von der Klemme zur Diode beträgt für beide Ausgänge 6,0 mm (gemessen von der Mitte des Klemmenpads bis zur Mitte der Diode); vorher waren es 28,5 und 16,4 mm. Die Kupferfläche der Ausgangsspannung auf der Oberseite hat eine Aussparung für die Diode; ihre schmalste Stelle ist 82 mil breit (vorher 95 mil am Anschluss zum Klemmenpad, der unverändert ist). Die Kupferfläche der Ausgangsspannung auf der Unterseite läuft wie bisher auf voller Breite parallel.</sub><br>
 <sub>*2 Flankenzeit etwa 33 bis 51 ns (gerechnet). Eine Taktleitung eines LED-Streifens vom SPI-Typ sollte unter etwa 5 MHz bleiben. Widerstände R47 und R48.</sub><br>
-<sub>*3 Der Nennstrom der bis zur V2.8 verwendeten Klemme (KF128-7.5, UL 10 A) lässt beim Eingangsstrom der Platine keine Reserve.</sub><br>
+<sub>*3 Der Nennstrom der bis zur V2.8.0 verwendeten Klemme (KF128-7.5, UL 10 A) lässt beim Eingangsstrom der Platine keine Reserve.</sub><br>
 <sub>*4 Richtiges Teil: C56066; die Stückliste dieser Fassung führt es.</sub><br>
 <sub>*5 37 neue Masse-Vias am Platinenrand und rund um die Antenne. Insgesamt hat die Platine 42 Masse-Vias mehr als die vorige Fassung (einschließlich der Vias neben dem Wärmepad des Reglers).</sub><br>
 <sub>*6 Die Strommessung ist am ersten Aufbau mit einem Multimeter zu vergleichen.</sub><br>
@@ -392,10 +392,10 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 
 </details>
 
-<a name="änderungen-der-v28-gegenüber-der-v26-zur-beschreibung-der-platine-beibehalten" id="änderungen-der-v28-gegenüber-der-v26-zur-beschreibung-der-platine-beibehalten"></a>
+<a name="änderungen-der-v28-gegenüber-der-v26-zur-beschreibung-der-platine-beibehalten" id="änderungen-der-v28-gegenüber-der-v26-zur-beschreibung-der-platine-beibehalten"></a><a name="änderungen-der-v280-gegenüber-der-v260-zur-beschreibung-der-platine-beibehalten" id="änderungen-der-v280-gegenüber-der-v260-zur-beschreibung-der-platine-beibehalten"></a>
 
 <details>
-<summary><b>Änderungen der V2.8 gegenüber der V2.6 (zur Beschreibung der Platine beibehalten)</b></summary>
+<summary><b>Änderungen der V2.8.0 gegenüber der V2.6.0 (zur Beschreibung der Platine beibehalten)</b></summary>
 
 - **Versorgungsspannung 12 bis 24 V.** Der Betrieb mit 5 V ist nicht mehr vorgesehen. Der Aufdruck an den Eingängen lautet „12-24V“.
 - Schaltregler LMR51610 (U21) mit einer 3,3-µH-Spule für die 3,3-V-Versorgung, wie bei der [Lite](../../Lite/README.md#deutsch). Der Linearregler U11 (TLV76733) und das Bauteil U12 (LM66100) entfallen.

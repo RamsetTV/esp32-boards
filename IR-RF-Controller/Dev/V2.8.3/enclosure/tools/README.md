@@ -9,7 +9,7 @@ This folder contains two 3D-printed aids for the infrared LEDs that lie flat on 
 | File | Purpose |
 |---|---|
 | `irrf_ir_led_jig.scad` | OpenSCAD source file for both parts (parameters at the top of the file). |
-| `irrf_ir_led_bend_block.stl` | Bending block for one 5 mm infrared LED at a time. The same block applies to all revisions from Dev V2.0 onwards. |
+| `irrf_ir_led_bend_block.stl` | Bending block for one 5 mm infrared LED at a time. The same block applies to all revisions from Dev V2.0.0 onwards. |
 | `irrf_ir_led_solder_jig_v21.stl` | Soldering jig for the four horizontal LEDs LED7, LED2, LED3 and LED4 of this revision. |
 | `bend_block.png`, `view_bend.png` | Bending block alone and with a bent LED. |
 | `solder_jig_v21.png` | Soldering jig alone. |

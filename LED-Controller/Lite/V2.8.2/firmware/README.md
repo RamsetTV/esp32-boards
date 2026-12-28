@@ -5,7 +5,7 @@
 **Copy of the firmware folder of [V2.8.1](../../V2.8.1/firmware/README.md).** The pins of V2.8.2 are the same as in V2.8.1, so the build settings and the images of V2.8.1 apply unchanged. The image files keep the name of V2.8.1; the text below describes V2.8.1.<br>
 *Kopie des Firmware-Ordners der V2.8.1. Die Pins der V2.8.2 sind dieselben wie in der V2.8.1; die Build-Einstellungen und die Images der V2.8.1 gelten unverändert. Die Image-Dateien behalten den Namen der V2.8.1; der folgende Text beschreibt die V2.8.1.*
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pins and the polarity of the LED outputs are the same as in V2.8. The build settings are those of V2.8; new is the build switch for the Wi-Fi transmit power (see "Functions").
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pins and the polarity of the LED outputs are the same as in V2.8.0. The build settings are those of V2.8.0; new is the build switch for the Wi-Fi transmit power (see "Functions").
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -117,7 +117,7 @@ GPIO 0 and GPIO 46 are strapping pins of the ESP32-S3. The resistor R80 keeps GP
 
 # Firmware für den LED-Controller Lite V2.8.2
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pins und die Polarität der LED-Ausgänge sind dieselben wie bei V2.8. Die Build-Einstellungen sind die der V2.8; neu ist der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“).
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pins und die Polarität der LED-Ausgänge sind dieselben wie bei V2.8.0. Die Build-Einstellungen sind die der V2.8.0; neu ist der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“).
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

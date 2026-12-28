@@ -4,7 +4,7 @@
 
 The pin assignment is the same as in V2.7.1. New are the fan monitoring and the current limit (section "Functions"); the images were built for this revision.
 
-The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.7. The build settings are those of V2.7; new is the build switch for the Wi-Fi transmit power (see "Functions"). LED outputs 7 and 8 now have the series resistor at the source; this does not change any pin.
+The files in this folder are used to build [WLED](https://github.com/wled/WLED) for this board revision. The pin assignment is the same as in V2.7.0. The build settings are those of V2.7.0; new is the build switch for the Wi-Fi transmit power (see "Functions"). LED outputs 7 and 8 now have the series resistor at the source; this does not change any pin.
 
 **Status:** this revision has the status design. For this reason these settings have not been tested on it.
 
@@ -128,7 +128,7 @@ GPIO 0, 3 and 46 are strapping pins of the ESP32-S3. GPIO 0 is the BOOT button. 
 
 Die Pinbelegung ist dieselbe wie bei der V2.7.1. Neu sind die Lüfterüberwachung und die Strombegrenzung (Abschnitt „Funktionen“); die Images wurden für diese Fassung gebaut.
 
-Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.7. Die Build-Einstellungen sind die der V2.7; neu ist der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“). Die LED-Ausgänge 7 und 8 haben den Vorwiderstand jetzt an der Quelle; das ändert keinen Pin.
+Mit den Dateien in diesem Ordner wird [WLED](https://github.com/wled/WLED) für diese Fassung der Platine übersetzt. Die Pin-Belegung ist dieselbe wie bei V2.7.0. Die Build-Einstellungen sind die der V2.7.0; neu ist der Build-Schalter für die WLAN-Sendeleistung (siehe „Funktionen“). Die LED-Ausgänge 7 und 8 haben den Vorwiderstand jetzt an der Quelle; das ändert keinen Pin.
 
 **Status:** Diese Fassung hat den Status Entwurf. Deshalb wurden diese Einstellungen auf dieser Fassung nicht getestet.
 

@@ -122,7 +122,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - Several places with a distance of 0.17 to 0.19 mm between traces and pads of different nets. The design rule check with the rules for 2 oz copper reports no error.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
-- The enclosures of V2.6 and V2.8 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure of V2.8.1 fits this revision and is in [`enclosure/`](enclosure/README.md) as a copy; it is a design and not verified by a print.
+- The enclosures of V2.6.0 and V2.8.0 do not fit this revision: the terminal J1 is taller (inner height 25 mm instead of 22 mm, screwdriver shafts in the lid), the reset button SW3 is removed and the opening for SW2 moves. The enclosure of V2.8.1 fits this revision and is in [`enclosure/`](enclosure/README.md) as a copy; it is a design and not verified by a print.
 
 </details>
 
@@ -139,7 +139,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - The common supply contact of the protection component U4 at the USB data lines is no longer connected to the USB supply. <sub><sup>*3</sup></sub>
 - The new revision number is printed on the board.
 
-All other parts, the current paths of the LED outputs, the holes for parts and the outline are the same as in V2.8.1. The [changes of V2.8.1](../V2.8.1/README.md#changes-from-v28) apply. The board has 143 parts.
+All other parts, the current paths of the LED outputs, the holes for parts and the outline are the same as in V2.8.1. The [changes of V2.8.1](../V2.8.1/README.md#changes-from-v280) apply. The board has 143 parts.
 
 <sub>*1 Up to V2.8.1 a single fault (U10 with a short circuit between input and output, or an open resistor at its feedback pin) could raise the 5 V rail to the supply voltage of the board and destroy the parts connected to it. According to the calculation the electronic fuse switches off between 5.9 and 6.2 V and switches on again below 5.4 V; the regulator delivers at most 5.3 V. It also switches off at a short circuit and at a load above about 1.85 A (1.6 to 2.0 A) that lasts longer than 10 to 35 ms. The 5 V rail then stays off, even after the cause has been removed. To reset the electronic fuse, the 12–24 V supply and the USB cable have to be disconnected for at least 5 minutes, because the capacitors on the board keep the fuse supplied for some time (calculated for 24 V with the typical consumption of the converter, not measured). If USB is connected as well, the ESP32-S3 keeps running from USB and the switched-off 5 V rail is not noticeable at first. With supply over USB only, the electronic fuse is not in the current path; the 5 V pin of J11 is then protected only by the USB port. Devices should be connected to J11 only while the board is switched off, because the charging current of a large capacitor can trip the electronic fuse. The 5 V rail is at 4.8 to 5.3 V, close to the value with the diode; for this the resistor R24 of the regulator is 52.3 kΩ instead of 56 kΩ. If the board is supplied with 12–24 V and over USB at the same time, the USB port can carry part of the load at a USB voltage above about 5.1 V; no current flows back into the USB port. This has not been tested.</sub><br>
 <sub>*2 The fuse F7 is a soldered part (size 1206). If it has blown, the regulator U10 is usually defective as well; replacing the fuse alone is not sufficient.</sub><br>
@@ -284,7 +284,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Mehrere Stellen mit 0,17 bis 0,19 mm Abstand zwischen Bahnen und Pads verschiedener Netze. Die Entwurfsprüfung mit den Regeln für 2 oz Kupfer meldet keinen Fehler.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
-- Die Gehäuse der V2.6 und der V2.8 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse der V2.8.1 passt zu dieser Fassung und liegt in [`enclosure/`](enclosure/README.md#deutsch) als Kopie; es ist ein Entwurf und nicht durch einen Druck geprüft.
+- Die Gehäuse der V2.6.0 und der V2.8.0 passen nicht zu dieser Fassung: Die Klemme J1 ist höher (Innenhöhe 25 mm statt 22 mm, Schächte für den Schraubendreher im Deckel), der Reset-Taster SW3 entfällt, und die Öffnung für SW2 rückt. Das Gehäuse der V2.8.1 passt zu dieser Fassung und liegt in [`enclosure/`](enclosure/README.md#deutsch) als Kopie; es ist ein Entwurf und nicht durch einen Druck geprüft.
 
 </details>
 

@@ -1,0 +1,15 @@
+# =====================================================================
+#  IR-RF-Controller Pro V3.0 - own configuration
+#  Adds the keys from the file secrets.yaml to the configuration of the board.
+# =====================================================================
+
+packages:
+  board: !include ir-rf-controller-pro_v3.0.0_board.yaml
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - id: !extend ota_esphome
+    encryption: {}          # uses the same key as the API

@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V2.8.1 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8](../V2.8/README.md). Date of the revision: 2026-12-19.
+V2.8.1 is a revision of the [LED-Controller Lite](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.0](../V2.8.0/README.md). Date of the revision: 2026-12-19.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -86,7 +86,7 @@ V2.8.1 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 
 ## Technical data
 
-The technical data of [V2.8](../V2.8/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
+The technical data of [V2.8.0](../V2.8.0/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
 ## Details
 
@@ -108,14 +108,14 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
-- The enclosures of V2.7 and V2.8 do not fit this revision, because one mounting hole has moved (see above). The enclosure for this revision is in [`enclosure/`](enclosure/README.md); its screw dome sits at the new hole. The connectors and the outline are unchanged. It is a design and not verified by a print.
+- The enclosures of V2.7.0 and V2.8.0 do not fit this revision, because one mounting hole has moved (see above). The enclosure for this revision is in [`enclosure/`](enclosure/README.md); its screw dome sits at the new hole. The connectors and the outline are unchanged. It is a design and not verified by a print.
 
 </details>
 
-<a name="changes-from-v28" id="changes-from-v28"></a>
+<a name="changes-from-v28" id="changes-from-v28"></a><a name="changes-from-v280" id="changes-from-v280"></a>
 
 <details>
-<summary><b>Changes from V2.8</b></summary>
+<summary><b>Changes from V2.8.0</b></summary>
 
 - ESD protection diodes sit directly at the four output terminals, so that a discharge at a terminal is diverted over a short path. <sub><sup>*1</sup></sub>
 - Damping resistors of 33 ohm in the four data outputs instead of 0 ohm. They slow the edges of the data signals and reduce radiated interference. <sub><sup>*2</sup></sub>
@@ -125,7 +125,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - The footprint of the current-measuring shunt follows the land pattern of the manufacturer, and the sense lines of the current measurement are connected at the inner edges of the pads (four-wire measurement). <sub><sup>*5</sup></sub>
 - A 100 nF capacitor at the output of the reverse-polarity controller in addition to the existing ones.
 - The power-good pin of the regulator is tied to ground, as the manufacturer recommends for an unused pin.
-- The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8 at a load of 1 A on the 5 V rail.
+- The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8.0 at a load of 1 A on the 5 V rail.
 - The protection diode against overvoltage at the supply is replaced by a type with a higher pulse rating, with new pads. <sub><sup>*6</sup></sub>
 - Lower on-resistance of the switching transistor Q1 of the reverse-polarity protection at the input J1 and a larger capacitor at its gate. The turn-on behaviour of the transistor must be measured on the first build. <sub><sup>*7</sup></sub>
 - The main fuse F1 stays 15 A. The fuse holder (XF-506P) is rated 15 A per contact, so with a 15 A fuse it runs at its limit; at the design current of 12 A it is loaded to 80 %.
@@ -167,7 +167,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 
 # LED-Controller Lite V2.8.1
 
-Die V2.8.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8](../V2.8/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
+Die V2.8.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit aufgelötetem Modul ESP32-S3 (ESP32-S3-WROOM-1-N8R2). Sie baut auf der [V2.8.0](../V2.8.0/README.md#deutsch) auf. Datum der Fassung: 19.12.2026.
 
 > **⚠️ Warnung**
 >
@@ -250,7 +250,7 @@ Die V2.8.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 
 ## Technische Daten
 
-Es gelten die technischen Daten der [V2.8](../V2.8/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
+Es gelten die technischen Daten der [V2.8.0](../V2.8.0/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
 
 ## Einzelheiten
 
@@ -272,14 +272,14 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
-- Die Gehäuse der V2.7 und der V2.8 passen nicht zu dieser Fassung, weil ein Befestigungsloch versetzt ist (siehe oben). Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); sein Schraubendom sitzt am neuen Loch. Die Anschlüsse und der Umriss sind unverändert. Es ist ein Entwurf und nicht durch einen Druck geprüft.
+- Die Gehäuse der V2.7.0 und der V2.8.0 passen nicht zu dieser Fassung, weil ein Befestigungsloch versetzt ist (siehe oben). Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); sein Schraubendom sitzt am neuen Loch. Die Anschlüsse und der Umriss sind unverändert. Es ist ein Entwurf und nicht durch einen Druck geprüft.
 
 </details>
 
-<a name="änderungen-gegenüber-der-v28" id="änderungen-gegenüber-der-v28"></a>
+<a name="änderungen-gegenüber-der-v28" id="änderungen-gegenüber-der-v28"></a><a name="änderungen-gegenüber-der-v280" id="änderungen-gegenüber-der-v280"></a>
 
 <details>
-<summary><b>Änderungen gegenüber der V2.8</b></summary>
+<summary><b>Änderungen gegenüber der V2.8.0</b></summary>
 
 - ESD-Schutzdioden sitzen unmittelbar an den vier Ausgangsklemmen, damit eine Entladung über einen kurzen Weg abgeleitet wird. <sub><sup>*1</sup></sub>
 - Dämpfungswiderstände von 33 Ohm in den vier Datenausgängen statt 0 Ohm. Sie verlangsamen die Flanken der Datensignale und verringern Störabstrahlung. <sub><sup>*2</sup></sub>
@@ -289,7 +289,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Der Footprint des Messwiderstands für die Strommessung folgt dem Landmuster des Herstellers, und die Messleitungen der Strommessung sind an den inneren Padkanten angeschlossen (Vierleitermessung). <sub><sup>*5</sup></sub>
 - Ein Kondensator 100 nF am Ausgang des Verpolschutz-Controllers zusätzlich zu den vorhandenen.
 - Der Power-Good-Pin des Reglers liegt auf Masse, wie der Hersteller es für einen unbenutzten Pin empfiehlt.
-- Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.
+- Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.0.
 - Die Schutzdiode gegen Überspannung an der Versorgung ist durch einen Typ mit höherer Impulsleistung ersetzt, mit neuen Pads. <sub><sup>*6</sup></sub>
 - Geringerer Durchlasswiderstand des Schalttransistors Q1 im Verpolschutz am Eingang J1 und ein größerer Kondensator an seinem Gate. Das Einschaltverhalten des Transistors ist am ersten Aufbau zu messen. <sub><sup>*7</sup></sub>
 - Die Hauptsicherung F1 bleibt bei 15 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; mit einer 15-A-Sicherung läuft er also an seiner Grenze. Beim Auslegungsstrom von 12 A ist er zu 80 % belastet.
