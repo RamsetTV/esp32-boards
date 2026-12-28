@@ -9,7 +9,7 @@
 V2.6.0 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-12-12.
 
 > [!WARNING]
-> **Do not build this board any more. The current version is the [Lite](../../Lite/README.md).** On this revision the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured.
+> **Do not build this board any more. The current version is the [Lite](../../Lite/README.md).** [Details](#notes-on-this-revision)
 >
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is discontinued and replaced by the [Lite](../../Lite/README.md).
 
@@ -45,6 +45,15 @@ V2.6.0 is a revision of the [LED-Controller Lite Dev](../README.md) with a plug-
 <td>Bottom side, bare board</td>
 </tr>
 </table>
+
+<a name="notes-on-this-revision" id="notes-on-this-revision"></a>
+
+<details>
+<summary><b>Notes on this revision</b></summary>
+
+> **⚠️ Do not build this board any more. The current version is the [Lite](../../Lite/README.md).** On this revision the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured. The solder pads of the measuring resistor RS1 do not match its datasheet, so the displayed current depends on the amount of solder. These faults are corrected in [V2.6.1](../V2.6.1/README.md).
+
+</details>
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
@@ -136,7 +145,7 @@ Die V2.6.0 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch)
 
 > **⚠️ Warnung**
 >
-> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../../Lite/README.md#deutsch).** Bei dieser Fassung sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen.
+> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../../Lite/README.md#deutsch).** [Einzelheiten](#hinweise-zu-dieser-fassung)
 >
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist eingestellt und durch die [Lite](../../Lite/README.md#deutsch) ersetzt.
 
@@ -172,6 +181,15 @@ Die V2.6.0 ist eine Fassung des [LED-Controllers Lite Dev](../README.md#deutsch)
 <td>Unterseite, leere Platine</td>
 </tr>
 </table>
+
+<a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
+
+<details>
+<summary><b>Hinweise zu dieser Fassung</b></summary>
+
+> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../../Lite/README.md#deutsch).** Bei dieser Fassung sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. Die Lötpads des Messwiderstands RS1 entsprechen nicht seinem Datenblatt, die Stromanzeige hängt deshalb von der Lotmenge ab. Diese Fehler sind in der [V2.6.1](../V2.6.1/README.md#deutsch) berichtigt.
+
+</details>
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>

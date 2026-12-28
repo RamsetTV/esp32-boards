@@ -17,6 +17,7 @@ Each revision of the [LED-Controller Lite Dev](../README.md) has its own folder 
 | V2.4.0 | [`V2.4.0/enclosure/`](../V2.4.0/enclosure/README.md) | design | XT60 connector and DC socket moved outward, openings only as large as the connectors. |
 | V2.5.0 | [`V2.5.0/enclosure/`](../V2.5.0/enclosure/README.md) | design | Microphone connectors moved; new lids; the base has the same content as for V2.4.0. |
 | V2.6.0 | [`V2.6.0/enclosure/`](../V2.6.0/enclosure/README.md) | design | Same geometry as for V2.5.0; English file names and English values of the variable `part`. |
+| V2.6.1 | [`V2.6.1/enclosure/`](../V2.6.1/enclosure/README.md) | design | Same files as V2.6.0. |
 
 ## Licence
 
@@ -46,6 +47,7 @@ Jede Fassung des [LED-Controller Lite Dev](../README.md#deutsch) hat einen eigen
 | V2.4.0 | [`V2.4.0/enclosure/`](../V2.4.0/enclosure/README.md#deutsch) | Entwurf | XT60-Anschluss und DC-Buchse nach außen versetzt, Öffnungen nur so groß wie die Anschlüsse. |
 | V2.5.0 | [`V2.5.0/enclosure/`](../V2.5.0/enclosure/README.md#deutsch) | Entwurf | Mikrofonanschlüsse versetzt; neue Deckel; der Boden hat denselben Inhalt wie für V2.4.0. |
 | V2.6.0 | [`V2.6.0/enclosure/`](../V2.6.0/enclosure/README.md#deutsch) | Entwurf | Dieselbe Geometrie wie für V2.5.0; englische Dateinamen und englische Werte der Variablen `part`. |
+| V2.6.1 | [`V2.6.1/enclosure/`](../V2.6.1/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.6.0. |
 
 ## Lizenz
 

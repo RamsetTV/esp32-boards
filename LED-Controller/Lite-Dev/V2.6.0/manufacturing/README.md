@@ -17,6 +17,7 @@ The board has four copper layers. All parts are on the top side. The through-hol
 
 ## Notes for the order
 
+- **Copper weight: 1 oz on the outer layers, 0.5 oz on the inner layers** (at JLCPCB: "Outer Copper Weight" 1 oz and "Inner Copper Weight" 0.5 oz). **Maximum continuous current: 6 A in total.** 2 oz copper cannot be ordered with these files: copper of different nets is only 0.13 mm apart at the narrowest place, and the annular ring at the fuse holder F4 is 0.20 mm. The current is calculated, not measured. The main fuse F1 has 7.5 A, with a supply through the DC socket J2 at most 5 A.
 - **Rotation:** the rotation values in both CPL files are taken unchanged from EasyEDA Pro. No correction for an assembly service is applied. In the placement preview of the assembly service, pin 1 or the cathode mark of every polarised part must be checked (diodes, LEDs, integrated circuits, transistors).
 - **Vias:** tented vias are selected for the order (vias covered with solder mask, option "Tented vias" at JLCPCB).
 - **Designators:** not every designator is printed on the board. The designators of resistors, capacitors, diodes, transistors, inductors and ferrite beads are not printed.
@@ -45,6 +46,7 @@ Die Platine hat vier Kupferlagen. Alle Bauteile liegen auf der Oberseite. Die be
 
 ## Hinweise für die Bestellung
 
+- **Kupferstärke: 1 oz auf den Außenlagen, 0,5 oz auf den Innenlagen** (bei JLCPCB: „Outer Copper Weight“ 1 oz und „Inner Copper Weight“ 0,5 oz). **Höchster Dauerstrom: 6 A gesamt.** 2 oz Kupfer lässt sich mit diesen Dateien nicht bestellen: Kupfer verschiedener Netze liegt an der engsten Stelle nur 0,13 mm auseinander, und der Restring am Sicherungshalter F4 beträgt 0,20 mm. Der Strom ist gerechnet, nicht gemessen. Die Hauptsicherung F1 hat 7,5 A, bei Versorgung über die DC-Buchse J2 höchstens 5 A.
 - **Drehung:** Die Drehwerte in beiden CPL-Dateien sind unverändert aus EasyEDA Pro übernommen. Eine Korrektur für einen Bestückungsdienst ist nicht eingetragen. In der Bestückungsvorschau des Bestückungsdienstes muss bei jedem gepolten Bauteil Pin 1 bzw. die Kathodenmarke geprüft werden (Dioden, LEDs, integrierte Schaltungen, Transistoren).
 - **Vias:** Für die Bestellung werden abgedeckte Vias gewählt (Vias mit Lötstopplack überdeckt, Option „Tented vias“ bei JLCPCB).
 - **Bezeichner:** Nicht alle Bezeichner sind auf der Platine gedruckt. Die Bezeichner von Widerständen, Kondensatoren, Dioden, Transistoren, Spulen und Ferriten fehlen auf der Platine.
