@@ -22,7 +22,7 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 <b><a href="Nano-USB/">Nano USB</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole<br>
-<sub>Newest revision: V1.3</sub>
+<sub>Newest revision: V1.4</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Mini-USB/"><img src="../images/tiles/dmx-mini-usb.jpg" width="100%" alt="3D: Mini USB"></a><br>
@@ -38,7 +38,7 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 <b><a href="Duo-USB/">Duo USB</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 2 independent DMX channels, each with its own isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply and USB data through USB-C, ESP32-S3<br>
-<sub>Newest revision: V1.2</sub>
+<sub>Newest revision: V1.3</sub>
 </td>
 <td width="50%" valign="top">
 <b>Status mark</b><br><br>
@@ -57,7 +57,7 @@ Checked by calculation and design tools, not tested in hardware.
 <b><a href="Nano-LAN/">Nano LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3<br>
-<sub>Newest revision: V1.2</sub>
+<sub>Newest revision: V1.3</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Mini-LAN/"><img src="../images/tiles/dmx-mini-lan.jpg" width="100%" alt="3D: Mini LAN"></a><br>
@@ -73,7 +73,7 @@ As Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi
 <b><a href="Duo-LAN/">Duo LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 As Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection<br>
-<sub>Newest revision: V1.1</sub>
+<sub>Newest revision: V1.2</sub>
 </td>
 <td width="50%" valign="top">
 <b>One sender per DMX line</b><br><br>
@@ -90,7 +90,8 @@ The values are design values of the revisions in the table and have not been mea
 
 | | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Revision in this table | V1.3 | V1.4 | V1.2 | V1.2 | V1.4 | V1.1 |
+| Preview | <a href="Nano-USB/"><img src="images/preview/Nano-USB.png" width="130" alt="3D view: DMX Nano USB V1.4"></a> | <a href="Mini-USB/"><img src="images/preview/Mini-USB.png" width="130" alt="3D view: DMX Mini USB V1.4"></a> | <a href="Duo-USB/"><img src="images/preview/Duo-USB.png" width="130" alt="3D view: DMX Duo USB V1.3"></a> | <a href="Nano-LAN/"><img src="images/preview/Nano-LAN.png" width="130" alt="3D view: DMX Nano LAN V1.3"></a> | <a href="Mini-LAN/"><img src="images/preview/Mini-LAN.png" width="130" alt="3D view: DMX Mini LAN V1.4"></a> | <a href="Duo-LAN/"><img src="images/preview/Duo-LAN.png" width="130" alt="3D view: DMX Duo LAN V1.2"></a> |
+| Revision in this table | V1.4 | V1.4 | V1.3 | V1.3 | V1.4 | V1.2 |
 | ESP module | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Firmware | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome |
 | DMX channels | 1 | 1 | 2 | 1 | 1 | 2 |
@@ -146,15 +147,15 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 
 | Variant | Short description | State |
 |---|---|---|
-| [Nano USB](Nano-USB/) | 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole | Revision V1.3 with the status design. |
+| [Nano USB](Nano-USB/) | 1 DMX channel, one XLR3 socket, Wi-Fi, supply and USB data through USB-C, ESP32-C3; the smallest board of the family, with 10 test points, an LED for the DMX channel and a third mounting hole | Revision V1.4 with the status design. |
 | [Mini USB](Mini-USB/) | 1 DMX channel, XLR3 and XLR5 sockets in parallel, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.4 with the status design. |
-| [Duo USB](Duo-USB/) | 2 independent DMX channels, each with its own isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.2 with the status design. |
+| [Duo USB](Duo-USB/) | 2 independent DMX channels, each with its own isolation, two pairs of XLR3 and XLR5 sockets, Wi-Fi, supply and USB data through USB-C, ESP32-S3 | Revision V1.3 with the status design. |
 
 | Variant | Short description | State |
 |---|---|---|
-| [Nano LAN](Nano-LAN/) | 1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3 | Revision V1.2 with the status design. |
+| [Nano LAN](Nano-LAN/) | 1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3 | Revision V1.3 with the status design. |
 | [Mini LAN](Mini-LAN/) | as Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.4 with the status design. |
-| [Duo LAN](Duo-LAN/) | as Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.1 with the status design. |
+| [Duo LAN](Duo-LAN/) | as Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection | Revision V1.2 with the status design. |
 
 </details>
 
@@ -167,7 +168,7 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 - The Nano USB is the smallest board of the family. In addition to the basic circuit it has 10 test points, an LED for the DMX channel and a third mounting hole.
 - The DMX side is separated from the logic side by a copper-free band of 3.0 mm on all four copper layers. Only the transceiver ISO1410B (ISO3088 in the earlier revisions), the isolated DC/DC converter B0505S-1WR3 and, where fitted, the Y capacitor cross this band; at their pins the distances are given by the parts. On the Duo a band of the same width also separates the two channels from each other.
 - The firmware needs the component `dmx` from the ESPHome pull request [#23521](https://github.com/esphome/esphome/pull/23521), which is not merged yet (see the section Firmware below).
-- The preview pictures are 3D views of the revisions in the row "Revision in this table", rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
+- The preview pictures are 3D views of the revisions in the row "Revision in this table", rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the page of the board.
 
 </details>
 
@@ -195,6 +196,7 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 | [Nano USB](Nano-USB/) | [V1.1](Nano-USB/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano USB](Nano-USB/) | [V1.2](Nano-USB/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano USB](Nano-USB/) | [V1.3](Nano-USB/V1.3/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Nano USB](Nano-USB/) | [V1.4](Nano-USB/V1.4/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini USB](Mini-USB/) | [V1.0](Mini-USB/V1.0/README.md) | 2026‑12‑16 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini USB](Mini-USB/) | [V1.1](Mini-USB/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini USB](Mini-USB/) | [V1.2](Mini-USB/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
@@ -203,9 +205,11 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 | [Duo USB](Duo-USB/) | [V1.0](Duo-USB/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo USB](Duo-USB/) | [V1.1](Duo-USB/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo USB](Duo-USB/) | [V1.2](Duo-USB/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Duo USB](Duo-USB/) | [V1.3](Duo-USB/V1.3/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano LAN](Nano-LAN/) | [V1.0](Nano-LAN/V1.0/README.md) | 2026‑12‑19 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano LAN](Nano-LAN/) | [V1.1](Nano-LAN/V1.1/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano LAN](Nano-LAN/) | [V1.2](Nano-LAN/V1.2/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Nano LAN](Nano-LAN/) | [V1.3](Nano-LAN/V1.3/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/) | [V1.0](Mini-LAN/V1.0/README.md) | 2026‑12‑15 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/) | [V1.1](Mini-LAN/V1.1/README.md) | 2026‑12‑18 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/) | [V1.2](Mini-LAN/V1.2/README.md) | 2026‑12‑22 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
@@ -213,6 +217,7 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 | [Mini LAN](Mini-LAN/) | [V1.4](Mini-LAN/V1.4/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/) | [V1.0](Duo-LAN/V1.0/README.md) | 2026‑12‑23 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/) | [V1.1](Duo-LAN/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Duo LAN](Duo-LAN/) | [V1.2](Duo-LAN/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
 All revisions have the status design.
 
@@ -270,7 +275,7 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 <b><a href="Nano-USB/README.md#deutsch">Nano USB</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, einer LED für den DMX-Kanal und einem dritten Befestigungsloch<br>
-<sub>Neueste Fassung: V1.3</sub>
+<sub>Neueste Fassung: V1.4</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Mini-USB/README.md#deutsch"><img src="../images/tiles/dmx-mini-usb.jpg" width="100%" alt="3D: Mini USB"></a><br>
@@ -286,7 +291,7 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 <b><a href="Duo-USB/README.md#deutsch">Duo USB</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 2 unabhängige DMX-Kanäle mit jeweils eigener galvanischer Trennung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3<br>
-<sub>Neueste Fassung: V1.2</sub>
+<sub>Neueste Fassung: V1.3</sub>
 </td>
 <td width="50%" valign="top">
 <b>Statusmarke</b><br><br>
@@ -307,7 +312,7 @@ Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.
 <b><a href="Nano-LAN/README.md#deutsch">Nano LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3<br>
-<sub>Neueste Fassung: V1.2</sub>
+<sub>Neueste Fassung: V1.3</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Mini-LAN/README.md#deutsch"><img src="../images/tiles/dmx-mini-lan.jpg" width="100%" alt="3D: Mini LAN"></a><br>
@@ -323,7 +328,7 @@ Wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN 
 <b><a href="Duo-LAN/README.md#deutsch">Duo LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung<br>
-<sub>Neueste Fassung: V1.1</sub>
+<sub>Neueste Fassung: V1.2</sub>
 </td>
 <td width="50%" valign="top">
 <b>Ein Sender je DMX-Leitung</b><br><br>
@@ -340,7 +345,8 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 
 | | Nano USB | Mini USB | Duo USB | Nano LAN | Mini LAN | Duo LAN |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| Fassung in dieser Tabelle | V1.3 | V1.4 | V1.2 | V1.2 | V1.4 | V1.1 |
+| Vorschau | <a href="Nano-USB/README.md#deutsch"><img src="images/preview/Nano-USB.png" width="130" alt="3D-Ansicht: DMX Nano USB V1.4"></a> | <a href="Mini-USB/README.md#deutsch"><img src="images/preview/Mini-USB.png" width="130" alt="3D-Ansicht: DMX Mini USB V1.4"></a> | <a href="Duo-USB/README.md#deutsch"><img src="images/preview/Duo-USB.png" width="130" alt="3D-Ansicht: DMX Duo USB V1.3"></a> | <a href="Nano-LAN/README.md#deutsch"><img src="images/preview/Nano-LAN.png" width="130" alt="3D-Ansicht: DMX Nano LAN V1.3"></a> | <a href="Mini-LAN/README.md#deutsch"><img src="images/preview/Mini-LAN.png" width="130" alt="3D-Ansicht: DMX Mini LAN V1.4"></a> | <a href="Duo-LAN/README.md#deutsch"><img src="images/preview/Duo-LAN.png" width="130" alt="3D-Ansicht: DMX Duo LAN V1.2"></a> |
+| Fassung in dieser Tabelle | V1.4 | V1.4 | V1.3 | V1.3 | V1.4 | V1.2 |
 | ESP-Modul | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Firmware | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome | ESPHome |
 | DMX-Kanäle | 1 | 1 | 2 | 1 | 1 | 2 |
@@ -396,15 +402,15 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Nano USB](Nano-USB/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, einer LED für den DMX-Kanal und einem dritten Befestigungsloch | Fassung V1.3 mit dem Status Entwurf. |
+| [Nano USB](Nano-USB/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-C3; die kleinste Platine der Familie, mit 10 Testpunkten, einer LED für den DMX-Kanal und einem dritten Befestigungsloch | Fassung V1.4 mit dem Status Entwurf. |
 | [Mini USB](Mini-USB/README.md#deutsch) | 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.4 mit dem Status Entwurf. |
-| [Duo USB](Duo-USB/README.md#deutsch) | 2 unabhängige DMX-Kanäle mit jeweils eigener galvanischer Trennung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.2 mit dem Status Entwurf. |
+| [Duo USB](Duo-USB/README.md#deutsch) | 2 unabhängige DMX-Kanäle mit jeweils eigener galvanischer Trennung, zwei Paare aus XLR3- und XLR5-Buchse, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3 | Fassung V1.3 mit dem Status Entwurf. |
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Nano LAN](Nano-LAN/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3 | Fassung V1.2 mit dem Status Entwurf. |
+| [Nano LAN](Nano-LAN/README.md#deutsch) | 1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3 | Fassung V1.3 mit dem Status Entwurf. |
 | [Mini LAN](Mini-LAN/README.md#deutsch) | wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.4 mit dem Status Entwurf. |
-| [Duo LAN](Duo-LAN/README.md#deutsch) | wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.1 mit dem Status Entwurf. |
+| [Duo LAN](Duo-LAN/README.md#deutsch) | wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung | Fassung V1.2 mit dem Status Entwurf. |
 
 </details>
 
@@ -417,7 +423,7 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 - Der Nano USB ist die kleinste Platine der Familie. Zusätzlich zur Grundschaltung hat er 10 Testpunkte, eine LED für den DMX-Kanal und ein drittes Befestigungsloch.
 - Die DMX-Seite ist von der Logikseite durch ein kupferfreies Band von 3,0 mm auf allen vier Kupferlagen getrennt. Nur der Baustein ISO1410B (ISO3088 in den früheren Fassungen), der getrennte DC/DC-Wandler B0505S-1WR3 und, wo vorhanden, der Y-Kondensator überbrücken dieses Band; an ihren Anschlüssen geben die Bauteile die Abstände vor. Beim Duo trennt ein gleich breites Band auch die beiden Kanäle voneinander.
 - Die Firmware braucht die Komponente `dmx` aus dem ESPHome-Pull-Request [#23521](https://github.com/esphome/esphome/pull/23521), der noch nicht übernommen ist (siehe den Abschnitt Firmware weiter unten).
-- Die Vorschaubilder sind 3D-Ansichten der Fassungen in der Zeile „Fassung in dieser Tabelle“, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
+- Die Vorschaubilder sind 3D-Ansichten der Fassungen in der Zeile „Fassung in dieser Tabelle“, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die Seite der Platine.
 
 </details>
 
@@ -445,6 +451,7 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 | [Nano USB](Nano-USB/README.md#deutsch) | [V1.1](Nano-USB/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano USB](Nano-USB/README.md#deutsch) | [V1.2](Nano-USB/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano USB](Nano-USB/README.md#deutsch) | [V1.3](Nano-USB/V1.3/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Nano USB](Nano-USB/README.md#deutsch) | [V1.4](Nano-USB/V1.4/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini USB](Mini-USB/README.md#deutsch) | [V1.0](Mini-USB/V1.0/README.md#deutsch) | 16.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini USB](Mini-USB/README.md#deutsch) | [V1.1](Mini-USB/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini USB](Mini-USB/README.md#deutsch) | [V1.2](Mini-USB/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
@@ -453,9 +460,11 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 | [Duo USB](Duo-USB/README.md#deutsch) | [V1.0](Duo-USB/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo USB](Duo-USB/README.md#deutsch) | [V1.1](Duo-USB/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo USB](Duo-USB/README.md#deutsch) | [V1.2](Duo-USB/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Duo USB](Duo-USB/README.md#deutsch) | [V1.3](Duo-USB/V1.3/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.0](Nano-LAN/V1.0/README.md#deutsch) | 19.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.1](Nano-LAN/V1.1/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.2](Nano-LAN/V1.2/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Nano LAN](Nano-LAN/README.md#deutsch) | [V1.3](Nano-LAN/V1.3/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.0](Mini-LAN/V1.0/README.md#deutsch) | 15.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.1](Mini-LAN/V1.1/README.md#deutsch) | 18.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.2](Mini-LAN/V1.2/README.md#deutsch) | 22.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
@@ -463,6 +472,7 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 | [Mini LAN](Mini-LAN/README.md#deutsch) | [V1.4](Mini-LAN/V1.4/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.0](Duo-LAN/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.1](Duo-LAN/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+| [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.2](Duo-LAN/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
 Alle Fassungen haben den Status Entwurf.
 
