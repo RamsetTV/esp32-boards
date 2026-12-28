@@ -24,7 +24,7 @@ Circuit boards for radio, infrared, DMX512, LED strips, USB-C power and Thread. 
 <b><a href="IR-RF-Controller/">IR-RF-Controller</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant.<br>
-<sub>Newest: Dev V2.8.2, Pro V3.1.2 · ESPHome<br>Dev V1.1 is partly tested and has known faults.</sub>
+<sub>Newest: Dev V2.8.3, Pro V3.1.3 · ESPHome<br>Dev V1.1 is partly tested and has known faults.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="LED-Controller/"><img src="images/tiles/led-controller.jpg" width="100%" alt="3D: LED-Controller"></a><br>
@@ -40,7 +40,7 @@ Controllers for addressable LED strips with 1 to 8 outputs.<br>
 <b><a href="DMX/">DMX</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 DMX512 boards with a galvanically isolated DMX port, connected through Wi-Fi, LAN or Power over Ethernet.<br>
-<sub>Newest: Nano USB V1.3, Mini USB V1.4, Duo USB V1.2, Nano LAN V1.2, Mini LAN V1.4, Duo LAN V1.1 · ESPHome</sub>
+<sub>Newest: Nano USB V1.4, Mini USB V1.4, Duo USB V1.3, Nano LAN V1.3, Mini LAN V1.4, Duo LAN V1.2 · ESPHome</sub>
 </td>
 <td width="50%" valign="top">
 <a href="USB-C/"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
@@ -56,7 +56,7 @@ A smart plug for USB-C (Guard) and a hub that switches and measures four USB-C p
 <b><a href="Thread-Border-Router/">Thread Border Router</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi. Alpha, in development.<br>
-<sub>Newest: V1.2</sub>
+<sub>Newest: V1.3</sub>
 </td>
 <td width="50%" valign="top">
 <b>Status marks</b><br><br>
@@ -78,11 +78,11 @@ Further boards are in preparation.
 
 | Board | Purpose | State |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro additionally has LAN and PoE. Firmware: ESPHome | [Dev](IR-RF-Controller/Dev/) and [Pro](IR-RF-Controller/Pro/) are published, each with ready-made firmware images. Dev V1.1 is partly verified in hardware and has known faults. All other revisions have the status design. The newest revisions are Dev V2.8.2 and Pro V3.1.2; their firmware is built but has not yet been tested on real hardware. |
+| [IR-RF-Controller](IR-RF-Controller/) | Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant. The variant Pro additionally has LAN and PoE. Firmware: ESPHome | [Dev](IR-RF-Controller/Dev/) and [Pro](IR-RF-Controller/Pro/) are published, each with ready-made firmware images. Dev V1.1 is partly verified in hardware and has known faults. All other revisions have the status design. The newest revisions are Dev V2.8.3 and Pro V3.1.3; their firmware is built but has not yet been tested on real hardware. |
 | [LED-Controller](LED-Controller/) | Controllers for addressable LED strips. Nano, Mini, Lite and Max with a soldered ESP module are developed further. Lite Dev, Max Dev and Max Eco Dev with a plug-in ESP32 DevKit and the Max Eco are discontinued (successors: Lite and Max). Firmware: WLED | [Nano](LED-Controller/Nano/), [Mini](LED-Controller/Mini/), [Lite](LED-Controller/Lite/) and [Max](LED-Controller/Max/) are published, as well as the discontinued variants [Lite Dev](LED-Controller/Lite-Dev/), [Max Dev](LED-Controller/Max-Dev/), [Max Eco Dev](LED-Controller/Max-Eco-Dev/) and [Max Eco](LED-Controller/Max-Eco/), each with ready-made firmware images. Lite Dev V2.0 is partly verified in hardware and has known faults. All other revisions have the status design. The newest revisions are Nano V2.6.3, Mini V2.8.4, Lite V2.8.7 and Max V2.7.7; their firmware is built but has not yet been tested on real hardware. |
-| [DMX](DMX/) | DMX512 boards with a galvanically isolated DMX port that receives or sends, connected to Home Assistant through Wi-Fi, LAN or Power over Ethernet. [Nano USB](DMX/Nano-USB/) (USB-C, Wi-Fi, XLR3), [Mini USB](DMX/Mini-USB/) (USB-C, Wi-Fi, XLR3 and XLR5), [Duo USB](DMX/Duo-USB/) (USB-C, Wi-Fi, two DMX channels), [Nano LAN](DMX/Nano-LAN/) (LAN, PoE, XLR3), [Mini LAN](DMX/Mini-LAN/) (LAN, PoE, XLR3 and XLR5) and [Duo LAN](DMX/Duo-LAN/) (LAN, PoE, two DMX channels) are published. Firmware: ESPHome | [Nano USB](DMX/Nano-USB/) V1.3, [Mini USB](DMX/Mini-USB/) V1.4, [Nano LAN](DMX/Nano-LAN/) V1.2, [Mini LAN](DMX/Mini-LAN/) V1.4, [Duo USB](DMX/Duo-USB/) V1.2 and [Duo LAN](DMX/Duo-LAN/) V1.1 have the status design. Their firmware is built but has not yet been tested on real hardware. |
+| [DMX](DMX/) | DMX512 boards with a galvanically isolated DMX port that receives or sends, connected to Home Assistant through Wi-Fi, LAN or Power over Ethernet. [Nano USB](DMX/Nano-USB/) (USB-C, Wi-Fi, XLR3), [Mini USB](DMX/Mini-USB/) (USB-C, Wi-Fi, XLR3 and XLR5), [Duo USB](DMX/Duo-USB/) (USB-C, Wi-Fi, two DMX channels), [Nano LAN](DMX/Nano-LAN/) (LAN, PoE, XLR3), [Mini LAN](DMX/Mini-LAN/) (LAN, PoE, XLR3 and XLR5) and [Duo LAN](DMX/Duo-LAN/) (LAN, PoE, two DMX channels) are published. Firmware: ESPHome | [Nano USB](DMX/Nano-USB/) V1.4, [Mini USB](DMX/Mini-USB/) V1.4, [Nano LAN](DMX/Nano-LAN/) V1.3, [Mini LAN](DMX/Mini-LAN/) V1.4, [Duo USB](DMX/Duo-USB/) V1.3 and [Duo LAN](DMX/Duo-LAN/) V1.2 have the status design. Their firmware is built but has not yet been tested on real hardware. |
 | [USB-C](USB-C/) | Boards for USB-C power supplies, controlled from Home Assistant. The USB-C Guard is a smart plug for USB-C: it is plugged in between a power supply and a device, is switched on and off from Home Assistant, sends telemetry (voltage, current, power, temperatures) and switches off in the event of a fault. Variants (design values): [Guard 60 ECO](USB-C/Guard-60-ECO/) (20 V, 3 A, USB 2.0), [Guard 60](USB-C/Guard-60/) (20 V, 3 A, USB 3), [Guard 100](USB-C/Guard-100/) (20 V, 5 A) and [Guard 240](USB-C/Guard-240/) (48 V, 5 A). The [Smart Hub](USB-C/Smart-Hub/) distributes the power of one power supply to four USB-C ports, switches and measures every port and works as a USB 3.2 Gen 1 hub. Firmware: ESPHome | The Guards have the revision V1.2 with the status design. The Smart Hub has the revision V1.0 with the status design. All currents are calculated and have not been measured. The firmware is built but has not yet been tested on real hardware. |
-| [Thread Border Router](Thread-Border-Router/) | Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi (ESP32-S3 with ESP32-H2 as Thread radio) | Alpha, in development: V1.0, V1.1 and V1.2 are designs; the firmware for V1.2 is built but has not yet run on a board. |
+| [Thread Border Router](Thread-Border-Router/) | Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi (ESP32-S3 with ESP32-H2 as Thread radio) | Alpha, in development: V1.0 to V1.3 are designs; the firmware for V1.2 and V1.3 is built but has not yet run on a board. |
 
 </details>
 
@@ -189,7 +189,7 @@ Platinen für Funk, Infrarot, DMX512, LED-Streifen, USB-C-Versorgung und Thread.
 <b><a href="IR-RF-Controller/README.md#deutsch">IR-RF-Controller</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant.<br>
-<sub>Neueste: Dev V2.8.2, Pro V3.1.2 · ESPHome<br>Dev V1.1 ist teilweise geprüft und hat bekannte Fehler.</sub>
+<sub>Neueste: Dev V2.8.3, Pro V3.1.3 · ESPHome<br>Dev V1.1 ist teilweise geprüft und hat bekannte Fehler.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="LED-Controller/README.md#deutsch"><img src="images/tiles/led-controller.jpg" width="100%" alt="3D: LED-Controller"></a><br>
@@ -205,7 +205,7 @@ Controller für adressierbare LED-Streifen mit 1 bis 8 Ausgängen.<br>
 <b><a href="DMX/README.md#deutsch">DMX</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, angebunden über WLAN, LAN oder Power over Ethernet.<br>
-<sub>Neueste: Nano USB V1.3, Mini USB V1.4, Duo USB V1.2, Nano LAN V1.2, Mini LAN V1.4, Duo LAN V1.1 · ESPHome</sub>
+<sub>Neueste: Nano USB V1.4, Mini USB V1.4, Duo USB V1.3, Nano LAN V1.3, Mini LAN V1.4, Duo LAN V1.2 · ESPHome</sub>
 </td>
 <td width="50%" valign="top">
 <a href="USB-C/README.md#deutsch"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
@@ -221,7 +221,7 @@ Ein smarter Stecker für USB-C (Guard) und ein Hub, der vier USB-C-Ports schalte
 <b><a href="Thread-Border-Router/README.md#deutsch">Thread Border Router</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN. Alpha, in Entwicklung.<br>
-<sub>Neueste: V1.2</sub>
+<sub>Neueste: V1.3</sub>
 </td>
 <td width="50%" valign="top">
 <b>Statusmarken</b><br><br>
@@ -243,11 +243,11 @@ Weitere Platinen sind in Vorbereitung.
 
 | Platine | Zweck | Stand |
 |---|---|---|
-| [IR-RF-Controller](IR-RF-Controller/README.md#deutsch) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro hat zusätzlich LAN und PoE. Firmware: ESPHome | [Dev](IR-RF-Controller/Dev/README.md#deutsch) und [Pro](IR-RF-Controller/Pro/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Dev V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Die neuesten Fassungen sind Dev V2.8.2 und Pro V3.1.2; ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
+| [IR-RF-Controller](IR-RF-Controller/README.md#deutsch) | Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant. Die Variante Pro hat zusätzlich LAN und PoE. Firmware: ESPHome | [Dev](IR-RF-Controller/Dev/README.md#deutsch) und [Pro](IR-RF-Controller/Pro/README.md#deutsch) sind veröffentlicht, jeweils mit fertigen Firmware-Images. Die Dev V1.1 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Die neuesten Fassungen sind Dev V2.8.3 und Pro V3.1.3; ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
 | [LED-Controller](LED-Controller/README.md#deutsch) | Controller für adressierbare LED-Streifen. Weiterentwickelt werden Nano, Mini, Lite und Max mit aufgelötetem ESP-Modul. Lite Dev, Max Dev und Max Eco Dev mit gestecktem ESP32 DevKit sowie die Max Eco sind eingestellt (Nachfolger: Lite und Max). Firmware: WLED | [Nano](LED-Controller/Nano/README.md#deutsch), [Mini](LED-Controller/Mini/README.md#deutsch), [Lite](LED-Controller/Lite/README.md#deutsch) und [Max](LED-Controller/Max/README.md#deutsch) sind veröffentlicht, außerdem die eingestellten Varianten [Lite Dev](LED-Controller/Lite-Dev/README.md#deutsch), [Max Dev](LED-Controller/Max-Dev/README.md#deutsch), [Max Eco Dev](LED-Controller/Max-Eco-Dev/README.md#deutsch) und [Max Eco](LED-Controller/Max-Eco/README.md#deutsch), jeweils mit fertigen Firmware-Images. Die Lite Dev V2.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. Alle anderen Fassungen haben den Status Entwurf. Die neuesten Fassungen sind Nano V2.6.3, Mini V2.8.4, Lite V2.8.7 und Max V2.7.7; ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
-| [DMX](DMX/README.md#deutsch) | DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, der empfängt oder sendet, angebunden an Home Assistant über WLAN, LAN oder Power over Ethernet. [Nano USB](DMX/Nano-USB/README.md#deutsch) (USB-C, WLAN, XLR3), [Mini USB](DMX/Mini-USB/README.md#deutsch) (USB-C, WLAN, XLR3 und XLR5), [Duo USB](DMX/Duo-USB/README.md#deutsch) (USB-C, WLAN, zwei DMX-Kanäle), [Nano LAN](DMX/Nano-LAN/README.md#deutsch) (LAN, PoE, XLR3), [Mini LAN](DMX/Mini-LAN/README.md#deutsch) (LAN, PoE, XLR3 und XLR5) und [Duo LAN](DMX/Duo-LAN/README.md#deutsch) (LAN, PoE, zwei DMX-Kanäle) sind veröffentlicht. Firmware: ESPHome | [Nano USB](DMX/Nano-USB/README.md#deutsch) V1.3, [Mini USB](DMX/Mini-USB/README.md#deutsch) V1.4, [Nano LAN](DMX/Nano-LAN/README.md#deutsch) V1.2, [Mini LAN](DMX/Mini-LAN/README.md#deutsch) V1.4, [Duo USB](DMX/Duo-USB/README.md#deutsch) V1.2 und [Duo LAN](DMX/Duo-LAN/README.md#deutsch) V1.1 haben den Status Entwurf. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
+| [DMX](DMX/README.md#deutsch) | DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, der empfängt oder sendet, angebunden an Home Assistant über WLAN, LAN oder Power over Ethernet. [Nano USB](DMX/Nano-USB/README.md#deutsch) (USB-C, WLAN, XLR3), [Mini USB](DMX/Mini-USB/README.md#deutsch) (USB-C, WLAN, XLR3 und XLR5), [Duo USB](DMX/Duo-USB/README.md#deutsch) (USB-C, WLAN, zwei DMX-Kanäle), [Nano LAN](DMX/Nano-LAN/README.md#deutsch) (LAN, PoE, XLR3), [Mini LAN](DMX/Mini-LAN/README.md#deutsch) (LAN, PoE, XLR3 und XLR5) und [Duo LAN](DMX/Duo-LAN/README.md#deutsch) (LAN, PoE, zwei DMX-Kanäle) sind veröffentlicht. Firmware: ESPHome | [Nano USB](DMX/Nano-USB/README.md#deutsch) V1.4, [Mini USB](DMX/Mini-USB/README.md#deutsch) V1.4, [Nano LAN](DMX/Nano-LAN/README.md#deutsch) V1.3, [Mini LAN](DMX/Mini-LAN/README.md#deutsch) V1.4, [Duo USB](DMX/Duo-USB/README.md#deutsch) V1.3 und [Duo LAN](DMX/Duo-LAN/README.md#deutsch) V1.2 haben den Status Entwurf. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
 | [USB-C](USB-C/README.md#deutsch) | Platinen für USB-C-Netzteile, gesteuert aus Home Assistant. Der USB-C Guard ist ein smarter Stecker für USB-C: Er wird zwischen ein Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet, liefert Telemetrie (Spannung, Strom, Leistung, Temperaturen) und schaltet im Fehlerfall ab. Varianten (Entwurfswerte): [Guard 60 ECO](USB-C/Guard-60-ECO/README.md#deutsch) (20 V, 3 A, USB 2.0), [Guard 60](USB-C/Guard-60/README.md#deutsch) (20 V, 3 A, USB 3), [Guard 100](USB-C/Guard-100/README.md#deutsch) (20 V, 5 A) und [Guard 240](USB-C/Guard-240/README.md#deutsch) (48 V, 5 A). Der [Smart Hub](USB-C/Smart-Hub/README.md#deutsch) verteilt die Leistung eines Netzteils auf vier USB-C-Ports, schaltet und misst jeden Port und arbeitet als USB-3.2-Gen-1-Hub. Firmware: ESPHome | Die Guards haben die Fassung V1.2 mit dem Status Entwurf. Der Smart Hub hat die Fassung V1.0 mit dem Status Entwurf. Alle Ströme sind gerechnet und nicht gemessen. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
-| [Thread Border Router](Thread-Border-Router/README.md#deutsch) | Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN (ESP32-S3 mit ESP32-H2 als Thread-Funk) | Alpha, in Entwicklung: Die V1.0, die V1.1 und die V1.2 sind Entwürfe; die Firmware der V1.2 ist übersetzt, aber noch auf keiner Platine gelaufen. |
+| [Thread Border Router](Thread-Border-Router/README.md#deutsch) | Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN (ESP32-S3 mit ESP32-H2 als Thread-Funk) | Alpha, in Entwicklung: Die V1.0 bis V1.3 sind Entwürfe; die Firmware der V1.2 und der V1.3 ist übersetzt, aber noch auf keiner Platine gelaufen. |
 
 </details>
 
