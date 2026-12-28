@@ -22,14 +22,14 @@ Circuit boards for radio, infrared, DMX512, LED strips, USB-C power and Thread. 
 <td width="50%" valign="top">
 <a href="IR-RF-Controller/"><img src="images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller"></a><br>
 <b><a href="IR-RF-Controller/">IR-RF-Controller</a></b><br>
-<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"> <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Radio (433 and 868 MHz), infrared and DMX512, controlled from Home Assistant.<br>
 <sub>Newest: Dev V2.8.3, Pro V3.1.3 · ESPHome<br>Dev V1.1 is partly tested and has known faults.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="LED-Controller/"><img src="images/tiles/led-controller.jpg" width="100%" alt="3D: LED-Controller"></a><br>
 <b><a href="LED-Controller/">LED-Controller</a></b><br>
-<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"> <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Controllers for addressable LED strips with 1 to 8 outputs.<br>
 <sub>Newest: Nano V2.6.3, Mini V2.8.4, Lite V2.8.7, Max V2.7.7 · WLED<br>Lite Dev V2.0 is partly tested and has known faults.</sub>
 </td>
@@ -187,14 +187,14 @@ Platinen für Funk, Infrarot, DMX512, LED-Streifen, USB-C-Versorgung und Thread.
 <td width="50%" valign="top">
 <a href="IR-RF-Controller/README.md#deutsch"><img src="images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller"></a><br>
 <b><a href="IR-RF-Controller/README.md#deutsch">IR-RF-Controller</a></b><br>
-<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"> <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Funk (433 und 868 MHz), Infrarot und DMX512, gesteuert aus Home Assistant.<br>
 <sub>Neueste: Dev V2.8.3, Pro V3.1.3 · ESPHome<br>Dev V1.1 ist teilweise geprüft und hat bekannte Fehler.</sub>
 </td>
 <td width="50%" valign="top">
 <a href="LED-Controller/README.md#deutsch"><img src="images/tiles/led-controller.jpg" width="100%" alt="3D: LED-Controller"></a><br>
 <b><a href="LED-Controller/README.md#deutsch">LED-Controller</a></b><br>
-<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"> <img src="images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
 Controller für adressierbare LED-Streifen mit 1 bis 8 Ausgängen.<br>
 <sub>Neueste: Nano V2.6.3, Mini V2.8.4, Lite V2.8.7, Max V2.7.7 · WLED<br>Lite Dev V2.0 ist teilweise geprüft und hat bekannte Fehler.</sub>
 </td>

@@ -17,6 +17,16 @@ The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrare
 <tr><td colspan="3"><b>Files:</b> <a href="V2.8.3/schematic/">Schematic</a> · <a href="V2.8.3/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.3/firmware/README.md">Firmware</a> · <a href="V2.8.3/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 <img src="../images/IR-RF-Controller-Dev_V2.8.3_3d.png" alt="3D view of the IR-RF-Controller Dev V2.8.3" width="640">
 
 <img src="../images/IR-RF-Controller-Dev_V1.1_photo.jpg" alt="Photo of the IR-RF-Controller Dev, revision V1.1" width="480">
@@ -102,6 +112,16 @@ A comparison with the variant [Pro](../Pro/README.md) is on the page [IR-RF-Cont
 | [V2.8.2](V2.8.2/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V2.8.1; longer slots for the metal tabs of the slide switch SW2; guide holes of the USB-C connector corrected |
 | [V2.8.3](V2.8.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic, assembly drawing | as V2.8.2; infrared LEDs LED2 and LED3 changed, infrared duty cycle 33 %; print aligned |
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 The revisions V1.x and V2.x are two development lines. V1.3 continues the line of V1.1. V2.0 is a reworked design that starts from V1.3. The newest revision of the line V1 is [V1.4](V1.4/README.md).
 
 ## Known Issues
@@ -164,6 +184,16 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
 <tr><td align="center"><a href="V2.8.3/README.md#deutsch">V2.8.3</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.3/schematic/">Schaltplan</a> · <a href="V2.8.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.3/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
 </table>
 
 <img src="../images/IR-RF-Controller-Dev_V2.8.3_3d.png" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.3" width="640">
@@ -250,6 +280,16 @@ Ein Vergleich mit der Variante [Pro](../Pro/README.md#deutsch) steht auf der Sei
 | [V2.8.1](V2.8.1/README.md#deutsch) | 21.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | Strommessung an DMX OUT mit Abschaltung bei Kurzschluss, DMX-Anschlüsse mit ISO beschriftet, Schutzdioden mit kleinerer Kapazität, Keramikkondensatoren X7R, Beschriftung nicht mehr auf Lötflächen |
 | [V2.8.2](V2.8.2/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V2.8.1; längere Schlitze für die Metalllaschen des Schiebeschalters SW2; Führungslöcher der USB-C-Buchse berichtigt |
 | [V2.8.3](V2.8.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan, Bestückungsplan | wie V2.8.2; Infrarot-LEDs LED2 und LED3 geändert, Tastgrad des Infrarotträgers 33 %; Aufdruck ausgerichtet |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3 führt die Linie der V1.1 fort. Die V2.0 ist ein überarbeiteter Entwurf, der von der V1.3 ausgeht. Die neueste Fassung der Linie V1 ist die [V1.4](V1.4/README.md#deutsch).
 

@@ -41,9 +41,15 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 <sub>Newest revision: V1.3</sub>
 </td>
 <td width="50%" valign="top">
-<b>Status mark</b><br><br>
+<b>Status marks</b><br><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Checked by calculation and design tools, not tested in hardware.
+Checked by calculation and design tools, not tested in hardware.<br><br>
+<img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
+A part of the functions is tested in hardware. Known faults are listed.<br><br>
+<img src="../images/status/tested.svg" height="20" alt="TESTED"><br>
+All functions are tested in hardware.<br><br>
+<img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
+No longer developed, not recommended for new builds.
 </td>
 </tr>
 </table>
@@ -219,6 +225,16 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 | [Duo LAN](Duo-LAN/) | [V1.1](Duo-LAN/V1.1/README.md) | 2026‑12‑24 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/) | [V1.2](Duo-LAN/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 All revisions have the status design.
 
 Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers and the firmware with ready-made firmware images.
@@ -294,9 +310,15 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 <sub>Neueste Fassung: V1.3</sub>
 </td>
 <td width="50%" valign="top">
-<b>Statusmarke</b><br><br>
+<b>Statusmarken</b><br><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.
+Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.<br><br>
+<img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
+Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.<br><br>
+<img src="../images/status/tested.svg" height="20" alt="TESTED"><br>
+Alle Funktionen sind in Hardware geprüft.<br><br>
+<img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
+Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.
 </td>
 </tr>
 </table>
@@ -473,6 +495,16 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.0](Duo-LAN/V1.0/README.md#deutsch) | 23.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.1](Duo-LAN/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Duo LAN](Duo-LAN/README.md#deutsch) | [V1.2](Duo-LAN/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 Alle Fassungen haben den Status Entwurf.
 

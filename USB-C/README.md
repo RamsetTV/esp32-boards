@@ -55,9 +55,15 @@ Hub with four USB-C ports (5 V), supplied by one USB-C power supply (up to 20 V)
 <sub>Newest revision: V1.0</sub>
 </td>
 <td width="50%" valign="top">
-<b>Status mark</b><br><br>
+<b>Status marks</b><br><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Checked by calculation and design tools, not tested in hardware.
+Checked by calculation and design tools, not tested in hardware.<br><br>
+<img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
+A part of the functions is tested in hardware. Known faults are listed.<br><br>
+<img src="../images/status/tested.svg" height="20" alt="TESTED"><br>
+All functions are tested in hardware.<br><br>
+<img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
+No longer developed, not recommended for new builds.
 </td>
 </tr>
 </table>
@@ -182,6 +188,16 @@ The functions and limits are described on the page of the [Smart Hub](Smart-Hub/
 | [Guard 240](Guard-240/) | [V1.2](Guard-240/V1.2/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Smart Hub](Smart-Hub/) | [V1.0](Smart-Hub/V1.0/README.md) | 2026‑12‑25 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 All revisions have the status design. Each revision folder contains the schematic (A4 and A3), the manufacturing data for JLCPCB and for other manufacturers, the assembly drawing, the firmware with ready-made images and the 3D-printed enclosure (design).
 
 ## Licence
@@ -249,9 +265,15 @@ Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), US
 <sub>Neueste Fassung: V1.0</sub>
 </td>
 <td width="50%" valign="top">
-<b>Statusmarke</b><br><br>
+<b>Statusmarken</b><br><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.
+Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.<br><br>
+<img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br>
+Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.<br><br>
+<img src="../images/status/tested.svg" height="20" alt="TESTED"><br>
+Alle Funktionen sind in Hardware geprüft.<br><br>
+<img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
+Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.
 </td>
 </tr>
 </table>
@@ -377,6 +399,16 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 | [Guard 240](Guard-240/README.md#deutsch) | [V1.1](Guard-240/V1.1/README.md#deutsch) | 24.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Guard 240](Guard-240/README.md#deutsch) | [V1.2](Guard-240/V1.2/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
 | [Smart Hub](Smart-Hub/README.md#deutsch) | [V1.0](Smart-Hub/V1.0/README.md#deutsch) | 25.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 Alle Fassungen haben den Status Entwurf. Jeder Fassungsordner enthält den Schaltplan (A4 und A3), die Fertigungsdaten für JLCPCB und für andere Fertiger, den Bestückungsplan, die Firmware mit fertigen Images und das 3D-gedruckte Gehäuse (Entwurf).
 

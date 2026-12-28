@@ -19,6 +19,16 @@ The Thread Border Router is a board that connects a Thread network with the home
 <tr><td colspan="3"><b>Files:</b> <a href="V1.3/schematic/">Schematic</a> · <a href="V1.3/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3/firmware/README.md">Firmware</a> · <a href="V1.3/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 <img src="images/Thread-Border-Router_V1.3_3d.png" alt="3D view of the Thread Border Router V1.3" width="640">
 
 <details>
@@ -36,6 +46,16 @@ The Thread Border Router is a board that connects a Thread network with the home
 | [V1.1](V1.1/README.md) | 2026‑12‑17 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development<br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | manufacturing not recommended, see the page; smaller board, antennas at opposite edges, corrected fallback from PoE to USB-C, capacitors per data sheet |
 | [V1.2](V1.2/README.md) | 2026‑12‑26 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | two connections in the Ethernet part corrected, input current limit 1.0 A, capacitors with a higher temperature rating, firmware with watchdog and return to the previous version |
 | [V1.3](V1.3/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | as V1.2; larger distance of the copper areas to the unused pins 7 and 8 of the RJ45 socket |
+
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
 
 Board size: V1.0 82.6 × 58.4 mm, V1.1 to V1.3 60 × 64 mm.
 
@@ -68,6 +88,16 @@ Der Thread Border Router ist eine Platine, die ein Thread-Netz über Ethernet od
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.3/schematic/">Schaltplan</a> · <a href="V1.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
+
 <img src="images/Thread-Border-Router_V1.3_3d.png" alt="3D-Ansicht des Thread Border Routers V1.3" width="640">
 
 <details>
@@ -85,6 +115,16 @@ Der Thread Border Router ist eine Platine, die ein Thread-Netz über Ethernet od
 | [V1.1](V1.1/README.md#deutsch) | 17.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | Fertigung nicht empfohlen, siehe Seite; kleinere Platine, Antennen an gegenüberliegenden Kanten, korrigierter Rückfall von PoE auf USB-C, Kondensatoren nach Datenblatt |
 | [V1.2](V1.2/README.md#deutsch) | 26.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | zwei Verbindungen im Ethernet-Teil berichtigt, Strombegrenzung der Eingänge 1,0 A, Kondensatoren mit höherer Temperaturgrenze, Firmware mit Watchdog und Rückkehr zur vorherigen Fassung |
 | [V1.3](V1.3/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | wie V1.2; größerer Abstand der Kupferflächen zu den unbenutzten Stiften 7 und 8 der RJ45-Buchse |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 Größe der Platine: V1.0 82,6 × 58,4 mm, V1.1 bis V1.3 60 × 64 mm.
 

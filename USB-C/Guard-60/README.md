@@ -19,6 +19,16 @@ Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free 
 <tr><td colspan="3"><b>Files:</b> <a href="V1.2/schematic/">Schematic</a> · <a href="V1.2/manufacturing/README.md">Manufacturing data</a> · <a href="V1.2/firmware/README.md">Firmware</a> · <a href="V1.2/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 <img src="../images/USB-C-Guard-60_V1.2_3d.png" alt="3D view of the USB-C Guard 60 V1.2" width="640">
 
 <details>
@@ -73,6 +83,16 @@ Not available: Extended Power Range (EPR, 28 to 48 V) (\*11).
 | [V1.1](V1.1/README.md) | 2026‑12‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | ground contacts of the plug J2 properly connected; replaced by V1.2 |
 | [**V1.2**](V1.2/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | pads of four vias not smaller than 0.45 mm; no print on pads; ground contacts of the plug J2 properly connected; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration; enclosure (3D-printed, design) |
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 ## Licence
 
 The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is in the file `LICENSE` in the root folder of the repository. The `firmware` folder contains an ESPHome configuration, for which the GNU General Public License version 3 (GPLv3) applies; it has its own `LICENSE` file.
@@ -100,6 +120,16 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
 <tr><td align="center"><a href="V1.2/README.md#deutsch">V1.2</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V1.2/schematic/">Schaltplan</a> · <a href="V1.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.2/firmware/README.md#deutsch">Firmware</a> · <a href="V1.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
 </table>
 
 <img src="../images/USB-C-Guard-60_V1.2_3d.png" alt="3D-Ansicht des USB-C Guard 60 V1.2" width="640">
@@ -164,6 +194,16 @@ Nicht vorhanden: Erweiterter Leistungsbereich (EPR, 28 bis 48 V) (\*11).
 | [V1.0](V1.0/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung; zwei Massekontakte des Steckers J2 sind nur an einer Padkante angeschlossen; ersetzt durch die V1.1 |
 | [V1.1](V1.1/README.md#deutsch) | 26.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Massekontakte des Steckers J2 richtig angeschlossen; ersetzt durch die V1.2 |
 | [**V1.2**](V1.2/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Pads von vier Vias nicht kleiner als 0,45 mm; kein Aufdruck auf Pads; Massekontakte des Steckers J2 richtig angeschlossen; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; Gehäuse (3D-Druck, Entwurf) |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 ## Lizenz
 

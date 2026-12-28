@@ -19,6 +19,16 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 <tr><td colspan="3"><b>Files:</b> <a href="V2.8.7/schematic/">Schematic</a> · <a href="V2.8.7/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.7/firmware/README.md">Firmware</a> · <a href="V2.8.7/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 <img src="../images/LED-Controller-Lite_V2.8.7_3d.png" alt="3D view of the LED-Controller Lite V2.8.7" width="640">
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
@@ -95,6 +105,16 @@ A comparison with the other LED controllers (Nano, Mini, Max, Lite Dev, Max Dev,
 | [V2.8.6](V2.8.6/README.md) | 2026‑12‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | solder mask bridges of at least 0.20 mm (nominal); no printed lines on pads; overlapping copper areas; circuit and parts as in V2.8.5 |
 | [V2.8.7](V2.8.7/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.4), enclosure (as in V2.8.1), schematic | wider copper rings of the vias; two larger copper distances; no print on pads; circuit and parts as in V2.8.6 |
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 **Electronic fuse in the 5 V supply (from V2.8.5):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed.
 
 <details>
@@ -145,6 +165,16 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
 <tr><td align="center"><a href="V2.8.7/README.md#deutsch">V2.8.7</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.7/schematic/">Schaltplan</a> · <a href="V2.8.7/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.7/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.7/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+</table>
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
 </table>
 
 <img src="../images/LED-Controller-Lite_V2.8.7_3d.png" alt="3D-Ansicht des LED-Controllers Lite V2.8.7" width="640">
@@ -222,6 +252,16 @@ Ein Vergleich mit den anderen LED-Controllern (Nano, Mini, Max, Lite Dev, Max De
 | [V2.8.5](V2.8.5/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | Messleitungen der Strommessung vom Versorgungskupfer abgerückt; Schutzbaustein des USB-Anschlusses an 3,3 V; elektronische Sicherung gegen Überspannung und Überstrom in der 5-V-Versorgung; ESD-Grundschutz an der Stiftleiste J11 |
 | [V2.8.6](V2.8.6/README.md#deutsch) | 26.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | Lötstopplack-Stege von mindestens 0,20 mm (Nennmaß); keine gedruckten Linien auf Pads; überdeckte Kupferflächen; Schaltung und Bauteile wie bei der V2.8.5 |
 | [V2.8.7](V2.8.7/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.4), Gehäuse (wie V2.8.1), Schaltplan | breitere Kupferringe der Vias; zwei größere Kupferabstände; kein Aufdruck auf Pads; Schaltung und Bauteile wie bei der V2.8.6 |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 **Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.5):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist.
 

@@ -48,6 +48,16 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 </tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 ## Comparison
 
 The values are design values of the revisions in the table and have not been measured on a board.
@@ -113,10 +123,20 @@ These variants are not recommended for new builds. Their files stay online.
 
 | Variant | State | Tested in hardware |
 |---|---|---|
-| [Lite Dev](Lite-Dev/) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | V2.0 partly, with known faults |
+| [Lite Dev](Lite-Dev/) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | <img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> V2.0, with known faults |
 | [Max Eco Dev](Max-Eco-Dev/) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | no |
 | [Max Dev](Max-Dev/) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | no |
 | [Max Eco](Max-Eco/) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | no |
+
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
 
 <details>
 <summary><b>Description and comparison of the discontinued variants</b></summary>
@@ -237,6 +257,16 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 </tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
+
 ## Vergleich
 
 Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer Platine gemessen.
@@ -302,10 +332,20 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 
 | Variante | Stand | In Hardware geprüft |
 |---|---|---|
-| [Lite Dev](Lite-Dev/README.md#deutsch) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | V2.0 teilweise, mit bekannten Fehlern |
+| [Lite Dev](Lite-Dev/README.md#deutsch) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | <img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> V2.0, mit bekannten Fehlern |
 | [Max Eco Dev](Max-Eco-Dev/README.md#deutsch) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | nein |
 | [Max Dev](Max-Dev/README.md#deutsch) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | nein |
 | [Max Eco](Max-Eco/README.md#deutsch) | <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"> | nein |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 <details>
 <summary><b>Beschreibung und Vergleich der eingestellten Varianten</b></summary>

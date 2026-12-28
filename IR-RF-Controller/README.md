@@ -30,6 +30,16 @@ Soldered ESP32-S3 module, LAN with Power over Ethernet; separate DMX ports for i
 </tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 <a name="revisions" id="revisions"></a><a name="known-issues" id="known-issues"></a><a name="what-has-been-tested-on-v11" id="what-has-been-tested-on-v11"></a>
 
 The revision tables, the known issues of V1.1 and the test results are on the pages of the variants: [revisions of the Dev](Dev/README.md#revisions), [known issues](Dev/README.md#known-issues), [what has been tested on V1.1](Dev/README.md#what-has-been-tested-on-v11), [revisions of the Pro](Pro/README.md#revisions).
@@ -154,6 +164,16 @@ Gestecktes ESP32 DevKitC (38 Pin), Versorgung über USB-C; ab V2.6 getrennte DMX
 Aufgelötetes ESP32-S3-Modul, LAN mit Power over Ethernet; getrennte DMX-Anschlüsse für Eingang und Ausgang<br>
 <sub>Neueste Fassung: V3.1.3</sub>
 </td>
+</tr>
+</table>
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
 </tr>
 </table>
 

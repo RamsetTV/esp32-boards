@@ -19,6 +19,16 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 <tr><td colspan="3"><b>Files:</b> <a href="V2.6.3/schematic/">Schematic</a> · <a href="V2.6.3/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.3/firmware/README.md">Firmware</a> · <a href="V2.6.3/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
+
 <img src="../images/LED-Controller-Nano_V2.6.3_3d.png" alt="3D view of the LED-Controller Nano V2.6.3" width="480">
 
 <details>
@@ -69,6 +79,16 @@ A comparison with the other LED controllers (Mini, Lite, Max, Lite Dev, Max Dev,
 | [V2.6.1](V2.6.1/README.md) | 2026‑12‑20 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | supply voltage 12 to 24 V; ESP32-C3 module for a higher ambient temperature (ESP32-C3-MINI-1-H4X); X7R capacitors; discharge resistor at the USB supply line; data output protected against a short circuit to GND; proven fuse holder footprint; antenna keep-out zone added (6.8 mm wide); new current rating (3 A) |
 | [V2.6.2](V2.6.2/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | freely licensed font for all printed text; small octopus on the top side moved; circuit, parts and copper as in V2.6.1 |
 | [V2.6.3](V2.6.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6), enclosure (as in V2.6), schematic | guide holes of the USB-C connector corrected; overlapping copper areas; no print on pads; circuit and parts as in V2.6.2 |
+
+<table>
+<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+</tr>
+</table>
 
 V2.6.3 is the current revision. It corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6 are listed on the [page of V2.6.1](V2.6.1/README.md).
 
@@ -165,6 +185,16 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.3/schematic/">Schaltplan</a> · <a href="V2.6.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.3/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
+
 <img src="../images/LED-Controller-Nano_V2.6.3_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.3" width="480">
 
 <details>
@@ -215,6 +245,16 @@ Ein Vergleich mit den anderen LED-Controllern (Mini, Lite, Max, Lite Dev, Max De
 | [V2.6.1](V2.6.1/README.md#deutsch) | 20.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Versorgungsspannung 12 bis 24 V; ESP32-C3-Modul für eine höhere Umgebungstemperatur (ESP32-C3-MINI-1-H4X); X7R-Kondensatoren; Ableitwiderstand an der USB-Versorgung; Datenausgang gegen Kurzschluss nach GND geschützt; bewährter Footprint des Sicherungshalters; Antennen-Sperrzone ergänzt (6,8 mm breit); neuer Stromwert (3 A) |
 | [V2.6.2](V2.6.2/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | frei lizenzierte Schrift für den gesamten Aufdruck; kleiner Oktopus auf der Oberseite versetzt; Schaltung, Bauteile und Kupfer wie bei der V2.6.1 |
 | [V2.6.3](V2.6.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6), Gehäuse (wie V2.6), Schaltplan | Führungslöcher der USB-C-Buchse berichtigt; überdeckte Kupferflächen; kein Aufdruck auf Pads; Schaltung und Bauteile wie bei der V2.6.2 |
+
+<table>
+<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr>
+<td width="25%" align="center" valign="top"><img src="../../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="25%" align="center" valign="top"><img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+</tr>
+</table>
 
 V2.6.3 ist die aktuelle Fassung. Sie berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch).
 
