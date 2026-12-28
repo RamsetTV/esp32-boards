@@ -1,0 +1,5 @@
+## IDF Component Manager Manifest File
+## Taken from examples/openthread/ot_rcp of ESP-IDF; only the component for the external coexistence is kept.
+dependencies:
+  ot_examples_common:
+    path: ${IDF_PATH}/examples/openthread/ot_common_components/ot_examples_common

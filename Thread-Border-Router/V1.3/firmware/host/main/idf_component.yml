@@ -1,0 +1,26 @@
+## IDF Component Manager Manifest File
+## Same dependencies as examples/basic_thread_border_router of esp-thread-br (commit see README),
+## the SDK components esp_ot_br_server and esp_rcp_update are taken from the checkout in ../deps.
+dependencies:
+  espressif/mdns: "^1.16.0"
+  espressif/esp_ot_cli_extension:
+    version: "~2.0.0"
+  # esp_rcp_update from the SDK checkout (version 1.7.0, as the CI of esp-thread-br does when the
+  # versions match): esp_ot_cli_extension finds it only under the plain component name.
+  esp_rcp_update:
+    path: ../deps/esp-thread-br/components/esp_rcp_update
+  # Same version as from the registry, but from the git tag: the registry archive of 1.11.0 contains
+  # test build files with paths longer than the Windows path limit.
+  espressif/esp-serial-flasher:
+    version: "1.11.0"
+    override_path: ../deps/esp-serial-flasher
+  esp_ot_br_server:
+    path: ../deps/esp-thread-br/components/esp_ot_br_server
+  protocol_examples_common:
+    path: ${IDF_PATH}/examples/common_components/protocol_examples_common
+  ot_examples_common:
+    path: ${IDF_PATH}/examples/openthread/ot_common_components/ot_examples_common
+
+  ## Required IDF version
+  idf:
+    version: ">=5.5.5"
