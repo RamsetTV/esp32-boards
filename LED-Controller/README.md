@@ -56,6 +56,7 @@ LED strips with 5 V need their own external 5 V power supply (note \*1).
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
+| Preview | <a href="Nano/"><img src="images/preview/Nano.png" width="130" alt="3D view: LED-Controller Nano V2.6.3"></a> | <a href="Mini/"><img src="images/preview/Mini.png" width="130" alt="3D view: LED-Controller Mini V2.8.4"></a> | <a href="Lite/"><img src="images/preview/Lite.png" width="130" alt="3D view: LED-Controller Lite V2.8.7"></a> | <a href="Max/"><img src="images/preview/Max.png" width="130" alt="3D view: LED-Controller Max V2.7.7"></a> |
 | Revision in this table | V2.6.3 | V2.8.4 | V2.8.7 | V2.7.7 |
 | ESP module <sub><sup>*9</sup></sub> | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Outputs with the supply voltage | 1 | 2 | 4 | 8 |
@@ -129,7 +130,7 @@ These variants are not recommended for new builds. Their files stay online.
 
 | | Lite Dev | Max Eco Dev | Max Dev | Max Eco |
 |---|:---:|:---:|:---:|:---:|
-| Preview | <img src="images/LED-Controller-Lite-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Lite Dev V2.6"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Eco Dev V2.6"> | <img src="images/LED-Controller-Max-Dev_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Dev V2.6"> | <img src="images/LED-Controller-Max-Eco_V2.6_3d.png" width="130" alt="3D view of the LED-Controller Max Eco V2.6"> |
+| Preview | <a href="Lite-Dev/"><img src="images/preview/Lite-Dev.png" width="130" alt="3D view: LED-Controller Lite Dev V2.6"></a> | <a href="Max-Eco-Dev/"><img src="images/preview/Max-Eco-Dev.png" width="130" alt="3D view: LED-Controller Max Eco Dev V2.6"></a> | <a href="Max-Dev/"><img src="images/preview/Max-Dev.png" width="130" alt="3D view: LED-Controller Max Dev V2.6"></a> | <a href="Max-Eco/"><img src="images/preview/Max-Eco.png" width="130" alt="3D view: LED-Controller Max Eco V2.6"></a> |
 | Revision in this table | V2.6 | V2.6 | V2.6 | V2.6 |
 | Status | design, discontinued (**V2.0: hardware-verified revision (partly)**) | design, discontinued | design, discontinued | design, discontinued |
 | ESP module | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32 DevKitC, plug-in | ESP32-S3, soldered |
@@ -167,7 +168,7 @@ These variants are not recommended for new builds. Their files stay online.
 <summary><b>Notes on the tables</b></summary>
 
 - The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6.3, the Mini V2.8.4, the Lite V2.8.7 and the Max V2.7.7 apply to the copper weight that the README in the folder `manufacturing/` of each revision states together with the other order settings.
-- The preview pictures are 3D views of these revisions, rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the larger view.
+- The preview pictures are 3D views of these revisions, rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the page of the board.
 
 </details>
 
@@ -244,6 +245,7 @@ LED-Streifen mit 5 V brauchen ein eigenes externes 5-V-Netzteil (Anmerkung \*1).
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
+| Vorschau | <a href="Nano/README.md#deutsch"><img src="images/preview/Nano.png" width="130" alt="3D-Ansicht: LED-Controller Nano V2.6.3"></a> | <a href="Mini/README.md#deutsch"><img src="images/preview/Mini.png" width="130" alt="3D-Ansicht: LED-Controller Mini V2.8.4"></a> | <a href="Lite/README.md#deutsch"><img src="images/preview/Lite.png" width="130" alt="3D-Ansicht: LED-Controller Lite V2.8.7"></a> | <a href="Max/README.md#deutsch"><img src="images/preview/Max.png" width="130" alt="3D-Ansicht: LED-Controller Max V2.7.7"></a> |
 | Fassung in dieser Tabelle | V2.6.3 | V2.8.4 | V2.8.7 | V2.7.7 |
 | ESP-Modul <sub><sup>*9</sup></sub> | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 8 |
@@ -317,7 +319,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 
 | | Lite Dev | Max Eco Dev | Max Dev | Max Eco |
 |---|:---:|:---:|:---:|:---:|
-| Vorschau | <img src="images/LED-Controller-Lite-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6"> | <img src="images/LED-Controller-Max-Eco-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.6"> | <img src="images/LED-Controller-Max-Dev_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Dev V2.6"> | <img src="images/LED-Controller-Max-Eco_V2.6_3d.png" width="130" alt="3D-Ansicht des LED-Controllers Max Eco V2.6"> |
+| Vorschau | <a href="Lite-Dev/README.md#deutsch"><img src="images/preview/Lite-Dev.png" width="130" alt="3D-Ansicht: LED-Controller Lite Dev V2.6"></a> | <a href="Max-Eco-Dev/README.md#deutsch"><img src="images/preview/Max-Eco-Dev.png" width="130" alt="3D-Ansicht: LED-Controller Max Eco Dev V2.6"></a> | <a href="Max-Dev/README.md#deutsch"><img src="images/preview/Max-Dev.png" width="130" alt="3D-Ansicht: LED-Controller Max Dev V2.6"></a> | <a href="Max-Eco/README.md#deutsch"><img src="images/preview/Max-Eco.png" width="130" alt="3D-Ansicht: LED-Controller Max Eco V2.6"></a> |
 | Fassung in dieser Tabelle | V2.6 | V2.6 | V2.6 | V2.6 |
 | Status | Entwurf, eingestellt (**V2.0: in Hardware geprüfte Fassung (teilweise)**) | Entwurf, eingestellt | Entwurf, eingestellt | Entwurf, eingestellt |
 | ESP-Modul | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32 DevKitC, gesteckt | ESP32-S3, aufgelötet |
@@ -355,7 +357,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 <summary><b>Hinweise zu den Tabellen</b></summary>
 
 - Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte des Nano V2.6.3, des Mini V2.8.4, der Lite V2.8.7 und der Max V2.7.7 gelten für die Kupferstärke, die die README im Ordner `manufacturing/` der jeweiligen Fassung zusammen mit den übrigen Bestelleinstellungen nennt.
-- Die Vorschaubilder sind 3D-Ansichten dieser Fassungen, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die große Ansicht.
+- Die Vorschaubilder sind 3D-Ansichten dieser Fassungen, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die Seite der Platine.
 
 </details>
 
