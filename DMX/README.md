@@ -13,9 +13,13 @@ The DMX boards connect DMX512 lighting equipment to a network. They receive DMX5
 
 All variants have one DMX channel with the exception of the Duo, which has two. The ESP module is soldered onto the board. The firmware is installed through the USB-C port of the board.
 
-### USB-C
+<a name="usb-c" id="usb-c"></a><a name="lan" id="lan"></a>
 
 <table>
+<tr>
+<th width="50%">USB-C</th>
+<th width="50%">LAN</th>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="Nano-USB/"><img src="../images/tiles/dmx-nano-usb.jpg" width="100%" alt="3D: Nano USB"></a><br>
@@ -25,10 +29,26 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 <sub>Newest revision: V1.4.0</sub>
 </td>
 <td width="50%" valign="top">
+<a href="Nano-LAN/"><img src="../images/tiles/dmx-nano-lan.jpg" width="100%" alt="3D: Nano LAN"></a><br>
+<b><a href="Nano-LAN/">Nano LAN</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3<br>
+<sub>Newest revision: V1.3.0</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="Mini-USB/"><img src="../images/tiles/dmx-mini-usb.jpg" width="100%" alt="3D: Mini USB"></a><br>
 <b><a href="Mini-USB/">Mini USB</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 1 DMX channel, XLR3 and XLR5 sockets in parallel, Wi-Fi, supply and USB data through USB-C, ESP32-S3<br>
+<sub>Newest revision: V1.4.0</sub>
+</td>
+<td width="50%" valign="top">
+<a href="Mini-LAN/"><img src="../images/tiles/dmx-mini-lan.jpg" width="100%" alt="3D: Mini LAN"></a><br>
+<b><a href="Mini-LAN/">Mini LAN</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+As Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection<br>
 <sub>Newest revision: V1.4.0</sub>
 </td>
 </tr>
@@ -41,45 +61,16 @@ All variants have one DMX channel with the exception of the Duo, which has two. 
 <sub>Newest revision: V1.3.0</sub>
 </td>
 <td width="50%" valign="top">
-</td>
-</tr>
-</table>
-
-### LAN
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="Nano-LAN/"><img src="../images/tiles/dmx-nano-lan.jpg" width="100%" alt="3D: Nano LAN"></a><br>
-<b><a href="Nano-LAN/">Nano LAN</a></b><br>
-<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-1 DMX channel, one XLR3 socket, Wi-Fi and LAN with Power over Ethernet (alternatively USB-C), ESP32-C3<br>
-<sub>Newest revision: V1.3.0</sub>
-</td>
-<td width="50%" valign="top">
-<a href="Mini-LAN/"><img src="../images/tiles/dmx-mini-lan.jpg" width="100%" alt="3D: Mini LAN"></a><br>
-<b><a href="Mini-LAN/">Mini LAN</a></b><br>
-<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-As Mini USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection<br>
-<sub>Newest revision: V1.4.0</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
 <a href="Duo-LAN/"><img src="../images/tiles/dmx-duo-lan.jpg" width="100%" alt="3D: Duo LAN"></a><br>
 <b><a href="Duo-LAN/">Duo LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 As Duo USB, additionally LAN with Power over Ethernet (alternatively USB-C), Wi-Fi as second connection<br>
 <sub>Newest revision: V1.2.0</sub>
 </td>
-<td width="50%" valign="top">
-<b>One sender per DMX line</b><br><br>
-Only one DMX controller may send on a DMX line.<br><br>
-The transmitter of the board may be switched on only when no other controller is connected to the line.<br><br>
-The termination is set only at the last device of a line.
-</td>
 </tr>
 </table>
+
+**One sender per DMX line:** Only one DMX controller may send on a DMX line. The transmitter of the board may be switched on only when no other controller is connected to the line. The termination is set only at the last device of a line.
 
 ## Comparison
 
@@ -303,11 +294,13 @@ Die DMX-Platinen verbinden DMX512-Lichttechnik mit einem Netzwerk. Sie empfangen
 
 Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Das ESP-Modul ist aufgelötet. Die Firmware wird über den USB-C-Anschluss der Platine aufgespielt.
 
-<a name="usb-c-1" id="usb-c-1"></a>
-
-### USB-C
+<a name="usb-c-1" id="usb-c-1"></a><a name="lan-1" id="lan-1"></a>
 
 <table>
+<tr>
+<th width="50%">USB-C</th>
+<th width="50%">LAN</th>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="Nano-USB/README.md#deutsch"><img src="../images/tiles/dmx-nano-usb.jpg" width="100%" alt="3D: Nano USB"></a><br>
@@ -317,10 +310,26 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 <sub>Neueste Fassung: V1.4.0</sub>
 </td>
 <td width="50%" valign="top">
+<a href="Nano-LAN/README.md#deutsch"><img src="../images/tiles/dmx-nano-lan.jpg" width="100%" alt="3D: Nano LAN"></a><br>
+<b><a href="Nano-LAN/README.md#deutsch">Nano LAN</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3<br>
+<sub>Neueste Fassung: V1.3.0</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="Mini-USB/README.md#deutsch"><img src="../images/tiles/dmx-mini-usb.jpg" width="100%" alt="3D: Mini USB"></a><br>
 <b><a href="Mini-USB/README.md#deutsch">Mini USB</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 1 DMX-Kanal, XLR3- und XLR5-Buchse parallel, WLAN, Versorgung und USB-Daten über USB-C, ESP32-S3<br>
+<sub>Neueste Fassung: V1.4.0</sub>
+</td>
+<td width="50%" valign="top">
+<a href="Mini-LAN/README.md#deutsch"><img src="../images/tiles/dmx-mini-lan.jpg" width="100%" alt="3D: Mini LAN"></a><br>
+<b><a href="Mini-LAN/README.md#deutsch">Mini LAN</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
+Wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung<br>
 <sub>Neueste Fassung: V1.4.0</sub>
 </td>
 </tr>
@@ -333,47 +342,16 @@ Alle Varianten haben einen DMX-Kanal, mit Ausnahme des Duo mit zwei Kanälen. Da
 <sub>Neueste Fassung: V1.3.0</sub>
 </td>
 <td width="50%" valign="top">
-</td>
-</tr>
-</table>
-
-<a name="lan-1" id="lan-1"></a>
-
-### LAN
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="Nano-LAN/README.md#deutsch"><img src="../images/tiles/dmx-nano-lan.jpg" width="100%" alt="3D: Nano LAN"></a><br>
-<b><a href="Nano-LAN/README.md#deutsch">Nano LAN</a></b><br>
-<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-1 DMX-Kanal, eine XLR3-Buchse, WLAN und LAN mit Power over Ethernet (ersatzweise USB-C), ESP32-C3<br>
-<sub>Neueste Fassung: V1.3.0</sub>
-</td>
-<td width="50%" valign="top">
-<a href="Mini-LAN/README.md#deutsch"><img src="../images/tiles/dmx-mini-lan.jpg" width="100%" alt="3D: Mini LAN"></a><br>
-<b><a href="Mini-LAN/README.md#deutsch">Mini LAN</a></b><br>
-<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
-Wie Mini USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung<br>
-<sub>Neueste Fassung: V1.4.0</sub>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
 <a href="Duo-LAN/README.md#deutsch"><img src="../images/tiles/dmx-duo-lan.jpg" width="100%" alt="3D: Duo LAN"></a><br>
 <b><a href="Duo-LAN/README.md#deutsch">Duo LAN</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Wie Duo USB, zusätzlich LAN mit Power over Ethernet (ersatzweise USB-C), WLAN als zweite Verbindung<br>
 <sub>Neueste Fassung: V1.2.0</sub>
 </td>
-<td width="50%" valign="top">
-<b>Ein Sender je DMX-Leitung</b><br><br>
-Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden.<br><br>
-Der Sender der Platine darf nur eingeschaltet werden, wenn kein anderes Steuergerät an der Leitung hängt.<br><br>
-Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
-</td>
 </tr>
 </table>
+
+**Ein Sender je DMX-Leitung:** Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden. Der Sender der Platine darf nur eingeschaltet werden, wenn kein anderes Steuergerät an der Leitung hängt. Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
 
 ## Vergleich
 
