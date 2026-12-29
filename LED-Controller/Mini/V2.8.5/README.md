@@ -142,6 +142,10 @@ Circuit, parts, part positions, copper and the outline are the same as in V2.8.4
 | [`firmware/`](firmware/README.md) | WLED build settings for this revision, patches and ready-made firmware images |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
+<a href="enclosure/README.md"><img src="enclosure/LED-Controller-Mini_V2.8.5_enclosure_assembled.png" alt="3D view of the LED-Controller Mini V2.8.5 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -289,5 +293,9 @@ Schaltung, Bauteile, Bauteillagen, Kupfer und der Umriss sind dieselben wie bei 
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Mini_V2.8.5_top.pdf) der Oberseite mit allen Bezeichnern |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen für diese Fassung, Patches und fertige Firmware-Images |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/LED-Controller-Mini_V2.8.5_enclosure_assembled.png" alt="3D-Ansicht: LED-Controller Mini V2.8.5 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

@@ -9,6 +9,13 @@ This folder contains the print files, the source files and the description for t
 
 **Prototype, work in progress.** All files in this folder have the status design, like the board revision they belong to. They are not verified by a print. Their dimensions are taken from the manufacturing data of the board and from the datasheets of the parts.
 
+<p>
+  <img src="LED-Controller-Nano_V2.6.4_enclosure_assembled.png" alt="Board in the enclosure of the LED-Controller Nano V2.6.4, lid semi-transparent" width="49%">
+  <img src="LED-Controller-Nano_V2.6.4_enclosure_assembled_closed.png" alt="Closed enclosure of the LED-Controller Nano V2.6.4, seen from the side with the connectors" width="49%">
+</p>
+
+*3D view of the design, not a photo: board in the enclosure with a semi-transparent lid (left) and closed, seen from the side with the connectors (right). Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
 <img src="LED-Controller-Nano_V2.6.4_enclosure_3d.png" alt="Exploded view of the enclosure parts for the LED-Controller Nano V2.6.4" width="640">
 
 *Exploded view: lid, base and small parts, rendered from the print files of this folder. The board is not shown; the small parts lie next to the enclosure.*
@@ -118,6 +125,13 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Nano V2.6.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden, einem Deckel und einer Tasterverlängerung. Die Platine liegt zwischen Boden und Deckel. Die Platine hat zwei Befestigungslöcher in gegenüberliegenden Ecken. Zwei Schrauben halten Boden, Platine und Deckel zusammen. In den beiden anderen Ecken liegt die Platine auf Stützpfosten des Bodens auf. Der Boden hat zwei Laschen für die Befestigung an einer Wand.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind nicht durch einen Druck geprüft. Ihre Maße stammen aus den Fertigungsdaten der Platine und aus den Datenblättern der Bauteile.
+
+<p>
+  <img src="LED-Controller-Nano_V2.6.4_enclosure_assembled.png" alt="Platine im Gehäuse, LED-Controller Nano V2.6.4, Deckel halb durchsichtig" width="49%">
+  <img src="LED-Controller-Nano_V2.6.4_enclosure_assembled_closed.png" alt="Geschlossenes Gehäuse, LED-Controller Nano V2.6.4, von der Anschlussseite" width="49%">
+</p>
+
+*3D-Ansicht des Entwurfs, kein Foto: Platine im Gehäuse mit halb durchsichtigem Deckel (links) und geschlossen, von der Anschlussseite (rechts). Gerendert aus den STL-Dateien dieses Ordners und aus Gerber, BOM und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Entwürfe) und einfache Körper nach den Datenblättern.*
 
 <img src="LED-Controller-Nano_V2.6.4_enclosure_3d.png" alt="Explosionsansicht der Gehäuseteile für LED-Controller Nano V2.6.4" width="640">
 

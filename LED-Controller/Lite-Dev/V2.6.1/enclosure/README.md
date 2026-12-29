@@ -6,6 +6,13 @@ This folder contains the print files, the source files and the description for t
 
 **Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print.
 
+<p>
+  <img src="LED-Controller-Lite-Dev_V2.6.1_enclosure_assembled.png" alt="Board in the enclosure of the LED-Controller Lite Dev V2.6.1, lid semi-transparent" width="49%">
+  <img src="LED-Controller-Lite-Dev_V2.6.1_enclosure_assembled_closed.png" alt="Closed enclosure of the LED-Controller Lite Dev V2.6.1, seen from the side with the connectors" width="49%">
+</p>
+
+*3D view of the design, not a photo: board in the enclosure with a semi-transparent lid (left) and closed, seen from the side with the connectors (right). The plug-in ESP32 module is not shown. Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
 <img src="LED-Controller-Lite-Dev_V2.6.1_enclosure_3d.png" alt="Exploded view of the enclosure parts for the LED-Controller Lite Dev V2.6.1" width="640">
 
 *Exploded view: lid, base and small parts, rendered from the print files of this folder. The board is not shown; the small parts lie next to the enclosure.*
@@ -135,6 +142,13 @@ The page [`enclosure/`](../../enclosure/README.md) of the board family lists the
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für [LED-Controller Lite Dev V2.6.1](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand. Bis zum 25.11.2026 hieß die Platine „Light“.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft.
+
+<p>
+  <img src="LED-Controller-Lite-Dev_V2.6.1_enclosure_assembled.png" alt="Platine im Gehäuse, LED-Controller Lite Dev V2.6.1, Deckel halb durchsichtig" width="49%">
+  <img src="LED-Controller-Lite-Dev_V2.6.1_enclosure_assembled_closed.png" alt="Geschlossenes Gehäuse, LED-Controller Lite Dev V2.6.1, von der Anschlussseite" width="49%">
+</p>
+
+*3D-Ansicht des Entwurfs, kein Foto: Platine im Gehäuse mit halb durchsichtigem Deckel (links) und geschlossen, von der Anschlussseite (rechts). Das steckbare ESP32-Modul ist nicht dargestellt. Gerendert aus den STL-Dateien dieses Ordners und aus Gerber, BOM und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Entwürfe) und einfache Körper nach den Datenblättern.*
 
 <img src="LED-Controller-Lite-Dev_V2.6.1_enclosure_3d.png" alt="Explosionsansicht der Gehäuseteile für LED-Controller Lite Dev V2.6.1" width="640">
 

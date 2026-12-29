@@ -8,6 +8,13 @@ This folder contains the print files, the source files and the description for t
 
 **Prototype, work in progress.** All files in this folder have the status design. No file in this folder is verified by a print. Their dimensions are taken from the manufacturing data of the board and from the datasheets of the parts.
 
+<p>
+  <img src="LED-Controller-Max_V2.7.7_enclosure_assembled.png" alt="Board in the enclosure of the LED-Controller Max V2.7.7, lid semi-transparent" width="49%">
+  <img src="LED-Controller-Max_V2.7.7_enclosure_assembled_closed.png" alt="Closed enclosure of the LED-Controller Max V2.7.7, seen from the side with the connectors" width="49%">
+</p>
+
+*3D view of the design, not a photo: board in the enclosure with a semi-transparent lid (left) and closed, seen from the side with the connectors (right). Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
 ## Parts
 
 | File | Quantity | Purpose |
@@ -140,6 +147,13 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [LED-Controller Max V2.7.2](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben den Status Entwurf. Keine Datei in diesem Ordner ist durch einen Druck geprüft. Ihre Maße stammen aus den Fertigungsdaten der Platine und aus den Datenblättern der Bauteile.
+
+<p>
+  <img src="LED-Controller-Max_V2.7.7_enclosure_assembled.png" alt="Platine im Gehäuse, LED-Controller Max V2.7.7, Deckel halb durchsichtig" width="49%">
+  <img src="LED-Controller-Max_V2.7.7_enclosure_assembled_closed.png" alt="Geschlossenes Gehäuse, LED-Controller Max V2.7.7, von der Anschlussseite" width="49%">
+</p>
+
+*3D-Ansicht des Entwurfs, kein Foto: Platine im Gehäuse mit halb durchsichtigem Deckel (links) und geschlossen, von der Anschlussseite (rechts). Gerendert aus den STL-Dateien dieses Ordners und aus Gerber, BOM und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Entwürfe) und einfache Körper nach den Datenblättern.*
 
 ## Teile
 

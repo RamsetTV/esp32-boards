@@ -166,6 +166,10 @@ Circuit, parts, part positions, the current paths of the LED outputs, the holes 
 | [`firmware/`](firmware/README.md) | WLED build settings, patches and ready-made firmware images with fan monitoring and current limit (as in V2.7.3) |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
+<a href="enclosure/README.md"><img src="enclosure/LED-Controller-Max_V2.7.7_enclosure_assembled.png" alt="3D view of the LED-Controller Max V2.7.7 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -337,5 +341,9 @@ Schaltung, Bauteile, Bauteillagen, die Strompfade der LED-Ausgänge, die Löcher
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). [Bestückungsplan](manufacturing/Assembly_LED-Controller-Max_V2.7.7_top.pdf) der Oberseite mit allen Bezeichnern |
 | [`firmware/`](firmware/README.md#deutsch) | WLED-Build-Einstellungen, Patches und fertige Firmware-Images mit Lüfterüberwachung und Strombegrenzung (wie V2.7.3) |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/LED-Controller-Max_V2.7.7_enclosure_assembled.png" alt="3D-Ansicht: LED-Controller Max V2.7.7 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>
