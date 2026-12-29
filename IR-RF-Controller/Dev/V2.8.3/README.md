@@ -67,7 +67,7 @@ V2.8.3 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ✅ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -79,7 +79,7 @@ V2.8.3 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 All parts were checked on the final state without deviation. The calculated pulse current of the infrared LEDs LED2 and LED3 (TSAL6100) is about 180 mA and up to about 230 mA in the worst case, at a duty cycle of 33 %; the curve in the datasheet permits about 300 mA at this duty cycle and pulse length (read from the curve).</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.8.1; its results led to V2.8.2. Since then the following has changed: the two slots of the slide switch SW2, the guide holes of the USB-C connector J1 and the printed mark for pin 1 of U10; the position of the printed name and pin lists and the additional print of the types of the infrared LEDs.</sub><br>
+<sub>*2 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness and 1 oz copper, which matches this board; the limits were also checked directly in the Gerber files. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. No message requires a change to the board. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
 <sub>*3 Values of V2.8.0 carried over, changes calculated in addition; calculated, not measured. The calculation requires the limit of the infrared transmission time in the firmware. **Recommended room temperature: at most 29 °C** (pessimistic case of the enclosure model); in the normal case of the model it is 38 °C. These values apply with the enclosure of this revision, with DMX OUT sending and an average Wi-Fi load, relay and infrared off. With the relay switched on permanently and infrared transmission at the limit of the firmware it is 21 °C (normal case 33 °C). The limiting part is the 3.5 mm socket J7 (70 °C, stated only by the distributor). Semiconductors, modules, fuses, inductors and capacitors keep a margin of 15 K to their maximum operating temperature. The push button, the indicator LEDs, the antenna sockets, the USB-C socket, the XLR connectors and J7 keep a margin of only 5 K (USB-C and XLR 80 °C, push button and J7 70 °C, the others 85 °C).</sub><br>
 <sub>*4 Checked with the data of V2.8.0; the changes of V2.8.1 and V2.8.2 concern only parts inside the enclosure, and the new infrared LEDs of V2.8.3 have the same position and fit the same openings.</sub>
 
@@ -217,7 +217,7 @@ Die V2.8.3 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ✅ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -229,7 +229,7 @@ Die V2.8.3 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Alle Teile sind am Endstand ohne Abweichung geprüft. Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (TSAL6100) beträgt etwa 180 mA, im ungünstigsten Fall bis etwa 230 mA, bei 33 % Tastgrad; die Kennlinie im Datenblatt erlaubt bei diesem Tastgrad und dieser Impulsdauer etwa 300 mA (aus der Kennlinie abgelesen).</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.8.1; ihre Ergebnisse führten zur V2.8.2. Seither geändert: die zwei Langlöcher des Schiebeschalters SW2, die Führungslöcher der USB-C-Buchse J1 und die gedruckte Marke für Stift 1 an U10; die Lage des gedruckten Namens und der gedruckten Pin-Listen und der zusätzliche Aufdruck der Typen der Infrarot-LEDs.</sub><br>
+<sub>*2 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke und 1 oz Kupfer, das entspricht dieser Platine; die Grenzwerte sind zusätzlich direkt an den Gerber-Dateien geprüft. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Keine Meldung erfordert eine Änderung an der Platine. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Werte der V2.8.0 übernommen, Änderungen ergänzend gerechnet; gerechnet, nicht gemessen. Die Rechnung setzt die Begrenzung der Infrarot-Sendezeit durch die Firmware voraus. **Empfohlene Raumtemperatur: höchstens 29 °C** (ungünstiger Fall des Gehäusemodells); im normalen Fall des Modells sind es 38 °C. Diese Werte gelten mit dem Gehäuse dieser Fassung, bei sendendem DMX OUT und mittlerer WLAN-Last, Relais und Infrarot aus. Mit dauernd angezogenem Relais und Infrarot-Senden an der Grenze der Firmware sind es 21 °C (normaler Fall 33 °C). Begrenzend ist die 3,5-mm-Buchse J7 (70 °C, nur vom Händler angegeben). Halbleiter, Module, Sicherungen, Spulen und Kondensatoren behalten 15 K Abstand zu ihrer höchsten Betriebstemperatur. Taster, Anzeige-LEDs, Antennenbuchsen, USB-C-Buchse, XLR-Anschlüsse und J7 behalten nur 5 K Abstand (USB-C und XLR 80 °C, Taster und J7 70 °C, die übrigen 85 °C).</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.0; die Änderungen der V2.8.1 und der V2.8.2 betreffen nur Teile im Inneren des Gehäuses, und die neuen Infrarot-LEDs der V2.8.3 sitzen an derselben Stelle und passen in dieselben Öffnungen.</sub>
 
