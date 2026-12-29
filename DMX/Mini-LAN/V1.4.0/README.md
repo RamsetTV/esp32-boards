@@ -69,7 +69,7 @@ V1.4.0 is a revision of the [DMX Mini LAN](../README.md). It is based on [V1.3.0
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -81,7 +81,7 @@ V1.4.0 is a revision of the [DMX Mini LAN](../README.md). It is based on [V1.3.0
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The polymer capacitor 220 µF / 16 V is still open: this case size is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V1.3.0; its results led to this revision. Since then the following has changed: an additional track in the 3.3 V supply, the copper areas around the pins 7 and 8 of the RJ45 socket J4 and printed marks and lines at J4, Q2, U6, U10 and U11.</sub><br>
+<sub>*2 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness, 1 oz copper outside and 0.5 oz inside. This board has 1 oz inside as well; the values for it were checked in the Gerber files. JLCPCB states the same limit of 0.09 mm for both. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. No message requires a change to the board. JLCPCB states 0.20 mm between via holes and 0.45 mm between pad holes, but no value for a via hole next to a slot or mounting hole. The smallest such distance on this board is 0.41 mm. The reported gaps below 0.09 mm are between copper of the same net. To be selected for the order: 1 oz copper on the inner layers and the option for small vias, see the [manufacturing page](manufacturing/README.md).</sub><br>
 <sub>*3 Calculated, not measured, for continuous operation with DMX sent into a terminated line and an average Wi-Fi load, with the enclosure of this revision. **Recommended room temperature: at most 19 °C** (pessimistic case of the enclosure model); in the normal case of the model it is 27 °C. The limiting part is the USB-C socket J1. Semiconductors, modules, inductors and capacitors keep a margin of 15 K to their maximum operating temperature; for the 3.3 V converter U8 this applies to the junction, not to the ambient rating of 85 °C. The push button, the LEDs, the USB-C socket, the XLR sockets and the crystal keep a margin of only 5 K to the maximum operating temperature stated in their datasheets (USB-C and XLR 80 °C, the others 85 °C), because I found no type with a noticeably larger reserve. During continuous Wi-Fi transmission at full power the firmware has to limit the power.</sub>
 
 </details>
@@ -333,7 +333,7 @@ Die V1.4.0 ist eine Fassung des [DMX Mini LAN](../README.md#deutsch). Sie baut a
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -345,7 +345,7 @@ Die V1.4.0 ist eine Fassung des [DMX Mini LAN](../README.md#deutsch). Sie baut a
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Der Polymerkondensator 220 µF / 16 V ist offen: Diese Bauform steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V1.3.0; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: eine zusätzliche Leiterbahn in der 3,3-V-Versorgung, die Kupferflächen um die Stifte 7 und 8 der RJ45-Buchse J4 und gedruckte Marken und Linien an J4, Q2, U6, U10 und U11.</sub><br>
+<sub>*2 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke, 1 oz Kupfer außen und 0,5 oz innen. Diese Platine hat auch innen 1 oz; die Werte dafür sind an den Gerber-Dateien geprüft. JLCPCB nennt für beides dieselbe Grenze von 0,09 mm. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Keine Meldung erfordert eine Änderung an der Platine. JLCPCB nennt 0,20 mm zwischen Via-Bohrungen und 0,45 mm zwischen Lötlöchern, aber keinen Wert für eine Via-Bohrung neben einem Schlitz oder Befestigungsloch. Der kleinste solche Abstand auf dieser Platine beträgt 0,41 mm. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Für die Bestellung zu wählen: 1 oz Kupfer auf den Innenlagen und die Option für kleine Vias, siehe [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Gerechnet, nicht gemessen, für Dauerbetrieb mit DMX-Senden in eine abgeschlossene Leitung und mittlere WLAN-Last, mit dem Gehäuse dieser Fassung. **Empfohlene Raumtemperatur: höchstens 19 °C** (ungünstiger Fall des Gehäusemodells); im normalen Fall des Modells sind es 27 °C. Begrenzend ist die USB-C-Buchse J1. Halbleiter, Module, Spulen und Kondensatoren behalten dabei 15 K Abstand zu ihrer höchsten Betriebstemperatur; beim 3,3-V-Wandler U8 gilt das für die Sperrschicht, nicht für die Umgebungsangabe von 85 °C. Taster, LEDs, USB-C-Buchse, XLR-Buchsen und Quarz behalten nur 5 K Abstand zu der im Datenblatt genannten höchsten Betriebstemperatur (USB-C und XLR 80 °C, übrige 85 °C), weil ich keinen Typ mit merklich mehr Reserve gefunden habe. Bei dauerndem WLAN-Senden mit voller Leistung muss die Firmware die Leistung begrenzen.</sub>
 
 </details>
