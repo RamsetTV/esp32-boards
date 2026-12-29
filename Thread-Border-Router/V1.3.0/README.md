@@ -138,6 +138,10 @@ Circuit, parts, part positions, tracks, vias, pin assignment, firmware, enclosur
 | [`firmware/`](firmware/README.md) | Firmware sources for the ESP32-S3 and the ESP32-H2 (esp-thread-br), ready-made images (`factory` for the first installation through USB-C, `ota_with_rcp_image` for updates), Ethernet and Wi-Fi builds, licence files |
 | [`enclosure/`](enclosure/README.md) | 3D-printed enclosure: STL files of base, lid and button extension, OpenSCAD sources, description |
 
+<a href="enclosure/README.md"><img src="enclosure/Thread-Border-Router_V1.3.0_enclosure_open.png" alt="3D view of the Thread Border Router V1.3.0 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -281,5 +285,9 @@ Schaltung, Bauteile, Bauteillagen, Leiterbahnen, Vias, Pin-Belegung, Firmware, G
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_Thread-Border-Router_V1.3.0_top.pdf`](manufacturing/Assembly_Thread-Border-Router_V1.3.0_top.pdf) |
 | [`firmware/`](firmware/README.md#deutsch) | Firmware-Quellen für den ESP32-S3 und den ESP32-H2 (esp-thread-br), fertige Abbilder (`factory` für die erste Installation über USB-C, `ota_with_rcp_image` für Updates), Ethernet- und WLAN-Fassung, Lizenzdateien |
 | [`enclosure/`](enclosure/README.md#deutsch) | 3D-gedrucktes Gehäuse: STL-Dateien von Unterteil, Deckel und Tastenverlängerung, OpenSCAD-Quellen, Beschreibung |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/Thread-Border-Router_V1.3.0_enclosure_open.png" alt="3D-Ansicht: Thread Border Router V1.3.0 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>
