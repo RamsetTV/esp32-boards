@@ -46,7 +46,7 @@ DMX512 boards with a galvanically isolated DMX port, connected through Wi-Fi, LA
 <a href="USB-C/"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
 <b><a href="USB-C/">USB-C</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
-A smart plug for USB-C (Guard) and a hub that switches and measures four USB-C ports (Smart Hub).<br>All currents are calculated and have not been measured.<br>
+A smart plug for USB-C (Guard) and a hub that switches and measures four USB-C ports (Smart Hub).<br>Both can be controlled and monitored from Home Assistant.<br>
 <sub>Newest: Guard 60 ECO V1.2.0, Guard 60 V1.2.0, Guard 100 V1.2.0, Guard 240 V1.2.0, Smart Hub V1.0.0 · ESPHome</sub>
 </td>
 </tr>
@@ -211,7 +211,7 @@ DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, angebunden über WLAN, 
 <a href="USB-C/README.md#deutsch"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
 <b><a href="USB-C/README.md#deutsch">USB-C</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
-Ein smarter Stecker für USB-C (Guard) und ein Hub, der vier USB-C-Ports schaltet und misst (Smart Hub).<br>Alle Ströme sind gerechnet und nicht gemessen.<br>
+Ein smarter Stecker für USB-C (Guard) und ein Hub, der vier USB-C-Ports schaltet und misst (Smart Hub).<br>Beide lassen sich über Home Assistant steuern und überwachen.<br>
 <sub>Neueste: Guard 60 ECO V1.2.0, Guard 60 V1.2.0, Guard 100 V1.2.0, Guard 240 V1.2.0, Smart Hub V1.0.0 · ESPHome</sub>
 </td>
 </tr>
