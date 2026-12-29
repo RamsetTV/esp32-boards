@@ -169,16 +169,16 @@ module components_tht() {
   q_(54.797, 69.597, 12.744, 17.544, 0, 8.60);   // F2 FUSE-TH_XF-505P_R035 (body model)
   q_(2.760, 17.560, 12.490, 17.290, 0, 8.60);   // F3 FUSE-TH_XF-505P_R035 (body model)
   q_(19.270, 34.070, 12.490, 17.290, 0, 8.60);   // F4 FUSE-TH_XF-505P_R035 (body model)
-  q_(55.738, 65.138, -2.665, 11.756, 0, 11.01);   // J2 DC-IN-TH_XKB_DC-005K-5A-2.0_MINI (body model)
-  q_(78.080, 87.020, -2.720, 7.280, 0, 3.26);   // J3 TYPE-C-SMD_20009-UCAF004-X_MINI (body model)
+  q_(55.738, 64.738, -2.665, 11.756, 0, 11.01);   // J2 DC-005K-5A-2.0 (body)
+  q_(64.738, 65.138, 6.935, 9.335, 0, 9.0);   // J2 side contact
+  usb_shell(82.55, -2.72);   // J3 USB-C HX TYPE-C 16P L10.0, rounded shell
   q_(24.130, 31.750, 57.150, 59.690, 0, 8.50);   // J4 HDR-TH_3P-P2.54-V-F (body model)
   q_(27.940, 35.560, 40.640, 43.180, 0, 8.50);   // J8 HDR-TH_3P-P2.54-V-F (body model)
   q_(27.940, 35.560, 48.260, 50.800, 0, 8.50);   // J9 HDR-TH_3P-P2.54-V-F (body model)
   q_(19.812, 22.352, 38.100, 53.340, 0, 8.54);   // J11 HDR-TH_6P-P2.54-V-M (body model)
   q_(2.540, 17.780, 1.274, 9.384, 0, 10.06);   // J12 CONN-TH_3P-P5.08_1729131 (body model)
   q_(19.050, 34.290, 1.274, 9.384, 0, 10.06);   // J13 CONN-TH_3P-P5.08_1729131 (body model)
-  q_(40.354, 49.054, 56.464, 64.874, 0, 4.70);   // SW1 SW-TH_SK12D07VG4 (body model)
-  q_(50.731, 58.031, 54.654, 64.804, 0, 7.40);   // SW2 KEY-TH_B3F-3152_Omron (body model) (V2.8.1 plan position)
+  switches_281();   // SW1, SW2 stepped bodies
   j1_dg636();   // J1 CONN-TH_DG636-7.62-02P-14-0 (stepped body model, see module j1_dg636)
 }
 
@@ -191,9 +191,6 @@ module components_envelopes() {
   q_(19.812, 22.352, 38.100, 53.340, 8.50, 16.50);   // J11 six Dupont housings 2.54 x 2.54 x 14 mm on the 2.5 mm insulator
   q_(27.940, 35.560, 40.640, 43.180, 0.00, 8.50);   // J8 female header 8.5 mm
   q_(27.940, 35.560, 48.260, 50.800, 0.00, 8.50);   // J9 female header 8.5 mm
-  q_(78.080, 87.020, -2.720, 7.280, 0.05, 3.31);   // J3 USB-C HX TYPE-C 16P L10.0 metal shell, top 3.31 (Lite value)
-  q_(50.731, 58.031, 54.654, 64.804, 0.00, 7.50);   // SW2 B3F-3152, height 7.5 (Lite value) (V2.8.1 plan position)
-  q_(40.354, 49.054, 56.464, 64.874, 0.00, 5.00);   // SW1 SK12D07VG4 with lever, height 5.0 (Lite value)
   q_(74.566, 92.566, 35.335, 60.835, 0.00, 3.25);   // U3 ESP32-S3-WROOM-1 3.1 +-0.15
   translate([31.750, 45.720, z_pcb_top + 8.50]) cylinder(r = 7.50, h = 5.50, $fn = 64);   // INMP441 module on J8 / J9: diameter 15 mm (larger source value), module board on the 8.5 mm sockets, tips of its solder pins 14.0 mm (measured 13.7 mm on a Lite Dev)
 }

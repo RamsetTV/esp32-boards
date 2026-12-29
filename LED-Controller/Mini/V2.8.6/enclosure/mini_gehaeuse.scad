@@ -14,6 +14,7 @@
 //  - input terminal block and DC socket share ONE cutout (a 0.6 mm web between them would break off)
 //  - pin header J11 (sensor cable): cutout in the left wall, closed by the blanking plug when J11 is not used
 include <gehaeuse_lib.scad>
+include <rahmen_lib.scad>     // closed frames around the connectors (V2.8.1)
 include <mini_bauteile.scad>   // body model of the V2.8.1 board, used only by the checks
 
 part = "all";
@@ -90,22 +91,46 @@ j11_opening  = [37.0, 54.0];
 
 // Top cutout for slide switch and buttons: V2.8.1 without SW3 (RESET) -> ends at x 59.6 (SW2 body 49.54 .. 59.25)
 button_to = p281 ? 59.6 : 72.9;
-// V2.8.1: cutout above the DG636 body x 38.572 .. 54.392 up to 14.0 mm. At 14.0 mm the body front is set back 1.43 mm (drawing,
-// less 0.1 mm) -> 0.18 mm in front of the board edge = 0.78 mm behind the inner wall face. At 12.5 mm the front would touch the wall.
-h_j1_281   = 14.0;
-j1_opening = [38.2, 54.8];
 
-openings = concat([
+// ---- V2.8.1: closed frames without gaps (rahmen_lib.scad) ----
+// Outputs J12 / J13 (face 1.27 mm behind the board edge): sill in the base up to 1.0 mm above the board, just below the wires; above it the
+// hood with a lining up to 0.2 mm in front of the face, open downwards: the hood lifts off with all wires connected.
+TW = p281 ? [["B", 1.27, [[10.16, 15.24, 10.06], [26.67, 15.24, 10.06]]]] : [];
+// J1 + J2 share one entry, joint 5.5 mm above the board (half height of the DC socket). J1: the wall in front of the block is 1.35 mm
+// thick and covers the edge of its front face; behind it a pocket for the body, whose front leans back above 11.5 mm (j1_pocket).
+// USB-C J3: half oval in base and hood. SW1: slot for the lever (2 x 2 mm, travel 2 mm); SW2: collar d 3.5, both in a recess 0.9 mm
+// deep for the finger; the bodies of the switches stand directly behind the wall and close the joint (no skirt).
+sw_recess = [40.0, 59.0, -1.0, 7.6, -1.9];
+FR = p281 ? [
+  ["B", 1.0, 37.5, 1.1, [for (u = [10.16, 26.67]) ["eck", u, 1.2, 14.24, 8.36, 0]], 0, 0, [-0.3, 1.07, 1.6, 0.2, 36.5]],
+  ["B", 36.9, 66.4, 5.5, [["eck", 46.482, 1.2, 14.4, 9.6, 0], ["eck", dc_x, 0.1, 9.0, 10.91, 0]]],
+  ["B", 74.8, 90.3, 1.68, [fr_usb_hx(82.55)]],
+  ["T", 41.0, 50.0, 2.55, [["eck", 44.704, 1.55, 4.2, 2.0, 0]], 0, 0, 0, sw_recess],
+  ["T", 49.0, 57.7, 4.0, [["rund", 54.381, 4.0, 3.5]], 0, 0, 0, sw_recess],
+] : [];
+j1_front = -1.255;
+module j1_pocket() { if (p281) fr_box("B", 38.572 - fr_gap, 54.392 + fr_gap, j1_front - fr_gap, 1.0, -fr_gap, 14.2); }
+// IR receiver in socket J4 (body x 24.94 .. 30.94, 9.5 .. 16.45 mm above the board): closed window, 0.3 mm around the receiver,
+// widened outwards by 0.8 mm at 45 degrees (viewing angle)
+ir_win = [24.64, 31.24, 9.2, 16.75];
+module ir_window() {
+  if (p281) { d = -c - t;
+    fr_box("T", ir_win[0], ir_win[1], d - 1, -c + 0.5, ir_win[2], ir_win[3]);
+    hull() { fr_box("T", ir_win[0], ir_win[1], d + 0.79, d + 0.8, ir_win[2], ir_win[3]); fr_box("T", ir_win[0] - 0.9, ir_win[1] + 0.9, d - 0.1, d - 0.09, ir_win[2] - 0.9, ir_win[3] + 0.9); }
+  }
+}
+
+openings = p281 ? [["L", j11_opening[0], j11_opening[1], h_j11]] : concat([
   ["B",  2.0, 34.8, h_terminal],                 // outputs 1 + 2 (J12, J13)
   ["B", 37.5, 65.2, h_input],                   // 2-pin input terminal block (J1) + DC socket 5.5/2.1 (J2)
   ["B", usb_opening[0], usb_opening[1], h_usb],      // USB-C (J3)
   ["T", 24.4, 31.5, h_ir],                     // IR receiver in socket J4
   ["T", 39.8, button_to, h_button],              // slide switch SW1, buttons SW2 (BOOT/WLED), SW3 (RESET, up to V2.8)
   ["L", j11_opening[0], j11_opening[1], h_j11],      // sensor cable (J11)
-], p281 ? [["B", j1_opening[0], j1_opening[1], h_j1_281]] : []);   // V2.8.1: higher above the DG636 (J1)
+]);
 
 // Base walls: [side, from, to, top edge relative to the board top side, special form]
-base_walls = [
+base_walls = p281 ? [["L", j11_opening[0], j11_opening[1], wall_to, "blanking_plug"]] : [
   ["B",  2.0, 34.8, wall_to],                          // output terminal blocks
   ["B", 37.5, 65.2, wall_to],                          // input terminal block + DC socket
   ["B", usb_opening[0], usb_opening[1], usb_long ? wall_to : usb_wall_to],   // USB-C
@@ -113,7 +138,7 @@ base_walls = [
   ["T", 39.8, button_to, wall_to],                     // switch, buttons
   ["L", j11_opening[0], j11_opening[1], wall_to, "blanking_plug"], // J11, can be closed with the blanking plug
 ];
-plug_wall = base_walls[5];  plug_h = h_j11;
+plug_wall = base_walls[len(base_walls) - 1];  plug_h = h_j11;
 
 // Supports from the lid onto DC socket and USB-C: ribs across the wall, joined to the wall above the cutout.
 // DC-005K-5A-2.0: top face 11.0 +-0.2 mm; the ribs end 6.0 mm behind the board edge and fit all revisions.
@@ -173,22 +198,35 @@ lid_slots = [
 wall_slots = [
   ["T",  7, 22, 5, 17],          // top left: exhaust air
   ["T", 76, 91, 5, 17],          // top right (ESP side)
-  ["L",  8, 33, 3, 17],          // left, below the J11 cutout
-  ["R", 10, 32, 3, 17],          // bottom right
+  ["L",  8, 33, 3, p281 ? 23 : 17],   // left, below the J11 cutout; V2.8.1 longer: replaces the air inlet through the former gaps at the connectors
+  ["R", 10, 32, 3, p281 ? 23 : 17],   // bottom right
 ];
 label = [];   // no label on the lid; entry format: ["text", x, y, size]
 
 module lid_part() {
   hood(H, openings, concat(term_screws, j1_screws, leds, mic), lid_slots = lid_slots, wall_slots = wall_slots, label = label, supports = supports) {
-    union() { j1_tubes_(); }   // additions: V2.8.1 screwdriver tubes above J1 (empty up to V2.8)
-    union() { dc_recess(); term_holes_(); usb_recess_(); }   // recess around the DC socket (only V2.1 .. V2.3), V2.8 screwdriver slots and USB-C recess
+    union() { j1_tubes_(); fr_hood_add(FR); tw_hood_add(TW); }   // additions: V2.8.1 screwdriver tubes above J1, frames (empty up to V2.8)
+    union() { dc_recess(); term_holes_(); usb_recess_(); fr_hood_cuts(FR); j1_pocket(); ir_window(); }   // recess around the DC socket (only V2.1 .. V2.3), V2.8 screwdriver slots and USB-C recess
   }
 }
-module base_part() { difference() { base(tabs, base_walls); dc_recess(); usb_recess_(); } }
+// Optional cover for the IR window when no receiver is fitted: pressed in from outside, 0.1 mm clearance, its rim rests in the 45 degree chamfer
+module ir_plug() {
+  d = -c - t; g = 0.1;
+  fr_box("T", ir_win[0] + g, ir_win[1] - g, d + 0.79, -c + 0.01, ir_win[2] + g, ir_win[3] - g);
+  hull() { fr_box("T", ir_win[0] + g, ir_win[1] - g, d + 0.8, d + 0.81, ir_win[2] + g, ir_win[3] - g); fr_box("T", ir_win[0] - 0.8 + g, ir_win[1] + 0.8 - g, d, d + 0.01, ir_win[2] - 0.8 + g, ir_win[3] + 0.8 - g); }
+}
+module base_part() { difference() { union() { base(tabs, base_walls); fr_base_add(FR); } dc_recess(); usb_recess_(); fr_base_cuts(FR); j1_pocket(); } }
+// Cable plug for J11: the blanking plug with one notch for the six wires (5.6 x 4 mm), used instead of the closed plug
+j11_notch = [42.9, 48.5, 14.0];
+module cable_plug() { difference() { blanking_plug(plug_wall, plug_h); fr_box("L", j11_notch[0], j11_notch[1], -c - t - 1, 4, j11_notch[2], 40); } }
 
 if (part == "base")       base_part();
 if (part == "lid")      print_pose(H) lid_part();
 if (part == "plug")     blanking_plug_print(plug_wall, plug_h);
+if (part == "cable_plug") translate([0, 0, c + t]) rotate([0, -90, 0]) cable_plug();
+if (part == "ir_plug") translate([0, 0, BY + c + t]) rotate([-90, 0, 0]) ir_plug();
+if (part == "fitted_ir_plug") ir_plug();
+if (part == "ir_receiver") q_(24.94, 30.94, 55.62, 61.22, 8.5, 16.45);
 if (part == "light_pipe") light_pipe(H + top_t - pipe_foot);
 if (part == "all") { base_part(); %lid_part(); color("orange") blanking_plug(plug_wall, plug_h); }
 
@@ -199,20 +237,32 @@ module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0
 module q_(x0, x1, y0, y1, z0, z1) { translate([x0, y0, z_pcb_top + z0]) cube([x1 - x0, y1 - y0, z1 - z0]); }
 module connectors_() {
   q_(55.64, 64.84, -dc_front - 0.10, 14.41 - dc_front + 0.10, 0, 11.01);   // DC socket J2 (9.0 +-0.2 wide, 14.41 long, 11.01 high)
-  if (usb_long) q_(78.08, 87.02, -2.72, 7.28, 0.05, 3.31);                 // USB-C J3 HX L10.0 (metal shell 8.94 x 3.26 mm)
+  if (usb_long) usb_shell(82.55, -2.72);                 // USB-C J3 HX L10.0 (metal shell 8.94 x 3.26 mm, corner radius 1.17)
   else {
     q_(78.08, 87.02, -0.25, 6.95, 0, 3.26);                                // USB-C J3 TYPE-C-31-M-12 (metal shell)
     q_(76.375, 88.725, -3.20, -0.25, -1.62, 4.88);                         // USB-C plug, overmould 12.35 x 6.5 mm (specification maximum), axis 1.63 mm above the board
   }
-  q_(39.85, 49.55, 56.35, 63.65, 0, 5.0);       // slide switch SW1 with lever
-  if (p281) q_(49.54, 59.25, 54.46, 64.97, 0, 7.5);   // button SW2, V2.8.1: 1.499 mm further left, 0.02 mm lower
+  if (!p281) q_(39.85, 49.55, 56.35, 63.65, 0, 5.0);       // slide switch SW1 with lever
+  if (p281) switches_281();
   else q_(51.04, 60.75, 54.48, 64.99, 0, 7.5);       // button SW2
   if (!p281) q_(62.73, 72.44, 54.48, 64.99, 0, 7.5); // button SW3 (up to V2.8)
   q_(2.41, 34.42, 1.16, 9.51, 0, 10.2);         // output terminal blocks J12, J13
-  if (p281) j1_dg636();                          // input terminal block J1 DG636 (stepped body from mini_bauteile.scad)
+  if (p281) { j1_dg636(); q_(24.94, 30.94, 55.62, 61.22, 8.5, 16.45); }   // input terminal block J1 DG636 (stepped body from mini_bauteile.scad)
   else q_(37.98, 54.13, 1.17, 12.01, 0, 12.0);  // input terminal block J1
   q_(19.81, 22.35, 38.05, 53.39, 0, 16.5);      // pin header J11 with six Dupont housings (2.54 x 2.54 x 14 mm on the 2.5 mm insulator)
 }
+module usb_shell(u, y0) { translate([0, y0 + 10, z_pcb_top]) rotate([90, 0, 0]) linear_extrude(10) fr_2d(fr_usb_hx(u), 0); }
+// Switches as stepped bodies (drawings SK12D07VG4 and B3F-3152); the lever is drawn over its whole travel of 2 +-0.2 mm
+module switches_281() {
+  q_(40.354, 49.054, 56.474, 60.874, 0, 4.7);
+  q_(42.604, 46.804, 60.8, 64.874, 1.55, 3.55);
+  q_(50.731, 58.031, 54.654, 60.904, 0, 7.4);
+  translate([54.381, 60.8, z_pcb_top + 4.0]) rotate([-90, 0, 0]) cylinder(d = 3.5, h = 2.2, $fn = 64);
+  q_(53.181, 55.581, 62.9, 64.804, 2.8, 5.2);
+}
+// Parts of the bottom and top edge, solid sum body for the moving-in checks (lift = mm above the final position)
+lift = 0;
+module lifted_() { translate([0, 0, lift]) { connectors_(); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t - 0.02) rsq(0, 0, BX, BY, R); } }
 // DC plug: overmould 12.5 mm diameter, 12 mm long, resting on the socket front (worst case; the 9.5 mm sleeve normally stops it
 // about 0.5 mm earlier). Only V2.1 .. V2.3 - on V2.4 .. V2.6 the plug stays outside the wall.
 module dc_plug_() {
@@ -240,13 +290,13 @@ if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGree
 // --- checks against the body model of all components (mini_bauteile.scad = V2.8.1 board), only meaningful with board = "V2.8.1" ---
 // Mating parts outside the bottom wall (nominal sizes): USB-C plug overmould 12.35 x 6.5 mm (maximum of the USB-C specification,
 // axis 1.63 mm above the board) from the socket front (2.72 mm beyond the board edge); DC plug overmould d 12.5 mm (axis 6.41 mm above
-// the board) from the outer wall face, 0.13 mm in front of the socket front; wires d 4.5 mm into the terminal blocks (entry centre
+// the board) from the outer wall face, 0.13 mm in front of the socket front; wires d 4.5 mm (V2.8.1: outputs d 3.6 mm, width of the wire entry) into the terminal blocks (entry centre
 // 2.8 mm above the board for 1729131 and 5.6 mm for KF128-7.5-2P, body models); V2.8.1: two wires d 5.5 mm (4 mm2 with ferrule)
 // 6.0 mm above the board into the DG636 (wire entries 4.0 .. 10.5 mm, as Max J21), up to the body front 1.255 mm beyond the board edge.
 module mating_plugs_() {
   translate([82.55 - 12.35 / 2, -2.72 - 12, z_pcb_top + 1.63 - 6.5 / 2]) cube([12.35, 12, 6.5]);
   translate([dc_x, -c - t - 0.001, z_pcb_top + dc_axis]) rotate([90, 0, 0]) cylinder(d = 12.5, h = 20, $fn = 64);
-  for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75]) translate([x, -20, z_pcb_top + 2.8]) rotate([-90, 0, 0]) cylinder(d = 4.5, h = 21.4, $fn = 24);
+  for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75]) translate([x, -20, z_pcb_top + 2.95]) rotate([-90, 0, 0]) cylinder(d = p281 ? 3.6 : 4.5, h = 21.2, $fn = 24);
   if (p281) for (x = [42.672, 50.292]) translate([x, -20, z_pcb_top + 6.0]) rotate([-90, 0, 0]) cylinder(d = 5.5, h = 20 - 1.255, $fn = 24);
   else for (x = [42.732, 50.232]) translate([x, -20, z_pcb_top + 5.6]) rotate([-90, 0, 0]) cylinder(d = 4.5, h = 21.4, $fn = 24);
 }
@@ -270,3 +320,8 @@ if (part == "check_tools")        intersection() { tools_(); union() { lid_part(
 if (part == "check_pipes")        intersection() { pipes_(); union() { components_no_led(); intersection() { enclosure_(); below_lid_plate_(); } } }
 if (part == "view_v28")      { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color([0.72, 0.73, 0.76]) lid_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
 if (part == "view_open_v28") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+
+// Moving in: board with connectors lifted against the base; hood lifted against board and base
+if (part == "check_in_board") intersection() { base_part(); lifted_(); }
+if (part == "check_in_hood")  intersection() { translate([0, 0, lift]) lid_part(); union() { base_part(); connectors_(); } }
+if (part == "check_lift_wired") intersection() { translate([0, 0, lift]) lid_part(); mating_plugs_(); }      // hood off with wires and plugs connected
