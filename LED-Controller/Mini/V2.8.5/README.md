@@ -7,7 +7,7 @@
 V2.8.5 is a revision of the [LED-Controller Mini](../README.md) with a soldered ESP32-S3 module (ESP32-S3-WROOM-1-N8R2). It is based on [V2.8.4](../V2.8.4/README.md). Date of the revision: 2026-12-28.
 
 > [!WARNING]
-> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. **Replaced by [V2.8.6](../V2.8.6/README.md)**, which corrects two narrow copper places at Q11 and C5.
 >
 > **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
 
@@ -159,7 +159,7 @@ Die V2.8.5 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 
 > **⚠️ Warnung**
 >
-> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. **Ersetzt durch die [V2.8.6](../V2.8.6/README.md#deutsch)**, die zwei schmale Kupferstellen an Q11 und C5 behebt.
 >
 > **Kupferstärke für die Bestellung: 2 oz auf den Außenlagen und auf den Innenlagen.** Die Platine ist für diese Kupferstärke ausgelegt. Einzelheiten stehen in der [README der Fertigungsdateien](manufacturing/README.md#deutsch).
 

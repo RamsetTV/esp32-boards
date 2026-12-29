@@ -9,7 +9,7 @@ V2.6.1 is the last revision of the [LED-Controller Lite Dev](../README.md) with 
 > [!WARNING]
 > **Do not build this board any more. The current version is the [Lite](../../Lite/README.md).** This is the last revision of the discontinued Lite Dev. It corrects the faults that a check found in V2.6.0 (see [Changes from V2.6.0](#changes-from-v260)).
 >
-> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is discontinued and replaced by the [Lite](../../Lite/README.md). **Possible solder bridge at pad 5 of U5: check this place before powering the board.**
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is discontinued and replaced by the [Lite](../../Lite/README.md). **Replaced by [V2.6.2](../V2.6.2/README.md)**, which corrects the distance at pad 5 of U5. **Possible solder bridge at pad 5 of U5: check this place before powering the board.**
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
@@ -158,7 +158,7 @@ Die V2.6.1 ist die letzte Fassung des [LED-Controllers Lite Dev](../README.md#de
 >
 > **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../../Lite/README.md#deutsch).** Dies ist die letzte Fassung der eingestellten Lite Dev. Sie berichtigt die Fehler, die eine Prüfung an der V2.6.0 gefunden hat (siehe „Änderungen gegenüber der V2.6.0“).
 >
-> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist eingestellt und durch die [Lite](../../Lite/README.md#deutsch) ersetzt. **Mögliche Lötbrücke an Pad 5 von U5: diese Stelle vor dem Einschalten prüfen.**
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist eingestellt und durch die [Lite](../../Lite/README.md#deutsch) ersetzt. **Ersetzt durch die [V2.6.2](../V2.6.2/README.md#deutsch)**, die den Abstand an Pad 5 von U5 berichtigt. **Mögliche Lötbrücke an Pad 5 von U5: diese Stelle vor dem Einschalten prüfen.**
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>

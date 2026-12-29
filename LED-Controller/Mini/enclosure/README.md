@@ -22,6 +22,7 @@ Each revision of the [LED-Controller Mini](../README.md) has its own folder `enc
 | V2.8.3 | [`V2.8.3/enclosure/`](../V2.8.3/enclosure/README.md) | design | Same files as V2.8.1. |
 | V2.8.4 | [`V2.8.4/enclosure/`](../V2.8.4/enclosure/README.md) | design | Same files as V2.8.1. |
 | V2.8.5 | [`V2.8.5/enclosure/`](../V2.8.5/enclosure/README.md) | design | Same files as V2.8.1. |
+| V2.8.6 | [`V2.8.6/enclosure/`](../V2.8.6/enclosure/README.md) | design | Same files as V2.8.1. |
 
 ## Licence
 
@@ -56,6 +57,7 @@ Jede Fassung des [LED-Controller Mini](../README.md#deutsch) hat einen eigenen O
 | V2.8.3 | [`V2.8.3/enclosure/`](../V2.8.3/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
 | V2.8.4 | [`V2.8.4/enclosure/`](../V2.8.4/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
 | V2.8.5 | [`V2.8.5/enclosure/`](../V2.8.5/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
+| V2.8.6 | [`V2.8.6/enclosure/`](../V2.8.6/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
 
 ## Lizenz
 

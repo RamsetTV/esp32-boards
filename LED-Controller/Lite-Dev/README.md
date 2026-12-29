@@ -17,11 +17,11 @@ The LED-Controller Lite Dev controls up to four addressable LED strips with a su
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.1/README.md">V2.6.1</a></td><td align="center">2026‑12‑28</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.6.1/schematic/">Schematic</a> · <a href="V2.6.1/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.1/firmware/README.md">Firmware</a> · <a href="V2.6.1/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V2.6.2/README.md">V2.6.2</a></td><td align="center">2026‑12‑29</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6.2/schematic/">Schematic</a> · <a href="V2.6.2/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.2/firmware/README.md">Firmware</a> · <a href="V2.6.2/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Lite-Dev_V2.6.1_3d.png" alt="3D view of the LED-Controller Lite Dev V2.6.1" width="640">
+<img src="../images/LED-Controller-Lite-Dev_V2.6.2_3d.png" alt="3D view of the LED-Controller Lite Dev V2.6.2" width="640">
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
 
@@ -30,16 +30,16 @@ The LED-Controller Lite Dev controls up to four addressable LED strips with a su
 
 Until 2026-11-25 the name of the board was "Light", and until 2026-12-10 it was "Lite". Since 2026-12-10 the addition "Dev" marks the variant with a plug-in ESP32 DevKit; the variant with a soldered ESP32-S3 module is the [Lite](../Lite/README.md) (formerly "Lite S3"). Older files, the schematics, the manufacturing data and the text printed on the board still use the earlier names: "Light" up to V2.4.0 and "Lite" on V2.5.0.
 
-> **⚠️ Do not build this board any more. The current version is the [Lite](../Lite/README.md).** The last revision of the Lite Dev is [V2.6.1](V2.6.1/README.md). It corrects the faults that a check found in V2.6.0: poorly connected thermal pads of the voltage regulators and wrong solder pads at the measuring resistor. The older revisions have not been checked for these faults.
+> **⚠️ Do not build this board any more. The current version is the [Lite](../Lite/README.md).** The last revision of the Lite Dev is [V2.6.2](V2.6.2/README.md). It corrects the faults that checks found in V2.6.0 and V2.6.1: poorly connected thermal pads of the voltage regulators, wrong solder pads at the measuring resistor and a track too close to a pad of U5. The older revisions have not been checked for these faults.
 
-**Discontinued.** The Lite Dev with a plug-in ESP32 DevKit is replaced by the [Lite](../Lite/README.md). The Lite has a soldered ESP32-S3 module with an onboard USB-C port, a switching regulator for the 3.3 V supply, a 12 V supply for the fan and status LEDs that the firmware can dim. The revisions V2.0.0 to V2.6.1 stay online, but they are not recommended for new builds.
+**Discontinued.** The Lite Dev with a plug-in ESP32 DevKit is replaced by the [Lite](../Lite/README.md). The Lite has a soldered ESP32-S3 module with an onboard USB-C port, a switching regulator for the 3.3 V supply, a 12 V supply for the fan and status LEDs that the firmware can dim. The revisions V2.0.0 to V2.6.2 stay online, but they are not recommended for new builds.
 
 </details>
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.6.1 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.6.2 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -96,7 +96,8 @@ Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links
 | [V2.4.0](V2.4.0/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware settings and firmware images, enclosure | XT60 connector and DC socket moved outward, so that their front faces are nearly level with the outer side of the enclosure wall (0.15 mm behind it, already contained in the manufacturing data of V2.3.0 in this repository) |
 | [V2.5.0](V2.5.0/README.md) | 2026‑11‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware settings and firmware images, enclosure | microphone connectors and fan connector moved away from the ESP32 module, so that a round microphone module fits next to the module |
 | [V2.6.0](V2.6.0/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, enclosure, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna, also for a DevKitC with the wide module; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the DC socket J2; text printed on the board in English |
-| [V2.6.1](V2.6.1/README.md) | 2026‑12‑28 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | last revision; thermal pads of the regulators U10 and U11 connected over an area, solder pads and measuring lines of the measuring resistor RS1 according to the datasheet; values printed on the board: 6 A in total, main fuse 7.5 A |
+| [V2.6.1](V2.6.1/README.md) | 2026‑12‑28 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | thermal pads of the regulators U10 and U11 connected over an area, solder pads and measuring lines of the measuring resistor RS1 according to the datasheet; values printed on the board: 6 A in total, main fuse 7.5 A |
+| [V2.6.2](V2.6.2/README.md) | 2026‑12‑29 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure, schematic | last revision; larger distance between the 3.3 V track and the pad at U5, no print in the solder mask opening at U17; circuit, parts and firmware as in V2.6.1 |
 | [Lite V2.7.0](../Lite/V2.7.0/README.md) | 2026‑12‑08 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | see the page [Lite](../Lite/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit; newest revision: [V2.8.8](../Lite/V2.8.8/README.md) |
 
 <table>
@@ -109,7 +110,7 @@ Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links
 </tr>
 </table>
 
-The revisions V2.0.0 to V2.6.1 with a plug-in ESP32 DevKit are discontinued and replaced by the [Lite](../Lite/README.md). They are not developed further and are not recommended for new builds.
+The revisions V2.0.0 to V2.6.2 with a plug-in ESP32 DevKit are discontinued and replaced by the [Lite](../Lite/README.md). They are not developed further and are not recommended for new builds.
 
 ## Known Issues
 
@@ -197,11 +198,11 @@ Der LED-Controller Lite Dev steuert bis zu vier adressierbare LED-Streifen mit e
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.1/README.md#deutsch">V2.6.1</a></td><td align="center">28.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.1/schematic/">Schaltplan</a> · <a href="V2.6.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.1/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V2.6.2/README.md#deutsch">V2.6.2</a></td><td align="center">29.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.2/schematic/">Schaltplan</a> · <a href="V2.6.2/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.2/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.2/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Lite-Dev_V2.6.1_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6.1" width="640">
+<img src="../images/LED-Controller-Lite-Dev_V2.6.2_3d.png" alt="3D-Ansicht des LED-Controllers Lite Dev V2.6.2" width="640">
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
 
@@ -210,16 +211,16 @@ Der LED-Controller Lite Dev steuert bis zu vier adressierbare LED-Streifen mit e
 
 Bis zum 25.11.2026 hieß die Platine „Light“, bis zum 10.12.2026 „Lite“. Seit dem 10.12.2026 kennzeichnet der Zusatz „Dev“ die Variante mit gestecktem ESP32 DevKit; die Variante mit aufgelötetem ESP32-S3-Modul ist die [Lite](../Lite/README.md#deutsch) (früher „Lite S3“). Ältere Dateien, die Schaltpläne, die Fertigungsdaten und der Aufdruck auf der Platine verwenden noch die früheren Namen: „Light“ bis V2.4.0 und „Lite“ auf der V2.5.0.
 
-> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../Lite/README.md#deutsch).** Die letzte Fassung der Lite Dev ist die [V2.6.1](V2.6.1/README.md#deutsch). Sie berichtigt die Fehler, die eine Prüfung an der V2.6.0 gefunden hat: schlecht angebundene Wärmepads der Spannungsregler und falsche Lötpads am Messwiderstand. Die älteren Fassungen sind auf diese Fehler nicht geprüft.
+> **⚠️ Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../Lite/README.md#deutsch).** Die letzte Fassung der Lite Dev ist die [V2.6.2](V2.6.2/README.md#deutsch). Sie berichtigt die Fehler, die Prüfungen an der V2.6.0 und der V2.6.1 gefunden haben: schlecht angebundene Wärmepads der Spannungsregler, falsche Lötpads am Messwiderstand und eine Bahn zu nah an einem Pad von U5. Die älteren Fassungen sind auf diese Fehler nicht geprüft.
 
-**Eingestellt.** Die Lite Dev mit gestecktem ESP32 DevKit wird durch die [Lite](../Lite/README.md#deutsch) ersetzt. Die Lite hat ein aufgelötetes ESP32-S3-Modul mit Onboard-USB-C-Anschluss, einen Schaltregler für die 3,3-V-Versorgung, eine 12-V-Versorgung für den Lüfter und Status-LEDs, die die Firmware dimmen kann. Die Fassungen V2.0.0 bis V2.6.1 bleiben online, werden aber für Neubauten nicht empfohlen.
+**Eingestellt.** Die Lite Dev mit gestecktem ESP32 DevKit wird durch die [Lite](../Lite/README.md#deutsch) ersetzt. Die Lite hat ein aufgelötetes ESP32-S3-Modul mit Onboard-USB-C-Anschluss, einen Schaltregler für die 3,3-V-Versorgung, eine 12-V-Versorgung für den Lüfter und Status-LEDs, die die Firmware dimmen kann. Die Fassungen V2.0.0 bis V2.6.2 bleiben online, werden aber für Neubauten nicht empfohlen.
 
 </details>
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.6.1 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.6.2 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -276,7 +277,8 @@ Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 | [V2.4.0](V2.4.0/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | XT60-Anschluss und DC-Buchse nach außen versetzt, sodass ihre Vorderseiten nahezu bündig mit der Außenseite der Gehäusewand sind (0,15 mm dahinter, bereits in den Fertigungsdaten der V2.3.0 in diesem Repository enthalten) |
 | [V2.5.0](V2.5.0/README.md#deutsch) | 26.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware-Einstellungen und Firmware-Images, Gehäuse | Mikrofonanschlüsse und Lüfteranschluss vom ESP32-Modul weg versetzt, sodass ein rundes Mikrofonmodul neben das Modul passt |
 | [V2.6.0](V2.6.0/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an der DC-Buchse J2; Aufdruck auf der Platine englisch |
-| [V2.6.1](V2.6.1/README.md#deutsch) | 28.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | letzte Fassung; Wärmepads der Regler U10 und U11 flächig angebunden, Lötpads und Messleitungen des Messwiderstands RS1 nach Datenblatt; Werte auf der Platine: 6 A gesamt, Hauptsicherung 7,5 A |
+| [V2.6.1](V2.6.1/README.md#deutsch) | 28.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | Wärmepads der Regler U10 und U11 flächig angebunden, Lötpads und Messleitungen des Messwiderstands RS1 nach Datenblatt; Werte auf der Platine: 6 A gesamt, Hauptsicherung 7,5 A |
+| [V2.6.2](V2.6.2/README.md#deutsch) | 29.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse, Schaltplan | letzte Fassung; größerer Abstand zwischen der 3,3-V-Bahn und dem Pad an U5, kein Aufdruck in der Lötstopp-Öffnung an U17; Schaltung, Bauteile und Firmware wie bei der V2.6.1 |
 | [Lite V2.7.0](../Lite/V2.7.0/README.md#deutsch) | 08.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | siehe die Seite [Lite](../Lite/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits; neueste Fassung: [V2.8.8](../Lite/V2.8.8/README.md#deutsch) |
 
 <table>
@@ -289,7 +291,7 @@ Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </tr>
 </table>
 
-Die Fassungen V2.0.0 bis V2.6.1 mit gestecktem ESP32 DevKit sind eingestellt und werden durch die [Lite](../Lite/README.md#deutsch) ersetzt. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen.
+Die Fassungen V2.0.0 bis V2.6.2 mit gestecktem ESP32 DevKit sind eingestellt und werden durch die [Lite](../Lite/README.md#deutsch) ersetzt. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen.
 
 ## Bekannte Fehler
 
