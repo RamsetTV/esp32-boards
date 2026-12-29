@@ -240,6 +240,10 @@ Circuit, parts, part positions, copper, pin assignment, enclosure and the outlin
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware image |
 | [`enclosure/`](enclosure/README.md) | 3D-printed enclosure: OpenSCAD source and STL files |
 
+<a href="enclosure/README.md"><img src="enclosure/DMX-Duo-USB_V1.3.0_enclosure_open.png" alt="3D view of the DMX Duo USB V1.3.0 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -484,5 +488,9 @@ Schaltung, Bauteile, Bauteillagen, Kupfer, Pin-Belegung, Gehäuse und der Umriss
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, die von Hand gelöteten Bauteile und die Optionen für die Bestellung, siehe die [README](manufacturing/README.md) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertiges Firmware-Abbild |
 | [`enclosure/`](enclosure/README.md#deutsch) | 3D-gedrucktes Gehäuse: OpenSCAD-Quelle und STL-Dateien |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/DMX-Duo-USB_V1.3.0_enclosure_open.png" alt="3D-Ansicht: DMX Duo USB V1.3.0 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

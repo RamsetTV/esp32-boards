@@ -238,6 +238,10 @@ Circuit, parts, part positions, pin assignment, enclosure and the outline are th
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, the parts that are soldered by hand and the options for the order, see the [README](manufacturing/README.md). Assembly drawing: [`Assembly_DMX-Mini-USB_V1.4.0_top.pdf`](manufacturing/Assembly_DMX-Mini-USB_V1.4.0_top.pdf) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware image |
 
+<a href="enclosure/README.md"><img src="enclosure/DMX-Mini-USB_V1.4.0_enclosure_open.png" alt="3D view of the DMX Mini USB V1.4.0 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -480,5 +484,9 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss sind di
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`DMX-Mini-USB_V1.4.0_schematic_sheets_A4.pdf`](schematic/DMX-Mini-USB_V1.4.0_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`DMX-Mini-USB_V1.4.0_schematic_overview_A3.pdf`](schematic/DMX-Mini-USB_V1.4.0_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL für JLCPCB und für andere Hersteller, die von Hand zu lötenden Bauteile und die Optionen für die Bestellung, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: [`Assembly_DMX-Mini-USB_V1.4.0_top.pdf`](manufacturing/Assembly_DMX-Mini-USB_V1.4.0_top.pdf) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertiges Firmware-Abbild |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/DMX-Mini-USB_V1.4.0_enclosure_open.png" alt="3D-Ansicht: DMX Mini USB V1.4.0 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

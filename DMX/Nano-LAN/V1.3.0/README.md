@@ -267,6 +267,10 @@ Circuit, parts, part positions, pin assignment, enclosure and the outline are th
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware image |
 | [`enclosure/`](enclosure/README.md) | 3D-printed enclosure (base, lid, light pipe, plunger for the push button): STL print files, OpenSCAD source files and description; status design |
 
+<a href="enclosure/README.md"><img src="enclosure/DMX-Nano-LAN_V1.3.0_enclosure_open.png" alt="3D view of the DMX Nano LAN V1.3.0 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -538,5 +542,9 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss sind di
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`: Gerber-Archiv, BOM und CPL, die von Hand zu lötenden Bauteile und die Optionen für die Bestellung, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan: [`Assembly_DMX-Nano-LAN_V1.3.0_top.pdf`](manufacturing/Assembly_DMX-Nano-LAN_V1.3.0_top.pdf) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertiges Firmware-Abbild |
 | [`enclosure/`](enclosure/README.md#deutsch) | Gehäuse aus dem 3D-Druck (Unterteil, Deckel, Lichtleiter, Stößel für den Taster): STL-Druckdateien, OpenSCAD-Quelldateien und Beschreibung; Status Entwurf |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/DMX-Nano-LAN_V1.3.0_enclosure_open.png" alt="3D-Ansicht: DMX Nano LAN V1.3.0 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

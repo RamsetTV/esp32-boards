@@ -8,16 +8,16 @@ This folder contains the print files, the source files and the description for t
 
 **Prototype, work in progress.** All files in this folder have the status design, like the board revision they belong to. They are not verified by a print.
 
-<img src="DMX-Mini-USB_V1.4.0_enclosure_3d.png" alt="Exploded view: base, board and lid of the enclosure for the DMX Mini USB V1.4.0" width="640">
-
-*Exploded view: base, board with parts, lid. Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
-
 <p>
   <img src="DMX-Mini-USB_V1.4.0_enclosure_open.png" alt="Assembled enclosure of the DMX Mini USB V1.4.0 with a semi-transparent lid" width="49%">
   <img src="DMX-Mini-USB_V1.4.0_enclosure_front.png" alt="Closed enclosure of the DMX Mini USB V1.4.0, seen from the front" width="49%">
 </p>
 
-*Assembled with a semi-transparent lid (left) and closed, seen from the front (right).*
+*3D view of the design, not a photo: assembled with a semi-transparent lid (left) and closed, seen from the front (right).*
+
+<img src="DMX-Mini-USB_V1.4.0_enclosure_3d.png" alt="Exploded view: base, board and lid of the enclosure for the DMX Mini USB V1.4.0" width="640">
+
+*Exploded view: base, board with parts, lid. Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 ## Parts
 
@@ -158,16 +158,16 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind nicht durch einen Druck geprüft.
 
-<img src="DMX-Mini-USB_V1.4.0_enclosure_3d.png" alt="Explosionsansicht: Boden, Platine und Deckel des Gehäuses für den DMX Mini USB V1.4.0" width="640">
-
-*Explosionsansicht: Boden, Platine mit Bauteilen, Deckel. Gerendert aus den STL-Dateien dieses Ordners und aus den Gerber-, Stücklisten- und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Design-Ausnahme) und einfache Körper nach den Datenblättern.*
-
 <p>
   <img src="DMX-Mini-USB_V1.4.0_enclosure_open.png" alt="Zusammengebautes Gehäuse des DMX Mini USB V1.4.0 mit halb durchsichtigem Deckel" width="49%">
   <img src="DMX-Mini-USB_V1.4.0_enclosure_front.png" alt="Geschlossenes Gehäuse des DMX Mini USB V1.4.0 von vorn" width="49%">
 </p>
 
-*Zusammengebaut mit halb durchsichtigem Deckel (links) und geschlossen von vorn (rechts).*
+*3D-Ansicht des Entwurfs, kein Foto: zusammengebaut mit halb durchsichtigem Deckel (links) und geschlossen von vorn (rechts).*
+
+<img src="DMX-Mini-USB_V1.4.0_enclosure_3d.png" alt="Explosionsansicht: Boden, Platine und Deckel des Gehäuses für den DMX Mini USB V1.4.0" width="640">
+
+*Explosionsansicht: Boden, Platine mit Bauteilen, Deckel. Gerendert aus den STL-Dateien dieses Ordners und aus den Gerber-, Stücklisten- und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Design-Ausnahme) und einfache Körper nach den Datenblättern.*
 
 ## Teile
 
