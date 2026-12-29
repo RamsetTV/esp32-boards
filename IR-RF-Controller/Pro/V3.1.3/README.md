@@ -288,6 +288,10 @@ Circuit, all other parts, part positions, pin assignment, enclosure and the outl
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware image; the firmware has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
+<a href="enclosure/README.md"><img src="enclosure/IR-RF-Controller-Pro_V3.1.3_enclosure_assembled.png" alt="3D view of the IR-RF-Controller Pro V3.1.3 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -587,5 +591,9 @@ Schaltung, alle übrigen Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der 
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertiges Firmware-Abbild; auf dieser Fassung der Platine wurde die Firmware noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/IR-RF-Controller-Pro_V3.1.3_enclosure_assembled.png" alt="3D-Ansicht: IR-RF-Controller Pro V3.1.3 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

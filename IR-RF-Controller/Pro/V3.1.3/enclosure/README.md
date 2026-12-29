@@ -8,6 +8,13 @@ This folder contains the print files, the source files and the description for t
 
 **Change of 2026-12-18:** the XLR connectors are now screwed to the front wall, which is their front panel. The openings of the XLR connectors were moved to the axes of the dimension drawings (0.25 mm and 0.18 mm sideways, 0.5 mm upwards).
 
+<p>
+  <img src="IR-RF-Controller-Pro_V3.1.3_enclosure_assembled.png" alt="Board in the enclosure of the IR-RF-Controller Pro V3.1.3, lid semi-transparent" width="49%">
+  <img src="IR-RF-Controller-Pro_V3.1.3_enclosure_assembled_closed.png" alt="Closed enclosure of the IR-RF-Controller Pro V3.1.3, seen from the side with the XLR sockets" width="49%">
+</p>
+
+*3D view of the design, not a photo: board in the enclosure with a semi-transparent lid (left) and closed, seen from the side with the XLR sockets (right). Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
 <img src="IR-RF-Controller-Pro_V3.1.3_enclosure_3d.png" alt="Exploded view of the enclosure parts for the IR-RF-Controller Pro V3.1.3" width="640">
 
 *Exploded view: lid, base and small parts, rendered from the print files of this folder. The board is not shown; the small parts lie next to the enclosure.*
@@ -165,6 +172,13 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 **Prototyp, Work in Progress.** Alle Dateien in diesem Ordner haben wie die Fassung der Platine, zu der sie gehören, den Status Entwurf. Sie sind in ihrem jetzigen Stand nicht durch einen Druck geprüft.
 
 **Änderung vom 2026-12-18:** Die XLR-Anschlüsse sind jetzt an die Frontwand geschraubt, die ihre Frontplatte ist. Die Öffnungen der XLR-Anschlüsse wurden auf die Achsen der Maßzeichnungen verschoben (0,25 mm und 0,18 mm seitlich, 0,5 mm nach oben).
+
+<p>
+  <img src="IR-RF-Controller-Pro_V3.1.3_enclosure_assembled.png" alt="Platine im Gehäuse, IR-RF-Controller Pro V3.1.3, Deckel halb durchsichtig" width="49%">
+  <img src="IR-RF-Controller-Pro_V3.1.3_enclosure_assembled_closed.png" alt="Geschlossenes Gehäuse, IR-RF-Controller Pro V3.1.3, von der Seite mit den XLR-Buchsen" width="49%">
+</p>
+
+*3D-Ansicht des Entwurfs, kein Foto: Platine im Gehäuse mit halb durchsichtigem Deckel (links) und geschlossen, von der Seite mit den XLR-Buchsen (rechts). Gerendert aus den STL-Dateien dieses Ordners und aus Gerber, BOM und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Entwürfe) und einfache Körper nach den Datenblättern.*
 
 <img src="IR-RF-Controller-Pro_V3.1.3_enclosure_3d.png" alt="Explosionsansicht der Gehäuseteile für IR-RF-Controller Pro V3.1.3" width="640">
 
