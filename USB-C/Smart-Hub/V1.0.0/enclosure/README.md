@@ -8,6 +8,13 @@ This folder contains the print files, the source files and the description for t
 
 **Status: design.** The enclosure was only checked on the computer, with the 3D model.
 
+<p>
+  <img src="Smart-Hub_V1.0.0_enclosure_assembled.png" alt="Board in the enclosure of the Smart Hub V1.0.0, lid semi-transparent" width="49%">
+  <img src="Smart-Hub_V1.0.0_enclosure_assembled_closed.png" alt="Closed enclosure of the Smart Hub V1.0.0, front with the four ports" width="49%">
+</p>
+
+*3D view of the design, not a photo: board in the enclosure with a semi-transparent lid (left) and closed, front with the four ports (right). The fan is not shown in the left picture. Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
 <img src="Smart-Hub_V1.0.0_enclosure_exploded.png" alt="Exploded view of the enclosure for the Smart Hub V1.0.0" width="640">
 
 *Exploded view: hood, plunger, fan, board and base. Rendered from the STL files of this folder; the board, the parts and the fan are shown as simple bodies.*
@@ -121,6 +128,13 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [Smart Hub V1.0.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden, einer Haube mit Lüfter und einem Tastenstößel.
 
 **Status: Entwurf.** Das Gehäuse ist nur am Computer geprüft, mit dem 3D-Modell.
+
+<p>
+  <img src="Smart-Hub_V1.0.0_enclosure_assembled.png" alt="Platine im Gehäuse, Smart Hub V1.0.0, Deckel halb durchsichtig" width="49%">
+  <img src="Smart-Hub_V1.0.0_enclosure_assembled_closed.png" alt="Geschlossenes Gehäuse, Smart Hub V1.0.0, Vorderseite mit den vier Ports" width="49%">
+</p>
+
+*3D-Ansicht des Entwurfs, kein Foto: Platine im Gehäuse mit halb durchsichtigem Deckel (links) und geschlossen, Vorderseite mit den vier Ports (rechts). Der Lüfter ist im linken Bild nicht dargestellt. Gerendert aus den STL-Dateien dieses Ordners und aus Gerber, BOM und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Entwürfe) und einfache Körper nach den Datenblättern.*
 
 <img src="Smart-Hub_V1.0.0_enclosure_exploded.png" alt="Explosionsansicht des Gehäuses für den Smart Hub V1.0.0" width="640">
 

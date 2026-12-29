@@ -265,6 +265,10 @@ The parts of the variant for power only, without the data hub, are listed on the
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([PDF](schematic/Smart-Hub_V1.0.0_schematic_sheets_A4.pdf)) and the overview in A3 (seven sheets, one per area of the board) with the parts arranged as on the board ([PDF](schematic/Smart-Hub_V1.0.0_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Gerber archive, BOM and CPL for JLCPCB and for other manufacturers, see the [README](manufacturing/README.md). Assembly drawing: [PDF](manufacturing/Assembly_Smart-Hub_V1.0.0_top.pdf) |
 
+<a href="enclosure/README.md"><img src="enclosure/Smart-Hub_V1.0.0_enclosure_assembled.png" alt="3D view of the Smart Hub V1.0.0 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -535,5 +539,9 @@ Die Bauteile der Variante nur für Strom, ohne Datenhub, stehen auf der [Seite d
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien des 3D-gedruckten Gehäuses |
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([PDF](schematic/Smart-Hub_V1.0.0_schematic_sheets_A4.pdf)) und die Übersicht in A3 (sieben Blätter, je ein Bereich der Platine) mit den Teilen in der Anordnung der Platine ([PDF](schematic/Smart-Hub_V1.0.0_schematic_overview_A3.pdf)) |
 | [`manufacturing/`](manufacturing/) | Gerber-Archiv, Stückliste und Bestückungsliste für JLCPCB und für andere Fertiger, siehe [README](manufacturing/README.md#deutsch). Bestückungsplan: [PDF](manufacturing/Assembly_Smart-Hub_V1.0.0_top.pdf) |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/Smart-Hub_V1.0.0_enclosure_assembled.png" alt="3D-Ansicht: Smart Hub V1.0.0 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

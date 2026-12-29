@@ -8,6 +8,13 @@ This folder contains the print files, the source files and the description for t
 
 **Status: design.** The enclosure was only checked on the computer, with the 3D model.
 
+<p>
+  <img src="USB-C-Guard-60-ECO_V1.2.0_enclosure_assembled.png" alt="Board in the enclosure of the USB-C Guard 60 ECO V1.2.0, lid semi-transparent" width="49%">
+  <img src="USB-C-Guard-60-ECO_V1.2.0_enclosure_assembled_closed.png" alt="Closed enclosure of the USB-C Guard 60 ECO V1.2.0, seen from the side of the plug" width="49%">
+</p>
+
+*3D view of the design, not a photo: board in the enclosure with a semi-transparent lid (left) and closed, seen from the side of the plug (right). Rendered from the STL files of this folder and from the Gerber, BOM and placement files of the board. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+
 <img src="USB-C-Guard-60-ECO_V1.2.0_enclosure_3d.png" alt="Exploded view of the enclosure for the USB-C Guard 60 ECO V1.2.0" width="640">
 
 *Exploded view: lid, board with parts and base. Rendered from the STL files of this folder; board and parts are shown as simple bodies.*
@@ -126,6 +133,13 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [USB-C Guard 60 ECO V1.2.0](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Boden und Deckel rasten ineinander; Schrauben sind nicht nötig.
 
 **Status: Entwurf.** Das Gehäuse ist nur am Computer geprüft, mit dem 3D-Modell.
+
+<p>
+  <img src="USB-C-Guard-60-ECO_V1.2.0_enclosure_assembled.png" alt="Platine im Gehäuse, USB-C Guard 60 ECO V1.2.0, Deckel halb durchsichtig" width="49%">
+  <img src="USB-C-Guard-60-ECO_V1.2.0_enclosure_assembled_closed.png" alt="Geschlossenes Gehäuse, USB-C Guard 60 ECO V1.2.0, von der Seite des Steckers" width="49%">
+</p>
+
+*3D-Ansicht des Entwurfs, kein Foto: Platine im Gehäuse mit halb durchsichtigem Deckel (links) und geschlossen, von der Seite des Steckers (rechts). Gerendert aus den STL-Dateien dieses Ordners und aus Gerber, BOM und Bestückungsdaten der Platine. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Entwürfe) und einfache Körper nach den Datenblättern.*
 
 <img src="USB-C-Guard-60-ECO_V1.2.0_enclosure_3d.png" alt="Explosionsansicht des Gehäuses für den USB-C Guard 60 ECO V1.2.0" width="640">
 

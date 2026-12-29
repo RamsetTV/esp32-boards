@@ -278,6 +278,10 @@ The circuit, the parts, the part positions, the dimensions and the cooling are t
 | [`enclosure/`](enclosure/README.md) | Print files and source files of the 3D-printed enclosure |
 | [`firmware/`](firmware/README.md) | ESPHome configuration, own component and ready-made firmware images |
 
+<a href="enclosure/README.md"><img src="enclosure/USB-C-Guard-240_V1.2.0_enclosure_assembled.png" alt="3D view of the USB-C Guard 240 V1.2.0 in its enclosure" width="320"></a>
+
+*Board in its enclosure, 3D view of the design, not a photo.*
+
 ---
 
 <a name="deutsch" id="deutsch"></a>
@@ -560,5 +564,9 @@ Schaltung, Bauteile, Bauteillagen, Maße und Kühlung sind dieselben wie bei der
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, Stückliste und Bestückungsliste für JLCPCB und für andere Fertiger sowie die Optionen für die Bestellung, siehe [README](manufacturing/README.md#deutsch). Bestückungsplan: [PDF](manufacturing/Assembly_USB-C-Guard-240_V1.2.0_top.pdf) |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien des 3D-gedruckten Gehäuses |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration, eigene Komponente und fertige Firmware-Images |
+
+<a href="enclosure/README.md#deutsch"><img src="enclosure/USB-C-Guard-240_V1.2.0_enclosure_assembled.png" alt="3D-Ansicht: USB-C Guard 240 V1.2.0 im Gehäuse" width="320"></a>
+
+*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>
