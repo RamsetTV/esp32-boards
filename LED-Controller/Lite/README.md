@@ -71,7 +71,7 @@ Not available: Bluetooth (\*13) · LAN / PoE · Thread · Radio 433 / 868 MHz ·
 <sub>*8 Pin header J11 with 3.3 V, GND, I2C (SDA, SCL), IO15 and 5 V.</sub><br>
 <sub>*9 The firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
 <sub>*10 From V2.8.0: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested. From V2.8.1: ESD protection diodes sit directly at the output terminals.</sub><br>
-<sub>*11 XT60 connector and DC socket, both with reverse polarity protection and their own fuse (10 A for the XT60 connector, 5 A for the DC socket).</sub><br>
+<sub>*11 XT60 connector and DC socket, both with reverse polarity protection and their own fuse (10 A for the XT60 connector, 5 A for the DC socket). The nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.</sub><br>
 <sub>*12 USB-C port for installing the firmware; it supplies only the control electronics and not the LED strips. The capacitance at the port (about 57 µF) is above the 10 µF of USB 2.0; a weak port can switch off briefly.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
@@ -212,7 +212,7 @@ Nicht vorhanden: Bluetooth (\*13) · LAN / PoE · Thread · Funk 433 / 868 MHz �
 <sub>*8 Stiftleiste J11 mit 3,3 V, GND, I2C (SDA, SCL), IO15 und 5 V.</sub><br>
 <sub>*9 Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
 <sub>*10 Ab V2.8.0: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet. Ab V2.8.1: ESD-Schutzdioden sitzen unmittelbar an den Ausgangsklemmen.</sub><br>
-<sub>*11 XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz und eigener Sicherung (10 A für den XT60-Anschluss, 5 A für die DC-Buchse).</sub><br>
+<sub>*11 XT60-Anschluss und DC-Buchse, beide mit Verpolungsschutz und eigener Sicherung (10 A für den XT60-Anschluss, 5 A für die DC-Buchse). Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.</sub><br>
 <sub>*12 USB-C-Anschluss zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen. Die Kapazität am Anschluss (rund 57 µF) liegt über den 10 µF von USB 2.0; ein schwacher Anschluss kann kurz abschalten.</sub><br>
 <sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 

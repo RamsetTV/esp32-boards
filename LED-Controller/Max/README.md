@@ -72,7 +72,7 @@ Not available: Bluetooth (\*14) · Power over Ethernet · Thread · Radio 433 / 
 <sub>*8 Pin header J11 with I2C and one GPIO (IO15).</sub><br>
 <sub>*9 The firmware sets the brightness of the status LEDs and of the LEDs of the RJ45 socket; the slide switch SW1 switches the status LEDs off.</sub><br>
 <sub>*10 Protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips. This has not been tested.</sub><br>
-<sub>*11 XT60 connector, screw terminal and DC socket, with reverse polarity protection; the DC socket has its own fuse (5 A).</sub><br>
+<sub>*11 XT60 connector, screw terminal and DC socket, with reverse polarity protection; the DC socket has its own fuse (5 A). The nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuses of the board, so a power supply with overcurrent protection is to be used.</sub><br>
 <sub>*12 USB-C port for installing the firmware; it does not supply the LED strips.</sub><br>
 <sub>*13 Ethernet port (W5500) with an RJ45 socket on the board, in addition to Wi-Fi.</sub><br>
 <sub>*14 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
@@ -209,7 +209,7 @@ Nicht vorhanden: Bluetooth (\*14) · Power over Ethernet · Thread · Funk 433 /
 <sub>*8 Stiftleiste J11 mit I2C und einem GPIO (IO15).</sub><br>
 <sub>*9 Die Firmware stellt die Helligkeit der Status-LEDs und der LEDs der RJ45-Buchse ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab.</sub><br>
 <sub>*10 Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus. Das ist nicht getestet.</sub><br>
-<sub>*11 XT60-Anschluss, Schraubklemme und DC-Buchse, mit Verpolungsschutz; die DC-Buchse hat eine eigene Sicherung (5 A).</sub><br>
+<sub>*11 XT60-Anschluss, Schraubklemme und DC-Buchse, mit Verpolungsschutz; die DC-Buchse hat eine eigene Sicherung (5 A). Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor den Hauptsicherungen der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.</sub><br>
 <sub>*12 USB-C-Anschluss zur Installation der Firmware; er versorgt die LED-Streifen nicht.</sub><br>
 <sub>*13 Ethernet-Anschluss (W5500) mit RJ45-Buchse auf der Platine, zusätzlich zum WLAN.</sub><br>
 <sub>*14 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>

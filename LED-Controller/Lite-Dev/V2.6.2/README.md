@@ -113,6 +113,7 @@ Circuit, parts, part positions, pin assignment, firmware, enclosure and the outl
 
 ## Known limits
 
+- **Supply voltage:** The nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
 - The reverse polarity protection circuits U1 and U2 (LM74700) have no capacitor at their output. The datasheet asks for at least 100 nF.
 - The input capacitors C32 and C33 of the 5 V converter U10 have an effective capacitance of about 3.8 µF at 24 V. The datasheet asks for at least 4.7 µF; at 12 V this value is reached. The capacitor C34 at the input pin has 100 nF instead of 220 nF. The values are calculated.
 - The 3.3 V regulator U11 becomes warm: at an assumed power loss of 0.8 W (about 0.47 A) its thermal pad is by calculation about 62 K warmer than the air at the board, and the chip about 12 K more. Up to about 35 °C air temperature at the board, a reserve of 15 K remains to the limit of 125 °C.
@@ -252,6 +253,7 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Firmware, Gehäuse und der Umri
 
 ## Bekannte Grenzen
 
+- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
 - Die Verpolschutz-Bausteine U1 und U2 (LM74700) haben keinen Kondensator am Ausgang. Das Datenblatt verlangt mindestens 100 nF.
 - Die Eingangskondensatoren C32 und C33 des 5-V-Wandlers U10 haben bei 24 V eine wirksame Kapazität von etwa 3,8 µF. Das Datenblatt verlangt mindestens 4,7 µF; bei 12 V wird dieser Wert erreicht. Der Kondensator C34 am Eingangsstift hat 100 nF statt 220 nF. Die Werte sind gerechnet.
 - Der 3,3-V-Regler U11 wird warm: Bei angenommenen 0,8 W Verlustleistung (etwa 0,47 A) ist sein Wärmepad laut Rechnung etwa 62 K wärmer als die Luft an der Platine, der Chip noch etwa 12 K mehr. Bis etwa 35 °C Lufttemperatur an der Platine bleiben 15 K Reserve zur Grenze von 125 °C.

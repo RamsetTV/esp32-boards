@@ -83,6 +83,8 @@ V2.6.4 is a revision of the [LED-Controller Nano](../README.md) with a soldered 
 
 ## Ratings
 
+**Supply voltage:** The nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the fuse F1 of the board, so a power supply with overcurrent protection is to be used.
+
 Input 12–24 V. Calculated continuous output current (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 3 A, with a 4 A fuse. The board has no current measurement; the firmware limits the brightness only by an estimate of the current (see the [README of the firmware](firmware/README.md)). Semiconductors keep 15 K below their limit, the fuse follows the manufacturer's derating. Keep the data line to the first LED at most about 1.5 m long.
 
 **USB and the 12–24 V supply must not be connected at the same time.** If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).
@@ -210,6 +212,8 @@ Die V2.6.4 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 <!-- /checks -->
 
 ## Belastbarkeit
+
+**Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Sicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
 
 Eingang 12–24 V. Gerechneter Dauerstrom am Ausgang (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 3 A, Sicherung 4 A. Die Platine hat keine Strommessung; die Firmware begrenzt die Helligkeit nur nach einer Schätzung des Stroms (siehe die [README der Firmware](firmware/README.md#deutsch)). Halbleiter halten 15 K Abstand zu ihrer Grenze, die Sicherung folgt dem Derating des Herstellers. Die Datenleitung bis zur ersten LED höchstens etwa 1,5 m lang.
 

@@ -113,7 +113,7 @@ Faults of older revisions that are corrected in a later revision:
 Limits that apply to all revisions:
 
 - **Fuse:** the fuse holder F1 is made for blade fuses of the type Mini. A fuse of 4 A is used. The DC socket is the only input. It is designed for 5 A according to its part number (DC-005K-5A-2.0). Its datasheet does not state a current value.
-- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V.
+- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the fuse F1 of the board, so a power supply with overcurrent protection is to be used.
 - **Operation with 5 V:** with a 5 V power supply, the level shifter receives about 4.5 V. This is the lower limit of its supply range (4.5 to 5.5 V).
 - **No buffer capacitor:** the board has no electrolytic capacitor at the input. For a long LED strip, a capacitor of 470 to 1000 µF is recommended directly at the start of the strip.
 
@@ -272,7 +272,7 @@ Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
 Grenzen, die für alle Fassungen gelten:
 
 - **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Es wird eine Sicherung mit 4 A eingesetzt. Die DC-Buchse ist der einzige Eingang. Sie ist laut ihrer Typenbezeichnung für 5 A ausgelegt (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
-- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V.
+- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Sicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
 - **Betrieb mit 5 V:** Mit einem 5-V-Netzteil erhält der Pegelwandler etwa 4,5 V. Das ist die untere Grenze seines Versorgungsbereichs (4,5 bis 5,5 V).
 - **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
 
