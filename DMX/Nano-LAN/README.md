@@ -55,7 +55,7 @@ Not available: Second DMX channel · Relay, infrared, radio · Bluetooth (\*13).
 
 <sub>*1 The DMX port has its own isolated 5 V supply and is galvanically separated from the rest of the board; the bus lines A and B have series resistors and a protection diode against overvoltage.</sub><br>
 <sub>*2 The firmware selects the direction; after every start the port receives.</sub><br>
-<sub>*3 One XLR3 socket, female.</sub><br>
+<sub>*3 One XLR3 socket, female. **Do not fit a screw in the lower right ear of the XLR socket next to the LAN socket, and do not use a metal front panel: either can connect the LAN shield to the isolated DMX ground.**</sub><br>
 <sub>*4 Set with a jumper; the firmware can neither read nor change it.</sub><br>
 <sub>*5 Ethernet 10/100 Mbit/s through an RJ45 socket.</sub><br>
 <sub>*6 IEEE 802.3af through the RJ45 socket, PoE module with an output of 5 V; PoE has priority over USB-C, and the switch-over needs no firmware.</sub><br>
@@ -158,7 +158,7 @@ Nicht vorhanden: Zweiter DMX-Kanal · Relais, Infrarot, Funk · Bluetooth (\*13)
 
 <sub>*1 Der DMX-Anschluss hat eine eigene, galvanisch getrennte 5-V-Versorgung und ist galvanisch vom Rest der Platine getrennt; die Busleitungen A und B haben Vorwiderstände und eine Schutzdiode gegen Überspannung.</sub><br>
 <sub>*2 Die Firmware wählt die Richtung; nach jedem Start empfängt der Anschluss.</sub><br>
-<sub>*3 Eine XLR3-Buchse, weiblich.</sub><br>
+<sub>*3 Eine XLR3-Buchse, weiblich. **In das untere rechte Ohr der XLR-Buchse neben der LAN-Buchse keine Schraube setzen und keine Frontplatte aus Metall verwenden: Beides kann den LAN-Schirm mit der isolierten DMX-Masse verbinden.**</sub><br>
 <sub>*4 Mit einer Steckbrücke gesetzt; die Firmware kann ihn weder lesen noch ändern.</sub><br>
 <sub>*5 Ethernet 10/100 Mbit/s über eine RJ45-Buchse.</sub><br>
 <sub>*6 IEEE 802.3af über die RJ45-Buchse, PoE-Modul mit 5 V Ausgangsspannung; PoE hat Vorrang vor USB-C, die Umschaltung braucht keine Firmware.</sub><br>
