@@ -148,6 +148,7 @@ Only the designators of connectors, jumpers, push buttons, integrated circuits a
 - The bus lines A and B go through resistors of 4.7 ohm to the XLR socket J2, which has a protection diode PSM712.
 - The isolation barrier between the logic side and the DMX side is a free band of 3.0 mm in the copper layers. The DC/DC converter, the ISO3088 and one ceramic capacitor (270 pF, 2 kV, not a safety-certified type) cross it.
 - All three mounting holes are connected to GND of the logic side; none of them is on the DMX side.
+- **Do not fit a screw in the lower right ear of the XLR socket next to the LAN socket, and do not use a metal front panel: either can connect the LAN shield to the isolated DMX ground.** The printed enclosure of this project is made of plastic and leaves this ear free.
 - **Known limit of the design:** in a permanent short circuit between A and B while the board is sending, the ISO3088 limits the current and switches off thermally. In the worst case the series resistors of 4.7 ohm (rated 0.33 W) carry about 0.19 W, which is 57 % of their rated power (calculated). This is to be measured on the first sample.
 - Only one DMX controller may send on a DMX line. The termination is set only at the last device of a line.
 
@@ -372,6 +373,7 @@ Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, 
 - Die Busleitungen A und B führen über Widerstände von 4,7 Ohm zur XLR-Buchse J2, die eine Schutzdiode PSM712 hat.
 - Die Trennstrecke zwischen der Logikseite und der DMX-Seite ist ein freies Band von 3,0 mm in den Kupferlagen. Der DC/DC-Wandler, der ISO3088 und ein Keramikkondensator (270 pF, 2 kV, kein sicherheitszertifiziertes Bauteil) überbrücken es.
 - Alle drei Befestigungslöcher sind mit GND der Logikseite verbunden; keines liegt auf der DMX-Seite.
+- **In das untere rechte Ohr der XLR-Buchse neben der LAN-Buchse keine Schraube setzen und keine Frontplatte aus Metall verwenden: Beides kann den LAN-Schirm mit der isolierten DMX-Masse verbinden.** Das gedruckte Gehäuse dieses Projekts ist aus Kunststoff und lässt dieses Ohr frei.
 - **Bekannte Grenze des Entwurfs:** Bei einem Dauerkurzschluss zwischen A und B während des Sendens begrenzt der ISO3088 den Strom und schaltet thermisch ab. Im ungünstigsten Fall führen die Längswiderstände von 4,7 Ohm (0,33 W) etwa 0,19 W, das sind 57 % ihrer Nennleistung (gerechnet). Dies ist am ersten Muster zu messen.
 - Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden. Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
 

@@ -130,6 +130,7 @@ Only the designators of connectors, jumpers, push buttons, integrated circuits a
 - The bus lines A and B go through resistors of 10 ohm to the two XLR sockets. Each socket has a protection diode PSM712.
 - The isolation barrier between the logic side and the DMX side is a free band in the copper layers. The DC/DC converter and the ISO3088 cross it.
 - The mounting hole H3 at the left edge above the XLR5 socket J3 is connected to the isolated ground of the DMX side (GND_ISO). The other three mounting holes are connected to GND. The holes are plated. The screws must therefore not all be connected to one common metal part (for example a metal enclosure or a metal mounting plate); otherwise the isolation is bridged.
+- **Do not fit a screw in the lower right ear of the XLR socket next to the LAN socket, and do not use a metal front panel: either can connect the LAN shield to the isolated DMX ground.** The printed enclosure of this project is made of plastic and leaves this ear free.
 - **Known limit of the design:** in a permanent short circuit between A and B while the board is sending, the ISO3088 limits the current and switches off thermally. In the worst case the series resistors of 10 ohm (rated 0.33 W) are loaded above their rated power. This is to be measured on the first sample.
 - Only one DMX controller may send on a DMX line. The termination is set only at the last device of a line.
 
@@ -329,6 +330,7 @@ Auf der Platine sind nur die Bezeichner der Anschlüsse, Steckbrücken, Taster, 
 - Die Busleitungen A und B führen über Widerstände von 10 Ohm zu den beiden XLR-Buchsen. Jede Buchse hat eine Schutzdiode PSM712.
 - Die Trennstrecke zwischen der Logikseite und der DMX-Seite ist ein freies Band in den Kupferlagen. Der DC/DC-Wandler und der ISO3088 überbrücken es.
 - Das Befestigungsloch H3 am linken Rand oberhalb der XLR5-Buchse J3 ist mit der getrennten Masse der DMX-Seite (GND_ISO) verbunden. Die anderen drei Befestigungslöcher sind mit GND verbunden. Die Bohrungen sind durchkontaktiert. Die Schrauben dürfen deshalb nicht alle mit einem gemeinsamen Metallteil verbunden sein (zum Beispiel einem Metallgehäuse oder einer Montageplatte aus Metall); sonst ist die Trennung überbrückt.
+- **In das untere rechte Ohr der XLR-Buchse neben der LAN-Buchse keine Schraube setzen und keine Frontplatte aus Metall verwenden: Beides kann den LAN-Schirm mit der isolierten DMX-Masse verbinden.** Das gedruckte Gehäuse dieses Projekts ist aus Kunststoff und lässt dieses Ohr frei.
 - **Bekannte Grenze des Entwurfs:** Bei einem Dauerkurzschluss zwischen A und B während des Sendens begrenzt der ISO3088 den Strom und schaltet thermisch ab. Im ungünstigsten Fall werden die Längswiderstände von 10 Ohm (0,33 W) über ihrer Nennleistung belastet. Dies ist am ersten Muster zu messen.
 - Auf einer DMX-Leitung darf nur ein DMX-Steuergerät senden. Der Abschluss wird nur am letzten Gerät einer Leitung gesetzt.
 
