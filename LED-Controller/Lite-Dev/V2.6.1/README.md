@@ -9,7 +9,7 @@ V2.6.1 is the last revision of the [LED-Controller Lite Dev](../README.md) with 
 > [!WARNING]
 > **Do not build this board any more. The current version is the [Lite](../../Lite/README.md).** This is the last revision of the discontinued Lite Dev. It corrects the faults that a check found in V2.6.0 (see [Changes from V2.6.0](#changes-from-v260)).
 >
-> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is discontinued and replaced by the [Lite](../../Lite/README.md).
+> **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works. The Lite Dev is discontinued and replaced by the [Lite](../../Lite/README.md). **Possible solder bridge at pad 5 of U5: check this place before powering the board.**
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
@@ -63,7 +63,7 @@ V2.6.1 is the last revision of the [LED-Controller Lite Dev](../README.md) with 
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*3</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*3</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -76,7 +76,7 @@ V2.6.1 is the last revision of the [LED-Controller Lite Dev](../README.md) with 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Checked part by part on an earlier state of the board; for this revision the changed places were checked again. The remaining deviations from the datasheets are listed under [Known limits](#known-limits).</sub><br>
 <sub>*2 The thermal paths of the regulators U10 and U11 are calculated for this revision, all other values for an earlier state. The limit is 6 A in total with the air inside the enclosure at up to 45 °C. The values are calculated, not measured.</sub><br>
-<sub>*3 Pending for this revision. The DFM check of JLCPCB has not run for this board. My own calculation with the limits of JLCPCB for 1 oz copper finds no violation at copper, holes, annular rings and solder mask webs. Two small places are unchanged from V2.6.0: the print reaches slightly into the solder mask opening at U17, and one opening at U5 is 0.08 mm instead of 0.09 mm away from other copper.</sub>
+<sub>*3 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness, 1 oz copper outside and 0.5 oz inside, which matches this board; the limits were also checked directly in the Gerber files. The limits stated by JLCPCB for copper of different nets, holes, annular rings, solder mask webs and outline are met, with one exception: the solder mask opening at pad 5 of U5 (I2C_SCL) is only 0.079 mm away from the neighbouring 3.3 V track; JLCPCB states at least 0.09 mm. A solder bridge is possible there. After soldering, this place has to be checked before the board is powered. The print reaches slightly into the opening of one pad at U17. The solder mask must not be ordered in black or white, because the narrowest web is 0.118 mm wide. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub>
 
 </details>
 <!-- /checks -->
@@ -158,7 +158,7 @@ Die V2.6.1 ist die letzte Fassung des [LED-Controllers Lite Dev](../README.md#de
 >
 > **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Lite](../../Lite/README.md#deutsch).** Dies ist die letzte Fassung der eingestellten Lite Dev. Sie berichtigt die Fehler, die eine Prüfung an der V2.6.0 gefunden hat (siehe „Änderungen gegenüber der V2.6.0“).
 >
-> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist eingestellt und durch die [Lite](../../Lite/README.md#deutsch) ersetzt.
+> **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Lite Dev ist eingestellt und durch die [Lite](../../Lite/README.md#deutsch) ersetzt. **Mögliche Lötbrücke an Pad 5 von U5: diese Stelle vor dem Einschalten prüfen.**
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
@@ -212,7 +212,7 @@ Die V2.6.1 ist die letzte Fassung des [LED-Controllers Lite Dev](../README.md#de
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*3</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*3</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -225,7 +225,7 @@ Die V2.6.1 ist die letzte Fassung des [LED-Controllers Lite Dev](../README.md#de
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Teil für Teil geprüft an einem früheren Stand der Platine; für diese Fassung sind die geänderten Stellen nachgeprüft. Die verbliebenen Abweichungen von den Datenblättern stehen unter „Bekannte Grenzen“.</sub><br>
 <sub>*2 Für diese Fassung gerechnet sind die Wärmewege der Regler U10 und U11, alle übrigen Werte für einen früheren Stand. Die Grenze sind 6 A gesamt bei Luft im Gehäuse bis 45 °C. Die Werte sind gerechnet, nicht gemessen.</sub><br>
-<sub>*3 Für diese Fassung noch ausstehend. Die DFM-Prüfung von JLCPCB ist für diese Platine nicht gelaufen. Meine eigene Rechnung mit den Grenzwerten von JLCPCB für 1 oz Kupfer findet keinen Verstoß bei Kupfer, Bohrungen, Restringen und Lötstoppstegen. Zwei Kleinstellen sind unverändert aus der V2.6.0: Der Aufdruck reicht bei U17 etwas in die Lötstopp-Öffnung, und eine Öffnung an U5 ist 0,08 statt 0,09 mm von anderem Kupfer entfernt.</sub>
+<sub>*3 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke, 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine; die Grenzwerte sind zusätzlich direkt an den Gerber-Dateien geprüft. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Restringe, Lötstoppstege und Umriss sind eingehalten, mit einer Ausnahme: Die Lötstopp-Öffnung an Pad 5 von U5 (I2C_SCL) liegt nur 0,079 mm neben der benachbarten 3,3-V-Bahn; JLCPCB nennt mindestens 0,09 mm. Dort ist eine Lötbrücke möglich. Nach dem Löten ist diese Stelle zu prüfen, bevor die Platine Spannung bekommt. Der Aufdruck reicht an U17 etwas in die Öffnung eines Pads. Der Lötstopplack darf nicht in Schwarz oder Weiß bestellt werden, weil der schmalste Steg 0,118 mm breit ist. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub>
 
 </details>
 <!-- /checks -->

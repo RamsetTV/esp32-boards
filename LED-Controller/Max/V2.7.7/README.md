@@ -63,7 +63,7 @@ V2.7.7 is a revision of the [LED-Controller Max](../README.md). It is based on [
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -75,7 +75,7 @@ V2.7.7 is a revision of the [LED-Controller Max](../README.md). It is based on [
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts taken over from V2.7.3 were checked without deviation. The semiconductors, the fuse and the resistor R87 added in V2.7.4 were checked against their datasheets.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.7.6; its results led to this revision. Since then the following has changed: the diameter of 45 vias, the position of 10 of them, and the printed marks for pin 1 of Q25 and U17.</sub><br>
+<sub>*2 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness and 1 oz copper. This board has 2 oz; the values for it were checked in the Gerber files. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. No message requires a change to the board. For the copper ring of vias at 2 oz JLCPCB states no value; the smallest one here is 0.10 mm. To be selected for the order: 2 oz copper on all layers, see the [manufacturing page](manufacturing/README.md).</sub><br>
 <sub>*3 Calculated for V2.7.1 and carried over; the influence of the changes is only estimated. The electronic fuse U24 replaces the diode D13; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
 <sub>*4 Checked with the data of V2.7.2; outline, mounting holes and connectors are the same, and the new parts are at most 2.7 mm high.</sub><br>
 <sub>*5 Images of V2.7.5 with the file names of this revision (same content, same pins), checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
@@ -239,7 +239,7 @@ Die V2.7.7 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -251,7 +251,7 @@ Die V2.7.7 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen aus der V2.7.3 übernommenen Teile sind ohne Abweichung geprüft. Die mit der V2.7.4 neuen Halbleiter, die Sicherung und der Widerstand R87 sind anhand ihrer Datenblätter geprüft.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.7.6; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: der Durchmesser von 45 Vias, die Lage von 10 davon sowie die gedruckten Marken für Stift 1 an Q25 und U17.</sub><br>
+<sub>*2 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke und 1 oz Kupfer. Diese Platine hat 2 oz; die Werte dafür sind an den Gerber-Dateien geprüft. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Keine Meldung erfordert eine Änderung an der Platine. Für den Kupferring von Vias nennt JLCPCB bei 2 oz keinen Wert; der kleinste beträgt hier 0,10 mm. Für die Bestellung zu wählen: 2 oz Kupfer auf allen Lagen, siehe [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Gerechnet für die V2.7.1 und übernommen; der Einfluss der Änderungen ist nur abgeschätzt. Die elektronische Sicherung U24 ersetzt die Diode D13; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.7.2; Umriss, Befestigungslöcher und Anschlüsse sind gleich, und die neuen Bauteile sind höchstens 2,7 mm hoch.</sub><br>
 <sub>*5 Images der V2.7.5 mit den Dateinamen dieser Fassung (gleicher Inhalt, gleiche Pins), auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>

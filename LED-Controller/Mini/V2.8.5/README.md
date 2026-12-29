@@ -63,7 +63,7 @@ V2.8.5 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -75,7 +75,7 @@ V2.8.5 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts taken over from V2.8.1 were checked without deviation. The semiconductors, the fuse and the resistor R87 added in V2.8.2 were checked against their datasheets.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.8.3; its results led to V2.8.4. Since then the following has changed: the diameter of 7 vias, the position of one of them, and the printed marks for pin 1 of Q14, Q15 and U17; the printed current and fuse values and the printed revision number.</sub><br>
+<sub>*2 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness and 1 oz copper. This board has 2 oz; the values for it were checked in the Gerber files. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Passed with a note: at two places the copper between track and pad is narrower than the track, 0.156 mm at pad 1 of Q11 and 0.158 mm at pad 1 of C5. As the smallest track width for 2 oz, JLCPCB names 0.15 mm on the capabilities page and 0.16 mm on the help page. For the copper ring of vias at 2 oz JLCPCB states no value; the smallest one here is 0.15 mm. JLCPCB states 0.20 mm between via holes and 0.45 mm between pad holes, but no value for a via hole next to a slot or mounting hole. The smallest such distance on this board is 0.43 mm. The reported gaps below 0.09 mm are between copper of the same net. To be selected for the order: 2 oz copper on all layers, see the [manufacturing page](manufacturing/README.md).</sub><br>
 <sub>*3 Calculated for V2.8.1, not measured; the current paths of the outputs are the same: 6 A in total and 5 A per output in a closed enclosure with 45 °C air inside. The electronic fuse U22 replaces the diode D12; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors are the same, and the new parts are at most 2.7 mm high.</sub><br>
 <sub>*5 Images built for this revision, checked for private data; not installed on a board. The current limit has been tested with a model on a computer.</sub>
@@ -215,7 +215,7 @@ Die V2.8.5 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -227,7 +227,7 @@ Die V2.8.5 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen aus der V2.8.1 übernommenen Teile sind ohne Abweichung geprüft. Die mit der V2.8.2 neuen Halbleiter, die Sicherung und der Widerstand R87 sind anhand ihrer Datenblätter geprüft.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.8.3; ihre Ergebnisse führten zur V2.8.4. Seither geändert: der Durchmesser von 7 Vias, die Lage von einem davon sowie die gedruckten Marken für Stift 1 an Q14, Q15 und U17; die gedruckten Strom- und Sicherungswerte und die gedruckte Fassungsnummer.</sub><br>
+<sub>*2 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke und 1 oz Kupfer. Diese Platine hat 2 oz; die Werte dafür sind an den Gerber-Dateien geprüft. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Bestanden mit Hinweis: An zwei Stellen ist das Kupfer zwischen Leiterbahn und Pad schmaler als die Bahn, 0,156 mm an Pad 1 von Q11 und 0,158 mm an Pad 1 von C5. Als kleinste Bahnbreite bei 2 oz nennt JLCPCB 0,15 mm auf der Seite der Fertigungsmöglichkeiten und 0,16 mm auf der Hilfeseite. Für den Kupferring von Vias nennt JLCPCB bei 2 oz keinen Wert; der kleinste beträgt hier 0,15 mm. JLCPCB nennt 0,20 mm zwischen Via-Bohrungen und 0,45 mm zwischen Lötlöchern, aber keinen Wert für eine Via-Bohrung neben einem Schlitz oder Befestigungsloch. Der kleinste solche Abstand auf dieser Platine beträgt 0,43 mm. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Für die Bestellung zu wählen: 2 oz Kupfer auf allen Lagen, siehe [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Gerechnet für die V2.8.1, nicht gemessen; die Strompfade der Ausgänge sind gleich: 6 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft. Die elektronische Sicherung U22 ersetzt die Diode D12; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse sind gleich, und die neuen Bauteile sind höchstens 2,7 mm hoch.</sub><br>
 <sub>*5 Images für diese Fassung übersetzt, auf private Angaben geprüft; auf keiner Platine installiert. Die Strombegrenzung ist mit einem Modell am Computer getestet.</sub>
