@@ -1,0 +1,28 @@
+# Backbone Wi-Fi (ESP32-S3). The W5500 is not used.
+CONFIG_EXAMPLE_CONNECT_WIFI=y
+CONFIG_EXAMPLE_CONNECT_ETHERNET=n
+CONFIG_EXAMPLE_CONNECT_IPV6=y
+# No Wi-Fi network in the image: at the first start the board waits for the console command
+# "tbr wifi <ssid> [<password>]" (USB-C); the network is then stored in NVS.
+# The SoftAP setup page of the SDK (open access point) is not used.
+CONFIG_OPENTHREAD_BR_SOFTAP_SETUP=n
+CONFIG_EXAMPLE_WIFI_SSID=""
+CONFIG_EXAMPLE_WIFI_PASSWORD=""
+CONFIG_OPENTHREAD_CLI_WIFI=y
+
+# Maximum Wi-Fi transmit power, set explicitly (also at run time after every Wi-Fi start).
+# 20 dBm = default of ESP-IDF. Lower it only after a measurement: menuconfig or "tbr txpower wifi".
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=20
+CONFIG_TBR_WIFI_TX_POWER_DBM=20
+
+# External coexistence (PTA, 4 wires), ESP32-S3 = leader (Wi-Fi), ESP32-H2 = follower (RCP image of this build)
+# Kconfig: components/esp_coex/Kconfig and examples/openthread/ot_common_components/ot_examples_common/Kconfig.projbuild
+# Netlist V1.2: COEX_REQ GPIO12 <-> H2 IO0, COEX_GRANT GPIO13 <-> H2 IO1,
+#               COEX_PRI GPIO10 <-> H2 IO2, COEX_TX GPIO11 <-> H2 IO3
+CONFIG_ESP_COEX_EXTERNAL_COEXIST_ENABLE=y
+CONFIG_EXTERNAL_COEX_WORK_MODE_LEADER=y
+CONFIG_EXTERNAL_COEX_WIRE_TYPE=3
+CONFIG_EXTERNAL_COEX_REQUEST_PIN=12
+CONFIG_EXTERNAL_COEX_GRANT_PIN=13
+CONFIG_EXTERNAL_COEX_PRIORITY_PIN=10
+CONFIG_EXTERNAL_COEX_TX_LINE_PIN=11

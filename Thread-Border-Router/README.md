@@ -15,16 +15,16 @@ The Thread Border Router is a board that connects a Thread network with the home
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3.0/README.md">V1.3.0</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V1.3.0/schematic/">Schematic</a> · <a href="V1.3.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3.0/firmware/README.md">Firmware</a> · <a href="V1.3.0/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V1.4.0/README.md">V1.4.0</a></td><td align="center">2026‑12‑29</td><td align="center"><img src="../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.4.0/schematic/">Schematic</a> · <a href="V1.4.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.4.0/firmware/README.md">Firmware</a> · <a href="V1.4.0/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="images/Thread-Border-Router_V1.3.0_3d.png" alt="3D view of the Thread Border Router V1.3.0" width="640">
+<img src="images/Thread-Border-Router_V1.4.0_3d.png" alt="3D view of the Thread Border Router V1.4.0" width="640">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*3D view of V1.3.0. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*3D view of V1.4.0. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -38,6 +38,7 @@ Revision V1.3.0 is named V1.3 on the board, in the schematics and in older links
 | [V1.1.0](V1.1.0/README.md) | 2026‑12‑17 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development<br><b>manufacturing not recommended</b> | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | manufacturing not recommended, see the page; smaller board, antennas at opposite edges, corrected fallback from PoE to USB-C, capacitors per data sheet |
 | [V1.2.0](V1.2.0/README.md) | 2026‑12‑26 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | two connections in the Ethernet part corrected, input current limit 1.0 A, capacitors with a higher temperature rating, firmware with watchdog and return to the previous version |
 | [V1.3.0](V1.3.0/README.md) | 2026‑12‑27 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | as V1.2.0; larger distance of the copper areas to the unused pins 7 and 8 of the RJ45 socket |
+| [V1.4.0](V1.4.0/README.md) | 2026‑12‑29 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>alpha, in development | manufacturing data for JLCPCB and for other manufacturers, schematic, assembly drawing, firmware (built, not yet run on a board), enclosure | as V1.3.0; LAN socket flush with the enclosure wall, so that the latch of the network plug can be reached; enclosure closed around the sockets |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -49,7 +50,7 @@ Revision V1.3.0 is named V1.3 on the board, in the schematics and in older links
 </tr>
 </table>
 
-Board size: V1.0.0 82.6 × 58.4 mm, V1.1.0 to V1.3.0 60 × 64 mm.
+Board size: V1.0.0 82.6 × 58.4 mm, V1.1.0 to V1.4.0 60 × 64 mm.
 
 ## Licence
 
@@ -76,16 +77,16 @@ Der Thread Border Router ist eine Platine, die ein Thread-Netz über Ethernet od
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3.0/README.md#deutsch">V1.3.0</a></td><td align="center">27.12.2026</td><td align="center"><img src="../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V1.3.0/schematic/">Schaltplan</a> · <a href="V1.3.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V1.4.0/README.md#deutsch">V1.4.0</a></td><td align="center">29.12.2026</td><td align="center"><img src="../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.4.0/schematic/">Schaltplan</a> · <a href="V1.4.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.4.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.4.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="images/Thread-Border-Router_V1.3.0_3d.png" alt="3D-Ansicht des Thread Border Routers V1.3.0" width="640">
+<img src="images/Thread-Border-Router_V1.4.0_3d.png" alt="3D-Ansicht des Thread Border Routers V1.4.0" width="640">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*3D-Ansicht der V1.3.0. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*3D-Ansicht der V1.4.0. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -99,6 +100,7 @@ Die Fassung V1.3.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 | [V1.1.0](V1.1.0/README.md#deutsch) | 17.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"><br><b>Fertigung nicht empfohlen</b> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | Fertigung nicht empfohlen, siehe Seite; kleinere Platine, Antennen an gegenüberliegenden Kanten, korrigierter Rückfall von PoE auf USB-C, Kondensatoren nach Datenblatt |
 | [V1.2.0](V1.2.0/README.md#deutsch) | 26.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | zwei Verbindungen im Ethernet-Teil berichtigt, Strombegrenzung der Eingänge 1,0 A, Kondensatoren mit höherer Temperaturgrenze, Firmware mit Watchdog und Rückkehr zur vorherigen Fassung |
 | [V1.3.0](V1.3.0/README.md#deutsch) | 27.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | wie V1.2.0; größerer Abstand der Kupferflächen zu den unbenutzten Stiften 7 und 8 der RJ45-Buchse |
+| [V1.4.0](V1.4.0/README.md#deutsch) | 29.12.2026 | <img src="../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Schaltplan, Bestückungsplan, Firmware (übersetzt, noch auf keiner Platine gelaufen), Gehäuse | wie V1.3.0; LAN-Buchse bündig mit der Gehäusewand, damit die Rastnase des Netzwerksteckers erreichbar ist; Gehäuse schließt dicht um die Buchsen |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -110,7 +112,7 @@ Die Fassung V1.3.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </tr>
 </table>
 
-Größe der Platine: V1.0.0 82,6 × 58,4 mm, V1.1.0 bis V1.3.0 60 × 64 mm.
+Größe der Platine: V1.0.0 82,6 × 58,4 mm, V1.1.0 bis V1.4.0 60 × 64 mm.
 
 ## Lizenz
 
