@@ -77,7 +77,7 @@ V1.2.0 is the current revision of the [USB-C Guard 100](../README.md). Compared 
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -89,7 +89,7 @@ V1.2.0 is the current revision of the [USB-C Guard 100](../README.md). Compared 
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The circuit and the pin assignment of the semiconductors and connectors are checked against the datasheets. Not all resistors and capacitors have been checked individually. The datasheet of the plug J2 states no operating voltage.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V1.1.0; its results led to this revision. Since then the following has changed: the position of four vias at J1, additional copper areas of the supply voltage, the printed outline of U4 and the printed mark for pin 1 of U5.</sub><br>
+<sub>*2 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness and 1 oz copper. This board is 1.0 mm thick with 1 oz outside; the limits were checked in the Gerber files, and none of them depends on the thickness. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. No message requires a change to the board. The smallest distance between the copper ring of a via and a track of another net is 0.099 mm. JLCPCB states 0.09 mm for track spacing and 0.10 mm for pad to track; it does not state which value applies to the ring of a via. The reported gaps below 0.09 mm are between copper of the same net. To be selected for the order: 1.0 mm thickness, see the [manufacturing page](manufacturing/README.md).</sub><br>
 <sub>*3 Calculated with a simplified model, not measured. According to the calculation the firmware permits at least 4.6 A at 25 °C ambient temperature with the fan running; more is possible after a measurement of the connectors.</sub><br>
 <sub>*4 Checked with the 3D model: no contact between the enclosure and the parts. The part bodies are taken from the design data, not from the 3D export of the finished board.</sub><br>
 <sub>*5 Compiled and simulated on a computer, not checked on hardware.</sub>
@@ -363,7 +363,7 @@ Die V1.2.0 ist die aktuelle Fassung des [USB-C Guard 100](../README.md#deutsch).
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -375,7 +375,7 @@ Die V1.2.0 ist die aktuelle Fassung des [USB-C Guard 100](../README.md#deutsch).
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Schaltung und Pinbelegung der Halbleiter und Steckverbinder sind gegen die Datenblätter geprüft. Widerstände und Kondensatoren sind nicht alle einzeln geprüft. Das Datenblatt des Steckers J2 nennt keine Betriebsspannung.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V1.1.0; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: die Lage von vier Vias an J1, zusätzliche Kupferflächen der Versorgungsspannung, der gedruckte Umriss von U4 und die gedruckte Marke für Stift 1 an U5.</sub><br>
+<sub>*2 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke und 1 oz Kupfer. Diese Platine ist 1,0 mm dick mit 1 oz außen; die Grenzwerte sind an den Gerber-Dateien geprüft, keiner davon hängt von der Dicke ab. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Keine Meldung erfordert eine Änderung an der Platine. Der kleinste Abstand zwischen dem Kupferring eines Vias und einer Leiterbahn eines anderen Netzes beträgt 0,099 mm. JLCPCB nennt 0,09 mm für den Abstand von Leiterbahnen und 0,10 mm für Pad zu Leiterbahn; welcher Wert für den Ring eines Vias gilt, nennt JLCPCB nicht. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Für die Bestellung zu wählen: 1,0 mm Dicke, siehe [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Mit einem vereinfachten Modell gerechnet, nicht gemessen. Nach der Rechnung lässt die Firmware mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A zu; nach einer Messung der Steckverbinder ist mehr möglich.</sub><br>
 <sub>*4 Am 3D-Modell geprüft: keine Berührung zwischen Gehäuse und Bauteilen. Die Bauteilkörper stammen aus den Entwurfsdaten, nicht aus dem 3D-Export der fertigen Platine.</sub><br>
 <sub>*5 Übersetzt und am Rechner simuliert, nicht auf Hardware geprüft.</sub>
