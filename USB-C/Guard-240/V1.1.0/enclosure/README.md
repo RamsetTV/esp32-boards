@@ -36,6 +36,8 @@ Further parts: 5 heatsinks 14 × 14 × 10 mm, 2 heatsinks 8.8 × 8.8 × 5 mm, a 
 
 ## Properties of this board revision
 
+**Change of 2026-12-29:** some of the pins of the lid that hold the board down were moved or made thinner, because they stood too close to parts of the board. The base is unchanged. It has been checked in the 3D model and has not been printed yet.
+
 - **Plug J2 (GCT USB4155-03-C):** a closed collar in one piece with the base surrounds the metal shell of the plug. It takes forces from the cable into the enclosure and relieves the solder joints. The collar alone withstands about 15 N at the cable end (calculated). 7.5 mm of the plug are free; at least 6.55 mm are required (GCT drawing USB4155).
 - **Receptacle J1 (Hirose CX90B2-24P):** the face of the receptacle lies 0.7 mm behind the end face of the enclosure (permitted: 1.85 mm, GCT drawing USB4105). The housing of the cable plug stays completely outside, so its size is not limited.
 - **Antenna:** the antenna of the ESP module lies in a nose on the long side that consists only of plastic. The air gap is 1.5 mm at the sides and in front, 1.2 mm above and 1.6 mm below. The heatsinks and the motor of the fan are more than 15 mm away.
@@ -188,6 +190,8 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 Weitere Teile: 5 Kühlkörper 14 × 14 × 10 mm, 2 Kühlkörper 8,8 × 8,8 × 5 mm, ein Lüfter 40 × 40 × 10 mm und Wärmeleitpads, 1,5 mm dick, weich, mindestens 3 W/mK. Alle sind handelsübliche Teile, siehe die [Liste mit Bezugsquellen](../README.md#kühlkörper-und-lüfter).
 
 ## Eigenschaften dieser Fassung der Platine
+
+**Änderung vom 29.12.2026:** Einige Stifte des Deckels, die die Platine niederhalten, sind versetzt oder dünner, weil sie zu nah an Bauteilen der Platine standen. Der Boden ist unverändert. Diese Ausführung ist im 3D-Modell geprüft und noch nicht gedruckt.
 
 - **Stecker J2 (GCT USB4155-03-C):** ein geschlossener Kragen, der mit dem Boden ein Stück bildet, umfasst die Blechhülse des Steckers. Er leitet Kräfte vom Kabel in das Gehäuse und entlastet die Lötstellen. Der Kragen allein hält etwa 15 N am Kabelende aus (berechnet). 7,5 mm des Steckers sind frei; mindestens 6,55 mm sind nötig (Zeichnung GCT USB4155).
 - **Buchse J1 (Hirose CX90B2-24P):** die Vorderkante der Buchse liegt 0,7 mm hinter der Stirnfläche des Gehäuses (zulässig: 1,85 mm, Zeichnung GCT USB4105). Das Gehäuse des Kabelsteckers bleibt ganz außen, seine Größe ist deshalb nicht begrenzt.

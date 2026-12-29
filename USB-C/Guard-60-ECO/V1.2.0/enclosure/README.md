@@ -37,6 +37,8 @@ No further parts are needed.
 
 ## Properties of this board revision
 
+**Change of 2026-12-29:** some of the pins of the lid that hold the board down were moved or made thinner, because they stood too close to parts of the board. The base is unchanged. It has been checked in the 3D model and has not been printed yet.
+
 - **Plug J2 (XUNPU TYPE-C-978-WFRP24):** a closed collar in one piece with the base surrounds the metal shell of the plug. It takes forces from the cable into the enclosure and relieves the solder joints. The collar alone withstands about 5 N at the cable end (calculated). 7.5 mm of the plug are free; at least 6.55 mm are required (GCT drawing USB4155).
 - **Receptacle J1 (GCT USB4105-GF-A-120):** the receptacle lies in the middle of a recess in the end face. The recess is a rectangle with rounded corners, 12.8 × 6.8 mm and 1.0 mm deep, with a chamfered edge. At the top it is open towards the face of the lid, because the enclosure is not high enough for a closed edge. The face of the receptacle lies 0.2 mm behind the bottom of the recess and 1.2 mm behind the end face (permitted: 1.85 mm, GCT drawing USB4105). At the height of the board the recess is only 0.5 mm deep, so that the enclosure covers the edge of the board beside the receptacle. A cable plug with the largest housing according to the USB Type-C specification (12.35 × 6.5 mm) fits into the recess. A larger housing stays in front of the end face and can still be plugged in completely.
 - **Antenna:** the antenna of the ESP module lies in a nose on the long side that consists only of plastic. The air gap is 1.5 mm at the sides and in front, 1.3 mm above and 1.6 mm below.
@@ -162,6 +164,8 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 Weitere Teile sind nicht nötig.
 
 ## Eigenschaften dieser Fassung der Platine
+
+**Änderung vom 29.12.2026:** Einige Stifte des Deckels, die die Platine niederhalten, sind versetzt oder dünner, weil sie zu nah an Bauteilen der Platine standen. Der Boden ist unverändert. Diese Ausführung ist im 3D-Modell geprüft und noch nicht gedruckt.
 
 - **Stecker J2 (XUNPU TYPE-C-978-WFRP24):** ein geschlossener Kragen, der mit dem Boden ein Stück bildet, umfasst die Blechhülse des Steckers. Er leitet Kräfte vom Kabel in das Gehäuse und entlastet die Lötstellen. Der Kragen allein hält etwa 5 N am Kabelende aus (berechnet). 7,5 mm des Steckers sind frei; mindestens 6,55 mm sind nötig (Zeichnung GCT USB4155).
 - **Buchse J1 (GCT USB4105-GF-A-120):** die Buchse liegt in der Mitte einer Mulde in der Stirnfläche. Die Mulde ist ein Rechteck mit runden Ecken, 12,8 × 6,8 mm groß und 1,0 mm tief, mit gefaster Kante. Oben ist sie zur Deckfläche hin offen, weil das Gehäuse für einen geschlossenen Rand nicht hoch genug ist. Die Vorderkante der Buchse liegt 0,2 mm hinter dem Boden der Mulde und 1,2 mm hinter der Stirnfläche (zulässig: 1,85 mm, Zeichnung GCT USB4105). Auf Höhe der Platine ist die Mulde nur 0,5 mm tief, damit das Gehäuse die Platinenkante neben der Buchse abdeckt. Ein Kabelstecker mit dem größten Griff nach der USB-Type-C-Spezifikation (12,35 × 6,5 mm) passt in die Mulde. Ein größerer Griff bleibt vor der Stirnfläche und lässt sich trotzdem ganz einstecken.
