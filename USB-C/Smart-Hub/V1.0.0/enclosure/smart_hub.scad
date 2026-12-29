@@ -14,6 +14,7 @@
 // Construction as the other enclosures (gehaeuse_lib.scad): base with standoffs, hood with screw bosses, four M3 x 16
 // socket head cap screws from below. Printing: base flat, hood upside down, no supports.
 include <gehaeuse_lib.scad>
+include <rahmen_lib.scad>
 part = "all";
 
 BX = 100; BY = 100; R = 2;
@@ -30,31 +31,44 @@ module outer2d()  { rsq(-cs - t, -c - t, BX + cs + t, BY + c + t, R + c + t); }
 ports = [26, 42, 58, 74];                      // J101 ... J401
 leds  = [34, 50, 66, 82];
 rear  = [[13.8, "PD IN"], [45.2, "HOST"], [88, "PROG"]];
-usb_w = 9.7;  usb_h = 3.7;                     // opening: shell 8.94 x 3.3
-web   = 1.0;                                   // wall in front of the receptacles
-pz0 = -3.5; pz1 = 6.8;                         // recess for the grip of the plug, axis at 1.65
-pocket_front = [17.5, 86.5];
-pocket_rear  = [for (r = rear) [max(r[0] - 8.5, 3), min(r[0] + 8.5, 97)]];
-// openings: front as one cut per port, from the lower edge of the hood; the base wall closes them below the board
-openings = concat([for (x = ports) ["B", x - usb_w / 2, x + usb_w / 2, usb_h]], [for (r = rear) ["T", r[0] - usb_w / 2, r[0] + usb_w / 2, usb_h]]);
-mauern   = [for (o = openings) [o[0], o[1], o[2], -0.25]];
-module recess(side, x0, x1) {                  // pocket for the grips, cut from hood and base
-  y = side == "B" ? -c - t - 1 : BY + c + web;
-  translate([x0, y, z_pcb_top + pz0]) cube([x1 - x0, t - web + 1, pz1 - pz0]);
+// Every opening is closed around its connector: lower half in the base, upper half in the hood, 0.2 mm clearance (rahmen_lib.scad).
+// The receptacles end 0.5 mm in front of the board edge. A shallow recess, 1.0 mm deep, gives room for thick plugs; inside it a pocket
+// (12.8 x 6.8 mm) lets the grip of a plug (up to 12.35 x 6.5 mm, USB Type-C specification) reach the receptacle.
+// PORT 1 to 4, HOST and PD IN: Hirose CX90B2-24P. PROG: HRO TYPE-C-31-M-12 (shell from 0.06 to 3.26 mm above the board).
+function usb_m12(u) = ["usb", u, 1.66, 8.94, 3.20, 1.28];
+zj = 1.6;                                      // parting line of the front: middle of the receptacles and of the LED holes
+pz0 = -3.5; pz1 = 6.8; pd = -1.8;              // recess: lower and upper edge, depth (leaves 1.2 mm of the wall)
+front_u = [17.5, 86.5];
+frames = [
+  ["B", front_u[0], front_u[1], zj, concat([for (x = ports) fr_usb_cx90b2(x)], [for (x = leds) ["rund", x, zj, 1.4]]), -0.5, fr_grip, 0, [front_u[0], front_u[1], pz0, pz1, pd]],
+  ["T", 5.3, 22.3, zj, [fr_usb_cx90b2(rear[0][0])], -0.5, fr_grip, 0, [5.3, 22.3, pz0, pz1, pd]],
+  ["T", 36.7, 53.7, zj, [fr_usb_cx90b2(rear[1][0])], -0.5, fr_grip, [0, 1.0, 3.1], [36.7, 53.7, pz0, pz1, pd]],
+  ["T", 79.5, 96.5, 1.66, [usb_m12(rear[2][0])], -0.5, fr_grip, [0, 1.2, 3.2], [79.5, 96.5, pz0, pz1, pd]]];
+// Ribs behind the joint: [side, from, to, depth]. Front: between the receptacles and the light chambers of the LEDs.
+// PD IN: beside the receptacle; thinner in front of the diode D1, which stands 0.7 mm behind the board edge.
+ribs = concat([for (x = ports) each [["B", x - (x == ports[0] ? 9.1 : 5.7), x - 4.7, 0.9], ["B", x + 4.7, x + 5.7, 0.9]]], [["B", leds[3] + 2.3, 87.1, 0.9]],
+              [["T", 4.3, 9.1, 1.0], ["T", 18.5, 20.3, 1.0], ["T", 20.2, 23.3, 0.5]]);
+module joint_ribs() { for (q = ribs) fr_schuerze([q[0], q[1] + fr_cover, q[2] - fr_cover, zj, []], [0, q[3], 3.1]); }
+// Vertical joints at the ends of the frames: a tongue of the base stands behind the wall of the hood, so nobody looks through them.
+// Wall 2.2 mm: 1.2 mm hood, 0.2 mm gap, 0.8 mm tongue.
+module tongues(cut = false) {
+  g = cut ? 0.2 : 0;
+  for (e = frames, u = [e[1], e[2]]) {
+    a = u == e[1] ? u - 0.8 - g : u - 0.6; b = u == e[1] ? u + 0.6 : u + 0.8 + g;
+    fr_box(e[0], a, b, -c - 0.8 - g, cut ? -c + 0.05 : -c, base_t - z_pcb_top - (cut ? 1 : 0.01), e[3] + (cut ? fr_joint / 2 : -fr_joint / 2));
+  }
 }
-module recesses() { recess("B", pocket_front[0], pocket_front[1]); for (p = pocket_rear) recess("T", p[0], p[1]); }
 
-// ---------- Status LEDs: opening in the front wall, a sloped face above the LED reflects the light forwards ----------
+// ---------- Status LEDs: round hole in the joint of the front wall, a sloped face above the LED reflects the light forwards ----------
 module led_body(x) {
   translate([x + 2.4, 0, z_pcb_top]) rotate([0, -90, 0]) linear_extrude(4.8)
-    polygon([[1.1, 3.9], [2.0, 3.9], [6.6, -0.7], [1.1, -0.7]]);          // (height, y), 45 degree towards the lid
+    polygon([[0.3, 4.05], [2.0, 4.05], [6.75, -0.7], [1.1, -0.7], [1.1, 3.25], [0.3, 3.25]]);     // (height, y), 45 degree towards the lid; closed behind the LED
 }
-module led_cut(x) {
+module led_cut(x) {                            // light chamber; the hole in the wall belongs to the frame
   hull() {
     translate([x - 1.7, -c - 0.01, z_pcb_top - 0.05]) cube([3.4, 0.01, 4.0]);
     translate([x - 1.7, 3.2, z_pcb_top - 0.05]) cube([3.4, 0.01, 1.25]);
   }
-  translate([x, -c + 1, z_pcb_top + 2.0]) rotate([90, 0, 0]) cylinder(d = 2.6, h = t + 2, $fn = 32);
 }
 
 // ---------- Fan ----------
@@ -116,10 +130,10 @@ module marks() {
 
 module hub_base() {
   difference() {
-    base([], mauern);
+    union() { base([], []); fr_base_add(frames); tongues(); }
     base_slots();
     feet_marks();
-    recesses();
+    fr_base_cuts(frames);
   }
 }
 // ---------- Deep base ("base_deep"): replaces the base if heatsinks (14 x 14 x 10 mm) are attached to the underside of the board ----------
@@ -146,17 +160,18 @@ module hub_base_deep() {
       }
       translate([0, 0, base_t - 0.01]) linear_extrude(2) difference() { offset(-0.3) cavity2d(); offset(-1.8) cavity2d(); }
       for (m = MH) translate([m[0], m[1], -deep + base_t - 0.01]) { cylinder(d = 7, h = so_h + deep + 0.01); intersection() { cylinder(d1 = kopf_d + 4.4, d2 = 7, h = 2.5); translate([-m[0], -m[1], 0]) linear_extrude(3) offset(-0.3) cavity2d(); } }
-      for (m = mauern) mauer(m);
+      fr_base_add(frames);
+      tongues();
     }
     translate([0, 0, -deep]) { boden_schrauben(); feet_marks(); }
     base_slots_deep();
-    recesses();
+    fr_base_cuts(frames);
   }
 }
 module hub_lid() {
-  hood(Hin, openings, halter = halter) {
-    union() { for (x = leds) led_body(x); tubes(); }
-    union() { grille(); side_slots(); recesses(); for (x = leds) led_cut(x); tube_holes(); marks(); }
+  hood(Hin, [], halter = halter) {
+    union() { for (x = leds) led_body(x); tubes(); joint_ribs(); fr_hood_add(frames); }
+    union() { grille(); side_slots(); fr_hood_cuts(frames); tongues(true); fr_box("B", front_u[0], front_u[1], -c - t - 1, -0.1, base_t - z_pcb_top - 1, zj + fr_joint / 2); for (x = leds) led_cut(x); tube_holes(); marks(); }
   }
 }
 module plunger_pos() { translate([sw[0][0], sw[0][1], z_pcb_top + sw_h + 0.2]) plunger(); }

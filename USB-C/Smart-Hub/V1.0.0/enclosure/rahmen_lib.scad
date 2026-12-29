@@ -1,0 +1,239 @@
+// Closed frames around connectors, base and hood together. Version 1.3.
+// Include after gehaeuse_lib.scad. The base carries the lower half of the opening, the hood the upper half; the joint runs through
+// the middle of the connector. No view into the inside, no slot at the joint.
+//
+// Wall view: u = position along the wall (board coordinate), z = height above the board TOP side, d = distance from the board edge
+// inwards (negative = outside the board; outer wall face = -c - t, inner wall face = -c).
+// The hood is fitted from above and printed upside down, the base is printed flat: every cut of the hood is open downwards, every
+// cut of the base open upwards. No supports.
+fr_version = "1.3";
+fr_gap   = 0.2;    // clearance around a connector, per side
+fr_side  = 0.2;    // clearance beside the base wall in the hood, per side
+fr_joint = 0.2;    // horizontal joint between base wall and hood (half of it on each side of the parting height)
+fr_board = 0.3;    // clearance of every base part that stands in front of the board edge (the board is put in from above)
+fr_air   = 0.3;    // clearance of hood parts above the board
+fr_web   = 1.2;    // smallest thickness of a wall that carries a frame
+fr_front = 0.4;    // a frame stands at most this far in front of the connector face when a plug grip has to reach it
+fr_lip   = 0.3;    // the 45 degree flare for shield springs starts this far behind the connector face: straight lip = one full bead (0.45 mm)
+fr_cover = 1.0;    // the skirt behind the joint overlaps the vertical joints by this much
+
+// ---------- Contours of the connectors (nominal size, without clearance) ----------
+//   ["usb",  uc, zc, w, h, r]       USB-C shell: centre, width, height, corner radius (see fr_usb_*)
+//   ["rund", uc, zc, d]             round: XLR nose, DC jack barrel, 3.5 mm jack, SMA, lying LED
+//   ["eck",  uc, z0, w, h, r]       rectangle from z0 up: terminal block, DC jack body, slide switch, button (r may be 0)
+//   ["poly", uc, z0, [[u, z], ..]]  any CONVEX outline: XT60
+//   One more element [flare] at the end: the opening gets wider inwards by this much at 45 degree (shield springs of an RJ45).
+function fr_usb_hx(u)     = ["usb", u, 1.68, 8.94, 3.26, 1.17];     // HX TYPE-C 16P L10.0 (C41427495)
+function fr_usb_cx90b2(u) = ["usb", u, 1.60, 8.94, 3.17, 1.25];     // Hirose CX90B2-24P (+-0.15)
+function fr_xlr(u)        = ["rund", u, 12.5, 21.6];                // Neutrik NC3FAH1 / NC5FAH / NC3MAAH: nose
+fr_rj45 = [16.0, 13.95, 1.3];                                       // HanRun HY931147C: body width, height, springs per side
+fr_grip = [12.8, 6.8, 2.0];                                         // room for the overmould of a USB-C plug (at most 12.35 x 6.5 mm, specification)
+
+module fr_2d(k, g = fr_gap) {
+  if (k[0] == "usb")  translate([k[1], k[2]]) offset(r = k[5] + g, $fn = 64) square([k[3] - 2 * k[5], k[4] - 2 * k[5]], center = true);
+  if (k[0] == "rund") translate([k[1], k[2]]) circle(d = k[3] + 2 * g, $fn = 120);
+  if (k[0] == "eck")  translate([k[1] - k[3] / 2 - g, k[2] - g])
+    if (k[5] > 0) translate([k[5], k[5]]) offset(r = k[5], $fn = 48) square([k[3] + 2 * g - 2 * k[5], k[4] + 2 * g - 2 * k[5]]);
+    else square([k[3] + 2 * g, k[4] + 2 * g]);
+  if (k[0] == "poly") translate([k[1], k[2]]) offset(delta = g) polygon(k[3]);
+}
+module fr_ab(k, g = fr_gap)  { hull() { fr_2d(k, g); translate([0, -60]) fr_2d(k, g); } }      // open downwards (hood)
+module fr_auf(k, g = fr_gap) { hull() { fr_2d(k, g); translate([0,  60]) fr_2d(k, g); } }      // open upwards (base)
+function fr_flare(k) = let(l = k[len(k) - 1]) is_list(l) && len(l) == 1 ? l[0] : 0;
+
+// Extrudes a wall view (u, z) from d0 to d1
+module fr_y(side, d0, d1) {
+  if (side == "B") translate([0, d1, z_pcb_top])      rotate([90, 0, 0])  linear_extrude(d1 - d0) children();
+  if (side == "T") translate([0, BY - d0, z_pcb_top]) rotate([90, 0, 0])  linear_extrude(d1 - d0) children();
+  if (side == "L") translate([d0, 0, z_pcb_top])      rotate([90, 0, 90]) linear_extrude(d1 - d0) children();
+  if (side == "R") translate([BX - d1, 0, z_pcb_top]) rotate([90, 0, 90]) linear_extrude(d1 - d0) children();
+}
+module fr_box(side, u0, u1, d0, d1, z0, z1) { fr_y(side, d0, d1) translate([u0, z0]) square([u1 - u0, z1 - z0]); }
+
+// ---------- Frame in the outer wall ----------
+// e = [side, u0, u1, zs, contours, front, pocket, skirt, mulde]       everything after contours is optional
+//   u0 .. u1   width of the base wall that rises to the parting height; at least 1.5 mm more than the contours on each side.
+//              Several connectors side by side: ONE entry with several contours (one straight joint, no thin webs).
+//   zs         parting height = middle of the connector
+//   contours   list of contours, see above
+//   front      face of the connector (d). Needed only with a pocket or a flare; otherwise 0.
+//   pocket     [w, h, r] or [w, h, r, zc]: room for the grip of a plug in front of a connector that stands behind the outer face; it
+//              reaches to fr_front in front of the connector. USB-C: fr_grip. 0 = none. Only the "usb" contours of an entry get it.
+//   skirt      [d0, d1, z1] rib of the hood behind the joint, from fr_air above the board up to z1; closes the view through the
+//              joint. Left out = default. 0 = none (something else closes the joint, or a part is in the way).
+//   mulde      [u0, u1, z0, z1, d] long shallow recess of the outer face down to d, for grips larger than the specification (Smart Hub)
+//   Example, USB-C in the rear wall, shell flush with the outer face (DMX):      ["T", 26, 40, 1.68, [fr_usb_hx(33)]]
+//   Example, four ports, 0.5 mm in front of the board edge, with grip pockets:
+//            ["B", 17.5, 82.5, 1.6, [for (x = ports) fr_usb_cx90b2(x)], -0.5, fr_grip]
+//            LED holes in the same joint: add ["rund", 34, 2.0, 1.4] to the contours (1.4 + 2 x 0.2 = 1.8 mm hole)
+//   Example, terminal block, body 15.24 x 10.06:                                 ["B", 0.6, 19.8, 5, [["eck", 10.16, 0, 15.24, 10.06, 0]]]
+// Use: base  difference() { union() { base(..); fr_base_add(E); } fr_base_cuts(E); }
+//      hood  hood(..) { union() { .. fr_hood_add(E); } union() { .. fr_hood_cuts(E); } }       no entry in openings / mauern any more
+function fr_opt(e, i, v) = len(e) > i ? e[i] : v;
+function fr_tasche(e) = is_list(fr_opt(e, 6, 0));
+function fr_dp(e)     = fr_opt(e, 5, 0) - fr_front;            // bottom of the pocket (d)
+function fr_skirt(e)  = fr_opt(e, 7, [fr_tasche(e) ? 0 : -0.3, fr_tasche(e) ? 1.0 : 0.8, e[3] + 1.5]);
+function fr_pad(e)    = max(fr_dp(e) + fr_web, is_list(fr_skirt(e)) ? fr_skirt(e)[1] : -9);        // rear face of the hood part of a pocket frame
+module fr_p2d(e, k) { p = e[6]; translate([k[1], len(p) > 3 ? p[3] : k[2]]) offset(r = p[2], $fn = 48) square([p[0] - 2 * p[2], p[1] - 2 * p[2]], center = true); }
+module fr_schraeg(e, k, unten) {                    // 45 degree flare behind the connector face
+  f = fr_flare(k); d = fr_opt(e, 5, 0) + fr_lip;
+  if (f > 0) hull() {
+    fr_y(e[0], d, d + 0.01) if (unten) fr_auf(k); else fr_ab(k);
+    fr_y(e[0], d + f, d + f + 4) if (unten) fr_auf(k, fr_gap + f); else fr_ab(k, fr_gap + f);
+  }
+}
+module fr_base_add(es) {
+  for (e = es) {
+    top = e[3] - fr_joint / 2; zf = base_t - z_pcb_top;
+    intersection() {
+      translate([0, 0, base_t - 0.01]) union() { linear_extrude(60) ring2d(); linear_extrude(2) ring2d(0.35); }
+      fr_box(e[0], e[1] + fr_side, e[2] - fr_side, -c - t - 1, -c + 0.7, zf - 1, top);
+    }
+    if (fr_tasche(e)) for (k = e[4]) if (k[0] == "usb") fr_box(e[0], k[1] - e[6][0] / 2 - 1, k[1] + e[6][0] / 2 + 1, -c - 0.01, -fr_board, zf - 0.01, top);
+  }
+}
+module fr_mulde(e) { m = fr_opt(e, 8, 0); if (is_list(m)) fr_box(e[0], m[0], m[1], -c - t - 1, m[4], m[2], m[3]); }
+module fr_base_cuts(es) {
+  for (e = es) fr_mulde(e);
+  for (e = es) for (k = e[4]) {
+    fr_y(e[0], -c - t - 1, 0) fr_auf(k);
+    fr_schraeg(e, k, true);
+    if (fr_tasche(e) && k[0] == "usb") fr_y(e[0], -c - t - 1, fr_dp(e)) fr_p2d(e, k);
+  }
+}
+module fr_hood_add(es) {
+  for (e = es) {
+    s = fr_skirt(e); z0 = e[3] + fr_joint / 2;
+    intersection() {
+      union() {
+        if (is_list(s)) fr_schuerze(e, s);
+        if (fr_tasche(e)) for (k = e[4]) if (k[0] == "usb") {
+          b = e[6][0] / 2 + 1; h = (len(e[6]) > 3 ? e[6][3] : k[2]) + e[6][1] / 2 + 1; w = fr_pad(e) + c;
+          hull() { fr_box(e[0], k[1] - b, k[1] + b, -c - 0.2, fr_pad(e), z0, h); fr_box(e[0], k[1] - b, k[1] + b, -c - 0.2, -c - 0.1, z0, h + w); }
+        }
+      }
+      translate([0, 0, z_pcb_top]) linear_extrude(200) offset(delta = 0.2) cavity2d();
+    }
+  }
+}
+// Skirt: joined to the wall above the joint; its upper end is a 45 degree face (it looks towards the print bed)
+module fr_schuerze(e, s) {
+  u0 = e[1] - fr_cover; u1 = e[2] + fr_cover; z0 = e[3] + fr_joint / 2; zt = max(s[2], z0 + 0.4);
+  fr_box(e[0], u0, u1, s[0], s[1], fr_air, zt);
+  hull() { fr_box(e[0], u0, u1, -c - 0.2, s[1], z0, zt); fr_box(e[0], u0, u1, -c - 0.2, -c - 0.1, z0, zt + s[1] + c); }
+}
+module fr_hood_cuts(es) {
+  for (e = es) fr_mulde(e);
+  for (e = es) {
+    s = fr_skirt(e); de = max(is_list(s) ? s[1] : -c, fr_tasche(e) ? fr_pad(e) : -9) + 0.1;
+    fr_box(e[0], e[1], e[2], -c - t - 1, -c + 0.05, base_t - z_pcb_top - 1, e[3] + fr_joint / 2);
+    intersection() {                                // rounded corners of the enclosure: 0.2 mm behind the base wall
+      translate([0, 0, base_t - 1]) linear_extrude(80) ring2d(0.2);
+      fr_box(e[0], e[1], e[2], -c - t - 1, 4, base_t - z_pcb_top - 1, e[3] + fr_joint / 2);
+    }
+    for (k = e[4]) {
+      fr_y(e[0], -c - t - 1, de) fr_ab(k);
+      fr_schraeg(e, k, false);
+      if (fr_tasche(e) && k[0] == "usb") fr_y(e[0], -c - t - 1, fr_dp(e)) fr_p2d(e, k);
+    }
+  }
+}
+
+// ---------- RJ45 behind the outer wall: recess with a closed frame ----------
+// Present boards: the face of the HY931147C lies 0.15 mm BEHIND the board edge (IR-RF Pro 0.14, Max 0.0). No part of the base can
+// stand beside it, because the board is put in from above. The hood therefore carries the frame beside and above the socket, the
+// base a sill in front of the board edge below it.
+// r = [side, uc, front, u0, u1, [low, high], reliefs]
+//   uc, front    centre and face of the socket (d);   u0 .. u1  recess (room for finger and latch), at least uc -+ 8.4
+//   [low, high]  side wall of the recess at u0 / at u1: 1 = own wall; 0 = the wall of the next connector follows directly
+//   reliefs      (optional) [[ua, ub, h, d0], ..] parts on the board beside the socket: from ua to ub the set-back wall starts h above the
+//                board from depth d0 inwards; the front of the wall stays closed (d0 at least 0.5)
+//   Example DMX Mini LAN: ["B", 58.9, 0.15, 50.5, 71.1, [0, 1]]
+// Use: rr_base_add(R), rr_base_cuts(R), rr_hood_add(R, H), rr_hood_cuts(R, H) in the same places as fr_*.
+// New boards (face at -2.80, flush with the outer wall): no recess, one entry of fr_* instead, base and hood half / half:
+//   ["B", uc - 10, uc + 10, 7, [["eck", uc, 0, 16, 13.95, 0, [1.3]]], -2.8]
+rr_w    = 1.6;     // thickness of the set-back wall and of the side walls
+rr_sill = 1.4;     // thickness of the sill
+rr_top  = 0.3;     // top of the sill above the board (LEDs of the socket start at 0.5)
+rr_roof = 2.0;     // height of the frame above the socket
+function rr_d(r)  = r[2] - 0.15;                            // outer face of the set-back wall
+function rr_ds(r) = min(rr_d(r), 0) - fr_board;             // rear face of the sill
+module rr_hood_add(rs, Hin) {
+  for (r = rs) intersection() {
+    fr_box(r[0], r[3] - rr_w * r[5][0], r[4] + rr_w * r[5][1], -c - 0.2, rr_d(r) + rr_w, 0.2, Hin + 0.1);
+    linear_extrude(300) offset(0.2) cavity2d();
+  }
+}
+module rr_hood_cuts(rs, Hin) {
+  for (r = rs) {
+    b = fr_rj45[0] / 2 + fr_gap; h = fr_rj45[1] + fr_gap; f = fr_rj45[2]; zu = base_t - z_pcb_top - 1; d = r[2] + fr_lip;
+    fr_box(r[0], r[3], r[4], -c - t - 1, rr_d(r), zu, min(h + rr_roof, Hin));                      // recess
+    fr_box(r[0], r[1] - b, r[1] + b, -c - t - 1, d + 0.01, zu, h);                                  // opening
+    hull() {                                                                                        // springs: 45 degree wider behind the face
+      fr_box(r[0], r[1] - b, r[1] + b, d, d + 0.01, zu, h);
+      fr_box(r[0], r[1] - b - f, r[1] + b + f, d + f, d + f + 1, zu, h + f);
+    }
+    for (q = fr_opt(r, 6, [])) fr_box(r[0], q[0], q[1], q[3], rr_d(r) + rr_w + 0.1, zu, q[2]);
+  }
+}
+module rr_base_add(rs) {
+  for (r = rs) {
+    a = r[3] + (r[5][0] ? fr_side : -0.3); b = r[4] - (r[5][1] ? fr_side : -0.3); zf = base_t - z_pcb_top - 0.01;
+    fr_box(r[0], a, b, rr_ds(r) - rr_sill, rr_ds(r), zf, rr_top);
+    intersection() {
+      fr_box(r[0], a, b, rr_ds(r) - 0.01, rr_d(r) + rr_w, zf, -pcb_t - 0.3);                        // foot below the board
+      linear_extrude(200) offset(-0.3) cavity2d();
+    }
+  }
+}
+module rr_base_cuts(rs) {                                                                           // room in front of the sill, bevelled floor
+  for (r = rs) { zf = base_t - z_pcb_top; d = rr_ds(r) - rr_sill;
+    fr_box(r[0], r[3], r[4], -c - t - 1, d, zf, 60);
+    hull() { fr_box(r[0], r[3], r[4], -c - t - 1, d - 0.2, zf, zf + 1); fr_box(r[0], r[3], r[4], -c - t - 1, -c - t, zf - 1, zf); }
+  }
+}
+
+// ---------- XLR (Neutrik, chassis shape A): replaces xp_mauern and xp_hood_cuts; xp_hood_add, screws and supports stay ----------
+// Ring of 22.0 mm (nose 21.6) in the outer wall, lower half in the base, upper half in the hood. Several sockets: one entry.
+//   fr_xlr_e(u0, u1, [axis, ..])  entry for fr_base_add, fr_base_cuts and fr_hood_cuts (side "B");  u at least axis -+ 12.5
+//   rx_hood_cuts(xs, Hin)         with the list xs of xp_*: panel, slot, screw, finger notch
+//   Example: XE = [fr_xlr_e(0.1, 50.5, [12.6, 37.8])];
+rx_slot  = 22.2;         // slot of the panel behind the ring (Neutrik panel cutout: at least 22)
+rx_lever = [7, 24.8];    // gap in the panel for the arm of the PUSH tab: width, top above the board; the flange (25.3) closes the view
+                         // (arm 4.94 wide, up to 23.45, Neutrik 3D model)
+function fr_xlr_e(u0, u1, axes) = ["B", u0, u1, xp_axis, [for (a = axes) fr_xlr(a)], 0, 0, 0];
+module rx_hood_cuts(xs, Hin) {
+  for (x = xs) {
+    a = x[1]; za = xp_axis; k = fr_xlr(a); fah = x[0] == "fah"; dn = max(min(x[2] - 2.9, xp_front(x)), -c);          // up to the face of the nose
+    fr_y("B", -c - t - 1, dn) fr_ab(k);                                                              // ring; behind the base wall open downwards
+    fr_y("B", dn - 0.01, xp_back(x) + 1) hull() { translate([a, za]) circle(d = rx_slot, $fn = 120); translate([a - rx_slot / 2, -30]) square([rx_slot, 1]); }
+    fr_y("B", -c - t - 1, xp_front(x)) {
+      translate([a - xp_ear, za + xp_ear]) circle(d = xp_head_d, $fn = 48);                          // screw head, upper left ear
+      if (fah) translate([a - xp_notch[0], za + xp_notch[2]]) square([xp_notch[0] + xp_notch[1], Hin + 20]);     // finger notch for PUSH
+    }
+    if (fah) fr_y("B", xp_front(x) - 0.01, xp_back(x) + 1) translate([a - rx_lever[0] / 2, za]) square([rx_lever[0], rx_lever[1] - za]);
+    fr_y("B", -c - t - 1, xp_back(x) + 0.5) translate([a - xp_ear, za + xp_ear]) circle(d = xp_hole_d, $fn = 32);
+  }
+}
+
+// ---------- Terminal blocks BEHIND the board edge: closed windows in the hood ----------
+// The wall of the hood stays whole down to the base; each block gets a window, its lining reaches inwards to fr_gap in front of the face of
+// the block and covers its edge by tw_ueber on all sides. No base part, no board edge visible. The lower edge of a window is a bridge
+// when the hood is printed upside down (up to 15 mm). Several blocks: one entry, one common lining with posts between the windows.
+// w = [side, front, [[uc, width, height], ..]]      front = face of the blocks (d, positive); size of the bodies
+//   Example, four PHOENIX 1729131:  ["B", 1.27, [for (u = [10.16, 26.67, 43.18, 59.69]) [u, 15.24, 10.06]]]
+// Use: tw_hood_add(W), tw_hood_cuts(W) in the hood; nothing in the base, nothing in openings / mauern.
+tw_ueber = 0.3;
+tw_w     = 1.6;      // lining around the windows
+module tw_hood_add(ws) {
+  for (w = ws) {
+    u0 = min([for (b = w[2]) b[0] - b[1] / 2]) - tw_w; u1 = max([for (b = w[2]) b[0] + b[1] / 2]) + tw_w; h = max([for (b = w[2]) b[2]]) + tw_w; d = w[1] - fr_gap;
+    intersection() {
+      hull() { fr_box(w[0], u0, u1, -c - 0.2, d, fr_air, h); fr_box(w[0], u0, u1, -c - 0.2, -c - 0.1, fr_air, h + d + c); }
+      translate([0, 0, z_pcb_top]) linear_extrude(200) offset(delta = 0.2) cavity2d();
+    }
+  }
+}
+module tw_hood_cuts(ws) {
+  for (w = ws) for (b = w[2]) fr_box(w[0], b[0] - b[1] / 2 + tw_ueber, b[0] + b[1] / 2 - tw_ueber, -c - t - 1, w[1], fr_air + 0.8, b[2] - tw_ueber);
+}
