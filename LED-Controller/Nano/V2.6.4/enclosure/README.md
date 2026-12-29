@@ -2,8 +2,8 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-**Copy of the enclosure folder of [V2.6.0](../../V2.6.0/enclosure/README.md).** Outline, mounting holes and connectors of V2.6.4 are the same as in V2.6.0; the new parts are at most 1 mm high. The enclosure of V2.6.0 therefore applies unchanged; the text below describes it with the name V2.6.0.<br>
-*Kopie des Gehäuse-Ordners der V2.6.0. Umriss, Befestigungslöcher und Anschlüsse der V2.6.4 sind dieselben wie in der V2.6.0; die neuen Bauteile sind höchstens 1 mm hoch. Das Gehäuse der V2.6.0 gilt deshalb unverändert; der folgende Text beschreibt es mit dem Namen V2.6.0.*
+**The openings of this enclosure enclose the connectors.** It is based on the enclosure of [V2.6.0](../../V2.6.0/enclosure/README.md). Outline, mounting holes and connectors of V2.6.4 are the same as in V2.6.0; the new parts are at most 1 mm high. The text below describes the board with the name V2.6.0.<br>
+*Die Öffnungen dieses Gehäuses umschließen die Anschlüsse. Grundlage ist das Gehäuse der V2.6.0. Umriss, Befestigungslöcher und Anschlüsse der V2.6.4 sind dieselben wie in der V2.6.0; die neuen Bauteile sind höchstens 1 mm hoch. Der folgende Text nennt die Platine V2.6.0.*
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Nano V2.6.0](../README.md). The enclosure consists of a base, a lid and a button extension. The board lies between the base and the lid. The board has two mounting holes in opposite corners. Two screws hold the base, the board and the lid together. In the other two corners the board rests on support posts of the base. The base has two tabs for mounting on a wall.
 
@@ -18,7 +18,7 @@ This folder contains the print files, the source files and the description for t
 
 <img src="LED-Controller-Nano_V2.6.4_enclosure_3d.png" alt="Exploded view of the enclosure parts for the LED-Controller Nano V2.6.4" width="640">
 
-*Exploded view: lid, base and small parts, rendered from the print files of this folder. The board is not shown; the small parts lie next to the enclosure.*
+*Exploded view: lid, board and base, rendered from the print files of this folder and from the manufacturing data of the board. The button extension sits in the lid.*
 
 ## Parts
 
@@ -31,8 +31,8 @@ This folder contains the print files, the source files and the description for t
 ## Properties of this board revision
 
 - **Button extension:** a pin that passes through a hole in the lid. It is used to press the push button SW1 (BOOT, also the button for WLED) when the lid is mounted. A collar on the inside prevents it from falling out. The pin protrudes 1 mm from the lid.
-- **Connector side:** the lower wall has one common opening for the USB-C socket and the output terminal and one opening for the DC socket. The front face of the DC socket lies 0.15 mm behind the outer side of the wall, and the front face of the USB-C socket lies 0.08 mm behind it. The plugs remain outside the enclosure. In the area of the USB-C socket the opening is only as large as its metal shell.
-- **Walls of the base:** the base has walls below the openings of the lid. They end 0.3 mm below the top side of the board and cover the bottom side of the board and the solder joints.
+- **Connector side:** the lower half of each opening is in the base and the upper half is in the lid. The clearance around the USB-C socket and the DC socket is 0.2 mm (0.1 mm below the DC socket). Below the output terminal the base has a sill that ends 1.0 mm above the top side of the board, just below the wires. The openings of the lid are open downwards: the lid can be removed while the wires and plugs of this side are connected. The front face of the DC socket lies 0.15 mm behind the outer side of the wall, and the front face of the USB-C socket lies 0.08 mm behind it. The plugs remain outside the enclosure.
+- **Walls of the base:** the walls of the base below the connectors reach up to the joint with the lid. They cover the edge and the bottom side of the board and the solder joints. The board is placed into the base straight from above.
 - **Support ribs:** two ribs reach from the lid down to the DC socket, and one rib reaches down to the USB-C socket. The ribs take up the forces that occur when a plug is inserted or when a cable is pulled. At nominal dimensions the clearance above the sockets is 0.15 mm.
 - **Support posts:** the post next to the DC socket keeps a distance of 1.6 mm from the copper of the solder pads of the socket.
 - **Ventilation:** the lid has slots above the transistor of the reverse polarity protection. The upper wall and the right wall have further slots.
@@ -72,13 +72,14 @@ No file in this folder is verified by a print.
 - The push button SW1 is pressed with the button extension.
 - The lid has three holes for a screwdriver above the screws of the output terminal.
 - The USB-C socket of the board is accessible from outside.
+- The fuse is reachable when the lid is removed. The wires and plugs of the connector side can stay connected.
 
 <a name="openscad-source-files" id="openscad-source-files"></a>
 
 <details>
 <summary><b>OpenSCAD source files</b></summary>
 
-`nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` in the same folder. This library contains the common elements: base, lid, openings, walls and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The print files of this folder were generated again from these source files with the English values. Their geometry is the same as the geometry of the print files for V2.5.0. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
+`nano_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad` and `rahmen_lib.scad` in the same folder. `rahmen_lib.scad` contains the closed frames around the connectors, `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls and support ribs. The comments, the names of the modules and variables and the values of the variables are in English. The source file also contains the settings for the other board revisions of the Nano. They are not needed for this revision.
 
 The variable `part` at the top of `nano_gehaeuse.scad` selects the part: `"base"` (base), `"lid"` (lid) or `"plunger"` (button extension). The default `"all"` shows an overview of the parts and is not intended for printing. The variable `board` selects the board revision. For this revision `"V2.6"` is used; it gives the same parts as `"V2.5"`, because the positions of the connectors and of the button are unchanged.
 
@@ -98,6 +99,7 @@ The lid is generated in the orientation for printing.
 
 - No file in this folder is verified by a print. All files have the status design (see "Print status").
 - The heights of the components are taken from the datasheets. They were not measured on a board.
+- The clearance of 0.2 mm around the connectors is a nominal value. It was not tried with a print.
 - The fuse holder XF-506P is assumed to have the same height as the XF-505P. The height of a Mini blade fuse in its holder is taken from the common length of these fuses (16.3 mm). Neither was measured.
 
 ## Licence
@@ -135,7 +137,7 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 
 <img src="LED-Controller-Nano_V2.6.4_enclosure_3d.png" alt="Explosionsansicht der Gehäuseteile für LED-Controller Nano V2.6.4" width="640">
 
-*Explosionsansicht: Deckel, Boden und Kleinteile, gerendert aus den Druckdateien dieses Ordners. Die Platine ist nicht dargestellt; die Kleinteile liegen neben dem Gehäuse.*
+*Explosionsansicht: Deckel, Platine und Boden, gerendert aus den Druckdateien dieses Ordners und aus den Fertigungsdaten der Platine. Die Tasterverlängerung steckt im Deckel.*
 
 ## Teile
 
@@ -148,8 +150,8 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 ## Eigenschaften dieser Fassung der Platine
 
 - **Tasterverlängerung:** ein Stift, der durch ein Loch im Deckel führt. Er dient dazu, bei aufgesetztem Deckel den Taster SW1 (BOOT, zugleich Taster für WLED) zu drücken. Ein Kragen auf der Innenseite verhindert, dass er herausfällt. Der Stift ragt 1 mm aus dem Deckel heraus.
-- **Anschlussseite:** Die untere Wand hat eine gemeinsame Öffnung für die USB-C-Buchse und die Ausgangsklemme und eine Öffnung für die DC-Buchse. Die Vorderseite der DC-Buchse liegt 0,15 mm hinter der Außenseite der Wand, die Vorderseite der USB-C-Buchse 0,08 mm. Die Stecker bleiben außerhalb des Gehäuses. Im Bereich der USB-C-Buchse ist die Öffnung nur so groß wie ihr Blechgehäuse.
-- **Mauern des Bodens:** Der Boden hat unter den Öffnungen des Deckels Mauern. Sie enden 0,3 mm unter der Oberseite der Platine und verdecken die Unterseite der Platine und die Lötstellen.
+- **Anschlussseite:** Die untere Hälfte jeder Öffnung liegt im Boden, die obere Hälfte im Deckel. Um die USB-C-Buchse und die DC-Buchse bleiben 0,2 mm Luft (unter der DC-Buchse 0,1 mm). Unter der Ausgangsklemme hat der Boden eine Schwelle; sie endet 1,0 mm über der Oberseite der Platine, knapp unter den Leitungen. Die Öffnungen des Deckels sind nach unten offen: Der Deckel lässt sich abnehmen, während die Leitungen und Stecker dieser Seite angeschlossen sind. Die Vorderseite der DC-Buchse liegt 0,15 mm hinter der Außenseite der Wand, die Vorderseite der USB-C-Buchse 0,08 mm. Die Stecker bleiben außerhalb des Gehäuses.
+- **Mauern des Bodens:** Die Mauern des Bodens unter den Anschlüssen reichen bis zur Fuge mit dem Deckel. Sie verdecken den Rand und die Unterseite der Platine und die Lötstellen. Die Platine wird gerade von oben in den Boden gelegt.
 - **Stützrippen:** Zwei Rippen reichen vom Deckel bis auf die DC-Buchse, eine Rippe bis auf die USB-C-Buchse. Die Rippen nehmen die Kräfte auf, die beim Einstecken eines Steckers oder beim Zug an einem Kabel entstehen. Beim Nennmaß beträgt der Abstand über den Buchsen 0,15 mm.
 - **Stützpfosten:** Der Pfosten neben der DC-Buchse hält 1,6 mm Abstand vom Kupfer der Lötflächen der Buchse.
 - **Lüftung:** Der Deckel hat Schlitze über dem Transistor des Verpolungsschutzes. Die obere und die rechte Wand haben weitere Schlitze.
@@ -189,13 +191,14 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 - Der Taster SW1 wird mit der Tasterverlängerung gedrückt.
 - Der Deckel hat drei Löcher für einen Schraubendreher über den Schrauben der Ausgangsklemme.
 - Die USB-C-Buchse der Platine ist von außen zugänglich.
+- Die Sicherung ist bei abgenommenem Deckel erreichbar. Die Leitungen und Stecker der Anschlussseite können angeschlossen bleiben.
 
 <a name="openscad-quelldateien" id="openscad-quelldateien"></a>
 
 <details>
 <summary><b>OpenSCAD-Quelldateien</b></summary>
 
-`nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` im selben Ordner. Diese Bibliothek enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Druckdateien dieses Ordners wurden mit den englischen Werten neu aus diesen Quelldateien erzeugt. Ihre Geometrie ist dieselbe wie die der Druckdateien für V2.5.0. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
+`nano_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad` und `rahmen_lib.scad` im selben Ordner. `rahmen_lib.scad` enthält die geschlossenen Rahmen um die Anschlüsse, `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch. Die Quelldatei enthält auch die Einstellungen für die anderen Fassungen des Nano. Sie werden für diese Fassung nicht gebraucht.
 
 Die Variable `part` am Anfang von `nano_gehaeuse.scad` legt das Teil fest: `"base"`, `"lid"` oder `"plunger"`. Die Vorgabe `"all"` zeigt eine Übersicht der Teile und ist nicht für den Druck gedacht. Die Variable `board` legt die Fassung der Platine fest. Für diese Fassung wird `"V2.6"` verwendet; es ergibt dieselben Teile wie `"V2.5"`, weil die Lage der Anschlüsse und des Tasters unverändert ist.
 
@@ -215,6 +218,7 @@ Der Deckel wird in der Lage für den Druck erzeugt.
 
 - Keine Datei in diesem Ordner ist durch einen Druck geprüft. Alle Dateien haben den Status Entwurf (siehe „Druckstand“).
 - Die Höhen der Bauteile stammen aus den Datenblättern. Sie wurden nicht an einer Platine gemessen.
+- Die 0,2 mm Luft um die Anschlüsse sind ein Nennmaß. Sie wurden nicht mit einem Druck erprobt.
 - Für den Sicherungshalter XF-506P ist dieselbe Höhe wie für den XF-505P angenommen. Die Höhe einer Mini-Flachsicherung im Halter stammt aus der üblichen Länge dieser Sicherungen (16,3 mm). Beides wurde nicht gemessen.
 
 ## Lizenz

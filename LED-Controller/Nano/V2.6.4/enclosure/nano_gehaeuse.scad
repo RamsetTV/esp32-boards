@@ -11,6 +11,7 @@
 //  - base walls under all cutouts (cover the board underside and the solder joints)
 //  - screws: M3 x 16 socket head cap screws, head recessed in the base
 include <gehaeuse_lib.scad>
+include <rahmen_lib.scad>     // closed frames around the connectors (V2.5, V2.6)
 
 part = "all";
 
@@ -67,14 +68,26 @@ pocket_w   = 1.2;                  // wall thickness of the pocket (ring and flo
 // the cutout extends to the terminal block cutout (a 1 mm wide, 4 mm high web between them would break off).
 // V2.1 .. V2.4: the plug with overmould (USB-C specification: 12.35 mm max) needs 3.225 .. 15.575; cutout 13.3 mm wide
 // (2.75 .. 16.05, centred on the socket), it merges with the terminal block cutout (J2 body from x 15.75).
-openings = [
+// ---- V2.5 / V2.6: closed frames without gaps (rahmen_lib.scad) ----
+// Output terminal block J2 (face 0.12 mm behind the board edge): sill in the base up to 1.0 mm above the board,
+// upper part in the hood, open downwards: the hood lifts off with the wires connected. USB-C J3: half oval in base and hood.
+// DC socket J1: joint at half height of the body. j2_pocket keeps the skirt of the USB-C frame clear of the terminal block.
+TW = usb_long ? [["B", 0.116, [[23.368, 15.24, 10.06]]]] : [];
+FR = usb_long ? [
+  ["B", 14.6, 33.8, 1.1, [["eck", 23.368, 1.2, 14.24, 8.36, 0]], 0, 0, [-0.3, -0.084, 1.6, 14.6, 33.8]],
+  ["B", 3.2, 15.2, 1.68, [fr_usb_hx(9.398)]],
+  ["B", 33.2, 45.6, 5.5, [["eck", dc_x, 0.1, 9.0, 10.91, 0]]],
+] : [];
+module j2_pocket() { if (usb_long) fr_box("B", 15.748 - fr_gap, 30.988 + fr_gap, 0.116 - fr_gap, 1.5, -1, 10.06 + fr_gap); }
+
+openings = usb_long ? [] : [
   usb_long ? ["B", 4.5, 15.3, h_usb] : ["B", 2.75, 16.05, h_usb],   // USB-C (J3)
   ["B", 15.3, 31.5, h_terminal],   // output terminal block + / DATA / GND (J2)
   ["B", 34.4, 44.4, h_dc],       // DC socket 5.5/2.1 (J1)
 ];
 
 // Base walls: [side, from, to, top edge relative to the board top side, special form]
-base_walls = [
+base_walls = usb_long ? [] : [
   usb_long ? ["B", 4.5, 31.5, wall_to]                                    // USB-C + output terminal block in one cutout
            : ["B", 2.75, 31.5, wall_to, ["step", [[2.0, 16.05, usb_wall_to]]]], // the same, lower under the USB-C plug
   ["B", 34.4, 44.4, wall_to],                                             // DC socket
@@ -91,10 +104,11 @@ supports = concat(ribs("B", dc_x, [-2.4, 2.4], support_wall, 6.0, 11.01 + suppor
                                   ribs("B", 9.40, [0], support_wall, 6.8, h_usb + 0.5)));
 
 term_screws = [for (x = [18.29, 23.37, 28.45]) [x, 4.17, 4.6]];
-button_hole = [[button[0], button[1], 3.8]];
+button_hole = [[button[0], button[1], usb_long ? 3.6 : 3.8]];   // plunger d 3.2
 
 lid_slots  = [[33, 17, 44, 29]];            // above the reverse-polarity protection MOSFET
-wall_slots = [["T", 22, 38, 4, 16], ["R", 18, 30, 4, 16]];
+wall_slots = usb_long ? [["T", 22, 38, 4, 20], ["R", 10, 30, 4, 20]]      // larger: replaces the air inlet through the former gaps at the connectors
+                      : [["T", 22, 38, 4, 16], ["R", 18, 30, 4, 16]];
 label = [];   // no label on the lid; entry format: ["text", x, y, size]
 
 // Pocket for the DC plug (only V2.1 .. V2.3): the wall is thickened on the inside above the board edge, from the right edge of the
@@ -122,18 +136,20 @@ module dc_pocket_cut() {
 
 module lid_part() {
   hood(H, openings, concat(term_screws, button_hole), lid_slots = lid_slots, wall_slots = wall_slots, label = label, supports = supports) {
-    dc_pocket_margin();
-    dc_pocket_cut();
+    union() { dc_pocket_margin(); fr_hood_add(FR); tw_hood_add(TW); }
+    union() { dc_pocket_cut(); fr_hood_cuts(FR); j2_pocket(); }
   }
 }
+
+module base_part() { difference() { union() { base(tabs, base_walls); fr_base_add(FR); } fr_base_cuts(FR); } }
 
 // Plunger: stands on the button, protrudes 1 mm from the lid
 plunger_len = H - h_button + top_t + 1.0;
 
-if (part == "base")    base(tabs, base_walls);
+if (part == "base")    base_part();
 if (part == "lid")   print_pose(H) lid_part();
 if (part == "plunger") plunger(plunger_len, 3.2);
-if (part == "all") { base(tabs, base_walls); %lid_part(); translate([button[0], button[1], z_pcb_top + h_button]) plunger(plunger_len, 3.2); }
+if (part == "all") { base_part(); %lid_part(); translate([button[0], button[1], z_pcb_top + h_button]) plunger(plunger_len, 3.2); }
 
 // --- preview and checks only ---
 module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, BX, BY, R); }
@@ -142,13 +158,14 @@ module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0
 module q_(x0, x1, y0, y1, z0, z1) { translate([x0, y0, z_pcb_top + z0]) cube([x1 - x0, y1 - y0, z1 - z0]); }
 module connectors_() {
   q_(34.81, 44.01, -dc_front - 0.10, 14.41 - dc_front + 0.10, 0, 11.01);   // DC socket J1 (9.0 +-0.2 wide, 14.41 long, 11.01 high)
-  if (usb_long) q_(4.93, 13.87, -2.72, 7.28, 0.05, 3.31);                  // USB-C J3 HX L10.0 (metal shell 8.94 x 3.26 mm)
+  if (usb_long) translate([0, 7.28, z_pcb_top]) rotate([90, 0, 0]) linear_extrude(10) fr_2d(fr_usb_hx(9.398), 0);   // USB-C J3, corner radius 1.17, HX L10.0 (metal shell 8.94 x 3.26 mm)
   else {
     q_(4.93, 13.87, 0.16, 7.35, 0, 3.26);                                  // USB-C J3 TYPE-C-31-M-12 (metal shell)
     q_(3.225, 15.575, -3.20, 0.0, -1.62, 4.88);                            // USB-C plug, overmould 12.35 x 6.5 mm (specification maximum), axis 1.63 mm
                                                                            // above the board, stopped by the board edge (y = 0)
   }
-  q_(15.62, 31.11, 0.0, 8.34, 0, 10.2);         // output terminal block J2
+  if (usb_long) q_(15.748, 30.988, 0.116, 8.216, 0, 10.06);   // output terminal block J2, nominal
+  else q_(15.62, 31.11, 0.0, 8.34, 0, 10.2);         // output terminal block J2
 }
 // DC plug: overmould 12.5 mm diameter, 12 mm long, resting on the socket front (worst case). Only V2.1 .. V2.3.
 module dc_plug_() {
@@ -165,10 +182,23 @@ module solder_joints_() {
 if (part == "fitted_lid")       lid_part();
 if (part == "board")             pcb_body_();
 if (part == "envelopes")             { connectors_(); solder_joints_(); if (p21) dc_plug_(); }
-if (part == "check_base_lid")  intersection() { base(tabs, base_walls); lid_part(); }
-if (part == "check_base_board") intersection() { base(tabs, base_walls); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, BX, BY, R); }
+if (part == "check_base_lid")  intersection() { base_part(); lid_part(); }
+if (part == "check_base_board") intersection() { base_part(); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, BX, BY, R); }
 if (part == "check_lid_board") intersection() { lid_part(); pcb_body_(); }
-if (part == "check_plugs")       intersection() { union() { base(tabs, base_walls); lid_part(); } union() { connectors_(); solder_joints_(); } }
-if (part == "check_dc_plugs")    intersection() { union() { base(tabs, base_walls); lid_part(); } dc_plug_(); }
-if (part == "view")       { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); color([0.72, 0.73, 0.76]) lid_part(); }
-if (part == "view_open") { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); }
+if (part == "check_plugs")       intersection() { union() { base_part(); lid_part(); } union() { connectors_(); solder_joints_(); } }
+if (part == "check_dc_plugs")    intersection() { union() { base_part(); lid_part(); } dc_plug_(); }
+if (part == "view")       { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); color([0.72, 0.73, 0.76]) lid_part(); }
+if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); }
+
+// Mating parts outside: USB-C grip 12.35 x 6.5 mm from the socket face, DC plug d 12.5 mm, wires d 3.6 mm into the terminal block
+module mating_plugs_() {
+  translate([9.398 - 12.35 / 2, -2.81 - 12, z_pcb_top + 1.68 - 6.5 / 2]) cube([12.35, 12, 6.5]);
+  translate([dc_x, -c - t - 0.001, z_pcb_top + dc_axis]) rotate([90, 0, 0]) cylinder(d = 12.5, h = 20, $fn = 64);
+  for (x = [18.288, 23.368, 28.448]) translate([x, -20, z_pcb_top + 2.95]) rotate([-90, 0, 0]) cylinder(d = 3.6, h = 20.1, $fn = 24);
+}
+if (part == "check_plugs_outside") intersection() { union() { base_part(); lid_part(); } mating_plugs_(); }
+// Moving in: board with connectors lifted against the base; hood lifted against board and base (lift = mm above the final position)
+lift = 0;
+if (part == "check_in_board") intersection() { base_part(); translate([0, 0, lift]) { connectors_(); translate([0, 0, 0.01]) pcb_body_(); } }
+if (part == "check_in_hood")  intersection() { translate([0, 0, lift]) lid_part(); union() { base_part(); connectors_(); } }
+if (part == "check_lift_wired") intersection() { translate([0, 0, lift]) lid_part(); mating_plugs_(); }      // hood off with wires and plugs connected
