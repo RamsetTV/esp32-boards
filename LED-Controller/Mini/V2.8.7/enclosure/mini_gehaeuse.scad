@@ -103,8 +103,8 @@ TW = p281 ? [["B", 1.27, [[10.16, 15.24, 10.06], [26.67, 15.24, 10.06]]]] : [];
 sw_recess = [40.0, 59.0, -1.0, 7.6, -1.9];
 FR = p281 ? [
   ["B", 1.0, 37.5, 1.1, [for (u = [10.16, 26.67]) ["eck", u, 1.2, 14.24, 8.36, 0]], 0, 0, [-0.3, 1.07, 1.6, 0.2, 36.5]],
-  ["B", 36.9, 66.4, 5.5, [["eck", 46.482, 1.2, 14.4, 9.6, 0], ["eck", dc_x, 0.1, 9.0, 10.91, 0]]],
-  ["B", 74.8, 90.3, 1.68, [fr_usb_hx(82.55)]],
+  ["B", 36.9, 66.4, 5.5, [["eck", 46.482, 1.2, 14.4, 9.6, 0], ["eck", dc_x, 0.1, 9.0, 10.91, 0]], 0, 0, [-0.3, 0.9, 7.0]],
+  ["B", 74.8, 90.3, 1.68, [fr_usb_hx(82.55)], 0, 0, [-0.3, 0.9, 3.18]],
   ["T", 41.0, 50.0, 2.55, [["eck", 44.704, 1.55, 4.2, 2.0, 0]], 0, 0, 0, sw_recess],
   ["T", 49.0, 57.7, 4.0, [["rund", 54.381, 4.0, 3.5]], 0, 0, 0, sw_recess],
 ] : [];
@@ -138,7 +138,10 @@ base_walls = p281 ? [["L", j11_opening[0], j11_opening[1], wall_to, "blanking_pl
   ["T", 39.8, button_to, wall_to],                     // switch, buttons
   ["L", j11_opening[0], j11_opening[1], wall_to, "blanking_plug"], // J11, can be closed with the blanking plug
 ];
-plug_wall = base_walls[len(base_walls) - 1];  plug_h = h_j11;
+// Plugs for the J11 cutout, held in two rails of the hood (one of them is always fitted): closed, or with a notch for the cable (6 wires).
+// The notch is open downwards: the hood with the plug comes down over the cable.
+j11_plug  = ["L", j11_opening[0], j11_opening[1], wall_to, h_j11, -1];     // side, cutout from, to, top edge of the base wall, top of the cutout, snap hook at the lower end
+j11_notch = [45.72, 5.6, 4.0];                                            // centre, width, upper edge above the board
 
 // Supports from the lid onto DC socket and USB-C: ribs across the wall, joined to the wall above the cutout.
 // DC-005K-5A-2.0: top face 11.0 +-0.2 mm; the ribs end 6.0 mm behind the board edge and fit all revisions.
@@ -206,7 +209,7 @@ label = [];   // no label on the lid; entry format: ["text", x, y, size]
 
 module lid_part() {
   hood(H, openings, concat(term_screws, j1_screws, leds, mic), lid_slots = lid_slots, wall_slots = wall_slots, label = label, supports = supports) {
-    union() { j1_tubes_(); fr_hood_add(FR); tw_hood_add(TW); }   // additions: V2.8.1 screwdriver tubes above J1, frames (empty up to V2.8)
+    union() { j1_tubes_(); fr_hood_add(FR); tw_hood_add(TW); ph_hood_add(j11_plug); }   // additions: V2.8.1 screwdriver tubes above J1, frames (empty up to V2.8)
     union() { dc_recess(); term_holes_(); usb_recess_(); fr_hood_cuts(FR); j1_pocket(); ir_window(); }   // recess around the DC socket (only V2.1 .. V2.3), V2.8 screwdriver slots and USB-C recess
   }
 }
@@ -217,19 +220,16 @@ module ir_plug() {
   hull() { fr_box("T", ir_win[0] + g, ir_win[1] - g, d + 0.8, d + 0.81, ir_win[2] + g, ir_win[3] - g); fr_box("T", ir_win[0] - 0.8 + g, ir_win[1] + 0.8 - g, d, d + 0.01, ir_win[2] - 0.8 + g, ir_win[3] + 0.8 - g); }
 }
 module base_part() { difference() { union() { base(tabs, base_walls); fr_base_add(FR); } dc_recess(); usb_recess_(); fr_base_cuts(FR); j1_pocket(); } }
-// Cable plug for J11: the blanking plug with one notch for the six wires (5.6 x 4 mm), used instead of the closed plug
-j11_notch = [42.9, 48.5, 14.0];
-module cable_plug() { difference() { blanking_plug(plug_wall, plug_h); fr_box("L", j11_notch[0], j11_notch[1], -c - t - 1, 4, j11_notch[2], 40); } }
 
 if (part == "base")       base_part();
 if (part == "lid")      print_pose(H) lid_part();
-if (part == "plug")     blanking_plug_print(plug_wall, plug_h);
-if (part == "cable_plug") translate([0, 0, c + t]) rotate([0, -90, 0]) cable_plug();
+if (part == "plug")     ph_plug_print(j11_plug);
+if (part == "cable_plug") ph_plug_print(j11_plug, j11_notch);
 if (part == "ir_plug") translate([0, 0, BY + c + t]) rotate([-90, 0, 0]) ir_plug();
 if (part == "fitted_ir_plug") ir_plug();
 if (part == "ir_receiver") q_(24.94, 30.94, 55.62, 61.22, 8.5, 16.45);
 if (part == "light_pipe") light_pipe(H + top_t - pipe_foot);
-if (part == "all") { base_part(); %lid_part(); color("orange") blanking_plug(plug_wall, plug_h); }
+if (part == "all") { base_part(); %lid_part(); color("orange") ph_plug(j11_plug); }
 
 // --- preview and checks only ---
 module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, BX, BY, R); }
@@ -269,24 +269,27 @@ module lifted_() { translate([0, 0, lift]) { connectors_(); translate([0, 0, z_p
 module dc_plug_() {
   translate([dc_x, -dc_front - 0.01, z_pcb_top + dc_axis]) rotate([90, 0, 0]) cylinder(d = 12.5, h = 12, $fn = 96);
 }
-// Path of the J11 wires: bend above the Dupont housings (up to 0.1 mm below the lid), then to the left and out through the cutout
+// Path of the J11 wires: bend above the Dupont housings (up to 0.1 mm below the lid), down behind the wall and out through the notch of the plug
 module j11_cable_() {
   q_(19.81, 22.35, 38.57, 52.87, 16.5, H - 0.1); // bend above the housings (up to 0.1 mm below the lid underside)
-  q_(-4.0, 22.35, 38.57, 52.87, 14.0, 17.8);    // wires to the left, out through the cutout (wire centres y 39.37 .. 52.07, 1.6 mm wire)
+  q_(5.0, 19.81, 40.9, 50.5, H - 1.8, H - 0.1);  // to the left, six wires d 1.6 side by side
+  q_(3.2, 5.0, 40.9, 50.5, 3.0, H - 0.1);       // down behind the plug
+  q_(-20.0, 5.0, 43.1, 48.34, -0.2, 3.8);       // bundled, out through the notch
 }
 if (part == "fitted_lid")       lid_part();
-if (part == "fitted_plug")      blanking_plug(plug_wall, plug_h);
+if (part == "fitted_plug")      ph_plug(j11_plug);
+if (part == "fitted_cable_plug") ph_plug(j11_plug, j11_notch);
 if (part == "board")             pcb_body_();
 if (part == "envelopes")             { connectors_(); if (p21) dc_plug_(); }
 if (part == "j11_cable")           j11_cable_();
 if (part == "check_base_lid")  intersection() { base_part(); lid_part(); }
 if (part == "check_base_board") intersection() { base_part(); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, BX, BY, R); }
-if (part == "check_plugs")       intersection() { union() { base_part(); lid_part(); blanking_plug(plug_wall, plug_h); } connectors_(); }
+if (part == "check_plugs")       intersection() { union() { base_part(); lid_part(); ph_plug(j11_plug); } connectors_(); }
 if (part == "check_dc_plugs")    intersection() { union() { base_part(); lid_part(); } dc_plug_(); }
-if (part == "check_j11_cable")     intersection() { union() { base_part(); lid_part(); } j11_cable_(); }
-if (part == "check_plug")       intersection() { blanking_plug(plug_wall, plug_h); union() { base_part(); lid_part(); pcb_body_(); } }
-if (part == "view")       { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); color([0.72, 0.73, 0.76]) lid_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
-if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "check_j11_cable")     intersection() { union() { base_part(); lid_part(); ph_plug(j11_plug, j11_notch); } j11_cable_(); }
+if (part == "check_plug")       intersection() { ph_plug(j11_plug); union() { base_part(); lid_part(); pcb_body_(); } }
+if (part == "view")       { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); color([0.72, 0.73, 0.76]) lid_part(); color("DarkOrange") ph_plug(j11_plug); }
+if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Gold") connectors_(); color("DarkOrange") ph_plug(j11_plug); }
 
 // --- checks against the body model of all components (mini_bauteile.scad = V2.8.1 board), only meaningful with board = "V2.8.1" ---
 // Mating parts outside the bottom wall (nominal sizes): USB-C plug overmould 12.35 x 6.5 mm (maximum of the USB-C specification,
@@ -310,7 +313,7 @@ module tools_() {
 module pipes_() { for (l = leds) translate([l[0], l[1], z_pcb_top + pipe_foot]) light_pipe(H + top_t - pipe_foot); }
 // below the lid plate only (in the lid plate the pipe d 2.7 sits in the hole d 2.6 as a press fit, as on the Lite)
 module below_lid_plate_() { translate([-50, -50, -50]) cube([BX + 100, BY + 100, 50 + z_pcb_top + H - 0.01]); }
-module enclosure_() { base_part(); lid_part(); blanking_plug(plug_wall, plug_h); }
+module enclosure_() { base_part(); lid_part(); ph_plug(j11_plug); }
 if (part == "parts")              components();
 if (part == "fitted_pipes")       pipes_();
 if (part == "check_parts")        intersection() { components(); enclosure_(); }
@@ -319,8 +322,8 @@ if (part == "check_board")        intersection() { translate([0, 0, z_pcb_bot + 
 if (part == "check_plugs_outside") intersection() { mating_plugs_(); enclosure_(); }
 if (part == "check_tools")        intersection() { tools_(); union() { lid_part(); components(); } }
 if (part == "check_pipes")        intersection() { pipes_(); union() { components_no_led(); intersection() { enclosure_(); below_lid_plate_(); } } }
-if (part == "view_v28")      { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color([0.72, 0.73, 0.76]) lid_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
-if (part == "view_open_v28") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "view_v28")      { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color([0.72, 0.73, 0.76]) lid_part(); color("DarkOrange") ph_plug(j11_plug); }
+if (part == "view_open_v28") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGreen") pcb_body_(); color("Goldenrod") components(); color("DarkOrange") ph_plug(j11_plug); }
 
 // Moving in: board with connectors lifted against the base; hood lifted against board and base
 if (part == "check_in_board") intersection() { base_part(); lifted_(); }

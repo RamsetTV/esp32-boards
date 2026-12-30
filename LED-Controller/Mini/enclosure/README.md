@@ -23,7 +23,7 @@ Each revision of the [LED-Controller Mini](../README.md) has its own folder `enc
 | V2.8.4 | [`V2.8.4/enclosure/`](../V2.8.4/enclosure/README.md) | design | Same files as V2.8.1. |
 | V2.8.5 | [`V2.8.5/enclosure/`](../V2.8.5/enclosure/README.md) | design | Same files as V2.8.1. |
 | V2.8.6 | [`V2.8.6/enclosure/`](../V2.8.6/enclosure/README.md) | design | Openings enclose the connectors; the lid can be removed with the wires connected. |
-| V2.8.7 | [`V2.8.7/enclosure/`](../V2.8.7/enclosure/README.md) | design | Same files as V2.8.6. |
+| V2.8.7 | [`V2.8.7/enclosure/`](../V2.8.7/enclosure/README.md) | design | Base as V2.8.6; the lid holds the plug of J11 in rails. |
 
 ## Licence
 
@@ -59,7 +59,7 @@ Jede Fassung des [LED-Controller Mini](../README.md#deutsch) hat einen eigenen O
 | V2.8.4 | [`V2.8.4/enclosure/`](../V2.8.4/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
 | V2.8.5 | [`V2.8.5/enclosure/`](../V2.8.5/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.1. |
 | V2.8.6 | [`V2.8.6/enclosure/`](../V2.8.6/enclosure/README.md#deutsch) | Entwurf | Öffnungen umschließen die Anschlüsse; der Deckel lässt sich mit angeschlossenen Leitungen abnehmen. |
-| V2.8.7 | [`V2.8.7/enclosure/`](../V2.8.7/enclosure/README.md#deutsch) | Entwurf | Dieselben Dateien wie für V2.8.6. |
+| V2.8.7 | [`V2.8.7/enclosure/`](../V2.8.7/enclosure/README.md#deutsch) | Entwurf | Boden wie V2.8.6; der Deckel hält den Stopfen von J11 in Schienen. |
 
 ## Lizenz
 
