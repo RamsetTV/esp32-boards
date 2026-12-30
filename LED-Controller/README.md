@@ -27,7 +27,7 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 <b><a href="Mini/">Mini</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 2 outputs, 12 to 24 V (V2.1.0 to V2.6.0: 5 to 24 V), soldered ESP32-S3 module<br>
-<sub>Newest revision: V2.8.6</sub>
+<sub>Newest revision: V2.8.7</sub>
 </td>
 </tr>
 <tr>
@@ -56,8 +56,8 @@ LED strips with 5 V need their own external 5 V power supply (note \*1).
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
-| Preview | <a href="Nano/"><img src="images/preview/Nano.png" width="130" alt="3D view: LED-Controller Nano V2.6.4"></a> | <a href="Mini/"><img src="images/preview/Mini.png" width="130" alt="3D view: LED-Controller Mini V2.8.6"></a> | <a href="Lite/"><img src="images/preview/Lite.png" width="130" alt="3D view: LED-Controller Lite V2.8.8"></a> | <a href="Max/"><img src="images/preview/Max.png" width="130" alt="3D view: LED-Controller Max V2.7.7"></a> |
-| Revision in this table | V2.6.4 | V2.8.6 | V2.8.8 | V2.7.7 |
+| Preview | <a href="Nano/"><img src="images/preview/Nano.png" width="130" alt="3D view: LED-Controller Nano V2.6.4"></a> | <a href="Mini/"><img src="images/preview/Mini.png" width="130" alt="3D view: LED-Controller Mini V2.8.7"></a> | <a href="Lite/"><img src="images/preview/Lite.png" width="130" alt="3D view: LED-Controller Lite V2.8.8"></a> | <a href="Max/"><img src="images/preview/Max.png" width="130" alt="3D view: LED-Controller Max V2.7.7"></a> |
+| Revision in this table | V2.6.4 | V2.8.7 | V2.8.8 | V2.7.7 |
 | ESP module <sub><sup>*9</sup></sub> | ESP32-C3, soldered | ESP32-S3, soldered | ESP32-S3, soldered | ESP32-S3, soldered |
 | Outputs with the supply voltage | 1 | 2 | 4 | 8 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
@@ -101,7 +101,7 @@ The variants with a soldered ESP module are developed further: Nano, Mini, Lite 
 | Variant | Short description | State |
 |---|---|---|
 | [Nano](Nano/) | 1 output, 12 to 24 V (V2.1.0 to V2.6.0: 5 to 24 V), soldered ESP32-C3 module | Revisions V2.1.0 to V2.6.0, V2.6.1, V2.6.2, V2.6.3 and V2.6.4, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
-| [Mini](Mini/) | 2 outputs, 12 to 24 V (V2.1.0 to V2.6.0: 5 to 24 V), soldered ESP32-S3 module | Revisions V2.1.0 to V2.6.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 and V2.8.6, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
+| [Mini](Mini/) | 2 outputs, 12 to 24 V (V2.1.0 to V2.6.0: 5 to 24 V), soldered ESP32-S3 module | Revisions V2.1.0 to V2.6.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 and V2.8.7, all with the status design. Manufacturing data and ready-made firmware images are available for every revision. |
 | [Lite](Lite/) | 4 outputs, 12 to 24 V, soldered ESP32-S3 module | Revisions V2.7.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 and V2.8.8 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
 | [Max](Max/) | 8 outputs, 12 to 24 V, soldered ESP32-S3 module, Ethernet | Revisions V2.7.0, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 and V2.7.7 with the status design. Manufacturing data, ready-made firmware images and the files of the 3D-printed enclosure are available. |
 
@@ -177,7 +177,7 @@ These variants are not recommended for new builds. Their files stay online.
 <details>
 <summary><b>Notes on the tables</b></summary>
 
-- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6.4, the Mini V2.8.6, the Lite V2.8.8 and the Max V2.7.7 apply to the copper weight that the README in the folder `manufacturing/` of each revision states together with the other order settings.
+- The values in the tables are design values of the revision in the row "Revision in this table". The current values have not been measured on a board. The current values of the Nano V2.6.4, the Mini V2.8.7, the Lite V2.8.8 and the Max V2.7.7 apply to the copper weight that the README in the folder `manufacturing/` of each revision states together with the other order settings.
 - The preview pictures are 3D views of these revisions, rendered from their Gerber, BOM and placement files. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets. A click on a picture opens the page of the board.
 
 </details>
@@ -226,7 +226,7 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 <b><a href="Mini/README.md#deutsch">Mini</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 2 Ausgänge, 12 bis 24 V (V2.1.0 bis V2.6.0: 5 bis 24 V), aufgelötetes ESP32-S3-Modul<br>
-<sub>Neueste Fassung: V2.8.6</sub>
+<sub>Neueste Fassung: V2.8.7</sub>
 </td>
 </tr>
 <tr>
@@ -255,8 +255,8 @@ LED-Streifen mit 5 V brauchen ein eigenes externes 5-V-Netzteil (Anmerkung \*1).
 
 | | Nano | Mini | Lite | Max |
 |---|:---:|:---:|:---:|:---:|
-| Vorschau | <a href="Nano/README.md#deutsch"><img src="images/preview/Nano.png" width="130" alt="3D-Ansicht: LED-Controller Nano V2.6.4"></a> | <a href="Mini/README.md#deutsch"><img src="images/preview/Mini.png" width="130" alt="3D-Ansicht: LED-Controller Mini V2.8.6"></a> | <a href="Lite/README.md#deutsch"><img src="images/preview/Lite.png" width="130" alt="3D-Ansicht: LED-Controller Lite V2.8.8"></a> | <a href="Max/README.md#deutsch"><img src="images/preview/Max.png" width="130" alt="3D-Ansicht: LED-Controller Max V2.7.7"></a> |
-| Fassung in dieser Tabelle | V2.6.4 | V2.8.6 | V2.8.8 | V2.7.7 |
+| Vorschau | <a href="Nano/README.md#deutsch"><img src="images/preview/Nano.png" width="130" alt="3D-Ansicht: LED-Controller Nano V2.6.4"></a> | <a href="Mini/README.md#deutsch"><img src="images/preview/Mini.png" width="130" alt="3D-Ansicht: LED-Controller Mini V2.8.7"></a> | <a href="Lite/README.md#deutsch"><img src="images/preview/Lite.png" width="130" alt="3D-Ansicht: LED-Controller Lite V2.8.8"></a> | <a href="Max/README.md#deutsch"><img src="images/preview/Max.png" width="130" alt="3D-Ansicht: LED-Controller Max V2.7.7"></a> |
+| Fassung in dieser Tabelle | V2.6.4 | V2.8.7 | V2.8.8 | V2.7.7 |
 | ESP-Modul <sub><sup>*9</sup></sub> | ESP32-C3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet | ESP32-S3, aufgelötet |
 | Ausgänge mit der Versorgungsspannung | 1 | 2 | 4 | 8 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
@@ -300,7 +300,7 @@ Weiterentwickelt werden die Varianten mit aufgelötetem ESP-Modul: Nano, Mini, L
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
 | [Nano](Nano/README.md#deutsch) | 1 Ausgang, 12 bis 24 V (V2.1.0 bis V2.6.0: 5 bis 24 V), aufgelötetes ESP32-C3-Modul | Fassungen V2.1.0 bis V2.6.0, V2.6.1, V2.6.2, V2.6.3 und V2.6.4, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
-| [Mini](Mini/README.md#deutsch) | 2 Ausgänge, 12 bis 24 V (V2.1.0 bis V2.6.0: 5 bis 24 V), aufgelötetes ESP32-S3-Modul | Fassungen V2.1.0 bis V2.6.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 und V2.8.6, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
+| [Mini](Mini/README.md#deutsch) | 2 Ausgänge, 12 bis 24 V (V2.1.0 bis V2.6.0: 5 bis 24 V), aufgelötetes ESP32-S3-Modul | Fassungen V2.1.0 bis V2.6.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 und V2.8.7, alle mit dem Status Entwurf. Fertigungsdaten und fertige Firmware-Images sind für jede Fassung vorhanden. |
 | [Lite](Lite/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul | Fassungen V2.7.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 und V2.8.8 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
 | [Max](Max/README.md#deutsch) | 8 Ausgänge, 12 bis 24 V, aufgelötetes ESP32-S3-Modul, Ethernet | Fassungen V2.7.0, V2.7.1, V2.7.2, V2.7.3, V2.7.4, V2.7.5, V2.7.6 und V2.7.7 mit dem Status Entwurf. Fertigungsdaten, fertige Firmware-Images und die Dateien des 3D-gedruckten Gehäuses sind vorhanden. |
 
@@ -376,7 +376,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 <details>
 <summary><b>Hinweise zu den Tabellen</b></summary>
 
-- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte des Nano V2.6.4, des Mini V2.8.6, der Lite V2.8.8 und der Max V2.7.7 gelten für die Kupferstärke, die die README im Ordner `manufacturing/` der jeweiligen Fassung zusammen mit den übrigen Bestelleinstellungen nennt.
+- Die Werte in den Tabellen sind Auslegungswerte der Fassung in der Zeile „Fassung in dieser Tabelle“. Die Stromwerte sind nicht an einer Platine gemessen. Die Stromwerte des Nano V2.6.4, des Mini V2.8.7, der Lite V2.8.8 und der Max V2.7.7 gelten für die Kupferstärke, die die README im Ordner `manufacturing/` der jeweiligen Fassung zusammen mit den übrigen Bestelleinstellungen nennt.
 - Die Vorschaubilder sind 3D-Ansichten dieser Fassungen, gerendert aus ihren Gerber-, Stücklisten- und Bestückungsdateien. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt. Ein Klick auf ein Bild öffnet die Seite der Platine.
 
 </details>
