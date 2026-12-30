@@ -171,11 +171,12 @@ module j1_tubes_() {
   for (s = j1_screws) translate([s[0], s[1], z_pcb_top + j1_tube_to])
     difference() { cylinder(d = s[2] + 2 * j1_tube_wall, h = H - j1_tube_to + 0.01, $fn = 48); translate([0, 0, -1]) cylinder(d = s[2], h = H + 2, $fn = 48); }
 }
-// V2.8: recess around the USB-C cutout on the outer wall face, as on the Lite V2.8 (the plug overmould, up to 12.35 x 6.5 mm,
-// can move 0.42 mm past the socket front). Only V2.8 and V2.8.1, earlier revisions unchanged.
+// V2.8 only: recess around the USB-C cutout on the outer wall face, kept so that the V2.8 print files stay the same. V2.8.1: flat wall, no
+// recess needed. HX TYPE-C 16P L10.0: the overmould of a fully inserted plug stands at least 1.06 mm in front of the socket (calculated:
+// 6.51 mm free plug shell, USB-C specification, minus 5.45 mm socket depth, scaled from the datasheet section; not measured).
 usb_recess = [13.15, 7.3, 0.5];    // width, height, depth; corner radius 1.0
 module usb_recess_() {
-  if (p28) translate([82.55, -c - t - 1, z_pcb_top + 1.63]) rotate([-90, 0, 0])
+  if (p28 && !p281) translate([82.55, -c - t - 1, z_pcb_top + 1.63]) rotate([-90, 0, 0])
     linear_extrude(usb_recess[2] + 1) offset(r = 1.0) offset(delta = -1.0) square([usb_recess[0], usb_recess[1]], center = true);
 }
 // Light pipe foot above the board: V2.8 / V2.8.1 1.4 mm (the collar clears the parts beside LED1 and LED2), earlier revisions 1.1 mm
@@ -289,12 +290,12 @@ if (part == "view_open") { color([0.30, 0.45, 0.70]) base_part(); color("SeaGree
 
 // --- checks against the body model of all components (mini_bauteile.scad = V2.8.1 board), only meaningful with board = "V2.8.1" ---
 // Mating parts outside the bottom wall (nominal sizes): USB-C plug overmould 12.35 x 6.5 mm (maximum of the USB-C specification,
-// axis 1.63 mm above the board) from the socket front (2.72 mm beyond the board edge); DC plug overmould d 12.5 mm (axis 6.41 mm above
+// axis 1.63 mm above the board), V2.8.1: 1.06 mm in front of the socket front (2.72 mm beyond the board edge), earlier: at it; DC plug overmould d 12.5 mm (axis 6.41 mm above
 // the board) from the outer wall face, 0.13 mm in front of the socket front; wires d 4.5 mm (V2.8.1: outputs d 3.6 mm, width of the wire entry) into the terminal blocks (entry centre
 // 2.8 mm above the board for 1729131 and 5.6 mm for KF128-7.5-2P, body models); V2.8.1: two wires d 5.5 mm (4 mm2 with ferrule)
 // 6.0 mm above the board into the DG636 (wire entries 4.0 .. 10.5 mm, as Max J21), up to the body front 1.255 mm beyond the board edge.
 module mating_plugs_() {
-  translate([82.55 - 12.35 / 2, -2.72 - 12, z_pcb_top + 1.63 - 6.5 / 2]) cube([12.35, 12, 6.5]);
+  translate([82.55 - 12.35 / 2, -2.72 - (p281 ? 1.06 : 0) - 12, z_pcb_top + 1.63 - 6.5 / 2]) cube([12.35, 12, 6.5]);      // V2.8.1: fully inserted, see usb_recess
   translate([dc_x, -c - t - 0.001, z_pcb_top + dc_axis]) rotate([90, 0, 0]) cylinder(d = 12.5, h = 20, $fn = 64);
   for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75]) translate([x, -20, z_pcb_top + 2.95]) rotate([-90, 0, 0]) cylinder(d = p281 ? 3.6 : 4.5, h = 21.2, $fn = 24);
   if (p281) for (x = [42.672, 50.292]) translate([x, -20, z_pcb_top + 6.0]) rotate([-90, 0, 0]) cylinder(d = 5.5, h = 20 - 1.255, $fn = 24);

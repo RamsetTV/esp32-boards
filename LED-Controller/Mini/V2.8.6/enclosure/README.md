@@ -33,6 +33,7 @@ This folder contains the print files, the source files and the description for t
 - **Screwdriver access to J1:** the lid has two holes with a diameter of 5.0 mm above the two screws of J1. The screws lie 1.2 mm in front of the pin row. Each hole continues as a tube (inner diameter 5.0 mm, wall 1.2 mm) from the lid down to 22.0 mm above the board, 0.43 mm above the screw heads. The tube guides the screwdriver onto the screw. The two slots of the earlier input terminal block are omitted.
 - **RESET button removed:** V2.8.1 has no RESET button (SW3). The upper wall has a slot for the lever of the slide switch SW1 and a round hole for the push button SW2. A restart is done by switching the supply off and on.
 - **Push button SW2 (BOOT, also the button for WLED):** 1.5 mm further left than on V2.8.0 (centre x = 54.38 mm). The clearance around its plunger is 0.2 mm.
+- **USB-C socket J3:** the recess that V2.8.0 has around this opening is omitted; the outer side of the wall is flat. The front face of the socket lies 0.08 mm behind the outer side of the wall. According to the USB-C specification and the datasheet of the socket, the overmould of a fully inserted plug stays about 1 mm in front of the socket. This value is calculated, not measured.
 
 The following properties were introduced with V2.8.0 and are unchanged:
 
@@ -40,7 +41,6 @@ The following properties were introduced with V2.8.0 and are unchanged:
 - **LED2:** the hole in the lid lies 1.016 mm further right (x = 72.136 mm), at the new position of the LED.
 - **Push button SW2:** part B3F-3152. According to the footprint data the plunger protrudes about 1.06 mm beyond the outer side of the wall.
 - **Holes for a screwdriver:** according to the body models of the output terminals their screws lie 0.6 mm behind the pin row. The holes in the lid are therefore slots that reach from the pin row to the screw axis.
-- **USB-C socket J3:** around the opening the outer side of the wall has a recess of 13.15 × 7.3 mm and 0.5 mm depth, as on the Lite V2.8.0. The front face of the socket lies 0.08 mm behind the outer side of the wall. The overmould of a USB-C plug (up to 12.35 × 6.5 mm according to the USB-C specification) fits into this recess.
 - **Light guide:** the foot of the light guide stands 1.4 mm above the board instead of 1.1 mm, so that its collar clears the parts next to the LEDs.
 
 The plug is the same as for the Mini V2.6.0 and V2.8.0.
@@ -207,6 +207,7 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 - **Schraubendreher an J1:** Der Deckel hat über den beiden Schrauben von J1 zwei Löcher mit 5,0 mm Durchmesser. Die Schrauben liegen 1,2 mm vor der Pinreihe. Jedes Loch setzt sich als Rohr (Innendurchmesser 5,0 mm, Wand 1,2 mm) vom Deckel bis 22,0 mm über der Platine fort, 0,43 mm über den Schraubenköpfen. Das Rohr führt den Schraubendreher auf die Schraube. Die beiden Langlöcher der bisherigen Eingangsklemme entfallen.
 - **RESET-Taster entfällt:** Die V2.8.1 hat keinen RESET-Taster (SW3). Die obere Wand hat einen Schlitz für den Hebel des Schiebeschalters SW1 und ein rundes Loch für den Taster SW2. Ein Neustart erfolgt durch Aus- und Einschalten der Versorgung.
 - **Taster SW2 (BOOT, zugleich Taster für WLED):** 1,5 mm weiter links als auf der V2.8.0 (Mitte x = 54,38 mm). Um seinen Stößel bleiben 0,2 mm Luft.
+- **USB-C-Buchse J3:** Die Mulde, die die V2.8.0 um diese Öffnung hat, entfällt; die Außenseite der Wand ist eben. Die Vorderseite der Buchse liegt 0,08 mm hinter der Außenseite der Wand. Nach der USB-C-Spezifikation und dem Datenblatt der Buchse bleibt die Umspritzung eines ganz eingesteckten Steckers etwa 1 mm vor der Buchse. Dieser Wert ist gerechnet, nicht gemessen.
 
 Diese Eigenschaften kamen mit der V2.8.0 und sind unverändert:
 
@@ -214,7 +215,6 @@ Diese Eigenschaften kamen mit der V2.8.0 und sind unverändert:
 - **LED2:** Das Loch im Deckel liegt 1,016 mm weiter rechts (x = 72,136 mm), an der neuen Stelle der LED.
 - **Taster SW2:** Bauteil B3F-3152. Nach den Daten des Footprints ragt der Stößel etwa 1,06 mm über die Außenseite der Wand hinaus.
 - **Löcher für einen Schraubendreher:** Nach den Körpermodellen der Ausgangsklemmen liegen ihre Schrauben 0,6 mm hinter der Pinreihe. Die Löcher im Deckel sind deshalb Langlöcher von der Pinreihe bis zur Schraubenachse.
-- **USB-C-Buchse J3:** Um die Öffnung hat die Außenseite der Wand eine Mulde von 13,15 × 7,3 mm und 0,5 mm Tiefe, wie bei der Lite V2.8.0. Die Vorderseite der Buchse liegt 0,08 mm hinter der Außenseite der Wand. Die Umspritzung eines USB-C-Steckers (nach der USB-C-Spezifikation bis 12,35 × 6,5 mm) passt in diese Mulde.
 - **Lichtleiter:** Der Fuß des Lichtleiters steht 1,4 mm statt 1,1 mm über der Platine, damit sein Kragen die Bauteile neben den LEDs nicht berührt.
 
 Der Blindstopfen ist derselbe wie bei der Mini V2.6.0 und V2.8.0.
