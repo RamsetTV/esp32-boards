@@ -1,6 +1,6 @@
 // Enclosure for the LED-Controller V2 Lite Dev
 // board = "V2.0" (boards V2.0 .. V2.3) | "V2.4" (XT60 + DC socket further out, smaller cutouts) | "V2.5" (like V2.4, microphone 3.43 mm further left) | "V2.6" (like V2.5) - see below
-// part = "base" | "base_socket" | "base_v2" | "lid_flat" | "lid_flat_v2" | "slider" | "button" | "lid_fan" | "light_pipe_flat" | "light_pipe_fan" | "plug" | "all"
+// part = "base" | "base_socket" | "lid_flat" | "lid_fan" | "light_pipe_flat" | "light_pipe_fan" | "plug" | "all"
 // Usage: openscad -o lite_dev_base.stl -D "part=\"base\"" -D "board=\"V2.6\"" lite_dev_gehaeuse.scad
 // Further values of part for preview and checks are listed at the end of the file.
 // Base walls under all cutouts, blanking plug for the J11 cutout.
@@ -8,6 +8,7 @@
 // output fuses F3-F6 (bottom), voltage regulator U10/L2 (centre right), ESP32.
 // Wall mounting: outputs facing DOWN -> air enters at the bottom / sides and leaves at the top (chimney effect).
 include <gehaeuse_lib.scad>
+include <rahmen_lib.scad>     // closed frames around the connectors, boards V2.4 and later
 
 part = "all";
 
@@ -33,22 +34,64 @@ board = "V2.6";
 p25 = board == "V2.5" || board == "V2.6";
 p24 = board == "V2.4" || p25;
 
-openings = [
-  p24 ? ["L", 76.7, 93.3,  9.5] : ["L", 76.3, 93.7, 10.5],    // XT60 (J1)
-  p24 ? ["L", 66.6, 76.7, 12.0] : ["L", 65.0, 76.3, 12.5],    // DC socket 5.5/2.1 (J2)
-  ["B",  2.0, 68.2, 11.0],    // 4 output terminal blocks (J12-J15)
-  ["T", 28.7, 60.3,  9.0],    // LED switch (SW1), button (SW2), IR receiver (U16)
-  ["R",  7.0, 24.0, 16.0],    // PIR cable (J11)
-];
+assert(p24, "The closed frames fit the boards from V2.4 on; for V2.0 to V2.3 use the enclosure folder of that board.");
+// Only the J11 opening is a plain cutout; all connectors have closed frames (FR, TW below).
+openings = [["R",  7.0, 24.0, 16.0]];                     // PIR cable (J11), closed with one of the two plugs
+base_walls = [["R",  6.9, 24.1, -0.3, "blanking_plug"]];    // 0.2 mm beside the hood
+plug_wall  = ["R",  7.0, 24.0, -0.3, "blanking_plug"];  plug_h = 16.0;
 
-// Base walls: [side, from, to, top edge relative to the board top side, special form]
-base_walls = [
-  ["L", p24 ? 66.6 : 65.0, p24 ? 93.3 : 93.7, -0.3],   // XT60 + DC socket
-  ["B",  2.0, 68.2, -0.3],              // output terminal blocks
-  ["T", 28.7, 60.3, -0.3],              // switch, button, IR receiver
-  ["R",  7.0, 24.0, -0.3, "blanking_plug"],   // J11, can be closed with the blanking plug
+// ---- Closed frames around the connectors (library rahmen_lib.scad: base = lower half, hood = upper half) ----
+// Positions and faces: component bodies on the board. Joint height = middle of the connector.
+// XT60 and DC socket stand 1.17 mm apart: the web between them is 0.77 mm thick, 2.2 mm (base) and 3.6 mm (hood) deep.
+SW1_X = 34.59;  SW2_X = 45.425;  U16_X = 55.37;
+FR = [
+  ["L", 65.5, 94.5, 4.2, [["eck", 71.59, 0, 9.0, 11.01, 0], ["eck", 85.01, 0, 15.5, 8.4, 0]]],     // DC socket J2, XT60 J1
+  ["T", SW1_X - 4.0, SW1_X + 4.0, 2.55, [["eck", SW1_X, 1.45, 4.2, 2.2, 0]], 0, 0, 0],                          // slide switch SW1: lever 2 x 2, travel 2
+  ["T", SW2_X - 3.2, SW2_X + 3.2, 4.0, [["rund", SW2_X, 4.0, 3.5]], 0, 0, 0],                                // button SW2: collar d 3.5
+  ["T", U16_X - 4.4, U16_X + 4.8, 5.55, [["rund", U16_X, 5.55, 5.2]], 0, 0, 0],                               // IR receiver U16: lens d 5.0
 ];
-plug_wall = base_walls[3];  plug_h = 16.0;
+// Output terminals J12 .. J15 (1729131, 15.24 x 10.0, faces 1.27 behind the board edge), same values as on the Max: sill in the base up
+// to 1.0 mm above the board, just below the wire entries; above it the hood with a lining up to 0.2 mm in front of the faces, open downwards.
+// The hood lifts straight up with all wires connected. Openings 0.3 mm smaller than the blocks at the sides and at the top.
+TW = [["B", 1.27, [for (u = [10.16, 26.67, 43.18, 59.69]) [u, 15.24, 10.0]]]];
+out_z = [1.1, 1.2, 9.5];       // joint, lower and upper edge of the outline above the board
+FR_OUT = [["B", 1.0, 68.9, out_z[0], [for (b = TW[0][2]) ["eck", b[0], out_z[1], b[1] - 1.0, out_z[2] - out_z[1], 0]], 0, 0, [-0.3, 1.07, 1.6, 0.2, 69.5]]];
+
+// Pocket in the outer face around the lever of SW1 (room for the fingertip; the lever ends about 1 mm in front of the outer face).
+// Floor 1.5 mm in front of the board edge, all sides 45 degrees. The wall is 0.3 mm thicker inside, so that 1.2 mm remain behind the floor.
+sw1_floor = -1.5;
+module sw1_pocket() {
+  hull() { fr_box("T", SW1_X - 6.5, SW1_X + 6.5, sw1_floor - 0.01, sw1_floor, -1.0, 7.0); fr_box("T", SW1_X - 7.9, SW1_X + 7.9, -c - t - 0.1, -c - t + 0.01, -2.3, 8.3); }
+}
+module sw1_pad_base() { fr_box("T", SW1_X - 3.8, SW1_X + 3.8, -c - 0.3, -0.3, base_t - z_pcb_top - 0.01, 2.45); }
+// The slot for the lever also goes through the pads behind the wall
+module sw1_slot() { fr_box("T", SW1_X - 2.3, SW1_X + 2.3, -c - 0.4, -0.2, 1.25, 3.85); }
+module sw1_pad_hood() {
+  for (s = [-1, 1]) fr_box("T", SW1_X + (s < 0 ? -8.5 : 4.0), SW1_X + (s < 0 ? -4.0 : 8.5), -c - 0.2, -0.3, -2.5, 9);
+  hull() { fr_box("T", SW1_X - 8.5, SW1_X + 8.5, -c - 0.2, -0.3, 2.65, 9); fr_box("T", SW1_X - 8.5, SW1_X + 8.5, -c - 0.2, -c - 0.1, 2.65, 9.4); }
+}
+// The receiver looks out of the wall at 45 degrees to all sides
+module ir_cone() { translate([U16_X, BY + c + t + 0.01, z_pcb_top + 5.55]) rotate([90, 0, 0]) cylinder(d1 = 5.6 + 2 * 1.45, d2 = 5.6, h = 1.45, $fn = 120); }
+
+module frames_hood_add()  { fr_hood_add(FR); fr_hood_add(FR_OUT); tw_hood_add(TW); sw1_pad_hood(); }
+module frames_hood_cuts() { fr_hood_cuts(FR); fr_hood_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone(); }
+module base_frames(tb = tabs) {
+  difference() {
+    union() { base(tb, base_walls); fr_base_add(FR); fr_base_add(FR_OUT); sw1_pad_base(); }
+    fr_base_cuts(FR); fr_base_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone();
+  }
+}
+
+// Plug for the J11 opening with a notch for the cable (6 wires, bundle up to about d 4.5 mm). One of the two plugs is always fitted.
+cable_notch = [5.0, 5.0];        // width, depth from the upper edge
+module plug_cable() {
+  y = 15.24; h = cable_notch[1];
+  difference() {
+    blanking_plug(plug_wall, plug_h);
+    fr_y("R", -c - t - 1, 5) hull() { translate([y, plug_h - h + cable_notch[0] / 2]) circle(d = cable_notch[0]); translate([y - cable_notch[0] / 2, plug_h]) square([cable_notch[0], 5]); }
+  }
+}
+module plug_cable_print() { translate([0, 0, BX + c + t]) rotate([0, 90, 0]) plug_cable(); }
 
 // Supports from the lid onto XT60 and DC socket: two ribs each across the wall, joined to the wall, 6 mm deep.
 // They fit all board revisions (the sockets are only moved outwards) and lie to the left of the lid slots (which start at x = 8).
@@ -56,7 +99,7 @@ plug_wall = base_walls[3];  plug_h = 16.0;
 supports = concat(ribs("L", 85.01, [-4.0, 4.0], support_wall, 6.0, 8.4 + 0.2),
                 ribs("L", 71.59, [-2.4, 2.4], support_wall, 6.0, 11.01 + support_gap));
 
-term_screws = [for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75, 38.1, 43.18, 48.26, 54.61, 59.69, 64.77]) [x, 5.33, 4.6]];
+term_screws = [for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75, 38.1, 43.18, 48.26, 54.61, 59.69, 64.77], y = [5.33, 5.934]) [x, y, 4.6]];   // two holes = slot; the screw axis lies on the pin row (datasheet drawing), the slot leaves 0.6 mm more room behind it
 leds = [[19.35, 91.7, 2.6], [10.85, 62.75, 2.6], [45.35, 38.85, 2.6],
         [6.75, 20.3, 2.6], [23.25, 20.3, 2.6], [39.75, 20.3, 2.6], [56.25, 20.3, 2.6]];
 // Sound opening: 7 holes d 1.5, six of them on a circle of radius 2.3 -> bars of 0.80 mm between the holes (printable with a 0.4 mm
@@ -85,7 +128,7 @@ module lid_flat_part() { difference() { lid_flat_raw(); if (p25) j11_free(); } }
 module lid_flat_raw() {
   hood(H_flat, openings, concat(term_screws, leds, mic),
        lid_slots = [[8, 66, 40, 85], [52, 40, 66, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
-       wall_slots = wall_slots, label = label, supports = supports);
+       wall_slots = wall_slots, label = label, supports = supports) { frames_hood_add(); frames_hood_cuts(); }
 }
 
 module lid_fan_part() { difference() { lid_fan_raw(); if (p25) j11_free(); } }
@@ -99,109 +142,19 @@ module lid_fan_raw() {
                     [fan_c[0] + 11, fan_c[1] - 12, fan_c[0] + 17, fan_c[1] + 12],   //  for the fan screws)
                     [57, 40, 68, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
        wall_slots = wall_slots, label = label, supports = supports)
+    { union() { frames_hood_add();
     // fan frame hangs from the lid into the enclosure
     translate([fan_c[0] - fp / 2 - fw, fan_c[1] - fp / 2 - fw, Ht - top_t - fan_h - 0.5])
       difference() { cube([fp + 2 * fw, fp + 2 * fw, fan_h + 0.6]); translate([fw, fw, -1]) cube([fp, fp, fan_h + 3]); }
+    } frames_hood_cuts(); }
 }
 
-// ---- Flat hood V2: the operating side at the top is CLOSED ----
-// Instead of the open window for switch / button / IR receiver there is a small front extension with
-//  - slider      (printed part, grips the lever of slide switch SW1 with a fork),
-//  - push button (printed part, presses on the plunger of button SW2),
-//  - window for the IR receiver U16.
-// Slider and push button are inserted into the extension from the INSIDE before the hood is fitted.
-// NOT compatible with the wall-socket frame (its cable tunnel is in the same place).
-// Component positions: x from the PCB layout data, heights measured from a photo of the assembled board.
-// Two values should be verified on the real board: v2_lever_w and v2_button_front.
-v2_x0 = 26.7;  v2_x1 = 60.3;     // extension inside from / to (x)
-v2_depth = 4.5;                  // clear depth of the extension in front of the hood wall
-v2_w  = 1.6;                     // wall thickness of the extension
-v2_h  = 9.5;                     // clear height above the board top side
-v2_sw_x = 34.6;                  // centre of slide switch SW1
-v2_lever_w = 2.4;                // width of the switch lever in sliding direction             <-- VERIFY
-v2_lever_z = [1.0, 5.0];         // the fork covers this height range above the board (lever approx. 1.5 .. 3.8)
-v2_travel = 2.0;                    // travel of the slide switch
-v2_stem = [4.0, 2.4];           // slider grip: length in x, height
-v2_btn_x = 45.43; v2_btn_z = 4.0;  // button SW2: centre x, plunger centre above the board
-v2_button_front = 2.2;             // distance the button plunger protrudes from the hood wall   <-- VERIFY
-v2_ir_x = 55.37; v2_ir_z = [1.5, 8.5]; v2_ir_w = 9;   // IR window: centre x, height from/to, width
-
-v2_yA = B + c + t;                           // outer face of the hood wall
-v2_yI = v2_yA + v2_depth;                    // inner face of the extension front wall
-v2_plate = [11.0, 1.2];                       // retaining plate of the slider: length in x, thickness
-
-module v2_extension_plus() {                    // body of the extension, top chamfered at 45 degrees (printable without supports)
-  zT = z_pcb_top + v2_h + v2_w;
-  translate([v2_x0 - v2_w, 0, 0]) rotate([90, 0, 90]) linear_extrude(v2_x1 - v2_x0 + 2 * v2_w)
-    polygon([[v2_yA - 1, base_t], [v2_yI + v2_w, base_t], [v2_yI + v2_w, zT], [v2_yA - 1, zT + v2_depth + v2_w + 1]]);
-}
-module v2_extension_minus() {
-  zT = z_pcb_top + v2_h;
-  // interior (ceiling also at 45 degrees)
-  translate([v2_x0, 0, 0]) rotate([90, 0, 90]) linear_extrude(v2_x1 - v2_x0)
-    polygon([[v2_yA - 0.01, base_t - 1], [v2_yI, base_t - 1], [v2_yI, zT], [v2_yA - 0.01, zT + v2_depth]]);
-  // slot for the slider grip
-  translate([v2_sw_x - (v2_stem[0] + v2_travel + 0.4) / 2, v2_yI - 1, z_pcb_top + v2_lever_z[0] - 0.15])
-    cube([v2_stem[0] + v2_travel + 0.4, v2_w + 2, v2_stem[1] + 0.3]);
-  // hole for the push button
-  translate([v2_btn_x, v2_yI - 1, z_pcb_top + v2_btn_z]) rotate([-90, 0, 0]) cylinder(d = 5.4, h = v2_w + 2);
-  // window for the IR receiver (rounded corners)
-  translate([v2_ir_x, v2_yI - 1, 0]) rotate([-90, 0, 0]) linear_extrude(v2_w + 2)
-    hull() for (dx = [-v2_ir_w / 2 + 1.5, v2_ir_w / 2 - 1.5], z = [v2_ir_z[0] + 1.5, v2_ir_z[1] - 1.5]) translate([dx, -(z_pcb_top + z)]) circle(1.5);
-}
-module lid_flat_part_v2() { difference() { lid_flat_v2_raw(); if (p25) j11_free(); } }
-module lid_flat_v2_raw() {
-  hood(H_flat, openings, concat(term_screws, leds, mic),
-       lid_slots = [[8, 66, 40, 85], [52, 40, 66, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
-       wall_slots = wall_slots, label = label, supports = supports) { v2_extension_plus(); v2_extension_minus(); }
-}
-// Base V2: tongue under the extension (closes it towards the wall)
-module base_part_v2() {
-  base(tabs, base_walls);
-  linear_extrude(base_t) hull() {
-    translate([v2_x0 - v2_w, v2_yA - 2]) square([v2_x1 - v2_x0 + 2 * v2_w, 1]);
-    for (x = [v2_x0 - v2_w + 1.5, v2_x1 + v2_w - 1.5]) translate([x, v2_yI + v2_w - 1.5]) circle(1.5);
-  }
-}
-// Slider in installed position. Prismatic in z throughout -> lies flat when printed, no supports.
-module slider(pos = 0) {
-  z0 = z_pcb_top + v2_lever_z[0]; h = v2_lever_z[1] - v2_lever_z[0];
-  yp = v2_yI - 0.15 - v2_plate[1];              // rear face of the retaining plate
-  translate([v2_sw_x + pos, 0, z0]) {
-    translate([-v2_plate[0] / 2, yp, 0]) cube([v2_plate[0], v2_plate[1], h]);                          // retaining plate on the inside of the front wall
-    hull() {                                                                                        // grip through the slot, rounded on the outside
-      translate([-v2_stem[0] / 2, yp, 0]) cube([v2_stem[0], v2_plate[1] + 0.15 + v2_w + 1.4, v2_stem[1]]);
-      translate([0, yp + v2_plate[1] + 0.15 + v2_w + 2.4, 0]) scale([v2_stem[0] / 2.4, 1, 1]) cylinder(d = 2.4, h = v2_stem[1], $fn = 32);
-    }
-    for (sx = [-1, 1]) translate([sx * (v2_lever_w / 2 + 0.2 + 0.6) - 0.6, B + 1.6, 0])              // fork around the lever
-      cube([1.2, yp - (B + 1.6) + 0.01, h]);
-  }
-}
-module slider_print() { translate([-v2_sw_x, -(B + 1.6), -(z_pcb_top + v2_lever_z[0])]) slider(0); }
-// Push button in installed position: rests on the plunger of the button inside, protrudes 2 mm from the extension
-module knob() {
-  yt = v2_yA + v2_button_front;                  // plunger tip
-  yf = v2_yI - 0.8;                            // front edge of the collar (0.8 mm gap to the front wall)
-  translate([v2_btn_x, 0, z_pcb_top + v2_btn_z]) rotate([-90, 0, 0]) {
-    translate([0, 0, yt + 0.1]) cylinder(d = 7.0, h = yf - yt - 0.1, $fn = 48);                    // collar (presses on the plunger)
-    translate([0, 0, yf - 0.01]) cylinder(d = 5.0, h = 0.8 + v2_w + 2.0, $fn = 48);                // pin through the wall, 2 mm protrusion
-  }
-}
-module knob_print() { translate([0, 0, -(v2_yA + v2_button_front + 0.1)]) rotate([90, 0, 0]) translate([-v2_btn_x, 0, -(z_pcb_top + v2_btn_z)]) knob(); }
-
-if (part == "lid_flat_v2") print_pose(H_flat) lid_flat_part_v2();
-if (part == "base_v2")        base_part_v2();
-if (part == "slider")        slider_print();
-if (part == "button")           knob_print();
-if (part == "fitted_lid_v2")   lid_flat_part_v2();
-if (part == "fitted_slider")    slider(-v2_travel / 2);
-if (part == "fitted_button")       knob();
-if (part == "check_v2")           intersection() { union() { slider(-v2_travel / 2); slider(v2_travel / 2); knob(); base_part_v2(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } lid_flat_part_v2(); }
-if (part == "base")               base(tabs, base_walls);
+if (part == "base")               base_frames();
 if (part == "lid_flat")        print_pose(H_flat) lid_flat_part();
 if (part == "lid_fan")      print_pose(H_fan) lid_fan_part();
 if (part == "light_pipe_flat")   light_pipe(H_flat + top_t - 1.1);
 if (part == "light_pipe_fan") light_pipe(H_fan + top_t - 1.1);
+if (part == "plug_cable")       plug_cable_print();
 if (part == "plug")             blanking_plug_print(plug_wall, plug_h);
 
 // ---- Wall-socket frame (mounting without drilling): base without mounting tabs + flat frame plate extending upwards ----
@@ -216,17 +169,18 @@ st_cable     = [B / 2, 14];   // cable passage under the cover frame: centre x (
                        // centred on the wall socket: the top tunnel therefore reaches to the centre of the socket
 st_side_h   = 8.0;    // side channel: the tunnel runs around the corner and down the left side to the bottom edge; clear height there.
                        // Roof outside 9.2 mm -> stays below the plugs of XT60 and DC socket (board top side at 9.6 mm). 0 = tunnel ends at the top left
-if (part == "base_socket") { base([], base_walls); wall_socket_frame(st_opening, st_cover, st_gap, st_thickness, cable = st_cable, tunnel_h = st_channel_h, side_h = st_side_h); }
-if (part == "all") { base(tabs, base_walls); translate([0, 0, 0]) %lid_flat_part(); color("orange") blanking_plug(plug_wall, plug_h); translate([120, 0, 0]) lid_fan_part(); }
+if (part == "base_socket") { base_frames([]); wall_socket_frame(st_opening, st_cover, st_gap, st_thickness, cable = st_cable, tunnel_h = st_channel_h, side_h = st_side_h); }
+if (part == "all") { base_frames(); translate([0, 0, 0]) %lid_flat_part(); color("orange") blanking_plug(plug_wall, plug_h); translate([120, 0, 0]) lid_fan_part(); }
 // --- preview and checks only ---
 if (part == "fitted_lid")  lid_flat_part();
+if (part == "fitted_plug_cable") plug_cable();
 if (part == "fitted_plug") blanking_plug(plug_wall, plug_h);
 if (part == "board")        translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R);
-if (part == "check_base_lid")  intersection() { base(tabs, base_walls); lid_flat_part(); }
-if (part == "check_base_fan") intersection() { base(tabs, base_walls); lid_fan_part(); }
-if (part == "check_plug")       intersection() { blanking_plug(plug_wall, plug_h); union() { base(tabs, base_walls); lid_flat_part(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } }
-if (part == "check_socket_lid") intersection() { union() { base([], base_walls); wall_socket_frame(st_opening, st_cover, st_gap, st_thickness, cable = st_cable, tunnel_h = st_channel_h, side_h = st_side_h); } lid_flat_part(); }
-if (part == "check_base_board") intersection() { base(tabs, base_walls); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, B, B, R); }
+if (part == "check_base_lid")  intersection() { base_frames(); lid_flat_part(); }
+if (part == "check_base_fan") intersection() { base_frames(); lid_fan_part(); }
+if (part == "check_plug")       intersection() { blanking_plug(plug_wall, plug_h); union() { base_frames(); lid_flat_part(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } }
+if (part == "check_socket_lid") intersection() { union() { base_frames([]); wall_socket_frame(st_opening, st_cover, st_gap, st_thickness, cable = st_cable, tunnel_h = st_channel_h, side_h = st_side_h); } lid_flat_part(); }
+if (part == "check_base_board") intersection() { base_frames(); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, B, B, R); }
 module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); }
 // Envelope bodies of the parts that reach into or through the wall - for checks only.
 // Lateral sizes with upper tolerance, heights at NOMINAL size (the lid supports must just clear them at nominal size).
@@ -240,8 +194,8 @@ module connectors_() {
   q_(51.50, 59.31, 89.48, 95.34, 0, 8.5);                   // IR receiver U16
   q_(2.41, 67.44, 1.16, 9.51, 0, 10.2);                     // output terminal blocks J12-J15
 }
-if (part == "check_plugs")       intersection() { union() { base(tabs, base_walls); lid_flat_part(); } connectors_(); }
-if (part == "check_plugs_fan") intersection() { union() { base(tabs, base_walls); lid_fan_part(); } connectors_(); }
-if (part == "view")       { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
-if (part == "view_nolid")  { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); }
-if (part == "view_open") { color([0.30, 0.45, 0.70]) base(tabs, base_walls); color("SeaGreen") pcb_body_(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "check_plugs")       intersection() { union() { base_frames(); lid_flat_part(); } connectors_(); }
+if (part == "check_plugs_fan") intersection() { union() { base_frames(); lid_fan_part(); } connectors_(); }
+if (part == "view")       { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "view_nolid")  { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); }
+if (part == "view_open") { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
