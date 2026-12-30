@@ -62,7 +62,9 @@ usbc_smart_plug:
     # divider the ADC error is +-0.27 V, so 0.52 V keep the true value below 0.8 V (vSafe0V of USB PD). Calculated here.
     v_present: 3.0
     v_dead: 0.52
-    # Switching on only up to 22.0 V. Source: 5 A design 4 (21 V at 5 A: 16 % reserve in the safe operating area)
+    # Upper limit for switching on if the setting "Switch on only at 5 V" is off. It does NOT keep the MOSFETs inside their safe
+    # operating area: from about 12 V a short circuit or an overload is outside, at 20 V a load of more than about 5 A or more than about
+    # 200 uF (calculated for a warm board). With the setting (as delivered) the limit is 6.0 V.
     v_on_max: 22.0
     # Slow overvoltage switch-off by the ADC (both sides, 300 ms). Value of the Smart Plug 60. With the 39 kohm divider the true
     # value is 22.30 ... 23.70 V, above 22.15 V (highest voltage of a USB PD PPS source) and below 24 V.
@@ -116,15 +118,16 @@ usbc_smart_plug:
     adc_config: 0xFB69
     # Switch-on check: 200 ms with fast conversion of the shunt voltage (280 us, register AAE8h). A short circuit that exists
     # before switching on is found while the soft start still limits the current. Calculated: load of the MOSFETs about 30 ... 90 %
-    # of the value without the check. With a source above about 13 V it can still be outside the safe operating area.
+    # of the value without the check. With a source above about 12 V it can still be outside the safe operating area.
     on_check: 200
     # ---- Not used on this board ----
     drop_ohm: 0.0
 
-# Setting for the start. Off (as delivered): the output is switched on up to 22 V. A source that has kept a higher voltage after
-# switching off passes it on at once, and a short circuit that exists before switching on meets this higher voltage.
-# On: the output is switched on only while the source supplies 5 V. A short circuit then meets 5 V. If the source has kept a higher
-# voltage, the Smart Plug has to be unplugged and plugged in again before the output can be switched on.
+# Setting for the start. On (as delivered): the output is switched on only while the source supplies 5 V. If the source has kept a higher
+# voltage after switching off, the Smart Plug has to be unplugged and plugged in again before the output can be switched on.
+# Off: the output is switched on up to 22 V. RISK: a short circuit, an overload or large capacitors at the output can then overload the
+# switching transistor; it can conduct permanently afterwards, and the Smart Plug no longer switches off (calculated, not measured).
+# "Switch-on protection" shows the state of this setting in plain words.
 switch:
   - platform: template
     name: "Switch on only at 5 V"
@@ -132,8 +135,21 @@ switch:
     icon: mdi:shield-half-full
     entity_category: config
     optimistic: true
-    restore_mode: RESTORE_DEFAULT_OFF
+    restore_mode: RESTORE_DEFAULT_ON
     turn_on_action:
       - lambda: 'id(smart_plug_board).set_only_5v(true);'
+      - text_sensor.template.publish:
+          id: text_switch_on
+          state: "on: switches on only at 5 V"
     turn_off_action:
       - lambda: 'id(smart_plug_board).set_only_5v(false);'
+      - text_sensor.template.publish:
+          id: text_switch_on
+          state: "OFF: short circuit, overload or large capacitors can destroy the switch, it then no longer disconnects"
+
+text_sensor:
+  - platform: template
+    id: text_switch_on
+    name: "Switch-on protection"
+    icon: mdi:shield-alert-outline
+    entity_category: diagnostic

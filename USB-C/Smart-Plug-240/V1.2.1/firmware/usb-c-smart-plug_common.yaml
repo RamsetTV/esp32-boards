@@ -42,7 +42,8 @@
 # =====================================================================
 
 substitutions:
-  firmware_version: "1.1.0"    # 1.0.0: first version; 1.1.0: the fan is found by itself, lower current limit without a fan
+  # 1.1.1: "Switch on only at 5 V" is on as delivered
+  firmware_version: "1.1.1"    # 1.0.0: first version; 1.1.0: the fan is found by itself, lower current limit without a fan
 
 esphome:
   name: ${name}

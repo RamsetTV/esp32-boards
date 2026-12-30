@@ -2,11 +2,11 @@
 
 # Firmware for USB-C Smart Plug 240 V1.2.1
 
-The firmware is the same as for V1.2.0; it reports 1.2 as the revision of the board.
+The firmware also suits V1.2.0; it reports 1.2 as the revision of the board.
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the ESPHome configuration for the USB-C Smart Plug 240, revision V1.2.1. **Firmware 1.1.0:** the board finds its fan by itself, a lower current limit applies without a turning fan, and the output no longer switches on and off without end when a connector becomes too warm. The limits for short circuit, overvoltage and temperature are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
+This folder contains the ESPHome configuration for the USB-C Smart Plug 240, revision V1.2.1. **Firmware 1.1.1:** as delivered the output switches on only at 5 V, and it switches off above 22.5 V. **Firmware 1.1.0:** the board finds its fan by itself, a lower current limit applies without a turning fan, and the output no longer switches on and off without end when a connector becomes too warm. The limits for short circuit and temperature are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
 
 **Fan:** the full current needs a fan with **three wires (5 V, GND, speed signal)**. With a two-wire fan or without a fan the board switches off above 2.4 A.
 
@@ -37,8 +37,8 @@ All functions run on the board and do not need Wi-Fi or Home Assistant.
 |---|---|---|
 | Overcurrent | above 5.15 A for longer than 1 s while the fan turns; above 2.4 A for longer than 1 s without a turning fan | off, fault is stored |
 | Short circuit, in hardware | above 8 A in both directions | off, fault is stored |
-| Overvoltage, in hardware | above 52 V at the receptacle (INA237); 52.4 to 56.0 V at both sides (comparator) | off, fault is stored |
-| Overvoltage, by the ADC | above 53 V at one side for 300 ms | off, fault is stored |
+| Overvoltage, in hardware | as delivered above 22.5 V, with "Allow more than 20 V" above 52 V at the receptacle (INA237); 52.4 to 56.0 V at both sides (comparator) | off, fault is stored |
+| Overvoltage, by the ADC | as delivered above 24 V, with "Allow more than 20 V" above 53 V at one side for 300 ms | off, fault is stored |
 | Plug temperature (estimate from sensor and current) | warning from 66 °C, off at 70 °C | off, returns by itself after cooling down; after the third switch-off of this kind, each less than 2 hours after the one before, the fault is stored |
 | Measuring chip, in hardware | limit falls with the current: 75 °C without load, 40 °C at 5.15 A | off, fault is stored |
 | Sensors at the connectors, in hardware | limit falls with the current: 72 °C without load, 45 °C at 5.15 A | off, fault is stored |
@@ -50,19 +50,30 @@ All functions run on the board and do not need Wi-Fi or Home Assistant.
 
 The output is off after every start, in safe mode and without the 3.3 V supply. It is switched on only if exactly one side carries voltage, the other side is without voltage, the source voltage is at most 22 V, and the limits in the measuring chip and in both temperature sensors were read back.
 
-- **Stored fault:** the output stays off until it is switched on again in Home Assistant or the board is unplugged and plugged in again. A restart without unplugging does not release the fault.
+- **Stored fault:** the output stays off until it is switched on again in Home Assistant or the board is unplugged and plugged in again. A restart without unplugging does not release the fault. Exception: the fault "more than 20 V" is released only by the button "Confirm voltage fault".
 - **Loop protection:** after more than three restarts or protection events with less than 60 seconds between them the output stays off for 10 minutes. The button "Release loop protection" ends this earlier.
-- **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). Recommendation: turn on the setting "Switch on only at 5 V"; it is off as delivered.
-- **Voltage change to 28 V or 48 V while the output is on:** under load or with large capacitors at the output it can overload the switching transistor in the same way (calculated, not measured). The recommendation above does not prevent this; a power supply with at most 20 V does.
+- **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). As delivered, the output therefore switches on only at 5 V (firmware 1.1.1). The setting "Switch on only at 5 V" can be turned off; the risk described here then applies.
+- **Voltage change to 28 V or 48 V while the output is on:** under load or with large capacitors at the output it can overload the switching transistor in the same way (calculated, not measured). As delivered, the output therefore switches off above 22.5 V, and the board works up to 20 V and 5 A. More than 20 V only with the setting "Allow more than 20 V" and at own risk. The first change of the voltage is not fully covered; a power supply with at most 20 V avoids it.
 - **Short circuit protection has limits:** the source has to limit its current itself, as USB PD sources do. At a source with very large capacitors or without current limit, the switch can be damaged and may then no longer disconnect. If the supply breaks down within 0.5 s after switching on, this counts as a failed attempt for the loop protection.
 - **After a power failure** the output returns to the last requested state as soon as all conditions are met. At the first start it is off.
 
 ## Operation
 
-- **Switching on** is possible up to a source voltage of 22 V. After switching on, the devices may negotiate up to 48 V (EPR).
-- **Setting "Switch on only at 5 V":** off as delivered. Recommendation: turn it on.
-  - Off: the output can be switched on again at any time. A power supply that has kept a higher voltage after switching off passes it on at once, and a short circuit that already exists meets this higher voltage.
+- **Switching on** is possible up to a source voltage of 22 V. After switching on, the devices may negotiate up to 20 V as delivered, and up to 48 V (EPR) with "Allow more than 20 V".
+- **Setting "Switch on only at 5 V":** on as delivered. After an update from firmware 1.1.0 it stays off if it was off; it then has to be turned on once. "Switch-on protection" shows its state in plain words.
+  - Off: the output can be switched on again at any time. A power supply that has kept a higher voltage after switching off passes it on at once, and a short circuit, an overload or large capacitors at the output meet this higher voltage. **Risk:** the switching transistor can be destroyed and then no longer disconnect (calculated).
   - On: the output switches on only while the source supplies 5 V, so an existing short circuit meets 5 V. If the power supply has kept a higher voltage, the board has to be unplugged and plugged in again before switching on; Home Assistant alone cannot switch it on then.
+- **Setting "Allow more than 20 V":** off as delivered. Above 22.5 V the measuring device INA237 then switches off without the program flow of the firmware, at the latest about 5 ms after it sees this voltage. The INA237 measures at the receptacle; if the power supply is at the plug, it measures the output, which rises more slowly, and the switch-off follows later. The fault stays stored, also after a restart or a power failure. It is released only by the button "Confirm voltage fault"; afterwards the output has to be switched on again. A power supply and a device that both support more than 20 V (EPR) negotiate it on their own; as delivered the output then switches off and stays off. At a power supply that already supplies more than 22 V the output stays off in every case. Power supplies for 20 V supply at most 21.0 V (+5 %), with PPS at most 22.05 V; the switch-off lies between 22.35 and 22.65 V with the errors of the INA237 (calculated from the datasheet).
+- **What the limit does not cover:** the first change of the voltage is faster than the switch-off. Calculated for the most unfavourable gate driver, a warm board and the fastest rise that USB Power Delivery permits, not measured:
+
+  | Voltage change | Load | Switching transistor |
+  |---|---|---|
+  | 5 V to 28 V | 0.5 A | within its limits |
+  | 5 V to 28 V | 3 A | can be overloaded |
+  | 5 V to 48 V | 0.5 A | can be overloaded |
+  | 20 V to 48 V | 0.5 A and 100 µF | within its limits |
+  | 20 V to 48 V | 3 A | can be overloaded |
+
 - **Continuous current:** until both connectors have been measured on a built board, the limits are strict: they assume that the connected device takes no heat from the contacts. According to the calculation at least 4.5 A are possible at 25 °C and 3.9 A at 35 °C ambient temperature with the fan running, and roughly 2.4 A at 25 °C if the fan stands still (estimate). More is possible under better conditions, at most 5 A. The section [After the measurement](#after-the-measurement) describes how the limit is raised.
 - **The Smart Plug switches off, it does not reduce the current.** The connected device decides how much current it draws. If it draws more than the limit, the connection is interrupted and the fault is stored. A device that fits the limit has to be chosen:
 
@@ -150,9 +161,9 @@ The first run should use a laboratory power supply with current limit. The follo
 
 # Firmware für USB-C Smart Plug 240 V1.2.1
 
-Die Firmware ist dieselbe wie für die V1.2.0; als Fassung der Platine meldet sie 1.2.
+Die Firmware passt auch zur V1.2.0; als Fassung der Platine meldet sie 1.2.
 
-Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 240, Fassung V1.2.1. **Firmware 1.1.0:** Die Platine findet ihren Lüfter selbst, ohne drehenden Lüfter gilt eine niedrigere Stromgrenze, und der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die Grenzwerte für Kurzschluss, Überspannung und Temperatur sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
+Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 240, Fassung V1.2.1. **Firmware 1.1.1:** Im Lieferzustand schaltet der Ausgang nur bei 5 V ein, und er schaltet über 22,5 V ab. **Firmware 1.1.0:** Die Platine findet ihren Lüfter selbst, ohne drehenden Lüfter gilt eine niedrigere Stromgrenze, und der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die Grenzwerte für Kurzschluss und Temperatur sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
 
 **Lüfter:** Für den vollen Strom ist ein Lüfter mit **drei Drähten (5 V, GND, Drehzahlsignal)** nötig. Mit einem zweiadrigen Lüfter oder ohne Lüfter schaltet die Platine über 2,4 A ab.
 
@@ -183,8 +194,8 @@ Alle Funktionen laufen auf der Platine und brauchen weder WLAN noch Home Assista
 |---|---|---|
 | Überstrom | über 5,15 A länger als 1 s, solange der Lüfter dreht; über 2,4 A länger als 1 s ohne drehenden Lüfter | aus, Störung wird gespeichert |
 | Kurzschluss, in Hardware | über 8 A in beiden Richtungen | aus, Störung wird gespeichert |
-| Überspannung, in Hardware | über 52 V an der Buchse (INA237); 52,4 bis 56,0 V an beiden Seiten (Komparator) | aus, Störung wird gespeichert |
-| Überspannung, über den ADC | über 53 V an einer Seite für 300 ms | aus, Störung wird gespeichert |
+| Überspannung, in Hardware | im Lieferzustand über 22,5 V, mit „Allow more than 20 V“ über 52 V an der Buchse (INA237); 52,4 bis 56,0 V an beiden Seiten (Komparator) | aus, Störung wird gespeichert |
+| Überspannung, über den ADC | im Lieferzustand über 24 V, mit „Allow more than 20 V“ über 53 V an einer Seite für 300 ms | aus, Störung wird gespeichert |
 | Temperatur der Steckstelle (Schätzung aus Fühler und Strom) | Warnung ab 66 °C, aus bei 70 °C | aus, kehrt nach dem Abkühlen von selbst zurück; nach der dritten Abschaltung dieser Art, jeweils weniger als 2 Stunden nach der vorigen, wird die Störung gespeichert |
 | Messchip, in Hardware | Grenze sinkt mit dem Strom: 75 °C ohne Last, 40 °C bei 5,15 A | aus, Störung wird gespeichert |
 | Fühler an den Steckverbindern, in Hardware | Grenze sinkt mit dem Strom: 72 °C ohne Last, 45 °C bei 5,15 A | aus, Störung wird gespeichert |
@@ -196,19 +207,30 @@ Alle Funktionen laufen auf der Platine und brauchen weder WLAN noch Home Assista
 
 Der Ausgang ist nach jedem Start, im Safe Mode und ohne 3,3-V-Versorgung aus. Er wird nur eingeschaltet, wenn genau eine Seite Spannung hat, die andere Seite stromlos ist, die Quelle höchstens 22 V liefert und die Grenzwerte im Messchip und in beiden Temperaturfühlern zurückgelesen wurden.
 
-- **Gespeicherte Störung:** Der Ausgang bleibt aus, bis er in Home Assistant neu eingeschaltet oder die Platine neu eingesteckt wird. Ein Neustart ohne Ausstecken gibt die Störung nicht frei.
+- **Gespeicherte Störung:** Der Ausgang bleibt aus, bis er in Home Assistant neu eingeschaltet oder die Platine neu eingesteckt wird. Ein Neustart ohne Ausstecken gibt die Störung nicht frei. Ausnahme: Die Störung „more than 20 V“ gibt nur die Taste „Confirm voltage fault“ frei.
 - **Schleifenschutz:** Nach mehr als drei Neustarts oder Schutzauslösungen mit jeweils weniger als 60 Sekunden Abstand bleibt der Ausgang 10 Minuten aus. Die Taste „Release loop protection“ beendet das früher.
-- **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Empfehlung: die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) einschalten; im Lieferzustand ist sie aus.
-- **Spannungssprung auf 28 V oder 48 V bei eingeschaltetem Ausgang:** Unter Last oder mit großen Kondensatoren am Ausgang kann er den Schalttransistor ebenso überlasten (gerechnet, nicht gemessen). Die Empfehlung oben verhindert das nicht, ein Netzteil mit höchstens 20 V schon.
+- **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Im Lieferzustand schaltet der Ausgang deshalb nur bei 5 V ein (Firmware 1.1.1). Die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) lässt sich ausschalten, dann gilt das hier beschriebene Risiko.
+- **Spannungssprung auf 28 V oder 48 V bei eingeschaltetem Ausgang:** Unter Last oder mit großen Kondensatoren am Ausgang kann er den Schalttransistor ebenso überlasten (gerechnet, nicht gemessen). Im Lieferzustand schaltet der Ausgang deshalb über 22,5 V ab, und die Platine arbeitet bis 20 V und 5 A. Mehr als 20 V nur mit der Einstellung „Allow more than 20 V“ (mehr als 20 V erlauben) und auf eigenes Risiko. Der erste Spannungssprung ist nicht vollständig abgedeckt; ein Netzteil mit höchstens 20 V vermeidet ihn.
 - **Der Kurzschlussschutz hat Grenzen:** Die Quelle muss ihren Strom selbst begrenzen, wie es USB-PD-Quellen tun. An einer Quelle mit sehr großen Kondensatoren oder ohne Strombegrenzung kann der Schalter beschädigt werden und trennt dann möglicherweise nicht mehr. Bricht die Versorgung innerhalb von 0,5 s nach dem Einschalten zusammen, zählt das als Fehlversuch für den Schleifenschutz.
 - **Nach einem Stromausfall** kehrt der Ausgang in den zuletzt gewünschten Zustand zurück, sobald alle Bedingungen erfüllt sind. Beim ersten Start ist er aus.
 
 ## Bedienung
 
-- **Einschalten** ist bis zu einer Quellspannung von 22 V möglich. Nach dem Einschalten dürfen die Geräte bis zu 48 V aushandeln (EPR).
-- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** im Lieferzustand aus. Empfehlung: einschalten.
-  - Aus: Der Ausgang lässt sich jederzeit wieder einschalten. Ein Netzteil, das nach dem Ausschalten auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein schon bestehender Kurzschluss trifft auf diese höhere Spannung.
+- **Einschalten** ist bis zu einer Quellspannung von 22 V möglich. Nach dem Einschalten dürfen die Geräte im Lieferzustand bis 20 V aushandeln, mit „Allow more than 20 V“ bis 48 V (EPR).
+- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** im Lieferzustand an. Nach einem Update von Firmware 1.1.0 bleibt sie aus, wenn sie aus war; sie ist dann einmal einzuschalten. „Switch-on protection“ zeigt ihren Zustand im Klartext.
+  - Aus: Der Ausgang lässt sich jederzeit wieder einschalten. Ein Netzteil, das nach dem Ausschalten auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang treffen auf diese höhere Spannung. **Risiko:** Der Schalttransistor kann zerstört werden und trennt dann nicht mehr (gerechnet).
   - An: Der Ausgang schaltet nur ein, solange die Quelle 5 V liefert; ein bestehender Kurzschluss trifft dann auf 5 V. Ist das Netzteil auf einer höheren Spannung geblieben, muss die Platine vor dem Einschalten aus- und wieder eingesteckt werden; aus Home Assistant allein lässt sie sich dann nicht einschalten.
+- **Einstellung „Allow more than 20 V“ (mehr als 20 V erlauben):** im Lieferzustand aus. Über 22,5 V schaltet dann der Messbaustein INA237 ohne den Programmablauf der Firmware ab, spätestens etwa 5 ms, nachdem er diese Spannung sieht. Der INA237 misst an der Buchse; hängt das Netzteil am Stecker, misst er den Ausgang, der langsamer steigt, und die Abschaltung folgt später. Die Störung bleibt gespeichert, auch nach einem Neustart oder Stromausfall. Nur die Taste „Confirm voltage fault“ (Spannungsstörung quittieren) gibt sie frei; danach ist der Ausgang neu einzuschalten. Netzteil und Gerät, die beide mehr als 20 V beherrschen (EPR), handeln das von selbst aus; im Lieferzustand schaltet der Ausgang dann ab und bleibt aus. An einem Netzteil, das schon mehr als 22 V liefert, bleibt der Ausgang in jedem Fall aus. Netzteile für 20 V liefern höchstens 21,0 V (+5 %), mit PPS höchstens 22,05 V; die Abschaltung liegt mit den Fehlern des INA237 zwischen 22,35 und 22,65 V (aus dem Datenblatt gerechnet).
+- **Was die Grenze nicht abdeckt:** Der erste Spannungssprung ist schneller als die Abschaltung. Gerechnet für den ungünstigsten Gate-Treiber, eine warme Platine und den schnellsten Anstieg, den USB Power Delivery erlaubt, nicht gemessen:
+
+  | Spannungssprung | Last | Schalttransistor |
+  |---|---|---|
+  | 5 V auf 28 V | 0,5 A | innerhalb seiner Grenzen |
+  | 5 V auf 28 V | 3 A | kann überlastet werden |
+  | 5 V auf 48 V | 0,5 A | kann überlastet werden |
+  | 20 V auf 48 V | 0,5 A und 100 µF | innerhalb seiner Grenzen |
+  | 20 V auf 48 V | 3 A | kann überlastet werden |
+
 - **Dauerstrom:** Bis beide Steckverbinder an einer gebauten Platine gemessen sind, sind die Grenzen streng: Sie setzen voraus, dass das angeschlossene Gerät den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,5 A und bei 35 °C mindestens 3,9 A möglich, bei stehendem Lüfter und 25 °C grob geschätzt 2,4 A. Unter besseren Bedingungen ist mehr möglich, höchstens 5 A. Der Abschnitt [Nach der Messung](#nach-der-messung) beschreibt, wie die Grenze angehoben wird.
 - **Der Smart Plug schaltet ab, er verringert den Strom nicht.** Wie viel Strom fließt, bestimmt das angeschlossene Gerät. Zieht es mehr als die Grenze, wird die Verbindung getrennt und die Störung gespeichert. Es ist ein Gerät zu wählen, das zur Grenze passt:
 

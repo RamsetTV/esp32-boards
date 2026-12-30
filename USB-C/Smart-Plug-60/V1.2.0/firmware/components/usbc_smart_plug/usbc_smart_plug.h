@@ -52,6 +52,8 @@ class UsbcSmartPlug : public Component, public i2c::I2CDevice, public smart_plug
   void request(bool on);
   void release_lock() { this->core_.release_lock(); }
   void set_only_5v(bool only) { this->core_.set_only_5v(only); }
+  void set_allow_high(bool allow);
+  void confirm_20v() { this->core_.confirm_20v(); }
   void set_update(bool running);
   void set_led_brightness(float percent) { this->brightness_ = std::pow(percent / 100.0f, 2.8f); }
   const smart_plug::SmartPlug &core() const { return this->core_; }

@@ -281,6 +281,8 @@ void UsbcSmartPlug::publish_() {
 
 void UsbcSmartPlug::request(bool on) { this->core_.request(millis(), on); }
 
+void UsbcSmartPlug::set_allow_high(bool allow) { this->core_.set_allow_high(millis(), allow); }
+
 void UsbcSmartPlug::set_update(bool running) { this->core_.set_update(millis(), running); }
 
 void UsbcSmartPlug::dump_config() {
@@ -292,8 +294,8 @@ void UsbcSmartPlug::dump_config() {
                 "  Connector temperature: warning %.0f, off %.0f, on again below %.0f degree C\n"
                 "  Interrupt of the trip line: %s",
                 this->config_.shunt_ohm, this->config_.i_limit, this->config_.i_limit_no_fan, this->config_.i_trip, smart_plug::SmartPlug::sovl(this->config_),
-                this->core_.v_on_max(), this->config_.v_trip, smart_plug::SmartPlug::bovl(this->config_),
-                this->config_.v_over_adc, this->config_.t_warn, this->config_.t_off, this->config_.t_back,
+                this->core_.v_on_max(), this->core_.v_trip(), smart_plug::SmartPlug::bovl(this->core_.v_trip()),
+                this->core_.v_over_adc(), this->config_.t_warn, this->config_.t_off, this->config_.t_back,
                 isr_ready ? "ready" : "FAILED");
   LOG_I2C_DEVICE(this);
 }

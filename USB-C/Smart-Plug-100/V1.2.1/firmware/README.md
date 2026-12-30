@@ -2,11 +2,11 @@
 
 # Firmware for USB-C Smart Plug 100 V1.2.1
 
-The firmware is the same as for V1.2.0; it reports 1.2 as the revision of the board.
+The firmware also suits V1.2.0; it reports 1.2 as the revision of the board.
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the ESPHome configuration for the USB-C Smart Plug 100, revision V1.2.1. **Firmware 1.1.0:** the board finds its fan by itself, a lower current limit applies without a turning fan, and the output no longer switches on and off without end when a connector becomes too warm. The limits for short circuit, overvoltage and temperature are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
+This folder contains the ESPHome configuration for the USB-C Smart Plug 100, revision V1.2.1. **Firmware 1.1.1:** as delivered the output switches on only at 5 V. **Firmware 1.1.0:** the board finds its fan by itself, a lower current limit applies without a turning fan, and the output no longer switches on and off without end when a connector becomes too warm. The limits for short circuit, overvoltage and temperature are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
 
 **Fan:** the full current needs a fan with **three wires (5 V, GND, speed signal)**. With a two-wire fan or without a fan the board switches off above 2.6 A.
 
@@ -52,15 +52,15 @@ The output is off after every start, in safe mode and without the 3.3 V supply. 
 
 - **Stored fault:** the output stays off until it is switched on again in Home Assistant or the board is unplugged and plugged in again. A restart without unplugging does not release the fault.
 - **Loop protection:** after more than three restarts or protection events with less than 60 seconds between them the output stays off for 10 minutes. The button "Release loop protection" ends this earlier.
-- **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). Recommendation: turn on the setting "Switch on only at 5 V"; it is off as delivered.
+- **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). As delivered, the output therefore switches on only at 5 V (firmware 1.1.1). The setting "Switch on only at 5 V" can be turned off; the risk described here then applies.
 - **Short circuit protection has limits:** the source has to limit its current itself, as USB PD sources do. At a source with very large capacitors or without current limit, the switch can be damaged and may then no longer disconnect. If the supply breaks down within 0.5 s after switching on, this counts as a failed attempt for the loop protection.
 - **After a power failure** the output returns to the last requested state as soon as all conditions are met. At the first start it is off.
 
 ## Operation
 
 - **Switching on** is possible up to a source voltage of 22 V.
-- **Setting "Switch on only at 5 V":** off as delivered. Recommendation: turn it on.
-  - Off: the output can be switched on again at any time. A power supply that has kept a higher voltage after switching off passes it on at once, and a short circuit that already exists meets this higher voltage.
+- **Setting "Switch on only at 5 V":** on as delivered. After an update from firmware 1.1.0 it stays off if it was off; it then has to be turned on once. "Switch-on protection" shows its state in plain words.
+  - Off: the output can be switched on again at any time. A power supply that has kept a higher voltage after switching off passes it on at once, and a short circuit, an overload or large capacitors at the output meet this higher voltage. **Risk:** the switching transistor can be destroyed and then no longer disconnect (calculated).
   - On: the output switches on only while the source supplies 5 V, so an existing short circuit meets 5 V. If the power supply has kept a higher voltage, the board has to be unplugged and plugged in again before switching on; Home Assistant alone cannot switch it on then.
 - **Continuous current:** until both connectors have been measured on a built board, the limits are strict: they assume that the connected device takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, and roughly 2.6 A at 25 °C if the fan stands still (estimate). More is possible under better conditions, at most 5 A. The section [After the measurement](#after-the-measurement) describes how the limit is raised.
 - **The Smart Plug switches off, it does not reduce the current.** The connected device decides how much current it draws. If it draws more than the limit, the connection is interrupted and the fault is stored. A device that fits the limit has to be chosen:
@@ -149,9 +149,9 @@ The first run should use a laboratory power supply with current limit. The follo
 
 # Firmware für USB-C Smart Plug 100 V1.2.1
 
-Die Firmware ist dieselbe wie für die V1.2.0; als Fassung der Platine meldet sie 1.2.
+Die Firmware passt auch zur V1.2.0; als Fassung der Platine meldet sie 1.2.
 
-Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 100, Fassung V1.2.1. **Firmware 1.1.0:** Die Platine findet ihren Lüfter selbst, ohne drehenden Lüfter gilt eine niedrigere Stromgrenze, und der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die Grenzwerte für Kurzschluss, Überspannung und Temperatur sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
+Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 100, Fassung V1.2.1. **Firmware 1.1.1:** Im Lieferzustand schaltet der Ausgang nur bei 5 V ein. **Firmware 1.1.0:** Die Platine findet ihren Lüfter selbst, ohne drehenden Lüfter gilt eine niedrigere Stromgrenze, und der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die Grenzwerte für Kurzschluss, Überspannung und Temperatur sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
 
 **Lüfter:** Für den vollen Strom ist ein Lüfter mit **drei Drähten (5 V, GND, Drehzahlsignal)** nötig. Mit einem zweiadrigen Lüfter oder ohne Lüfter schaltet die Platine über 2,6 A ab.
 
@@ -197,15 +197,15 @@ Der Ausgang ist nach jedem Start, im Safe Mode und ohne 3,3-V-Versorgung aus. Er
 
 - **Gespeicherte Störung:** Der Ausgang bleibt aus, bis er in Home Assistant neu eingeschaltet oder die Platine neu eingesteckt wird. Ein Neustart ohne Ausstecken gibt die Störung nicht frei.
 - **Schleifenschutz:** Nach mehr als drei Neustarts oder Schutzauslösungen mit jeweils weniger als 60 Sekunden Abstand bleibt der Ausgang 10 Minuten aus. Die Taste „Release loop protection“ beendet das früher.
-- **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Empfehlung: die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) einschalten; im Lieferzustand ist sie aus.
+- **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Im Lieferzustand schaltet der Ausgang deshalb nur bei 5 V ein (Firmware 1.1.1). Die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) lässt sich ausschalten, dann gilt das hier beschriebene Risiko.
 - **Der Kurzschlussschutz hat Grenzen:** Die Quelle muss ihren Strom selbst begrenzen, wie es USB-PD-Quellen tun. An einer Quelle mit sehr großen Kondensatoren oder ohne Strombegrenzung kann der Schalter beschädigt werden und trennt dann möglicherweise nicht mehr. Bricht die Versorgung innerhalb von 0,5 s nach dem Einschalten zusammen, zählt das als Fehlversuch für den Schleifenschutz.
 - **Nach einem Stromausfall** kehrt der Ausgang in den zuletzt gewünschten Zustand zurück, sobald alle Bedingungen erfüllt sind. Beim ersten Start ist er aus.
 
 ## Bedienung
 
 - **Einschalten** ist bis zu einer Quellspannung von 22 V möglich.
-- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** im Lieferzustand aus. Empfehlung: einschalten.
-  - Aus: Der Ausgang lässt sich jederzeit wieder einschalten. Ein Netzteil, das nach dem Ausschalten auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein schon bestehender Kurzschluss trifft auf diese höhere Spannung.
+- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** im Lieferzustand an. Nach einem Update von Firmware 1.1.0 bleibt sie aus, wenn sie aus war; sie ist dann einmal einzuschalten. „Switch-on protection“ zeigt ihren Zustand im Klartext.
+  - Aus: Der Ausgang lässt sich jederzeit wieder einschalten. Ein Netzteil, das nach dem Ausschalten auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang treffen auf diese höhere Spannung. **Risiko:** Der Schalttransistor kann zerstört werden und trennt dann nicht mehr (gerechnet).
   - An: Der Ausgang schaltet nur ein, solange die Quelle 5 V liefert; ein bestehender Kurzschluss trifft dann auf 5 V. Ist das Netzteil auf einer höheren Spannung geblieben, muss die Platine vor dem Einschalten aus- und wieder eingesteckt werden; aus Home Assistant allein lässt sie sich dann nicht einschalten.
 - **Dauerstrom:** Bis beide Steckverbinder an einer gebauten Platine gemessen sind, sind die Grenzen streng: Sie setzen voraus, dass das angeschlossene Gerät den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, bei stehendem Lüfter und 25 °C grob geschätzt 2,6 A. Unter besseren Bedingungen ist mehr möglich, höchstens 5 A. Der Abschnitt [Nach der Messung](#nach-der-messung) beschreibt, wie die Grenze angehoben wird.
 - **Der Smart Plug schaltet ab, er verringert den Strom nicht.** Wie viel Strom fließt, bestimmt das angeschlossene Gerät. Zieht es mehr als die Grenze, wird die Verbindung getrennt und die Störung gespeichert. Es ist ein Gerät zu wählen, das zur Grenze passt:

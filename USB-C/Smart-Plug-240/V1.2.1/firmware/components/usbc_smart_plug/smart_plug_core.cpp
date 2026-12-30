@@ -6,7 +6,7 @@ namespace smart_plug {
 //  Register values and conversions
 // ---------------------------------------------------------------------
 uint16_t SmartPlug::sovl(const Config &c) { return (uint16_t) std::lround(c.i_trip * c.shunt_ohm / 1.25e-6f); }
-uint16_t SmartPlug::bovl(const Config &c) { return (uint16_t) std::lround(c.v_trip / 3.125e-3f); }
+uint16_t SmartPlug::bovl(float volt) { return (uint16_t) std::lround(volt / 3.125e-3f); }
 // The connector must not get hotter than t_hw. The chip measures a colder place, and the difference grows with the square
 // of the current, so the limit falls with the current. Rounded down to whole degrees.
 uint16_t SmartPlug::temp_limit(const Config &c, float ir2) {
@@ -42,9 +42,11 @@ void SmartPlug::boot(uint32_t now, bool cold, const Persist &p, const DropTable 
   this->p_ = p;
   this->table_ = t;
   this->t_event_ = now;
-  const bool fault_before = p.cause != CAUSE_NONE;
   // Plugging in again releases a stored fault. A restart without power loss (watchdog, crash, update) does not.
-  if (cold)
+  // CAUSE_ABOVE_20V is only released by confirm_20v(). It blocks the output, so plugging in again is no event for the loop protection.
+  const bool above = p.cause == CAUSE_ABOVE_20V;
+  const bool fault_before = p.cause != CAUSE_NONE && !(above && cold);
+  if (cold && !above)
     this->p_.cause = CAUSE_NONE;
   this->hal_->driver(false);
   // Plugging in alone is no event. Counted are a restart without power loss, a start after a stored fault and a start after
@@ -64,7 +66,8 @@ void SmartPlug::request(uint32_t now, bool on) {
   if (on) {
     // Store the wish before switching: if the switching causes a hard reset of the source, the wish is known afterwards.
     this->n_hot_ = 0;
-    if (!this->p_.wish || this->p_.cause != CAUSE_NONE) {
+    const bool above = this->p_.cause == CAUSE_ABOVE_20V;  // not released by switching on
+    if (!above && (!this->p_.wish || this->p_.cause != CAUSE_NONE)) {
       this->p_.wish = 1;
       this->p_.cause = CAUSE_NONE;
       this->hal_->save(this->p_);
@@ -84,9 +87,32 @@ void SmartPlug::request(uint32_t now, bool on) {
 void SmartPlug::release_lock() {
   this->p_.lock = 0;
   this->p_.events = 0;
-  this->p_.cause = CAUSE_NONE;
+  if (this->p_.cause != CAUSE_ABOVE_20V)
+    this->p_.cause = CAUSE_NONE;
   this->hal_->save(this->p_);
   this->show_();
+}
+
+void SmartPlug::confirm_20v() {
+  if (this->p_.cause != CAUSE_ABOVE_20V)
+    return;
+  this->p_.cause = CAUSE_NONE;
+  this->p_.wish = 0;
+  this->hal_->save(this->p_);
+  this->show_();
+}
+
+// The limit in the INA237 is changed at once, also while the output is on. If this fails, the output is switched off.
+void SmartPlug::set_allow_high(uint32_t now, bool allow) {
+  if (allow == this->allow_high_)
+    return;
+  this->allow_high_ = allow;
+  if (this->c_.v_trip_20 <= 0 || !this->armed_)
+    return;  // the set-up writes the limit
+  bool err = false;
+  const uint16_t v = bovl(this->v_trip());
+  if (!this->hal_->ina_write(REG_BOVL, v) || !this->verify_(REG_BOVL, v, 0xFFFF, err))
+    this->ina_lost_(now, "INA237 cannot be set up");
 }
 
 // During an OTA update the main loop stands still for some time and the checks of this file do not run.
@@ -150,13 +176,13 @@ void SmartPlug::store_fault_(uint32_t now, uint8_t cause) {
   this->show_();
 }
 
-static uint8_t cause_of(uint16_t diag) {
+uint8_t SmartPlug::cause_of_(uint16_t diag) const {
   if (diag & DIAG_SHNTOL)
     return CAUSE_SHORT_AB;
   if (diag & DIAG_SHNTUL)
     return CAUSE_SHORT_BA;
   if (diag & DIAG_BUSOL)
-    return CAUSE_OVERVOLTAGE_INA;
+    return this->limited_20v() ? CAUSE_ABOVE_20V : CAUSE_OVERVOLTAGE_INA;
   if (diag & DIAG_TMPOL)
     return CAUSE_CHIP_HOT;
   return CAUSE_NONE;
@@ -169,7 +195,7 @@ void SmartPlug::trip_(uint32_t now) {
   uint16_t d = 0;
   uint8_t cause = CAUSE_UNKNOWN;
   if (this->hal_->ina_read(REG_DIAG_ALRT, d)) {
-    cause = cause_of(d);
+    cause = this->cause_of_(d);
     if (cause == CAUSE_NONE)
       cause = this->c_.two_sensors && this->t_raw_ >= this->tmp_high_ - HW_AHEAD
                   ? CAUSE_SENSOR_HOT        // no flag in the INA237: a sensor at a connector has pulled the line
@@ -204,7 +230,7 @@ bool SmartPlug::arm_() {
   // First contact after a restart: if ALATCH is still set, the INA237 was not without supply, and a set flag belongs to
   // a switch-off before the restart that could not be stored any more.
   if (this->first_arm_ && (d & DIAG_VALUE) && this->p_.wish && this->p_.cause == CAUSE_NONE) {
-    this->p_.cause = cause_of(d);
+    this->p_.cause = this->cause_of_(d);
     if (this->p_.cause != CAUSE_NONE)
       h.save(this->p_);
   }
@@ -215,7 +241,7 @@ bool SmartPlug::arm_() {
     uint8_t reg;
     uint16_t value;
   } set[] = {{REG_CONFIG, CONFIG_VALUE}, {REG_ADC_CONFIG, this->c_.adc_config},    {REG_SOVL, so},
-             {REG_SUVL, su},             {REG_BOVL, bovl(this->c_)},               {REG_TEMP_LIMIT, this->tlim_},
+             {REG_SUVL, su},             {REG_BOVL, bovl(this->v_trip())},         {REG_TEMP_LIMIT, this->tlim_},
              {REG_DIAG_ALRT, DIAG_VALUE}};
   for (const auto &s : set) {
     if (!h.ina_write(s.reg, s.value))
@@ -285,7 +311,7 @@ void SmartPlug::read_ina_(uint32_t now) {
         this->verify_(REG_CONFIG, CONFIG_VALUE, 0xFFFF, err) &&
         this->verify_(REG_ADC_CONFIG, this->checking_ ? ADC_CONFIG_CHECK : this->c_.adc_config, 0xFFFF, err) &&
         this->verify_(REG_SOVL, so, 0xFFFF, err) && this->verify_(REG_SUVL, (uint16_t) (0 - so), 0xFFFF, err) &&
-        this->verify_(REG_BOVL, bovl(this->c_), 0xFFFF, err) &&
+        this->verify_(REG_BOVL, bovl(this->v_trip()), 0xFFFF, err) &&
         this->verify_(REG_TEMP_LIMIT, this->tlim_, 0xFFFF, err) &&
         (!this->c_.two_sensors || this->ntc_bad_ || [&] {
           const int r = this->set_tmp_(this->tmp_high_, false);
@@ -586,9 +612,9 @@ void SmartPlug::check_on_state_(uint32_t now) {
     }
   }
   // Overvoltage, slow path. The fast paths are the comparator U5 and the limit BOVL of the INA237.
-  if (this->ua_ > c.v_over_adc || this->ub_ > c.v_over_adc) {
+  if (this->ua_ > this->v_over_adc() || this->ub_ > this->v_over_adc()) {
     if (++this->n_over_ >= N_OVERVOLTAGE) {
-      this->store_fault_(now, CAUSE_OVERVOLTAGE_ADC);
+      this->store_fault_(now, this->limited_20v() ? CAUSE_ABOVE_20V : CAUSE_OVERVOLTAGE_ADC);
       return;
     }
   } else {
@@ -768,12 +794,15 @@ void SmartPlug::show_() {
       "connector too hot, switched off by the sensor in hardware",
       "current too high without a running fan",
       "switched off three times because of the temperature: the load is too high",
+      "off: more than 20 V, this is not permitted by the setting. Unplug the power supply, then press \"Confirm voltage fault\"",
   };
   if (this->on_)
     return this->set_(State::ON,
                       this->checking_ ? "on, switch-on check" : (this->warn_ ? "on, temperature warning" : (this->low_limit() ? "on, lower current limit: no running fan" : "on")));
   if (this->leak_)
     return this->set_(State::FAULT, "current flows although the output is off: switch defective, unplug the board");
+  if (this->p_.cause == CAUSE_ABOVE_20V)  // shown until it is confirmed, also after "Output off"
+    return this->set_(State::FAULT, CAUSES[CAUSE_ABOVE_20V]);
   if (!this->p_.wish)
     return this->set_(State::OFF, "off");
   if (this->update_)
@@ -781,7 +810,7 @@ void SmartPlug::show_() {
   if (this->p_.lock)
     return this->set_(State::FAULT, "loop protection: output stays off for 10 min");
   if (this->p_.cause != CAUSE_NONE)
-    return this->set_(State::FAULT, CAUSES[this->p_.cause <= CAUSE_TOO_WARM ? this->p_.cause : (uint8_t) CAUSE_UNKNOWN]);
+    return this->set_(State::FAULT, CAUSES[this->p_.cause <= CAUSE_ABOVE_20V ? this->p_.cause : (uint8_t) CAUSE_UNKNOWN]);
   if (this->hot_)
     return this->set_(State::FAULT, "too warm, waiting for cooling down");
   if (!this->temp_ok_ && this->ntc_known_ && this->armed_)

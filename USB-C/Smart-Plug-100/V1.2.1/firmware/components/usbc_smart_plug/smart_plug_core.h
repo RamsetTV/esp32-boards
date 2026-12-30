@@ -77,6 +77,9 @@ struct Config {
   float tmp_error = 0;          // K
   Line tmp_line{0, 0};
   float i_limit_no_fan = 0;     // A, replaces i_limit while no turning fan is known; 0 = board without a fan, i_limit applies
+  // Boards for more than 20 V: limits that replace v_trip and v_over_adc while the setting "more than 20 V" is off; 0 = no such setting
+  float v_trip_20 = 0;          // V
+  float v_over_adc_20 = 0;      // V
 };
 
 // ---- Fixed times and limits, the same on all boards ----
@@ -140,6 +143,7 @@ enum Cause : uint8_t {  // stored in flash, do not renumber
   CAUSE_SENSOR_HOT = 11,
   CAUSE_NO_FAN = 12,      // current above the limit that applies without a turning fan
   CAUSE_TOO_WARM = 13,    // repeated switch-off by the temperature rule
+  CAUSE_ABOVE_20V = 14,   // more than 20 V without permission; stays stored until confirm_20v(), also without supply
 };
 
 struct Persist {       // stored in flash
@@ -445,8 +449,16 @@ class SmartPlug {
   // Without a temperature value and with a defective switch it runs.
   bool fan_needed() const { return this->on_ || this->ask_fan_ || this->fan_warm_ || this->leak_ || this->leak_run_; }
   // Setting: switch on only while the source supplies 5 V. A higher limit than the one of the board is not possible.
+  // On until the stored setting is known: without it a high voltage could be switched on right after a start.
   void set_only_5v(bool only) { this->only_5v_ = only; }
   float v_on_max() const { return this->only_5v_ ? std::fmin(this->c_.v_on_max, V_ON_5V) : this->c_.v_on_max; }
+  // Setting: more than 20 V permitted. Off until the stored setting is known. Without effect on boards without this limit.
+  void set_allow_high(uint32_t now, bool allow);
+  bool limited_20v() const { return this->c_.v_trip_20 > 0 && !this->allow_high_; }
+  float v_trip() const { return this->limited_20v() ? this->c_.v_trip_20 : this->c_.v_trip; }
+  float v_over_adc() const { return this->limited_20v() ? this->c_.v_over_adc_20 : this->c_.v_over_adc; }
+  // The only way to release a stored CAUSE_ABOVE_20V. The output stays off until it is switched on again.
+  void confirm_20v();
   void set_hold(bool hold) { this->hold_ = hold; }  // first search for the fan: the output is not switched on
   bool low_limit() const { return this->c_.i_limit_no_fan > 0 && !this->fan_ok_; }
   float limit() const { return this->c_.i_limit_no_fan > 0 && !this->fan_ok_ ? this->c_.i_limit_no_fan : this->c_.i_limit; }
@@ -479,7 +491,7 @@ class SmartPlug {
   float led(uint32_t now) const;  // 0 ... 1, pattern of the status LED
 
   static uint16_t sovl(const Config &c);
-  static uint16_t bovl(const Config &c);
+  static uint16_t bovl(float volt);
   // Limit of the measuring chip for the squared current ir2 (including i_factor)
   static uint16_t temp_limit(const Config &c, float ir2);
   static float tmp_high(const Config &c, float ir2);  // limit of the sensors at the connectors
@@ -489,6 +501,7 @@ class SmartPlug {
  protected:
   void drive_off_(uint32_t now, bool store = true);  // store = false: the caller writes the flash
   void store_fault_(uint32_t now, uint8_t cause);
+  uint8_t cause_of_(uint16_t diag) const;
   void event_(uint32_t now);
   void trip_(uint32_t now);
   bool arm_();
@@ -524,7 +537,7 @@ class SmartPlug {
   bool on_{false}, armed_{false}, first_arm_{true}, checking_{false}, update_{false};
   bool warn_{false}, hot_{false}, leak_{false}, ntc_bad_{false}, ntc_known_{false}, temp_ok_{false}, cold_{false};
   bool was_off_{false}, q_exact_{false}, q_pending_{true};
-  bool fan_ok_{false}, hold_{false}, fan_wait_{false}, ask_fan_{false}, fan_warm_{true}, only_5v_{false};
+  bool fan_ok_{false}, hold_{false}, fan_wait_{false}, ask_fan_{false}, fan_warm_{true}, only_5v_{true}, allow_high_{false};
   uint8_t n_hot_{0};
   uint32_t t_hot_{0};
   bool over_{false}, leak_run_{false}, wait_run_{false}, arm_tried_{false}, drop_run_{false};

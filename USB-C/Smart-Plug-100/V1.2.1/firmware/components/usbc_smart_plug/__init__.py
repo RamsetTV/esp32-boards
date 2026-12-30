@@ -74,6 +74,11 @@ TWO_SENSORS = {
     "tmp_line": LINE_SCHEMA,
     "i_limit_no_fan": _number(0.5, 5.15),
 }
+# Boards for more than 20 V (Smart Plug 240): limits while the setting "Allow more than 20 V" is off
+UP_TO_20V = {
+    "v_trip_20": _number(22.3, 23),
+    "v_over_adc_20": _number(22.3, 25),
+}
 
 
 def _check(config):
@@ -101,6 +106,10 @@ def _check(config):
         raise cv.Invalid("i_trip is above 90 % of the measuring range (40.96 mV)")
     if not lim["v_on_max"] < lim["v_trip"] <= lim["v_over_adc"]:
         raise cv.Invalid("v_on_max < v_trip <= v_over_adc is required")
+    if lim["v_trip"] > 23 and not set(UP_TO_20V) <= set(lim):
+        raise cv.Invalid("a board for more than 20 V needs v_trip_20 and v_over_adc_20")
+    if "v_trip_20" in lim and not lim["v_on_max"] < lim["v_trip_20"] <= lim.get("v_over_adc_20", 0):
+        raise cv.Invalid("v_on_max < v_trip_20 <= v_over_adc_20 is required")
     return config
 
 
@@ -127,7 +136,7 @@ CONFIG_SCHEMA = cv.All(
             cv.Required("text_message"): cv.use_id(text_sensor.TextSensor),
             cv.Required("text_direction"): cv.use_id(text_sensor.TextSensor),
             cv.Required("limits"): cv.Schema(
-                {cv.Required(k): v for k, v in LIMITS.items()} | {cv.Optional(k): v for k, v in TWO_SENSORS.items()}
+                {cv.Required(k): v for k, v in LIMITS.items()} | {cv.Optional(k): v for k, v in (TWO_SENSORS | UP_TO_20V).items()}
             ),
         }
     )
@@ -162,5 +171,5 @@ async def to_code(config):
         if key.endswith(("line", "line1", "line2")):
             value = cg.StructInitializer(Line, ("k0", value["k0"]), ("k1", value["k1"]))
         fields.append((key, value))
-    fields.sort(key=lambda f: (list(LIMITS) + list(TWO_SENSORS)).index(f[0]))
+    fields.sort(key=lambda f: (list(LIMITS) + list(TWO_SENSORS) + list(UP_TO_20V)).index(f[0]))
     cg.add(var.set_config(cg.StructInitializer(Config, *fields)))
