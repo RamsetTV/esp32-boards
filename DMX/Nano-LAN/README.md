@@ -13,8 +13,8 @@ The DMX Nano LAN connects one DMX512 line to the network. The DMX port is galvan
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3.0/README.md">V1.3.0</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V1.3.0/schematic/">Schematic</a> · <a href="V1.3.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3.0/firmware/README.md">Firmware</a> · <a href="V1.3.0/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V1.3.1/README.md">V1.3.1</a></td><td align="center">2026‑12‑30</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.3.1/schematic/">Schematic</a> · <a href="V1.3.1/manufacturing/README.md">Manufacturing data</a> · <a href="V1.3.1/firmware/README.md">Firmware</a> · <a href="V1.3.1/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
@@ -80,6 +80,7 @@ Revision V1.3.0 is named V1.3 on the board, in the schematics and in older links
 | [V1.1.0](V1.1.0/README.md) | 2026‑12‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 | [V1.2.0](V1.2.0/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 | [V1.3.0](V1.3.0/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
+| [V1.3.1](V1.3.1/README.md) | 2026‑12‑30 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware configuration and firmware images, schematic; enclosure (3D-printed, design) |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -91,7 +92,7 @@ Revision V1.3.0 is named V1.3 on the board, in the schematics and in older links
 </tr>
 </table>
 
-V1.3.0 is the current revision; circuit and parts are the same as in V1.2.0. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.3.0/firmware/README.md) of this revision.
+V1.3.1 is the current revision; circuit and parts are the same as in V1.3.0. The DMX socket and the LAN socket are further out than in V1.3.0 and no longer recessed in the enclosure. Its firmware is built but has not yet been tested on real hardware; the ready-made images are in the folder [`firmware`](V1.3.1/firmware/README.md) of this revision.
 
 ## Licence
 
@@ -116,8 +117,8 @@ Der DMX Nano LAN verbindet eine DMX512-Leitung mit dem Netzwerk. Der DMX-Anschlu
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.3.0/README.md#deutsch">V1.3.0</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V1.3.0/schematic/">Schaltplan</a> · <a href="V1.3.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V1.3.1/README.md#deutsch">V1.3.1</a></td><td align="center">30.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.3.1/schematic/">Schaltplan</a> · <a href="V1.3.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.3.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.3.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
@@ -183,6 +184,7 @@ Die Fassung V1.3.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 | [V1.1.0](V1.1.0/README.md#deutsch) | 22.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 | [V1.2.0](V1.2.0/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 | [V1.3.0](V1.3.0/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
+| [V1.3.1](V1.3.1/README.md#deutsch) | 30.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Konfiguration und Firmware-Abbilder, Schaltplan; Gehäuse (3D-Druck, Entwurf) |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -194,7 +196,7 @@ Die Fassung V1.3.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </tr>
 </table>
 
-Die V1.3.0 ist die aktuelle Fassung; Schaltung und Bauteile sind dieselben wie bei der V1.2.0. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.3.0/firmware/README.md#deutsch) dieser Fassung.
+Die V1.3.1 ist die aktuelle Fassung; Schaltung und Bauteile sind dieselben wie bei der V1.3.0. Die DMX-Buchse und die LAN-Buchse sitzen weiter außen als bei der V1.3.0 und nicht mehr vertieft im Gehäuse. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet; die fertigen Abbilder liegen im Ordner [`firmware`](V1.3.1/firmware/README.md#deutsch) dieser Fassung.
 
 ## Lizenz
 
