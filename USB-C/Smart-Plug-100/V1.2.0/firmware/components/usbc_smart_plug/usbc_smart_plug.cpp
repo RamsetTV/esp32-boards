@@ -1,4 +1,4 @@
-#include "usbc_guard.h"
+#include "usbc_smart_plug.h"
 
 #include "esphome/core/defines.h"
 #include "esphome/core/hal.h"
@@ -22,14 +22,14 @@
 //  driver pin is still an output and keeps its level. This line switches the output off. After plugging in the pin is an
 //  input, and the line has no effect.
 // ---------------------------------------------------------------------
-ESP_SYSTEM_INIT_FN(usbc_guard_driver_low, CORE, BIT(0), 2) {
-  gpio_ll_set_level(&GPIO, USBC_GUARD_DRIVER_PIN, 0);
+ESP_SYSTEM_INIT_FN(usbc_smart_plug_driver_low, CORE, BIT(0), 2) {
+  gpio_ll_set_level(&GPIO, USBC_SMART_PLUG_DRIVER_PIN, 0);
   return ESP_OK;
 }
 
-namespace esphome::usbc_guard {
+namespace esphome::usbc_smart_plug {
 
-static const char *const TAG = "usbc_guard";
+static const char *const TAG = "usbc_smart_plug";
 
 // ---------------------------------------------------------------------
 //  Interrupt on the falling edge of TRIP#: DRV goes low at once. The comparator U5 does not store its alarm; without this
@@ -54,7 +54,7 @@ static void IRAM_ATTR trip_isr(void *arg) {
 static const uint32_t WATCHDOG_MS = 3000;
 static wdt_hal_context_t rwdt = RWDT_HAL_CONTEXT_DEFAULT();
 
-void UsbcGuard::watchdog_(bool on) {
+void UsbcSmartPlug::watchdog_(bool on) {
   if (!on && !this->wdt_on_)
     return;
   wdt_hal_write_protect_disable(&rwdt);
@@ -82,8 +82,8 @@ static void IRAM_ATTR tach_isr(void *arg) {
   tach_edge = t;
 }
 
-void UsbcGuard::setup() {
-  // DRV: low first, then output. Until here the pull-down R8 or, after a crash, usbc_guard_driver_low has kept the switch open.
+void UsbcSmartPlug::setup() {
+  // DRV: low first, then output. Until here the pull-down R8 or, after a crash, usbc_smart_plug_driver_low has kept the switch open.
   const gpio_num_t drv = (gpio_num_t) this->pin_driver_, trip = (gpio_num_t) this->pin_trip_;
   gpio_set_level(drv, 0);
   gpio_set_direction(drv, GPIO_MODE_OUTPUT);
@@ -136,14 +136,20 @@ void UsbcGuard::setup() {
     });
   }
 
-  guard::Persist p{};
-  guard::DropTable t{};
-  this->pref_ = global_preferences->make_preference<guard::Persist>(0x55434731UL, true);
-  this->pref_drop_ = global_preferences->make_preference<guard::DropTable>(0x55434732UL, true);
+  smart_plug::Persist p{};
+  smart_plug::DropTable t{};
+  this->pref_ = global_preferences->make_preference<smart_plug::Persist>(0x55434731UL, true);
+  this->pref_drop_ = global_preferences->make_preference<smart_plug::DropTable>(0x55434732UL, true);
   if (!this->pref_.load(&p))
-    p = guard::Persist{};  // first start: output off
+    p = smart_plug::Persist{};  // first start: output off
   if (!this->pref_drop_.load(&t))
-    t = guard::DropTable{};
+    t = smart_plug::DropTable{};
+  this->pref_fan_ = global_preferences->make_preference<uint16_t>(0x55434733UL, true);
+  uint16_t fan = 0;
+  if (!this->pref_fan_.load(&fan))
+    fan = 0;  // first start: never searched, the output waits for the search once
+  this->watch_.begin((uint8_t) (fan & 0xFF), (uint8_t) (fan >> 8), this->pin_tach_ >= 0);
+  this->core_.set_hold(this->pin_fan_ >= 0 && this->watch_.hold());
   // ESP_RST_POWERON: the supply was missing. A hard reset of the source looks the same as plugging in again.
   const esp_reset_reason_t reason = esp_reset_reason();
   this->core_.init(this->config_, this);
@@ -152,49 +158,69 @@ void UsbcGuard::setup() {
            p.cause, p.events, p.lock);
 }
 
-float UsbcGuard::adc_value_(int k, uint32_t now) const {
+float UsbcSmartPlug::adc_value_(int k, uint32_t now) const {
   if (now - this->adc_time_[k] > 1000)
     return NAN;  // no new value for 1 s
   return this->adc_last_[k];
 }
 
-float UsbcGuard::read_tmp_(int k) {
+float UsbcSmartPlug::read_tmp_(int k) {
   uint8_t d[2] = {0, 0};
   if (this->tmp_[k].read_register(0x00, d, 2) != i2c::ERROR_OK)
     return NAN;
   return (float) ((int16_t) ((d[0] << 8) | d[1]) >> 4) * 0.0625f;  // 12 bit
 }
 
-void UsbcGuard::fan_loop_(uint32_t now) {
-  bool judged = false, bad = false;
+// Low byte: result of the search (smart_plug::FanResult), high byte: setting
+void UsbcSmartPlug::save_fan_() {
+  const uint16_t v = (uint16_t) (this->watch_.result() | (this->watch_.mode() << 8));
+  this->pref_fan_.save(&v);
+  global_preferences->sync();
+}
+
+void UsbcSmartPlug::set_fan_mode(int mode) {
+  if (mode < 0 || mode > smart_plug::FAN_FITTED || mode == this->watch_.mode())
+    return;
+  this->watch_.set_mode((uint8_t) mode);
+  this->core_.set_fan_ok(this->watch_.full_limit());
+  this->core_.set_hold(this->watch_.hold());
+  this->save_fan_();
+}
+
+void UsbcSmartPlug::fan_loop_(uint32_t now) {
+  bool judged = false;
   if (this->pin_tach_ >= 0 && now - this->tach_time_ >= 2000) {
     const uint32_t n = tach_count;
     this->rpm_ = (float) (n - this->tach_last_) * 30000.0f / (float) (now - this->tach_time_);  // two pulses per turn
     this->tach_last_ = n;
     this->tach_time_ = now;
     judged = true;
-    bad = guard::fan_bad(this->rpm_);  // no pulses (or impossibly many): standstill, broken wire or no fan
   }
-  const bool on = this->supply_.on, fault = this->supply_.fault;
-  this->supply_.tick(now, this->core_.is_on(), judged, bad);
-  if (fault != this->supply_.fault)
-    ESP_LOGW(TAG, "Fan: %s (%.0f rpm)", fault ? "running again" : "standing still or not connected", this->rpm_);
-  if (on != this->supply_.on)
-    ESP_LOGW(TAG, "Supply of the fan %s", on ? "off, next try in 10 min while the output is off" : "on again");
-  const float level = this->supply_.level(now, this->core_.fan());
+  const bool on = this->watch_.supply_on();
+  const smart_plug::FanState state = this->watch_.state();
+  if (this->watch_.tick(now, this->core_.is_on(), judged, this->rpm_, this->core_.fan_needed()))
+    this->save_fan_();
+  this->core_.set_fan_ok(this->watch_.full_limit());
+  this->core_.set_hold(this->watch_.hold());
+  this->core_.set_fan_wait(this->watch_.wait());
+  if (state != this->watch_.state())
+    ESP_LOGW(TAG, "Fan: %s (%.0f rpm)", this->fan_state(), this->rpm_);
+  if (on != this->watch_.supply_on())
+    ESP_LOGW(TAG, "Supply of the fan %s", on ? "off" : "on");
+  const float level = this->watch_.level(now, this->core_.fan());
   if (std::fabs(level - this->fan_level_) > 0.01f || (level == 0.0f && this->fan_level_ != 0.0f)) {
     this->fan_level_ = level;
     // 5.0 V at 0 %, 4.23 V at 38 % duty (R29 680 k, R30 100 k, R31 + R32 1.1 M).
     // While the supply is off the duty for the lowest voltage stays, so that the next try starts with it.
     if (this->fan_out_ != nullptr)
-      this->fan_out_->set_level(level > 0 ? guard::FAN_DUTY * (1.0f - level) / (1.0f - guard::FAN_MIN) : guard::FAN_DUTY);
+      this->fan_out_->set_level(level > 0 ? smart_plug::FAN_DUTY * (1.0f - level) / (1.0f - smart_plug::FAN_MIN) : smart_plug::FAN_DUTY);
     gpio_set_level((gpio_num_t) this->pin_fan_, level > 0 ? 1 : 0);
   }
 }
 
 // During an update by ESPHome the main loop stands still, already while the size of the image is awaited. While the output is
 // on, the component for updates is therefore not run; a sender waits and gives up. It runs again as soon as the output is off.
-void UsbcGuard::ota_gate_() {
+void UsbcSmartPlug::ota_gate_() {
   if (this->ota_ == nullptr)
     return;
   const bool on = this->core_.is_on();
@@ -208,13 +234,13 @@ void UsbcGuard::ota_gate_() {
   this->ota_closed_ = on;
 }
 
-void UsbcGuard::loop() {
+void UsbcSmartPlug::loop() {
   const uint32_t now = millis();
   this->core_.fast(now);
-  if (now - this->last_tick_ >= guard::T_TICK) {
+  if (now - this->last_tick_ >= smart_plug::T_TICK) {
     // Fixed step; after a longer standstill of the main loop the missed steps are not made up.
-    this->last_tick_ = now - this->last_tick_ < 2 * guard::T_TICK ? this->last_tick_ + guard::T_TICK : now;
-    guard::Inputs in{this->adc_value_(0, now), this->adc_value_(1, now), this->adc_value_(2, now)};
+    this->last_tick_ = now - this->last_tick_ < 2 * smart_plug::T_TICK ? this->last_tick_ + smart_plug::T_TICK : now;
+    smart_plug::Inputs in{this->adc_value_(0, now), this->adc_value_(1, now), this->adc_value_(2, now)};
     if (this->config_.two_sensors) {
       in.t1 = this->read_tmp_(0);
       in.t2 = this->read_tmp_(1);
@@ -234,7 +260,7 @@ void UsbcGuard::loop() {
   this->publish_();
 }
 
-void UsbcGuard::publish_() {
+void UsbcSmartPlug::publish_() {
   static const char *const STATES[] = {"off", "on", "waiting", "fault"};
   // All texts are constants, so comparing the pointers is sufficient.
   const char *s = STATES[(int) this->core_.state()], *m = this->core_.message(), *d = this->core_.direction();
@@ -253,29 +279,29 @@ void UsbcGuard::publish_() {
   }
 }
 
-void UsbcGuard::request(bool on) { this->core_.request(millis(), on); }
+void UsbcSmartPlug::request(bool on) { this->core_.request(millis(), on); }
 
-void UsbcGuard::set_update(bool running) { this->core_.set_update(millis(), running); }
+void UsbcSmartPlug::set_update(bool running) { this->core_.set_update(millis(), running); }
 
-void UsbcGuard::dump_config() {
+void UsbcSmartPlug::dump_config() {
   ESP_LOGCONFIG(TAG,
-                "USB-C Guard:\n"
+                "USB-C Smart Plug:\n"
                 "  Shunt: %.4f ohm\n"
-                "  Current: %.2f A for 1 s, %.2f A in hardware (SOVL %04Xh)\n"
+                "  Current: %.2f A for 1 s (without a running fan %.2f A, 0 = the same), %.2f A in hardware (SOVL %04Xh)\n"
                 "  Voltage: switching on up to %.1f V, off above %.1f V (BOVL %04Xh), ADC %.1f V\n"
                 "  Connector temperature: warning %.0f, off %.0f, on again below %.0f degree C\n"
                 "  Interrupt of the trip line: %s",
-                this->config_.shunt_ohm, this->config_.i_limit, this->config_.i_trip, guard::Guard::sovl(this->config_),
-                this->config_.v_on_max, this->config_.v_trip, guard::Guard::bovl(this->config_),
+                this->config_.shunt_ohm, this->config_.i_limit, this->config_.i_limit_no_fan, this->config_.i_trip, smart_plug::SmartPlug::sovl(this->config_),
+                this->core_.v_on_max(), this->config_.v_trip, smart_plug::SmartPlug::bovl(this->config_),
                 this->config_.v_over_adc, this->config_.t_warn, this->config_.t_off, this->config_.t_back,
                 isr_ready ? "ready" : "FAILED");
   LOG_I2C_DEVICE(this);
 }
 
 // ---------------------------------------------------------------------
-//  guard::Hal
+//  smart_plug::Hal
 // ---------------------------------------------------------------------
-bool UsbcGuard::ina_read(uint8_t reg, uint16_t &value) {
+bool UsbcSmartPlug::ina_read(uint8_t reg, uint16_t &value) {
   uint8_t d[2] = {0, 0};
   if (this->read_register(reg, d, 2) != i2c::ERROR_OK)
     return false;
@@ -283,12 +309,12 @@ bool UsbcGuard::ina_read(uint8_t reg, uint16_t &value) {
   return true;
 }
 
-bool UsbcGuard::ina_write(uint8_t reg, uint16_t value) {
+bool UsbcSmartPlug::ina_write(uint8_t reg, uint16_t value) {
   const uint8_t d[2] = {(uint8_t) (value >> 8), (uint8_t) (value & 0xFF)};
   return this->write_register(reg, d, 2) == i2c::ERROR_OK;
 }
 
-void UsbcGuard::driver(bool on) {
+void UsbcSmartPlug::driver(bool on) {
   const gpio_num_t drv = (gpio_num_t) this->pin_driver_;
   gpio_set_level(drv, on ? 1 : 0);
   this->watchdog_(on);
@@ -297,7 +323,7 @@ void UsbcGuard::driver(bool on) {
 }
 
 // TMP112: comparator mode, ALERT active low, two conversions above the limit, 4 conversions per second. 12 bit, 1/16 K.
-int UsbcGuard::tmp_limits(int k, float hi, float lo, bool write) {
+int UsbcSmartPlug::tmp_limits(int k, float hi, float lo, bool write) {
   const uint16_t v[3] = {0x68A0, (uint16_t) ((int16_t) std::lround(lo * 16.0f) << 4), (uint16_t) ((int16_t) std::lround(hi * 16.0f) << 4)};
   const uint16_t mask[3] = {0x1FD0, 0xFFF0, 0xFFF0};  // OS, R1, R0 and the state of the alarm are not compared
   for (uint8_t r = 0; r < 3; r++) {
@@ -313,17 +339,17 @@ int UsbcGuard::tmp_limits(int k, float hi, float lo, bool write) {
   return 1;
 }
 
-bool UsbcGuard::trip_ready() { return isr_ready; }
-bool UsbcGuard::trip_free() { return gpio_get_level((gpio_num_t) this->pin_trip_) == 1; }
-bool UsbcGuard::trip_flag() { return isr_flag; }
-void UsbcGuard::trip_clear() { isr_flag = false; }
-void UsbcGuard::wait_ms(uint32_t ms) { esp_rom_delay_us(ms * 1000); }
+bool UsbcSmartPlug::trip_ready() { return isr_ready; }
+bool UsbcSmartPlug::trip_free() { return gpio_get_level((gpio_num_t) this->pin_trip_) == 1; }
+bool UsbcSmartPlug::trip_flag() { return isr_flag; }
+void UsbcSmartPlug::trip_clear() { isr_flag = false; }
+void UsbcSmartPlug::wait_ms(uint32_t ms) { esp_rom_delay_us(ms * 1000); }
 
-void UsbcGuard::save(const guard::Persist &p) {
+void UsbcSmartPlug::save(const smart_plug::Persist &p) {
   this->pref_.save(&p);
   global_preferences->sync();
 }
 
-void UsbcGuard::save_drop(const guard::DropTable &t) { this->pref_drop_.save(&t); }  // written with the next flash cycle
+void UsbcSmartPlug::save_drop(const smart_plug::DropTable &t) { this->pref_drop_.save(&t); }  // written with the next flash cycle
 
-}  // namespace esphome::usbc_guard
+}  // namespace esphome::usbc_smart_plug

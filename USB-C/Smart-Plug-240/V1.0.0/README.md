@@ -1,8 +1,10 @@
-<img src="../../../images/banner/usb-c-guard-240.jpg" width="100%" alt="USB-C Guard 240 V1.0.0">
+<img src="../../../images/banner/usb-c-smart-plug-240.jpg" width="100%" alt="USB-C Guard 240 V1.0.0">
 
 <a name="usb-c-guard-240-v10" id="usb-c-guard-240-v10"></a>
 
 # USB-C Guard 240 V1.0.0
+
+This board is now called [USB-C Smart Plug 240](../README.md). The files and texts of this revision keep the former name USB-C Guard 240.
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
@@ -29,14 +31,14 @@ V1.0.0 is the first revision of the [USB-C Guard 240](../README.md). The USB-C G
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-240_V1.0.0_3d.png" alt="3D view of the USB-C Guard 240 V1.0.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-240_V1.0.0_3d.png" alt="3D view of the USB-C Guard 240 V1.0.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 240 V1.0.0, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 240 V1.0.0, seen from below, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 240 V1.0.0, rendered from the Gerber files"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 240 V1.0.0, seen from below, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 240 V1.0.0, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 240 V1.0.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 240 V1.0.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 240 V1.0.0, seen from below, rendered from the Gerber files"></td>
 </tr>
 <tr>
 <td>Top side, 3D</td>
@@ -223,6 +225,8 @@ All other GPIOs are not connected.
 
 # USB-C Guard 240 V1.0.0
 
+Diese Platine heißt jetzt [USB-C Smart Plug 240](../README.md#deutsch). Dateien und Texte dieser Fassung behalten den früheren Namen USB-C Guard 240.
+
 Die V1.0.0 ist die erste Fassung des [USB-C Guard 240](../README.md#deutsch). Der USB-C Guard 240 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 48 V und 5 A (240 W), den erweiterten Leistungsbereich EPR, ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
 
 > **⚠️ Warnung**
@@ -247,14 +251,14 @@ Die V1.0.0 ist die erste Fassung des [USB-C Guard 240](../README.md#deutsch). De
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-240_V1.0.0_3d.png" alt="3D-Ansicht des USB-C Guard 240 V1.0.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-240_V1.0.0_3d.png" alt="3D-Ansicht des USB-C Guard 240 V1.0.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 240 V1.0.0, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 240 V1.0.0, von unten gesehen, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 240 V1.0.0, erzeugt aus den Gerber-Dateien"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-240_V1.0.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 240 V1.0.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 240 V1.0.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 240 V1.0.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 240 V1.0.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-240_V1.0.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 240 V1.0.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
 </tr>
 <tr>
 <td>Oberseite, 3D</td>

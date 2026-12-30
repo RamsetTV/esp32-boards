@@ -1,10 +1,10 @@
 # =====================================================================
-#  USB-C Guard 60 V1.2 (USB PD up to 20 V, 3 A) - ESPHome configuration of the board (without network data and keys)
+#  USB-C Smart Plug 60 V1.2 (USB PD up to 20 V, 3 A) - ESPHome configuration of the board (without network data and keys)
 #
 #  This file is not compiled on its own. It is included by:
-#    usb-c-guard-60.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
-#    usb-c-guard-60_neutral.yaml  ready-made firmware image, contains no network data and no key
-#  Functions, pin assignment and entities are in usb-c-guard_common.yaml. This file contains the values of the board.
+#    usb-c-smart-plug-60.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
+#    usb-c-smart-plug-60_neutral.yaml  ready-made firmware image, contains no network data and no key
+#  Functions, pin assignment and entities are in usb-c-smart-plug_common.yaml. This file contains the values of the board.
 #
 #  Hardware: shunt RS1 5 mohm, dividers 1 Mohm / 47 kohm, switch 2 x BSZ042N06NS with VOM1271T, comparator U5 TPS3700
 #  (R24 1 Mohm / R25 17.8 kohm)
@@ -18,9 +18,9 @@
 # =====================================================================
 
 substitutions:
-  name: usb-c-guard-60
-  friendly_name: USB-C Guard 60
-  project: usb-c-guard-60
+  name: usb-c-smart-plug-60
+  friendly_name: USB-C Smart Plug 60
+  project: usb-c-smart-plug-60
   board_version: "1.2"
   # I2C bus: R18 / R19 4.7 kohm
   i2c_frequency: 400kHz
@@ -32,9 +32,9 @@ substitutions:
   led_brightness: "100"       # %, first start; adjustable in Home Assistant, 0 = LED off
 
 packages:
-  common: !include usb-c-guard_common.yaml
+  common: !include usb-c-smart-plug_common.yaml
 
-usbc_guard:
+usbc_smart_plug:
   limits:
     # ---- Voltage ----
     # Divider: (1 Mohm + 47 kohm) / 47 kohm, R3-R6 in the schematic
@@ -68,13 +68,13 @@ usbc_guard:
     t_self: 1.2
     # The INA237 current can be up to 2.1 % too low. Source: circuit plan 5.4
     i_factor: 1.025
-    # Sensor RT1 at the plug J2, highest value over all corners of the thermal model (calculation guard_2a5)
+    # Sensor RT1 at the plug J2, highest value over all corners of the thermal model (calculation of the 2.5 A limit)
     ntc_line1: {k0: 0.0, k1: 0.92}
     ntc_line2: {k0: 0.0, k1: 0.92}
     ntc_vref: 3.3
-    # Measuring error of the NTC path up to 66 degree C (calculation guard_2a5, 4.45 K)
+    # Measuring error of the NTC path up to 66 degree C (calculation of the 2.5 A limit, 4.45 K)
     ntc_error: 4.5
-    # NTC faulty: the chip temperature of the INA237 takes over (calculation guard_2a5; data sheet +-2 degree C)
+    # NTC faulty: the chip temperature of the INA237 takes over (calculation of the 2.5 A limit; data sheet +-2 degree C)
     chip_mode: fallback
     chip_line: {k0: 9.8, k1: 1.07}
     chip_error: 2.0
@@ -97,3 +97,20 @@ usbc_guard:
     on_check: 200
     # ---- Not used on this board ----
     drop_ohm: 0.0
+
+# Setting for the start. Off (as delivered): the output is switched on up to 22 V. A source that has kept a higher voltage after
+# switching off passes it on at once, and a short circuit that exists before switching on meets this higher voltage.
+# On: the output is switched on only while the source supplies 5 V. A short circuit then meets 5 V. If the source has kept a higher
+# voltage, the Smart Plug has to be unplugged and plugged in again before the output can be switched on.
+switch:
+  - platform: template
+    name: "Switch on only at 5 V"
+    id: only_5v
+    icon: mdi:shield-half-full
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - lambda: 'id(smart_plug_board).set_only_5v(true);'
+    turn_off_action:
+      - lambda: 'id(smart_plug_board).set_only_5v(false);'

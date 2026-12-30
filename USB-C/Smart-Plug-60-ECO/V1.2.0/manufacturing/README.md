@@ -1,5 +1,7 @@
 # Design
 
+The board is now called USB-C Smart Plug 60 ECO. These files are unchanged and keep the former name USB-C Guard 60 ECO; the board carries the print `USB-C GUARD 60 ECO V1.2`.
+
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 These manufacturing files are an export of revision V1.2.0 as designed. **The files have not been verified by a production run.** The automatic checks passed, but that does not prove that the board works. Every order is at the risk of the person who places it.
@@ -38,6 +40,8 @@ The board has two copper layers. All parts are on the top side. No part is solde
 <summary><b>Deutsch</b></summary>
 
 # Entwurf
+
+Die Platine heißt jetzt USB-C Smart Plug 60 ECO. Diese Dateien sind unverändert und behalten den früheren Namen USB-C Guard 60 ECO; auf der Platine steht `USB-C GUARD 60 ECO V1.2`.
 
 Diese Fertigungsdaten sind ein Export der Fassung V1.2.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Die Bestellung erfolgt auf eigene Verantwortung.
 

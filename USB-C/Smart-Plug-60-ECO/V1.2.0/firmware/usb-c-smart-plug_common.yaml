@@ -1,8 +1,8 @@
 # =====================================================================
-#  USB-C Guard - common part of the ESPHome configuration for Guard 60 and Guard 60 ECO
+#  USB-C Smart Plug - common part of the ESPHome configuration for Smart Plug 60 and Smart Plug 60 ECO
 #  (without network data and keys)
 #
-#  This file is not compiled on its own. It is included by the file usb-c-guard-<board>_board.yaml, which contains the
+#  This file is not compiled on its own. It is included by the file usb-c-smart-plug-<board>_board.yaml, which contains the
 #  values of the board (shunt, limits, temperature model).
 #
 #  Module: ESP32-C3-MINI-1-H4X (4 MB flash). Framework: ESP-IDF. Compiled with ESPHome 2026.12.2.
@@ -20,7 +20,7 @@
 #     comparator on the line TRIP#). If the main loop stands still for 3 s while the output is on, a watchdog in hardware
 #     resets the ESP32 and the output goes off. The output can only be switched on after the limits were written to the INA237 and
 #     read back.
-#   - Protection logic: components/usbc_guard/guard_core.cpp.
+#   - Protection logic: components/usbc_smart_plug/smart_plug_core.cpp.
 #
 #  Pin assignment (the same on both boards, taken from the netlists)
 #   GPIO | Module pad | Net       | Function
@@ -38,12 +38,15 @@
 #  ESPHome warns that GPIO18 / GPIO19 belong to the USB-Serial-JTAG interface. This is intended, the boards do not use it.
 # =====================================================================
 
+substitutions:
+  firmware_version: "1.1.0"    # 1.0.0: first version; 1.1.0: after three switch-offs by temperature the output stays off
+
 esphome:
   name: ${name}
   friendly_name: ${friendly_name}
   project:
     name: esp32-boards.${project}
-    version: ${board_version}
+    version: "${board_version} firmware ${firmware_version}"
 
 esp32:
   variant: ESP32C3
@@ -56,7 +59,7 @@ external_components:
   - source:
       type: local
       path: components
-    components: [usbc_guard]
+    components: [usbc_smart_plug]
 
 logger:
   hardware_uart: UART0      # GPIO18 / GPIO19 (USB-Serial-JTAG) carry the I2C bus
@@ -70,23 +73,23 @@ api:
 
 ota:
   # The main loop stands still during an update by ESPHome. It is only accepted while the output is off (entry "ota" of
-  # usbc_guard); switch the output off first.
+  # usbc_smart_plug); switch the output off first.
   - platform: esphome
     id: ota_esphome
     on_begin:
-      - lambda: 'id(guard_board).set_update(true);'
+      - lambda: 'id(smart_plug_board).set_update(true);'
     on_error:
-      - lambda: 'id(guard_board).set_update(false);'
+      - lambda: 'id(smart_plug_board).set_update(false);'
     on_abort:
-      - lambda: 'id(guard_board).set_update(false);'
+      - lambda: 'id(smart_plug_board).set_update(false);'
   # Upload on the setup page of the access point. The main loop keeps running; the output is switched off at the start.
   - platform: web_server
     on_begin:
-      - lambda: 'id(guard_board).set_update(true);'
+      - lambda: 'id(smart_plug_board).set_update(true);'
     on_error:
-      - lambda: 'id(guard_board).set_update(false);'
+      - lambda: 'id(smart_plug_board).set_update(false);'
     on_abort:
-      - lambda: 'id(guard_board).set_update(false);'
+      - lambda: 'id(smart_plug_board).set_update(false);'
 
 # After ten starts in a row that were shorter than 10 s, the ESP32 starts in safe mode for 5 min: only Wi-Fi and OTA run,
 # the output is off (the driver pin was set low at the start or is held low by R8).
@@ -144,7 +147,7 @@ interval:
             id(wifi_was_connected) = true;
           } else if (millis() >= 300000) {
             id(wifi_switched_off) = true;
-            ESP_LOGW("guard", "No Wi-Fi connection within 5 min: Wi-Fi is off until the next start");
+            ESP_LOGW("smart_plug", "No Wi-Fi connection within 5 min: Wi-Fi is off until the next start");
             w->disable();
           }
 
@@ -159,8 +162,8 @@ i2c:
   timeout: 10ms             # a blocked bus must not hold up the main loop
   scan: false
 
-usbc_guard:
-  id: guard_board
+usbc_smart_plug:
+  id: smart_plug_board
   i2c_id: bus_ina
   address: 0x40
   driver_pin: 10
@@ -192,11 +195,11 @@ switch:
     name: "Output"
     id: output_switch
     icon: mdi:usb-c-port
-    lambda: 'return id(guard_board).core().is_on();'
+    lambda: 'return id(smart_plug_board).core().is_on();'
     turn_on_action:
-      - lambda: 'id(guard_board).request(true);'
+      - lambda: 'id(smart_plug_board).request(true);'
     turn_off_action:
-      - lambda: 'id(guard_board).request(false);'
+      - lambda: 'id(smart_plug_board).request(false);'
 
 button:
   # While the output is waiting or in a fault, the switch above shows "off". This button withdraws the wish "on".
@@ -204,13 +207,13 @@ button:
     name: "Output off"
     icon: mdi:power-off
     on_press:
-      - lambda: 'id(guard_board).request(false);'
+      - lambda: 'id(smart_plug_board).request(false);'
   - platform: template
     name: "Release loop protection"
     icon: mdi:lock-open-variant
     entity_category: config
     on_press:
-      - lambda: 'id(guard_board).release_lock();'
+      - lambda: 'id(smart_plug_board).release_lock();'
   - platform: restart
     name: "Restart"
   - platform: safe_mode
@@ -231,7 +234,7 @@ number:
     restore_value: true
     initial_value: ${led_brightness}
     on_value:
-      - lambda: 'id(guard_board).set_led_brightness(x);'
+      - lambda: 'id(smart_plug_board).set_led_brightness(x);'
 
 text_sensor:
   - platform: template
@@ -247,35 +250,35 @@ text_sensor:
     name: "Direction"
     icon: mdi:swap-horizontal
 
-# Note for own additions: the component usbc_guard uses the interrupt service of the GPIOs. A further GPIO sensor needs the
+# Note for own additions: the component usbc_smart_plug uses the interrupt service of the GPIOs. A further GPIO sensor needs the
 # entry "use_interrupt: false", otherwise it stays silent.
 binary_sensor:
   - platform: template
     name: "Requested"
     icon: mdi:hand-pointing-right
-    lambda: 'return id(guard_board).core().wish();'
+    lambda: 'return id(smart_plug_board).core().wish();'
   - platform: template
     name: "Fault"
     device_class: problem
-    lambda: 'return id(guard_board).core().state() == guard::State::FAULT;'
+    lambda: 'return id(smart_plug_board).core().state() == smart_plug::State::FAULT;'
   - platform: template
     name: "Loop protection"
     device_class: problem
     entity_category: diagnostic
-    lambda: 'return id(guard_board).core().locked();'
+    lambda: 'return id(smart_plug_board).core().locked();'
   - platform: template
     name: "Temperature warning"
     device_class: heat
-    lambda: 'return id(guard_board).core().warning();'
+    lambda: 'return id(smart_plug_board).core().warning();'
   - platform: template
     name: "Temperature sensor fault"
     device_class: problem
     entity_category: diagnostic
-    lambda: 'return id(guard_board).core().ntc_bad();'
+    lambda: 'return id(smart_plug_board).core().ntc_bad();'
   - platform: template
     name: "Hardware protection ready"
     entity_category: diagnostic
-    lambda: 'return id(guard_board).core().armed();'
+    lambda: 'return id(smart_plug_board).core().armed();'
 
 sensor:
   # Inputs of the protection logic, only used inside the firmware
@@ -309,7 +312,7 @@ sensor:
     state_class: measurement
     accuracy_decimals: 2
     update_interval: 200ms
-    lambda: 'return id(guard_board).core().current();'
+    lambda: 'return id(smart_plug_board).core().current();'
     filters:
       - throttle_average: 2s
   - platform: template
@@ -319,7 +322,7 @@ sensor:
     state_class: measurement
     accuracy_decimals: 2
     update_interval: 200ms
-    lambda: 'return id(guard_board).core().voltage_a();'
+    lambda: 'return id(smart_plug_board).core().voltage_a();'
     filters:
       - throttle_average: 2s
   - platform: template
@@ -329,7 +332,7 @@ sensor:
     state_class: measurement
     accuracy_decimals: 1
     update_interval: 200ms
-    lambda: 'return id(guard_board).core().voltage_b();'
+    lambda: 'return id(smart_plug_board).core().voltage_b();'
     filters:
       - throttle_average: 2s
   - platform: template
@@ -339,7 +342,7 @@ sensor:
     state_class: measurement
     accuracy_decimals: 1
     update_interval: 200ms
-    lambda: 'return id(guard_board).core().power();'
+    lambda: 'return id(smart_plug_board).core().power();'
     filters:
       - throttle_average: 2s
   - platform: template
@@ -349,7 +352,7 @@ sensor:
     state_class: measurement
     accuracy_decimals: 1
     update_interval: 5s
-    lambda: 'return id(guard_board).core().t_connector();'
+    lambda: 'return id(smart_plug_board).core().t_connector();'
   - platform: template
     name: "Temperature at the plug"            # NTC RT1
     unit_of_measurement: "°C"
@@ -357,7 +360,7 @@ sensor:
     state_class: measurement
     accuracy_decimals: 1
     update_interval: 5s
-    lambda: 'return id(guard_board).core().t_ntc();'
+    lambda: 'return id(smart_plug_board).core().t_ntc();'
   - platform: template
     name: "Measuring chip temperature"
     unit_of_measurement: "°C"
@@ -366,7 +369,7 @@ sensor:
     entity_category: diagnostic
     accuracy_decimals: 1
     update_interval: 5s
-    lambda: 'return id(guard_board).core().t_chip();'
+    lambda: 'return id(smart_plug_board).core().t_chip();'
   - platform: wifi_signal
     name: "Wi-Fi signal"
     update_interval: 60s

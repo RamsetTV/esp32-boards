@@ -1,6 +1,6 @@
 # =====================================================================
-#  USB-C Guard 240 V1.2 (USB PD up to 48 V EPR, 5 A) - own configuration
-#  Adds the Wi-Fi data and the keys to usb-c-guard-240_board.yaml.
+#  USB-C Smart Plug 240 V1.2 (USB PD up to 48 V EPR, 5 A) - own configuration
+#  Adds the Wi-Fi data and the keys to usb-c-smart-plug-240_board.yaml.
 #  The values come from the file secrets.yaml in this folder (template: secrets.yaml.example).
 #
 #  Status: compiled, not tested on real hardware.
@@ -11,7 +11,7 @@
 # =====================================================================
 
 packages:
-  board: !include usb-c-guard-240_board.yaml
+  board: !include usb-c-smart-plug-240_board.yaml
 
 api:
   encryption:

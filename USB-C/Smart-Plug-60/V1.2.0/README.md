@@ -1,12 +1,16 @@
-<img src="../../../images/banner/usb-c-guard-60.jpg" width="100%" alt="USB-C Guard 60 V1.2.0">
+<img src="../../../images/banner/usb-c-smart-plug-60.jpg" width="100%" alt="USB-C Smart Plug 60 V1.2.0">
 
-<a name="usb-c-guard-60-v12" id="usb-c-guard-60-v12"></a>
+<a name="usb-c-smart-plug-60-v12" id="usb-c-smart-plug-60-v12"></a>
 
-# USB-C Guard 60 V1.2.0
+# USB-C Smart Plug 60 V1.2.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V1.2.0 is the third revision of the [USB-C Guard 60](../README.md). The USB-C Guard 60 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). The USB data lines including the USB 3 pairs are passed through.
+V1.2.0 is the third revision of the [USB-C Smart Plug 60](../README.md). The USB-C Smart Plug 60 is plugged in between a USB-C power supply and a device. It switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). The USB data lines including the USB 3 pairs are passed through.
+
+It switches, measures and switches off on overload. It is not a complete protection device; what it does not protect against is listed under [What the Smart Plug protects against](#what-the-smart-plug-protects-against).
+
+A smaller successor of this board is in preparation.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -27,14 +31,14 @@ V1.2.0 is the third revision of the [USB-C Guard 60](../README.md). The USB-C Gu
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-60_V1.2.0_3d.png" alt="3D view of the USB-C Guard 60 V1.2.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-60_V1.2.0_3d.png" alt="3D view of the USB-C Smart Plug 60 V1.2.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 60 V1.2.0, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 60 V1.2.0, seen from below, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 60 V1.2.0, rendered from the Gerber files"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 60 V1.2.0, seen from below, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_3d_top.png" width="100%" alt="Top side of the USB-C Smart Plug 60 V1.2.0, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Smart Plug 60 V1.2.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_top.png" width="100%" alt="Top side of the bare board USB-C Smart Plug 60 V1.2.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Smart Plug 60 V1.2.0, seen from below, rendered from the Gerber files"></td>
 </tr>
 <tr>
 <td>Top side, 3D</td>
@@ -59,6 +63,8 @@ V1.2.0 is the third revision of the [USB-C Guard 60](../README.md). The USB-C Gu
 *Top side (left) and bottom side (right, seen from below) of the bare board, rendered from the Gerber files of this revision. No parts are shown.*
 
 </details>
+
+**Former name:** until 2026-12-30 this board was called USB-C Guard 60. The board itself still carries the print `USB-C GUARD 60 V1.2`, and the manufacturing data and the schematic of this revision are unchanged and keep the former name.
 
 <!-- checks -->
 ## Checks
@@ -101,15 +107,33 @@ V1.2.0 is the third revision of the [USB-C Guard 60](../README.md). The USB-C Gu
 | Measurement | INA237 with a measuring resistor of 5 mΩ; voltage on both sides |
 | ESP module | ESP32-C3-MINI-1-H4X (4 MB flash, −40 to 105 °C), soldered |
 | Supply of the electronics | from the side that carries voltage; converter LMR36506 for 3.3 V |
+| Own consumption | about 0.10 W with the output off, about 0.18 W with the output on and no load; at 20 V input, calculated with an assumed average current of the Wi-Fi connection, not measured |
 | PCB | 54 × 16 mm, 1.0 mm thick, 4 copper layers, controlled impedance with the stackup JLC04101H-3313, all parts on the top side; the antenna of the ESP module extends beyond the long edge |
 | Number of parts | 68 surface-mounted parts and 9 bare copper pads (6 for programming, 3 for measuring) |
-| Enclosure | 58.9 × 26.2 × 7.7 mm without the plug |
+| Enclosure | 58.9 × 27.5 × 7.7 mm without the plug |
 
 ## Current and temperature
 
-Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free with common cables and with Wi-Fi connected or switched off. 3 A are possible for a limited time. In the closed enclosure 2.5 A are not assured. There, at a higher ambient temperature or while the board searches for a lost Wi-Fi network, the continuous current is lower (about 2.0 to 2.4 A). If the load is higher for a longer time, the temperature shutdown acts, and the output switches on again after cooling down; the supply of the device can then be interrupted repeatedly. **These values are calculated, not measured.**
+Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free with common cables and with Wi-Fi connected or switched off. 3 A are possible for a limited time. In the closed enclosure 2.5 A are not assured. There, at a higher ambient temperature or while the board searches for a lost Wi-Fi network, the continuous current is lower (about 2.0 to 2.4 A). If the load is higher for a longer time, the temperature shutdown acts, and the output switches on again after cooling down; the supply of the device is then interrupted. After the third switch-off, each less than 2 hours after the one before, the output stays off until it is switched on again in Home Assistant or the Smart Plug is unplugged and plugged in again. **These values are calculated, not measured.**
 
-A temperature sensor at the plug J2 and the measured current are used to estimate the temperature of the connectors. The firmware is designed to switch off before 70 °C is reached and to switch on again after cooling down.
+A temperature sensor at the plug J2 and the measured current are used to estimate the temperature of the connectors. The firmware is designed to switch off before 70 °C is reached and to switch on again after cooling down. After the third switch-off, each less than 2 hours after the one before, the output stays off until it is switched on again in Home Assistant or the Smart Plug is unplugged and plugged in again.
+
+## What the Smart Plug protects against
+
+Design values, not measured. The thresholds and reactions are listed under [Protective functions](#protective-functions).
+
+| Hazard | Protection |
+|---|---|
+| Current too high | yes: switches off above 3.2 A after 1 s; needs the running firmware |
+| Short circuit during operation | yes, from 6.5 A, if the power supply limits its current, as USB Power Delivery supplies do |
+| Voltage too high | yes: switches off from about 22.5 V. The device receives the higher voltage for the short time until then |
+| Hot connectors | yes: switches off at an estimated 70 °C; needs the running firmware |
+| Current from the device back into the power supply | only while the output is off. While it is on, current flows in both directions, within the same limits |
+| Short circuit that already exists when switching on | **no** above about 10 V: the switch can be damaged and may then no longer disconnect. With the setting "Switch on only at 5 V" it meets 5 V |
+| Short circuit at a source without current limit | **no**: the switch can be damaged. There is no fuse |
+| Voltage spikes and electrostatic discharge | **no**: the Smart Plug switches off, it does not limit spikes |
+| Faults on the data, CC and SBU lines, for example from moisture in the connector | **no**: these lines are passed through and stay connected while the output is off |
+| Negotiation of a voltage above 20 V (EPR) | **no**: the Smart Plug cannot prevent it, it only switches off |
 
 ## Connectors and controls
 
@@ -141,7 +165,7 @@ Only the designators of connectors, integrated circuits, measuring pads and the 
 | Crash of the firmware | the restarted program switches the output off at its very beginning, after about half a second (estimate); until then the hardware limits apply |
 | Firmware stands still while the output is on | a watchdog in the ESP32 with its own clock resets it after about 3 s, the output goes off; until then the hardware limits for current and voltage apply |
 
-The Guard does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
+The Smart Plug does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With very large capacitors at the source or without a current limit, a short circuit can damage the switch, which may then no longer disconnect. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
 
 </details>
 
@@ -151,10 +175,11 @@ The Guard does not limit the current; it switches off. The power supply has to l
 <summary><b>Notes on operation</b></summary>
 
 - **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V.
+- **Setting "Switch on only at 5 V":** as delivered it is off. Then the output can be switched on again at any time, but a power supply that has kept a higher voltage passes it on at once, and an existing short circuit meets this higher voltage. If the setting is on, the output switches on only at 5 V; if the power supply has kept a higher voltage, the Smart Plug has to be unplugged and plugged in again first.
 - **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 10 V are present. The switch can be damaged in this case and may then no longer disconnect (calculated).
-- **Not intended for EPR:** the devices negotiate the voltage directly, and the Guard cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Guard switches off.
-- **Largest current:** the board is intended for power supplies and devices that agree on at most 3 A. With a cable rated for 5 A and a power supply above 60 W a device can draw more than 3 A; the Guard then switches off.
-- **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable, about 0.15 to 0.26 V at 3 A (calculated). Short cables are recommended for high currents.
+- **Not intended for EPR:** the devices negotiate the voltage directly, and the Smart Plug cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Smart Plug switches off.
+- **Largest current:** the board is intended for power supplies and devices that agree on at most 3 A. With a cable rated for 5 A and a power supply above 60 W a device can draw more than 3 A; the Smart Plug then switches off.
+- **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Smart Plug adds a voltage drop to that of the cable, about 0.15 to 0.26 V at 3 A (calculated). Short cables are recommended for high currents.
 - **Wi-Fi:** if no Wi-Fi connection is made within 5 minutes after plugging in, the firmware is designed to switch Wi-Fi off until the next plug-in. The protective functions continue to work.
 
 </details>
@@ -201,9 +226,11 @@ All other GPIOs are not connected.
 - Four vias at the connector J1 have an outer diameter of 0.452 mm instead of 0.447 mm and are moved by a few micrometres. JLCPCB charges extra below 0.45 mm.
 - A printed mark or line of a neighbouring part no longer lies on a solder pad (3 places). The mark for pin 1 is moved and smaller. <sub><sup>*1</sup></sub>
 - The new revision number is printed on the board.
-- Enclosure: the receptacle J1 lies in a recess with rounded corners. Base and lid are new, the outer dimensions are unchanged.
+- Enclosure: the opening encloses the receptacle J1 all round with a clearance of 0.2 mm. Base and lid are new.
+- Firmware 1.1.0: new setting "Switch on only at 5 V".
+- Firmware 1.1.0: after the third switch-off because of a warm connector the output stays off until it is switched on again in Home Assistant or the Smart Plug is unplugged and plugged in again.
 
-The circuit, the parts, the part positions and the dimensions are the same as in V1.1.0. The firmware differs only in the revision number that it reports. The [changes of V1.1.0](../V1.1.0/README.md#changes-compared-with-v100) compared with V1.0.0 apply, including the connected ground contacts of the plug J2.
+The circuit, the parts, the part positions and the dimensions are the same as in V1.1.0. The [changes of V1.1.0](../V1.1.0/README.md#changes-compared-with-v100) compared with V1.0.0 apply, including the connected ground contacts of the plug J2.
 
 <details>
 <summary><b>Notes *1</b></summary>
@@ -221,7 +248,7 @@ The circuit, the parts, the part positions and the dimensions are the same as in
 | [`enclosure/`](enclosure/README.md) | Print files and source files of the 3D-printed enclosure |
 | [`firmware/`](firmware/README.md) | ESPHome configuration, own component and ready-made firmware images |
 
-<a href="enclosure/README.md"><img src="enclosure/USB-C-Guard-60_V1.2.0_enclosure_assembled.png" alt="3D view of the USB-C Guard 60 V1.2.0 in its enclosure" width="320"></a>
+<a href="enclosure/README.md"><img src="enclosure/USB-C-Smart-Plug-60_V1.2.0_enclosure_assembled.png" alt="3D view of the USB-C Smart Plug 60 V1.2.0 in its enclosure" width="320"></a>
 
 *Board in its enclosure, 3D view of the design, not a photo.*
 
@@ -232,11 +259,15 @@ The circuit, the parts, the part positions and the dimensions are the same as in
 <details>
 <summary><b>Deutsch</b></summary>
 
-<a name="usb-c-guard-60-v12-1" id="usb-c-guard-60-v12-1"></a>
+<a name="usb-c-smart-plug-60-v12-1" id="usb-c-smart-plug-60-v12-1"></a>
 
-# USB-C Guard 60 V1.2.0
+# USB-C Smart Plug 60 V1.2.0
 
-Die V1.2.0 ist die dritte Fassung des [USB-C Guard 60](../README.md#deutsch). Der USB-C Guard 60 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
+Die V1.2.0 ist die dritte Fassung des [USB-C Smart Plug 60](../README.md#deutsch). Der USB-C Smart Plug 60 wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt. Er schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
+
+Er schaltet, misst und schaltet bei Überlast ab. Ein vollständiger Schutz ist er nicht; wovor er nicht schützt, steht unter [Wovor der Smart Plug schützt](#wovor-der-smart-plug-schützt).
+
+Ein kleinerer Nachfolger dieser Platine ist in Arbeit.
 
 > **⚠️ Warnung**
 >
@@ -258,14 +289,14 @@ Die V1.2.0 ist die dritte Fassung des [USB-C Guard 60](../README.md#deutsch). De
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-60_V1.2.0_3d.png" alt="3D-Ansicht des USB-C Guard 60 V1.2.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-60_V1.2.0_3d.png" alt="3D-Ansicht des USB-C Smart Plug 60 V1.2.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 60 V1.2.0, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 60 V1.2.0, von unten gesehen, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 60 V1.2.0, erzeugt aus den Gerber-Dateien"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60_V1.2.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 60 V1.2.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_3d_top.png" width="100%" alt="Oberseite des USB-C Smart Plug 60 V1.2.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Smart Plug 60 V1.2.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Smart Plug 60 V1.2.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60_V1.2.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Smart Plug 60 V1.2.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
 </tr>
 <tr>
 <td>Oberseite, 3D</td>
@@ -289,6 +320,8 @@ Die V1.2.0 ist die dritte Fassung des [USB-C Guard 60](../README.md#deutsch). De
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung. Bauteile sind nicht dargestellt.*
 
 </details>
+
+**Früherer Name:** Bis zum 30.12.2026 hieß diese Platine USB-C Guard 60. Auf der Platine selbst steht weiterhin `USB-C GUARD 60 V1.2`; Fertigungsdaten und Schaltplan dieser Fassung sind unverändert und behalten den früheren Namen.
 
 <!-- checks -->
 ## Prüfungen
@@ -331,15 +364,33 @@ Die V1.2.0 ist die dritte Fassung des [USB-C Guard 60](../README.md#deutsch). De
 | Messung | INA237 mit einem Messwiderstand von 5 mΩ; Spannung auf beiden Seiten |
 | ESP-Modul | ESP32-C3-MINI-1-H4X (4 MB Flash, −40 bis 105 °C), aufgelötet |
 | Versorgung der Elektronik | aus der Seite, die Spannung führt; Wandler LMR36506 für 3,3 V |
+| Eigenverbrauch | etwa 0,10 W bei ausgeschaltetem Ausgang, etwa 0,18 W bei eingeschaltetem Ausgang ohne Last; bei 20 V am Eingang, berechnet mit einem angenommenen mittleren Strom der WLAN-Verbindung, nicht gemessen |
 | Leiterplatte | 54 × 16 mm, 1,0 mm dick, 4 Kupferlagen, kontrollierte Impedanz mit dem Lagenaufbau JLC04101H-3313, alle Bauteile auf der Oberseite; die Antenne des ESP-Moduls steht über die Längskante hinaus |
 | Anzahl der Bauteile | 68 oberflächenmontierte Bauteile und 9 blanke Kupferflächen (6 zum Programmieren, 3 zum Messen) |
-| Gehäuse | 58,9 × 26,2 × 7,7 mm ohne den Stecker |
+| Gehäuse | 58,9 × 27,5 × 7,7 mm ohne den Stecker |
 
 ## Strom und Temperatur
 
-Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üblichen Kabeln und mit verbundenem oder abgeschaltetem WLAN. 3 A sind zeitweise möglich. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert. Dort, bei höherer Umgebungstemperatur oder während die Platine ein verlorenes WLAN sucht, ist der Dauerstrom niedriger (etwa 2,0 bis 2,4 A). Ist die Last längere Zeit höher, greift die Temperaturabschaltung, und der Ausgang schaltet nach dem Abkühlen wieder ein; die Versorgung des Geräts kann dann wiederholt unterbrochen werden. **Diese Werte sind gerechnet, nicht gemessen.**
+Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üblichen Kabeln und mit verbundenem oder abgeschaltetem WLAN. 3 A sind zeitweise möglich. Im geschlossenen Gehäuse sind 2,5 A nicht zugesichert. Dort, bei höherer Umgebungstemperatur oder während die Platine ein verlorenes WLAN sucht, ist der Dauerstrom niedriger (etwa 2,0 bis 2,4 A). Ist die Last längere Zeit höher, greift die Temperaturabschaltung, und der Ausgang schaltet nach dem Abkühlen wieder ein; die Versorgung des Geräts ist dann unterbrochen. Nach der dritten Abschaltung, jeweils weniger als 2 Stunden nach der vorigen, bleibt der Ausgang aus, bis er in Home Assistant neu eingeschaltet oder der Smart Plug neu eingesteckt wird. **Diese Werte sind gerechnet, nicht gemessen.**
 
-Aus einem Temperatursensor am Stecker J2 und dem gemessenen Strom wird die Temperatur der Steckverbinder geschätzt. Die Firmware soll abschalten, bevor 70 °C erreicht sind, und nach dem Abkühlen wieder einschalten.
+Aus einem Temperatursensor am Stecker J2 und dem gemessenen Strom wird die Temperatur der Steckverbinder geschätzt. Die Firmware soll abschalten, bevor 70 °C erreicht sind, und nach dem Abkühlen wieder einschalten. Nach der dritten Abschaltung, jeweils weniger als 2 Stunden nach der vorigen, bleibt der Ausgang aus, bis er in Home Assistant neu eingeschaltet oder der Smart Plug neu eingesteckt wird.
+
+## Wovor der Smart Plug schützt
+
+Auslegungswerte, nicht gemessen. Die Schwellen und Reaktionen stehen unter „Schutzfunktionen“.
+
+| Gefahr | Schutz |
+|---|---|
+| Zu hoher Strom | ja: schaltet über 3,2 A nach 1 s ab; braucht die laufende Firmware |
+| Kurzschluss im Betrieb | ja, ab 6,5 A, wenn das Netzteil seinen Strom begrenzt, wie es Netzteile mit USB Power Delivery tun |
+| Zu hohe Spannung | ja: schaltet ab etwa 22,5 V ab. Bis dahin liegt die höhere Spannung für kurze Zeit am Gerät an |
+| Heiße Steckverbinder | ja: schaltet bei geschätzten 70 °C ab; braucht die laufende Firmware |
+| Strom vom Gerät zurück in das Netzteil | nur bei ausgeschaltetem Ausgang. Bei eingeschaltetem Ausgang fließt Strom in beide Richtungen, mit denselben Grenzen |
+| Kurzschluss, der beim Einschalten schon besteht | **nein** über etwa 10 V: Der Schalter kann beschädigt werden und trennt dann möglicherweise nicht mehr. Mit der Einstellung „Switch on only at 5 V“ trifft er auf 5 V |
+| Kurzschluss an einer Quelle ohne Strombegrenzung | **nein**: Der Schalter kann beschädigt werden. Eine Sicherung ist nicht vorhanden |
+| Spannungsspitzen und elektrostatische Entladung | **nein**: Der Smart Plug schaltet ab, er begrenzt keine Spitzen |
+| Fehler auf den Daten-, CC- und SBU-Leitungen, zum Beispiel durch Feuchte im Stecker | **nein**: Diese Leitungen sind durchgeleitet und bleiben auch bei ausgeschaltetem Ausgang verbunden |
+| Aushandeln einer Spannung über 20 V (EPR) | **nein**: Der Smart Plug kann es nicht verhindern, er schaltet nur ab |
 
 ## Anschlüsse und Bedienelemente
 
@@ -371,7 +422,7 @@ Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Sch
 | Absturz der Firmware | das neu gestartete Programm schaltet den Ausgang ganz am Anfang aus, nach etwa einer halben Sekunde (geschätzt); bis dahin gelten die Grenzen der Hardware |
 | Stillstand der Firmware bei eingeschaltetem Ausgang | ein Watchdog im ESP32 mit eigenem Takt setzt ihn nach etwa 3 s zurück, der Ausgang geht aus; bis dahin gelten die Hardwaregrenzen für Strom und Spannung |
 
-Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
+Der Smart Plug begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei sehr großen Kondensatoren an der Quelle oder ohne Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
 
 </details>
 
@@ -381,10 +432,11 @@ Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Str
 <summary><b>Hinweise zum Betrieb</b></summary>
 
 - **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt.
+- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** Im Lieferzustand ist sie aus. Dann lässt sich der Ausgang jederzeit wieder einschalten, aber ein Netzteil, das auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein bestehender Kurzschluss trifft auf diese höhere Spannung. Ist die Einstellung an, schaltet der Ausgang nur bei 5 V ein; ist das Netzteil auf einer höheren Spannung geblieben, muss der Smart Plug vorher aus- und wieder eingesteckt werden.
 - **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 10 V anliegen. Der Schalter kann dabei beschädigt werden und trennt dann möglicherweise nicht mehr (gerechnet).
-- **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Guard kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Guard ab.
-- **Größter Strom:** Die Platine ist für Netzteile und Geräte vorgesehen, die höchstens 3 A vereinbaren. Mit einem Kabel für 5 A und einem Netzteil über 60 W kann ein Gerät mehr als 3 A aufnehmen; der Guard schaltet dann ab.
-- **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,15 bis 0,26 V bei 3 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
+- **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Smart Plug kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Smart Plug ab.
+- **Größter Strom:** Die Platine ist für Netzteile und Geräte vorgesehen, die höchstens 3 A vereinbaren. Mit einem Kabel für 5 A und einem Netzteil über 60 W kann ein Gerät mehr als 3 A aufnehmen; der Smart Plug schaltet dann ab.
+- **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Smart Plug verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,15 bis 0,26 V bei 3 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
 - **WLAN:** Kommt innerhalb von 5 Minuten nach dem Einstecken keine WLAN-Verbindung zustande, soll die Firmware das WLAN bis zum nächsten Einstecken abschalten. Die Schutzfunktionen arbeiten weiter.
 
 </details>
@@ -431,9 +483,11 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - Vier Vias an der Buchse J1 haben 0,452 mm statt 0,447 mm Außendurchmesser und sind um wenige Mikrometer versetzt. Unter 0,45 mm berechnet JLCPCB einen Aufpreis.
 - Eine gedruckte Marke oder Linie eines Nachbarbauteils liegt nicht mehr auf einer Lötfläche (3 Stellen). Die Marke für Stift 1 ist versetzt und kleiner. <sub><sup>*1</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine gedruckt.
-- Gehäuse: die Buchse J1 liegt in einer Mulde mit runden Ecken. Boden und Deckel sind neu, die Außenmaße sind unverändert.
+- Gehäuse: Die Öffnung umschließt die Buchse J1 rundum mit 0,2 mm Luft. Boden und Deckel sind neu.
+- Firmware 1.1.0: neue Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten).
+- Firmware 1.1.0: Nach der dritten Abschaltung wegen einer warmen Steckstelle bleibt der Ausgang aus, bis er in Home Assistant neu eingeschaltet oder der Smart Plug neu eingesteckt wird.
 
-Schaltung, Bauteile, Bauteillagen und Maße sind dieselben wie bei der V1.1.0. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V1.1.0](../V1.1.0/README.md#deutsch) gegenüber der V1.0.0 einschließlich der angeschlossenen Massekontakte des Steckers J2.
+Schaltung, Bauteile, Bauteillagen und Maße sind dieselben wie bei der V1.1.0. Es gelten die [Änderungen der V1.1.0](../V1.1.0/README.md#deutsch) gegenüber der V1.0.0 einschließlich der angeschlossenen Massekontakte des Steckers J2.
 
 <details>
 <summary><b>Anmerkungen *1</b></summary>
@@ -451,7 +505,7 @@ Schaltung, Bauteile, Bauteillagen und Maße sind dieselben wie bei der V1.1.0. D
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien des 3D-gedruckten Gehäuses |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration, eigene Komponente und fertige Firmware-Images |
 
-<a href="enclosure/README.md#deutsch"><img src="enclosure/USB-C-Guard-60_V1.2.0_enclosure_assembled.png" alt="3D-Ansicht: USB-C Guard 60 V1.2.0 im Gehäuse" width="320"></a>
+<a href="enclosure/README.md#deutsch"><img src="enclosure/USB-C-Smart-Plug-60_V1.2.0_enclosure_assembled.png" alt="3D-Ansicht: USB-C Smart Plug 60 V1.2.0 im Gehäuse" width="320"></a>
 
 *Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 

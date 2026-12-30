@@ -1,12 +1,14 @@
-<img src="../../../images/banner/usb-c-guard-60-eco.jpg" width="100%" alt="USB-C Guard 60 ECO V1.1.0">
+<img src="../../../images/banner/usb-c-smart-plug-60-eco.jpg" width="100%" alt="USB-C Guard 60 ECO V1.1.0">
 
 <a name="usb-c-guard-60-eco-v11" id="usb-c-guard-60-eco-v11"></a>
 
 # USB-C Guard 60 ECO V1.1.0
 
+This board is now called [USB-C Smart Plug 60 ECO](../README.md). The files and texts of this revision keep the former name USB-C Guard 60 ECO.
+
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-V1.1.0 is the second revision of the [USB-C Guard 60 ECO](../README.md). The USB-C Guard 60 ECO is the lower-priced variant of the [Guard 60](../../Guard-60/README.md) for charging and USB 2.0. It is plugged in between a USB-C power supply and a device, switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W).
+V1.1.0 is the second revision of the [USB-C Guard 60 ECO](../README.md). The USB-C Guard 60 ECO is the lower-priced variant of the [Guard 60](../../Smart-Plug-60/README.md) for charging and USB 2.0. It is plugged in between a USB-C power supply and a device, switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W).
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -27,14 +29,14 @@ V1.1.0 is the second revision of the [USB-C Guard 60 ECO](../README.md). The USB
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-60-ECO_V1.1.0_3d.png" alt="3D view of the USB-C Guard 60 ECO V1.1.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_3d.png" alt="3D view of the USB-C Guard 60 ECO V1.1.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 60 ECO V1.1.0, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 60 ECO V1.1.0, seen from below, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 60 ECO V1.1.0, rendered from the Gerber files"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 60 ECO V1.1.0, seen from below, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 60 ECO V1.1.0, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 60 ECO V1.1.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 60 ECO V1.1.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 60 ECO V1.1.0, seen from below, rendered from the Gerber files"></td>
 </tr>
 <tr>
 <td>Top side, 3D</td>
@@ -47,7 +49,7 @@ V1.1.0 is the second revision of the [USB-C Guard 60 ECO](../README.md). The USB
 <details>
 <summary><b>Full description</b></summary>
 
-V1.1.0 is the second revision of the [USB-C Guard 60 ECO](../README.md). The USB-C Guard 60 ECO is the lower-priced variant of the [Guard 60](../../Guard-60/README.md) for charging and USB 2.0. It is plugged in between a USB-C power supply and a device, switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). USB 2.0 is passed through; USB 3 and video are not supported.
+V1.1.0 is the second revision of the [USB-C Guard 60 ECO](../README.md). The USB-C Guard 60 ECO is the lower-priced variant of the [Guard 60](../../Smart-Plug-60/README.md) for charging and USB 2.0. It is plugged in between a USB-C power supply and a device, switches the supply voltage on and off from Home Assistant, measures voltage and current and switches off in the event of a fault. It is designed for USB Power Delivery up to 20 V and 3 A (60 W). USB 2.0 is passed through; USB 3 and video are not supported.
 
 </details>
 
@@ -228,7 +230,9 @@ The circuit, the parts, the dimensions and the enclosure are the same as in V1.0
 
 # USB-C Guard 60 ECO V1.1.0
 
-Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60 ECO](../README.md#deutsch). Der USB-C Guard 60 ECO ist die günstigere Variante des [Guard 60](../../Guard-60/README.md#deutsch) zum Laden und für USB 2.0. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt, schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt.
+Diese Platine heißt jetzt [USB-C Smart Plug 60 ECO](../README.md#deutsch). Dateien und Texte dieser Fassung behalten den früheren Namen USB-C Guard 60 ECO.
+
+Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60 ECO](../README.md#deutsch). Der USB-C Guard 60 ECO ist die günstigere Variante des [Guard 60](../../Smart-Plug-60/README.md#deutsch) zum Laden und für USB 2.0. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt, schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt.
 
 > **⚠️ Warnung**
 >
@@ -250,14 +254,14 @@ Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60 ECO](../README.md#deutsch)
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-60-ECO_V1.1.0_3d.png" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_3d.png" alt="3D-Ansicht des USB-C Guard 60 ECO V1.1.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 60 ECO V1.1.0, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 60 ECO V1.1.0, von unten gesehen, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 60 ECO V1.1.0, erzeugt aus den Gerber-Dateien"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-60-ECO_V1.1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 60 ECO V1.1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 60 ECO V1.1.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 60 ECO V1.1.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 60 ECO V1.1.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-60-ECO_V1.1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 60 ECO V1.1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
 </tr>
 <tr>
 <td>Oberseite, 3D</td>
@@ -270,7 +274,7 @@ Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60 ECO](../README.md#deutsch)
 <details>
 <summary><b>Vollständige Beschreibung</b></summary>
 
-Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60 ECO](../README.md#deutsch). Der USB-C Guard 60 ECO ist die günstigere Variante des [Guard 60](../../Guard-60/README.md#deutsch) zum Laden und für USB 2.0. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt, schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. USB 2.0 wird durchgeleitet; USB 3 und Bildübertragung werden nicht unterstützt.
+Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60 ECO](../README.md#deutsch). Der USB-C Guard 60 ECO ist die günstigere Variante des [Guard 60](../../Smart-Plug-60/README.md#deutsch) zum Laden und für USB 2.0. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt, schaltet die Versorgungsspannung aus Home Assistant ein und aus, misst Spannung und Strom und schaltet im Fehlerfall ab. Er ist für USB Power Delivery bis 20 V und 3 A (60 W) ausgelegt. USB 2.0 wird durchgeleitet; USB 3 und Bildübertragung werden nicht unterstützt.
 
 </details>
 

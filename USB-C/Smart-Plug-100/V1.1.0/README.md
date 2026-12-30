@@ -1,8 +1,10 @@
-<img src="../../../images/banner/usb-c-guard-100.jpg" width="100%" alt="USB-C Guard 100 V1.1.0">
+<img src="../../../images/banner/usb-c-smart-plug-100.jpg" width="100%" alt="USB-C Guard 100 V1.1.0">
 
 <a name="usb-c-guard-100-v11" id="usb-c-guard-100-v11"></a>
 
 # USB-C Guard 100 V1.1.0
+
+This board is now called [USB-C Smart Plug 100](../README.md). The files and texts of this revision keep the former name USB-C Guard 100.
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
@@ -27,14 +29,14 @@ V1.1.0 is the second revision of the [USB-C Guard 100](../README.md). Compared w
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-100_V1.1.0_3d.png" alt="3D view of the USB-C Guard 100 V1.1.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-100_V1.1.0_3d.png" alt="3D view of the USB-C Guard 100 V1.1.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 100 V1.1.0, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 100 V1.1.0, seen from below, 3D view"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 100 V1.1.0, rendered from the Gerber files"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 100 V1.1.0, seen from below, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_3d_top.png" width="100%" alt="Top side of the USB-C Guard 100 V1.1.0, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_3d_bottom.png" width="100%" alt="Bottom side of the USB-C Guard 100 V1.1.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_top.png" width="100%" alt="Top side of the bare board USB-C Guard 100 V1.1.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_bottom.png" width="100%" alt="Bottom side of the bare board USB-C Guard 100 V1.1.0, seen from below, rendered from the Gerber files"></td>
 </tr>
 <tr>
 <td>Top side, 3D</td>
@@ -268,6 +270,8 @@ All other GPIOs are not connected.
 
 # USB-C Guard 100 V1.1.0
 
+Diese Platine heißt jetzt [USB-C Smart Plug 100](../README.md#deutsch). Dateien und Texte dieser Fassung behalten den früheren Namen USB-C Guard 100.
+
 Die V1.1.0 ist die zweite Fassung des [USB-C Guard 100](../README.md#deutsch). Gegenüber der [V1.0.0](../V1.0.0/README.md#deutsch) wird sie mit handelsüblichen Teilen gekühlt: Sieben kleine Kühlkörper und ein Lüfter ersetzen den gefrästen Kühlkörper, aufgedruckte Rahmen auf der Unterseite zeigen die Lage der Kühlkörper, und das Gehäuse enthält den Luftkanal.
 
 > **⚠️ Warnung**
@@ -290,14 +294,14 @@ Die V1.1.0 ist die zweite Fassung des [USB-C Guard 100](../README.md#deutsch). G
 </tr>
 </table>
 
-<img src="../../images/USB-C-Guard-100_V1.1.0_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.1.0" width="640">
+<img src="../../images/USB-C-Smart-Plug-100_V1.1.0_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.1.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 100 V1.1.0, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 100 V1.1.0, von unten gesehen, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 100 V1.1.0, erzeugt aus den Gerber-Dateien"></td>
-<td width="25%"><img src="../../images/USB-C-Guard-100_V1.1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 100 V1.1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_3d_top.png" width="100%" alt="Oberseite des USB-C Guard 100 V1.1.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_3d_bottom.png" width="100%" alt="Unterseite des USB-C Guard 100 V1.1.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine USB-C Guard 100 V1.1.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/USB-C-Smart-Plug-100_V1.1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine USB-C Guard 100 V1.1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
 </tr>
 <tr>
 <td>Oberseite, 3D</td>

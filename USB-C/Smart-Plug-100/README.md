@@ -1,12 +1,18 @@
-<img src="../../images/banner/usb-c-guard-100.jpg" width="100%" alt="USB-C Guard 100">
+<img src="../../images/banner/usb-c-smart-plug-100.jpg" width="100%" alt="USB-C Smart Plug 100">
 
-# USB-C Guard 100
+# USB-C Smart Plug 100
+
+*Until 2026-12-30: USB-C Guard 100.*
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-The USB-C Guard 100 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan, all stock parts.
+The USB-C Smart Plug 100 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan, all stock parts.
 
-The board with its seven heatsinks and its fan is designed for a continuous current of 5 A. **Until both connectors have been measured on a real board, the firmware permits 5 A continuously only under favourable conditions.** It keeps the connectors below 70 °C even if the connected device or power supply takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, see [Continuous current](V1.2.0/README.md#continuous-current). The limit may only be raised by a firmware update after both connectors have been measured on the first board; 5 A up to about 35 °C are expected then. If the fan stands still or is not connected, the output switches off earlier, at roughly 2.6 A at 25 °C (estimate). All values are calculated with assumptions about the contacts and the air flow, not measured.
+**A fan is required for the full current:** 30 × 30 mm, 5 V, with three wires (5 V, GND, speed signal), for example Sunon MF30060V1-1000U-G99, see [Heatsinks and fan](V1.2.1/README.md#heatsinks-and-fan). Without a turning fan the output switches off above 2.6 A.
+
+It switches, measures and switches off on overload. It is not a complete protection device; what it does not protect against is listed under [What the Smart Plug protects against](V1.2.1/README.md#what-the-smart-plug-protects-against).
+
+The board with its seven heatsinks and its fan is designed for a continuous current of 5 A. **Until both connectors have been measured on a real board, the firmware permits 5 A continuously only under favourable conditions.** It keeps the connectors below 70 °C even if the connected device or power supply takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, see [Continuous current](V1.2.1/README.md#continuous-current). The limit may only be raised by a firmware update after both connectors have been measured on the first board; 5 A up to about 35 °C are expected then. If the fan stands still or is not connected, the output switches off earlier, at roughly 2.6 A at 25 °C (estimate). All values are calculated with assumptions about the contacts and the air flow, not measured.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -49,28 +55,28 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 </tr>
 </table>
 
-<sub>✅ suits · ⚠️ limited: often works, can switch off when it is warm · ❌ does not suit: the Guard switches off or is not made for the voltage</sub>
+<sub>✅ suits · ⚠️ limited: often works, can switch off when it is warm · ❌ does not suit: the Smart Plug switches off or is not made for the voltage</sub>
 
-<sub>The largest current on the label of the power supply decides, not the power in watts: the Guard switches off above its limit, it does not reduce the current. A power supply with 9 V and 3 A (27 W), for example, counts as 3 A. The devices are typical examples. All values are calculated for 25 °C ambient temperature, not measured. Guard 100: with the heatsinks and the running fan.</sub>
+<sub>The largest current on the label of the power supply decides, not the power in watts: the Smart Plug switches off above its limit, it does not reduce the current. A power supply with 9 V and 3 A (27 W), for example, counts as 3 A. The devices are typical examples. All values are calculated for 25 °C ambient temperature, not measured. Smart Plug 100: with the heatsinks and the running fan.</sub>
 
 ## Newest revision
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.2.0/README.md">V1.2.0</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V1.2.0/schematic/">Schematic</a> · <a href="V1.2.0/manufacturing/README.md">Manufacturing data</a> · <a href="V1.2.0/firmware/README.md">Firmware</a> · <a href="V1.2.0/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V1.2.1/README.md">V1.2.1</a></td><td align="center">2026‑12‑30</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V1.2.1/schematic/">Schematic</a> · <a href="V1.2.1/manufacturing/README.md">Manufacturing data</a> · <a href="V1.2.1/firmware/README.md">Firmware</a> · <a href="V1.2.1/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/USB-C-Guard-100_V1.2.0_3d.png" alt="3D view of the USB-C Guard 100 V1.2.0" width="640">
+<img src="../images/USB-C-Smart-Plug-100_V1.2.1_3d.png" alt="3D view of the USB-C Smart Plug 100 V1.2.1" width="640">
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
 
 <details>
 <summary><b>More about this variant</b></summary>
 
-The USB-C Guard 100 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan, all stock parts. It belongs to the [USB-C boards](../README.md).
+The USB-C Smart Plug 100 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 20 V and 5 A (100 W). The USB data lines including the USB 3 pairs are passed through. The board needs seven small heatsinks and a fan, all stock parts. It belongs to the [USB-C boards](../README.md).
 
-The board with its seven heatsinks and its fan is designed for a continuous current of 5 A. **Until both connectors have been measured on a real board, the firmware permits 5 A continuously only under favourable conditions.** It keeps the connectors below 70 °C even if the connected device or power supply takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, see [Continuous current](V1.2.0/README.md#continuous-current). The limit may only be raised by a firmware update after both connectors have been measured on the first board; 5 A up to about 35 °C are expected then. If the fan stands still or is not connected, the output switches off earlier, at roughly 2.6 A at 25 °C (estimate). All values are calculated with assumptions about the contacts and the air flow, not measured. The board is not intended for operation without the heatsinks. More than 3 A also requires a USB-C cable rated for 5 A (with an e-marker).
+The board with its seven heatsinks and its fan is designed for a continuous current of 5 A. **Until both connectors have been measured on a real board, the firmware permits 5 A continuously only under favourable conditions.** It keeps the connectors below 70 °C even if the connected device or power supply takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, see [Continuous current](V1.2.1/README.md#continuous-current). The limit may only be raised by a firmware update after both connectors have been measured on the first board; 5 A up to about 35 °C are expected then. If the fan stands still or is not connected, the output switches off earlier, at roughly 2.6 A at 25 °C (estimate). All values are calculated with assumptions about the contacts and the air flow, not measured. The board is not intended for operation without the heatsinks. More than 3 A also requires a USB-C cable rated for 5 A (with an e-marker).
 
 </details>
 
@@ -106,15 +112,15 @@ Not available: Extended Power Range (EPR, 28 to 48 V) (\*11).
 
 <sub>*1 Needs the firmware (ESPHome), which has not run on a board yet. Without firmware the output stays off.</sub><br>
 <sub>*2 Voltage on both sides, current with its direction. The accuracy has not been measured.</sub><br>
-<sub>*3 Voltage up to 20 V (PPS up to 21 V). The power supply and the device negotiate the voltage; the Guard only passes the lines through.</sub><br>
-<sub>*4 The receptacle and the plug can both be the side of the power supply. Only one side may carry a supply voltage when the Guard switches on.</sub><br>
+<sub>*3 Voltage up to 20 V (PPS up to 21 V). The power supply and the device negotiate the voltage; the Smart Plug only passes the lines through.</sub><br>
+<sub>*4 The receptacle and the plug can both be the side of the power supply. Only one side may carry a supply voltage when the Smart Plug switches on.</sub><br>
 <sub>*5 Design target 5 Gbit/s (USB 3.2 Gen 1). The data rate has not been measured.</sub><br>
 <sub>*6 More than 5.15 A for longer than 1 s: shutdown by the firmware.</sub><br>
-<sub>*7 At 8 A (design value). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Guard does not limit the current, it switches off; the power supply has to limit its current itself.</sub><br>
+<sub>*7 At 8 A (design value). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself.</sub><br>
 <sub>*8 First stage at 22.5 V, second independent stage in hardware at 22.38 to 24.26 V (calculated). The shutdown disconnects the device; it does not limit voltage spikes.</sub><br>
 <sub>*9 By the firmware at an estimated connector temperature of 70 °C, with one sensor at each connector (calculated).</sub><br>
 <sub>*10 Six pads for the first installation of the firmware: GND, 3V3, EN, IO9, RX, TX.</sub><br>
-<sub>*11 If the devices negotiate more than 20 V (or 21 V with PPS), the Guard switches off. Variant for EPR: [Guard 240](../Guard-240/README.md).</sub>
+<sub>*11 If the devices negotiate more than 20 V (or 21 V with PPS), the Smart Plug switches off. Variant for EPR: [Smart Plug 240](../Smart-Plug-240/README.md).</sub>
 
 </details>
 
@@ -126,7 +132,8 @@ Revision V1.2.0 is named V1.2 on the board, in the schematics and in older links
 |---|---|---|---|
 | [V1.0.0](V1.0.0/README.md) | 2026‑12‑23 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | first revision, needs a milled heatsink; replaced by V1.1.0 |
 | [V1.1.0](V1.1.0/README.md) | 2026‑12‑24 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | seven stock heatsinks and a fan instead of the milled heatsink, digital temperature sensors at both connectors, enclosure with an air duct; replaced by V1.2.0 |
-| [**V1.2.0**](V1.2.0/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | distances at four vias, copper areas of the supply voltage and print on pads corrected; seven stock heatsinks and a fan instead of the milled heatsink, digital temperature sensors at both connectors, enclosure with an air duct; manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration |
+| [V1.2.0](V1.2.0/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | distances at four vias, copper areas of the supply voltage and print on pads corrected; seven stock heatsinks and a fan instead of the milled heatsink, digital temperature sensors at both connectors, flat enclosure with a fan of 30 mm (since 2026-12-30); manufacturing data for JLCPCB and for other manufacturers, assembly drawing, schematic; firmware image and ESPHome configuration; replaced by V1.2.1 |
+| [**V1.2.1**](V1.2.1/README.md) | 2026‑12‑30 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | new name on the board, in the manufacturing data and in the schematic; capacitor C21 connected directly to the voltage monitor U5; circuit, parts, enclosure and firmware as in V1.2.0 |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -149,11 +156,17 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 <details>
 <summary><b>Deutsch</b></summary>
 
-# USB-C Guard 100
+# USB-C Smart Plug 100
 
-Der USB-C Guard 100 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
+*Bis zum 30.12.2026: USB-C Guard 100.*
 
-Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Dauerstrom von 5 A ausgelegt. **Bis beide Steckverbinder an einer echten Platine gemessen sind, lässt die Firmware 5 A dauernd nur unter günstigen Bedingungen zu.** Die Steckverbinder bleiben auch dann unter 70 °C, wenn das angeschlossene Gerät oder Netzteil den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, siehe [Dauerstrom](V1.2.0/README.md#dauerstrom). Die Grenze darf erst durch ein Firmware-Update angehoben werden, nachdem beide Steckverbinder am ersten Aufbau gemessen sind; erwartet werden dann 5 A bis etwa 35 °C. Steht der Lüfter still oder ist er nicht angeschlossen, schaltet der Ausgang früher ab, bei 25 °C grob geschätzt bei 2,6 A.
+Der USB-C Smart Plug 100 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
+
+**Für den vollen Strom ist ein Lüfter nötig:** 30 × 30 mm, 5 V, mit drei Drähten (5 V, GND, Drehzahlsignal), zum Beispiel Sunon MF30060V1-1000U-G99, siehe [Kühlkörper und Lüfter](V1.2.1/README.md#kühlkörper-und-lüfter). Ohne laufenden Lüfter schaltet der Ausgang über 2,6 A ab.
+
+Er schaltet, misst und schaltet bei Überlast ab. Ein vollständiger Schutz ist er nicht; wovor er nicht schützt, steht unter [Wovor der Smart Plug schützt](V1.2.1/README.md#wovor-der-smart-plug-schützt).
+
+Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Dauerstrom von 5 A ausgelegt. **Bis beide Steckverbinder an einer echten Platine gemessen sind, lässt die Firmware 5 A dauernd nur unter günstigen Bedingungen zu.** Die Steckverbinder bleiben auch dann unter 70 °C, wenn das angeschlossene Gerät oder Netzteil den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, siehe [Dauerstrom](V1.2.1/README.md#dauerstrom). Die Grenze darf erst durch ein Firmware-Update angehoben werden, nachdem beide Steckverbinder am ersten Aufbau gemessen sind; erwartet werden dann 5 A bis etwa 35 °C. Steht der Lüfter still oder ist er nicht angeschlossen, schaltet der Ausgang früher ab, bei 25 °C grob geschätzt bei 2,6 A.
 
 > **⚠️ Warnung**
 >
@@ -197,28 +210,28 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 </tr>
 </table>
 
-<sub>✅ geeignet · ⚠️ eingeschränkt: funktioniert oft, kann bei Wärme abschalten · ❌ nicht geeignet: Der Guard schaltet ab oder ist nicht für die Spannung ausgelegt</sub>
+<sub>✅ geeignet · ⚠️ eingeschränkt: funktioniert oft, kann bei Wärme abschalten · ❌ nicht geeignet: Der Smart Plug schaltet ab oder ist nicht für die Spannung ausgelegt</sub>
 
-<sub>Entscheidend ist der größte Strom auf dem Netzteil, nicht die Leistung in Watt: Über seiner Grenze schaltet der Guard ab, er verringert den Strom nicht. Ein Netzteil mit 9 V und 3 A (27 W) zählt zum Beispiel als 3 A. Die Geräte sind typische Beispiele. Alle Werte sind für 25 °C Umgebungstemperatur gerechnet, nicht gemessen. Guard 100: mit den Kühlkörpern und laufendem Lüfter.</sub>
+<sub>Entscheidend ist der größte Strom auf dem Netzteil, nicht die Leistung in Watt: Über seiner Grenze schaltet der Smart Plug ab, er verringert den Strom nicht. Ein Netzteil mit 9 V und 3 A (27 W) zählt zum Beispiel als 3 A. Die Geräte sind typische Beispiele. Alle Werte sind für 25 °C Umgebungstemperatur gerechnet, nicht gemessen. Smart Plug 100: mit den Kühlkörpern und laufendem Lüfter.</sub>
 
 ## Neueste Fassung
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V1.2.0/README.md#deutsch">V1.2.0</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V1.2.0/schematic/">Schaltplan</a> · <a href="V1.2.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.2.0/firmware/README.md#deutsch">Firmware</a> · <a href="V1.2.0/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V1.2.1/README.md#deutsch">V1.2.1</a></td><td align="center">30.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V1.2.1/schematic/">Schaltplan</a> · <a href="V1.2.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V1.2.1/firmware/README.md#deutsch">Firmware</a> · <a href="V1.2.1/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/USB-C-Guard-100_V1.2.0_3d.png" alt="3D-Ansicht des USB-C Guard 100 V1.2.0" width="640">
+<img src="../images/USB-C-Smart-Plug-100_V1.2.1_3d.png" alt="3D-Ansicht des USB-C Smart Plug 100 V1.2.1" width="640">
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
 
 <details>
 <summary><b>Weiteres zu dieser Variante</b></summary>
 
-Der USB-C Guard 100 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht sieben kleine Kühlkörper und einen Lüfter, alles handelsübliche Teile. Der Guard gehört zu den [USB-C-Platinen](../README.md#deutsch).
+Der USB-C Smart Plug 100 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 20 V und 5 A (100 W) ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet. Die Platine braucht sieben kleine Kühlkörper und einen Lüfter, alles handelsübliche Teile. Der Smart Plug gehört zu den [USB-C-Platinen](../README.md#deutsch).
 
-Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Dauerstrom von 5 A ausgelegt. **Bis beide Steckverbinder an einer echten Platine gemessen sind, lässt die Firmware 5 A dauernd nur unter günstigen Bedingungen zu.** Die Steckverbinder bleiben auch dann unter 70 °C, wenn das angeschlossene Gerät oder Netzteil den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, siehe [Dauerstrom](V1.2.0/README.md#dauerstrom). Die Grenze darf erst durch ein Firmware-Update angehoben werden, nachdem beide Steckverbinder am ersten Aufbau gemessen sind; erwartet werden dann 5 A bis etwa 35 °C. Steht der Lüfter still oder ist er nicht angeschlossen, schaltet der Ausgang früher ab, bei 25 °C grob geschätzt bei 2,6 A. Alle Werte sind mit Annahmen zu den Kontakten und zum Luftstrom gerechnet, nicht gemessen. Die Platine ist nicht für den Betrieb ohne die Kühlkörper vorgesehen. Mehr als 3 A erfordern außerdem ein USB-C-Kabel für 5 A (mit E-Marker).
+Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Dauerstrom von 5 A ausgelegt. **Bis beide Steckverbinder an einer echten Platine gemessen sind, lässt die Firmware 5 A dauernd nur unter günstigen Bedingungen zu.** Die Steckverbinder bleiben auch dann unter 70 °C, wenn das angeschlossene Gerät oder Netzteil den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, siehe [Dauerstrom](V1.2.1/README.md#dauerstrom). Die Grenze darf erst durch ein Firmware-Update angehoben werden, nachdem beide Steckverbinder am ersten Aufbau gemessen sind; erwartet werden dann 5 A bis etwa 35 °C. Steht der Lüfter still oder ist er nicht angeschlossen, schaltet der Ausgang früher ab, bei 25 °C grob geschätzt bei 2,6 A. Alle Werte sind mit Annahmen zu den Kontakten und zum Luftstrom gerechnet, nicht gemessen. Die Platine ist nicht für den Betrieb ohne die Kühlkörper vorgesehen. Mehr als 3 A erfordern außerdem ein USB-C-Kabel für 5 A (mit E-Marker).
 
 </details>
 
@@ -254,15 +267,15 @@ Nicht vorhanden: Erweiterter Leistungsbereich (EPR, 28 bis 48 V) (\*11).
 
 <sub>*1 Braucht die Firmware (ESPHome), die noch auf keiner Platine lief. Ohne Firmware bleibt der Ausgang aus.</sub><br>
 <sub>*2 Spannung auf beiden Seiten, Strom mit Richtung. Die Genauigkeit ist nicht gemessen.</sub><br>
-<sub>*3 Spannung bis 20 V (PPS bis 21 V). Netzteil und Gerät handeln die Spannung aus; der Guard leitet die Leitungen nur durch.</sub><br>
+<sub>*3 Spannung bis 20 V (PPS bis 21 V). Netzteil und Gerät handeln die Spannung aus; der Smart Plug leitet die Leitungen nur durch.</sub><br>
 <sub>*4 Sowohl die Buchse als auch der Stecker kann die Seite des Netzteils sein. Beim Einschalten darf nur eine Seite eine Versorgungsspannung führen.</sub><br>
 <sub>*5 Entwurfsziel 5 Gbit/s (USB 3.2 Gen 1). Die Datenrate ist nicht gemessen.</sub><br>
 <sub>*6 Mehr als 5,15 A länger als 1 s: Abschaltung durch die Firmware.</sub><br>
-<sub>*7 Bei 8 A (Entwurfswert). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Guard begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen.</sub><br>
+<sub>*7 Bei 8 A (Entwurfswert). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen.</sub><br>
 <sub>*8 Erste Stufe bei 22,5 V, zweite unabhängige Stufe in Hardware bei 22,38 bis 24,26 V (gerechnet). Die Abschaltung trennt das Gerät; sie begrenzt keine Spannungsspitzen.</sub><br>
 <sub>*9 Durch die Firmware bei einer geschätzten Temperatur der Steckverbinder von 70 °C, mit je einem Fühler an beiden Steckverbindern (gerechnet).</sub><br>
 <sub>*10 Sechs Flächen für die erste Installation der Firmware: GND, 3V3, EN, IO9, RX, TX.</sub><br>
-<sub>*11 Handeln die Geräte mehr als 20 V (bei PPS 21 V) aus, schaltet der Guard ab. Variante für EPR: [Guard 240](../Guard-240/README.md#deutsch).</sub>
+<sub>*11 Handeln die Geräte mehr als 20 V (bei PPS 21 V) aus, schaltet der Smart Plug ab. Variante für EPR: [Smart Plug 240](../Smart-Plug-240/README.md#deutsch).</sub>
 
 </details>
 
@@ -274,7 +287,8 @@ Die Fassung V1.2.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 |---|---|---|---|
 | [V1.0.0](V1.0.0/README.md#deutsch) | 23.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | erste Fassung, braucht einen gefrästen Kühlkörper; ersetzt durch die V1.1.0 |
 | [V1.1.0](V1.1.0/README.md#deutsch) | 24.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, Gehäuse mit Luftkanal; ersetzt durch die V1.2.0 |
-| [**V1.2.0**](V1.2.0/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Abstände an vier Vias, Kupferflächen der Versorgungsspannung und Aufdruck auf Pads berichtigt; sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, Gehäuse mit Luftkanal; Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration |
+| [V1.2.0](V1.2.0/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Abstände an vier Vias, Kupferflächen der Versorgungsspannung und Aufdruck auf Pads berichtigt; sieben handelsübliche Kühlkörper und ein Lüfter statt des gefrästen Kühlkörpers, digitale Temperaturfühler an beiden Steckverbindern, flaches Gehäuse mit einem Lüfter von 30 mm (seit 30.12.2026); Fertigungsdaten für JLCPCB und für andere Fertiger, Bestückungsplan, Schaltplan; Firmware-Image und ESPHome-Konfiguration; ersetzt durch die V1.2.1 |
+| [**V1.2.1**](V1.2.1/README.md#deutsch) | 30.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | neuer Name auf der Platine, in den Fertigungsdaten und im Schaltplan; Kondensator C21 direkt an der Spannungsüberwachung U5 angeschlossen; Schaltung, Bauteile, Gehäuse und Firmware wie bei der V1.2.0 |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>

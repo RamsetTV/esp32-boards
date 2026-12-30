@@ -1,15 +1,15 @@
-#include "guard_core.h"
+#include "smart_plug_core.h"
 
-namespace guard {
+namespace smart_plug {
 
 // ---------------------------------------------------------------------
 //  Register values and conversions
 // ---------------------------------------------------------------------
-uint16_t Guard::sovl(const Config &c) { return (uint16_t) std::lround(c.i_trip * c.shunt_ohm / 1.25e-6f); }
-uint16_t Guard::bovl(const Config &c) { return (uint16_t) std::lround(c.v_trip / 3.125e-3f); }
+uint16_t SmartPlug::sovl(const Config &c) { return (uint16_t) std::lround(c.i_trip * c.shunt_ohm / 1.25e-6f); }
+uint16_t SmartPlug::bovl(const Config &c) { return (uint16_t) std::lround(c.v_trip / 3.125e-3f); }
 // The connector must not get hotter than t_hw. The chip measures a colder place, and the difference grows with the square
 // of the current, so the limit falls with the current. Rounded down to whole degrees.
-uint16_t Guard::temp_limit(const Config &c, float ir2) {
+uint16_t SmartPlug::temp_limit(const Config &c, float ir2) {
   const float self = c.two_sensors ? HW_SELF : c.t_self;
   float t = c.t_hw - c.chip_error - c.chip_line.k0 - (self + c.chip_line.k1) * ir2;
   t = std::floor(std::fmax(T_CHIP_LOW, std::fmin(c.t_chip_trip, t)));
@@ -17,19 +17,19 @@ uint16_t Guard::temp_limit(const Config &c, float ir2) {
 }
 
 // Limit of the two sensors at the connectors. ALERT pulls TRIP# low without the firmware.
-float Guard::tmp_high(const Config &c, float ir2) {
+float SmartPlug::tmp_high(const Config &c, float ir2) {
   const float t = c.t_hw - TMP_ERROR_HOT - c.tmp_line.k0 - (HW_SELF + c.tmp_line.k1) * ir2;
   return std::floor(std::fmax(TMP_HIGH_MIN, std::fmin(TMP_HIGH_MAX, t)));
 }
 
-int Guard::set_tmp_(float hi, bool write) {
+int SmartPlug::set_tmp_(float hi, bool write) {
   const int a = this->hal_->tmp_limits(0, hi, hi - TMP_HYST, write);
   const int b = a == 1 ? this->hal_->tmp_limits(1, hi, hi - TMP_HYST, write) : a;
   return b;
 }
 
 // NTC NCP15XH103F03RC (10 kohm at 25 degree C, B 3380) to GND, 10 kohm to the 3.3 V supply
-float Guard::ntc_celsius(float pin, float vref) {
+float SmartPlug::ntc_celsius(float pin, float vref) {
   if (!(pin > 0.0f) || pin >= vref)
     return NAN;
   return 1.0f / (1.0f / 298.15f + std::log(pin / (vref - pin)) / 3380.0f) - 273.15f;
@@ -38,7 +38,7 @@ float Guard::ntc_celsius(float pin, float vref) {
 // ---------------------------------------------------------------------
 //  Start, operation, update
 // ---------------------------------------------------------------------
-void Guard::boot(uint32_t now, bool cold, const Persist &p, const DropTable &t) {
+void SmartPlug::boot(uint32_t now, bool cold, const Persist &p, const DropTable &t) {
   this->p_ = p;
   this->table_ = t;
   this->t_event_ = now;
@@ -60,9 +60,10 @@ void Guard::boot(uint32_t now, bool cold, const Persist &p, const DropTable &t) 
   this->show_();
 }
 
-void Guard::request(uint32_t now, bool on) {
+void SmartPlug::request(uint32_t now, bool on) {
   if (on) {
     // Store the wish before switching: if the switching causes a hard reset of the source, the wish is known afterwards.
+    this->n_hot_ = 0;
     if (!this->p_.wish || this->p_.cause != CAUSE_NONE) {
       this->p_.wish = 1;
       this->p_.cause = CAUSE_NONE;
@@ -80,7 +81,7 @@ void Guard::request(uint32_t now, bool on) {
   this->show_();
 }
 
-void Guard::release_lock() {
+void SmartPlug::release_lock() {
   this->p_.lock = 0;
   this->p_.events = 0;
   this->p_.cause = CAUSE_NONE;
@@ -90,7 +91,7 @@ void Guard::release_lock() {
 
 // During an OTA update the main loop stands still for some time and the checks of this file do not run.
 // The output is therefore off during the update.
-void Guard::set_update(uint32_t now, bool running) {
+void SmartPlug::set_update(uint32_t now, bool running) {
   if (running)
     this->drive_off_(now);
   this->update_ = running;
@@ -98,7 +99,7 @@ void Guard::set_update(uint32_t now, bool running) {
   this->show_();
 }
 
-void Guard::shutdown() {
+void SmartPlug::shutdown() {
   this->hal_->driver(false);
   this->on_ = false;
   this->update_ = true;  // no switching on until the restart
@@ -107,7 +108,7 @@ void Guard::shutdown() {
 // ---------------------------------------------------------------------
 //  Switching off, faults, loop protection
 // ---------------------------------------------------------------------
-void Guard::drive_off_(uint32_t now, bool store) {
+void SmartPlug::drive_off_(uint32_t now, bool store) {
   this->hal_->driver(false);
   if (this->on_) {
     this->t_off_ = now;
@@ -126,21 +127,21 @@ void Guard::drive_off_(uint32_t now, bool store) {
   this->n_ok_ = 0;
 }
 
-void Guard::attempt_over_() {
+void SmartPlug::attempt_over_() {
   if (this->p_.attempt) {
     this->p_.attempt = 0;
     this->hal_->save(this->p_);
   }
 }
 
-void Guard::event_(uint32_t now) {
+void SmartPlug::event_(uint32_t now) {
   this->p_.events++;
   this->t_event_ = now;
   if (this->p_.events > MAX_EVENTS)
     this->p_.lock = 1;
 }
 
-void Guard::store_fault_(uint32_t now, uint8_t cause) {
+void SmartPlug::store_fault_(uint32_t now, uint8_t cause) {
   this->drive_off_(now, false);
   this->p_.attempt = 0;
   this->p_.cause = cause;
@@ -163,7 +164,7 @@ static uint8_t cause_of(uint16_t diag) {
 
 // TRIP# was low: the hardware has opened the switch. DRV goes low first, the alarm register is read afterwards, because
 // reading it releases the stored alarm.
-void Guard::trip_(uint32_t now) {
+void SmartPlug::trip_(uint32_t now) {
   this->drive_off_(now, false);  // no flash write before the cause is known: the supply may be breaking down
   uint16_t d = 0;
   uint8_t cause = CAUSE_UNKNOWN;
@@ -177,7 +178,7 @@ void Guard::trip_(uint32_t now) {
   this->store_fault_(now, cause);
 }
 
-void Guard::fast(uint32_t now) {
+void SmartPlug::fast(uint32_t now) {
   if (this->on_ && (this->hal_->trip_flag() || !this->hal_->trip_free()))
     this->trip_(now);
 }
@@ -185,7 +186,7 @@ void Guard::fast(uint32_t now) {
 // ---------------------------------------------------------------------
 //  INA237
 // ---------------------------------------------------------------------
-bool Guard::verify_(uint8_t reg, uint16_t expected, uint16_t mask, bool &read_error) {
+bool SmartPlug::verify_(uint8_t reg, uint16_t expected, uint16_t mask, bool &read_error) {
   uint16_t v = 0;
   if (!this->hal_->ina_read(reg, v)) {
     read_error = true;
@@ -195,7 +196,7 @@ bool Guard::verify_(uint8_t reg, uint16_t expected, uint16_t mask, bool &read_er
 }
 
 // Only called while DRV is low: reading DIAG_ALRT releases the stored alarm.
-bool Guard::arm_() {
+bool SmartPlug::arm_() {
   Hal &h = *this->hal_;
   uint16_t d = 0;
   if (!h.ina_read(REG_DIAG_ALRT, d))
@@ -237,7 +238,7 @@ bool Guard::arm_() {
 
 // The hardware switch-off is no longer proven: output off, set up again. Counts for the loop protection, but is no stored
 // fault. After a successful set-up the wish of the user switches the output on again.
-void Guard::ina_lost_(uint32_t now, const char *why) {
+void SmartPlug::ina_lost_(uint32_t now, const char *why) {
   if (this->on_) {
     this->drive_off_(now);
     this->event_(now);
@@ -248,7 +249,7 @@ void Guard::ina_lost_(uint32_t now, const char *why) {
   this->wait_ = why;
 }
 
-void Guard::read_ina_(uint32_t now) {
+void SmartPlug::read_ina_(uint32_t now) {
   Hal &h = *this->hal_;
   if (!this->armed_ && !this->on_ && (!this->arm_tried_ || now - this->t_arm_ >= T_VERIFY)) {
     this->arm_tried_ = true;
@@ -310,7 +311,7 @@ void Guard::read_ina_(uint32_t now) {
 // ---------------------------------------------------------------------
 //  Temperature
 // ---------------------------------------------------------------------
-float Guard::estimate_(float ir2) const {
+float SmartPlug::estimate_(float ir2) const {
   const Config &c = this->c_;
   float t = NAN;
   auto line = [&](float sensor, const Line &l, float error) {
@@ -339,7 +340,7 @@ float Guard::estimate_(float ir2) const {
 
 // Value for switching off: the estimate, and on boards with two sensors also the distance to the limit in hardware. The
 // firmware switches off a little earlier than the hardware, because the output then returns by itself.
-float Guard::rule_(float ir2) const {
+float SmartPlug::rule_(float ir2) const {
   const Config &c = this->c_;
   const float t = this->estimate_(ir2);
   if (!c.two_sensors || std::isnan(t))
@@ -349,7 +350,7 @@ float Guard::rule_(float ir2) const {
 }
 
 // Two digital sensors: three missing or impossible values in a row are a fault, it ends after 10 s with valid values.
-void Guard::two_sensors_(const Inputs &in) {
+void SmartPlug::two_sensors_(const Inputs &in) {
   const float v[2] = {in.t1, in.t2};
   bool good = true;
   this->t_raw_ = std::fmax(in.t1, in.t2);
@@ -380,7 +381,11 @@ void Guard::two_sensors_(const Inputs &in) {
 
 // Speed of the fan from the current and from the estimated connector temperature, the higher value counts. The protection
 // does not rely on the fan: if it stands still, the connectors get warmer and the temperature rule switches off.
-void Guard::fan_control_() {
+void SmartPlug::fan_control_() {
+  if (!(this->t_est_ < FAN_T_LOW))  // also without a value
+    this->fan_warm_ = true;
+  else if (this->t_est_ < FAN_T_REST)
+    this->fan_warm_ = false;
   if (std::isnan(this->t_est_)) {
     this->fan_ = 1.0f;
     return;
@@ -390,10 +395,10 @@ void Guard::fan_control_() {
   if (this->hot_)
     x = 1.0f;
   // The fan always runs at least at its lowest speed, see FanSupply.
-  this->fan_ = FAN_MIN + (1.0f - FAN_MIN) * std::fmin(1.0f, std::fmax(0.0f, x));
+  this->fan_ = FAN_RUN + (1.0f - FAN_RUN) * std::fmin(1.0f, std::fmax(0.0f, x));
 }
 
-void Guard::ntc_(float pin) {
+void SmartPlug::ntc_(float pin) {
   const Config &c = this->c_;
   // NTC: a single bad value is skipped, three in a row are a fault. A fault ends after 10 s with valid values.
   // Below about 0 degree C the voltage of the NTC leaves the range of the ADC (2.44 V at 0, 2.70 V at -10 degree C) and
@@ -426,7 +431,7 @@ void Guard::ntc_(float pin) {
   }
 }
 
-void Guard::temperature_(uint32_t now, const Inputs &in) {
+void SmartPlug::temperature_(uint32_t now, const Inputs &in) {
   const Config &c = this->c_;
   if (c.two_sensors) {
     this->two_sensors_(in);
@@ -454,7 +459,17 @@ void Guard::temperature_(uint32_t now, const Inputs &in) {
   if (r >= c.t_off && !this->hot_) {
     this->hot_ = true;
     this->i2_memo_ = std::fmin(this->i2_, ilim * ilim);
+    const bool was_on = this->on_;
     this->drive_off_(now);
+    if (was_on) {  // a hot room without a load is no repeated switch-off
+      this->n_hot_ = this->n_hot_ > 0 && now - this->t_hot_ < T_HOT_CLEAR ? this->n_hot_ + 1 : 1;
+      this->t_hot_ = now;
+      if (this->n_hot_ >= MAX_HOT) {
+        this->n_hot_ = 0;
+        this->p_.cause = CAUSE_TOO_WARM;
+        this->hal_->save(this->p_);
+      }
+    }
   } else if (this->hot_ && r < c.t_back && this->rule_(this->i2_memo_) < c.t_back) {
     // Estimate with the current at the switch-off: without load the estimate alone would be low at once.
     this->hot_ = false;
@@ -469,7 +484,7 @@ void Guard::temperature_(uint32_t now, const Inputs &in) {
 
 // Limit of the measuring chip in hardware (TEMP_LIMIT): second line if the rule above fails. It follows the averaged current
 // and always stays above the temperature at which the rule switches off, so it does not trip first.
-void Guard::chip_limit_(uint32_t now) {
+void SmartPlug::chip_limit_(uint32_t now) {
   if (!this->armed_)
     return;
   const uint16_t v = temp_limit(this->c_, this->on_ ? this->i2_ : 0.0f);
@@ -491,7 +506,7 @@ void Guard::chip_limit_(uint32_t now) {
 // ---------------------------------------------------------------------
 //  Voltage drop over the switch (ECO): detects MOSFETs that are only partly on
 // ---------------------------------------------------------------------
-void Guard::drop_(uint32_t now) {
+void SmartPlug::drop_(uint32_t now) {
   const float r = this->c_.drop_ohm;
   if (r <= 0 || this->checking_ || std::isnan(this->i_) || std::isnan(this->ua_) || std::isnan(this->ub_) ||
       std::isnan(this->u_ina_))
@@ -552,7 +567,7 @@ void Guard::drop_(uint32_t now) {
 // ---------------------------------------------------------------------
 //  100 ms
 // ---------------------------------------------------------------------
-void Guard::check_on_state_(uint32_t now) {
+void SmartPlug::check_on_state_(uint32_t now) {
   const Config &c = this->c_;
   if (!this->temp_ok_) {
     this->drive_off_(now);
@@ -560,13 +575,13 @@ void Guard::check_on_state_(uint32_t now) {
   }
   // Overcurrent: longer than 1 s above the limit
   if (!std::isnan(this->i_)) {
-    if (std::fabs(this->i_) <= c.i_limit) {
+    if (std::fabs(this->i_) <= this->limit()) {
       this->over_ = false;
     } else if (!this->over_) {
       this->over_ = true;
       this->t_over_ = now;
     } else if (now - this->t_over_ > T_OVERCURRENT) {
-      this->store_fault_(now, CAUSE_OVERCURRENT);
+      this->store_fault_(now, std::fabs(this->i_) <= c.i_limit ? CAUSE_NO_FAN : CAUSE_OVERCURRENT);
       return;
     }
   }
@@ -609,7 +624,7 @@ void Guard::check_on_state_(uint32_t now) {
   this->drop_(now);
 }
 
-void Guard::try_on_(uint32_t now) {
+void SmartPlug::try_on_(uint32_t now) {
   const Config &c = this->c_;
   Hal &h = *this->hal_;
   auto wait = [this](const char *why) {
@@ -633,7 +648,7 @@ void Guard::try_on_(uint32_t now) {
   if (!((a ? this->ub_ : this->ua_) < c.v_dead))
     return wait("other side is not without voltage");
   // If side A is the source, the less exact ADC value must be plausible as well.
-  if (uq > c.v_on_max || (a && this->ua_ > c.v_on_max + 1.0f)) {
+  if (uq > this->v_on_max() || (a && this->ua_ > this->v_on_max() + 1.0f)) {
     if (!this->wait_run_) {
       this->wait_run_ = true;
       this->t_wait_ = now;
@@ -643,6 +658,9 @@ void Guard::try_on_(uint32_t now) {
                     : "source voltage too high for switching on, waiting for the reset of the source");
   }
   this->wait_run_ = false;
+  this->ask_fan_ = true;  // everything else is in order: the fan starts
+  if (this->fan_wait_)
+    return wait("the fan starts first, the output follows after a few seconds");
   this->wait_ = "checking";
   if (++this->n_ok_ < N_ON_OK)
     return;
@@ -682,11 +700,12 @@ void Guard::try_on_(uint32_t now) {
   h.driver(true);
 }
 
-void Guard::tick(uint32_t now, const Inputs &in) {
+void SmartPlug::tick(uint32_t now, const Inputs &in) {
   this->ua_ = in.pin_a * this->c_.divider;
   this->ub_ = in.pin_b * this->c_.divider;
   this->read_ina_(now);
   this->temperature_(now, in);
+  this->ask_fan_ = false;
   if (this->c_.two_sensors)
     this->fan_control_();
   this->chip_limit_(now);
@@ -708,7 +727,7 @@ void Guard::tick(uint32_t now, const Inputs &in) {
       this->leak_run_ = false;
       this->leak_ = false;
     }
-    if (this->p_.wish && this->p_.cause == CAUSE_NONE && !this->p_.lock && !this->update_ && !this->hot_ &&
+    if (this->p_.wish && this->p_.cause == CAUSE_NONE && !this->p_.lock && !this->update_ && !this->hot_ && !this->hold_ &&
         (this->temp_ok_ || !this->armed_)) {
       this->try_on_(now);
     } else {
@@ -733,7 +752,7 @@ void Guard::tick(uint32_t now, const Inputs &in) {
 // ---------------------------------------------------------------------
 //  Display
 // ---------------------------------------------------------------------
-void Guard::show_() {
+void SmartPlug::show_() {
   static const char *const CAUSES[] = {
       "",
       "overcurrent",
@@ -747,10 +766,12 @@ void Guard::show_() {
       "no voltage at the output after switching on",
       "voltage drop in the switch too high",
       "connector too hot, switched off by the sensor in hardware",
+      "current too high without a running fan",
+      "switched off three times because of the temperature: the load is too high",
   };
   if (this->on_)
     return this->set_(State::ON,
-                      this->checking_ ? "on, switch-on check" : (this->warn_ ? "on, temperature warning" : "on"));
+                      this->checking_ ? "on, switch-on check" : (this->warn_ ? "on, temperature warning" : (this->low_limit() ? "on, lower current limit: no running fan" : "on")));
   if (this->leak_)
     return this->set_(State::FAULT, "current flows although the output is off: switch defective, unplug the board");
   if (!this->p_.wish)
@@ -760,15 +781,17 @@ void Guard::show_() {
   if (this->p_.lock)
     return this->set_(State::FAULT, "loop protection: output stays off for 10 min");
   if (this->p_.cause != CAUSE_NONE)
-    return this->set_(State::FAULT, CAUSES[this->p_.cause <= CAUSE_SENSOR_HOT ? this->p_.cause : (uint8_t) CAUSE_UNKNOWN]);
+    return this->set_(State::FAULT, CAUSES[this->p_.cause <= CAUSE_TOO_WARM ? this->p_.cause : (uint8_t) CAUSE_UNKNOWN]);
   if (this->hot_)
     return this->set_(State::FAULT, "too warm, waiting for cooling down");
   if (!this->temp_ok_ && this->ntc_known_ && this->armed_)
     return this->set_(State::FAULT, "temperature sensor defective");
+  if (this->hold_)
+    return this->set_(State::WAITING, "looking for a fan, only once: the output follows within about a minute");
   return this->set_(State::WAITING, this->wait_);
 }
 
-const char *Guard::direction() const {
+const char *SmartPlug::direction() const {
   if (this->on_ && std::fabs(this->i_) > 0.02f)
     return this->i_ > 0 ? "source at A (receptacle)" : "source at B (plug)";
   if (this->on_)
@@ -777,7 +800,7 @@ const char *Guard::direction() const {
   return a && b ? "voltage on both sides" : (a ? "source at A (receptacle)" : (b ? "source at B (plug)" : "no source"));
 }
 
-float Guard::led(uint32_t now) const {
+float SmartPlug::led(uint32_t now) const {
   switch (this->state_) {
     case State::ON:
       return 1.0f;
@@ -792,4 +815,4 @@ float Guard::led(uint32_t now) const {
   }
 }
 
-}  // namespace guard
+}  // namespace smart_plug

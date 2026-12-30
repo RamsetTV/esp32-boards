@@ -1,4 +1,4 @@
-"""USB-C Guard: protection logic of the board (current, voltage, temperature), INA237 and driver pin.
+"""USB-C Smart Plug: protection logic of the board (current, voltage, temperature), INA237 and driver pin.
 
 Status: compiled, not tested on real hardware.
 """
@@ -12,9 +12,9 @@ from esphome.const import CONF_ID
 DEPENDENCIES = ["i2c", "esp32"]
 AUTO_LOAD = ["sensor", "text_sensor", "output"]
 
-usbc_guard_ns = cg.esphome_ns.namespace("usbc_guard")
-UsbcGuard = usbc_guard_ns.class_("UsbcGuard", cg.Component, i2c.I2CDevice)
-core_ns = cg.global_ns.namespace("guard")
+usbc_smart_plug_ns = cg.esphome_ns.namespace("usbc_smart_plug")
+UsbcSmartPlug = usbc_smart_plug_ns.class_("UsbcSmartPlug", cg.Component, i2c.I2CDevice)
+core_ns = cg.global_ns.namespace("smart_plug")
 Config = core_ns.struct("Config")
 Line = core_ns.struct("Line")
 ChipMode = core_ns.enum("ChipMode")
@@ -36,7 +36,7 @@ LINE_SCHEMA = cv.Schema(
     }
 )
 
-# Order = order of the fields in guard::Config (guard_core.h)
+# Order = order of the fields in smart_plug::Config (smart_plug_core.h)
 LIMITS = {
     "divider": _number(10, 40),
     "v_present": _number(2, 4),
@@ -67,11 +67,12 @@ LIMITS = {
     "on_check": cv.int_range(100, 1000),
     "drop_ohm": _number(0, 0.1),
 }
-# Boards with two TMP112 at the connectors (Guard 100 / 240 from V1.1). t_self: see the board file.
+# Boards with two TMP112 at the connectors (Smart Plug 100 / 240 from V1.1). t_self: see the board file.
 TWO_SENSORS = {
     "two_sensors": cv.boolean,
     "tmp_error": _number(0, 5),
     "tmp_line": LINE_SCHEMA,
+    "i_limit_no_fan": _number(0.5, 5.15),
 }
 
 
@@ -90,6 +91,8 @@ def _check(config):
         raise cv.Invalid("two_sensors: at most t_off 70 and i_limit 5.15, at least tmp_error 0.5")
     if lim.get("two_sensors") and lim["t_self"] < 0.68:
         raise cv.Invalid("contact_heating must be at least 0.68")
+    if "fan" in config and not 0 < lim.get("i_limit_no_fan", 0) < lim["i_limit"]:
+        raise cv.Invalid("a board with a fan needs i_limit_no_fan below i_limit")
     if config.get("fan", {}).get("tachometer") and "tach_pin" not in config["fan"]:
         raise cv.Invalid("tachometer needs tach_pin")
     if not lim["i_limit"] < lim["i_trip"]:
@@ -104,7 +107,7 @@ def _check(config):
 CONFIG_SCHEMA = cv.All(
     cv.Schema(
         {
-            cv.GenerateID(): cv.declare_id(UsbcGuard),
+            cv.GenerateID(): cv.declare_id(UsbcSmartPlug),
             cv.Required("driver_pin"): cv.int_range(0, 21),
             cv.Required("trip_pin"): cv.int_range(0, 21),
             cv.Required("adc_a"): cv.use_id(sensor.Sensor),
@@ -139,8 +142,8 @@ async def to_code(config):
     await cg.register_component(var, config)
     await i2c.register_i2c_device(var, config)
     cg.add(var.set_pins(config["driver_pin"], config["trip_pin"]))
-    # Constant for the function that runs before the program is set up, see usbc_guard.cpp
-    cg.add_define("USBC_GUARD_DRIVER_PIN", config["driver_pin"])
+    # Constant for the function that runs before the program is set up, see usbc_smart_plug.cpp
+    cg.add_define("USBC_SMART_PLUG_DRIVER_PIN", config["driver_pin"])
     if "ota" in config:
         cg.add(var.set_ota(await cg.get_variable(config["ota"])))
     adc = [await cg.get_variable(config[k]) if k in config else cg.nullptr for k in ("adc_a", "adc_b", "adc_ntc")]

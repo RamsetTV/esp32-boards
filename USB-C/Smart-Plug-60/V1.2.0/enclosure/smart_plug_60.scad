@@ -1,11 +1,13 @@
-// Enclosure USB-C Guard 60, board 54 x 16 x 1.0 mm. part = "base" | "lid" | "all" | "lid_pos" | "check"
+// Enclosure USB-C Smart Plug 60, board 54 x 16 x 1.0 mm. part = "base" | "lid" | "all" | "lid_pos" | "check"
 include <gehaeuse_lib.scad>
+include <rahmen_lib.scad>
 part = "all";
 heatsink = false;
 BX = 54; BY = 16;
 H_in = 3.6;                       // inner height above the board
 j1_y = 6.0; j1_top = 3.17;        // receptacle CX90B2-24P: centre line, height
 j1_face = -0.5; j1_zc = 1.59;       // receptacle: x of the face, height of its centre above the board
+lip_x = 0.7;                      // rear face of the lip of the lid behind the end wall
 j2_y = 6.0; plug = "XUNPU";       // plug TYPE-C-978-WFRP24
 ant_x = 40.95; ant_yb = 4.8;      // module centre line, inner module edge
 led = [39.5, 1.0];
@@ -16,6 +18,6 @@ pins = [[9.2, 5.0, 1.5], [14.0, 4.6, 1.5], [24.9, 0.8, 1.5], [32.9, 3.5, 1.5], [
 snaps = [[0, 9], [0, 46], [1, 8]];
 nail_x = 27;
 vents = [[11.5, 5.5, 26.6, 12.0]];
-labels = [["GUARD 60", 41, 13.5, 3.2], ["MAX 20V 3A", 41, 8.0, 3.0]];
-include <guard_lib.scad>
+labels = [["PLUG 60", 41, 13.5, 3.2], ["MAX 20V 3A", 41, 8.0, 3.0]];
+include <smart_plug_lib.scad>
 out(part);

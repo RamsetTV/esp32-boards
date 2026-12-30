@@ -1,5 +1,7 @@
 # Design
 
+The board is now called USB-C Smart Plug 100. The data for the board are unchanged, only the fan in the list for hand assembly is new. The files keep the former name USB-C Guard 100; the board carries the print `USB-C GUARD 100 V1.2`.
+
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
 These manufacturing files are an export of revision V1.2.0 as designed. **The files have not been verified by a production run.** The automatic checks passed, but that does not prove that the board works. Every order is at the risk of the person who places it.
@@ -42,6 +44,8 @@ The board has four copper layers. All parts are on the top side. Only the wires 
 <summary><b>Deutsch</b></summary>
 
 # Entwurf
+
+Die Platine heißt jetzt USB-C Smart Plug 100. Die Daten der Platine sind unverändert, nur der Lüfter in der Liste für die Handbestückung ist neu. Die Dateien behalten den früheren Namen USB-C Guard 100; auf der Platine steht `USB-C GUARD 100 V1.2`.
 
 Diese Fertigungsdaten sind ein Export der Fassung V1.2.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Die Bestellung erfolgt auf eigene Verantwortung.
 

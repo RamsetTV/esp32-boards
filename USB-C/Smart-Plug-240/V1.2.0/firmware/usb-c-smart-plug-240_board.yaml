@@ -1,10 +1,10 @@
 # =====================================================================
-#  USB-C Guard 240 V1.2 (USB PD up to 48 V EPR, 5 A) - ESPHome configuration of the board (without network data and keys)
+#  USB-C Smart Plug 240 V1.2 (USB PD up to 48 V EPR, 5 A) - ESPHome configuration of the board (without network data and keys)
 #
 #  This file is not compiled on its own. It is included by:
-#    usb-c-guard-240.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
-#    usb-c-guard-240_neutral.yaml  ready-made firmware image, contains no network data and no key
-#  Functions, pin assignment and entities are in usb-c-guard_common.yaml. This file contains the values of the board.
+#    usb-c-smart-plug-240.yaml          own configuration, takes Wi-Fi data and keys from secrets.yaml
+#    usb-c-smart-plug-240_neutral.yaml  ready-made firmware image, contains no network data and no key
+#  Functions, pin assignment and entities are in usb-c-smart-plug_common.yaml. This file contains the values of the board.
 #
 #  Hardware: shunt RS1 2 mohm, dividers 1 Mohm / 39 kohm, switch 2 x BSC040N10NS5 with VOM1271T and fast switch-off Q4,
 #  comparator U5 TPS3700 (R24 1 Mohm / R25 7.5 kohm)
@@ -22,9 +22,9 @@
 # =====================================================================
 
 substitutions:
-  name: usb-c-guard-240
-  friendly_name: USB-C Guard 240
-  project: usb-c-guard-240
+  name: usb-c-smart-plug-240
+  friendly_name: USB-C Smart Plug 240
+  project: usb-c-smart-plug-240
   board_version: "1.2"
   # I2C bus: R18 / R19 4.7 kohm
   i2c_frequency: 400kHz
@@ -34,7 +34,8 @@ substitutions:
   # Status LED: LED1 with R13 10 kohm: about 0.15 mA at 100 %
   led_max_power: 100%
   led_brightness: "100"       # %, first start; adjustable in Home Assistant, 0 = LED off
-  # Fan with three wires (tachometer on T of J3). With "true" a missing speed signal is reported as "Fan fault".
+  # Fan with three wires (tachometer on T of J3). With "true" the fan is found by itself; if a known fan stops,
+  # "Fan fault" is reported.
   # A fan with two wires needs "false"; its standstill is then only noticed by the rising temperature.
   fan_tachometer: "true"
   # ---- Heating of the contacts: strict value until both connectors have been measured ----
@@ -43,16 +44,21 @@ substitutions:
   # After the measurement (README.md, section "After the measurement") the result of the formula there is entered here.
   # Expected are about 0.68. A lower value than 0.68 must not be used, whatever the measurement shows.
   contact_heating: "1.25"
+  # ---- Current limit without a running fan ----
+  # A, off after 1 s above this value while no turning fan is known (no fan fitted, fan standing still, fan setting "No fan").
+  # Calculated for 25 degree C, not measured. In a warmer room the temperature rule switches off earlier; it does not depend on
+  # this value. The value may only be raised after the heating of the contacts was measured in the closed enclosure.
+  current_limit_without_fan: "2.4"
 
 packages:
-  common: !include usb-c-guard_common.yaml
+  common: !include usb-c-smart-plug_common.yaml
 
-usbc_guard:
+usbc_smart_plug:
   limits:
     # ---- Voltage ----
     # Divider: (1 Mohm + 39 kohm) / 39 kohm, R3-R6 in the schematic
     divider: 26.641
-    # A side above 3.0 V carries voltage, below 0.52 V it is without voltage. The Guard 60 uses 0.55 V. With the 39 kohm
+    # A side above 3.0 V carries voltage, below 0.52 V it is without voltage. The Smart Plug 60 uses 0.55 V. With the 39 kohm
     # divider the ADC error is +-0.27 V, so 0.52 V keep the true value below 0.8 V (vSafe0V of USB PD). Calculated here.
     v_present: 3.0
     v_dead: 0.52
@@ -70,17 +76,19 @@ usbc_guard:
     shunt_ohm: 0.002
     # Off above 5.15 A for longer than 1 s. A true current of 5.0 A is read as at most 5.13 A; 5.15 A read are at most 5.26 A.
     i_limit: 5.15
+    # The same without a turning fan, see current_limit_without_fan above
+    i_limit_no_fan: ${current_limit_without_fan}
     # Short circuit in hardware, +-16 mV, registers SOVL = 3200h / SUVL = CE00h. Source: concept 2, 5 A design 4
     i_trip: 8.0
     # ---- Temperature ----
     # Estimated temperature of the plug connections. Off at 70 degree C = connector limit 85 degree C - 15 K. Source: 5 A
-    # design 3. Warning and on-again value as Guard 60.
+    # design 3. Warning and on-again value as Smart Plug 60.
     t_warn: 66.0
     t_off: 70.0
     t_back: 64.0
     # Heating of the contacts above the sensors together with tmp_line k1, see contact_heating above. Calculated.
     t_self: ${contact_heating}
-    # The INA237 current can be a little too low. Value of the Guard 60
+    # The INA237 current can be a little too low. Value of the Smart Plug 60
     i_factor: 1.025
     # Two digital sensors: U7 next to the receptacle J1, U8 next to the plug J2. The warmer one counts, both are required.
     two_sensors: true
@@ -95,7 +103,7 @@ usbc_guard:
     chip_line: {k0: 0.7, k1: 0.40}
     chip_error: 2.0
     cold_line: {k0: 0.0, k1: 0.0}   # not used, the digital sensors measure down to -40 degree C
-    # INA237 TEMP_LIMIT, switch-off in hardware: at most 75 degree C (2580h, value of the Guard 60)
+    # INA237 TEMP_LIMIT, switch-off in hardware: at most 75 degree C (2580h, value of the Smart Plug 60)
     t_chip_trip: 75.0
     # Behind this limit the connector is meant to stay below t_hw = 85 degree C (rating of the connectors). The limit falls with the
     # current: 85 - chip_error - k0 - (1.25 + k1) x (1.025 x I)^2, 75 degree C without load, 40 at 5.15 A (40 is the
@@ -115,3 +123,20 @@ usbc_guard:
     on_check: 200
     # ---- Not used on this board ----
     drop_ohm: 0.0
+
+# Setting for the start. Off (as delivered): the output is switched on up to 22 V. A source that has kept a higher voltage after
+# switching off passes it on at once, and a short circuit that exists before switching on meets this higher voltage.
+# On: the output is switched on only while the source supplies 5 V. A short circuit then meets 5 V. If the source has kept a higher
+# voltage, the Smart Plug has to be unplugged and plugged in again before the output can be switched on.
+switch:
+  - platform: template
+    name: "Switch on only at 5 V"
+    id: only_5v
+    icon: mdi:shield-half-full
+    entity_category: config
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    turn_on_action:
+      - lambda: 'id(smart_plug_board).set_only_5v(true);'
+    turn_off_action:
+      - lambda: 'id(smart_plug_board).set_only_5v(false);'

@@ -1,10 +1,10 @@
-<a name="firmware-for-usb-c-guard-60-eco-v12" id="firmware-for-usb-c-guard-60-eco-v12"></a>
+<a name="firmware-for-usb-c-smart-plug-60-eco-v12" id="firmware-for-usb-c-smart-plug-60-eco-v12"></a>
 
-# Firmware for USB-C Guard 60 ECO V1.2.0
+# Firmware for USB-C Smart Plug 60 ECO V1.2.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the ESPHome configuration for the USB-C Guard 60 ECO, revision V1.2.0. It is the configuration of [V1.1.0](../../V1.1.0/firmware/README.md); only the comments with the revision and the revision number that the firmware reports to Home Assistant are changed. The two image files were compiled again for this reason. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
+This folder contains the ESPHome configuration for the USB-C Smart Plug 60 ECO, revision V1.2.0. **Firmware 1.1.0:** the output no longer switches on and off without end when a connector becomes too warm. The other protection functions are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
 
 **Status:** this revision has the status design. The configuration passes the check `esphome config`, and the ready-made image was compiled with ESPHome 2026.12.2. The protection logic was simulated on a computer. **The firmware has not been tested on real hardware.** All limits are calculated and have to be checked on the first board (section "Notes for the first board").
 
@@ -14,14 +14,14 @@ This folder contains the ESPHome configuration for the USB-C Guard 60 ECO, revis
 
 | File | Use |
 |---|---|
-| `usb-c-guard-60-eco_board.yaml` | Values of this board: shunt, limits, temperature model. Each limit has its reason as a comment. |
-| `usb-c-guard_common.yaml` | Common part of all USB-C Guard boards: pins, network, operation, display |
-| `components/usbc_guard/` | Own ESPHome component: protection logic, INA237, driver pin |
-| `usb-c-guard-60-eco.yaml` | Own configuration: adds the network data and the keys from `secrets.yaml` |
-| `usb-c-guard-60-eco_neutral.yaml` | Configuration of the ready-made firmware image, without network data and keys |
+| `usb-c-smart-plug-60-eco_board.yaml` | Values of this board: shunt, limits, temperature model. Each limit has its reason as a comment. |
+| `usb-c-smart-plug_common.yaml` | Common part of all USB-C Smart Plug boards: pins, network, operation, display |
+| `components/usbc_smart_plug/` | Own ESPHome component: protection logic, INA237, driver pin |
+| `usb-c-smart-plug-60-eco.yaml` | Own configuration: adds the network data and the keys from `secrets.yaml` |
+| `usb-c-smart-plug-60-eco_neutral.yaml` | Configuration of the ready-made firmware image, without network data and keys |
 | `secrets.yaml.example` | Template for the file `secrets.yaml`, with placeholders |
-| `USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` | Ready-made firmware image for the first installation through the programming pads |
-| `USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_ota.bin` | The same firmware as file for an OTA update |
+| `USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` | Ready-made firmware image for the first installation through the programming pads |
+| `USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_ota.bin` | The same firmware as file for an OTA update |
 | `SHA256SUMS` | Checksums of the two image files |
 | `LICENSE-esp-idf` | Licence text of ESP-IDF (Apache License 2.0), which is contained in the firmware images |
 
@@ -35,7 +35,7 @@ All functions run on the board and do not need Wi-Fi or Home Assistant.
 | Short circuit, in hardware | above 6.5 A in both directions | off, fault is stored |
 | Overvoltage, in hardware | above 22.5 V at the receptacle (INA237); 22.4 to 26.0 V at both sides (comparator) | off, fault is stored |
 | Overvoltage, by the ADC | above 23.0 V at one side for 300 ms | off, fault is stored |
-| Plug temperature (estimate from sensor and current) | warning from 66 °C, off at 70 °C | off, returns by itself after cooling down |
+| Plug temperature (estimate from sensor and current) | warning from 66 °C, off at 70 °C | off, returns by itself after cooling down; after the third switch-off of this kind, each less than 2 hours after the one before, the fault is stored |
 | Measuring chip, in hardware | limit falls with the current: 74 °C without load, 58 °C at 3.2 A | off, fault is stored |
 | Temperature sensor defective | open or short | off until the sensor delivers valid values for 10 s |
 | Switch-on check | short circuit while switching on (fast measurement for 0.5 s); no voltage at the output afterwards | off, fault is stored, no second attempt |
@@ -62,7 +62,7 @@ The output is off after every start, in safe mode and without the 3.3 V supply. 
 
 ## Wi-Fi
 
-- Without a known network the board opens the access point "USB-C Guard 60 ECO Setup" after 90 seconds. Without stored network data the access point opens immediately.
+- Without a known network the board opens the access point "USB-C Smart Plug 60 ECO Setup" after 90 seconds. Without stored network data the access point opens immediately.
 - **If there was no connection within 5 minutes after plugging in, Wi-Fi is switched off completely, including the access point.** This lowers the heat next to the plug. Wi-Fi returns the next time the board is plugged in. Once connected, Wi-Fi stays on until the next start and searches again after a loss. The access point does not open again in this case; for another network the board is unplugged and plugged in again. All protection functions continue without Wi-Fi.
 - After ten starts in a row that were shorter than 10 seconds the board starts in safe mode for 5 minutes: the output is off, and only Wi-Fi and updates run.
 
@@ -73,19 +73,19 @@ The board has no USB connection to the ESP32. The first installation uses the si
 1. The USB-C connections of the board are unplugged.
 2. GND, 3V3, RX and TX are connected to the adapter. TX of the adapter goes to RX of the board and vice versa. The 3.3 V output of the adapter has to supply at least 500 mA.
 3. IO9 is connected to GND, then EN is briefly connected to GND. The ESP32 now waits for the firmware.
-4. `USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` is written to address 0x0, for example with `esptool --chip esp32c3 write-flash 0x0 USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` or on the page [web.esphome.io](https://web.esphome.io).
+4. `USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` is written to address 0x0, for example with `esptool --chip esp32c3 write-flash 0x0 USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` or on the page [web.esphome.io](https://web.esphome.io).
 5. The connections are removed, and the board is plugged in.
 
 The ready-made image contains no network data and no encryption key. It is intended only for the first setup:
 
-1. After plugging in, the board opens the access point "USB-C Guard 60 ECO Setup" without a password. The setup page opens after connecting, and the Wi-Fi network is selected there. This has to be done within 5 minutes.
+1. After plugging in, the board opens the access point "USB-C Smart Plug 60 ECO Setup" without a password. The setup page opens after connecting, and the Wi-Fi network is selected there. This has to be done within 5 minutes.
 2. Home Assistant finds the board through the ESPHome integration and sets the encryption key of the API.
 3. As long as this image is installed, every device in the local network can install a different firmware while the output is off. The image should therefore be replaced soon with an own configuration (next section).
 
 ## Compiling the firmware
 
 1. The file `secrets.yaml.example` is copied to `secrets.yaml` in the same folder, and every value in it is replaced.
-2. `usb-c-guard-60-eco.yaml` is compiled with ESPHome 2026.12.2 or newer.
+2. `usb-c-smart-plug-60-eco.yaml` is compiled with ESPHome 2026.12.2 or newer.
 3. The output is switched off, and the firmware is installed as an OTA update. From then on, updates use the encryption key of the API.
 
 ESPHome reports two warnings about GPIO18 and GPIO19 (USB-Serial-JTAG). They are expected, because these pins carry the I²C bus.
@@ -106,11 +106,11 @@ The first run should use a laboratory power supply with current limit. The follo
 <details>
 <summary><b>Deutsche Fassung</b></summary>
 
-<a name="firmware-für-usb-c-guard-60-eco-v12" id="firmware-für-usb-c-guard-60-eco-v12"></a>
+<a name="firmware-für-usb-c-smart-plug-60-eco-v12" id="firmware-für-usb-c-smart-plug-60-eco-v12"></a>
 
-# Firmware für USB-C Guard 60 ECO V1.2.0
+# Firmware für USB-C Smart Plug 60 ECO V1.2.0
 
-Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Guard 60 ECO, Fassung V1.2.0. Es ist die Konfiguration der [V1.1.0](../../V1.1.0/firmware/README.md#deutsch); geändert sind nur die Kommentare mit der Fassung und die Fassungsnummer, die die Firmware an Home Assistant meldet. Die beiden Abbild-Dateien sind deshalb neu übersetzt. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
+Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 60 ECO, Fassung V1.2.0. **Firmware 1.1.0:** Der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die übrigen Schutzfunktionen sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
 
 **Status:** Diese Fassung hat den Status Design. Die Konfiguration besteht die Prüfung `esphome config`, und das fertige Abbild wurde mit ESPHome 2026.12.2 gebaut. Die Schutzlogik wurde am Rechner simuliert. **Die Firmware wurde nicht auf echter Hardware getestet.** Alle Grenzwerte sind gerechnet und müssen an der ersten Platine geprüft werden (Abschnitt „Hinweise für die erste Platine“).
 
@@ -120,14 +120,14 @@ Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Guard 60 ECO, Fa
 
 | Datei | Zweck |
 |---|---|
-| `usb-c-guard-60-eco_board.yaml` | Werte dieser Platine: Shunt, Grenzwerte, Temperaturmodell. Zu jedem Grenzwert steht die Begründung als Kommentar. |
-| `usb-c-guard_common.yaml` | Gemeinsamer Teil aller USB-C-Guard-Platinen: Pins, Netzwerk, Bedienung, Anzeige |
-| `components/usbc_guard/` | Eigene ESPHome-Komponente: Schutzlogik, INA237, Treiber-Pin |
-| `usb-c-guard-60-eco.yaml` | Eigene Konfiguration: ergänzt die Netzwerkdaten und Schlüssel aus `secrets.yaml` |
-| `usb-c-guard-60-eco_neutral.yaml` | Konfiguration des fertigen Firmware-Abbilds, ohne Netzwerkdaten und Schlüssel |
+| `usb-c-smart-plug-60-eco_board.yaml` | Werte dieser Platine: Shunt, Grenzwerte, Temperaturmodell. Zu jedem Grenzwert steht die Begründung als Kommentar. |
+| `usb-c-smart-plug_common.yaml` | Gemeinsamer Teil aller USB-C-Smart-Plug-Platinen: Pins, Netzwerk, Bedienung, Anzeige |
+| `components/usbc_smart_plug/` | Eigene ESPHome-Komponente: Schutzlogik, INA237, Treiber-Pin |
+| `usb-c-smart-plug-60-eco.yaml` | Eigene Konfiguration: ergänzt die Netzwerkdaten und Schlüssel aus `secrets.yaml` |
+| `usb-c-smart-plug-60-eco_neutral.yaml` | Konfiguration des fertigen Firmware-Abbilds, ohne Netzwerkdaten und Schlüssel |
 | `secrets.yaml.example` | Vorlage für die Datei `secrets.yaml` mit Platzhaltern |
-| `USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` | Fertiges Firmware-Abbild für das erste Aufspielen über die Programmierflächen |
-| `USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_ota.bin` | Dieselbe Firmware als Datei für ein OTA-Update |
+| `USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` | Fertiges Firmware-Abbild für das erste Aufspielen über die Programmierflächen |
+| `USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_ota.bin` | Dieselbe Firmware als Datei für ein OTA-Update |
 | `SHA256SUMS` | Prüfsummen der beiden Abbilder |
 | `LICENSE-esp-idf` | Lizenztext von ESP-IDF (Apache License 2.0), das in den Abbildern enthalten ist |
 
@@ -141,7 +141,7 @@ Alle Funktionen laufen auf der Platine und brauchen weder WLAN noch Home Assista
 | Kurzschluss, in Hardware | über 6,5 A in beiden Richtungen | aus, Störung wird gespeichert |
 | Überspannung, in Hardware | über 22,5 V an der Buchse (INA237); 22,4 bis 26,0 V an beiden Seiten (Komparator) | aus, Störung wird gespeichert |
 | Überspannung, über den ADC | über 23,0 V an einer Seite für 300 ms | aus, Störung wird gespeichert |
-| Temperatur der Steckstelle (Schätzung aus Fühler und Strom) | Warnung ab 66 °C, aus bei 70 °C | aus, kehrt nach dem Abkühlen von selbst zurück |
+| Temperatur der Steckstelle (Schätzung aus Fühler und Strom) | Warnung ab 66 °C, aus bei 70 °C | aus, kehrt nach dem Abkühlen von selbst zurück; nach der dritten Abschaltung dieser Art, jeweils weniger als 2 Stunden nach der vorigen, wird die Störung gespeichert |
 | Messchip, in Hardware | Grenze sinkt mit dem Strom: 74 °C ohne Last, 58 °C bei 3,2 A | aus, Störung wird gespeichert |
 | Temperaturfühler defekt | Unterbrechung oder Kurzschluss | aus, bis der Fühler 10 s lang gültige Werte liefert |
 | Einschaltprüfung | Kurzschluss beim Einschalten (schnelle Messung für 0,5 s); danach keine Spannung am Ausgang | aus, Störung wird gespeichert, kein zweiter Versuch |
@@ -168,7 +168,7 @@ Der Ausgang ist nach jedem Start, im Safe Mode und ohne 3,3-V-Versorgung aus. Er
 
 ## WLAN
 
-- Ohne bekanntes Netz öffnet die Platine nach 90 Sekunden den Zugangspunkt „USB-C Guard 60 ECO Setup“. Ohne gespeicherte Netzwerkdaten öffnet er sich sofort.
+- Ohne bekanntes Netz öffnet die Platine nach 90 Sekunden den Zugangspunkt „USB-C Smart Plug 60 ECO Setup“. Ohne gespeicherte Netzwerkdaten öffnet er sich sofort.
 - **Besteht 5 Minuten nach dem Einstecken keine Verbindung, wird das WLAN ganz abgeschaltet, auch der Zugangspunkt.** Das verringert die Wärme neben dem Stecker. Beim nächsten Einstecken ist das WLAN wieder da. Nach einer erfolgreichen Verbindung bleibt es bis zum nächsten Start an und sucht nach einem Abriss weiter. Der Zugangspunkt öffnet sich dann nicht wieder; für ein anderes Netz wird die Platine aus- und wieder eingesteckt. Alle Schutzfunktionen laufen ohne WLAN weiter.
 - Nach zehn Starts in Folge unter 10 Sekunden startet die Platine für 5 Minuten im Safe Mode: Der Ausgang ist aus, nur WLAN und Updates laufen.
 
@@ -179,19 +179,19 @@ Die Platine hat keine USB-Verbindung zum ESP32. Das erste Aufspielen läuft übe
 1. Die USB-C-Verbindungen der Platine werden getrennt.
 2. GND, 3V3, RX und TX werden mit dem Adapter verbunden. TX des Adapters geht an RX der Platine und umgekehrt. Der 3,3-V-Ausgang des Adapters muss mindestens 500 mA liefern.
 3. IO9 wird mit GND verbunden, danach EN kurz mit GND. Der ESP32 wartet jetzt auf die Firmware.
-4. `USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` wird an die Adresse 0x0 geschrieben, zum Beispiel mit `esptool --chip esp32c3 write-flash 0x0 USB-C-Guard-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` oder auf der Seite [web.esphome.io](https://web.esphome.io).
+4. `USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` wird an die Adresse 0x0 geschrieben, zum Beispiel mit `esptool --chip esp32c3 write-flash 0x0 USB-C-Smart-Plug-60-ECO_V1.2.0_ESPHome-2026.12.2_factory.bin` oder auf der Seite [web.esphome.io](https://web.esphome.io).
 5. Die Verbindungen werden entfernt, und die Platine wird eingesteckt.
 
 Das fertige Abbild enthält keine Netzwerkdaten und keinen Schlüssel. Es ist nur für die erste Einrichtung gedacht:
 
-1. Nach dem Einstecken öffnet die Platine den Zugangspunkt „USB-C Guard 60 ECO Setup“ ohne Passwort. Nach dem Verbinden öffnet sich die Einrichtungsseite, dort wird das WLAN ausgewählt. Das muss innerhalb von 5 Minuten geschehen.
+1. Nach dem Einstecken öffnet die Platine den Zugangspunkt „USB-C Smart Plug 60 ECO Setup“ ohne Passwort. Nach dem Verbinden öffnet sich die Einrichtungsseite, dort wird das WLAN ausgewählt. Das muss innerhalb von 5 Minuten geschehen.
 2. Home Assistant findet die Platine über die ESPHome-Integration und setzt den Schlüssel der API.
 3. Solange dieses Abbild installiert ist, kann jedes Gerät im lokalen Netz bei ausgeschaltetem Ausgang eine andere Firmware aufspielen. Das Abbild sollte deshalb bald durch eine eigene Konfiguration ersetzt werden (nächster Abschnitt).
 
 ## Firmware bauen
 
 1. Die Datei `secrets.yaml.example` wird im selben Ordner nach `secrets.yaml` kopiert, und jeder Wert darin wird ersetzt.
-2. `usb-c-guard-60-eco.yaml` wird mit ESPHome 2026.12.2 oder neuer gebaut.
+2. `usb-c-smart-plug-60-eco.yaml` wird mit ESPHome 2026.12.2 oder neuer gebaut.
 3. Der Ausgang wird ausgeschaltet und die Firmware als OTA-Update aufgespielt. Ab dann verwenden Updates den Schlüssel der API.
 
 ESPHome meldet zwei Warnungen zu GPIO18 und GPIO19 (USB-Serial-JTAG). Sie sind erwartet, weil diese Pins den I²C-Bus tragen.
