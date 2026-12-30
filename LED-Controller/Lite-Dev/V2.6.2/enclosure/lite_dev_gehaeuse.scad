@@ -38,17 +38,16 @@ assert(p24, "The closed frames fit the boards from V2.4 on; for V2.0 to V2.3 use
 // Only the J11 opening is a plain cutout; all connectors have closed frames (FR, TW below).
 openings = [["R",  7.0, 24.0, 16.0]];                     // PIR cable (J11), closed with one of the two plugs
 base_walls = [["R",  6.9, 24.1, -0.3, "blanking_plug"]];    // 0.2 mm beside the hood
-plug_wall  = ["R",  7.0, 24.0, -0.3, "blanking_plug"];  plug_h = 16.0;
 
 // ---- Closed frames around the connectors (library rahmen_lib.scad: base = lower half, hood = upper half) ----
 // Positions and faces: component bodies on the board. Joint height = middle of the connector.
 // XT60 and DC socket stand 1.17 mm apart: the web between them is 0.77 mm thick, 2.2 mm (base) and 3.6 mm (hood) deep.
 SW1_X = 34.59;  SW2_X = 45.425;  U16_X = 55.37;
 FR = [
-  ["L", 65.5, 94.5, 4.2, [["eck", 71.59, 0, 9.0, 11.01, 0], ["eck", 85.01, 0, 15.5, 8.4, 0]]],     // DC socket J2, XT60 J1
+  ["L", 65.5, 94.5, 4.2, [["eck", 71.59, 0, 9.0, 11.01, 0], ["eck", 85.01, 0, 15.5, 8.4, 0]], 0, 0, [-0.3, 0.9, 5.7, 64.5, 92.0]],     // DC socket J2, XT60 J1
   ["T", SW1_X - 4.0, SW1_X + 4.0, 2.55, [["eck", SW1_X, 1.45, 4.2, 2.2, 0]], 0, 0, 0],                          // slide switch SW1: lever 2 x 2, travel 2
-  ["T", SW2_X - 3.2, SW2_X + 3.2, 4.0, [["rund", SW2_X, 4.0, 3.5]], 0, 0, 0],                                // button SW2: collar d 3.5
-  ["T", U16_X - 4.4, U16_X + 4.8, 5.55, [["rund", U16_X, 5.55, 5.2]], 0, 0, 0],                               // IR receiver U16: lens d 5.0
+  ["T", SW2_X - 3.2, SW2_X + 3.4, 4.0, [["rund", SW2_X, 4.0, 3.5]], 0, 0, 0],                                // button SW2: collar d 3.5
+  ["T", U16_X - 4.9, U16_X + 4.8, 5.55, [["rund", U16_X, 5.55, 5.2]], 0, 0, 0],                               // IR receiver U16: lens d 5.0
 ];
 // Output terminals J12 .. J15 (1729131, 15.24 x 10.0, faces 1.27 behind the board edge), same values as on the Max: sill in the base up
 // to 1.0 mm above the board, just below the wire entries; above it the hood with a lining up to 0.2 mm in front of the faces, open downwards.
@@ -73,25 +72,34 @@ module sw1_pad_hood() {
 // The receiver looks out of the wall at 45 degrees to all sides
 module ir_cone() { translate([U16_X, BY + c + t + 0.01, z_pcb_top + 5.55]) rotate([90, 0, 0]) cylinder(d1 = 5.6 + 2 * 1.45, d2 = 5.6, h = 1.45, $fn = 120); }
 
-module frames_hood_add()  { fr_hood_add(FR); fr_hood_add(FR_OUT); tw_hood_add(TW); sw1_pad_hood(); }
-module frames_hood_cuts() { fr_hood_cuts(FR); fr_hood_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone(); }
+module frames_hood_add()  { fr_hood_add(FR); corner_hood(); fr_hood_add(FR_OUT); tw_hood_add(TW); sw1_pad_hood(); }
+module frames_hood_cuts() { fr_hood_cuts(FR); fr_hood_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone();
+  fr_box("T", SW2_X - 3.2, SW1_X + 8.6, -c - 0.25, -0.2, -3, 4.1);      // end of the pad of SW1 behind the base part of SW2: would be a film of 0.1 mm
+ }
+// Corner beside the XT60: the piece of the skirt behind the joint is deeper here, otherwise only a 0.2 mm splinter would be left in the rounded corner
+module corner_hood() { intersection() { fr_schuerze(["L", 92.96, 95.5, 4.2], [-0.3, 3.6, 5.7, 92.96, 95.5]); translate([0, 0, z_pcb_top]) linear_extrude(200) offset(delta = 0.2) cavity2d(); } }
+// Web between the DC socket and the XT60: the two bodies are only 1.17 mm apart, so the web is 0.80 mm thick (two print lines) with 0.185 mm of
+// clearance on each side. In the hood it continues inwards as a rib between the bodies, with 45 degree ends.
+web_u = [76.275, 77.075];
+module web_base() { fr_box("L", web_u[0], web_u[1], -c - t, -c, base_t - z_pcb_top, 4.1); }
+module web_hood() {
+  module pr(pts) { hull() for (q = pts) fr_box("L", web_u[0], web_u[1], q[0], q[0] + 0.001, q[1], q[1] + 0.001); }
+  fr_box("L", web_u[0], web_u[1], -c - t, -0.2, 4.3, 8.9);
+  pr([[-0.3, 0.3], [0.8, 0.3], [3.0, 2.5], [3.0, 8.6], [-0.3, 11.9]]);
+  pr([[-0.8, 8.0], [-0.8, 12.4], [-0.2, 11.8], [-0.2, 8.0]]);
+}
 module base_frames(tb = tabs) {
   difference() {
     union() { base(tb, base_walls); fr_base_add(FR); fr_base_add(FR_OUT); sw1_pad_base(); }
     fr_base_cuts(FR); fr_base_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone();
   }
+  web_base();
 }
 
-// Plug for the J11 opening with a notch for the cable (6 wires, bundle up to about d 4.5 mm). One of the two plugs is always fitted.
-cable_notch = [5.0, 5.0];        // width, depth from the upper edge
-module plug_cable() {
-  y = 15.24; h = cable_notch[1];
-  difference() {
-    blanking_plug(plug_wall, plug_h);
-    fr_y("R", -c - t - 1, 5) hull() { translate([y, plug_h - h + cable_notch[0] / 2]) circle(d = cable_notch[0]); translate([y - cable_notch[0] / 2, plug_h]) square([cable_notch[0], 5]); }
-  }
-}
-module plug_cable_print() { translate([0, 0, BX + c + t]) rotate([0, 90, 0]) plug_cable(); }
+// Plugs for the J11 opening, held in two rails of the lid (one of them is always fitted): closed, or with a notch for the cable
+// (6 wires, bundle up to about d 4.5 mm). The notch is open downwards: the lid with the plug comes down over the cable.
+j11_plug  = ["R", 7.0, 24.0, -0.3, 16.0, 1];     // side, cutout from, to, top edge of the base wall, top of the cutout, snap hook at the upper end
+j11_notch = [15.24, 5.0, 4.7];                   // centre, width, upper edge above the board
 
 // Supports from the lid onto XT60 and DC socket: two ribs each across the wall, joined to the wall, 6 mm deep.
 // They fit all board revisions (the sockets are only moved outwards) and lie to the left of the lid slots (which start at x = 8).
@@ -124,14 +132,14 @@ wall_slots = [
 ];
 label = [];   // no label on the lid; entry format: ["text", x, y, size]
 
-module lid_flat_part() { difference() { lid_flat_raw(); if (p25) j11_free(); } }
+module lid_flat_part() { difference() { lid_flat_raw(); if (p25) j11_free(); } ph_hood_add(j11_plug); web_hood(); }
 module lid_flat_raw() {
   hood(H_flat, openings, concat(term_screws, leds, mic),
        lid_slots = [[8, 66, 40, 85], [52, 40, 66, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
        wall_slots = wall_slots, label = label, supports = supports) { frames_hood_add(); frames_hood_cuts(); }
 }
 
-module lid_fan_part() { difference() { lid_fan_raw(); if (p25) j11_free(); } }
+module lid_fan_part() { difference() { lid_fan_raw(); if (p25) j11_free(); } ph_hood_add(j11_plug); web_hood(); }
 module lid_fan_raw() {
   Ht = z_pcb_top + H_fan + top_t;
   fp = fan + 0.5; fw = 1.4;
@@ -154,8 +162,8 @@ if (part == "lid_flat")        print_pose(H_flat) lid_flat_part();
 if (part == "lid_fan")      print_pose(H_fan) lid_fan_part();
 if (part == "light_pipe_flat")   light_pipe(H_flat + top_t - 1.1);
 if (part == "light_pipe_fan") light_pipe(H_fan + top_t - 1.1);
-if (part == "plug_cable")       plug_cable_print();
-if (part == "plug")             blanking_plug_print(plug_wall, plug_h);
+if (part == "plug_cable")       ph_plug_print(j11_plug, j11_notch);
+if (part == "plug")             ph_plug_print(j11_plug);
 
 // ---- Wall-socket frame (mounting without drilling): base without mounting tabs + flat frame plate extending upwards ----
 st_opening      = 72.5;   // square opening: metal ring of the wall socket (standard grid 71 mm) + 0.75 mm clearance per side
@@ -170,15 +178,15 @@ st_cable     = [B / 2, 14];   // cable passage under the cover frame: centre x (
 st_side_h   = 8.0;    // side channel: the tunnel runs around the corner and down the left side to the bottom edge; clear height there.
                        // Roof outside 9.2 mm -> stays below the plugs of XT60 and DC socket (board top side at 9.6 mm). 0 = tunnel ends at the top left
 if (part == "base_socket") { base_frames([]); wall_socket_frame(st_opening, st_cover, st_gap, st_thickness, cable = st_cable, tunnel_h = st_channel_h, side_h = st_side_h); }
-if (part == "all") { base_frames(); translate([0, 0, 0]) %lid_flat_part(); color("orange") blanking_plug(plug_wall, plug_h); translate([120, 0, 0]) lid_fan_part(); }
+if (part == "all") { base_frames(); translate([0, 0, 0]) %lid_flat_part(); color("orange") ph_plug(j11_plug); translate([120, 0, 0]) lid_fan_part(); }
 // --- preview and checks only ---
 if (part == "fitted_lid")  lid_flat_part();
-if (part == "fitted_plug_cable") plug_cable();
-if (part == "fitted_plug") blanking_plug(plug_wall, plug_h);
+if (part == "fitted_plug_cable") ph_plug(j11_plug, j11_notch);
+if (part == "fitted_plug") ph_plug(j11_plug);
 if (part == "board")        translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R);
 if (part == "check_base_lid")  intersection() { base_frames(); lid_flat_part(); }
 if (part == "check_base_fan") intersection() { base_frames(); lid_fan_part(); }
-if (part == "check_plug")       intersection() { blanking_plug(plug_wall, plug_h); union() { base_frames(); lid_flat_part(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } }
+if (part == "check_plug")       intersection() { ph_plug(j11_plug); union() { base_frames(); lid_flat_part(); translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); } }
 if (part == "check_socket_lid") intersection() { union() { base_frames([]); wall_socket_frame(st_opening, st_cover, st_gap, st_thickness, cable = st_cable, tunnel_h = st_channel_h, side_h = st_side_h); } lid_flat_part(); }
 if (part == "check_base_board") intersection() { base_frames(); translate([0, 0, z_pcb_bot + 0.01]) linear_extrude(pcb_t + 30) rsq(0, 0, B, B, R); }
 module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) rsq(0, 0, B, B, R); }
@@ -196,6 +204,6 @@ module connectors_() {
 }
 if (part == "check_plugs")       intersection() { union() { base_frames(); lid_flat_part(); } connectors_(); }
 if (part == "check_plugs_fan") intersection() { union() { base_frames(); lid_fan_part(); } connectors_(); }
-if (part == "view")       { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "view")       { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); color("DarkOrange") ph_plug(j11_plug); }
 if (part == "view_nolid")  { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color([0.72, 0.73, 0.76]) lid_flat_part(); }
-if (part == "view_open") { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color("DarkOrange") blanking_plug(plug_wall, plug_h); }
+if (part == "view_open") { color([0.30, 0.45, 0.70]) base_frames(); color("SeaGreen") pcb_body_(); color("DarkOrange") ph_plug(j11_plug); }
