@@ -11,6 +11,48 @@ Continuous current: 2.5 A at an ambient temperature of up to 25 °C, lying free 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+## Suitable devices
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="../../images/devices/phone.svg" width="36" height="36" alt="Phone"><br><sub>Phone</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/tablet.svg" width="36" height="36" alt="Tablet"><br><sub>Tablet</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/single-board.svg" width="36" height="36" alt="Single-board computer, small device"><br><sub>Single-board computer, small device</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-small.svg" width="36" height="36" alt="Small laptop"><br><sub>Small laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-small.svg" width="36" height="36" alt="Small laptop"><br><sub>Small laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-large.svg" width="36" height="36" alt="Large laptop"><br><sub>Large laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/monitor-dock.svg" width="36" height="36" alt="Monitor or dock"><br><sub>Monitor or dock</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-large.svg" width="36" height="36" alt="Large laptop"><br><sub>Large laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-gaming.svg" width="36" height="36" alt="Gaming laptop, workstation"><br><sub>Gaming laptop, workstation</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top">up to 20&nbsp;W<br><sub>9&nbsp;V, 2.22&nbsp;A</sub></td>
+<td align="center" valign="top">up to 30&nbsp;W<br><sub>15&nbsp;V, 2&nbsp;A</sub></td>
+<td align="center" valign="top">up to 15&nbsp;W<br><sub>5&nbsp;V, 3&nbsp;A</sub></td>
+<td align="center" valign="top">up to 45&nbsp;W<br><sub>20&nbsp;V, 2.25&nbsp;A</sub></td>
+<td align="center" valign="top">up to 60&nbsp;W<br><sub>20&nbsp;V, 3&nbsp;A</sub></td>
+<td align="center" valign="top">up to 65&nbsp;W<br><sub>20&nbsp;V, 3.25&nbsp;A</sub></td>
+<td align="center" valign="top">up to 65&nbsp;W<br><sub>20&nbsp;V, 3.25&nbsp;A</sub></td>
+<td align="center" valign="top">up to 100&nbsp;W<br><sub>20&nbsp;V, 5&nbsp;A</sub></td>
+<td align="center" valign="top">140 to 240&nbsp;W<br><sub>28&nbsp;V, 5&nbsp;A<br>48&nbsp;V, 5&nbsp;A</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">✅</td>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">❌</td>
+<td align="center" valign="top">❌</td>
+<td align="center" valign="top">❌</td>
+<td align="center" valign="top">❌</td>
+</tr>
+</table>
+
+<sub>✅ suits · ⚠️ limited: often works, can switch off when it is warm · ❌ does not suit: the Guard switches off or is not made for the voltage</sub>
+
+<sub>The largest current on the label of the power supply decides, not the power in watts: the Guard switches off above its limit, it does not reduce the current. A power supply with 9 V and 3 A (27 W), for example, counts as 3 A. The devices are typical examples. All values are calculated for 25 °C ambient temperature, not measured. Guard 60 ECO: in the closed enclosure, about 2.0 A continuous.</sub>
+
 ## Newest revision
 
 <table>
@@ -113,6 +155,48 @@ Dauerstrom: 2,5 A bei einer Umgebungstemperatur bis 25 °C, frei liegend mit üb
 > **⚠️ Warnung**
 >
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+## Geeignete Geräte
+
+<table>
+<tr>
+<td align="center" valign="top"><img src="../../images/devices/phone.svg" width="36" height="36" alt="Smartphone"><br><sub>Smartphone</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/tablet.svg" width="36" height="36" alt="Tablet"><br><sub>Tablet</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/single-board.svg" width="36" height="36" alt="Einplatinenrechner, kleines Gerät"><br><sub>Einplatinenrechner, kleines Gerät</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-small.svg" width="36" height="36" alt="Kleiner Laptop"><br><sub>Kleiner Laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-small.svg" width="36" height="36" alt="Kleiner Laptop"><br><sub>Kleiner Laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-large.svg" width="36" height="36" alt="Großer Laptop"><br><sub>Großer Laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/monitor-dock.svg" width="36" height="36" alt="Monitor oder Dock"><br><sub>Monitor oder Dock</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-large.svg" width="36" height="36" alt="Großer Laptop"><br><sub>Großer Laptop</sub></td>
+<td align="center" valign="top"><img src="../../images/devices/laptop-gaming.svg" width="36" height="36" alt="Gaming-Laptop, Workstation"><br><sub>Gaming-Laptop, Workstation</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top">bis 20&nbsp;W<br><sub>9&nbsp;V, 2,22&nbsp;A</sub></td>
+<td align="center" valign="top">bis 30&nbsp;W<br><sub>15&nbsp;V, 2&nbsp;A</sub></td>
+<td align="center" valign="top">bis 15&nbsp;W<br><sub>5&nbsp;V, 3&nbsp;A</sub></td>
+<td align="center" valign="top">bis 45&nbsp;W<br><sub>20&nbsp;V, 2,25&nbsp;A</sub></td>
+<td align="center" valign="top">bis 60&nbsp;W<br><sub>20&nbsp;V, 3&nbsp;A</sub></td>
+<td align="center" valign="top">bis 65&nbsp;W<br><sub>20&nbsp;V, 3,25&nbsp;A</sub></td>
+<td align="center" valign="top">bis 65&nbsp;W<br><sub>20&nbsp;V, 3,25&nbsp;A</sub></td>
+<td align="center" valign="top">bis 100&nbsp;W<br><sub>20&nbsp;V, 5&nbsp;A</sub></td>
+<td align="center" valign="top">140 bis 240&nbsp;W<br><sub>28&nbsp;V, 5&nbsp;A<br>48&nbsp;V, 5&nbsp;A</sub></td>
+</tr>
+<tr>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">✅</td>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">⚠️</td>
+<td align="center" valign="top">❌</td>
+<td align="center" valign="top">❌</td>
+<td align="center" valign="top">❌</td>
+<td align="center" valign="top">❌</td>
+</tr>
+</table>
+
+<sub>✅ geeignet · ⚠️ eingeschränkt: funktioniert oft, kann bei Wärme abschalten · ❌ nicht geeignet: Der Guard schaltet ab oder ist nicht für die Spannung ausgelegt</sub>
+
+<sub>Entscheidend ist der größte Strom auf dem Netzteil, nicht die Leistung in Watt: Über seiner Grenze schaltet der Guard ab, er verringert den Strom nicht. Ein Netzteil mit 9 V und 3 A (27 W) zählt zum Beispiel als 3 A. Die Geräte sind typische Beispiele. Alle Werte sind für 25 °C Umgebungstemperatur gerechnet, nicht gemessen. Guard 60 ECO: im geschlossenen Gehäuse, etwa 2,0 A Dauerstrom.</sub>
 
 ## Neueste Fassung
 

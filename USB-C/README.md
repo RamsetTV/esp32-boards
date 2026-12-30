@@ -76,6 +76,24 @@ The Smart Hub is a USB-C hub with four ports. It distributes the power of one US
 
 </details>
 
+## Which device suits which Guard
+
+| | Device, largest power | Label of the power supply | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
+|:---:|---|:---:|:---:|:---:|:---:|:---:|
+| <img src="../images/devices/phone.svg" width="36" height="36" alt="Phone"> | **Phone**<br>up to 20&nbsp;W | 9&nbsp;V, 2.22&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/tablet.svg" width="36" height="36" alt="Tablet"> | **Tablet**<br>up to 30&nbsp;W | 15&nbsp;V, 2&nbsp;A | ✅ | ✅ | ✅ | ✅ |
+| <img src="../images/devices/single-board.svg" width="36" height="36" alt="Single-board computer, small device"> | **Single-board computer, small device**<br>up to 15&nbsp;W | 5&nbsp;V, 3&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/laptop-small.svg" width="36" height="36" alt="Small laptop"> | **Small laptop**<br>up to 45&nbsp;W | 20&nbsp;V, 2.25&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/laptop-small.svg" width="36" height="36" alt="Small laptop"> | **Small laptop**<br>up to 60&nbsp;W | 20&nbsp;V, 3&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/laptop-large.svg" width="36" height="36" alt="Large laptop"> | **Large laptop**<br>up to 65&nbsp;W | 20&nbsp;V, 3.25&nbsp;A | ❌ | ❌ | ✅ | ✅ |
+| <img src="../images/devices/monitor-dock.svg" width="36" height="36" alt="Monitor or dock"> | **Monitor or dock**<br>up to 65&nbsp;W | 20&nbsp;V, 3.25&nbsp;A | ❌ | ❌ | ✅ | ✅ |
+| <img src="../images/devices/laptop-large.svg" width="36" height="36" alt="Large laptop"> | **Large laptop**<br>up to 100&nbsp;W | 20&nbsp;V, 5&nbsp;A | ❌ | ❌ | ⚠️ | ⚠️ |
+| <img src="../images/devices/laptop-gaming.svg" width="36" height="36" alt="Gaming laptop, workstation"> | **Gaming laptop, workstation**<br>140 to 240&nbsp;W | 28&nbsp;V, 5&nbsp;A<br>48&nbsp;V, 5&nbsp;A | ❌ | ❌ | ❌ | ⚠️ |
+
+<sub>✅ suits · ⚠️ limited: often works, can switch off when it is warm · ❌ does not suit: the Guard switches off or is not made for the voltage</sub>
+
+<sub>The largest current on the label of the power supply decides, not the power in watts: the Guard switches off above its limit, it does not reduce the current. A power supply with 9 V and 3 A (27 W), for example, counts as 3 A. The devices are typical examples. All values are calculated for 25 °C ambient temperature, not measured. Guard 60 and Guard 60 ECO: in the closed enclosure, about 2.0 A continuous. Guard 100 and Guard 240: with the heatsinks and the running fan.</sub>
+
 ## Comparison of the USB-C Guards
 
 The values are design values of the revisions in the table and have not been measured on a board.
@@ -295,6 +313,24 @@ Der Smart Hub ist ein USB-C-Hub mit vier Ports. Er verteilt die Leistung eines U
 | [Smart Hub](Smart-Hub/README.md#deutsch) | Hub mit vier USB-C-Ports (5 V), versorgt aus einem USB-C-Netzteil (bis 20 V), USB 3.2 Gen 1 für einen Computer, 100 × 100 mm, mit Lüfter | Fassung V1.0.0 mit dem Status Entwurf. |
 
 </details>
+
+## Welches Gerät passt zu welchem Guard
+
+| | Gerät, größte Leistung | Aufdruck des Netzteils | Guard 60 ECO | Guard 60 | Guard 100 | Guard 240 |
+|:---:|---|:---:|:---:|:---:|:---:|:---:|
+| <img src="../images/devices/phone.svg" width="36" height="36" alt="Smartphone"> | **Smartphone**<br>bis 20&nbsp;W | 9&nbsp;V, 2,22&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/tablet.svg" width="36" height="36" alt="Tablet"> | **Tablet**<br>bis 30&nbsp;W | 15&nbsp;V, 2&nbsp;A | ✅ | ✅ | ✅ | ✅ |
+| <img src="../images/devices/single-board.svg" width="36" height="36" alt="Einplatinenrechner, kleines Gerät"> | **Einplatinenrechner, kleines Gerät**<br>bis 15&nbsp;W | 5&nbsp;V, 3&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/laptop-small.svg" width="36" height="36" alt="Kleiner Laptop"> | **Kleiner Laptop**<br>bis 45&nbsp;W | 20&nbsp;V, 2,25&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/laptop-small.svg" width="36" height="36" alt="Kleiner Laptop"> | **Kleiner Laptop**<br>bis 60&nbsp;W | 20&nbsp;V, 3&nbsp;A | ⚠️ | ⚠️ | ✅ | ✅ |
+| <img src="../images/devices/laptop-large.svg" width="36" height="36" alt="Großer Laptop"> | **Großer Laptop**<br>bis 65&nbsp;W | 20&nbsp;V, 3,25&nbsp;A | ❌ | ❌ | ✅ | ✅ |
+| <img src="../images/devices/monitor-dock.svg" width="36" height="36" alt="Monitor oder Dock"> | **Monitor oder Dock**<br>bis 65&nbsp;W | 20&nbsp;V, 3,25&nbsp;A | ❌ | ❌ | ✅ | ✅ |
+| <img src="../images/devices/laptop-large.svg" width="36" height="36" alt="Großer Laptop"> | **Großer Laptop**<br>bis 100&nbsp;W | 20&nbsp;V, 5&nbsp;A | ❌ | ❌ | ⚠️ | ⚠️ |
+| <img src="../images/devices/laptop-gaming.svg" width="36" height="36" alt="Gaming-Laptop, Workstation"> | **Gaming-Laptop, Workstation**<br>140 bis 240&nbsp;W | 28&nbsp;V, 5&nbsp;A<br>48&nbsp;V, 5&nbsp;A | ❌ | ❌ | ❌ | ⚠️ |
+
+<sub>✅ geeignet · ⚠️ eingeschränkt: funktioniert oft, kann bei Wärme abschalten · ❌ nicht geeignet: Der Guard schaltet ab oder ist nicht für die Spannung ausgelegt</sub>
+
+<sub>Entscheidend ist der größte Strom auf dem Netzteil, nicht die Leistung in Watt: Über seiner Grenze schaltet der Guard ab, er verringert den Strom nicht. Ein Netzteil mit 9 V und 3 A (27 W) zählt zum Beispiel als 3 A. Die Geräte sind typische Beispiele. Alle Werte sind für 25 °C Umgebungstemperatur gerechnet, nicht gemessen. Guard 60 und Guard 60 ECO: im geschlossenen Gehäuse, etwa 2,0 A Dauerstrom. Guard 100 und Guard 240: mit den Kühlkörpern und laufendem Lüfter.</sub>
 
 ## Vergleich der USB-C Guards
 
