@@ -15,16 +15,16 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.6/README.md">V2.8.6</a></td><td align="center">2026‑12‑29</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.8.6/schematic/">Schematic</a> · <a href="V2.8.6/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.6/firmware/README.md">Firmware</a> · <a href="V2.8.6/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V2.8.7/README.md">V2.8.7</a></td><td align="center">2026‑12‑30</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.8.7/schematic/">Schematic</a> · <a href="V2.8.7/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.7/firmware/README.md">Firmware</a> · <a href="V2.8.7/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Mini_V2.8.6_3d.png" alt="3D view of the LED-Controller Mini V2.8.6" width="640">
+<img src="../images/LED-Controller-Mini_V2.8.7_3d.png" alt="3D view of the LED-Controller Mini V2.8.7" width="640">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.8.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.8.7 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -90,6 +90,7 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 | [V2.8.4](V2.8.4/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.8.1), enclosure (as in V2.8.1), schematic | wider copper rings of seven vias; no print on pads; circuit and parts as in V2.8.3 |
 | [V2.8.5](V2.8.5/README.md) | 2026‑12‑28 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.8.1), schematic | main fuse 7.5 A and 6 A in total printed on the board; the firmware limits the measured current to 6 A; circuit, parts and copper as in V2.8.4 |
 | [V2.8.6](V2.8.6/README.md) | 2026‑12‑29 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.8.1), schematic | copper at the transition from track to pad as wide as the track at Q11 and C5; circuit, parts and firmware as in V2.8.5 |
+| [V2.8.7](V2.8.7/README.md) | 2026‑12‑30 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.8.6), schematic | connections of the infrared receiver at J4 assigned so that it looks through the window of the enclosure; parts and firmware as in V2.8.6 |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -103,9 +104,9 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 
 **Electronic fuse in the 5 V supply (from V2.8.2):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed.
 
-V2.8.6 is the current revision; the number V2.7.0 was not published. The open points of V2.8.6 are listed on the [page of V2.8.6](V2.8.6/README.md#open-points).
+V2.8.7 is the current revision; the number V2.7.0 was not published. The open points of V2.8.7 are listed on the [page of V2.8.7](V2.8.7/README.md#open-points).
 
-**V2.8.3:** use of V2.8.6 is recommended for a new order: the copper rings of seven vias are wider, and no print lies on the pads.
+**V2.8.3:** use of V2.8.7 is recommended for a new order: the copper rings of seven vias are wider, and no print lies on the pads.
 
 **V2.8.2:** the output capacitor C73 of the 5 V regulator is connected only at the corner of its pad, and the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Manufacturing this revision is not recommended; both points are corrected in V2.8.3.
 
@@ -178,8 +179,8 @@ The firmware is WLED. Every revision folder contains a `firmware` folder with th
 
 - The manufacturing data are exports of the design from EasyEDA Pro. They have not been verified by a production run. Each of these folders states this in a README.
 - V2.1.0 to V2.6.0: the placement file (CPL) lists all 94 parts. The BOM lists 83 parts. The following 11 parts are missing in the BOM: the fuse holders F1, F3 and F4, the DC socket J2, the socket strips J8 and J9 for the microphone, the pin header J11, the output terminals J12 and J13, the slide switch SW1 and the push button SW2. The CPL file names these parts. All of them are through-hole parts, which are excluded from the BOM in the design.
-- Schematics as PDF exist for V2.1.0, V2.2.0, V2.3.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 and V2.8.6. No schematic has been drawn for V2.4.0, V2.5.0 and V2.6.0. V2.4.0 and V2.6.0 do not change the circuit; they move connectors on the board. V2.5.0 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
-- The documents of V2.1.0 to V2.6.0 are in German; the documents of V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 and V2.8.6 are in English.
+- Schematics as PDF exist for V2.1.0, V2.2.0, V2.3.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 and V2.8.7. No schematic has been drawn for V2.4.0, V2.5.0 and V2.6.0. V2.4.0 and V2.6.0 do not change the circuit; they move connectors on the board. V2.5.0 uses a different USB-C socket (HX TYPE-C 16P L10.0 instead of TYPE-C-31-M-12).
+- The documents of V2.1.0 to V2.6.0 are in German; the documents of V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 and V2.8.7 are in English.
 - Technical documentation: (coming soon)
 - 3D-printed enclosure: folder [`enclosure/`](enclosure/README.md) (design)
 - Soldering and commissioning guide: (coming soon)
@@ -207,16 +208,16 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.6/README.md#deutsch">V2.8.6</a></td><td align="center">29.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.6/schematic/">Schaltplan</a> · <a href="V2.8.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.6/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.6/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V2.8.7/README.md#deutsch">V2.8.7</a></td><td align="center">30.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.7/schematic/">Schaltplan</a> · <a href="V2.8.7/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.7/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.7/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Mini_V2.8.6_3d.png" alt="3D-Ansicht des LED-Controllers Mini V2.8.6" width="640">
+<img src="../images/LED-Controller-Mini_V2.8.7_3d.png" alt="3D-Ansicht des LED-Controllers Mini V2.8.7" width="640">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.8.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.8.7 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -282,6 +283,7 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 | [V2.8.4](V2.8.4/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.8.1), Gehäuse (wie V2.8.1), Schaltplan | breitere Kupferringe an sieben Vias; kein Aufdruck auf Pads; Schaltung und Bauteile wie bei der V2.8.3 |
 | [V2.8.5](V2.8.5/README.md#deutsch) | 28.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.8.1), Schaltplan | Hauptsicherung 7,5 A und 6 A gesamt auf der Platine aufgedruckt; die Firmware begrenzt den gemessenen Strom auf 6 A; Schaltung, Bauteile und Kupfer wie bei der V2.8.4 |
 | [V2.8.6](V2.8.6/README.md#deutsch) | 29.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.8.1), Schaltplan | Kupfer am Übergang von der Bahn zum Pad an Q11 und C5 so breit wie die Bahn; Schaltung, Bauteile und Firmware wie bei der V2.8.5 |
+| [V2.8.7](V2.8.7/README.md#deutsch) | 30.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.8.6), Schaltplan | Anschlüsse des Infrarot-Empfängers an J4 so belegt, dass er durch das Fenster des Gehäuses schaut; Bauteile und Firmware wie bei der V2.8.6 |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -295,9 +297,9 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 
 **Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.2):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist.
 
-V2.8.6 ist die aktuelle Fassung; die Nummer V2.7.0 wurde nicht veröffentlicht. Die offenen Punkte der V2.8.6 stehen auf der [Seite der V2.8.6](V2.8.6/README.md#deutsch).
+V2.8.7 ist die aktuelle Fassung; die Nummer V2.7.0 wurde nicht veröffentlicht. Die offenen Punkte der V2.8.7 stehen auf der [Seite der V2.8.7](V2.8.7/README.md#deutsch).
 
-**V2.8.3:** Für eine neue Bestellung wird die V2.8.6 empfohlen: Die Kupferringe von sieben Vias sind breiter, und auf den Pads liegt kein Aufdruck.
+**V2.8.3:** Für eine neue Bestellung wird die V2.8.7 empfohlen: Die Kupferringe von sieben Vias sind breiter, und auf den Pads liegt kein Aufdruck.
 
 **V2.8.2:** Der Ausgangskondensator C73 des 5-V-Reglers ist nur an der Ecke seines Pads angeschlossen, und die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Die Fertigung dieser Fassung wird nicht empfohlen; beide Punkte sind in der V2.8.3 behoben.
 
@@ -370,8 +372,8 @@ Die Firmware ist WLED. Jeder Fassungsordner enthält einen Ordner `firmware` mit
 
 - Die Fertigungsdaten sind Exporte des Entwurfs aus EasyEDA Pro. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - V2.1.0 bis V2.6.0: Die Bestückungsdatei (CPL) enthält alle 94 Bauteile. Die BOM enthält 83 Bauteile. Die folgenden 11 Bauteile fehlen in der BOM: die Sicherungshalter F1, F3 und F4, die DC-Buchse J2, die Buchsenleisten J8 und J9 für das Mikrofon, die Stiftleiste J11, die Ausgangsklemmen J12 und J13, der Schiebeschalter SW1 und der Taster SW2. Die CPL-Datei nennt diese Bauteile. Alle sind bedrahtete Bauteile, die im Entwurf von der BOM ausgenommen sind.
-- Schaltpläne als PDF gibt es für V2.1.0, V2.2.0, V2.3.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5 und V2.8.6. Für V2.4.0, V2.5.0 und V2.6.0 ist kein Schaltplan gezeichnet. V2.4.0 und V2.6.0 ändern die Schaltung nicht, sondern versetzen Anschlüsse auf der Platine. V2.5.0 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
-- Die Dokumente der V2.1.0 bis V2.6.0 sind in deutscher Sprache, die der V2.8.0, der V2.8.1, der V2.8.2, der V2.8.3, der V2.8.4, der V2.8.5 und der V2.8.6 in englischer Sprache.
+- Schaltpläne als PDF gibt es für V2.1.0, V2.2.0, V2.3.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6 und V2.8.7. Für V2.4.0, V2.5.0 und V2.6.0 ist kein Schaltplan gezeichnet. V2.4.0 und V2.6.0 ändern die Schaltung nicht, sondern versetzen Anschlüsse auf der Platine. V2.5.0 verwendet eine andere USB-C-Buchse (HX TYPE-C 16P L10.0 statt TYPE-C-31-M-12).
+- Die Dokumente der V2.1.0 bis V2.6.0 sind in deutscher Sprache, die der V2.8.0, der V2.8.1, der V2.8.2, der V2.8.3, der V2.8.4, der V2.8.5, der V2.8.6 und der V2.8.7 in englischer Sprache.
 - Technische Dokumentation: (folgt)
 - 3D-gedrucktes Gehäuse: Ordner [`enclosure/`](enclosure/README.md#deutsch) (Entwurf)
 - Löt- und Inbetriebnahme-Anleitung: (folgt)
