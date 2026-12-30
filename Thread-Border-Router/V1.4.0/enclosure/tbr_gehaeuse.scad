@@ -95,10 +95,10 @@ function wslots(l) = [for (w = l) (w[0] == "B" || w[0] == "T") ? [w[0], px(w[1])
 
 // ---------------- Closed frames, supports (library frame) ----------------
 // USB-C: the shell ends flush with the outer wall face (0.01 mm behind it)
-fr_list = [["B", px(USB_C) - 7, px(USB_C) + 7, 1.68, [fr_usb_hx(px(USB_C))], 0, 0, [-0.3, 0.8, 3.18], 0, [1, 1]]];
-// RJ45: body 16 x 13.95, joint 7 mm above the board, behind the face 1.3 mm wider for the shield springs
-fr_rj = ["B", px(RJ45_C) - 11.2, px(RJ45_C) + 11.2, 7, [["eck", px(RJ45_C), 0, fr_rj45[0], fr_rj45[1], 0, [fr_rj45[2]]]], rj45_front, 0, [-0.3, 0.8, 8.5], 0, [1, 1]];
-frames = concat(fr_list, [fr_rj]);
+fr_list = [["B", px(USB_C) - 7, px(USB_C) + 7, 1.68, [fr_usb_hx(px(USB_C))], 0, 0, [-0.3, 0.9, 3.18], 0, [1, 1]]];      // skirt behind the joint 1.2 mm thick
+// RJ45: body 16 x 13.95, joint 7 mm above the board; room for the shield springs beside and above the socket: fr_schraeg in rahmen_lib.scad
+rj_e = ["B", px(RJ45_C) - 11.2, px(RJ45_C) + 11.2, 7, [fr_rj(px(RJ45_C))], rj45_front, 0, [-0.3, 0.9, 8.5], 0, [1, 1]];
+frames = concat(fr_list, [rj_e]);
 // Supports of the library cs_rj45_hy931147c: same socket, further out
 cs_rj45_front  = -2.80;                            // = rj45_front (numbers, because the library values are replaced before rj45_front is set)
 cs_rj45_rear   = -2.80 + 21.60;
@@ -172,9 +172,10 @@ module q_(x0, x1, y0, y1, z0, z1) { translate([x0, y0, z_pcb_top + z0]) cube([x1
 module parts_() {
   fr_y("B", -2.79, 7.21) fr_2d(fr_usb_hx(USB_C), 0);                              // J1 shell 8.94 x 3.26
   q_(RJ45_C - 8.0, RJ45_C + 8.0, rj45_front, rj45_front + 21.6, 0, 13.95);                          // J3 body (21.60 / 13.95 max)
-  for (s = [0.05 : 0.25 : 5.8]) let(f = s < 3.07 ? 1 - pow(1 - s / 3.07, 2) : 1)                 // J3 shield springs: arcs from the front edge, highest
-    q_(RJ45_C - 8 - 0.99 * f, RJ45_C + 8 + 0.99 * f, rj45_front + s, rj45_front + 0.25 + s, 0, 13.95 + 1.26 * f);   // point 3.07 behind it (read from the drawing);
-                                                                                  // nominal 17.98 / 15.21, +0.5 mm at most: the spring then yields
+  // J3 shield springs, largest size of the drawing REV.A/1 (see fr_schraeg in rahmen_lib.scad): [depth behind the face, distance from the body]; heights and widths with +-0.6 / +-0.35 mm
+  sp_ = function(a, q) concat([[0, -0.1]], [for (x = [0 : 0.2 : 3.4]) [x, a - q * pow(3.4 - x, 2)]], [[6.7, 0.9], [6.7, -0.1]]);
+  for (z = [2.3, 8.05]) translate([RJ45_C, rj45_front, z_pcb_top + z]) linear_extrude(3.7) for (s = [1, -1]) scale([s, 1]) translate([8.0, 0]) polygon([for (q = sp_(1.24, 0.107)) [q[1], q[0]]]);
+  for (s = [1, -1]) translate([RJ45_C + s * 3 - 1.99, rj45_front, z_pcb_top + 13.95]) rotate([90, 0, 90]) linear_extrude(3.98) polygon(sp_(1.76, 0.152));   // 0.01 mm less per side: the largest spring is exactly as wide as its pocket
   q_(29.4 - 7.66, 29.4 + 7.66, 16.5 - 11.305, 16.5 + 11.305, 0, 13.90);           // U2 DP9900MTB keep-out J 22.61 x K 15.32 x L 13.90
   q_(16.56 - 16.39, 16.56 + 9.11, 53.7 - 9.0, 53.7 + 9.0, 0, 3.25);               // U5 WROOM-1 18 x 25.5 x 3.25 (3.1 +0.15), turned 90 deg
   q_(48.83 - 6.25, 48.83 + 6.25, 55.45 - 6.6, 55.45 + 6.6, 0, 2.55);              // U9 MINI-1U 12.5 x 13.2 x 2.55 (2.4 +0.15)
