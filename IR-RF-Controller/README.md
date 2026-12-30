@@ -28,7 +28,7 @@ Radio (433 and 868 MHz) and infrared with 8 LEDs, soldered ESP32 module, supply 
 The Dev is not recommended for new builds. Its files stay online.
 
 > [!WARNING]
-> **Prototypes, work in progress.** Only revision V1.1.0 is verified in hardware (partly). It has faults; they are listed on the page of the [Dev](Dev/README.md#known-issues) and are corrected in the newer revisions. All other revisions of the Dev have the status design.
+> **Prototypes, work in progress.** Only revision V1.1.0 is verified in hardware (partly). It has faults; they are listed on the [page of V1.1.0](Dev/V1.1.0/README.md#known-issues) and are corrected in the newer revisions. All other revisions of the Dev have the status design.
 
 <table>
 <tr>
@@ -55,7 +55,7 @@ Plug-in ESP32 DevKitC (38 pins), radio, infrared, DMX512 and relay, supply throu
 
 <a name="revisions" id="revisions"></a><a name="known-issues" id="known-issues"></a><a name="what-has-been-tested-on-v11" id="what-has-been-tested-on-v11"></a><a name="what-has-been-tested-on-v110" id="what-has-been-tested-on-v110"></a>
 
-On the page of the Dev: [revisions](Dev/README.md#revisions), [known issues](Dev/README.md#known-issues), [what has been tested on V1.1.0](Dev/README.md#what-has-been-tested-on-v110).
+On the page of the Dev: [revisions](Dev/README.md#revisions), [what has been tested on V1.1.0](Dev/README.md#what-has-been-tested-on-v110).
 
 <details>
 <summary><b>Names changed, older links</b></summary>
@@ -103,7 +103,7 @@ Die Dev ist für Neubauten nicht empfohlen. Ihre Dateien bleiben online.
 
 > **⚠️ Warnung**
 >
-> **Prototypen, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Sie hat Fehler; sie stehen auf der Seite der [Dev](Dev/README.md#deutsch) und sind in den neueren Fassungen korrigiert. Alle anderen Fassungen der Dev haben den Status Entwurf.
+> **Prototypen, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Sie hat Fehler; sie stehen auf der [Seite der V1.1.0](Dev/V1.1.0/README.md#bekannte-fehler) und sind in den neueren Fassungen korrigiert. Alle anderen Fassungen der Dev haben den Status Entwurf.
 
 <table>
 <tr>
@@ -128,7 +128,7 @@ Gestecktes ESP32 DevKitC (38 Pin), Funk, Infrarot, DMX512 und Relais, Versorgung
 </tr>
 </table>
 
-Die Fassungen, die bekannten Fehler der V1.1.0 und die Testergebnisse stehen auf der Seite der [Dev](Dev/README.md#deutsch).
+Die Fassungen und die Testergebnisse stehen auf der Seite der [Dev](Dev/README.md#deutsch).
 
 <details>
 <summary><b>Umbenennungen, ältere Links</b></summary>

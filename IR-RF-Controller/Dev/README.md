@@ -9,7 +9,7 @@ The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrare
 > [!WARNING]
 > **Discontinued.** The Dev is no longer developed and is not recommended for new builds. The successor with a soldered ESP32-S3 module, LAN and PoE is the [Multi-Controller Pro](../../Multi-Controller/Pro/README.md). A new, smaller IR-RF-Controller without DMX512 is in planning. The files of the revisions V1.1.0 to V2.8.3 stay online.
 >
-> **Prototype, work in progress.** Only revision V1.1.0 is verified in hardware (partly). V1.1.0 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
+> **Prototype, work in progress.** Only revision V1.1.0 is verified in hardware (partly). V1.1.0 has faults. They are listed on the [page of V1.1.0](V1.1.0/README.md#known-issues) and are corrected in the newer revisions. All newer revisions have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
 
 ## Last revision
 
@@ -87,7 +87,7 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 
 | Revision | Date | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Available here | Changes |
 |---|---|---|---|---|
-| [**V1.1.0**](V1.1.0/README.md) | 2026‑11‑02 | <img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> | schematic, manufacturing data (Gerber, BOM, CPL), firmware, enclosure | first revision; see "Known Issues" |
+| [**V1.1.0**](V1.1.0/README.md) | 2026‑11‑02 | <img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> | schematic, manufacturing data (Gerber, BOM, CPL), firmware, enclosure | first revision; [known issues](V1.1.0/README.md#known-issues) |
 | [V1.2.0](V1.2.0/README.md) | 2026‑11‑08 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | schematic, manufacturing data, firmware, enclosure | R7 changed to 56 Ω; antenna tracks revised; printing on the board extended |
 | [V1.3.0](V1.3.0/README.md) | 2026‑11‑18 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure | larger text printed on the board; pin names of the ESP32 module printed on the board |
 | [V1.4.0](V1.4.0/README.md) | 2026‑12‑13 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data, firmware, enclosure, schematic; assembly drawing (coming soon) | text printed on the board in English; larger copper-free zone below the antenna, also for a DevKitC with the wide module; smaller solder mask openings at the USB-C socket; larger pads at the 3.5 mm socket J7 |
@@ -115,53 +115,6 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 </table>
 
 The revisions V1.x and V2.x are two development lines. V1.3.0 continues the line of V1.1.0. V2.0.0 is a reworked design that starts from V1.3.0. The newest revision of the line V1 is [V1.4.0](V1.4.0/README.md).
-
-## Known Issues
-
-<a name="ir-fault-v2" id="ir-fault-v2"></a>
-
-**Infrared transmitter: continuous current after a fault (V2.0.0 to V2.8.3)**
-
-All values in this section are calculated, not measured.
-
-- **What happens:** all infrared LEDs are switched by the transistor Q1. If Q1 fails with a short circuit between drain and source, the LEDs carry current continuously, about 0.6 A in total and about 3 W. The same happens when a switched contact of the 3.5 mm socket J7 is connected to ground. The time limit of the firmware has no effect in this case, and the fuse at the input (fitted from V2.6.0) does not react, because the current is below its limit. A control signal that stays on does not cause this fault: the capacitor C19 separates it from the gate.
-- **Effect:** the resistors R6, R19 and R21 to R23 carry up to about 1.4 to 2.8 times their rated load and reach about 120 °C, up to about 160 °C in the unfavourable case (5.25 V, room temperature 35 °C). The infrared LEDs carry about 0.2 A continuously, twice their rated current, and reach about 115 °C to 135 °C, up to about 160 °C; their limit is 100 °C. The enclosure reaches about 85 °C at the screws next to the LEDs and at the LED openings, up to about 110 °C in the unfavourable case. This is above the softening temperature of ASA and ABS (about 100 °C, data sheet values). PETG (about 78 °C) and PLA soften earlier and are not suitable.
-- **How to recognise it:** the infrared LEDs light continuously. The camera of many phones shows this as a weak light. The board has to be disconnected from the supply in this case.
-
-What can be done on a board of these revisions:
-
-- **Without the infrared transmitter:** R6, R19, R22 and R7 are not fitted, or are removed. Then no current can flow through the infrared LEDs and the socket J7. The infrared receiver and all other functions are not affected.
-- **With a reduced range:** R6 is fitted with 39 Ω and R19, R21, R22 and R23 with 27 Ω (size 1206, 0.5 W), and R7 with 150 Ω (size 0603, 0.25 W). In case of the fault the current is then about 0.2 A, the LEDs carry less than 80 mA, and the resistors stay at or below about 105 °C. The range of the infrared transmitter falls to about 60 %.
-- **A fuse cannot be added afterwards** without cutting tracks: the resistors are connected to the 5 V track at separate points.
-
-<a name="ir-fault-v1" id="ir-fault-v1"></a>
-
-**Infrared transmitter and socket J7: continuous current after a fault (V1.1.0 to V1.4.0)**
-
-All values in this section are calculated, not measured.
-
-- **What happens:** the transistor Q1 is controlled directly by the ESP32. If Q1 fails with a short circuit, or if its control signal stays on, the infrared LEDs carry current continuously, about 0.11 A, up to about 0.17 A. This is above their rated current of 0.1 A. R6 is loaded with 0.13 W to 0.28 W (rated 0.1 W) and reaches about 60 °C, up to about 90 °C.
-- **With an infrared LED plugged into J7** the resistor R7 also carries current continuously. On V1.1.0 (22 Ω) it is loaded with 0.6 W to 0.7 W and reaches about 115 °C, up to about 150 °C. On V1.2.0 to V1.4.0 (56 Ω) it is loaded with 0.25 W to 0.29 W and reaches about 75 °C, up to about 105 °C.
-- **With the contacts of J7 short-circuited** (cable or plug faulty) R7 reaches about 175 °C on V1.1.0, up to about 215 °C, at 1.1 W to 1.3 W, and about 100 °C on V1.2.0 to V1.4.0, up to about 125 °C.
-
-What can be done:
-
-- Nothing stays plugged into J7 permanently.
-- If J7 is not used, R7 is not fitted or is removed.
-- If an external infrared LED is used, R7 is replaced with 150 Ω (size 0603, 0.25 W). With this value R7 stays within its rating even in case of the fault; the external LED then has a shorter range.
-- Without the infrared transmitter, R6 and R7 are not fitted or are removed.
-
-<a name="v11" id="v11"></a><a name="v110" id="v110"></a>
-
-<details>
-<summary><b>V1.1.0 (4)</b></summary>
-
-- **R7 at the socket for an external infrared transmitter (V1.1.0 to V1.3.0)** is loaded beyond its rating of 0.1 W when the board transmits with an external transmitter at this socket and a duty cycle of 50 %: about 0.30 W on V1.1.0 (22 Ω) and about 0.12 W on V1.2.0 and V1.3.0 (56 Ω). On V1.1.0 the socket is therefore used only for short transmissions, or R7 is replaced with a resistor of 56 Ω, size 0603, rated 0.25 W. On V1.2.0 and V1.3.0 a duty cycle of 25 % is sufficient (about 0.06 W). Corrected from V2.0.0 (56 Ω, 0.25 W).
-- **DMX transceiver ISO3082:** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s. In all tests so far, with short cables, it sent and received without errors. From V2.0.0 the design uses the ISO3088.
-- **U2 (LM66100) does not block reverse current.** U2 connects the 3.3 V supply of the board to the 3.3 V pin of the DevKit. The enable pin of U2 is connected to ground. According to the datasheet, the part blocks reverse current only if this pin is connected to its output. Corrected from V2.0.0.
-- **The power LED** is bright and cannot be switched off. From V2.1.0 it can be switched off.
-
-</details>
 
 <a name="what-has-been-tested-on-v11" id="what-has-been-tested-on-v11"></a>
 
@@ -205,7 +158,7 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 >
 > **Eingestellt.** Die Dev wird nicht mehr weiterentwickelt und ist für Neubauten nicht empfohlen. Der Nachfolger mit aufgelötetem ESP32-S3-Modul, LAN und PoE ist der [Multi-Controller Pro](../../Multi-Controller/Pro/README.md#deutsch). Ein neuer, kleinerer IR-RF-Controller ohne DMX512 ist in Planung. Die Dateien der Fassungen V1.1.0 bis V2.8.3 bleiben online.
 >
-> **Prototyp, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Die V1.1.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
+> **Prototyp, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Die V1.1.0 hat Fehler. Sie stehen auf der [Seite der V1.1.0](V1.1.0/README.md#bekannte-fehler) und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
 
 ## Letzte Fassung
 
@@ -283,7 +236,7 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 
 | Fassung | Datum | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Status&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Hier vorhanden | Änderungen |
 |---|---|---|---|---|
-| [**V1.1.0**](V1.1.0/README.md#deutsch) | 02.11.2026 | <img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware, Gehäuse | erste Fassung; siehe „Bekannte Fehler“ |
+| [**V1.1.0**](V1.1.0/README.md#deutsch) | 02.11.2026 | <img src="../../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> | Schaltplan, Fertigungsdaten (Gerber, BOM, CPL), Firmware, Gehäuse | erste Fassung; [bekannte Fehler](V1.1.0/README.md#bekannte-fehler) |
 | [V1.2.0](V1.2.0/README.md#deutsch) | 08.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Schaltplan, Fertigungsdaten, Firmware, Gehäuse | R7 auf 56 Ω geändert; Antennenleitungen überarbeitet; Aufdruck ergänzt |
 | [V1.3.0](V1.3.0/README.md#deutsch) | 18.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse | größere Beschriftung auf der Platine; Pin-Namen des ESP32-Moduls auf der Platine aufgedruckt |
 | [V1.4.0](V1.4.0/README.md#deutsch) | 13.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten, Firmware, Gehäuse, Schaltplan; Bestückungsplan (folgt) | Aufdruck auf der Platine englisch; größere kupferfreie Zone unter der Antenne, auch für ein DevKitC mit dem breiten Modul; kleinere Lötstopplack-Öffnungen an der USB-C-Buchse; größere Pads an der 3,5-mm-Buchse J7 |
@@ -311,53 +264,6 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </table>
 
 Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3.0 führt die Linie der V1.1.0 fort. Die V2.0.0 ist ein überarbeiteter Entwurf, der von der V1.3.0 ausgeht. Die neueste Fassung der Linie V1 ist die [V1.4.0](V1.4.0/README.md#deutsch).
-
-## Bekannte Fehler
-
-<a name="ir-fault-v2-de" id="ir-fault-v2-de"></a>
-
-**Infrarot-Sender: Dauerstrom nach einem Fehler (V2.0.0 bis V2.8.3)**
-
-Alle Werte in diesem Abschnitt sind gerechnet, nicht gemessen.
-
-- **Was geschieht:** Alle Infrarot-LEDs werden vom Transistor Q1 geschaltet. Fällt Q1 mit einem Kurzschluss zwischen Drain und Source aus, führen die LEDs dauernd Strom, zusammen etwa 0,6 A bei etwa 3 W. Dasselbe geschieht, wenn ein geschalteter Kontakt der 3,5-mm-Buchse J7 mit Masse verbunden wird. Die Zeitbegrenzung der Firmware wirkt dann nicht, und die Sicherung am Eingang (vorhanden ab V2.6.0) reagiert nicht, weil der Strom unter ihrem Grenzwert liegt. Ein dauernd eingeschaltetes Steuersignal löst diesen Fehler nicht aus: Der Kondensator C19 trennt es vom Gate.
-- **Auswirkung:** Die Widerstände R6, R19 und R21 bis R23 werden mit etwa dem 1,4- bis 2,8-Fachen ihrer Nennlast belastet und erreichen etwa 120 °C, im ungünstigen Fall (5,25 V, Raumtemperatur 35 °C) bis etwa 160 °C. Die Infrarot-LEDs führen dauernd etwa 0,2 A, das Doppelte ihres Nennstroms, und erreichen etwa 115 °C bis 135 °C, im ungünstigen Fall etwa 160 °C; ihr Grenzwert ist 100 °C. Das Gehäuse erreicht an den Schrauben neben den LEDs und an den LED-Öffnungen etwa 85 °C, im ungünstigen Fall etwa 110 °C. Das liegt über der Erweichungstemperatur von ASA und ABS (etwa 100 °C, Datenblattwerte). PETG (etwa 78 °C) und PLA erweichen früher und sind nicht geeignet.
-- **Erkennen:** Die Infrarot-LEDs leuchten dauernd. Die Kamera vieler Telefone zeigt das als schwaches Licht. Die Platine ist dann von der Versorgung zu trennen.
-
-Was an einer Platine dieser Fassungen getan werden kann:
-
-- **Ohne Infrarot-Sender:** R6, R19, R22 und R7 werden nicht bestückt oder wieder entfernt. Dann kann durch die Infrarot-LEDs und die Buchse J7 kein Strom fließen. Der Infrarot-Empfänger und alle anderen Funktionen sind nicht betroffen.
-- **Mit kleinerer Reichweite:** R6 wird mit 39 Ω bestückt, R19, R21, R22 und R23 mit 27 Ω (Größe 1206, 0,5 W) und R7 mit 150 Ω (Größe 0603, 0,25 W). Im Fehlerfall fließen dann etwa 0,2 A, die LEDs führen weniger als 80 mA, und die Widerstände bleiben bei höchstens etwa 105 °C. Die Reichweite des Infrarot-Senders sinkt auf etwa 60 %.
-- **Eine Sicherung lässt sich nicht nachrüsten**, ohne Leiterbahnen zu trennen: Die Widerstände sind an getrennten Stellen mit der 5-V-Leitung verbunden.
-
-<a name="ir-fault-v1-de" id="ir-fault-v1-de"></a>
-
-**Infrarot-Sender und Buchse J7: Dauerstrom nach einem Fehler (V1.1.0 bis V1.4.0)**
-
-Alle Werte in diesem Abschnitt sind gerechnet, nicht gemessen.
-
-- **Was geschieht:** Der Transistor Q1 wird direkt vom ESP32 gesteuert. Fällt Q1 mit einem Kurzschluss aus oder bleibt sein Steuersignal eingeschaltet, führen die Infrarot-LEDs dauernd Strom, etwa 0,11 A, höchstens etwa 0,17 A. Das liegt über ihrem Nennstrom von 0,1 A. R6 wird mit 0,13 W bis 0,28 W belastet (Nennlast 0,1 W) und erreicht etwa 60 °C, höchstens etwa 90 °C.
-- **Steckt eine Infrarot-LED in J7**, führt auch der Widerstand R7 dauernd Strom. Auf der V1.1.0 (22 Ω) wird er mit 0,6 W bis 0,7 W belastet und erreicht etwa 115 °C, höchstens etwa 150 °C. Auf der V1.2.0 bis V1.4.0 (56 Ω) wird er mit 0,25 W bis 0,29 W belastet und erreicht etwa 75 °C, höchstens etwa 105 °C.
-- **Sind die Kontakte von J7 kurzgeschlossen** (Kabel oder Stecker defekt), erreicht R7 auf der V1.1.0 bei 1,1 W bis 1,3 W etwa 175 °C, höchstens etwa 215 °C, und auf der V1.2.0 bis V1.4.0 etwa 100 °C, höchstens etwa 125 °C.
-
-Was getan werden kann:
-
-- In J7 steckt nichts dauerhaft.
-- Wird J7 nicht verwendet, wird R7 nicht bestückt oder wieder entfernt.
-- Wird eine externe Infrarot-LED verwendet, wird R7 durch 150 Ω ersetzt (Größe 0603, 0,25 W). Mit diesem Wert bleibt R7 auch im Fehlerfall innerhalb seiner Nennlast; die externe LED hat dann eine kleinere Reichweite.
-- Ohne Infrarot-Sender werden R6 und R7 nicht bestückt oder wieder entfernt.
-
-<a name="v11-1" id="v11-1"></a><a name="v110-1" id="v110-1"></a>
-
-<details>
-<summary><b>V1.1.0 (4)</b></summary>
-
-- **R7 an der Buchse für einen externen Infrarot-Sender (V1.1.0 bis V1.3.0)** wird über seine Belastbarkeit von 0,1 W hinaus belastet, wenn die Platine mit einem externen Sender an dieser Buchse und einem Tastverhältnis von 50 % sendet: etwa 0,30 W auf der V1.1.0 (22 Ω) und etwa 0,12 W auf der V1.2.0 und V1.3.0 (56 Ω). Auf der V1.1.0 wird die Buchse deshalb nur für kurze Sendungen verwendet, oder R7 wird durch einen Widerstand mit 56 Ω, Bauform 0603, 0,25 W ersetzt. Auf der V1.2.0 und V1.3.0 genügt ein Tastverhältnis von 25 % (etwa 0,06 W). Ab V2.0.0 korrigiert (56 Ω, 0,25 W).
-- **DMX-Baustein ISO3082:** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s. In allen bisherigen Tests mit kurzen Leitungen hat er fehlerfrei gesendet und empfangen. Ab V2.0.0 verwendet der Entwurf den ISO3088.
-- **U2 (LM66100) sperrt keinen Rückstrom.** U2 verbindet die 3,3-V-Versorgung der Platine mit dem 3,3-V-Pin des DevKits. Der Freigabe-Pin von U2 liegt an Masse. Laut Datenblatt sperrt das Bauteil Rückstrom nur, wenn dieser Pin mit seinem Ausgang verbunden ist. Ab V2.0.0 korrigiert.
-- **Die Betriebs-LED** ist hell und lässt sich nicht abschalten. Ab V2.1.0 ist sie abschaltbar.
-
-</details>
 
 <a name="was-auf-der-v11-getestet-ist" id="was-auf-der-v11-getestet-ist"></a>
 

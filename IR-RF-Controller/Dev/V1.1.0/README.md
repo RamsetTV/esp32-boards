@@ -9,7 +9,7 @@
 V1.1.0 is the first revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-02.
 
 > [!WARNING]
-> **Status: hardware-verified revision (partly).** The known issues of V1.1.0 and the functions that have been tested are listed on the page of the IR-RF-Controller Dev: [Known issues of V1.1.0](../README.md#known-issues), [What has been tested on V1.1.0](../README.md#what-has-been-tested-on-v110).
+> **Status: hardware-verified revision (partly).** The known issues are listed below: [Known issues](#known-issues). The functions that have been tested are listed on the page of the IR-RF-Controller Dev: [What has been tested on V1.1.0](../README.md#what-has-been-tested-on-v110).
 >
 > **Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). [Details](#notes-on-this-revision)
 
@@ -80,7 +80,39 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 ## Before the first use
 
 > [!CAUTION]
-> - **Infrared transmitter and 3.5 mm socket J7:** if the transistor Q1 fails with a short circuit or its control signal stays on, a continuous current flows, and R6, R7 and the infrared LEDs exceed their limits. Nothing should stay plugged into J7 permanently. [Details and what to do](../README.md#ir-fault-v1)
+> - **Infrared transmitter and 3.5 mm socket J7:** if the transistor Q1 fails with a short circuit or its control signal stays on, a continuous current flows, and R6, R7 and the infrared LEDs exceed their limits. Nothing should stay plugged into J7 permanently. [Details and what to do](#ir-fault)
+
+<a name="ir-fault" id="ir-fault"></a>
+
+<details>
+<summary><b>Infrared transmitter and socket J7: continuous current after a fault</b></summary>
+
+All values in this section are calculated, not measured.
+
+- **What happens:** the transistor Q1 is controlled directly by the ESP32. If Q1 fails with a short circuit, or if its control signal stays on, the infrared LEDs carry current continuously, about 0.11 A, up to about 0.17 A. This is above their rated current of 0.1 A. R6 is loaded with 0.13 W to 0.28 W (rated 0.1 W) and reaches about 60 °C, up to about 90 °C.
+- **With an infrared LED plugged into J7** the resistor R7 also carries current continuously. R7 (22 Ω) is loaded with 0.6 W to 0.7 W and reaches about 115 °C, up to about 150 °C.
+- **With the contacts of J7 short-circuited** (cable or plug faulty) R7 reaches about 175 °C, up to about 215 °C, at 1.1 W to 1.3 W.
+
+What can be done:
+
+- Nothing stays plugged into J7 permanently.
+- If J7 is not used, R7 is not fitted or is removed.
+- If an external infrared LED is used, R7 is replaced with 150 Ω (size 0603, 0.25 W). With this value R7 stays within its rating even in case of the fault; the external LED then has a shorter range.
+- Without the infrared transmitter, R6 and R7 are not fitted or are removed.
+
+</details>
+
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues of this revision (4)</b></summary>
+
+- **R7 at the socket for an external infrared transmitter** is loaded beyond its rating of 0.1 W when the board transmits with an external transmitter at this socket and a duty cycle of 50 %: about 0.30 W (22 Ω). The socket is therefore used only for short transmissions, or R7 is replaced with a resistor of 56 Ω, size 0603, rated 0.25 W. Corrected from V2.0.0 (56 Ω, 0.25 W).
+- **DMX transceiver ISO3082:** according to the datasheet it is specified for 200 kbit/s. DMX512 uses 250 kbit/s. In all tests so far, with short cables, it sent and received without errors. From V2.0.0 the design uses the ISO3088.
+- **U2 (LM66100) does not block reverse current.** U2 connects the 3.3 V supply of the board to the 3.3 V pin of the DevKit. The enable pin of U2 is connected to ground. According to the datasheet, the part blocks reverse current only if this pin is connected to its output. Corrected from V2.0.0.
+- **The power LED** is bright and cannot be switched off. From V2.1.0 it can be switched off.
+
+</details>
 
 <!-- checks -->
 ## Checks
@@ -133,7 +165,7 @@ Die V1.1.0 ist die erste Fassung des [IR-RF-Controller Dev](../README.md#deutsch
 
 > **⚠️ Warnung**
 >
-> **Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler der V1.1.0 und die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers Dev: [Bekannte Fehler der V1.1.0](../README.md#deutsch), [Was auf der V1.1.0 getestet ist](../README.md#deutsch).
+> **Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler stehen weiter unten: [Bekannte Fehler](#bekannte-fehler). Die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers Dev: [Was auf der V1.1.0 getestet ist](../README.md#deutsch).
 >
 > **Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. [Einzelheiten](#hinweise-zu-dieser-fassung)
 
@@ -204,7 +236,39 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 ## Vor der ersten Verwendung
 
 > [!CAUTION]
-> - **Infrarot-Sender und 3,5-mm-Buchse J7:** Fällt der Transistor Q1 mit einem Kurzschluss aus oder bleibt sein Steuersignal eingeschaltet, fließt Dauerstrom, und R6, R7 und die Infrarot-LEDs überschreiten ihre Grenzwerte. In J7 sollte nichts dauerhaft stecken. [Einzelheiten und Abhilfe](../README.md#ir-fault-v1-de)
+> - **Infrarot-Sender und 3,5-mm-Buchse J7:** Fällt der Transistor Q1 mit einem Kurzschluss aus oder bleibt sein Steuersignal eingeschaltet, fließt Dauerstrom, und R6, R7 und die Infrarot-LEDs überschreiten ihre Grenzwerte. In J7 sollte nichts dauerhaft stecken. [Einzelheiten und Abhilfe](#ir-fault-de)
+
+<a name="ir-fault-de" id="ir-fault-de"></a>
+
+<details>
+<summary><b>Infrarot-Sender und Buchse J7: Dauerstrom nach einem Fehler</b></summary>
+
+Alle Werte in diesem Abschnitt sind gerechnet, nicht gemessen.
+
+- **Was geschieht:** Der Transistor Q1 wird direkt vom ESP32 gesteuert. Fällt Q1 mit einem Kurzschluss aus oder bleibt sein Steuersignal eingeschaltet, führen die Infrarot-LEDs dauernd Strom, etwa 0,11 A, höchstens etwa 0,17 A. Das liegt über ihrem Nennstrom von 0,1 A. R6 wird mit 0,13 W bis 0,28 W belastet (Nennlast 0,1 W) und erreicht etwa 60 °C, höchstens etwa 90 °C.
+- **Steckt eine Infrarot-LED in J7**, führt auch der Widerstand R7 dauernd Strom. R7 (22 Ω) wird mit 0,6 W bis 0,7 W belastet und erreicht etwa 115 °C, höchstens etwa 150 °C.
+- **Sind die Kontakte von J7 kurzgeschlossen** (Kabel oder Stecker defekt), erreicht R7 bei 1,1 W bis 1,3 W etwa 175 °C, höchstens etwa 215 °C.
+
+Was getan werden kann:
+
+- In J7 steckt nichts dauerhaft.
+- Wird J7 nicht verwendet, wird R7 nicht bestückt oder wieder entfernt.
+- Wird eine externe Infrarot-LED verwendet, wird R7 durch 150 Ω ersetzt (Größe 0603, 0,25 W). Mit diesem Wert bleibt R7 auch im Fehlerfall innerhalb seiner Nennlast; die externe LED hat dann eine kleinere Reichweite.
+- Ohne Infrarot-Sender werden R6 und R7 nicht bestückt oder wieder entfernt.
+
+</details>
+
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler dieser Fassung (4)</b></summary>
+
+- **R7 an der Buchse für einen externen Infrarot-Sender** wird über seine Belastbarkeit von 0,1 W hinaus belastet, wenn die Platine mit einem externen Sender an dieser Buchse und einem Tastverhältnis von 50 % sendet: etwa 0,30 W (22 Ω). Die Buchse wird deshalb nur für kurze Sendungen verwendet, oder R7 wird durch einen Widerstand mit 56 Ω, Bauform 0603, 0,25 W ersetzt. Ab V2.0.0 korrigiert (56 Ω, 0,25 W).
+- **DMX-Baustein ISO3082:** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s. In allen bisherigen Tests mit kurzen Leitungen hat er fehlerfrei gesendet und empfangen. Ab V2.0.0 verwendet der Entwurf den ISO3088.
+- **U2 (LM66100) sperrt keinen Rückstrom.** U2 verbindet die 3,3-V-Versorgung der Platine mit dem 3,3-V-Pin des DevKits. Der Freigabe-Pin von U2 liegt an Masse. Laut Datenblatt sperrt das Bauteil Rückstrom nur, wenn dieser Pin mit seinem Ausgang verbunden ist. Ab V2.0.0 korrigiert.
+- **Die Betriebs-LED** ist hell und lässt sich nicht abschalten. Ab V2.1.0 ist sie abschaltbar.
+
+</details>
 
 <!-- checks -->
 ## Prüfungen

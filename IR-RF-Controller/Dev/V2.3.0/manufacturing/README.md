@@ -2,7 +2,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-These manufacturing files are an export of revision V2.3.0 as designed. **The files have not been verified by a production run.** The automatic checks (design rules, netlist compared with the schematic) passed, but that does not prove that the board works. The revision table and the known issues on the page of the board are to be read before an order is placed. Every order is at the risk of the person who places it.
+These manufacturing files are an export of revision V2.3.0 as designed. **The files have not been verified by a production run.** The automatic checks (design rules, netlist compared with the schematic) passed, but that does not prove that the board works. The page of the revision ([README.md](../README.md)) is to be read before an order is placed. Every order is at the risk of the person who places it.
 
 ---
 
@@ -13,6 +13,6 @@ These manufacturing files are an export of revision V2.3.0 as designed. **The fi
 
 # Entwurf
 
-Diese Fertigungsdaten sind ein Export der Fassung V2.3.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gelten die Tabelle der Fassungen und die bekannten Punkte auf der Seite der Platine. Die Bestellung erfolgt auf eigene Verantwortung.
+Diese Fertigungsdaten sind ein Export der Fassung V2.3.0, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gilt die Seite der Fassung ([README.md](../README.md#deutsch)). Die Bestellung erfolgt auf eigene Verantwortung.
 
 </details>
