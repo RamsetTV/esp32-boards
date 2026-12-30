@@ -14,7 +14,7 @@
 // The board has the outline, the mounting holes and - apart from the ESP32 area - the connector positions of the Lite Dev V2.5
 // (same footprint coordinates for J1, J2, J8 .. J15, JP3, F1, F3 .. F6, SW1, SW2, U16 and the LEDs). The enclosure therefore uses
 // the Lite Dev V2.5 openings and adds what is new on the Lite:
-//  - right wall: USB-C socket J3 (flush with the outer wall face, shallow recess for the plug overmould) and RESET button SW3,
+//  - right wall: USB-C socket J3 (flush with the outer wall face, flat wall around it) and RESET button SW3,
 //  - fuse F2 for the DC socket at the left board edge (inside, no opening; reachable with the lid removed like F1, F3 .. F6),
 //  - soldered ESP32-S3-WROOM-1 module (3.1 mm high) instead of the plug-in DevKit,
 //  - 12 V fan supply on J10 (fan lid unchanged).
@@ -26,6 +26,7 @@
 board = "V2.8.1";
 p281  = board == "V2.8.1";
 include <gehaeuse_lib.scad>
+include <rahmen_lib.scad>     // closed frames around the connectors
 include <lite_bauteile.scad>   // body model of the V2.8.1 board, used only by the checks
 
 assert(p281 || board == "V2.8" || board == "V2.7", "board: V2.7, V2.8 or V2.8.1");
@@ -72,40 +73,72 @@ tabs = [["L", 22], ["L", 72], ["R", 22], ["R", 72]];
 // RESET button SW3 B3F-3152 (right angle) at y = 60.96: same footprint and offset as SW2 at the top wall, plunger 4.03 mm beyond
 //   the board edge = 1.23 mm beyond the outer wall face, body 9.71 mm wide (outline of the footprint).
 usb_y    = 48.26;
-usb_opening = [43.41, 53.11];        // shell 43.79 .. 52.73 + 0.38 mm per side
-h_usb    = 3.7;                   // shell top 3.31 + 0.39
-sw3_opening = [55.7, 66.2];          // body 56.105 .. 65.815 + 0.4 mm per side
-h_sw3    = 9.0;                   // as the SW1 / SW2 / U16 cutout of the top wall (button body 7.5 mm)
 
-openings = [
-  ["L", 76.7, 93.3,  9.5],        // XT60 (J1)
-  ["L", 66.6, 76.7, 12.0],        // DC socket 5.5/2.1 (J2)
-  ["B",  2.0, 68.2, 11.0],        // 4 output terminal blocks (J12 .. J15)
-  ["T", 28.7, 60.3,  9.0],        // LED switch (SW1), button / BOOT (SW2), IR receiver (U16)
-  ["R",  7.0, 24.0, 16.0],        // sensor cable (J11)
-  ["R", usb_opening[0], usb_opening[1], h_usb],   // USB-C (J3)
-  ["R", sw3_opening[0], sw3_opening[1], h_sw3],   // RESET (SW3)
-];
+// Only the J11 opening is a plain cutout; all connectors have closed frames (FR, TW below).
+openings = [["R",  7.0, 24.0, 16.0]];                     // sensor cable (J11), closed with one of the two plugs
+base_walls = [["R",  6.9, 24.1, -0.3, "blanking_plug"]];    // 0.2 mm beside the hood
+plug_wall  = ["R",  7.0, 24.0, -0.3, "blanking_plug"];  plug_h = 16.0;
 
-// Base walls: [side, from, to, top edge relative to the board top side, special form]
-base_walls = [
-  ["L", 66.6, 93.3, -0.3],                  // XT60 + DC socket
-  ["B",  2.0, 68.2, -0.3],                  // output terminal blocks
-  ["T", 28.7, 60.3, -0.3],                  // switch, button, IR receiver
-  ["R",  7.0, 24.0, -0.3, "blanking_plug"],       // J11, can be closed with the blanking plug
-  ["R", usb_opening[0], usb_opening[1], -0.3],    // USB-C
-  ["R", sw3_opening[0], sw3_opening[1], -0.3],    // RESET
-];
-plug_wall = base_walls[3];  plug_h = 16.0;
-
-// Recess around the USB-C cutout on the outer wall face: the plug overmould (USB-C specification: up to 12.35 x 6.5 mm, axis
-// 1.63 mm above the board) would otherwise meet the wall 0.07 mm before the plug is fully inserted.
+// The wall is flat around the USB-C socket, no recess for the grip of the plug: the grip of a fully inserted plug stands at least
+// 1.06 mm in front of this socket (6.51 mm free plug shell, USB Type-C specification R2.0 figure 3-3; 5.45 mm from the socket front to the
+// base of the tongue, scaled from section B-B of the datasheet C41427495). With all tolerances added up 0.28 mm remain (tolerances assumed).
 usb_axis = 1.63;
-usb_recess = [13.15, 7.3, 0.5];    // width, height, depth; corner radius 1.0 (a square 12.35 x 6.5 box still fits)
-module usb_recess_() {
-  translate([BX + c + t - usb_recess[2], usb_y, z_pcb_top + usb_axis]) rotate([0, 90, 0])
-    linear_extrude(usb_recess[2] + 1) offset(r = 1.0) offset(delta = -1.0) square([usb_recess[1], usb_recess[0]], center = true);
+usb_grip = 1.06;         // smallest distance from the socket front to the grip
+
+// ---- Closed frames around the connectors (library rahmen_lib.scad: base = lower half, hood = upper half) ----
+// Positions and faces: component bodies on the board. Joint height = middle of the connector.
+// XT60 and DC socket stand 1.17 mm apart: the web between them is 0.77 mm thick, 2.2 mm (base) and 3.6 mm (hood) deep.
+SW1_X = 34.59;  SW2_X = 45.425;  U16_X = 55.37;
+FR = [
+  ["L", 65.5, 94.5, 4.2, [["eck", 71.59, 0, 9.0, 11.01, 0], ["eck", 85.01, 0, 15.5, 8.4, 0]]],     // DC socket J2, XT60 J1
+  ["T", SW1_X - 4.0, SW1_X + 4.0, 2.55, [["eck", SW1_X, 1.45, 4.2, 2.2, 0]], 0, 0, 0],                          // slide switch SW1: lever 2 x 2, travel 2
+  ["T", SW2_X - 3.2, SW2_X + 3.2, 4.0, [["rund", SW2_X, 4.0, 3.5]], 0, 0, 0],                                // button SW2: collar d 3.5
+  ["T", U16_X - 4.4, U16_X + 4.8, 5.55, [["rund", U16_X, 5.55, 5.2]], 0, 0, 0],                               // IR receiver U16: lens d 5.0
+  ["R", 41.3, 55.2, 1.68, [fr_usb_hx(usb_y)]],                                                        // USB-C J3
+  ["R", 60.96 - 3.2, 60.96 + 3.2, 4.0, [["rund", 60.96, 4.0, 3.5]], 0, 0, 0],                          // RESET SW3: collar d 3.5
+];
+// Output terminals J12 .. J15 (1729131, 15.24 x 10.0, faces 1.27 behind the board edge), same values as on the Max: sill in the base up
+// to 1.0 mm above the board, just below the wire entries; above it the hood with a lining up to 0.2 mm in front of the faces, open downwards.
+// The hood lifts straight up with all wires connected. Openings 0.3 mm smaller than the blocks at the sides and at the top.
+TW = [["B", 1.27, [for (u = [10.16, 26.67, 43.18, 59.69]) [u, 15.24, 10.0]]]];
+out_z = [1.1, 1.2, 9.5];       // joint, lower and upper edge of the outline above the board
+FR_OUT = [["B", 1.0, 68.9, out_z[0], [for (b = TW[0][2]) ["eck", b[0], out_z[1], b[1] - 1.0, out_z[2] - out_z[1], 0]], 0, 0, [-0.3, 1.07, 1.6, 0.2, 69.5]]];
+
+// Pocket in the outer face around the lever of SW1 (room for the fingertip; the lever ends about 1 mm in front of the outer face).
+// Floor 1.5 mm in front of the board edge, all sides 45 degrees. The wall is 0.3 mm thicker inside, so that 1.2 mm remain behind the floor.
+sw1_floor = -1.5;
+module sw1_pocket() {
+  hull() { fr_box("T", SW1_X - 6.5, SW1_X + 6.5, sw1_floor - 0.01, sw1_floor, -1.0, 7.0); fr_box("T", SW1_X - 7.9, SW1_X + 7.9, -c - t - 0.1, -c - t + 0.01, -2.3, 8.3); }
 }
+module sw1_pad_base() { fr_box("T", SW1_X - 3.8, SW1_X + 3.8, -c - 0.3, -0.3, base_t - z_pcb_top - 0.01, 2.45); }
+// The slot for the lever also goes through the pads behind the wall
+module sw1_slot() { fr_box("T", SW1_X - 2.3, SW1_X + 2.3, -c - 0.4, -0.2, 1.25, 3.85); }
+module sw1_pad_hood() {
+  for (s = [-1, 1]) fr_box("T", SW1_X + (s < 0 ? -8.5 : 4.0), SW1_X + (s < 0 ? -4.0 : 8.5), -c - 0.2, -0.3, -2.5, 9);
+  hull() { fr_box("T", SW1_X - 8.5, SW1_X + 8.5, -c - 0.2, -0.3, 2.65, 9); fr_box("T", SW1_X - 8.5, SW1_X + 8.5, -c - 0.2, -c - 0.1, 2.65, 9.4); }
+}
+// The receiver looks out of the wall at 45 degrees to all sides
+module ir_cone() { translate([U16_X, BY + c + t + 0.01, z_pcb_top + 5.55]) rotate([90, 0, 0]) cylinder(d1 = 5.6 + 2 * 1.45, d2 = 5.6, h = 1.45, $fn = 120); }
+
+module frames_hood_add()  { fr_hood_add(FR); fr_hood_add(FR_OUT); tw_hood_add(TW); sw1_pad_hood(); }
+module frames_hood_cuts() { fr_hood_cuts(FR); fr_hood_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone(); }
+module base_frames() {
+  difference() {
+    union() { base(tabs, base_walls); fr_base_add(FR); fr_base_add(FR_OUT); sw1_pad_base(); }
+    fr_base_cuts(FR); fr_base_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone();
+  }
+}
+
+// Plug for the J11 opening with a notch for the cable (6 wires, bundle up to about d 4.5 mm). One of the two plugs is always fitted.
+cable_notch = [5.0, 5.0];        // width, depth from the upper edge
+module plug_cable() {
+  y = 15.24; h = cable_notch[1];
+  difference() {
+    blanking_plug(plug_wall, plug_h);
+    fr_y("R", -c - t - 1, 5) hull() { translate([y, plug_h - h + cable_notch[0] / 2]) circle(d = cable_notch[0]); translate([y - cable_notch[0] / 2, plug_h]) square([cable_notch[0], 5]); }
+  }
+}
+module plug_cable_print() { translate([0, 0, BX + c + t]) rotate([0, 90, 0]) plug_cable(); }
 
 // Supports from the lid onto the connectors: ribs across the wall, joined to the wall.
 // XT60PW-M: centre y = 85.01, top face 8.4 +-0.3 mm. DC-005K-5A-2.0: axis y = 71.59, top face 11.0 +-0.2 mm.
@@ -115,7 +148,7 @@ supports = concat(ribs("L", 85.01, [-4.0, 4.0], support_wall, 6.0, 8.4 + 0.2),
                 ribs("R", usb_y, [0], support_wall, 6.2, 3.31 + support_gap));
 
 // Lid holes: screwdriver holes above the terminal screws, holes above the 7 LEDs, sound opening above the microphone module
-term_screws = [for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75, 38.1, 43.18, 48.26, 54.61, 59.69, 64.77]) [x, 5.33, 4.6]];
+term_screws = [for (x = [5.08, 10.16, 15.24, 21.59, 26.67, 31.75, 38.1, 43.18, 48.26, 54.61, 59.69, 64.77], y = [5.33, 5.934]) [x, y, 4.6]];   // two holes = slot; the screw axis lies on the pin row (datasheet drawing), the slot leaves 0.6 mm more room behind it
 // LED1, LED2, LED4, LED8 .. LED11 (component positions of the layout)
 leds = [[19.431, 91.694, 2.6], [10.922, 62.738, 2.6], [45.466, 38.862, 2.6],
         [6.858, 20.32, 2.6], [23.368, 20.32, 2.6], [39.878, 20.32, 2.6], [56.388, 20.32, 2.6]];
@@ -129,6 +162,9 @@ mic_fan = [for (a = [0 : 60 : 300]) [mic_fan_x + 2.3 * cos(a), mic_y + 2.3 * sin
 // J11 (pin header bottom right): pin 1 at y = 8.89, header and plug reach to y = 7.62, the screw boss (89.66 / 4.32, d 6) to 7.32.
 // The boss is flattened by 0.5 mm on this side (-> 0.80 mm clearance); 1.15 mm of wall remains around the core hole.
 module j11_free() { translate([88.5, 6.82, z_pcb_top - 0.01]) cube([3.4, 3.6, 17.5]); }
+// Relief at the foot of the screw post next to capacitor C120 (28.81 .. 29.61 / 86.07 .. 87.67, 0.8 mm high): at least 0.5 mm to the part
+// instead of 0.39 mm, 1.3 mm of wall remain around the 2.7 mm screw hole.
+module c120_free() { translate([28.31, 85.57, z_pcb_top - 0.01]) cube([1.8, 2.6, 1.61]); }
 
 wall_slots = [
   ["T",  3,   26,   6, 22], ["T", 63, 91, 6, 22],   // top: exhaust air
@@ -139,15 +175,14 @@ wall_slots = [
 ];
 label = [];
 
-module base_part() { difference() { base(tabs, base_walls); usb_recess_(); } }
+module base_part() { base_frames(); }
 
 module lid_flat_part() {
   difference() {
     hood(H_flat, openings, concat(term_screws, leds, mic),
          lid_slots = [[8, 66, 40, 85], [52, 40, 66, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
-         wall_slots = wall_slots, label = label, supports = supports);
-    j11_free();
-    usb_recess_();
+         wall_slots = wall_slots, label = label, supports = supports) { frames_hood_add(); frames_hood_cuts(); }
+    j11_free(); c120_free();
   }
 }
 
@@ -162,11 +197,12 @@ module lid_fan_part() {
                       [fan_c[0] + 11, fan_c[1] - 12, fan_c[0] + 17, fan_c[1] + 12],   //  for the fan screws)
                       [57, 40, 68, 58], [3, 10, 68, 17.5], [3, 23, 68, 30]],
          wall_slots = wall_slots, label = label, supports = supports)
+      { union() { frames_hood_add();
       // fan frame hangs from the lid into the enclosure
       translate([fan_c[0] - fp / 2 - fw, fan_c[1] - fp / 2 - fw, Ht - top_t - fan_h - 0.5])
         difference() { cube([fp + 2 * fw, fp + 2 * fw, fan_h + 0.6]); translate([fw, fw, -1]) cube([fp, fp, fan_h + 3]); }
-    j11_free();
-    usb_recess_();
+      } frames_hood_cuts(); }
+    j11_free(); c120_free();
   }
 }
 // The fan itself in its installed position (checks and previews only)
@@ -176,6 +212,7 @@ if (part == "base")               base_part();
 if (part == "lid_flat")        print_pose(H_flat) lid_flat_part();
 if (part == "lid_fan")      print_pose(H_fan) lid_fan_part();
 if (part == "plug")             blanking_plug_print(plug_wall, plug_h);
+if (part == "plug_cable")       plug_cable_print();
 if (part == "light_pipe_flat")   light_pipe(H_flat + top_t - 1.1);
 if (part == "light_pipe_fan") light_pipe(H_fan + top_t - 1.1);
 if (part == "all") { base_part(); %lid_flat_part(); color("orange") blanking_plug(plug_wall, plug_h); translate([120, 0, 0]) lid_fan_part(); }
@@ -184,14 +221,15 @@ if (part == "all") { base_part(); %lid_flat_part(); color("orange") blanking_plu
 // Board with its four mounting holes (d 3.2 mm, copper ring d 6.0 mm in the layout; same positions as MH)
 module pcb_body_() { translate([0, 0, z_pcb_bot]) linear_extrude(pcb_t) difference() { rsq4(0, 0, BX, BY, radii(0)); for (m = MH) translate(m) circle(d = 3.2); } }
 // Mating parts outside the walls (nominal sizes): USB-C plug overmould 12.35 x 6.5 mm (maximum per USB-C specification),
-// starting at the socket front; pressed RESET plunger (travel 0.25 mm, B3F) needs no room inside the wall.
+// starting usb_grip in front of the socket front; pressed RESET plunger (travel 0.25 mm, B3F) needs no room inside the wall.
 module mating_plugs_() {
-  translate([96.706, usb_y - 12.35 / 2, z_pcb_top + usb_axis - 6.5 / 2]) cube([12, 12.35, 6.5]);
+  translate([96.706 + usb_grip, usb_y - 12.35 / 2, z_pcb_top + usb_axis - 6.5 / 2]) cube([12, 12.35, 6.5]);
 }
 if (part == "fitted_base")         base_part();
 if (part == "fitted_lid_flat")  lid_flat_part();
 if (part == "fitted_lid_fan") lid_fan_part();
 if (part == "fitted_plug")       blanking_plug(plug_wall, plug_h);
+if (part == "fitted_plug_cable") plug_cable();
 if (part == "fitted_fan")       fan_body_();
 if (part == "board")              pcb_body_();
 if (part == "parts")             components();
