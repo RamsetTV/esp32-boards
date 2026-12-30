@@ -1,12 +1,12 @@
-<img src="../../../images/banner/ir-rf-controller-pro.jpg" width="100%" alt="IR-RF-Controller Pro V3.1.0">
+<img src="../../../images/banner/ir-rf-controller-pro.jpg" width="100%" alt="IR-RF-Controller Pro V3.0.0">
 
-<a name="ir-rf-controller-pro-v31" id="ir-rf-controller-pro-v31"></a>
+<a name="ir-rf-controller-pro-v30" id="ir-rf-controller-pro-v30"></a>
 
-# IR-RF-Controller Pro V3.1.0
+# IR-RF-Controller Pro V3.0.0
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.0](../../Dev/V2.8.0/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.0.0](../V3.0.0/README.md). Date of the revision: 2026-12-17.
+Pro V3.0.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.7.0](../../../IR-RF-Controller/Dev/V2.7.0/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -17,7 +17,7 @@ Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center">V3.1.0</td><td align="center">2026‑12‑17</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V3.0.0</td><td align="center">2026‑12‑06</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
@@ -31,14 +31,14 @@ Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 </tr>
 </table>
 
-<img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d.png" alt="3D view of the IR-RF-Controller Pro V3.1.0" width="640">
+<img src="../../images/IR-RF-Controller-Pro_V3.0.0_3d.png" alt="3D view of the IR-RF-Controller Pro V3.0.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Pro V3.1.0, 3D view"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Pro V3.1.0, seen from below, 3D view"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Pro V3.1.0, rendered from the Gerber files"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Pro V3.1.0, seen from below, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Pro V3.0.0, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Pro V3.0.0, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Pro V3.0.0, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Pro V3.0.0, seen from below, rendered from the Gerber files"></td>
 </tr>
 <tr>
 <td>Top side, 3D</td>
@@ -60,7 +60,7 @@ Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 <details>
 <summary><b>Notes on this revision</b></summary>
 
-**Note on manufacturing (2026-12-26): the corrected revision is [V3.1.2](../V3.1.2/README.md).** Two solder pads are connected only at their edge. The pad of the capacitor C52 at the crystal of the Ethernet controller and its ground trace overlap by only about 0.003 mm, but they touch over a width of about 0.24 mm. After manufacturing they are probably connected, but this is not proven. Without this connection the clock frequency of the Ethernet controller can be off, and Ethernet may then not work or work with errors. The resistor R81 overlaps its trace only at one corner of the pad (about 0.03 mm); this connection can be missing after etching. R81 is an additional pull-down resistor in the switchover between PoE and USB; according to the circuit the switchover probably also works without it. Wi-Fi, radio, infrared and DMX are not affected. This was found in the manufacturing data and has not been tested on a board.
+**Note on manufacturing (2026-12-26): the corrected revision is [V3.1.2](../V3.1.2/README.md).** One solder pad is connected only at its edge. The pad of the capacitor C52 at the crystal of the Ethernet controller and its ground trace overlap by only about 0.003 mm, but they touch over a width of about 0.24 mm. After manufacturing they are probably connected, but this is not proven. Without this connection the clock frequency of the Ethernet controller can be off, and Ethernet may then not work or work with errors. Wi-Fi, radio, infrared and DMX are not affected. This was found in the manufacturing data and has not been tested on a board.
 
 > **⚠️ Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). Boards with the earlier firmware should be updated; the current firmware can be recognised by the number "DMX hold time without Home Assistant". The correction has been checked in a simulation, not on a board.
 
@@ -82,23 +82,17 @@ Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 
 | Design verification | | Hardware verification | |
 |---|:---:|---|:---:|
-| Design rules (DRC) | ✅ | Board bring-up | ❌ |
-| Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
+| Design rules (DRC) | ❌ | Board bring-up | ❌ |
+| Schematic / PCB cross-check | ❌ | Firmware test | ❌ |
 | Datasheet check | ❌ | Voltage / current measurement | ❌ |
 | PCB manufacturability (DFM) | ❌ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation | ❌ | | |
 | Thermal simulation | ❌ | | |
 | Enclosure fit check | ❌ | | |
-| Firmware built <sub><sup>*1</sup></sub> | ⚠️ | | |
+| Firmware built | ✅ | | |
 
-<details>
-<summary><b>Notes *1</b></summary>
-
-<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub><br>
-<sub>*1 The image was built for revision V3.0.0 and also applies to this revision.</sub>
-
-</details>
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
 ## Technical data
@@ -112,7 +106,7 @@ Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 | PoE | module DP9900MTB-5V1.8A (IEEE 802.3af, output 5 V) |
 | Radio | two modules E07-400MM10S (433 MHz) and E07-900MM10S (868 MHz) with CC1101, one SMA antenna connector each |
 | Infrared | four infrared LEDs on the board (two IR333-A, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
-| DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.8.0 |
+| DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.7.0 |
 | Relay | SRD-05VDC-SL-C, changeover contact on a 3-pin terminal; printed on the board: "Relay: max 30 V DC / 2 A" |
 
 ## Connectors and controls
@@ -130,12 +124,12 @@ Pro V3.1.0 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 | J12 | RJ45 | LAN and PoE (printed "LAN / PoE") |
 | SW1 | push button | Push button for the firmware (printed "Button") |
 | SW2 | push button | BOOT (GPIO0) |
-| SW3 | slide switch | DMX: TERM or THRU, as on V2.8.0 |
+| SW3 | slide switch | DMX: TERM or THRU, as on V2.7.0 |
 | LED1 | LED | Power LED (PWR), can be switched off through GPIO48 |
 | LED5, LED6 | LED | Status LEDs S1 and S2 |
 | TP1 to TP19 | test points | Measuring points for signals and supplies |
 
-Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.0_top.pdf) shows all designators.
+Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0.0_top.pdf) shows all designators.
 
 ### Expansion header J4
 
@@ -153,14 +147,13 @@ The ESD protection on J4 is an SRV05-4 device.
 
 ## Details
 
-<a name="differences-from-v28" id="differences-from-v28"></a><a name="differences-from-v280" id="differences-from-v280"></a>
+<a name="differences-from-v27" id="differences-from-v27"></a><a name="differences-from-v270" id="differences-from-v270"></a>
 
 <details>
-<summary><b>Differences from V2.8.0</b></summary>
+<summary><b>Differences from V2.7.0</b></summary>
 
-| Item | V2.8.0 | Pro V3.1.0 |
+| Item | V2.7.0 | Pro V3.0.0 |
 |---|---|---|
-| Preview | <img src="../../images/IR-RF-Controller-Dev_V2.8.0_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.0"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.0"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
 | Power over Ethernet | no | IEEE 802.3af |
@@ -190,7 +183,7 @@ The ESD protection on J4 is an SRV05-4 device.
 <details>
 <summary><b>DMX</b></summary>
 
-The DMX part has the same design as on V2.8.0: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.8.0](../../Dev/V2.6.0/README.md#dmx).
+The DMX part has the same design as on V2.7.0: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3 with the positions TERM and THRU. The description is on the [page of V2.7.0](../../../IR-RF-Controller/Dev/V2.6.0/README.md#dmx).
 
 In the THRU position both transceivers are connected to the same line. There is no hardware lock. The firmware cannot read the position of the switch. In the THRU position the board must not send: in the published firmware the switch "DMX OUT transmitter" must stay off.
 
@@ -257,29 +250,13 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 </details>
 
-<a name="changes-from-v30" id="changes-from-v30"></a><a name="changes-from-v300" id="changes-from-v300"></a>
-
-<details>
-<summary><b>Changes from V3.0.0</b></summary>
-
-- **Return from PoE to USB:** when PoE fails, the board now switches back to USB without replugging the USB cable. On V3.0.0 the USB fuse U8 was switched off through its overvoltage input OVLO and, depending on the USB voltage, could stay off after PoE had failed. On V3.1.0 the transistor Q4 pulls the enable input EN of U8 low while PoE is present. The pull-up resistor R39 of the PoE status signal is now supplied from the PoE side (5V_POE) instead of 3.3 V, and the new resistor R81 (220 kΩ) holds the signal low without PoE. The board may restart briefly when the supply changes over. The resistor R40 is no longer fitted.
-- **Supply of the DMX side:** filter in front of the DC/DC converter U6 as recommended in its datasheet: inductor L2 (6.8 µH) with the capacitor C61 (10 µF), and a capacitor C62 (270 pF, 2 kV, size 1812) between the ground of the board and the isolated DMX ground. The gap between the pads of C62 is 3.2 mm.
-- **Capacitors at the electronic fuses:** a 100 nF capacitor C63 directly at the input of the PoE fuse U10 and a 1 µF capacitor C64 at its output. The capacitor C58 at the output of the USB fuse U8 is now 1 µF instead of 100 nF.
-- **Radio:** additional ground via between the antenna pin of the 433 MHz module U3 and the GDO2 pin of the 868 MHz module U4. The 868 MHz module U4 has its own footprint with the pad size from the datasheet.
-- **USB-C socket J1:** the rear slots of the shield are 1.40 mm long, with larger pads.
-- **Infrared LEDs LED2 and LED3:** the anode pad is square.
-- **Silk screen:** one font for all texts (Fira Sans Condensed Bold, upper case), title block at the bottom left.
-- The pin assignment of the ESP32-S3 is unchanged.
-
-</details>
-
 ## Files
 
 | Folder | Content |
 |---|---|
-| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.1.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.0_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.1.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.0_schematic_overview_A3.pdf)). The PDFs are in English. |
-| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, see the [README](manufacturing/README.md). Assembly drawing with all designators: [`Assembly_IR-RF-Controller-Pro_V3.1.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.0_top.pdf) |
-| [`firmware/`](firmware/README.md) | ESPHome configuration; the firmware compiles but has not been run on this board revision (copy of the firmware of V3.0.0, same pin assignment) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.0.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.0.0_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.0.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.0.0_schematic_overview_A3.pdf)) The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, assembly drawing with all designators ([`Assembly_IR-RF-Controller-Pro_V3.0.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0.0_top.pdf)), see the [README](manufacturing/README.md) |
+| [`firmware/`](firmware/README.md) | ESPHome configuration; the firmware compiles but has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
@@ -289,11 +266,11 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 <details>
 <summary><b>Deutsch</b></summary>
 
-<a name="ir-rf-controller-pro-v31-1" id="ir-rf-controller-pro-v31-1"></a>
+<a name="ir-rf-controller-pro-v30-1" id="ir-rf-controller-pro-v30-1"></a>
 
-# IR-RF-Controller Pro V3.1.0
+# IR-RF-Controller Pro V3.0.0
 
-Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.0](../../Dev/V2.8.0/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.0.0](../V3.0.0/README.md#deutsch) auf.
+Die Pro V3.0.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.7.0](../../../IR-RF-Controller/Dev/V2.7.0/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich.
 
 > **⚠️ Warnung**
 >
@@ -305,7 +282,7 @@ Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V3.1.0</td><td align="center">17.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V3.0.0</td><td align="center">06.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -319,14 +296,14 @@ Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 </tr>
 </table>
 
-<img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.0" width="640">
+<img src="../../images/IR-RF-Controller-Pro_V3.0.0_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.0.0" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Pro V3.1.0, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Pro V3.1.0, von unten gesehen, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.1.0, erzeugt aus den Gerber-Dateien"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.1.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Pro V3.0.0, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Pro V3.0.0, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.0.0, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.0.0_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.0.0, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
 </tr>
 <tr>
 <td>Oberseite, 3D</td>
@@ -347,16 +324,9 @@ Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <details>
 <summary><b>Hinweise zu dieser Fassung</b></summary>
 
-**Hinweis zur Fertigung (26.12.2026): Die berichtigte Fassung ist die [V3.1.2](../V3.1.2/README.md#deutsch).** Zwei Lötpads sind nur an ihrem Rand angeschlossen. Das Pad des Kondensators C52 am Quarz des Ethernet-Bausteins und seine Massebahn überdecken sich nur um etwa 0,003 mm, berühren sich aber auf einer Breite von etwa 0,24 mm. Nach der Fertigung sind sie wahrscheinlich verbunden, belegt ist das nicht. Ohne diese Verbindung kann die Taktfrequenz des Ethernet-Bausteins abweichen, und Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern. Der Widerstand R81 überdeckt seine Bahn nur an einer Padecke (etwa 0,03 mm); diese Verbindung kann nach dem Ätzen fehlen. R81 ist ein zusätzlicher Pull-down-Widerstand in der Umschaltung zwischen PoE und USB; nach der Schaltung arbeitet die Umschaltung voraussichtlich auch ohne ihn. WLAN, Funk, Infrarot und DMX sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft.
+**Hinweis zur Fertigung (26.12.2026): Die berichtigte Fassung ist die [V3.1.2](../V3.1.2/README.md#deutsch).** Ein Lötpad ist nur an seinem Rand angeschlossen. Das Pad des Kondensators C52 am Quarz des Ethernet-Bausteins und seine Massebahn überdecken sich nur um etwa 0,003 mm, berühren sich aber auf einer Breite von etwa 0,24 mm. Nach der Fertigung sind sie wahrscheinlich verbunden, belegt ist das nicht. Ohne diese Verbindung kann die Taktfrequenz des Ethernet-Bausteins abweichen, und Ethernet arbeitet dann möglicherweise nicht oder mit Fehlern. WLAN, Funk, Infrarot und DMX sind nicht betroffen. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft.
 
 > **⚠️ Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. Die Lücke ist in der aktuellen [Firmware dieser Fassung](firmware/README.md#deutsch) geschlossen. Platinen mit der früheren Firmware sollten aktualisiert werden; die aktuelle Firmware ist an der Zahl „DMX hold time without Home Assistant“ zu erkennen. Die Korrektur ist in einer Simulation geprüft, nicht an einer Platine.
-
-</details>
-
-<details>
-<summary><b>Vollständige Beschreibung</b></summary>
-
-Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.0](../../Dev/V2.8.0/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.0.0](../V3.0.0/README.md#deutsch) auf. Datum der Fassung: 17.12.2026.
 
 </details>
 
@@ -376,23 +346,17 @@ Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 
 | Entwurfsprüfung | | Hardwarekontrolle | |
 |---|:---:|---|:---:|
-| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
-| Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
+| Entwurfsregeln (DRC) | ❌ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Gegenprüfung Schaltplan / Platine | ❌ | Firmwaretest | ❌ |
 | Datenblattkontrolle | ❌ | Messung Spannungen / Ströme | ❌ |
 | Produktionsprüfung Platine (DFM) | ❌ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation | ❌ | | |
 | Temperatursimulation | ❌ | | |
 | Passformprüfung Gehäuse | ❌ | | |
-| Firmware erstellt <sub><sup>*1</sup></sub> | ⚠️ | | |
+| Firmware erstellt | ✅ | | |
 
-<details>
-<summary><b>Anmerkungen *1</b></summary>
-
-<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub><br>
-<sub>*1 Das Image wurde für die Fassung V3.0.0 gebaut und gilt auch für diese Fassung.</sub>
-
-</details>
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
 ## Technische Daten
@@ -406,7 +370,7 @@ Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 | PoE | Modul DP9900MTB-5V1.8A (IEEE 802.3af, Ausgang 5 V) |
 | Funk | zwei Module E07-400MM10S (433 MHz) und E07-900MM10S (868 MHz) mit CC1101, je ein SMA-Antennenanschluss |
 | Infrarot | vier Infrarot-LEDs auf der Platine (zwei IR333-A, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
-| DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.8.0 |
+| DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.7.0 |
 | Relais | SRD-05VDC-SL-C, Wechselkontakt an einer 3-poligen Klemme; Aufdruck „Relay: max 30 V DC / 2 A“ |
 
 ## Anschlüsse und Bedienelemente
@@ -424,12 +388,12 @@ Die Pro V3.1.0 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 | J12 | RJ45 | LAN und PoE (Aufdruck „LAN / PoE“) |
 | SW1 | Taster | Taster für die Firmware (Aufdruck „Button“) |
 | SW2 | Taster | BOOT (GPIO0) |
-| SW3 | Schiebeschalter | DMX: TERM oder THRU, wie bei der V2.8.0 |
+| SW3 | Schiebeschalter | DMX: TERM oder THRU, wie bei der V2.7.0 |
 | LED1 | LED | Betriebs-LED (PWR), über GPIO48 abschaltbar |
 | LED5, LED6 | LED | Status-LEDs S1 und S2 |
 | TP1 bis TP19 | Testpunkte | Messpunkte für Signale und Versorgungen |
 
-Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.0_top.pdf) zeigt alle Bezeichner.
+Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0.0_top.pdf) zeigt alle Bezeichner.
 
 ### Erweiterungsanschluss J4
 
@@ -447,14 +411,13 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 
 ## Einzelheiten
 
-<a name="unterschiede-zur-v28" id="unterschiede-zur-v28"></a><a name="unterschiede-zur-v280" id="unterschiede-zur-v280"></a>
+<a name="unterschiede-zur-v27" id="unterschiede-zur-v27"></a><a name="unterschiede-zur-v270" id="unterschiede-zur-v270"></a>
 
 <details>
-<summary><b>Unterschiede zur V2.8.0</b></summary>
+<summary><b>Unterschiede zur V2.7.0</b></summary>
 
-| Merkmal | V2.8.0 | Pro V3.1.0 |
+| Merkmal | V2.7.0 | Pro V3.0.0 |
 |---|---|---|
-| Vorschau | <img src="../../images/IR-RF-Controller-Dev_V2.8.0_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.0"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.0_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.0"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
 | LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
 | Power over Ethernet | nein | IEEE 802.3af |
@@ -484,7 +447,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 <details>
 <summary><b>DMX</b></summary>
 
-Der DMX-Teil ist wie bei der V2.8.0 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.8.0](../../Dev/V2.8.0/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.7.0 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3 mit den Stellungen TERM und THRU. Die Beschreibung steht auf der [Seite der V2.7.0](../../../IR-RF-Controller/Dev/V2.7.0/README.md#deutsch).
 
 In Stellung THRU sind beide Bausteine mit derselben Leitung verbunden. Eine Sperre in der Hardware gibt es nicht. Die Firmware kann die Stellung des Schalters nicht lesen. In Stellung THRU darf die Platine nicht senden: In der veröffentlichten Firmware muss der Schalter „DMX OUT transmitter“ dann aus bleiben.
 
@@ -551,29 +514,13 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
 </details>
 
-<a name="änderungen-gegenüber-der-v30" id="änderungen-gegenüber-der-v30"></a><a name="änderungen-gegenüber-der-v300" id="änderungen-gegenüber-der-v300"></a>
-
-<details>
-<summary><b>Änderungen gegenüber der V3.0.0</b></summary>
-
-- **Rückfall von PoE auf USB:** Fällt PoE aus, schaltet die Platine jetzt wieder auf USB um, ohne dass das USB-Kabel neu gesteckt werden muss. Bei der V3.0.0 wurde die USB-Sicherung U8 über ihren Überspannungseingang OVLO abgeschaltet und konnte je nach USB-Spannung nach einem PoE-Ausfall aus bleiben. Bei der V3.1.0 zieht der Transistor Q4 den Freigabeeingang EN von U8 auf Masse, solange PoE anliegt. Der Pull-up-Widerstand R39 des PoE-Statussignals hängt jetzt an der PoE-Seite (5V_POE) statt an 3,3 V, und der neue Widerstand R81 (220 kΩ) hält das Signal ohne PoE auf Masse. Beim Umschalten der Versorgung kann die Platine kurz neu starten. Der Widerstand R40 entfällt.
-- **Versorgung der DMX-Seite:** Filter vor dem DC/DC-Wandler U6 nach der Empfehlung seines Datenblatts: Drossel L2 (6,8 µH) mit dem Kondensator C61 (10 µF) und ein Kondensator C62 (270 pF, 2 kV, Bauform 1812) zwischen der Masse der Platine und der isolierten DMX-Masse. Der Spalt zwischen den Pads von C62 beträgt 3,2 mm.
-- **Kondensatoren an den elektronischen Sicherungen:** ein Kondensator C63 mit 100 nF direkt am Eingang der PoE-Sicherung U10 und ein Kondensator C64 mit 1 µF an ihrem Ausgang. Der Kondensator C58 am Ausgang der USB-Sicherung U8 hat jetzt 1 µF statt 100 nF.
-- **Funk:** zusätzliches Masse-Via zwischen dem Antennenpin des 433-MHz-Moduls U3 und dem GDO2-Pin des 868-MHz-Moduls U4. Das 868-MHz-Modul U4 hat einen eigenen Footprint mit der Padgröße aus dem Datenblatt.
-- **USB-C-Buchse J1:** Die hinteren Schlitze der Abschirmung sind 1,40 mm lang, mit größeren Pads.
-- **Infrarot-LEDs LED2 und LED3:** Das Anodenpad ist eckig.
-- **Bestückungsdruck:** eine Schrift für alle Texte (Fira Sans Condensed Bold, Großbuchstaben), Titelblock links unten.
-- Die Pin-Belegung des ESP32-S3 ist unverändert.
-
-</details>
-
 ## Dateien
 
 | Ordner | Inhalt |
 |---|---|
-| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Pro_V3.1.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.0_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Pro_V3.1.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.0_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
-| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Pro_V3.1.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.0_top.pdf) |
-| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben (Kopie der Firmware der V3.0.0, dieselbe Pin-Belegung) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Pro_V3.0.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.0.0_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Pro_V3.0.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.0.0_schematic_overview_A3.pdf)) Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, Bestückungsplan mit allen Bezeichnern ([`Assembly_IR-RF-Controller-Pro_V3.0.0_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.0.0_top.pdf)), siehe die [README](manufacturing/README.md#deutsch) |
+| [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

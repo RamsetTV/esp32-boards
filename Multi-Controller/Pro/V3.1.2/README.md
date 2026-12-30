@@ -1,17 +1,17 @@
-<img src="../../../images/banner/ir-rf-controller-pro.jpg" width="100%" alt="IR-RF-Controller Pro V3.1.3">
+<img src="../../../images/banner/ir-rf-controller-pro.jpg" width="100%" alt="IR-RF-Controller Pro V3.1.2">
 
-# IR-RF-Controller Pro V3.1.3
+# IR-RF-Controller Pro V3.1.2
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-Pro V3.1.3 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1.2](../V3.1.2/README.md). Date of the revision: 2026-12-27.
+Pro V3.1.2 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../../IR-RF-Controller/Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1.1](../V3.1.1/README.md). Date of the revision: 2026-12-26.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center">V3.1.3</td><td align="center">2026‑12‑27</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V3.1.2</td><td align="center">2026‑12‑26</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
@@ -25,14 +25,14 @@ Pro V3.1.3 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 </tr>
 </table>
 
-<img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d.png" alt="3D view of the IR-RF-Controller Pro V3.1.3" width="640">
+<img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" alt="3D view of the IR-RF-Controller Pro V3.1.2" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Pro V3.1.3, 3D view"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Pro V3.1.3, seen from below, 3D view"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Pro V3.1.3, rendered from the Gerber files"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Pro V3.1.3, seen from below, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_top.png" width="100%" alt="Top side of the IR-RF-Controller Pro V3.1.2, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_bottom.png" width="100%" alt="Bottom side of the IR-RF-Controller Pro V3.1.2, seen from below, 3D view"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_top.png" width="100%" alt="Top side of the bare board IR-RF-Controller Pro V3.1.2, rendered from the Gerber files"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_bottom.png" width="100%" alt="Bottom side of the bare board IR-RF-Controller Pro V3.1.2, seen from below, rendered from the Gerber files"></td>
 </tr>
 <tr>
 <td>Top side, 3D</td>
@@ -82,9 +82,9 @@ Pro V3.1.3 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 <summary><b>Notes *1 to *4</b></summary>
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
-<sub>*1 One part is still open: the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation. The calculated pulse current of the infrared LEDs LED2 and LED3 (TSAL6100) is about 180 mA and up to about 230 mA in the worst case, at a duty cycle of 33 %; the curve in the datasheet permits about 300 mA at this duty cycle and pulse length (read from the curve).</sub><br>
-<sub>*2 Checked on 2026-12-29 with the published Gerber files of this revision, using the DFM check of JLCPCB. The check page always calculates with 1.6 mm thickness, 1 oz copper outside and 0.5 oz inside, which matches this board; the limits were also checked directly in the Gerber files. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. No message requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
-<sub>*3 Values of V3.1.0 carried over, changes calculated in addition; calculated, not measured. The calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware. **Recommended room temperature: at most 19 °C** with PoE and an average Wi-Fi load, at most 29 °C in LAN operation with Wi-Fi switched off (pessimistic case of the enclosure model); in the normal case of the model it is 31 °C and 38 °C. These values apply with the enclosure of this revision, with DMX OUT sending, relay and infrared off. With the relay switched on permanently and infrared transmission at the limit of the firmware, only 7 °C remain with PoE and an average Wi-Fi load (normal case 21 °C). In normal operation the limiting part is the 3.5 mm socket J7 (70 °C, stated only by the distributor). Semiconductors, modules, fuses, inductors and capacitors keep a margin of 15 K to their maximum operating temperature. The push buttons, the indicator LEDs, the crystal, the antenna sockets, the USB-C socket, the XLR connectors and J7 keep a margin of only 5 K (USB-C and XLR 80 °C, J7 70 °C, the others 85 °C).</sub><br>
+<sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 50 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
+<sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. All messages have been evaluated; none of them requires a change to the board. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
+<sub>*3 Values of V3.1.0 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
 <sub>*4 Checked with the data of V3.1.1; positions, holes for the enclosure and part heights are the same; the infrared receiver reaches into its opening as intended, the solder pads of some part models differ in position from the manufacturing data.</sub>
 
 </details>
@@ -100,7 +100,7 @@ Pro V3.1.3 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 | LAN | W5500 on SPI, 10/100 Mbit/s with auto-negotiation, RJ45 socket HY931147C |
 | PoE | module DP9900MTB-5V1.8A (IEEE 802.3af, output 5 V) |
 | Radio | two modules E07-400MM10S (433 MHz) and E07-900MM10S (868 MHz) with CC1101, one SMA antenna connector each |
-| Infrared | four infrared LEDs on the board (two TSAL6100, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
+| Infrared | four infrared LEDs on the board (two IR333-A, two TSAL6400), 3.5 mm socket for an external infrared transmitter, receiver TSOP4838 |
 | DMX512 | two ISO3088 transceivers, galvanically isolated through the DC/DC converter B0505S-1WR3; same design as V2.8.1, with current measurement of DMX OUT |
 | Relay | SRD-05VDC-SL-C, changeover contact on a 3-pin terminal; printed on the board: "Relay: max 30 V DC / 2 A" |
 
@@ -124,7 +124,7 @@ Pro V3.1.3 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 | LED5, LED6 | LED | Status LEDs S1 and S2 |
 | TP1 to TP19 | test points | Measuring points for signals and supplies |
 
-Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf) shows all designators.
+Not every designator is printed on the board. The [assembly drawing](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) shows all designators.
 
 ### Expansion header J4
 
@@ -147,9 +147,9 @@ The ESD protection on J4 is an SRV05-4 device.
 <details>
 <summary><b>Differences from V2.8.1</b></summary>
 
-| Item | V2.8.1 | Pro V3.1.3 |
+| Item | V2.8.1 | Pro V3.1.2 |
 |---|---|---|
-| Preview | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.3"> |
+| Preview | <img src="../../../IR-RF-Controller/images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.2"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
 | Power over Ethernet | no | IEEE 802.3af |
@@ -171,7 +171,7 @@ The ESD protection on J4 is an SRV05-4 device.
 - PoE has priority: as soon as the fuse of the PoE branch is switched on, it disconnects the USB branch. No firmware is needed for this.
 - A buck converter SY8089 generates the 3.3 V of the board.
 - The USB-C input has a protection diode SMAJ15CA, the input of the PoE module a protection diode SMBJ58CA.
-- **Isolation of the network cable:** the pins 7 and 8 of the RJ45 socket J12 are not shown in the schematic of the datasheet. They are not used on this board. The isolation between network cable and board assumes that these pins are not connected inside the socket. This has to be checked with a continuity tester on a socket. If they are connected to the cable side, a distance of about 1.4 mm to the copper of the board side is needed by calculation for 1500 V. The copper areas and the tracks of the board side keep about 1.6 mm. The neighbouring contacts 5 and 6 of the socket, which belong to the board side, are about 1.0 mm away; this distance is given by the socket. The distances are taken from the layout data, not measured on a board.
+- **Isolation of the network cable:** the pins 7 and 8 of the RJ45 socket J12 are not shown in the schematic of the datasheet. They are not used on this board. The isolation between network cable and board assumes that these pins are not connected inside the socket. This has to be checked with a continuity tester on a socket. If they are connected to the cable side, only about 0.55 mm remain to other copper (pin 7 to a track on the bottom side) instead of the about 1.4 mm that are needed by calculation for 1500 V. In [V3.1.3](../V3.1.3/README.md) the copper areas and the tracks of the board side keep about 1.6 mm. The distance is taken from the Gerber files, not measured on a board.
 - **3.5 mm socket J7 (external infrared transmitter):** no contact of this socket is ground. According to the circuit, one contact carries 5 V through the resistor R7 (56 Ω); the others, including the sleeve, are the switched negative side of all infrared LEDs. Only a bare infrared LED at the end of a cable may be connected. No contact may be connected to ground, to a metal enclosure or to another device: a connection of the switched contacts to ground makes all infrared LEDs light continuously, past the time limit of the firmware, overloads LEDs and resistors (about 0.6 A and 3 W, calculated) and does not trip the fuse. The position of the contacts at tip, ring and sleeve has not been measured and has to be checked with a multimeter at the first build.
 
 </details>
@@ -181,7 +181,7 @@ The ESD protection on J4 is an SRV05-4 device.
 <details>
 <summary><b>DMX</b></summary>
 
-The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6.0](../../Dev/V2.6.0/README.md#dmx).
+The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6.0](../../../IR-RF-Controller/Dev/V2.6.0/README.md#dmx).
 
 - DMX IN and DMX OUT are galvanically isolated from the rest of the board (one common isolated supply for both ports). Pin 1 of both XLR connectors is the isolated DMX ground. The isolation breaks ground loops; it is not an isolation for mains voltage.
 - DMX IN is a 3-pin XLR plug (male), DMX OUT a 3-pin XLR socket (female). ANSI E1.11 specifies 5-pin XLR; 3-pin XLR is used here because many common devices use it.
@@ -260,22 +260,20 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 </details>
 
-<a name="changes-from-v312" id="changes-from-v312"></a>
+## Changes from V3.1.1
 
-<details>
-<summary><b>Changes from V3.1.2</b></summary>
-
-- The copper areas and the tracks of the board side keep a distance of about 1.6 mm to the unused pins 7 and 8 of the RJ45 socket J12, on all copper layers. In V3.1.2, a track on the bottom side was only about 0.55 mm away from pin 7. This track, the signal for the activity LED of the socket, now takes a different path. <sub><sup>*1</sup></sub>
-- The push buttons SW1 and SW2 are now GT-TW084A-H015-L1 (G-Switch), specified for −40 to +85 °C, instead of TS-1187A-B-A-B, for which the manufacturer states +70 °C in one document and +85 °C in another. Height, operating force and solder pads are the same; the button extensions of the enclosure fit unchanged.
-- The infrared LEDs LED2 and LED3 are now TSAL6100 (Vishay) instead of IR333-A: the datasheet of the previous type does not cover the pulse current of this circuit. The duty cycle of the infrared carrier in the firmware is 33 % instead of 50 %. The calculated range of all four LEDs together is about 20 % larger along the axis than before; for LED4 and LED7 alone it is about 7 % smaller. The holes, the position and the polarity are the same.
-- The logo and the octopus on the bottom side are centred on the board.
-- The name and the revision of the board are printed at the top edge of the bottom side. The lines of the pin list on the bottom side start at a common left edge.
-- The type of each infrared LED is printed next to it: 6100 at LED2 and LED3 (TSAL6100), 6400 at LED4 and LED7 (TSAL6400). The designator U5 of the infrared receiver is printed as well.
+- The capacitor C52 at the crystal of the Ethernet controller and the resistor R81 in the switchover between PoE and USB are connected with a track up to the middle of their solder pads. <sub><sup>*1</sup></sub> The transistor Q4 in the same switchover also has a wider connection.
+- The two guide holes of the USB-C connector J1 are moved by 0.06 mm to the position in the manufacturer drawing.
+- The two slots for the metal tabs of the slide switch SW3 are 1.85 mm long instead of 1.5 mm. <sub><sup>*2</sup></sub>
 - The new revision number is printed on the board.
 
-Circuit, all other parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.2. The firmware differs only in the revision number that it reports and in the duty cycle of the infrared carrier. The [changes of V3.1.2](../V3.1.2/README.md#changes-from-v311) and of [V3.1.1](../V3.1.1/README.md#changes-from-v310) apply, including the current measurement of DMX OUT.
+Circuit, parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.1. The firmware differs only in the revision number that it reports. The [changes of V3.1.1](../V3.1.1/README.md#changes-from-v310) compared with V3.1.0 apply, including the current measurement of DMX OUT.
 
-<sub>*1 The datasheet of the socket does not show these pins, see "Isolation of the network cable" in the section [Power supply](#power-supply).</sub>
+<details>
+<summary><b>Notes *1 to *2</b></summary>
+
+<sub>*1 In V3.0.0, V3.1.0 and V3.1.1, C52 overlaps its ground track by only about 0.003 mm. In V3.1.0 and V3.1.1, R81 overlaps its track only at one corner of the pad.</sub><br>
+<sub>*2 JLCPCB states that a slot should be at least twice as long as it is wide. The width of 0.9 mm is the one in the drawing of the switch; the drawing shows a length of 1.5 mm. The metal tabs are 0.4 mm × 1.0 mm (drawing). The six contact pins hold the switch in position; along the slots it can move by about 0.23 mm to each side before soldering instead of about 0.20 mm (calculated from the nominal dimensions).</sub>
 
 </details>
 
@@ -283,14 +281,10 @@ Circuit, all other parts, part positions, pin assignment, enclosure and the outl
 
 | Folder | Content |
 |---|---|
-| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.1.3_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.3_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.1.3_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.3_schematic_overview_A3.pdf)). The PDFs are in English. |
-| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, see the [README](manufacturing/README.md). Assembly drawing with all designators: [`Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf) |
+| [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4, divided by function, with the overview of all parts as the last page ([`IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf)), and the overview page in A3 with all parts arranged as on the board ([`IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf)). The PDFs are in English. |
+| [`manufacturing/`](manufacturing/) | Manufacturing data in the subfolders `JLCPCB/` and `Other/`, see the [README](manufacturing/README.md). Assembly drawing with all designators: [`Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) |
 | [`firmware/`](firmware/README.md) | ESPHome configuration and ready-made firmware image; the firmware has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
-
-<a href="enclosure/README.md"><img src="enclosure/IR-RF-Controller-Pro_V3.1.3_enclosure_assembled.png" alt="3D view of the IR-RF-Controller Pro V3.1.3 in its enclosure" width="320"></a>
-
-*Board in its enclosure, 3D view of the design, not a photo.*
 
 ---
 
@@ -299,9 +293,9 @@ Circuit, all other parts, part positions, pin assignment, enclosure and the outl
 <details>
 <summary><b>Deutsch</b></summary>
 
-# IR-RF-Controller Pro V3.1.3
+# IR-RF-Controller Pro V3.1.2
 
-Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.2](../V3.1.2/README.md#deutsch) auf.
+Die Pro V3.1.2 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../../IR-RF-Controller/Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.1](../V3.1.1/README.md#deutsch) auf.
 
 > **⚠️ Warnung**
 >
@@ -309,7 +303,7 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V3.1.3</td><td align="center">27.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V3.1.2</td><td align="center">26.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -323,14 +317,14 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 </tr>
 </table>
 
-<img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.3" width="640">
+<img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.2" width="640">
 
 <table>
 <tr>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Pro V3.1.3, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Pro V3.1.3, von unten gesehen, 3D-Ansicht"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.1.3, erzeugt aus den Gerber-Dateien"></td>
-<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.3_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.1.3, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_top.png" width="100%" alt="Oberseite des IR-RF-Controllers Pro V3.1.2, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d_bottom.png" width="100%" alt="Unterseite des IR-RF-Controllers Pro V3.1.2, von unten gesehen, 3D-Ansicht"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_top.png" width="100%" alt="Oberseite der unbestückten Platine IR-RF-Controller Pro V3.1.2, erzeugt aus den Gerber-Dateien"></td>
+<td width="25%"><img src="../../images/IR-RF-Controller-Pro_V3.1.2_bottom.png" width="100%" alt="Unterseite der unbestückten Platine IR-RF-Controller Pro V3.1.2, von unten gesehen, erzeugt aus den Gerber-Dateien"></td>
 </tr>
 <tr>
 <td>Oberseite, 3D</td>
@@ -352,7 +346,7 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <details>
 <summary><b>Vollständige Beschreibung</b></summary>
 
-Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.2](../V3.1.2/README.md#deutsch) auf. Datum der Fassung: 27.12.2026.
+Die Pro V3.1.2 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../../IR-RF-Controller/Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.1](../V3.1.1/README.md#deutsch) auf. Datum der Fassung: 26.12.2026.
 
 </details>
 
@@ -386,9 +380,9 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <summary><b>Anmerkungen *1 bis *4</b></summary>
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
-<sub>*1 Offen ist ein Teil: Die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft. Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (TSAL6100) beträgt etwa 180 mA, im ungünstigsten Fall bis etwa 230 mA, bei 33 % Tastgrad; die Kennlinie im Datenblatt erlaubt bei diesem Tastgrad und dieser Impulsdauer etwa 300 mA (aus der Kennlinie abgelesen).</sub><br>
-<sub>*2 Geprüft am 29.12.2026 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB. Die Prüfseite rechnet immer mit 1,6 mm Dicke, 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine; die Grenzwerte sind zusätzlich direkt an den Gerber-Dateien geprüft. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Keine Meldung erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
-<sub>*3 Werte der V3.1.0 übernommen, Änderungen ergänzend gerechnet; gerechnet, nicht gemessen. Die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus. **Empfohlene Raumtemperatur: höchstens 19 °C** mit PoE und mittlerer WLAN-Last, höchstens 29 °C im LAN-Betrieb mit ausgeschaltetem WLAN (ungünstiger Fall des Gehäusemodells); im normalen Fall des Modells sind es 31 °C und 38 °C. Diese Werte gelten mit dem Gehäuse dieser Fassung, bei sendendem DMX OUT, Relais und Infrarot aus. Mit dauernd angezogenem Relais und Infrarot-Senden an der Grenze der Firmware bleiben mit PoE und mittlerer WLAN-Last nur 7 °C (normaler Fall 21 °C). Im Normalbetrieb begrenzt die 3,5-mm-Buchse J7 (70 °C, nur vom Händler angegeben). Halbleiter, Module, Sicherungen, Spulen und Kondensatoren behalten 15 K Abstand zu ihrer höchsten Betriebstemperatur. Taster, Anzeige-LEDs, Quarz, Antennenbuchsen, USB-C-Buchse, XLR-Anschlüsse und J7 behalten nur 5 K Abstand (USB-C und XLR 80 °C, J7 70 °C, die übrigen 85 °C).</sub><br>
+<sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 50 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
+<sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Alle Meldungen sind ausgewertet; keine davon erfordert eine Änderung an der Platine. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
+<sub>*3 Werte der V3.1.0 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V3.1.1; Lagen, Löcher für das Gehäuse und Bauteilhöhen sind gleich; der Infrarot-Empfänger ragt wie vorgesehen in seine Öffnung, einzelne Bauteilmodelle weichen in der Lage der Lötflächen von den Fertigungsdaten ab.</sub>
 
 </details>
@@ -404,7 +398,7 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 | LAN | W5500 am SPI, 10/100 Mbit/s mit automatischer Aushandlung, RJ45-Buchse HY931147C |
 | PoE | Modul DP9900MTB-5V1.8A (IEEE 802.3af, Ausgang 5 V) |
 | Funk | zwei Module E07-400MM10S (433 MHz) und E07-900MM10S (868 MHz) mit CC1101, je ein SMA-Antennenanschluss |
-| Infrarot | vier Infrarot-LEDs auf der Platine (zwei TSAL6100, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
+| Infrarot | vier Infrarot-LEDs auf der Platine (zwei IR333-A, zwei TSAL6400), 3,5-mm-Buchse für einen externen Infrarot-Sender, Empfänger TSOP4838 |
 | DMX512 | zwei Bausteine ISO3088, galvanisch getrennt über den DC/DC-Wandler B0505S-1WR3; Aufbau wie V2.8.1, mit Strommessung von DMX OUT |
 | Relais | SRD-05VDC-SL-C, Wechselkontakt an einer 3-poligen Klemme; Aufdruck „Relay: max 30 V DC / 2 A“ |
 
@@ -428,7 +422,7 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 | LED5, LED6 | LED | Status-LEDs S1 und S2 |
 | TP1 bis TP19 | Testpunkte | Messpunkte für Signale und Versorgungen |
 
-Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf) zeigt alle Bezeichner.
+Nicht alle Bezeichner sind auf der Platine gedruckt. Der [Bestückungsplan](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) zeigt alle Bezeichner.
 
 ### Erweiterungsanschluss J4
 
@@ -451,9 +445,9 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 <details>
 <summary><b>Unterschiede zur V2.8.1</b></summary>
 
-| Merkmal | V2.8.1 | Pro V3.1.3 |
+| Merkmal | V2.8.1 | Pro V3.1.2 |
 |---|---|---|
-| Vorschau | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.3_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.3"> |
+| Vorschau | <img src="../../../IR-RF-Controller/images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.2_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.2"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
 | LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
 | Power over Ethernet | nein | IEEE 802.3af |
@@ -475,7 +469,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 - PoE hat Vorrang: Sobald die Sicherung des PoE-Zweigs eingeschaltet ist, trennt sie den USB-Zweig ab. Dafür ist keine Firmware nötig.
 - Ein Abwärtswandler SY8089 erzeugt die 3,3 V der Platine.
 - Am USB-C-Eingang liegt eine Schutzdiode SMAJ15CA, am Eingang des PoE-Moduls eine Schutzdiode SMBJ58CA.
-- **Isolation des Netzwerkkabels:** Die Stifte 7 und 8 der RJ45-Buchse J12 sind im Schaltbild des Datenblatts nicht gezeichnet. Auf dieser Platine sind sie nicht benutzt. Die Isolation zwischen Netzwerkkabel und Platine setzt voraus, dass diese Stifte in der Buchse nicht verbunden sind. Das ist mit einem Durchgangsprüfer an einer Buchse zu klären. Sind sie mit der Kabelseite verbunden, sind zum Kupfer der Platinenseite rechnerisch etwa 1,4 mm für 1500 V nötig. Die Kupferflächen und die Leiterbahnen der Platinenseite halten etwa 1,6 mm Abstand. Die benachbarten Kontakte 5 und 6 der Buchse, die zur Platinenseite gehören, sind etwa 1,0 mm entfernt; diesen Abstand gibt die Buchse vor. Die Abstände stammen aus den Layoutdaten, nicht aus einer Messung an einer Platine.
+- **Isolation des Netzwerkkabels:** Die Stifte 7 und 8 der RJ45-Buchse J12 sind im Schaltbild des Datenblatts nicht gezeichnet. Auf dieser Platine sind sie nicht benutzt. Die Isolation zwischen Netzwerkkabel und Platine setzt voraus, dass diese Stifte in der Buchse nicht verbunden sind. Das ist mit einem Durchgangsprüfer an einer Buchse zu klären. Sind sie mit der Kabelseite verbunden, bleiben zu anderem Kupfer nur etwa 0,55 mm (Stift 7 zu einer Leiterbahn auf der Unterseite) statt der für 1500 V rechnerisch nötigen etwa 1,4 mm. In der [V3.1.3](../V3.1.3/README.md#deutsch) halten die Kupferflächen und die Leiterbahnen der Platinenseite etwa 1,6 mm Abstand. Der Abstand stammt aus den Gerber-Dateien, nicht aus einer Messung an einer Platine.
 - **3,5-mm-Buchse J7 (externer Infrarotsender):** Kein Kontakt dieser Buchse ist Masse. Nach der Schaltung führt ein Kontakt 5 V über den Widerstand R7 (56 Ω); die übrigen, auch der Schaft, sind der geschaltete Minuspol aller Infrarot-LEDs. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. Kein Kontakt darf mit Masse, einem Metallgehäuse oder einem anderen Gerät verbunden werden: Eine Verbindung der geschalteten Kontakte mit Masse lässt alle Infrarot-LEDs dauernd leuchten, an der Zeitgrenze der Firmware vorbei, überlastet LEDs und Widerstände (etwa 0,6 A und 3 W, gerechnet) und löst die Sicherung nicht aus. Die Lage der Kontakte an Spitze, Ring und Schaft ist nicht gemessen und beim ersten Aufbau mit dem Multimeter zu prüfen.
 
 </details>
@@ -485,7 +479,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 <details>
 <summary><b>DMX</b></summary>
 
-Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6.0](../../Dev/V2.6.0/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6.0](../../../IR-RF-Controller/Dev/V2.6.0/README.md#deutsch).
 
 - DMX IN und DMX OUT sind galvanisch vom Rest der Platine getrennt (eine gemeinsame getrennte Versorgung für beide Anschlüsse). Stift 1 beider XLR-Anschlüsse ist die getrennte DMX-Masse. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung.
 - DMX IN ist ein 3-poliger XLR-Stecker, DMX OUT eine 3-polige XLR-Buchse. ANSI E1.11 sieht 5-polige XLR vor; 3-polig wird hier verwendet, weil viele verbreitete Geräte so ausgeführt sind.
@@ -564,22 +558,20 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
 </details>
 
-<a name="änderungen-gegenüber-der-v312" id="änderungen-gegenüber-der-v312"></a>
+## Änderungen gegenüber der V3.1.1
 
-<details>
-<summary><b>Änderungen gegenüber der V3.1.2</b></summary>
-
-- Die Kupferflächen und die Leiterbahnen der Platinenseite halten auf allen Kupferlagen etwa 1,6 mm Abstand zu den unbenutzten Stiften 7 und 8 der RJ45-Buchse J12. Bei der V3.1.2 lag eine Leiterbahn auf der Unterseite nur etwa 0,55 mm neben Stift 7. Diese Bahn, das Signal für die Aktivitäts-LED der Buchse, hat jetzt einen anderen Weg. <sub><sup>*1</sup></sub>
-- Die Taster SW1 und SW2 sind jetzt GT-TW084A-H015-L1 (G-Switch), angegeben für −40 bis +85 °C, statt TS-1187A-B-A-B, für den der Hersteller in einem Dokument +70 °C und in einem anderen +85 °C nennt. Bauhöhe, Betätigungskraft und Lötflächen sind gleich; die Tasterverlängerungen des Gehäuses passen unverändert.
-- Die Infrarot-LEDs LED2 und LED3 sind jetzt TSAL6100 (Vishay) statt IR333-A: das Datenblatt des bisherigen Typs deckt den Impulsstrom dieser Schaltung nicht ab. Der Tastgrad des Infrarotträgers in der Firmware beträgt 33 % statt 50 %. Die gerechnete Reichweite aller vier LEDs zusammen ist in der Achse etwa 20 % größer als bisher; für LED4 und LED7 allein ist sie etwa 7 % kleiner. Bohrungen, Lage und Polung sind gleich.
-- Logo und Oktopus auf der Unterseite sitzen auf der Mitte der Platine.
-- Name und Fassung der Platine stehen am oberen Rand der Unterseite. Die Zeilen der Pin-Liste auf der Unterseite beginnen an einer gemeinsamen linken Kante.
-- Neben jeder Infrarot-LED steht ihr Typ: 6100 an LED2 und LED3 (TSAL6100), 6400 an LED4 und LED7 (TSAL6400). Auch der Bezeichner U5 des Infrarot-Empfängers ist aufgedruckt.
+- Der Kondensator C52 am Quarz des Ethernet-Bausteins und der Widerstand R81 in der Umschaltung zwischen PoE und USB sind mit einer Leiterbahn bis zur Mitte ihrer Lötpads angeschlossen. <sub><sup>*1</sup></sub> Der Transistor Q4 in derselben Umschaltung ist ebenfalls breiter angeschlossen.
+- Die zwei Führungslöcher der USB-C-Buchse J1 sind um 0,06 mm auf das Maß der Herstellerzeichnung versetzt.
+- Die zwei Schlitze für die Metalllaschen des Schiebeschalters SW3 sind 1,85 mm statt 1,5 mm lang. <sub><sup>*2</sup></sub>
 - Die neue Fassungsnummer ist auf der Platine aufgedruckt.
 
-Schaltung, alle übrigen Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet, und im Tastgrad des Infrarotträgers. Es gelten die Änderungen der [V3.1.2](../V3.1.2/README.md#deutsch) und der [V3.1.1](../V3.1.1/README.md#deutsch) einschließlich der Strommessung von DMX OUT.
+Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.1. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die [Änderungen der V3.1.1](../V3.1.1/README.md#deutsch) gegenüber der V3.1.0 einschließlich der Strommessung von DMX OUT.
 
-<sub>*1 Das Datenblatt der Buchse zeigt diese Stifte nicht, siehe „Isolation des Netzwerkkabels“ im Abschnitt [Stromversorgung](#stromversorgung).</sub>
+<details>
+<summary><b>Anmerkungen *1 bis *2</b></summary>
+
+<sub>*1 Bei der V3.0.0, der V3.1.0 und der V3.1.1 überdeckt C52 seine Massebahn nur um etwa 0,003 mm. Bei der V3.1.0 und der V3.1.1 überdeckt R81 seine Bahn nur an einer Padecke.</sub><br>
+<sub>*2 Nach Angabe von JLCPCB soll ein Schlitz mindestens doppelt so lang wie breit sein. Die Breite von 0,9 mm steht in der Zeichnung des Schalters; die Zeichnung zeigt eine Länge von 1,5 mm. Die Metalllaschen sind 0,4 mm × 1,0 mm groß (Zeichnung). Die sechs Kontaktstifte halten den Schalter in seiner Lage; in Richtung der Schlitze lässt er sich vor dem Löten um etwa 0,23 mm statt etwa 0,20 mm je Seite verschieben (gerechnet mit den Nennmaßen).</sub>
 
 </details>
 
@@ -587,13 +579,9 @@ Schaltung, alle übrigen Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der 
 
 | Ordner | Inhalt |
 |---|---|
-| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Pro_V3.1.3_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.3_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Pro_V3.1.3_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.3_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
-| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.3_top.pdf) |
+| [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4, nach Funktion gegliedert, mit der Gesamtseite aller Bauteile als letzter Seite ([`IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_sheets_A4.pdf)), und die Gesamtseite in A3 mit allen Bauteilen, angeordnet wie auf der Platine ([`IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Pro_V3.1.2_schematic_overview_A3.pdf)). Die PDF sind in englischer Sprache. |
+| [`manufacturing/`](manufacturing/) | Fertigungsdaten in den Unterordnern `JLCPCB/` und `Other/`, siehe die [README](manufacturing/README.md#deutsch). Bestückungsplan mit allen Bezeichnern: [`Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf`](manufacturing/Assembly_IR-RF-Controller-Pro_V3.1.2_top.pdf) |
 | [`firmware/`](firmware/README.md#deutsch) | ESPHome-Konfiguration und fertiges Firmware-Abbild; auf dieser Fassung der Platine wurde die Firmware noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
-
-<a href="enclosure/README.md#deutsch"><img src="enclosure/IR-RF-Controller-Pro_V3.1.3_enclosure_assembled.png" alt="3D-Ansicht: IR-RF-Controller Pro V3.1.3 im Gehäuse" width="320"></a>
-
-*Platine im Gehäuse, 3D-Ansicht des Entwurfs, kein Foto.*
 
 </details>

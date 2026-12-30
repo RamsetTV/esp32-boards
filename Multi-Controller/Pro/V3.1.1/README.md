@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1.0](../V3.1.0/README.md). Date of the revision: 2026-12-22.
+Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the same functions as [V2.8.1](../../../IR-RF-Controller/Dev/V2.8.1/README.md). Instead of the plug-in DevKit it carries a soldered ESP32-S3-WROOM-1-N8 module. In addition it has a network port (LAN) with Power over Ethernet (PoE). Firmware updates are possible through the USB-C port of the board. It is based on [Pro V3.1.0](../V3.1.0/README.md). Date of the revision: 2026-12-22.
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
@@ -160,7 +160,7 @@ The ESD protection on J4 is an SRV05-4 device.
 
 | Item | V2.8.1 | Pro V3.1.1 |
 |---|---|---|
-| Preview | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.1"> |
+| Preview | <img src="../../../IR-RF-Controller/images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D view of the IR-RF-Controller Pro V3.1.1"> |
 | ESP module | ESP32 DevKitC (38 pins), plug-in | ESP32-S3-WROOM-1-N8, soldered |
 | LAN | no | W5500, 10/100 Mbit/s, RJ45 socket |
 | Power over Ethernet | no | IEEE 802.3af |
@@ -191,7 +191,7 @@ The ESD protection on J4 is an SRV05-4 device.
 <details>
 <summary><b>DMX</b></summary>
 
-The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6.0](../../Dev/V2.6.0/README.md#dmx).
+The DMX part has the same design as on V2.8.1: separate ports DMX IN (J9, transceiver U16) and DMX OUT (J10, transceiver U7), voltage regulator TLV76750, 10 Ω series resistors, PSM712 protection diodes and switch SW3. The basic description of the circuit is on the [page of V2.6.0](../../../IR-RF-Controller/Dev/V2.6.0/README.md#dmx).
 
 - DMX IN and DMX OUT are galvanically isolated from the rest of the board (one common isolated supply for both ports). Pin 1 of both XLR connectors is the isolated DMX ground. The isolation breaks ground loops; it is not an isolation for mains voltage.
 - DMX IN is a 3-pin XLR plug (male), DMX OUT a 3-pin XLR socket (female). ANSI E1.11 specifies 5-pin XLR; 3-pin XLR is used here because many common devices use it.
@@ -313,7 +313,7 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 # IR-RF-Controller Pro V3.1.1
 
-Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.0](../V3.1.0/README.md#deutsch) auf.
+Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../../IR-RF-Controller/Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.0](../V3.1.0/README.md#deutsch) auf.
 
 > **⚠️ Warnung**
 >
@@ -375,7 +375,7 @@ Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <details>
 <summary><b>Vollständige Beschreibung</b></summary>
 
-Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.0](../V3.1.0/README.md#deutsch) auf. Datum der Fassung: 22.12.2026.
+Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch). Sie hat dieselben Funktionen wie die [V2.8.1](../../../IR-RF-Controller/Dev/V2.8.1/README.md#deutsch). Statt des gesteckten DevKits trägt sie ein aufgelötetes Modul ESP32-S3-WROOM-1-N8. Zusätzlich hat sie einen Netzwerkanschluss (LAN) mit Power over Ethernet (PoE). Firmware-Updates sind über den USB-C-Anschluss der Platine möglich. Sie baut auf der [Pro V3.1.0](../V3.1.0/README.md#deutsch) auf. Datum der Fassung: 22.12.2026.
 
 </details>
 
@@ -476,7 +476,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 
 | Merkmal | V2.8.1 | Pro V3.1.1 |
 |---|---|---|
-| Vorschau | <img src="../../images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.1"> |
+| Vorschau | <img src="../../../IR-RF-Controller/images/IR-RF-Controller-Dev_V2.8.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Dev V2.8.1"> | <img src="../../images/IR-RF-Controller-Pro_V3.1.1_3d.png" width="130" alt="3D-Ansicht des IR-RF-Controllers Pro V3.1.1"> |
 | ESP-Modul | ESP32 DevKitC (38 Pin), gesteckt | ESP32-S3-WROOM-1-N8, aufgelötet |
 | LAN | nein | W5500, 10/100 Mbit/s, RJ45-Buchse |
 | Power over Ethernet | nein | IEEE 802.3af |
@@ -507,7 +507,7 @@ Der ESD-Schutz an J4 ist ein Baustein SRV05-4.
 <details>
 <summary><b>DMX</b></summary>
 
-Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6.0](../../Dev/V2.6.0/README.md#deutsch).
+Der DMX-Teil ist wie bei der V2.8.1 aufgebaut: getrennte Anschlüsse DMX IN (J9, Baustein U16) und DMX OUT (J10, Baustein U7), Spannungsregler TLV76750, Widerstände von 10 Ω in Reihe, Schutzdioden PSM712 und der Schalter SW3. Die grundlegende Beschreibung der Schaltung steht auf der [Seite der V2.6.0](../../../IR-RF-Controller/Dev/V2.6.0/README.md#deutsch).
 
 - DMX IN und DMX OUT sind galvanisch vom Rest der Platine getrennt (eine gemeinsame getrennte Versorgung für beide Anschlüsse). Stift 1 beider XLR-Anschlüsse ist die getrennte DMX-Masse. Die Trennung unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung.
 - DMX IN ist ein 3-poliger XLR-Stecker, DMX OUT eine 3-polige XLR-Buchse. ANSI E1.11 sieht 5-polige XLR vor; 3-polig wird hier verwendet, weil viele verbreitete Geräte so ausgeführt sind.
