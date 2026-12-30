@@ -268,10 +268,15 @@ usb_u0 = len(usb) > 0 ? usb[1] - usb_w / 2 : 0;
 usb_u1 = len(usb) > 0 ? usb[1] + usb_w / 2 : 0;
 
 // Closed frames (rahmen_lib.scad): lower half in the base, upper half in the hood; no plain cutouts and no low base walls any more
-xlr_to    = len(rj45) > 0 ? rj45[0] - 8.4 : xlr[len(xlr) - 1][0] + 12.5;    // the XLR block ends at the recess of the RJ45 socket
+xlr_to    = len(rj45) > 0 ? rj45[0] - 8.4 : xlr[len(xlr) - 1][0] + (neu ? 13.7 : 12.5);    // the XLR block ends at the recess of the RJ45 socket; boards with the sockets further out: wall 2.4 mm wide beside the last XLR opening
+// USB-C right beside the last XLR: the vertical joint lies beside the XLR flange, so a skirt of its own closes the view through it
+xlr_usb   = neu && len(rj45) == 0 && len(usb) > 0 && usb[0] == "B" && usb[1] - 7 > xlr_to && usb[1] - 7 < xlr_to + 3;
+xlr_sk    = xlr[len(xlr) - 1][0] + 12.85;                    // starts 0.2 mm beside the flange
+module xlr_usb_rib() if (xlr_usb) fr_box("B", xlr_to + 0.2, xlr_to + 2, -c - 0.1, 0.9, 1.9, 14);       // ties the skirt to the hood wall over its full height
+function skirt12_(e) = [for (i = [0 : len(e) - 1]) i == 7 && xlr_usb ? [-0.3, 0.9, 14, xlr_sk, xlr_to + 2] : i == 7 && is_list(e[7]) ? [for (j = [0 : len(e[7]) - 1]) j == 1 ? 0.9 : e[7][j]] : e[i]];      // skirt behind the joint 1.2 mm thick
 fr_list   = concat(
-  [neu ? rn_e(xlr[0][0] - 12.5, len(rj45) > 0 ? rj45[0] + 11 : xlr_to, [for (x = xlr) x[0]], len(rj45) > 0 ? rj45[0] : []) : fr_xlr_e(xlr[0][0] - 12.5, xlr_to, [for (x = xlr) x[0]])],
-  len(usb) > 0 ? [[usb[0], usb[0] == "B" && usb[1] - 7 > xlr_to && usb[1] - 7 < xlr_to + 3 ? xlr_to - 2 * fr_side : usb[1] - 7, usb[1] + 7, 1.68, [fr_usb_hx(usb[1])], 0, 0, [-0.3, 0.8, 3.18], 0, [usb[0] == "T" ? 1 : 0, 1]]] : []);
+  [neu ? skirt12_(rn_e(xlr[0][0] - 12.5, len(rj45) > 0 ? rj45[0] + 11 : xlr_to, [for (x = xlr) x[0]], len(rj45) > 0 ? rj45[0] : [])) : fr_xlr_e(xlr[0][0] - 12.5, xlr_to, [for (x = xlr) x[0]])],
+  len(usb) > 0 ? [[usb[0], usb[0] == "B" && usb[1] - 7 > xlr_to && usb[1] - 7 < xlr_to + 3 ? xlr_to - 2 * fr_side : usb[1] - 7, usb[1] + 7, 1.68, [fr_usb_hx(usb[1])], 0, 0, [-0.3, neu ? 0.9 : 0.8, 3.18], 0, [usb[0] == "T" ? 1 : 0, 1]]] : []);
 openings  = [];
 
 base_walls = [];
@@ -356,9 +361,9 @@ module base_part() {
   difference() {
     union() { base(tabs, base_walls); fr_base_add(fr_list); if (!neu) rx_base_add([for (x = xlr) x[0]]); rr_base_add(rr_list); }
     fr_base_cuts(fr_list);
-    // second screw (lower right ear) only for sockets without an RJ45 socket beside them: a metal screw there can touch the ground
-    // contact of the XLR3 socket (isolated DMX ground) and would end about 1.2 mm beside the LAN shield
-    if (neu) { xp_base_cuts([for (x = xp_list) if (len(rj45) == 0 || abs(rj45[0] - x[1]) > 26) x]); rn_flange_cuts(xp_list); }
+    // second screw (lower right ear) only for sockets without an RJ45 or USB-C socket (metal on the board ground) beside them: a metal screw there can touch the ground
+    // contact of the XLR3 socket (isolated DMX ground) and would stand close to the metal of the socket beside it
+    if (neu) { xp_base_cuts([for (x = xp_list) if ((len(rj45) == 0 || abs(rj45[0] - x[1]) > 26) && (len(usb) == 0 || usb[0] != "B" || abs(usb[1] - x[1]) > 26)) x]); rn_flange_cuts(xp_list); }
     rr_base_cuts(rr_list);
     front_markings();
   }
@@ -367,7 +372,7 @@ module base_part() {
 module lid_part() {
   hood(H, openings, holes, field("lid_slots"), field("wall_slots"), [], 0, [], [], supports) {
     union() {
-      fr_hood_add(fr_list);
+      fr_hood_add(fr_list); xlr_usb_rib();
       rr_hood_add(rr_list, H);
       xp_hood_add(xp_list, H);
       if (len(shaft) > 0) shaft_walls(shaft);
@@ -445,10 +450,10 @@ module usb_() { if (len(usb) > 0) fr_y(usb[0], -2.79, 7.21) fr_2d(fr_usb_hx(usb[
 module rj45_() {
   if (len(rj45) > 0) {
     q_(rj45[0] - 8.0, rj45[0] + 8.0, cs_rj45_front, cs_rj45_rear, 0, 13.95);                                 // body
-    // shield springs, read off the drawing: [depth behind the face, distance from the body]; 1.24 at the sides, 1.76 on top; at 0.3 nominal 0.18, at maximum tolerance 0.23
-    sp_ = [[0, 0], [0.3, 0.18], [0.6, 0.45], [1.2, 0.8], [2.0, 1.05], [3.5, 1.24], [6.7, 0.9], [6.7, 0]];
-    translate([rj45[0], cs_rj45_front, z_pcb_top + 3]) linear_extrude(8.5) for (s = [1, -1]) scale([s, 1]) translate([8.0, 0]) polygon([for (q = sp_) [q[1], q[0]]]);
-    for (s = [1, -1]) translate([rj45[0] + s * 3 - 1.6, cs_rj45_front, z_pcb_top + 13.95]) rotate([90, 0, 90]) linear_extrude(3.2) polygon([for (q = sp_) [q[0], q[1] * 1.26]]);
+    // shield springs, largest size of the drawing REV.A/1 (see fr_schraeg in rahmen_lib.scad): [depth behind the face, distance from the body]; heights and widths with +-0.6 / +-0.35 mm
+    sp_ = function(a, q) concat([[0, -0.1]], [for (x = [0 : 0.2 : 3.4]) [x, a - q * pow(3.4 - x, 2)]], [[6.7, 0.9], [6.7, -0.1]]);
+    for (z = [2.3, 8.05]) translate([rj45[0], cs_rj45_front, z_pcb_top + z]) linear_extrude(3.7) for (s = [1, -1]) scale([s, 1]) translate([8.0, 0]) polygon([for (q = sp_(1.24, 0.107)) [q[1], q[0]]]);
+    for (s = [1, -1]) translate([rj45[0] + s * 3 - 2.0, cs_rj45_front, z_pcb_top + 13.95]) rotate([90, 0, 90]) linear_extrude(4.0) polygon(sp_(1.76, 0.152));
   }
 }
 module parts_() {
