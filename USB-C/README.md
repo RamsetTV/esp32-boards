@@ -134,11 +134,11 @@ The values are design values of the revisions in the table and have not been mea
 <sub>*5 The receptacle and the plug can both be the side of the power supply. Only one side may carry a supply voltage when the Smart Plug switches on.</sub><br>
 <sub>*6 The power supply and the device negotiate the voltage; the Smart Plug only passes the lines through.</sub><br>
 <sub>*7 By the firmware. Smart Plug 60 and Smart Plug 60 ECO: above 3.2 A for longer than 1 s. Smart Plug 100 and Smart Plug 240: above 5.15 A for longer than 1 s.</sub><br>
-<sub>*8 Design values: 6.5 A (Smart Plug 60, Smart Plug 60 ECO) and 8 A (Smart Plug 100, Smart Plug 240). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself. When switching on above 5 V, a short circuit, an overload or large capacitors can overload the switching transistor of the Smart Plug 60, 100 and 240 so that they no longer switch off (calculated); as delivered they therefore switch on only at 5 V (firmware 1.1.1).</sub><br>
+<sub>*8 Design values: 6.5 A (Smart Plug 60, Smart Plug 60 ECO) and 8 A (Smart Plug 100, Smart Plug 240). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself.</sub><br>
 <sub>*9 First stage 22.5 V (Smart Plug 240 with the setting "Allow more than 20 V": 52.0 V), second independent stage in hardware (Smart Plug 60 and Smart Plug 100: 22.38 to 24.26 V, Smart Plug 60 ECO: 22.35 to 25.98 V, Smart Plug 240: 52.35 to 56.04 V; calculated). The shutdown disconnects the device; it does not limit voltage spikes.</sub><br>
 <sub>*10 By the firmware, designed for at most 70 °C at the connectors (calculated).</sub><br>
 <sub>*11 The four high-speed pairs and the two SBU lines run directly from the receptacle to the plug, without a component in between.</sub><br>
-<sub>*12 The other variants switch off if the devices negotiate more than 20 V (or 21 V with PPS). More than 20 V on the Smart Plug 240 only with the setting "Allow more than 20 V" and at own risk: a voltage change under load can destroy the switching transistor (calculated).</sub>
+<sub>*12 The other variants switch off if the devices negotiate more than 20 V (or 21 V with PPS). More than 20 V on the Smart Plug 240 only with the setting "Allow more than 20 V".</sub>
 
 </details>
 
@@ -380,11 +380,11 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 <sub>*5 Sowohl die Buchse als auch der Stecker kann die Seite des Netzteils sein. Beim Einschalten darf nur eine Seite eine Versorgungsspannung führen.</sub><br>
 <sub>*6 Netzteil und Gerät handeln die Spannung aus; der Smart Plug leitet die Leitungen nur durch.</sub><br>
 <sub>*7 Durch die Firmware. Smart Plug 60 und Smart Plug 60 ECO: über 3,2 A länger als 1 s. Smart Plug 100 und Smart Plug 240: über 5,15 A länger als 1 s.</sub><br>
-<sub>*8 Entwurfswerte: 6,5 A (Smart Plug 60, Smart Plug 60 ECO) und 8 A (Smart Plug 100, Smart Plug 240). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen. Beim Einschalten über 5 V können Kurzschluss, Überlast oder große Kondensatoren den Schalttransistor von Smart Plug 60, 100 und 240 überlasten, sodass sie nicht mehr abschalten (gerechnet); im Lieferzustand schalten sie deshalb nur bei 5 V ein (Firmware 1.1.1).</sub><br>
+<sub>*8 Entwurfswerte: 6,5 A (Smart Plug 60, Smart Plug 60 ECO) und 8 A (Smart Plug 100, Smart Plug 240). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen.</sub><br>
 <sub>*9 Erste Stufe 22,5 V (Smart Plug 240 mit der Einstellung „Allow more than 20 V“: 52,0 V), zweite unabhängige Stufe in Hardware (Smart Plug 60 und Smart Plug 100: 22,38 bis 24,26 V, Smart Plug 60 ECO: 22,35 bis 25,98 V, Smart Plug 240: 52,35 bis 56,04 V; gerechnet). Die Abschaltung trennt das Gerät; sie begrenzt keine Spannungsspitzen.</sub><br>
 <sub>*10 Durch die Firmware, ausgelegt auf höchstens 70 °C an den Steckverbindern (gerechnet).</sub><br>
 <sub>*11 Die vier schnellen Leitungspaare und die beiden SBU-Leitungen führen direkt von der Buchse zum Stecker, ohne ein Bauteil dazwischen.</sub><br>
-<sub>*12 Die anderen Varianten schalten ab, wenn die Geräte mehr als 20 V (bei PPS 21 V) aushandeln. Mehr als 20 V beim Smart Plug 240 nur mit der Einstellung „Allow more than 20 V“ und auf eigenes Risiko: Ein Spannungssprung unter Last kann den Schalttransistor zerstören (gerechnet).</sub>
+<sub>*12 Die anderen Varianten schalten ab, wenn die Geräte mehr als 20 V (bei PPS 21 V) aushandeln. Mehr als 20 V beim Smart Plug 240 nur mit der Einstellung „Allow more than 20 V“.</sub>
 
 </details>
 

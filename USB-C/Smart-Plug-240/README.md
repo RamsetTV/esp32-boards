@@ -8,7 +8,7 @@
 
 The USB-C Smart Plug 240 is a smart plug for USB-C. It is plugged in between a USB-C power supply and a device and is switched on and off from Home Assistant. It also sends telemetry to Home Assistant: voltage, current, power and temperatures. In the event of a fault it switches off. It is designed for USB Power Delivery up to 48 V and 5 A (240 W), the Extended Power Range (EPR). The USB data lines including the USB 3 pairs are passed through.
 
-**As delivered up to 20 V and 5 A.** Above 22.5 V the output switches off (firmware 1.1.1). More than 20 V, up to 48 V, is possible with the setting "Allow more than 20 V", at own risk: a voltage change under load can destroy the switching transistor (calculated, not measured). A revision with a changed board is in preparation.
+**As delivered up to 20 V and 5 A.** Above 22.5 V the output switches off (firmware 1.1.1). More than 20 V, up to 48 V, is possible with the setting "Allow more than 20 V"; what applies to this is on the page of the [revision V1.2.1](V1.2.1/README.md#notes-on-operation). A revision with a changed board is in preparation.
 
 **A fan is required for the full current:** 30 × 30 mm, 5 V, with three wires (5 V, GND, speed signal), for example Sunon MF30060V1-1000U-G99, see [Heatsinks and fan](V1.2.1/README.md#heatsinks-and-fan). Without a turning fan the output switches off above 2.4 A.
 
@@ -18,12 +18,6 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
-
-> [!CAUTION]
-> - **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). As delivered, the output therefore switches on only at 5 V (firmware 1.1.1). The setting "Switch on only at 5 V" can be turned off; the risk described here then applies. A revision with a changed board is in preparation. [Details](V1.2.1/README.md#notes-on-operation)
-> - **Voltage change to 28 V or 48 V while the output is on:** under load or with large capacitors at the output it can overload the switching transistor in the same way (calculated, not measured). As delivered, the output therefore switches off above 22.5 V, and the board works up to 20 V and 5 A. More than 20 V only with the setting "Allow more than 20 V" and at own risk. The first change of the voltage is not fully covered; a power supply with at most 20 V avoids it. [Details](V1.2.1/README.md#notes-on-operation)
->
-> **Unplugging:** at voltages up to 48 V it is recommended to switch the Smart Plug off in Home Assistant before unplugging. The contacts are then separated without load current, which reduces their wear. The Smart Plug can nevertheless be unplugged at any time, like any other USB-C connection.
 
 ## Suitable devices
 
@@ -65,7 +59,7 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 
 <sub>✅ suits · ⚠️ limited: often works, can switch off when it is warm · ❌ does not suit: the Smart Plug switches off or is not made for the voltage</sub>
 
-<sub>The largest current on the label of the power supply decides, not the power in watts: the Smart Plug switches off above its limit, it does not reduce the current. A power supply with 9 V and 3 A (27 W), for example, counts as 3 A. The devices are typical examples. All values are calculated for 25 °C ambient temperature, not measured. Smart Plug 240: with the heatsinks and the running fan. Devices for 28 V or 48 V need the setting "Allow more than 20 V", at own risk.</sub>
+<sub>The largest current on the label of the power supply decides, not the power in watts: the Smart Plug switches off above its limit, it does not reduce the current. A power supply with 9 V and 3 A (27 W), for example, counts as 3 A. The devices are typical examples. All values are calculated for 25 °C ambient temperature, not measured. Smart Plug 240: with the heatsinks and the running fan. Devices for 28 V or 48 V need the setting "Allow more than 20 V".</sub>
 
 ## Newest revision
 
@@ -119,7 +113,7 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 
 <sub>*1 Needs the firmware (ESPHome), which has not run on a board yet. Without firmware the output stays off.</sub><br>
 <sub>*2 Voltage on both sides, current with its direction. The accuracy has not been measured.</sub><br>
-<sub>*3 As delivered up to 20 V; up to 48 V (EPR) with the setting "Allow more than 20 V", at own risk. The power supply and the device negotiate the voltage; the Smart Plug only passes the lines through.</sub><br>
+<sub>*3 As delivered up to 20 V; up to 48 V (EPR) with the setting "Allow more than 20 V". The power supply and the device negotiate the voltage; the Smart Plug only passes the lines through.</sub><br>
 <sub>*4 The receptacle and the plug can both be the side of the power supply. Only one side may carry a supply voltage when the Smart Plug switches on.</sub><br>
 <sub>*5 Design target 5 Gbit/s (USB 3.2 Gen 1). The data rate has not been measured.</sub><br>
 <sub>*6 More than 5.15 A for longer than 1 s: shutdown by the firmware.</sub><br>
@@ -168,7 +162,7 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 
 Der USB-C Smart Plug 240 ist ein smarter Stecker für USB-C. Er wird zwischen ein USB-C-Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet. Zusätzlich liefert er Telemetrie an Home Assistant: Spannung, Strom, Leistung und Temperaturen. Im Fehlerfall schaltet er ab. Er ist für USB Power Delivery bis 48 V und 5 A (240 W), den erweiterten Leistungsbereich EPR, ausgelegt. Die USB-Datenleitungen einschließlich der USB-3-Paare werden durchgeleitet.
 
-**Im Lieferzustand bis 20 V und 5 A.** Über 22,5 V schaltet der Ausgang ab (Firmware 1.1.1). Mehr als 20 V, bis 48 V, sind mit der Einstellung „Allow more than 20 V“ (mehr als 20 V erlauben) möglich, auf eigenes Risiko: Ein Spannungssprung unter Last kann den Schalttransistor zerstören (gerechnet, nicht gemessen). Eine Fassung mit geänderter Platine ist in Arbeit.
+**Im Lieferzustand bis 20 V und 5 A.** Über 22,5 V schaltet der Ausgang ab (Firmware 1.1.1). Mehr als 20 V, bis 48 V, sind mit der Einstellung „Allow more than 20 V“ (mehr als 20 V erlauben) möglich; was dafür gilt, steht auf der Seite der [Fassung V1.2.1](V1.2.1/README.md#hinweise-zum-betrieb). Eine Fassung mit geänderter Platine ist in Arbeit.
 
 **Für den vollen Strom ist ein Lüfter nötig:** 30 × 30 mm, 5 V, mit drei Drähten (5 V, GND, Drehzahlsignal), zum Beispiel Sunon MF30060V1-1000U-G99, siehe [Kühlkörper und Lüfter](V1.2.1/README.md#kühlkörper-und-lüfter). Ohne laufenden Lüfter schaltet der Ausgang über 2,4 A ab.
 
@@ -179,12 +173,6 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 > **⚠️ Warnung**
 >
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
-
-> [!CAUTION]
-> - **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Im Lieferzustand schaltet der Ausgang deshalb nur bei 5 V ein (Firmware 1.1.1). Die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) lässt sich ausschalten, dann gilt das hier beschriebene Risiko. Eine Fassung mit geänderter Platine ist in Arbeit. [Einzelheiten](V1.2.1/README.md#hinweise-zum-betrieb)
-> - **Spannungssprung auf 28 V oder 48 V bei eingeschaltetem Ausgang:** Unter Last oder mit großen Kondensatoren am Ausgang kann er den Schalttransistor ebenso überlasten (gerechnet, nicht gemessen). Im Lieferzustand schaltet der Ausgang deshalb über 22,5 V ab, und die Platine arbeitet bis 20 V und 5 A. Mehr als 20 V nur mit der Einstellung „Allow more than 20 V“ (mehr als 20 V erlauben) und auf eigenes Risiko. Der erste Spannungssprung ist nicht vollständig abgedeckt; ein Netzteil mit höchstens 20 V vermeidet ihn. [Einzelheiten](V1.2.1/README.md#hinweise-zum-betrieb)
->
-> **Abziehen:** Bei Spannungen bis 48 V ist es empfehlenswert, den Smart Plug vor dem Abziehen in Home Assistant auszuschalten. Die Kontakte werden dann ohne Laststrom getrennt; das schont sie. Der Smart Plug kann trotzdem jederzeit abgezogen werden, wie jede andere USB-C-Verbindung.
 
 ## Geeignete Geräte
 
@@ -226,7 +214,7 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 
 <sub>✅ geeignet · ⚠️ eingeschränkt: funktioniert oft, kann bei Wärme abschalten · ❌ nicht geeignet: Der Smart Plug schaltet ab oder ist nicht für die Spannung ausgelegt</sub>
 
-<sub>Entscheidend ist der größte Strom auf dem Netzteil, nicht die Leistung in Watt: Über seiner Grenze schaltet der Smart Plug ab, er verringert den Strom nicht. Ein Netzteil mit 9 V und 3 A (27 W) zählt zum Beispiel als 3 A. Die Geräte sind typische Beispiele. Alle Werte sind für 25 °C Umgebungstemperatur gerechnet, nicht gemessen. Smart Plug 240: mit den Kühlkörpern und laufendem Lüfter. Geräte für 28 V oder 48 V brauchen die Einstellung „Allow more than 20 V“, auf eigenes Risiko.</sub>
+<sub>Entscheidend ist der größte Strom auf dem Netzteil, nicht die Leistung in Watt: Über seiner Grenze schaltet der Smart Plug ab, er verringert den Strom nicht. Ein Netzteil mit 9 V und 3 A (27 W) zählt zum Beispiel als 3 A. Die Geräte sind typische Beispiele. Alle Werte sind für 25 °C Umgebungstemperatur gerechnet, nicht gemessen. Smart Plug 240: mit den Kühlkörpern und laufendem Lüfter. Geräte für 28 V oder 48 V brauchen die Einstellung „Allow more than 20 V“.</sub>
 
 ## Neueste Fassung
 
@@ -280,7 +268,7 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 
 <sub>*1 Braucht die Firmware (ESPHome), die noch auf keiner Platine lief. Ohne Firmware bleibt der Ausgang aus.</sub><br>
 <sub>*2 Spannung auf beiden Seiten, Strom mit Richtung. Die Genauigkeit ist nicht gemessen.</sub><br>
-<sub>*3 Im Lieferzustand bis 20 V; bis 48 V (EPR) mit der Einstellung „Allow more than 20 V“, auf eigenes Risiko. Netzteil und Gerät handeln die Spannung aus; der Smart Plug leitet die Leitungen nur durch.</sub><br>
+<sub>*3 Im Lieferzustand bis 20 V; bis 48 V (EPR) mit der Einstellung „Allow more than 20 V“. Netzteil und Gerät handeln die Spannung aus; der Smart Plug leitet die Leitungen nur durch.</sub><br>
 <sub>*4 Sowohl die Buchse als auch der Stecker kann die Seite des Netzteils sein. Beim Einschalten darf nur eine Seite eine Versorgungsspannung führen.</sub><br>
 <sub>*5 Entwurfsziel 5 Gbit/s (USB 3.2 Gen 1). Die Datenrate ist nicht gemessen.</sub><br>
 <sub>*6 Mehr als 5,15 A länger als 1 s: Abschaltung durch die Firmware.</sub><br>
