@@ -22,8 +22,8 @@ This folder contains the print files, the source files and the description for t
 | `lite_base.stl` | 1 | Base. The board lies on its four spacers. |
 | `lite_lid_flat.stl` | 1 (alternative to the other lid) | Flat lid. The inner height is 25 mm above the top side of the board. The lid and the walls have ventilation slots. |
 | `lite_lid_fan.stl` | 1 (alternative to the other lid) | Lid for a fan. 10 mm higher than the flat lid, with a frame for a fan of 40 × 40 × 10 mm on its inner side. The fan is fastened with four screws through the lid and blows air into the enclosure. |
-| `lite_plug.stl` | 1 (alternative to the other plug) | Plug. Closes the opening for pin header J11 in the wall when J11 is not used. |
-| `lite_plug_cable.stl` | 1 (alternative to the other plug) | Plug with a notch of 5 × 5 mm for the sensor cable of pin header J11. |
+| `lite_plug.stl` | 1 (alternative to the other plug) | Plug. Closes the opening for pin header J11 in the right wall when J11 is not used. |
+| `lite_plug_cable.stl` | 1 (alternative to the other plug) | Plug with a notch of 5 × 5 mm for the sensor cable of pin header J11. The notch is open downwards. |
 
 **The enclosures for V2.7.0 and V2.8.0 do not fit V2.8.1, and this enclosure does not fit V2.7.0 and V2.8.0.** One mounting hole of the board has moved: the hole at the top right of the microphone module lies at x = 64.567 mm, y = 81.636 mm on V2.8.1 instead of x = 62.48 mm, y = 90.17 mm on V2.7.0 and V2.8.0. The screw post of the lid and the spacer of the base have moved with it. The outline and the positions of all connectors, switches, push buttons and fuse holders of V2.8.1 are the same as on V2.8.0. The parts that are new or moved on V2.8.1 are flat surface-mounted parts.
 
@@ -44,6 +44,7 @@ This folder contains the print files, the source files and the description for t
 - **Mounting hole next to the microphone module (new on V2.8.1):** the screw post of the lid (diameter 6.0 mm) at x = 64.567 mm, y = 81.636 mm lies 0.4 mm beside the microphone module (taken as a circle of 15 mm diameter on its sockets). The distance to the sound holes of the lid for a fan is 2.5 mm, the distance to the sound holes of the flat lid is 5.2 mm, and the distance to the frame of the fan is 5.9 mm.
 - **Screw post at J11:** in both lids the screw post next to pin header J11 is flattened by 0.5 mm. In the model this increases the distance between the screw post and a plug on pin 1 of J11 from 0.30 mm to 0.80 mm.
 - **Wall of the base at J11:** the base has a wall below the opening for J11. It ends 0.3 mm below the top side of the board and covers the solder joints.
+- **Plug at J11:** one of the two plugs is always fitted. It slides from below into two rails on the inner side of the lid, up to a stop, and a snap hook holds it. The plug stays in the lid when the lid is removed. When the lid is mounted, the wall of the base closes the way down. The outer face of the plug is flush with the wall. The joint around the plug is 0.2 mm wide at nominal dimensions, and the collar of the plug covers it from behind. The plugs of this folder fit only the lids of this folder.
 - **Support ribs:** two ribs reach from the lid down to the XT60 connector, two ribs reach down to the DC socket, and one rib reaches down to the USB-C socket. The ribs take up the forces that occur when a plug is inserted or when a cable is pulled. At nominal dimensions the clearance is 0.2 mm above the XT60 connector and 0.15 mm above the DC socket and the USB-C socket.
 - **Screw posts:** the screw posts of the lid rest on the board. The wall of the lid ends 0.2 mm above the base.
 
@@ -89,12 +90,14 @@ No file in this folder is verified by a print.
 
 1. Jumper JP3 is set for the fan that is used.
 2. The board is placed on the four spacers of the base.
-3. The closed plug is inserted from the inside into the opening of the lid. Its collar rests against the inner side of the wall. If a sensor cable is connected to J11, the plug with the notch is used instead: it is placed on the wall of the base, with the cable in the notch, and the lid is lowered over it.
-4. The lid is placed over the board from above. This is also possible with the wires connected.
+3. The lid is turned over. One of the two plugs is pushed from the open side, with its flat outer face outwards, into the two rails beside the opening for J11 until the snap hook holds it: the plug with the notch if a sensor cable is connected to J11, otherwise the closed plug. To remove the plug, the lower end of the snap hook is bent slightly away from the wall and the plug is pulled out downwards.
+4. The lid is placed over the board from above. This is also possible with the wires connected. A sensor cable of J11 lies on the wall of the base, and the notch of the plug is lowered over it.
 5. Four socket head cap screws M3 × 16 (ISO 4762) are screwed from below through the base and the board into the screw posts of the lid. The screw posts are the columns in the lid above the four mounting holes of the board. They have a core hole of 2.7 mm, and the screws cut their own thread. The screw heads lie in the recesses of the base.
 6. The assembled enclosure is fastened to the wall with the four tabs of the base. The holes in the tabs have a diameter of 4.5 mm. They have countersinks for countersunk screws with a diameter of 4 mm.
 
 The enclosure is designed for wall mounting with the output terminals pointing downward. In this position the air enters at the bottom and leaves through the slots at the top.
+
+![Lid seen from inside: the plug of J11 is pushed into the rails](images/lite_plug_rails.png)
 
 ## Operation with the lid mounted
 
@@ -102,7 +105,7 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 - The USB-C socket and the RESET button are located in the right wall.
 - The lid has twelve holes for a screwdriver above the screws of the output terminals.
 - The lid has holes above the seven LEDs and a group of small holes above the microphone.
-- The cable of pin header J11 leaves through the notch of the plug in the right wall.
+- The cable of pin header J11 leaves through the notch of the plug in the right wall. It can stay connected when the lid is removed.
 - The fuses and jumper JP3 are reachable when the lid is removed. The wires and plugs of the walls can stay connected.
 
 <a name="openscad-source-files" id="openscad-source-files"></a>
@@ -110,7 +113,7 @@ The enclosure is designed for wall mounting with the output terminals pointing d
 <details>
 <summary><b>OpenSCAD source files</b></summary>
 
-`lite_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad`, `rahmen_lib.scad` and `lite_bauteile.scad` in the same folder. The library `rahmen_lib.scad` contains the closed frames around the connectors. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls, plug and support ribs. `lite_bauteile.scad` contains a simplified body model of all components of the V2.8.1 board. It is created from the layout data of V2.7.0; the parts that are new or moved on V2.8.0 and V2.8.1 (D17 to D20, FB3, C120, R9, R85, C71) are added at their V2.8.1 positions. It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English.
+`lite_gehaeuse.scad` contains all parts of this enclosure as a parametric model. It requires `gehaeuse_lib.scad`, `rahmen_lib.scad` and `lite_bauteile.scad` in the same folder. The library `rahmen_lib.scad` contains the closed frames around the connectors and the plug with its rails. The library `gehaeuse_lib.scad` contains the common elements: base, lid, openings, walls and support ribs. `lite_bauteile.scad` contains a simplified body model of all components of the V2.8.1 board. It is created from the layout data of V2.7.0; the parts that are new or moved on V2.8.0 and V2.8.1 (D17 to D20, FB3, C120, R9, R85, C71) are added at their V2.8.1 positions. It is used only for the previews and the collision checks. The comments, the names of the modules and variables and the values of the variables are in English.
 
 The variable `board` selects the board revision: `"V2.8.1"` (default) or `"V2.8"` and `"V2.7"`. Only the position of the fourth mounting hole depends on it.
 
@@ -139,6 +142,8 @@ The lids are modelled in the orientation for printing. The source file also cont
 - No test results have been recorded for the lid for a fan with a fan installed.
 - The enclosure was checked against the manufacturing data of V2.8.8 (Gerber, BOM and placement file) with the flat lid and with the lid for a fan; the check found no collision (calculated).
 - The clearance of 0.2 mm around the connectors is a nominal value. It was not tried with a print.
+- The rails, the snap hook and the movement of the plug were checked in the model. They were not tried with a print.
+- The web between the XT60 connector and the DC socket is 0.8 mm thick, because the two connectors are only 1.17 mm apart. The clearance to the two connectors is 0.185 mm there.
 - The openings for the output terminals were checked with wires of 3.4 mm outer diameter.
 
 ## Licence
@@ -174,8 +179,8 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 | `lite_base.stl` | 1 | Boden. Die Platine liegt auf seinen vier Abstandshaltern. |
 | `lite_lid_flat.stl` | 1 (alternativ zum anderen Deckel) | Flacher Deckel. Die Innenhöhe beträgt 25 mm über der Oberseite der Platine. Der Deckel und die Wände haben Lüftungsschlitze. |
 | `lite_lid_fan.stl` | 1 (alternativ zum anderen Deckel) | Deckel für einen Lüfter. 10 mm höher als der flache Deckel, mit einem Rahmen für einen Lüfter von 40 × 40 × 10 mm auf der Innenseite. Der Lüfter wird mit vier Schrauben durch den Deckel befestigt und bläst Luft in das Gehäuse. |
-| `lite_plug.stl` | 1 (alternativ zum anderen Stopfen) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J11 in der Wand, wenn J11 nicht benutzt wird. |
-| `lite_plug_cable.stl` | 1 (alternativ zum anderen Stopfen) | Stopfen mit einer Kerbe von 5 × 5 mm für das Sensorkabel der Stiftleiste J11. |
+| `lite_plug.stl` | 1 (alternativ zum anderen Stopfen) | Blindstopfen. Verschließt die Öffnung für die Stiftleiste J11 in der rechten Wand, wenn J11 nicht benutzt wird. |
+| `lite_plug_cable.stl` | 1 (alternativ zum anderen Stopfen) | Stopfen mit einer Kerbe von 5 × 5 mm für das Sensorkabel der Stiftleiste J11. Die Kerbe ist nach unten offen. |
 
 **Die Gehäuse für V2.7.0 und V2.8.0 passen nicht auf V2.8.1, und dieses Gehäuse passt nicht auf V2.7.0 und V2.8.0.** Ein Befestigungsloch der Platine ist versetzt: Das Loch oben rechts neben dem Mikrofonmodul liegt auf der V2.8.1 bei x = 64,567 mm, y = 81,636 mm statt bei x = 62,48 mm, y = 90,17 mm auf der V2.7.0 und V2.8.0. Der Schraubdom des Deckels und der Abstandshalter des Bodens sind mitgewandert. Der Umriss und die Lage aller Anschlüsse, Schalter, Taster und Sicherungshalter der V2.8.1 sind dieselben wie auf der V2.8.0. Die Bauteile, die auf der V2.8.1 neu sind oder versetzt wurden, sind flache oberflächenmontierte Bauteile.
 
@@ -196,6 +201,7 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 - **Befestigungsloch neben dem Mikrofonmodul (neu auf der V2.8.1):** Der Schraubdom des Deckels (Durchmesser 6,0 mm) bei x = 64,567 mm, y = 81,636 mm liegt 0,4 mm neben dem Mikrofonmodul (angenommen als Kreis von 15 mm Durchmesser auf seinen Buchsenleisten). Der Abstand zu den Schalllöchern des Deckels für einen Lüfter beträgt 2,5 mm, zu den Schalllöchern des flachen Deckels 5,2 mm und zum Rahmen des Lüfters 5,9 mm.
 - **Schraubdom an J11:** In beiden Deckeln ist der Schraubdom neben der Stiftleiste J11 um 0,5 mm abgeflacht. Im Modell vergrößert das den Abstand zwischen dem Schraubdom und einem Stecker auf Pin 1 von J11 von 0,30 mm auf 0,80 mm.
 - **Mauer des Bodens an J11:** Der Boden hat eine Mauer unter der Öffnung für J11. Sie endet 0,3 mm unter der Oberseite der Platine und verdeckt die Lötstellen.
+- **Stopfen an J11:** Einer der beiden Stopfen ist immer eingesetzt. Er wird von unten in zwei Schienen an der Innenseite des Deckels geschoben, bis zu einem Anschlag, und ein Rasthaken hält ihn. Beim Abnehmen des Deckels bleibt der Stopfen im Deckel. Bei montiertem Deckel verschließt die Mauer des Bodens den Weg nach unten. Die Außenfläche des Stopfens ist bündig mit der Wand. Die Fuge um den Stopfen ist beim Nennmaß 0,2 mm breit, und der Kragen des Stopfens verdeckt sie von hinten. Die Stopfen dieses Ordners passen nur zu den Deckeln dieses Ordners.
 - **Stützrippen:** Zwei Rippen reichen vom Deckel bis auf den XT60-Anschluss, zwei Rippen bis auf die DC-Buchse und eine Rippe bis auf die USB-C-Buchse. Die Rippen nehmen die Kräfte auf, die beim Einstecken eines Steckers oder beim Zug an einem Kabel entstehen. Beim Nennmaß beträgt der Abstand 0,2 mm über dem XT60-Anschluss und 0,15 mm über der DC-Buchse und der USB-C-Buchse.
 - **Schraubdome:** Die Schraubdome des Deckels liegen auf der Platine auf. Die Wand des Deckels endet 0,2 mm über dem Boden.
 
@@ -241,12 +247,14 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
 1. Der Jumper JP3 wird passend zum verwendeten Lüfter gesetzt.
 2. Die Platine wird auf die vier Abstandshalter des Bodens gelegt.
-3. Der Blindstopfen wird von innen in die Öffnung des Deckels gesteckt. Sein Kragen liegt innen an der Wand an. Ist ein Sensorkabel an J11 angeschlossen, wird stattdessen der Stopfen mit der Kerbe benutzt: Er wird mit dem Kabel in der Kerbe auf die Mauer des Bodens gestellt, und der Deckel wird darüber gesetzt.
-4. Der Deckel wird von oben über die Platine gesetzt. Das geht auch mit angeschlossenen Leitungen.
+3. Der Deckel wird umgedreht. Einer der beiden Stopfen wird von der offenen Seite mit der glatten Außenfläche nach außen in die zwei Schienen neben der Öffnung für J11 geschoben, bis der Rasthaken ihn hält: der Stopfen mit der Kerbe, wenn ein Sensorkabel an J11 angeschlossen ist, sonst der Blindstopfen. Zum Herausnehmen wird das untere Ende des Rasthakens leicht von der Wand weggebogen und der Stopfen nach unten herausgezogen.
+4. Der Deckel wird von oben über die Platine gesetzt. Das geht auch mit angeschlossenen Leitungen. Ein Sensorkabel an J11 liegt auf der Mauer des Bodens, und die Kerbe des Stopfens wird darüber gesetzt.
 5. Vier Zylinderkopfschrauben M3 × 16 mit Innensechskant (ISO 4762) werden von unten durch den Boden und die Platine in die Schraubdome des Deckels gedreht. Die Schraubdome sind die Säulen im Deckel über den vier Befestigungslöchern der Platine. Sie haben ein Kernloch von 2,7 mm, und die Schrauben schneiden ihr Gewinde selbst. Die Schraubenköpfe liegen in den Senkungen des Bodens.
 6. Das zusammengebaute Gehäuse wird mit den vier Laschen des Bodens an der Wand befestigt. Die Löcher in den Laschen haben einen Durchmesser von 4,5 mm. Sie sind für Senkkopfschrauben mit 4 mm Durchmesser angesenkt.
 
 Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgelegt. In dieser Lage tritt die Luft unten ein und durch die Schlitze oben aus.
+
+![Deckel von innen: Der Stopfen von J11 wird in die Schienen geschoben](images/lite_plug_rails.png)
 
 ## Bedienung bei montiertem Deckel
 
@@ -254,7 +262,7 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 - Die USB-C-Buchse und der RESET-Taster befinden sich in der rechten Wand.
 - Der Deckel hat zwölf Löcher für einen Schraubendreher über den Schrauben der Ausgangsklemmen.
 - Der Deckel hat Löcher über den sieben LEDs und eine Gruppe kleiner Löcher über dem Mikrofon.
-- Das Kabel der Stiftleiste J11 tritt durch die Kerbe des Stopfens in der rechten Wand aus.
+- Das Kabel der Stiftleiste J11 tritt durch die Kerbe des Stopfens in der rechten Wand aus. Es kann beim Abnehmen des Deckels angeschlossen bleiben.
 - Die Sicherungen und der Jumper JP3 sind bei abgenommenem Deckel erreichbar. Die Leitungen und Stecker der Wände können angeschlossen bleiben.
 
 <a name="openscad-quelldateien" id="openscad-quelldateien"></a>
@@ -262,7 +270,7 @@ Das Gehäuse ist für die Wandmontage mit den Ausgangsklemmen nach unten ausgele
 <details>
 <summary><b>OpenSCAD-Quelldateien</b></summary>
 
-`lite_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad`, `rahmen_lib.scad` und `lite_bauteile.scad` im selben Ordner. Die Bibliothek `rahmen_lib.scad` enthält die geschlossenen Rahmen um die Anschlüsse. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern, Blindstopfen und Stützrippen. `lite_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8.1. Es ist aus den Layoutdaten der V2.7.0 erzeugt; die Bauteile, die auf der V2.8.0 und V2.8.1 neu sind oder versetzt wurden (D17 bis D20, FB3, C120, R9, R85, C71), sind an ihrer Lage auf der V2.8.1 ergänzt. Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch.
+`lite_gehaeuse.scad` enthält alle Teile dieses Gehäuses als parametrisches Modell. Die Datei benötigt `gehaeuse_lib.scad`, `rahmen_lib.scad` und `lite_bauteile.scad` im selben Ordner. Die Bibliothek `rahmen_lib.scad` enthält die geschlossenen Rahmen um die Anschlüsse und den Stopfen mit seinen Schienen. Die Bibliothek `gehaeuse_lib.scad` enthält die gemeinsamen Elemente: Boden, Deckel, Öffnungen, Mauern und Stützrippen. `lite_bauteile.scad` enthält ein vereinfachtes Körpermodell aller Bauteile der Platine V2.8.1. Es ist aus den Layoutdaten der V2.7.0 erzeugt; die Bauteile, die auf der V2.8.0 und V2.8.1 neu sind oder versetzt wurden (D17 bis D20, FB3, C120, R9, R85, C71), sind an ihrer Lage auf der V2.8.1 ergänzt. Es dient nur den Vorschaubildern und den Kollisionsprüfungen. Die Kommentare, die Namen der Module und Variablen und die Werte der Variablen sind englisch.
 
 Die Variable `board` wählt die Fassung der Platine: `"V2.8.1"` (Vorgabe) oder `"V2.8"` und `"V2.7"`. Davon hängt nur die Lage des vierten Befestigungslochs ab.
 
@@ -291,6 +299,8 @@ Die Deckel werden in der Lage für den Druck erzeugt. Die Quelldatei enthält au
 - Für den Deckel für einen Lüfter mit eingebautem Lüfter sind keine Testergebnisse festgehalten.
 - Das Gehäuse wurde gegen die Fertigungsdaten der V2.8.8 (Gerber, Stückliste und Bestückungsdatei) mit dem flachen Deckel und mit dem Deckel für einen Lüfter geprüft; die Prüfung fand keine Kollision (gerechnet).
 - Die 0,2 mm Luft um die Anschlüsse sind ein Nennmaß. Sie wurden nicht mit einem Druck erprobt.
+- Die Schienen, der Rasthaken und die Bewegung des Stopfens wurden im Modell geprüft. Sie wurden nicht mit einem Druck erprobt.
+- Der Steg zwischen dem XT60-Anschluss und der DC-Buchse ist 0,8 mm dick, weil die beiden Anschlüsse nur 1,17 mm auseinander liegen. Die Luft zu den beiden Anschlüssen beträgt dort 0,185 mm.
 - Die Öffnungen für die Ausgangsklemmen wurden mit Leitungen von 3,4 mm Außendurchmesser geprüft.
 
 ## Lizenz
