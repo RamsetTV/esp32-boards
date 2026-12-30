@@ -1,4 +1,4 @@
-<img src="../images/banner/ir-rf-controller.jpg" width="100%" alt="IR-RF-Controller">
+<img src="../images/banner/ir-rf-controller.jpg" width="100%" alt="IR-RF-Controller, picture: preview of the new board V2.9.0 from the design">
 
 # IR-RF-Controller
 
@@ -6,17 +6,29 @@
 
 The IR-RF-Controller controls devices by radio (433 and 868 MHz) and by infrared. It is operated from Home Assistant. The firmware is ESPHome.
 
-> [!NOTE]
-> **A new, smaller IR-RF-Controller is in planning.** It has radio and infrared, and its ESP32 module is soldered. It has no DMX512, no relay and no expansion header. There are no files yet.
->
-> **Boards with DMX512:** the former IR-RF-Controller Pro is now called [Multi-Controller Pro](../Multi-Controller/Pro/README.md). All its revisions are in the folder [`Multi-Controller/`](../Multi-Controller/README.md).
+## New board, in planning
 
-> [!WARNING]
-> **Prototypes, work in progress.** Only revision V1.1.0 of the Dev is verified in hardware (partly). It has faults; they are listed on the page of the [Dev](Dev/README.md#known-issues) and are corrected in the newer revisions. All other revisions have the status design.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="../images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller V2.9.0, preview from the design"><br>
+<b>IR-RF-Controller V2.9.0</b><br>
+<img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br>
+Radio (433 and 868 MHz) and infrared with 8 LEDs, soldered ESP32 module, supply through USB-C, 56 x 50 mm. No DMX512, no relay and no expansion header.<br>
+<sub>The picture is a preview from the design and can still change. The board is not tested in hardware. Its files follow with the publication.</sub>
+</td>
+</tr>
+</table>
+
+> [!NOTE]
+> **Boards with DMX512:** the former IR-RF-Controller Pro is now called [Multi-Controller Pro](../Multi-Controller/Pro/README.md). All its revisions are in the folder [`Multi-Controller/`](../Multi-Controller/README.md).
 
 ## Discontinued variant
 
 The Dev is not recommended for new builds. Its files stay online.
+
+> [!WARNING]
+> **Prototypes, work in progress.** Only revision V1.1.0 is verified in hardware (partly). It has faults; they are listed on the page of the [Dev](Dev/README.md#known-issues) and are corrected in the newer revisions. All other revisions of the Dev have the status design.
 
 <table>
 <tr>
@@ -31,12 +43,13 @@ Plug-in ESP32 DevKitC (38 pins), radio, infrared, DMX512 and relay, supply throu
 </table>
 
 <table>
-<tr><td colspan="4"><b>Status marks</b></td></tr>
+<tr><td colspan="5"><b>Status marks</b></td></tr>
 <tr>
-<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br><sub>Design in progress, files follow.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>No longer developed, not recommended for new builds.</sub></td>
 </tr>
 </table>
 
@@ -68,17 +81,29 @@ The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../READM
 
 Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz) und über Infrarot. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome.
 
-> **Ein neuer, kleinerer IR-RF-Controller ist in Planung.** Er hat Funk und Infrarot, und sein ESP32-Modul ist aufgelötet. Er hat kein DMX512, kein Relais und keinen Erweiterungsanschluss. Es gibt noch keine Dateien.
->
-> **Platinen mit DMX512:** Der frühere IR-RF-Controller Pro heißt jetzt [Multi-Controller Pro](../Multi-Controller/Pro/README.md#deutsch). Alle seine Fassungen liegen im Ordner [`Multi-Controller/`](../Multi-Controller/README.md#deutsch).
+## Neue Platine, in Planung
 
-> **⚠️ Warnung**
->
-> **Prototypen, Work in Progress.** Nur die Fassung V1.1.0 der Dev ist in Hardware geprüft (teilweise). Sie hat Fehler; sie stehen auf der Seite der [Dev](Dev/README.md#deutsch) und sind in den neueren Fassungen korrigiert. Alle anderen Fassungen haben den Status Entwurf.
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="../images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller V2.9.0, preview from the design"><br>
+<b>IR-RF-Controller V2.9.0</b><br>
+<img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br>
+Funk (433 und 868 MHz) und Infrarot mit 8 LEDs, aufgelötetes ESP32-Modul, Versorgung über USB-C, 56 x 50 mm. Kein DMX512, kein Relais und kein Erweiterungsanschluss.<br>
+<sub>Das Bild ist eine Vorschau aus dem Entwurf und kann sich noch ändern. Die Platine ist nicht in Hardware getestet. Ihre Dateien folgen mit der Veröffentlichung.</sub>
+</td>
+</tr>
+</table>
+
+> **Platinen mit DMX512:** Der frühere IR-RF-Controller Pro heißt jetzt [Multi-Controller Pro](../Multi-Controller/Pro/README.md#deutsch). Alle seine Fassungen liegen im Ordner [`Multi-Controller/`](../Multi-Controller/README.md#deutsch).
 
 ## Eingestellte Variante
 
 Die Dev ist für Neubauten nicht empfohlen. Ihre Dateien bleiben online.
+
+> **⚠️ Warnung**
+>
+> **Prototypen, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Sie hat Fehler; sie stehen auf der Seite der [Dev](Dev/README.md#deutsch) und sind in den neueren Fassungen korrigiert. Alle anderen Fassungen der Dev haben den Status Entwurf.
 
 <table>
 <tr>
@@ -93,12 +118,13 @@ Gestecktes ESP32 DevKitC (38 Pin), Funk, Infrarot, DMX512 und Relais, Versorgung
 </table>
 
 <table>
-<tr><td colspan="4"><b>Statusmarken</b></td></tr>
+<tr><td colspan="5"><b>Statusmarken</b></td></tr>
 <tr>
-<td width="25%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
-<td width="25%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br><sub>Entwurf in Arbeit, Dateien folgen.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br><sub>Nicht mehr weiterentwickelt, für Neubauten nicht empfohlen.</sub></td>
 </tr>
 </table>
 
