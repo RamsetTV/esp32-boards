@@ -40,7 +40,7 @@ Controllers for addressable LED strips with 1 to 8 outputs.<br>
 <b><a href="DMX/">DMX</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 DMX512 boards with a galvanically isolated DMX port, connected through Wi-Fi, LAN or Power over Ethernet.<br>
-<sub>Newest: Nano USB V1.4.0, Mini USB V1.4.0, Duo USB V1.3.0, Nano LAN V1.3.0, Mini LAN V1.5.0, Duo LAN V1.2.0 · ESPHome</sub>
+<sub>Newest: Nano USB V1.4.0, Mini USB V1.5.0, Duo USB V1.3.0, Nano LAN V1.3.0, Mini LAN V1.5.0, Duo LAN V1.2.0 · ESPHome</sub>
 </td>
 <td width="50%" valign="top">
 <a href="USB-C/"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
@@ -205,7 +205,7 @@ Controller für adressierbare LED-Streifen mit 1 bis 8 Ausgängen.<br>
 <b><a href="DMX/README.md#deutsch">DMX</a></b><br>
 <img src="images/status/design.svg" height="20" alt="DESIGN"><br>
 DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, angebunden über WLAN, LAN oder Power over Ethernet.<br>
-<sub>Neueste: Nano USB V1.4.0, Mini USB V1.4.0, Duo USB V1.3.0, Nano LAN V1.3.0, Mini LAN V1.5.0, Duo LAN V1.2.0 · ESPHome</sub>
+<sub>Neueste: Nano USB V1.4.0, Mini USB V1.5.0, Duo USB V1.3.0, Nano LAN V1.3.0, Mini LAN V1.5.0, Duo LAN V1.2.0 · ESPHome</sub>
 </td>
 <td width="50%" valign="top">
 <a href="USB-C/README.md#deutsch"><img src="images/tiles/usb-c.jpg" width="100%" alt="3D: USB-C"></a><br>
