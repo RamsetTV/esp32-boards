@@ -51,7 +51,7 @@ It switches, measures and switches off on overload. It is not a complete protect
 ## Before the first use
 
 > [!CAUTION]
-> - **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). Recommendation: turn on the setting "Switch on only at 5 V"; it is off as delivered. A revision with a changed board is in preparation. [Details](#notes-on-operation)
+> - **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). As delivered, the output therefore switches on only at 5 V (firmware 1.1.1). The setting "Switch on only at 5 V" can be turned off; the risk described here then applies. A revision with a changed board is in preparation. [Details](#notes-on-operation)
 > - **Heatsinks:** they must not touch the board. [Details](#notes-on-operation)
 > - **Air flow:** the grille above the fan and the slots in the long side must not be covered. [Details](#notes-on-operation)
 
@@ -147,7 +147,7 @@ Design values, not measured. The thresholds and reactions are listed under [Prot
 | Voltage too high | yes: switches off from about 22.5 V. The device receives the higher voltage for the short time until then |
 | Hot connectors | yes: switches off at an estimated 70 °C; needs the running firmware, and in addition two temperature sensors switch off in hardware |
 | Current from the device back into the power supply | only while the output is off. While it is on, current flows in both directions, within the same limits |
-| Short circuit, overload or large capacitors when switching on | **no** above 5 V: the switching transistor can be overloaded and then conduct permanently (calculated: critical from about 12 V). With the setting "Switch on only at 5 V" the output switches on only at 5 V |
+| Short circuit, overload or large capacitors when switching on | **no** above 5 V: the switching transistor can be overloaded and then conduct permanently (calculated: critical from about 12 V). As delivered the output switches on only at 5 V |
 | Short circuit at a source without current limit | **no**: the switch can be damaged. There is no fuse |
 | Voltage spikes and electrostatic discharge | **no**: the Smart Plug switches off, it does not limit spikes |
 | Faults on the data, CC and SBU lines, for example from moisture in the connector | **no**: these lines are passed through and stay connected while the output is off |
@@ -228,8 +228,8 @@ The Smart Plug does not limit the current; it switches off. The power supply has
 <summary><b>Notes on operation</b></summary>
 
 - **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V.
-- **Setting "Switch on only at 5 V":** as delivered it is off. Then the output can be switched on again at any time, but a power supply that has kept a higher voltage passes it on at once, and an existing short circuit meets this higher voltage. If the setting is on, the output switches on only at 5 V; if the power supply has kept a higher voltage, the Smart Plug has to be unplugged and plugged in again first.
-- **Switching on above 5 V:** while the output voltage rises, the switching transistor carries voltage and current at the same time. From about 12 V a short circuit or an overload can overload it. At 20 V a load of more than about 5 A or capacitors of more than about 200 µF at the output are already critical. The transistor can then conduct permanently, and the Smart Plug no longer switches off. The values are calculated for a warm board and a power supply that does not limit its current; nothing has been measured. At 5 V all these cases stay within the limits of the transistor. Recommendation: turn on the setting "Switch on only at 5 V"; it is off as delivered. If the power supply keeps a higher voltage after switching off, the Smart Plug then has to be unplugged and plugged in again before switching on. A revision with a changed board is in preparation.
+- **Setting "Switch on only at 5 V":** as delivered it is on (firmware 1.1.1). The output then switches on only at 5 V; if the power supply has kept a higher voltage, the Smart Plug has to be unplugged and plugged in again first. If the setting is turned off, the output can be switched on again at any time, but a power supply that has kept a higher voltage passes it on at once, with the risk described in the next point. After an update from firmware 1.1.0 it stays off if it was off; it then has to be turned on once.
+- **Switching on above 5 V:** while the output voltage rises, the switching transistor carries voltage and current at the same time. From about 12 V a short circuit or an overload can overload it. At 20 V a load of more than about 5 A or capacitors of more than about 200 µF at the output are already critical. The transistor can then conduct permanently, and the Smart Plug no longer switches off. The values are calculated for a warm board and a power supply that does not limit its current; nothing has been measured. At 5 V all these cases stay within the limits of the transistor. As delivered, the output therefore switches on only at 5 V (firmware 1.1.1). The setting "Switch on only at 5 V" can be turned off; the risk described here then applies. A revision with a changed board is in preparation.
 - **Not intended for EPR:** the devices negotiate the voltage directly, and the Smart Plug cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Smart Plug switches off.
 - **Cooling:** the board needs all seven heatsinks and the fan. The heatsinks must not touch the board; the thermal pads lie only in the marked fields, not on the USB pairs. The grille above the fan and the slots in the long side must not be covered. Dust reduces the air flow, so the grille should be cleaned from time to time. The Smart Plug should rest on a surface, so that its weight does not hang on the plug.
 - **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Smart Plug adds a voltage drop to that of the cable, about 0.26 V at 5 A (calculated). Short cables are recommended for high currents.
@@ -281,8 +281,9 @@ All other GPIOs are not connected.
 - The board carries the new name: `SMART PLUG 100 V1.2.1`.
 - Manufacturing data and schematic use the new name.
 - The capacitor C21 is connected directly to the supply pin of the voltage monitor U5 (pin 5) by a short track on the top side. The track length is about 4 mm. In V1.2.0 it is 62 mm. Both lengths are calculated from the board data.
+- Firmware 1.1.1: "Switch on only at 5 V" is on as delivered; "Switch-on protection" shows the state in plain words.
 
-The circuit, the parts, their positions and the remaining copper are the same as in [V1.2.0](../V1.2.0/README.md). Enclosure and firmware are the same files.
+The circuit, the parts, their positions and the remaining copper are the same as in [V1.2.0](../V1.2.0/README.md). The files of the enclosure are the same. The firmware here is newer (1.1.1); V1.2.0 contains firmware 1.1.0.
 
 ## Files
 
@@ -353,7 +354,7 @@ Er schaltet, misst und schaltet bei Überlast ab. Ein vollständiger Schutz ist 
 
 ## Vor der ersten Verwendung
 
-> - **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Empfehlung: die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) einschalten; im Lieferzustand ist sie aus. Eine Fassung mit geänderter Platine ist in Arbeit. [Einzelheiten](#hinweise-zum-betrieb)
+> - **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Im Lieferzustand schaltet der Ausgang deshalb nur bei 5 V ein (Firmware 1.1.1). Die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) lässt sich ausschalten, dann gilt das hier beschriebene Risiko. Eine Fassung mit geänderter Platine ist in Arbeit. [Einzelheiten](#hinweise-zum-betrieb)
 > - **Kühlkörper:** Sie dürfen die Platine nicht berühren. [Einzelheiten](#hinweise-zum-betrieb)
 > - **Luftstrom:** Das Gitter über dem Lüfter und die Schlitze an der Längsseite dürfen nicht verdeckt sein. [Einzelheiten](#hinweise-zum-betrieb)
 
@@ -449,7 +450,7 @@ Auslegungswerte, nicht gemessen. Die Schwellen und Reaktionen stehen unter „Sc
 | Zu hohe Spannung | ja: schaltet ab etwa 22,5 V ab. Bis dahin liegt die höhere Spannung für kurze Zeit am Gerät an |
 | Heiße Steckverbinder | ja: schaltet bei geschätzten 70 °C ab; braucht die laufende Firmware, zusätzlich schalten zwei Temperaturfühler in Hardware ab |
 | Strom vom Gerät zurück in das Netzteil | nur bei ausgeschaltetem Ausgang. Bei eingeschaltetem Ausgang fließt Strom in beide Richtungen, mit denselben Grenzen |
-| Kurzschluss, Überlast oder große Kondensatoren beim Einschalten | **nein** über 5 V: Der Schalttransistor kann überlastet werden und danach dauerhaft leiten (gerechnet: kritisch ab etwa 12 V). Mit der Einstellung „Switch on only at 5 V“ schaltet der Ausgang nur bei 5 V ein |
+| Kurzschluss, Überlast oder große Kondensatoren beim Einschalten | **nein** über 5 V: Der Schalttransistor kann überlastet werden und danach dauerhaft leiten (gerechnet: kritisch ab etwa 12 V). Im Lieferzustand schaltet der Ausgang nur bei 5 V ein |
 | Kurzschluss an einer Quelle ohne Strombegrenzung | **nein**: Der Schalter kann beschädigt werden. Eine Sicherung ist nicht vorhanden |
 | Spannungsspitzen und elektrostatische Entladung | **nein**: Der Smart Plug schaltet ab, er begrenzt keine Spitzen |
 | Fehler auf den Daten-, CC- und SBU-Leitungen, zum Beispiel durch Feuchte im Stecker | **nein**: Diese Leitungen sind durchgeleitet und bleiben auch bei ausgeschaltetem Ausgang verbunden |
@@ -530,8 +531,8 @@ Der Smart Plug begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seine
 <summary><b>Hinweise zum Betrieb</b></summary>
 
 - **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt.
-- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** Im Lieferzustand ist sie aus. Dann lässt sich der Ausgang jederzeit wieder einschalten, aber ein Netzteil, das auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein bestehender Kurzschluss trifft auf diese höhere Spannung. Ist die Einstellung an, schaltet der Ausgang nur bei 5 V ein; ist das Netzteil auf einer höheren Spannung geblieben, muss der Smart Plug vorher aus- und wieder eingesteckt werden.
-- **Einschalten über 5 V:** Während die Ausgangsspannung steigt, liegen am Schalttransistor Spannung und Strom gleichzeitig an. Ab etwa 12 V kann ihn ein Kurzschluss oder eine Überlast überlasten. Bei 20 V sind schon eine Last über etwa 5 A oder Kondensatoren über etwa 200 µF am Ausgang kritisch. Der Transistor kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab. Die Werte sind für eine warme Platine und ein Netzteil ohne Strombegrenzung gerechnet, gemessen ist nichts. Bei 5 V bleiben alle diese Fälle innerhalb der Grenzen des Transistors. Empfehlung: die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) einschalten; im Lieferzustand ist sie aus. Hält das Netzteil nach dem Ausschalten eine höhere Spannung, muss der Smart Plug dann vor dem Einschalten aus- und wieder eingesteckt werden. Eine Fassung mit geänderter Platine ist in Arbeit.
+- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** Im Lieferzustand ist sie an (Firmware 1.1.1). Der Ausgang schaltet dann nur bei 5 V ein; ist das Netzteil auf einer höheren Spannung geblieben, muss der Smart Plug vorher aus- und wieder eingesteckt werden. Ist die Einstellung ausgeschaltet, lässt sich der Ausgang jederzeit wieder einschalten, aber ein Netzteil, das auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, mit dem Risiko aus dem nächsten Punkt. Nach einem Update von Firmware 1.1.0 bleibt sie aus, wenn sie aus war; sie ist dann einmal einzuschalten.
+- **Einschalten über 5 V:** Während die Ausgangsspannung steigt, liegen am Schalttransistor Spannung und Strom gleichzeitig an. Ab etwa 12 V kann ihn ein Kurzschluss oder eine Überlast überlasten. Bei 20 V sind schon eine Last über etwa 5 A oder Kondensatoren über etwa 200 µF am Ausgang kritisch. Der Transistor kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab. Die Werte sind für eine warme Platine und ein Netzteil ohne Strombegrenzung gerechnet, gemessen ist nichts. Bei 5 V bleiben alle diese Fälle innerhalb der Grenzen des Transistors. Im Lieferzustand schaltet der Ausgang deshalb nur bei 5 V ein (Firmware 1.1.1). Die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) lässt sich ausschalten, dann gilt das hier beschriebene Risiko. Eine Fassung mit geänderter Platine ist in Arbeit.
 - **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Smart Plug kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Smart Plug ab.
 - **Kühlung:** Die Platine braucht alle sieben Kühlkörper und den Lüfter. Die Kühlkörper dürfen die Platine nicht berühren; die Wärmeleitpads liegen nur in den gekennzeichneten Feldern, nicht auf den USB-Paaren. Das Gitter über dem Lüfter und die Schlitze an der Längsseite dürfen nicht verdeckt sein. Staub verringert den Luftstrom, das Gitter sollte deshalb von Zeit zu Zeit gereinigt werden. Der Smart Plug sollte auf einer Fläche aufliegen, damit sein Gewicht nicht am Stecker hängt.
 - **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Smart Plug verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,26 V bei 5 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
@@ -583,8 +584,9 @@ Alle anderen GPIOs sind nicht angeschlossen.
 - Auf der Platine steht der neue Name: `SMART PLUG 100 V1.2.1`.
 - Fertigungsdaten und Schaltplan tragen den neuen Namen.
 - Der Kondensator C21 ist über eine kurze Leiterbahn auf der Oberseite direkt mit dem Versorgungsstift der Spannungsüberwachung U5 (Stift 5) verbunden. Der Leitungsweg ist rund 4 mm lang, bei der V1.2.0 sind es 62 mm. Beide Längen sind aus den Platinendaten berechnet.
+- Firmware 1.1.1: „Switch on only at 5 V“ (nur bei 5 V einschalten) ist im Lieferzustand an; „Switch-on protection“ zeigt den Zustand im Klartext.
 
-Schaltung, Bauteile, deren Lage und das übrige Kupfer sind dieselben wie bei der [V1.2.0](../V1.2.0/README.md#deutsch). Gehäuse und Firmware sind dieselben Dateien.
+Schaltung, Bauteile, deren Lage und das übrige Kupfer sind dieselben wie bei der [V1.2.0](../V1.2.0/README.md#deutsch). Die Gehäusedateien sind dieselben. Die Firmware hier ist neuer (1.1.1); bei der V1.2.0 liegt die Firmware 1.1.0.
 
 ## Dateien
 
