@@ -1,0 +1,20 @@
+Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
+Modified by RamsetTV. Date of the modification: 2026-12-18.
+Change: the default Wi-Fi transmit power can be set at build time with -D WLED_TX_POWER=<value> (for example WIFI_POWER_17dBm). Without the build flag the default stays at 19.5 dBm. The value can still be changed in the WLED web interface (Wi-Fi Setup).
+Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
+
+diff --git a/wled00/wled.h b/wled00/wled.h
+--- a/wled00/wled.h
++++ b/wled00/wled.h
+@@ -379,7 +379,10 @@
+   #if defined(LOLIN_WIFI_FIX) && (defined(CONFIG_IDF_TARGET_ESP32C3) || defined(CONFIG_IDF_TARGET_ESP32S2) || defined(CONFIG_IDF_TARGET_ESP32S3))
+ WLED_GLOBAL uint8_t txPower _INIT(WIFI_POWER_8_5dBm);
+   #else
+-WLED_GLOBAL uint8_t txPower _INIT(WIFI_POWER_19_5dBm);
++    #ifndef WLED_TX_POWER
++      #define WLED_TX_POWER WIFI_POWER_19_5dBm
++    #endif
++WLED_GLOBAL uint8_t txPower _INIT(WLED_TX_POWER);
+   #endif
+ #endif
+ #define WLED_WIFI_CONFIGURED isWiFiConfigured()
