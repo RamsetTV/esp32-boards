@@ -53,6 +53,7 @@ Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 > - **Fog machine on DMX OUT:** the firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. [Details](#dmx)
 > - **Relay:** max 30 V DC / 2 A. [Details](#technical-data)
 > - **DMX isolation:** it breaks ground loops; it is not an isolation for mains voltage. [Details](#dmx)
+> - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The electronic fuse at the input does not react. [Details and what to do](../README.md#ir-fault-v3)
 
 <a name="notes-on-this-revision" id="notes-on-this-revision"></a>
 
@@ -362,6 +363,7 @@ Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 > - **Nebelmaschine an DMX OUT:** Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. [Einzelheiten](#dmx-1)
 > - **Relais:** max 30 V DC / 2 A. [Einzelheiten](#technische-daten)
 > - **DMX-Trennung:** Sie unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung. [Einzelheiten](#dmx-1)
+> - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die elektronische Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](../README.md#ir-fault-v3-de)
 
 <a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
 

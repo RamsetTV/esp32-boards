@@ -73,6 +73,11 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 </details>
 
+## Before the first use
+
+> [!CAUTION]
+> - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. [Details and what to do](../README.md#ir-fault-v2)
+
 <!-- checks -->
 ## Checks
 
@@ -205,6 +210,11 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 </details>
+
+## Vor der ersten Verwendung
+
+> [!CAUTION]
+> - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. [Einzelheiten und Abhilfe](../README.md#ir-fault-v2-de)
 
 <!-- checks -->
 ## Prüfungen

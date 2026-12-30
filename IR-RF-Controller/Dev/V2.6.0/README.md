@@ -52,6 +52,7 @@ V2.6.0 is the revision of the [IR-RF-Controller Dev](../README.md) with a plug-i
 > - **Expansion header J4:** 3.3 V only. No pin may receive 5 V or a higher voltage. [Details](#expansion-header-j4)
 > - **DMX switch in the position THRU:** the board must not send; the switch “DMX OUT transmitter” must stay off. [Details](#switch-sw2)
 > - **Relay:** max 30 V DC / 2 A. [Details](#technical-data)
+> - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The fuse at the input does not react. [Details and what to do](../README.md#ir-fault-v2)
 
 <a name="notes-on-this-revision" id="notes-on-this-revision"></a>
 
@@ -326,6 +327,7 @@ Die V2.6.0 ist die Fassung des [IR-RF-Controller Dev](../README.md#deutsch) mit 
 > - **Erweiterungsanschluss J4:** nur 3,3 V. An keinen Stift dürfen 5 V oder eine höhere Spannung gelegt werden. [Einzelheiten](#erweiterungsanschluss-j4)
 > - **DMX-Schalter in Stellung THRU:** Die Platine darf nicht senden; der Schalter „DMX OUT transmitter“ muss aus bleiben. [Einzelheiten](#schalter-sw2)
 > - **Relais:** max 30 V DC / 2 A. [Einzelheiten](#technische-daten)
+> - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](../README.md#ir-fault-v2-de)
 
 <a name="hinweise-zu-dieser-fassung" id="hinweise-zu-dieser-fassung"></a>
 

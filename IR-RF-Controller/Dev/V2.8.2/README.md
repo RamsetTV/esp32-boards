@@ -47,6 +47,7 @@ V2.8.2 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 > [!CAUTION]
 > - **3.5 mm socket J7:** no contact is ground. Only a bare infrared LED at the end of a cable may be connected. [Details](#technical-data)
 > - **Fog machine on DMX OUT:** the firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. [Details](#technical-data)
+> - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The fuse at the input does not react. [Details and what to do](../README.md#ir-fault-v2)
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
@@ -193,6 +194,7 @@ Die V2.8.2 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 
 > - **3,5-mm-Buchse J7:** Kein Kontakt liegt an Masse. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. [Einzelheiten](#technische-daten)
 > - **Nebelmaschine an DMX OUT:** Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. [Einzelheiten](#technische-daten)
+> - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](../README.md#ir-fault-v2-de)
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>

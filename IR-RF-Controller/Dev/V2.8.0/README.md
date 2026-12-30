@@ -66,6 +66,11 @@ V2.8.0 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 
 </details>
 
+## Before the first use
+
+> [!CAUTION]
+> - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The fuse at the input does not react. [Details and what to do](../README.md#ir-fault-v2)
+
 <!-- checks -->
 ## Checks
 
@@ -198,6 +203,11 @@ Die V2.8.0 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 </details>
+
+## Vor der ersten Verwendung
+
+> [!CAUTION]
+> - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](../README.md#ir-fault-v2-de)
 
 <!-- checks -->
 ## Prüfungen

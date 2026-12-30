@@ -73,6 +73,11 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 
 </details>
 
+## Before the first use
+
+> [!CAUTION]
+> - **Infrared transmitter and 3.5 mm socket J7:** if the transistor Q1 fails with a short circuit or its control signal stays on, a continuous current flows, and R6, R7 and the infrared LEDs exceed their limits. Nothing should stay plugged into J7 permanently. [Details and what to do](../README.md#ir-fault-v1)
+
 <!-- checks -->
 ## Checks
 
@@ -194,6 +199,11 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
 
 </details>
+
+## Vor der ersten Verwendung
+
+> [!CAUTION]
+> - **Infrarot-Sender und 3,5-mm-Buchse J7:** Fällt der Transistor Q1 mit einem Kurzschluss aus oder bleibt sein Steuersignal eingeschaltet, fließt Dauerstrom, und R6, R7 und die Infrarot-LEDs überschreiten ihre Grenzwerte. In J7 sollte nichts dauerhaft stecken. [Einzelheiten und Abhilfe](../README.md#ir-fault-v1-de)
 
 <!-- checks -->
 ## Prüfungen
