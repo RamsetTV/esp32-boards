@@ -7,13 +7,15 @@
 The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. The ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6.0 the board has separate DMX ports for input and output.
 
 > [!WARNING]
+> **Discontinued.** The Dev is no longer developed and is not recommended for new builds. The successor with a soldered ESP32-S3 module, LAN and PoE is the [Multi-Controller Pro](../../Multi-Controller/Pro/README.md). A new, smaller IR-RF-Controller without DMX512 is in planning. The files of the revisions V1.1.0 to V2.8.3 stay online.
+>
 > **Prototype, work in progress.** Only revision V1.1.0 is verified in hardware (partly). V1.1.0 has faults. They are listed below and are corrected in the newer revisions. All newer revisions have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
 
-## Newest revision
+## Last revision
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.3/README.md">V2.8.3</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V2.8.3/README.md">V2.8.3</a></td><td align="center">2026‑12‑27</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
 <tr><td colspan="3"><b>Files:</b> <a href="V2.8.3/schematic/">Schematic</a> · <a href="V2.8.3/manufacturing/README.md">Manufacturing data</a> · <a href="V2.8.3/firmware/README.md">Firmware</a> · <a href="V2.8.3/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
@@ -78,8 +80,6 @@ Not available: LAN · Power over Ethernet · Thread · Outputs for addressable L
 Board size: 94 × 94 mm (all revisions).
 
 The values for V2.6.0 to V2.8.3 are design values. Connectors, pin assignment and notes are on the page [V2.6.0](V2.6.0/README.md); V2.7.0 has the same circuit as V2.6.0; V2.8.0 adds the filter in the isolated DMX supply, V2.8.1 the current measurement of DMX OUT.
-
-A comparison with the variant [Pro](../Pro/README.md) is on the page [IR-RF-Controller](../README.md).
 
 ## Revisions
 
@@ -147,7 +147,7 @@ The revisions V1.x and V2.x are two development lines. V1.3.0 continues the line
 - From V2.6.0 the folder `manufacturing/` contains two subfolders with the same file names: `JLCPCB/` with the files for the upload at JLCPCB, and `Other/` with the same board data for other manufacturers. In addition, the folder contains an assembly drawing with all designators, because not every designator is printed on the board. The README in the folder `manufacturing/` explains the differences.
 - The manufacturing data of the revisions with the status design are exports of the design. They have not been verified by a production run. Each of these folders states this in a README.
 - The technical documentation in [`docs/`](../docs/) describes V1.2.0 and lists the differences from V1.1.0.
-- Each revision has its own folder `enclosure/` with the print files and source files for the 3D-printed enclosure of this revision. The overview of all enclosures of the Dev and the Pro is in the folder [`IR-RF-Controller/enclosure/`](../enclosure/README.md).
+- Each revision has its own folder `enclosure/` with the print files and source files for the 3D-printed enclosure of this revision. The overview of all enclosures of the Dev is in the folder [`IR-RF-Controller/enclosure/`](../enclosure/README.md).
 - The folder `firmware/` of each revision contains the ESPHome configuration and a ready-made firmware image for the first installation, with an OTA update file. Revisions with the same pin assignment use the same configuration: V1.1.0 to V2.0.0, V2.1.0 to V2.5.0 and V2.6.0 to V2.8.0; the file names carry the first revision of each group. V2.8.1, V2.8.2 and V2.8.3 have their own configuration with the current measurement of DMX OUT. The configurations of V1.1.0 to V2.5.0 are derived from that of V2.6.0. The firmware is built but has not yet been tested on real hardware. Soldering and commissioning guide: (coming soon)
 - The schematic PDFs of V1.1.0 to V2.1.0 and the technical documentation in [`docs/`](../docs/) are in German. The schematic PDFs of V1.4.0 and V2.6.0 to V2.8.3 and the calculations of V2.0.0 and V2.1.0 are in English; the pages and the calculations contain the German text in a collapsible block.
 
@@ -170,13 +170,15 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 > **⚠️ Warnung**
 >
+> **Eingestellt.** Die Dev wird nicht mehr weiterentwickelt und ist für Neubauten nicht empfohlen. Der Nachfolger mit aufgelötetem ESP32-S3-Modul, LAN und PoE ist der [Multi-Controller Pro](../../Multi-Controller/Pro/README.md#deutsch). Ein neuer, kleinerer IR-RF-Controller ohne DMX512 ist in Planung. Die Dateien der Fassungen V1.1.0 bis V2.8.3 bleiben online.
+>
 > **Prototyp, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Die V1.1.0 hat Fehler. Sie stehen unten und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
 
-## Neueste Fassung
+## Letzte Fassung
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.8.3/README.md#deutsch">V2.8.3</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center"><a href="V2.8.3/README.md#deutsch">V2.8.3</a></td><td align="center">27.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="V2.8.3/schematic/">Schaltplan</a> · <a href="V2.8.3/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.8.3/firmware/README.md#deutsch">Firmware</a> · <a href="V2.8.3/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -241,8 +243,6 @@ Nicht vorhanden: LAN · Power over Ethernet · Thread · Ausgänge für adressie
 Größe der Platine: 94 × 94 mm (alle Fassungen).
 
 Die Werte für V2.6.0 bis V2.8.3 sind Entwurfswerte. Anschlüsse, Pin-Belegung und Hinweise stehen auf der Seite [V2.6.0](V2.6.0/README.md#deutsch); die V2.7.0 hat dieselbe Schaltung wie die V2.6.0, die V2.8.0 hat zusätzlich das Filter in der getrennten DMX-Versorgung, die V2.8.1 die Strommessung an DMX OUT.
-
-Ein Vergleich mit der Variante [Pro](../Pro/README.md#deutsch) steht auf der Seite [IR-RF-Controller](../README.md#deutsch).
 
 ## Fassungen
 
@@ -310,7 +310,7 @@ Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3.0 führt die 
 - Ab der V2.6.0 enthält der Ordner `manufacturing/` zwei Unterordner mit gleichen Dateinamen: `JLCPCB/` mit den Dateien für das Hochladen bei JLCPCB und `Other/` mit denselben Platinendaten für andere Hersteller. Dazu enthält der Ordner einen Bestückungsplan mit allen Bezeichnern, weil nicht alle Bezeichner auf der Platine gedruckt sind. Die README im Ordner `manufacturing/` erklärt die Unterschiede.
 - Die Fertigungsdaten der Fassungen mit dem Status Entwurf sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder dieser Ordner weist in einer README darauf hin.
 - Die technische Dokumentation im Ordner [`docs/`](../docs/) beschreibt die V1.2.0 und nennt die Unterschiede zur V1.1.0.
-- Jede Fassung hat einen eigenen Ordner `enclosure/` mit den Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung. Die Übersicht über alle Gehäuse der Dev und der Pro steht im Ordner [`IR-RF-Controller/enclosure/`](../enclosure/README.md#deutsch).
+- Jede Fassung hat einen eigenen Ordner `enclosure/` mit den Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung. Die Übersicht über alle Gehäuse der Dev steht im Ordner [`IR-RF-Controller/enclosure/`](../enclosure/README.md#deutsch).
 - Der Ordner `firmware/` jeder Fassung enthält die ESPHome-Konfiguration und ein fertiges Firmware-Image für die erste Installation, dazu eine Datei für OTA-Updates. Fassungen mit gleicher Pin-Belegung verwenden dieselbe Konfiguration: V1.1.0 bis V2.0.0, V2.1.0 bis V2.5.0 und V2.6.0 bis V2.8.0; die Dateinamen tragen die erste Fassung der jeweiligen Gruppe. Die V2.8.1, die V2.8.2 und die V2.8.3 haben eine eigene Konfiguration mit der Strommessung an DMX OUT. Die Konfigurationen der V1.1.0 bis V2.5.0 sind von der Konfiguration der V2.6.0 abgeleitet. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. Löt- und Inbetriebnahme-Anleitung: (folgt)
 - Die Schaltplan-PDF der V1.1.0 bis V2.1.0 und die technische Dokumentation in [`docs/`](../docs/) sind deutsch. Die Schaltplan-PDF der V1.4.0 und V2.6.0 bis V2.8.3 und die Berechnungen der V2.0.0 und V2.1.0 sind englisch; die Seiten und die Berechnungen enthalten den deutschen Text in einem Block zum Aufklappen.
 
