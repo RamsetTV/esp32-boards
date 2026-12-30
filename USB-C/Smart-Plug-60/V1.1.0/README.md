@@ -49,7 +49,7 @@ V1.1.0 is the second revision of the [USB-C Guard 60](../README.md). The USB-C G
 ## Before the first use
 
 > [!CAUTION]
-> - **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 10 V are present. [Details](#notes-on-operation)
+> - **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Guard no longer switches off (calculated, not measured). Recommendation: switch on only at 5 V; for this, set `v_on_max: 6.0` in the board file of the firmware, then build and install the firmware again. A revision with a changed board is in preparation. [Details](#notes-on-operation)
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
@@ -153,7 +153,7 @@ The Guard does not limit the current; it switches off. The power supply has to l
 <summary><b>Notes on operation</b></summary>
 
 - **Switching on:** The firmware is designed to switch on only when exactly one side carries voltage and this voltage is at most 22 V.
-- **Short circuit before switching on:** the output must not be switched on into an existing short circuit while more than about 10 V are present. The switch can be damaged in this case and may then no longer disconnect (calculated).
+- **Switching on above 5 V:** while the output voltage rises, the switching transistor carries voltage and current at the same time. From about 10 V a short circuit or an overload can overload it. At 20 V a load of more than about 3 A or capacitors of more than about 100 µF at the output are already critical. The transistor can then conduct permanently, and the Guard no longer switches off. The values are calculated for a warm board and a power supply that does not limit its current; nothing has been measured. At 5 V an overload and capacitors of up to 1000 µF stay within the limits of the transistor; a hard short circuit does so if the power supply limits its current, as USB Power Delivery supplies do. Recommendation: switch on only at 5 V; for this, set `v_on_max: 6.0` in the board file of the firmware, then build and install the firmware again. If the power supply keeps a higher voltage after switching off, the Guard then has to be unplugged and plugged in again before switching on. A revision with a changed board is in preparation.
 - **Not intended for EPR:** the devices negotiate the voltage directly, and the Guard cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Guard switches off.
 - **Largest current:** the board is intended for power supplies and devices that agree on at most 3 A. With a cable rated for 5 A and a power supply above 60 W a device can draw more than 3 A; the Guard then switches off.
 - **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Guard adds a voltage drop to that of the cable, about 0.15 to 0.26 V at 3 A (calculated). Short cables are recommended for high currents.
@@ -278,7 +278,7 @@ Die V1.1.0 ist die zweite Fassung des [USB-C Guard 60](../README.md#deutsch). De
 
 ## Vor der ersten Verwendung
 
-> - **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 10 V anliegen. [Einzelheiten](#hinweise-zum-betrieb)
+> - **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Guard schaltet nicht mehr ab (gerechnet, nicht gemessen). Empfehlung: nur bei 5 V einschalten; dafür in der Board-Datei der Firmware `v_on_max: 6.0` eintragen, die Firmware neu erstellen und aufspielen. Eine Fassung mit geänderter Platine ist in Arbeit. [Einzelheiten](#hinweise-zum-betrieb)
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
@@ -382,7 +382,7 @@ Der Guard begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Str
 <summary><b>Hinweise zum Betrieb</b></summary>
 
 - **Einschalten:** Die Firmware soll nur einschalten, wenn genau eine Seite Spannung führt und diese höchstens 22 V beträgt.
-- **Kurzschluss vor dem Einschalten:** Der Ausgang darf nicht auf einen schon bestehenden Kurzschluss eingeschaltet werden, solange mehr als etwa 10 V anliegen. Der Schalter kann dabei beschädigt werden und trennt dann möglicherweise nicht mehr (gerechnet).
+- **Einschalten über 5 V:** Während die Ausgangsspannung steigt, liegen am Schalttransistor Spannung und Strom gleichzeitig an. Ab etwa 10 V kann ihn ein Kurzschluss oder eine Überlast überlasten. Bei 20 V sind schon eine Last über etwa 3 A oder Kondensatoren über etwa 100 µF am Ausgang kritisch. Der Transistor kann danach dauerhaft leiten, und der Guard schaltet nicht mehr ab. Die Werte sind für eine warme Platine und ein Netzteil ohne Strombegrenzung gerechnet, gemessen ist nichts. Bei 5 V bleiben eine Überlast und Kondensatoren bis 1000 µF innerhalb der Grenzen des Transistors; ein harter Kurzschluss dann, wenn das Netzteil seinen Strom begrenzt, wie es Netzteile mit USB Power Delivery tun. Empfehlung: nur bei 5 V einschalten; dafür in der Board-Datei der Firmware `v_on_max: 6.0` eintragen, die Firmware neu erstellen und aufspielen. Hält das Netzteil nach dem Ausschalten eine höhere Spannung, muss der Guard dann vor dem Einschalten aus- und wieder eingesteckt werden. Eine Fassung mit geänderter Platine ist in Arbeit.
 - **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Guard kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Guard ab.
 - **Größter Strom:** Die Platine ist für Netzteile und Geräte vorgesehen, die höchstens 3 A vereinbaren. Mit einem Kabel für 5 A und einem Netzteil über 60 W kann ein Gerät mehr als 3 A aufnehmen; der Guard schaltet dann ab.
 - **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Guard verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,15 bis 0,26 V bei 3 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.

@@ -17,6 +17,9 @@ A smaller successor of this board is in preparation.
 > [!WARNING]
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
+> [!CAUTION]
+> - **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). Recommendation: turn on the setting "Switch on only at 5 V"; it is off as delivered. A revision with a changed board is in preparation. [Details](V1.2.0/README.md#notes-on-operation)
+
 ## Suitable devices
 
 <table>
@@ -159,6 +162,9 @@ Ein kleinerer Nachfolger dieser Platine ist in Arbeit.
 > **⚠️ Warnung**
 >
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+> [!CAUTION]
+> - **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Empfehlung: die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) einschalten; im Lieferzustand ist sie aus. Eine Fassung mit geänderter Platine ist in Arbeit. [Einzelheiten](V1.2.0/README.md#hinweise-zum-betrieb)
 
 ## Geeignete Geräte
 

@@ -36,14 +36,14 @@ Up to 20 V and 3 A, USB 3 lines passed through, 54 × 16 mm; the smallest board 
 <b><a href="Smart-Plug-100/">Smart Plug 100</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Up to 20 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan<br>
-<sub>Newest revision: V1.2.0</sub>
+<sub>Newest revision: V1.2.1</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Smart-Plug-240/"><img src="../images/tiles/usb-c-smart-plug-240.jpg" width="100%" alt="3D: Smart Plug 240"></a><br>
 <b><a href="Smart-Plug-240/">Smart Plug 240</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Up to 48 V and 5 A, USB 3 lines passed through, 80 × 30 mm, with seven small heatsinks and a fan<br>
-<sub>Newest revision: V1.2.0</sub>
+<sub>Newest revision: V1.2.1</sub>
 </td>
 </tr>
 <tr>
@@ -101,7 +101,7 @@ The values are design values of the revisions in the table and have not been mea
 | | Smart Plug 60 ECO | Smart Plug 60 | Smart Plug 100 | Smart Plug 240 |
 |---|:---:|:---:|:---:|:---:|
 | Preview | <a href="Smart-Plug-60-ECO/"><img src="images/preview/Smart-Plug-60-ECO.png" width="130" alt="3D view: USB-C Smart Plug 60 ECO V1.2.0"></a> | <a href="Smart-Plug-60/"><img src="images/preview/Smart-Plug-60.png" width="130" alt="3D view: USB-C Smart Plug 60 V1.2.0"></a> | <a href="Smart-Plug-100/"><img src="images/preview/Smart-Plug-100.png" width="130" alt="3D view: USB-C Smart Plug 100 V1.2.1"></a> | <a href="Smart-Plug-240/"><img src="images/preview/Smart-Plug-240.png" width="130" alt="3D view: USB-C Smart Plug 240 V1.2.1"></a> |
-| Revision in this table | V1.2.0 | V1.2.0 | V1.2.0 | V1.2.0 |
+| Revision in this table | V1.2.0 | V1.2.0 | V1.2.1 | V1.2.1 |
 | Voltage | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 20 V (PPS up to 21 V) | up to 48 V (EPR) |
 | Largest current <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
 | Continuous current, calculated <sub><sup>*1</sup></sub> | 2.5 A | 2.5 A | at least 4.6 A at 25 °C, target 5 A | at least 4.5 A at 25 °C, target 5 A |
@@ -134,7 +134,7 @@ The values are design values of the revisions in the table and have not been mea
 <sub>*5 The receptacle and the plug can both be the side of the power supply. Only one side may carry a supply voltage when the Smart Plug switches on.</sub><br>
 <sub>*6 The power supply and the device negotiate the voltage; the Smart Plug only passes the lines through.</sub><br>
 <sub>*7 By the firmware. Smart Plug 60 and Smart Plug 60 ECO: above 3.2 A for longer than 1 s. Smart Plug 100 and Smart Plug 240: above 5.15 A for longer than 1 s.</sub><br>
-<sub>*8 Design values: 6.5 A (Smart Plug 60, Smart Plug 60 ECO) and 8 A (Smart Plug 100, Smart Plug 240). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself.</sub><br>
+<sub>*8 Design values: 6.5 A (Smart Plug 60, Smart Plug 60 ECO) and 8 A (Smart Plug 100, Smart Plug 240). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself. When switching on above 5 V, a short circuit, an overload or large capacitors can overload the switching transistor of the Smart Plug 60, 100 and 240 so that they no longer switch off (calculated); the page of each board gives the recommendation.</sub><br>
 <sub>*9 First stage 22.5 V (Smart Plug 240: 52.0 V), second independent stage in hardware (Smart Plug 60 and Smart Plug 100: 22.38 to 24.26 V, Smart Plug 60 ECO: 22.35 to 25.98 V, Smart Plug 240: 52.35 to 56.04 V; calculated). The shutdown disconnects the device; it does not limit voltage spikes.</sub><br>
 <sub>*10 By the firmware, designed for at most 70 °C at the connectors (calculated).</sub><br>
 <sub>*11 The four high-speed pairs and the two SBU lines run directly from the receptacle to the plug, without a component in between.</sub><br>
@@ -210,6 +210,14 @@ The functions and limits are described on the page of the [Smart Hub](Smart-Hub/
 <td align="center"><b>V1.2.0</b></td>
 <td align="center"><a href="Smart-Plug-60-ECO/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center"><a href="Smart-Plug-60/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Plug-100/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Plug-240/V1.2.0/README.md">2026‑12‑27</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+<tr>
+<td align="center"><b>V1.2.1</b></td>
+<td align="center">–</td>
+<td align="center">–</td>
 <td align="center"><a href="Smart-Plug-100/V1.2.1/README.md">2026‑12‑30</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center"><a href="Smart-Plug-240/V1.2.1/README.md">2026‑12‑30</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center">–</td>
@@ -274,14 +282,14 @@ Bis 20 V und 3 A, USB-3-Leitungen durchgeleitet, 54 × 16 mm; die kleinste Plati
 <b><a href="Smart-Plug-100/README.md#deutsch">Smart Plug 100</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Bis 20 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter<br>
-<sub>Neueste Fassung: V1.2.0</sub>
+<sub>Neueste Fassung: V1.2.1</sub>
 </td>
 <td width="50%" valign="top">
 <a href="Smart-Plug-240/README.md#deutsch"><img src="../images/tiles/usb-c-smart-plug-240.jpg" width="100%" alt="3D: Smart Plug 240"></a><br>
 <b><a href="Smart-Plug-240/README.md#deutsch">Smart Plug 240</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Bis 48 V und 5 A, USB-3-Leitungen durchgeleitet, 80 × 30 mm, mit sieben kleinen Kühlkörpern und einem Lüfter<br>
-<sub>Neueste Fassung: V1.2.0</sub>
+<sub>Neueste Fassung: V1.2.1</sub>
 </td>
 </tr>
 <tr>
@@ -339,7 +347,7 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 | | Smart Plug 60 ECO | Smart Plug 60 | Smart Plug 100 | Smart Plug 240 |
 |---|:---:|:---:|:---:|:---:|
 | Vorschau | <a href="Smart-Plug-60-ECO/README.md#deutsch"><img src="images/preview/Smart-Plug-60-ECO.png" width="130" alt="3D-Ansicht: USB-C Smart Plug 60 ECO V1.2.0"></a> | <a href="Smart-Plug-60/README.md#deutsch"><img src="images/preview/Smart-Plug-60.png" width="130" alt="3D-Ansicht: USB-C Smart Plug 60 V1.2.0"></a> | <a href="Smart-Plug-100/README.md#deutsch"><img src="images/preview/Smart-Plug-100.png" width="130" alt="3D-Ansicht: USB-C Smart Plug 100 V1.2.1"></a> | <a href="Smart-Plug-240/README.md#deutsch"><img src="images/preview/Smart-Plug-240.png" width="130" alt="3D-Ansicht: USB-C Smart Plug 240 V1.2.1"></a> |
-| Fassung in dieser Tabelle | V1.2.0 | V1.2.0 | V1.2.0 | V1.2.0 |
+| Fassung in dieser Tabelle | V1.2.0 | V1.2.0 | V1.2.1 | V1.2.1 |
 | Spannung | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 20 V (PPS bis 21 V) | bis 48 V (EPR) |
 | Größter Strom <sub><sup>*1</sup></sub> | 3 A | 3 A | 5 A | 5 A |
 | Dauerstrom, gerechnet <sub><sup>*1</sup></sub> | 2,5 A | 2,5 A | mindestens 4,6 A bei 25 °C, Ziel 5 A | mindestens 4,5 A bei 25 °C, Ziel 5 A |
@@ -372,7 +380,7 @@ Die Werte sind Auslegungswerte der Fassungen in der Tabelle und nicht an einer P
 <sub>*5 Sowohl die Buchse als auch der Stecker kann die Seite des Netzteils sein. Beim Einschalten darf nur eine Seite eine Versorgungsspannung führen.</sub><br>
 <sub>*6 Netzteil und Gerät handeln die Spannung aus; der Smart Plug leitet die Leitungen nur durch.</sub><br>
 <sub>*7 Durch die Firmware. Smart Plug 60 und Smart Plug 60 ECO: über 3,2 A länger als 1 s. Smart Plug 100 und Smart Plug 240: über 5,15 A länger als 1 s.</sub><br>
-<sub>*8 Entwurfswerte: 6,5 A (Smart Plug 60, Smart Plug 60 ECO) und 8 A (Smart Plug 100, Smart Plug 240). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen.</sub><br>
+<sub>*8 Entwurfswerte: 6,5 A (Smart Plug 60, Smart Plug 60 ECO) und 8 A (Smart Plug 100, Smart Plug 240). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen. Beim Einschalten über 5 V können Kurzschluss, Überlast oder große Kondensatoren den Schalttransistor von Smart Plug 60, 100 und 240 überlasten, sodass sie nicht mehr abschalten (gerechnet); die Empfehlung steht auf der Seite der jeweiligen Platine.</sub><br>
 <sub>*9 Erste Stufe 22,5 V (Smart Plug 240: 52,0 V), zweite unabhängige Stufe in Hardware (Smart Plug 60 und Smart Plug 100: 22,38 bis 24,26 V, Smart Plug 60 ECO: 22,35 bis 25,98 V, Smart Plug 240: 52,35 bis 56,04 V; gerechnet). Die Abschaltung trennt das Gerät; sie begrenzt keine Spannungsspitzen.</sub><br>
 <sub>*10 Durch die Firmware, ausgelegt auf höchstens 70 °C an den Steckverbindern (gerechnet).</sub><br>
 <sub>*11 Die vier schnellen Leitungspaare und die beiden SBU-Leitungen führen direkt von der Buchse zum Stecker, ohne ein Bauteil dazwischen.</sub><br>
@@ -450,6 +458,14 @@ Die Funktionen und Grenzen stehen auf der Seite des [Smart Hub](Smart-Hub/README
 <td align="center"><b>V1.2.0</b></td>
 <td align="center"><a href="Smart-Plug-60-ECO/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center"><a href="Smart-Plug-60/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Plug-100/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center"><a href="Smart-Plug-240/V1.2.0/README.md#deutsch">27.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
+<td align="center">–</td>
+</tr>
+<tr>
+<td align="center"><b>V1.2.1</b></td>
+<td align="center">–</td>
+<td align="center">–</td>
 <td align="center"><a href="Smart-Plug-100/V1.2.1/README.md#deutsch">30.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center"><a href="Smart-Plug-240/V1.2.1/README.md#deutsch">30.12.2026</a><br><img src="../images/status/design.svg" height="20" alt="DESIGN"></td>
 <td align="center">–</td>

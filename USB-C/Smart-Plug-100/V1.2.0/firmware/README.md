@@ -50,13 +50,14 @@ The output is off after every start, in safe mode and without the 3.3 V supply. 
 
 - **Stored fault:** the output stays off until it is switched on again in Home Assistant or the board is unplugged and plugged in again. A restart without unplugging does not release the fault.
 - **Loop protection:** after more than three restarts or protection events with less than 60 seconds between them the output stays off for 10 minutes. The button "Release loop protection" ends this earlier.
-- **Short circuit protection has limits:** the source has to limit its current itself, as USB PD sources do. At a source with very large capacitors or without current limit, or when switching on into a short circuit at more than about 13 V, the switch can be damaged and may then no longer disconnect. If the supply breaks down within 0.5 s after switching on, this counts as a failed attempt for the loop protection.
+- **Switching on above 5 V:** a short circuit, an overload or large capacitors at the output can overload the switching transistor. It can then conduct permanently, and the Smart Plug no longer switches off (calculated, not measured). Recommendation: turn on the setting "Switch on only at 5 V"; it is off as delivered.
+- **Short circuit protection has limits:** the source has to limit its current itself, as USB PD sources do. At a source with very large capacitors or without current limit, the switch can be damaged and may then no longer disconnect. If the supply breaks down within 0.5 s after switching on, this counts as a failed attempt for the loop protection.
 - **After a power failure** the output returns to the last requested state as soon as all conditions are met. At the first start it is off.
 
 ## Operation
 
 - **Switching on** is possible up to a source voltage of 22 V.
-- **Setting "Switch on only at 5 V":** off as delivered.
+- **Setting "Switch on only at 5 V":** off as delivered. Recommendation: turn it on.
   - Off: the output can be switched on again at any time. A power supply that has kept a higher voltage after switching off passes it on at once, and a short circuit that already exists meets this higher voltage.
   - On: the output switches on only while the source supplies 5 V, so an existing short circuit meets 5 V. If the power supply has kept a higher voltage, the board has to be unplugged and plugged in again before switching on; Home Assistant alone cannot switch it on then.
 - **Continuous current:** until both connectors have been measured on a built board, the limits are strict: they assume that the connected device takes no heat from the contacts. According to the calculation at least 4.6 A are possible at 25 °C and 4.0 A at 35 °C ambient temperature with the fan running, and roughly 2.6 A at 25 °C if the fan stands still (estimate). More is possible under better conditions, at most 5 A. The section [After the measurement](#after-the-measurement) describes how the limit is raised.
@@ -192,13 +193,14 @@ Der Ausgang ist nach jedem Start, im Safe Mode und ohne 3,3-V-Versorgung aus. Er
 
 - **Gespeicherte Störung:** Der Ausgang bleibt aus, bis er in Home Assistant neu eingeschaltet oder die Platine neu eingesteckt wird. Ein Neustart ohne Ausstecken gibt die Störung nicht frei.
 - **Schleifenschutz:** Nach mehr als drei Neustarts oder Schutzauslösungen mit jeweils weniger als 60 Sekunden Abstand bleibt der Ausgang 10 Minuten aus. Die Taste „Release loop protection“ beendet das früher.
-- **Der Kurzschlussschutz hat Grenzen:** Die Quelle muss ihren Strom selbst begrenzen, wie es USB-PD-Quellen tun. An einer Quelle mit sehr großen Kondensatoren oder ohne Strombegrenzung, oder beim Einschalten auf einen Kurzschluss bei mehr als etwa 13 V, kann der Schalter beschädigt werden und trennt dann möglicherweise nicht mehr. Bricht die Versorgung innerhalb von 0,5 s nach dem Einschalten zusammen, zählt das als Fehlversuch für den Schleifenschutz.
+- **Einschalten über 5 V:** Ein Kurzschluss, eine Überlast oder große Kondensatoren am Ausgang können den Schalttransistor überlasten. Er kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab (gerechnet, nicht gemessen). Empfehlung: die Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten) einschalten; im Lieferzustand ist sie aus.
+- **Der Kurzschlussschutz hat Grenzen:** Die Quelle muss ihren Strom selbst begrenzen, wie es USB-PD-Quellen tun. An einer Quelle mit sehr großen Kondensatoren oder ohne Strombegrenzung kann der Schalter beschädigt werden und trennt dann möglicherweise nicht mehr. Bricht die Versorgung innerhalb von 0,5 s nach dem Einschalten zusammen, zählt das als Fehlversuch für den Schleifenschutz.
 - **Nach einem Stromausfall** kehrt der Ausgang in den zuletzt gewünschten Zustand zurück, sobald alle Bedingungen erfüllt sind. Beim ersten Start ist er aus.
 
 ## Bedienung
 
 - **Einschalten** ist bis zu einer Quellspannung von 22 V möglich.
-- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** im Lieferzustand aus.
+- **Einstellung „Switch on only at 5 V“ (nur bei 5 V einschalten):** im Lieferzustand aus. Empfehlung: einschalten.
   - Aus: Der Ausgang lässt sich jederzeit wieder einschalten. Ein Netzteil, das nach dem Ausschalten auf einer höheren Spannung geblieben ist, gibt diese sofort weiter, und ein schon bestehender Kurzschluss trifft auf diese höhere Spannung.
   - An: Der Ausgang schaltet nur ein, solange die Quelle 5 V liefert; ein bestehender Kurzschluss trifft dann auf 5 V. Ist das Netzteil auf einer höheren Spannung geblieben, muss die Platine vor dem Einschalten aus- und wieder eingesteckt werden; aus Home Assistant allein lässt sie sich dann nicht einschalten.
 - **Dauerstrom:** Bis beide Steckverbinder an einer gebauten Platine gemessen sind, sind die Grenzen streng: Sie setzen voraus, dass das angeschlossene Gerät den Kontakten keine Wärme abnimmt. Nach der Rechnung sind mit laufendem Lüfter bei 25 °C Umgebungstemperatur mindestens 4,6 A und bei 35 °C mindestens 4,0 A möglich, bei stehendem Lüfter und 25 °C grob geschätzt 2,6 A. Unter besseren Bedingungen ist mehr möglich, höchstens 5 A. Der Abschnitt [Nach der Messung](#nach-der-messung) beschreibt, wie die Grenze angehoben wird.
