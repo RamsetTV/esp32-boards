@@ -78,23 +78,23 @@ V2.8.7 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 <sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.8.6; its results led to this revision. Since then the following has changed: the diameter of 429 vias, the position of 28 vias and of one ground track, and the printed marks for pin 1 of Q20 to Q23 and U17.</sub><br>
 <sub>*3 Calculated for V2.8.2, not measured; the current paths are the same: 8 A in total and 5 A per output in a closed enclosure with 45 °C air inside. The electronic fuse U22 replaces the diode D12; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.7 are the same, and the parts added since then are at most 2.7 mm high.</sub><br>
-<sub>*5 Images of V2.8.5 with the file names of this revision (same content, same pins), checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
+<sub>*5 Images of V2.8.8 with the file names of this revision (same content, same pins), checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
 
 </details>
 <!-- /checks -->
 
 ## Ratings
 
-Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 8 A total, 5 A per output, main fuse 10 A. The higher values that are printed on the board and set in the firmware of this revision no longer apply. J11 pin 6 (5 V) supplies at most 0.4 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 8 A total, 5 A per output, main fuse 10 A. The higher values printed on the board do not apply. J11 pin 6 (5 V) supplies at most 0.4 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
 
-**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it by reducing the brightness: to 11 A while the fan runs at full speed and its speed signal is plausible, in all other cases to 10 A. The lower value therefore also applies without a fan, with a fan without a speed signal and after a fan failure. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan".
+**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it to 8 A by reducing the brightness. This value applies with and without a fan. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan".
 
 **USB-C port J3:** it is intended only for installing the firmware. The capacitance at the port is about 57 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
 
 <details>
 <summary><b>Ratings: Notes</b></summary>
 
-**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it by reducing the brightness: to 11 A while the fan runs at full speed and its speed signal is plausible, in all other cases to 10 A. The lower value therefore also applies without a fan, with a fan without a speed signal and after a fan failure. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan". The brightness is also reduced if the board becomes too warm. Details are in the [README of the firmware](firmware/README.md#functions). The function has been tested with a model on a computer, not on hardware. It does not replace the fuses.
+**Fan monitoring and current limit:** the firmware of this revision measures the total current and limits it to 8 A by reducing the brightness. This value applies with and without a fan. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan". The brightness is also reduced if the board becomes too warm. Details are in the [README of the firmware](firmware/README.md#functions). The function has been tested with a model on a computer, not on hardware. It does not replace the fuses.
 
 </details>
 
@@ -250,23 +250,23 @@ Die V2.8.7 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 <sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.8.6; ihre Ergebnisse führten zu dieser Fassung. Seither geändert: der Durchmesser von 429 Vias, die Lage von 28 Vias und einer Masseleitung sowie die gedruckten Marken für Stift 1 an Q20 bis Q23 und U17.</sub><br>
 <sub>*3 Gerechnet für die V2.8.2, nicht gemessen; die Strompfade sind gleich: 8 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft. Die elektronische Sicherung U22 ersetzt die Diode D12; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.7 sind gleich, und die seither neuen Bauteile sind höchstens 2,7 mm hoch.</sub><br>
-<sub>*5 Images der V2.8.5 mit den Dateinamen dieser Fassung (gleicher Inhalt, gleiche Pins), auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>
+<sub>*5 Images der V2.8.8 mit den Dateinamen dieser Fassung (gleicher Inhalt, gleiche Pins), auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>
 
 </details>
 <!-- /checks -->
 
 ## Belastbarkeit
 
-Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 8 A gesamt, 5 A je Ausgang, Hauptsicherung 10 A. Die höheren Werte, die auf der Platine aufgedruckt und in der Firmware dieser Fassung eingestellt sind, gelten nicht mehr. J11 Pin 6 (5 V) liefert höchstens 0,4 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 8 A gesamt, 5 A je Ausgang, Hauptsicherung 10 A. Die höheren Werte, die auf der Platine aufgedruckt sind, gelten nicht. J11 Pin 6 (5 V) liefert höchstens 0,4 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
 
-**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit: auf 11 A, solange der Lüfter mit voller Drehzahl läuft und sein Drehzahlsignal plausibel ist, in allen anderen Fällen auf 10 A. Der niedrigere Wert gilt deshalb auch ohne Lüfter, bei einem Lüfter ohne Drehzahlsignal und nach einem Lüfterausfall. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt.
+**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit auf 8 A. Dieser Wert gilt mit und ohne Lüfter. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt.
 
 **USB-C-Anschluss J3:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 57 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
 
 <details>
 <summary><b>Belastbarkeit: Anmerkungen</b></summary>
 
-**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit: auf 11 A, solange der Lüfter mit voller Drehzahl läuft und sein Drehzahlsignal plausibel ist, in allen anderen Fällen auf 10 A. Der niedrigere Wert gilt deshalb auch ohne Lüfter, bei einem Lüfter ohne Drehzahlsignal und nach einem Lüfterausfall. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt. Die Helligkeit wird auch gesenkt, wenn die Platine zu warm wird. Einzelheiten stehen in der [README der Firmware](firmware/README.md#deutsch). Die Funktion ist mit einem Modell am Computer getestet, nicht auf Hardware. Sie ersetzt die Sicherungen nicht.
+**Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Gesamtstrom und begrenzt ihn über die Helligkeit auf 8 A. Dieser Wert gilt mit und ohne Lüfter. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt. Die Helligkeit wird auch gesenkt, wenn die Platine zu warm wird. Einzelheiten stehen in der [README der Firmware](firmware/README.md#deutsch). Die Funktion ist mit einem Modell am Computer getestet, nicht auf Hardware. Sie ersetzt die Sicherungen nicht.
 
 </details>
 

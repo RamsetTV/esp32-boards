@@ -55,7 +55,7 @@ WLED asks for the Wi-Fi data at the first start. After that, the following setti
 - **LED & Hardware:** the type, the length and the colour order of the connected LED strips are set on this settings page.
 - **Infrared receiver:** GPIO 35 is preset. The type of the remote control is selected under "LED & Hardware", section "IR Remote".
 - **Relay:** GPIO 5 is preset as the relay pin. The option "Invert" is switched off: the pin is low while the LEDs are on and high (converter off) while they are off.
-- **Brightness limiter:** the value "Maximum PSU Current" under "LED & Hardware" has the default value of WLED. It is set to a value that matches the power supply.
+- **Brightness limiter:** the value "Maximum PSU Current" under "LED & Hardware" has the default value of WLED. It is set to a value that matches the power supply, and to at most 6000 mA, the continuous current of the board for all outputs together.
 - **Usermods:** the microphone (AudioReactive) and the current measurement (INA226) are switched off at the first start. They are switched on under "Usermods".
 
 ## Update
@@ -158,7 +158,7 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **LED & Hardware:** Auf dieser Einstellungsseite werden der Typ, die Länge und die Farbreihenfolge der angeschlossenen LED-Streifen eingestellt.
 - **Infrarot-Empfänger:** GPIO 35 ist voreingestellt. Der Typ der Fernbedienung wird unter „LED & Hardware“, Abschnitt „IR Remote“, ausgewählt.
 - **Relais:** GPIO 5 ist als Relais-Pin voreingestellt. Die Option „Invert“ ist ausgeschaltet: Der Pin ist Low, solange die LEDs an sind, und High (Wandler aus), solange sie aus sind.
-- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
+- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt, und auf höchstens 6000 mA, den Dauerstrom der Platine für alle Ausgänge zusammen.
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 
 <a name="update-1" id="update-1"></a>

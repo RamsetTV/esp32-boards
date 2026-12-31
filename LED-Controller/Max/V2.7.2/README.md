@@ -51,7 +51,7 @@ V2.7.2 is a revision of the [LED-Controller Max](../README.md). It is based on [
 <details>
 <summary><b>Notes on this revision</b></summary>
 
-**Newer revision: [V2.7.3](../V2.7.3/README.md).** It contains a diode with lower losses in the USB supply. On V2.7.2 no device should be connected to pin 6 of J11 while the board is supplied over USB only, because the diode D12 then has no thermal reserve. The 19 A apply only while the fan is running; the firmware of this folder does not react to a stopped fan. The firmware of V2.7.3 monitors the fan and also fits V2.7.2 (same pins). The current revision is [V2.7.4](../V2.7.4/README.md).
+**Newer revision: [V2.7.3](../V2.7.3/README.md).** It contains a diode with lower losses in the USB supply. On V2.7.2 no device should be connected to pin 6 of J11 while the board is supplied over USB only, because the diode D12 then has no thermal reserve. The firmware of this folder does not limit the measured current and does not react to a stopped fan. The firmware of V2.7.3 limits the current to 8 A in total and 4 A per group, monitors the fan and also fits V2.7.2 (same pins). The current revision is [V2.7.4](../V2.7.4/README.md).
 
 </details>
 
@@ -95,7 +95,7 @@ V2.7.2 is a revision of the [LED-Controller Max](../README.md). It is based on [
 
 ## Currents
 
-The current limits of [V2.7.1](../V2.7.1/README.md#currents) stay unchanged: each group of four outputs at most 10 A continuous, in total at most 15.5 A with the flat lid and at most 19 A with the fan lid and a running fan, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured.
+Current limits as in [V2.7.1](../V2.7.1/README.md#currents): each group of four outputs at most 4 A continuous with a fuse of 5 A (F1, F1b; not 15 A), in total at most 8 A, with and without a fan (a higher value printed on the board does not apply), pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured. With a group fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistors Q1 and Q1b and the output terminals above their limits (calculated, not measured).
 
 ## Technical data
 
@@ -218,7 +218,7 @@ Die V2.7.2 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 <details>
 <summary><b>Hinweise zu dieser Fassung</b></summary>
 
-**Neuere Fassung: [V2.7.3](../V2.7.3/README.md#deutsch).** Sie enthält eine Diode mit geringeren Verlusten in der USB-Versorgung. Bei der V2.7.2 sollte kein Gerät an Pin 6 von J11 angeschlossen sein, solange die Platine nur über USB versorgt wird, weil die Diode D12 dann keine Wärmereserve hat. Die 19 A gelten nur bei laufendem Lüfter; die Firmware dieses Ordners reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.7.3 überwacht den Lüfter und passt auch zur V2.7.2 (gleiche Pins). Die aktuelle Fassung ist die [V2.7.4](../V2.7.4/README.md#deutsch).
+**Neuere Fassung: [V2.7.3](../V2.7.3/README.md#deutsch).** Sie enthält eine Diode mit geringeren Verlusten in der USB-Versorgung. Bei der V2.7.2 sollte kein Gerät an Pin 6 von J11 angeschlossen sein, solange die Platine nur über USB versorgt wird, weil die Diode D12 dann keine Wärmereserve hat. Die Firmware dieses Ordners begrenzt den gemessenen Strom nicht und reagiert nicht auf einen stehenden Lüfter. Die Firmware der V2.7.3 begrenzt den Strom auf 8 A insgesamt und 4 A je Gruppe, überwacht den Lüfter und passt auch zur V2.7.2 (gleiche Pins). Die aktuelle Fassung ist die [V2.7.4](../V2.7.4/README.md#deutsch).
 
 </details>
 
@@ -262,7 +262,7 @@ Die V2.7.2 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 
 ## Ströme
 
-Die Stromgrenzen der [V2.7.1](../V2.7.1/README.md#deutsch) gelten unverändert: jede Gruppe aus vier Ausgängen höchstens 10 A Dauerstrom, insgesamt höchstens 15,5 A mit flachem Deckel und höchstens 19 A mit Lüfterdeckel und laufendem Lüfter, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
+Stromgrenzen wie bei der [V2.7.1](../V2.7.1/README.md#deutsch): jede Gruppe aus vier Ausgängen höchstens 4 A Dauerstrom mit einer Sicherung mit 5 A (F1, F1b; nicht 15 A), insgesamt höchstens 8 A, mit und ohne Lüfter (ein höherer Aufdruck auf der Platine gilt nicht), Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen. Mit Gruppensicherungen von 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, die Transistoren Q1 und Q1b und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
 
 ## Technische Daten
 

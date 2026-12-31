@@ -1,16 +1,16 @@
 Modified version of WLED 16.0.1 (commit 29b389df1c1aaec6ff53aea742d17063b985906c) for the LED-Controller boards (esp32-boards).
-Modified by RamsetTV. Date of the modification: 2026-12-07, extended 2026-12-09 to 2026-12-12, fan monitor 2026-12-23.
-Change: New usermod LED_Controller_board (status LEDs, LEDs of the RJ45 jack, 12 V fan supply, input voltage, second INA226, fan monitor with current limit).
+Modified by RamsetTV. Date of the modification: 2026-12-07, extended 2026-12-09 to 2026-12-12, fan monitor 2026-12-23, current limit per group, for boards without a fan connector and overload report 2026-12-28.
+Change: New usermod LED_Controller_board (status LEDs, LEDs of the RJ45 jack, 12 V fan supply, input voltage, second INA226, current and temperature limit, fan monitor).
 Licence: EUPL-1.2, the licence of WLED (see the file LICENSE in this firmware folder).
 
-The patch also adds an interface for the fan monitor to the usermod PWM_fan and a brightness factor to wled00/led.cpp.
+The patch also adds an interface for the fan monitor to the usermod PWM_fan, an interface for the board temperature to the usermod Temperature and a brightness factor to wled00/led.cpp.
 
 diff --git a/usermods/LED_Controller_board/LED_Controller_board.cpp b/usermods/LED_Controller_board/LED_Controller_board.cpp
 new file mode 100644
-index 00000000..39cfd611
+index 00000000..5aa9a6cf
 --- /dev/null
 +++ b/usermods/LED_Controller_board/LED_Controller_board.cpp
-@@ -0,0 +1,754 @@
+@@ -0,0 +1,926 @@
 +/*
 + * LED-Controller board functions
 + *
@@ -33,11 +33,16 @@ index 00000000..39cfd611
 + *   (topics <device topic>/groupB_current, groupB_voltage, groupB_power). Without the flag the code is not compiled.
 + *   LEDCTRL_INA_B_INVERT=1 inverts the sign of the current (shunt wired the other way round).
 + *
-+ * - Fan monitor and current limit (build flags LEDCTRL_LIMIT_NOFAN_MA and LEDCTRL_LIMIT_FAN_MA, file fan_guard.h): the
-+ *   total current is measured with the INA226 and limited by reducing the brightness. The higher value applies only
-+ *   while the fan really runs. If a fan that was seen since the start stops, an alarm is shown on the information page,
-+ *   in /json/info (object "LED-Controller") and over MQTT (topics <device topic>/fan_fault, fan_rpm, current_limit,
-+ *   brightness_limit). The brightness is also reduced if the board is too warm. The stored brightness is not changed.
++ * - Current limit (build flag LEDCTRL_LIMIT_NOFAN_MA, file fan_guard.h): the total current is measured with the INA226 and
++ *   limited by reducing the brightness. With a second INA226 the current of each input group is limited as well
++ *   (LEDCTRL_LIMIT_GROUP_MA). The brightness is also reduced if the board is too warm (LEDCTRL_TEMP_LIMIT_C) or if the
++ *   current cannot be measured. The stored brightness is not changed. A current that stays above the limit although the
++ *   brightness is reduced (short circuit, LEDs without data) is reported; the board has no switch for the outputs, in
++ *   this case only the fuse protects. Information page, /json/info (object "LED-Controller") and MQTT (topics
++ *   <device topic>/current_limit, brightness_limit, overload) show the state.
++ * - Fan monitor (additional build flag LEDCTRL_LIMIT_FAN_MA): a higher total current applies only while the fan really
++ *   runs. If a fan that was seen since the start stops, an alarm is shown on the information page, in /json/info and over
++ *   MQTT (topics <device topic>/fan_fault, fan_rpm).
 + *
 + * Settings: page "Usermods", group "LED-Controller". A pin value of -1 switches the function off.
 + * JSON API (state object): {"LED-Controller":{"status-LED-brightness":0..255,"LAN-LED-brightness":0..255,
@@ -58,11 +63,10 @@ index 00000000..39cfd611
 +#ifndef LEDCTRL_LED_BRIGHTNESS
 +  #define LEDCTRL_LED_BRIGHTNESS 32  // 0 = off, 255 = full brightness
 +#endif
-+#ifndef LEDCTRL_LAN_LED_PIN
-+  #define LEDCTRL_LAN_LED_PIN -1     // anodes of the RJ45 jack LEDs, PWM output, HIGH = on
-+#endif
++#ifdef LEDCTRL_LAN_LED_PIN           // anodes of the RJ45 jack LEDs, PWM output, HIGH = on (-1 = switched off)
 +#ifndef LEDCTRL_LAN_LED_BRIGHTNESS
 +  #define LEDCTRL_LAN_LED_BRIGHTNESS 32  // 0 = off, 255 = full brightness (low: the jack LEDs are visible at night)
++#endif
 +#endif
 +#ifndef LEDCTRL_FAN_OFF_PIN
 +  #define LEDCTRL_FAN_OFF_PIN -1     // 12 V fan supply, HIGH = off
@@ -83,11 +87,17 @@ index 00000000..39cfd611
 +#endif
 +#endif
 +
-+// Fan monitor and current limit (see fan_guard.h). Active if the build settings give both limits.
-+#if defined(LEDCTRL_LIMIT_NOFAN_MA) && defined(LEDCTRL_LIMIT_FAN_MA)
-+  #define LEDCTRL_FAN_GUARD
++// Current limit (see fan_guard.h). Active if the build settings give LEDCTRL_LIMIT_NOFAN_MA. All limits of a board are in
++// one line of platformio_override.ini.
++#ifdef LEDCTRL_LIMIT_NOFAN_MA
++  #define LEDCTRL_GUARD
++  #ifdef LEDCTRL_LIMIT_FAN_MA
++    #define LEDCTRL_FAN_GUARD             // the board has a fan connector with a speed signal
++    #include <nvs.h>
++  #else
++    #define LEDCTRL_LIMIT_FAN_MA LEDCTRL_LIMIT_NOFAN_MA
++  #endif
 +  #include "fan_guard.h"
-+  #include <nvs.h>
 +  #ifndef LEDCTRL_INA_A_ADDR
 +    #define LEDCTRL_INA_A_ADDR 0x40
 +  #endif
@@ -101,12 +111,28 @@ index 00000000..39cfd611
 +  #ifndef LEDCTRL_TEMP_LIMIT_C
 +    #define LEDCTRL_TEMP_LIMIT_C 75       // above this board temperature the brightness is reduced
 +  #endif
++  #ifdef LEDCTRL_INA_B_ADDR
++    #ifndef LEDCTRL_LIMIT_GROUP_MA
++      #define LEDCTRL_LIMIT_GROUP_MA LEDCTRL_LIMIT_NOFAN_MA
++    #endif
++  #else
++    #undef  LEDCTRL_LIMIT_GROUP_MA
++    #define LEDCTRL_LIMIT_GROUP_MA 0      // one group: the total current is the current of the group
++  #endif
++  static_assert(LEDCTRL_LIMIT_NOFAN_MA >= 500 && LEDCTRL_LIMIT_FAN_MA >= LEDCTRL_LIMIT_NOFAN_MA, "current limits not plausible");
++  static_assert(LEDCTRL_LIMIT_GROUP_MA == 0 || (LEDCTRL_LIMIT_GROUP_MA >= 500 && LEDCTRL_LIMIT_GROUP_MA <= LEDCTRL_LIMIT_FAN_MA), "current limit per group not plausible");
++  static_assert(LEDCTRL_TEMP_LIMIT_C >= 50 && LEDCTRL_TEMP_LIMIT_C <= 85, "temperature limit not plausible");
++#endif
++#ifdef LEDCTRL_FAN_GUARD
 +  // interface in PWM_fan.cpp
 +  uint32_t lcFanPulseCount();
 +  uint8_t  lcFanPulsesPerRev();
 +  uint8_t  lcFanDuty();
 +  void     lcFanRequestFull(bool on);
 +  float    lcFanTemperature(bool &ok);
++#elif defined(LEDCTRL_GUARD)
++  // interface in Temperature.cpp
++  float    lcBoardTemperature(bool &ok);
 +#endif
 +
 +class LEDControllerBoardUsermod : public Usermod {
@@ -123,8 +149,10 @@ index 00000000..39cfd611
 +    // settings (cfg.json)
 +    int8_t  ledPin    = LEDCTRL_LED_DIM_PIN;
 +    uint8_t ledBri    = LEDCTRL_LED_BRIGHTNESS;
++#ifdef LEDCTRL_LAN_LED_PIN
 +    int8_t  lanPin    = LEDCTRL_LAN_LED_PIN;
 +    uint8_t lanBri    = LEDCTRL_LAN_LED_BRIGHTNESS;
++#endif
 +    int8_t  fanPin    = LEDCTRL_FAN_OFF_PIN;
 +    bool    fanOn     = true;
 +    int8_t  vinPin    = LEDCTRL_VIN_PIN;
@@ -133,27 +161,32 @@ index 00000000..39cfd611
 +    // current state
 +    uint8_t ledBriNow  = LEDCTRL_LED_BRIGHTNESS;
 +    bool    fanOnNow   = true;
-+    uint8_t lanBriNow  = LEDCTRL_LAN_LED_BRIGHTNESS;
 +    uint8_t ledChannel = 255;    // status LEDs
-+    uint8_t lanChannel = 255;    // RJ45 jack LEDs
 +    bool    ledReady   = false;
 +    bool    ledPwmFail = false;  // the pin was free, but no PWM channel could be set up
++#ifdef LEDCTRL_LAN_LED_PIN
++    uint8_t lanBriNow  = LEDCTRL_LAN_LED_BRIGHTNESS;
++    uint8_t lanChannel = 255;    // RJ45 jack LEDs
 +    bool    lanReady   = false;
 +    bool    lanPwmFail = false;
++#endif
 +    bool    fanReady   = false;
 +    bool    vinReady   = false;
 +    float   vinVolts   = -1.0f;
 +    unsigned long vinLast = 0;
 +    bool    initDone   = false;
 +
-+#ifdef LEDCTRL_INA_B_ADDR
++#if defined(LEDCTRL_INA_B_ADDR) || defined(LEDCTRL_GUARD)
 +    // INA226 registers (datasheet SBOS547C, table 7-1): shunt voltage 2.5 uV/LSB, bus voltage 1.25 mV/LSB
 +    static constexpr uint8_t  inaRegConfig  = 0x00;
 +    static constexpr uint8_t  inaRegShunt   = 0x01;
 +    static constexpr uint8_t  inaRegBus     = 0x02;
-+    static constexpr uint16_t inaConfigB    = 0x4527;   // 16 averages, 1.1 ms conversion time, continuous shunt and bus
++    static constexpr uint16_t inaConfig     = 0x4927;   // 128 averages, 1.1 ms conversion time, continuous shunt and bus: 282 ms
++    static constexpr unsigned long inaRetry = 30000;    // ms between two attempts while a line of the I2C bus is held low
++    unsigned long inaBlocked = 0;                       // time of the last attempt, 0 = the bus is free
++#endif
++#ifdef LEDCTRL_INA_B_ADDR
 +    static constexpr unsigned long inaInterval = 2000;  // ms between two measurements
-+    bool    inaReady    = false;
 +    bool    inaOk       = false;                        // last read succeeded
 +    float   inaAmps     = 0.0f;
 +    float   inaVolts    = 0.0f;
@@ -165,40 +198,50 @@ index 00000000..39cfd611
 +    unsigned long inaShown = 0;
 +#endif
 +
-+#ifdef LEDCTRL_FAN_GUARD
++#ifdef LEDCTRL_GUARD
 +    fanguard::FanGuard guard;
-+    fanguard::Config   guardCfg = {fanguard::MODE_AUTO, LEDCTRL_LIMIT_NOFAN_MA / 1000.0f, LEDCTRL_LIMIT_FAN_MA / 1000.0f, (float)LEDCTRL_TEMP_LIMIT_C};
++#ifdef LEDCTRL_FAN_GUARD
++    fanguard::Config   guardCfg = {fanguard::MODE_AUTO, LEDCTRL_LIMIT_NOFAN_MA / 1000.0f, LEDCTRL_LIMIT_FAN_MA / 1000.0f, LEDCTRL_LIMIT_GROUP_MA / 1000.0f, (float)LEDCTRL_TEMP_LIMIT_C};
 +    bool     guardStored   = false;      // content of the mark "a fan has been measured" in the NVS
 +    uint8_t  guardTries    = 0;
 +    unsigned long guardStoreLast = 0;
++#else
++    fanguard::Config   guardCfg = {fanguard::MODE_NONE, LEDCTRL_LIMIT_NOFAN_MA / 1000.0f, LEDCTRL_LIMIT_NOFAN_MA / 1000.0f, LEDCTRL_LIMIT_GROUP_MA / 1000.0f, (float)LEDCTRL_TEMP_LIMIT_C};
++#endif
 +    bool     guardHass     = false;      // discovery messages for Home Assistant
 +    bool     guardHassSend = false;
 +    bool     guardSendAll  = true;
 +    uint32_t guardSeq      = 0;
-+    bool     guardAmpsOk   = false;
-+    float    guardAmps     = 0.0f;
++    bool     guardAmpsOk   = false;      // group A
 +    float    guardAmpsA    = 0.0f;
 +    unsigned long guardLast    = 0;
 +    unsigned long guardMeasure = 0;
 +    unsigned long guardMqtt    = 0;
-+    int      guardSentFault = -1, guardSentRpm = -1, guardSentLimit = -1, guardSentScale = -1;
++    int      guardSentFault = -1, guardSentRpm = -1, guardSentLimit = -1, guardSentScale = -1, guardSentOver = -1;
 +    static constexpr unsigned long guardInterval    = 100;   // ms
-+    static constexpr unsigned long guardMeasureTime = 600;   // ms, longer than one averaged conversion of the INA226 (128 x 2.2 ms)
++    static constexpr unsigned long guardMeasureTime = 600;   // ms, longer than two averaged conversions of the INA226 (2 x 282 ms)
 +#endif
 +
 +    static const char _name[];
 +    static const char _ledPin[];
 +    static const char _ledBri[];
++#ifdef LEDCTRL_LAN_LED_PIN
 +    static const char _lanPin[];
 +    static const char _lanBri[];
++#endif
 +    static const char _fanPin[];
 +    static const char _fanOn[];
 +    static const char _vinPin[];
 +    static const char _vinFactor[];
 +#ifdef LEDCTRL_FAN_GUARD
 +    static const char _fanMode[];
-+    static const char _limNoFan[];
 +    static const char _limFan[];
++#endif
++#ifdef LEDCTRL_GUARD
++    static const char _limNoFan[];
++#ifdef LEDCTRL_INA_B_ADDR
++    static const char _limGroup[];
++#endif
 +    static const char _tempLim[];
 +    static const char _hass[];
 +#endif
@@ -207,9 +250,11 @@ index 00000000..39cfd611
 +      if (ledChannel != 255) ledcWrite(ledChannel, ledBriNow);   // 255 = permanently on
 +    }
 +
++#ifdef LEDCTRL_LAN_LED_PIN
 +    void writeLan() {
 +      if (lanChannel != 255) ledcWrite(lanChannel, lanBriNow);
 +    }
++#endif
 +
 +    // Reserves the pin and attaches it to its own PWM channel (allocated through the PinManager).
 +    // Returns false if the pin is not available or if no PWM channel could be set up (then fail = true).
@@ -250,6 +295,7 @@ index 00000000..39cfd611
 +      if (ledReady) { ledReady = false; detachLedPin(ledPin, ledChannel, INPUT); }   // pull-down resistor on the board
 +    }
 +
++#ifdef LEDCTRL_LAN_LED_PIN
 +    void initLan() {
 +      lanReady = attachLedPin(lanPin, lanChannel, lanPwmFail);
 +      writeLan();
@@ -258,6 +304,7 @@ index 00000000..39cfd611
 +    void deinitLan() {
 +      if (lanReady) { lanReady = false; detachLedPin(lanPin, lanChannel, INPUT_PULLDOWN); }   // no resistor on the board
 +    }
++#endif
 +
 +    void writeFan() {
 +      if (fanReady) digitalWrite(fanPin, fanOnNow ? LOW : HIGH);
@@ -301,44 +348,63 @@ index 00000000..39cfd611
 +      vinVolts = -1.0f;
 +    }
 +
-+#ifdef LEDCTRL_INA_B_ADDR
-+    bool inaRead16(uint8_t reg, uint16_t &value) {
-+      Wire.beginTransmission((uint8_t)LEDCTRL_INA_B_ADDR);
++#if defined(LEDCTRL_INA_B_ADDR) || defined(LEDCTRL_GUARD)
++    // A line that is held low would block every access until the timeout of the I2C driver (50 ms). In this case only one
++    // access every 30 s is made; it also starts the attempt of the driver to release the bus.
++    bool inaBusFree() {
++      if (i2c_sda < 0 || i2c_scl < 0) return false;      // I2C bus not set up
++      if (digitalRead(i2c_sda) == HIGH && digitalRead(i2c_scl) == HIGH) { inaBlocked = 0; return true; }
++      if (inaBlocked && millis() - inaBlocked < inaRetry) return false;
++      inaBlocked = millis() | 1;
++      return true;
++    }
++
++    static bool inaRead16(uint8_t addr, uint8_t reg, uint16_t &value) {
++      Wire.beginTransmission(addr);
 +      Wire.write(reg);
 +      if (Wire.endTransmission(false) != 0) return false;
-+      if (Wire.requestFrom((uint16_t)LEDCTRL_INA_B_ADDR, (uint8_t)2) != 2) return false;
++      if (Wire.requestFrom((uint16_t)addr, (uint8_t)2) != 2) return false;
 +      value = (uint16_t)Wire.read() << 8;
 +      value |= Wire.read();
 +      return true;
 +    }
 +
-+    bool inaWrite16(uint8_t reg, uint16_t value) {
-+      Wire.beginTransmission((uint8_t)LEDCTRL_INA_B_ADDR);
++    static bool inaWrite16(uint8_t addr, uint8_t reg, uint16_t value) {
++      Wire.beginTransmission(addr);
 +      Wire.write(reg);
 +      Wire.write((uint8_t)(value >> 8));
 +      Wire.write((uint8_t)(value & 0xFF));
 +      return Wire.endTransmission() == 0;
 +    }
 +
-+    void initIna() {
-+      inaReady = false;
-+      if (i2c_sda < 0 || i2c_scl < 0) return;            // I2C bus not set up
-+      inaReady = inaWrite16(inaRegConfig, inaConfigB);   // no answer: chip missing, the info panel says so
++    // Reads the shunt voltage. The settings of the chip are checked every time: after a reset of the chip, or if the usermod
++    // INA226_v2 has set another averaging or the triggered mode (one measurement per minute), they are written again and
++    // this reading does not count. Bits 12 to 14 are reserved. A value at the end of the range is not plausible either.
++    bool inaReadShunt(uint8_t addr, uint32_t shuntMicroOhm, float &amps) {
++      if (!inaBusFree()) return false;
++      uint16_t cfg, raw;
++      if (!inaRead16(addr, inaRegConfig, cfg)) return false;
++      if ((cfg & 0x8FFF) != (inaConfig & 0x8FFF)) { inaWrite16(addr, inaRegConfig, inaConfig); return false; }
++      if (!inaRead16(addr, inaRegShunt, raw)) return false;
++      const int16_t v = (int16_t)raw;
++      if (v >= 32760 || v <= -32760) return false;
++      amps = (float)v * 2.5f / (float)shuntMicroOhm;       // 2.5 uV/LSB, uV / uOhm = A
++      return true;
 +    }
++#endif
 +
++#ifdef LEDCTRL_INA_B_ADDR
 +    void readIna() {
 +      inaLast = millis();
-+      uint16_t rawShunt, rawBus;
-+      if (!inaRead16(inaRegShunt, rawShunt) || !inaRead16(inaRegBus, rawBus)) { inaOk = false; return; }
-+      float shuntMicroVolts = (float)(int16_t)rawShunt * 2.5f;
-+      float amps = shuntMicroVolts / (float)LEDCTRL_INA_B_SHUNT_UOHM;   // uV / uOhm = A
++      float amps; uint16_t rawBus;
++      inaOk = inaReadShunt(LEDCTRL_INA_B_ADDR, LEDCTRL_INA_B_SHUNT_UOHM, amps) && inaRead16(LEDCTRL_INA_B_ADDR, inaRegBus, rawBus);
++      if (!inaOk) return;
 +#if LEDCTRL_INA_B_INVERT
 +      amps = -amps;
 +#endif
 +      inaAmps  = amps;
 +      inaVolts = (float)rawBus * 0.00125f;
 +      inaWatts = inaVolts * inaAmps;
-+      inaOk = true;
 +    }
 +
 +#ifndef WLED_DISABLE_MQTT
@@ -353,33 +419,6 @@ index 00000000..39cfd611
 +#endif
 +
 +#ifdef LEDCTRL_FAN_GUARD
-+    static bool guardRead16(uint8_t addr, uint8_t reg, uint16_t &value) {
-+      Wire.beginTransmission(addr);
-+      Wire.write(reg);
-+      if (Wire.endTransmission(false) != 0) return false;
-+      if (Wire.requestFrom((uint16_t)addr, (uint8_t)2) != 2) return false;
-+      value = (uint16_t)Wire.read() << 8;
-+      value |= Wire.read();
-+      return true;
-+    }
-+
-+    // Current of group A. The usermod INA226_v2 may leave the chip in the triggered mode (one measurement per minute).
-+    // The limit needs a new value about twice per second, so only the mode bits are set to continuous; the averaging stays.
-+    bool guardReadA(float &amps) {
-+      if (i2c_sda < 0 || i2c_scl < 0) return false;
-+      uint16_t cfg, raw;
-+      if (!guardRead16(LEDCTRL_INA_A_ADDR, 0x00, cfg)) return false;
-+      if ((cfg & 0x0007) != 0x0007) {
-+        cfg |= 0x0007;
-+        Wire.beginTransmission((uint8_t)LEDCTRL_INA_A_ADDR);
-+        Wire.write((uint8_t)0x00); Wire.write((uint8_t)(cfg >> 8)); Wire.write((uint8_t)(cfg & 0xFF));
-+        if (Wire.endTransmission() != 0) return false;
-+      }
-+      if (!guardRead16(LEDCTRL_INA_A_ADDR, 0x01, raw)) return false;
-+      amps = fabsf((float)(int16_t)raw) * 2.5f / (float)LEDCTRL_INA_A_SHUNT_UOHM;   // 2.5 uV/LSB, uV / uOhm = A; the sign does not matter
-+      return true;
-+    }
-+
 +    // The mark is stored in the NVS area of the flash, separate from the WLED configuration. It is written only when it
 +    // changes: once after the first fan has been measured, and once when "no fan" is selected.
 +    void guardLoad() {
@@ -402,30 +441,41 @@ index 00000000..39cfd611
 +      nvs_close(h);
 +      if (e == ESP_OK) guardStored = guard.remembered;
 +    }
++#endif
 +
++#ifdef LEDCTRL_GUARD
 +    void guardLoop() {
 +      const unsigned long now = millis();
 +      if (now - guardLast < guardInterval) return;
 +      guardLast = now;
 +      if (now - guardMeasure >= guardMeasureTime) {
 +        guardMeasure = now;
-+        guardAmpsOk = guardReadA(guardAmpsA);
-+        guardAmps   = guardAmpsA;
++        guardAmpsOk = inaReadShunt(LEDCTRL_INA_A_ADDR, LEDCTRL_INA_A_SHUNT_UOHM, guardAmpsA);
++        guardAmpsA  = fabsf(guardAmpsA);                    // the sign does not matter
 +#ifdef LEDCTRL_INA_B_ADDR
-+        if (inaReady) readIna();                            // group B; both groups together are the total current
-+        guardAmpsOk = guardAmpsOk && inaReady && inaOk;
-+        guardAmps  += fabsf(inaAmps);
++        readIna();                                          // group B; both groups together are the total current
 +#endif
 +        guardSeq++;
 +      }
-+      fanguard::Input in;
-+      in.now = now; in.pulses = lcFanPulseCount(); in.pulsesPerRev = lcFanPulsesPerRev(); in.duty = lcFanDuty();
++      fanguard::Input in = {};
++      in.now = now;
++      in.ampsSeq = guardSeq; in.groups = 1; in.ampsOk[0] = guardAmpsOk; in.amps[0] = guardAmpsA;
++#ifdef LEDCTRL_INA_B_ADDR
++      in.groups = 2; in.ampsOk[1] = inaOk; in.amps[1] = fabsf(inaAmps);
++#endif
++      in.frozen = strip.isSuspended();
++#ifdef LEDCTRL_FAN_GUARD
++      in.pulses = lcFanPulseCount(); in.pulsesPerRev = lcFanPulsesPerRev(); in.duty = lcFanDuty();
 +      in.supplyOn = !fanReady || fanOnNow;                  // without the control pin the supply is always on
-+      in.ampsSeq = guardSeq; in.ampsOk = guardAmpsOk; in.amps = guardAmps;
 +      in.tempC = lcFanTemperature(in.tempOk);
++#else
++      in.tempC = lcBoardTemperature(in.tempOk);
++#endif
 +      guard.update(guardCfg, in);
++#ifdef LEDCTRL_FAN_GUARD
 +      guardStore();
 +      lcFanRequestFull(guard.wantFull);
++#endif
 +      if ((int)lcPowerScale != guard.scale) {
 +        const byte before = scaledBri(strip.getBrightness());
 +        lcPowerScale = (uint16_t)guard.scale;
@@ -434,6 +484,7 @@ index 00000000..39cfd611
 +      }
 +    }
 +
++#ifdef LEDCTRL_FAN_GUARD
 +    const __FlashStringHelper *guardStateText() const {
 +      switch (guard.state) {
 +        case fanguard::STATE_OFF:      return F("off (setting: no fan)");
@@ -444,13 +495,33 @@ index 00000000..39cfd611
 +        default:                       return F("no speed signal");
 +      }
 +    }
++#endif
 +
 +    const __FlashStringHelper *guardReasonText() const {
 +      if (guard.scale >= 256) return F("none");
++      if (guard.overload)     return F("overload");
 +      if (guard.noAmps)       return F("current measurement not available");
 +      if (guard.byTemp)       return F("temperature");
-+      if (guard.byCurrent)    return F("current");
++      if (guard.byCurrent)    return guard.byGroup == 1 ? F("current of group A") : guard.byGroup == 2 ? F("current of group B") : F("current");
 +      return F("returning");
++    }
++
++    // Messages on the information page: only if something is reduced or missing.
++    void guardMessages(JsonObject &user) const {
++      char b[120];
++      if (guard.scale < 256) {
++        const float limit = guard.byGroup ? guardCfg.limitGroupA : guard.limitA;
++        const int l = (int)(limit * 10.0f + 0.5f);
++        if (guard.noAmps)         snprintf_P(b, sizeof(b), PSTR("The current cannot be measured (INA226). The brightness is limited to %d %%."), fanguard::FanGuard::kScaleNoAmps * 100 / 256);
++        else if (guard.byTemp)    snprintf_P(b, sizeof(b), PSTR("The board is too warm (limit %d &deg;C)."), (int)guardCfg.tempLimitC);
++        else if (guard.byCurrent) snprintf_P(b, sizeof(b), PSTR("The LEDs need more than %d.%d A%s."), l / 10, l % 10, guard.byGroup == 1 ? " in group A" : guard.byGroup == 2 ? " in group B" : "");
++        else                      snprintf_P(b, sizeof(b), PSTR("The brightness returns slowly."));
++        user.createNestedArray(F("Brightness reduced")).add(b);  // char array: the text is copied
++      }
++      if (guard.overload)
++        user.createNestedArray(F("OVERLOAD")).add(F("The current does not fall although the brightness is reduced. Switch the supply off and check the LEDs and the wiring. The board cannot switch the outputs off, only the fuse protects."));
++      if (!guard.tempKnown && millis() > 30000)               // the first value is read 10 s after the start
++        user.createNestedArray(F("Temperature limit")).add(F("not active: no value from the temperature sensor"));
 +    }
 +
 +#ifndef WLED_DISABLE_MQTT
@@ -482,18 +553,24 @@ index 00000000..39cfd611
 +    void guardMqttLoop() {
 +      if (millis() - guardMqtt < 2000 || !WLED_MQTT_CONNECTED) return;
 +      guardMqtt = millis();
-+      if (guardSendAll) { guardSendAll = false; guardSentFault = guardSentRpm = guardSentLimit = guardSentScale = -1; guardHassSend = guardHass; }
++      if (guardSendAll) { guardSendAll = false; guardSentFault = guardSentRpm = guardSentLimit = guardSentScale = guardSentOver = -1; guardHassSend = guardHass; }
 +      if (guardHassSend) {
 +        guardHassSend = false;
++#ifdef LEDCTRL_FAN_GUARD
 +        guardDiscovery(F("fan_fault"), F("Fan fault"), true, nullptr);
 +        guardDiscovery(F("fan_rpm"), F("Fan speed"), false, F("rpm"));
++#endif
++        guardDiscovery(F("overload"), F("Overload"), true, nullptr);
 +        guardDiscovery(F("current_limit"), F("Current limit"), false, F("A"));
 +        guardDiscovery(F("brightness_limit"), F("Brightness limit"), false, F("%"));
 +      }
 +      char b[16];
++      if (guardSentOver != (int)guard.overload) { guardSentOver = guard.overload; guardPublish(F("overload"), guard.overload ? "true" : "false"); }
++#ifdef LEDCTRL_FAN_GUARD
 +      if (guardSentFault != (int)guard.fault) { guardSentFault = guard.fault; guardPublish(F("fan_fault"), guard.fault ? "true" : "false"); }
 +      const int rpm = (int)guard.rpm;
 +      if (guardSentRpm < 0 || abs(rpm - guardSentRpm) > 50 || (rpm == 0 && guardSentRpm != 0)) { guardSentRpm = rpm; snprintf_P(b, sizeof(b), PSTR("%d"), rpm); guardPublish(F("fan_rpm"), b); }
++#endif
 +      const int lim = (int)(guard.limitA * 10.0f + 0.5f);
 +      if (guardSentLimit != lim) { guardSentLimit = lim; snprintf_P(b, sizeof(b), PSTR("%d.%d"), lim / 10, lim % 10); guardPublish(F("current_limit"), b); }
 +      const int pct = (guard.scale * 100 + 128) / 256;
@@ -509,29 +586,30 @@ index 00000000..39cfd611
 +      guardLoad();
 +#endif
 +      initLed();
++#ifdef LEDCTRL_LAN_LED_PIN
 +      initLan();
++#endif
 +      initFan();
 +      initVin();
 +#ifdef LEDCTRL_INA_B_ADDR
-+      initIna();
-+      if (inaReady) readIna();
++      readIna();                                           // writes the settings of the chip, the first value follows
 +#endif
 +      initDone = true;
 +    }
 +
 +    void loop() override {
-+#ifdef LEDCTRL_FAN_GUARD
++#ifdef LEDCTRL_GUARD
 +      guardLoop();                                         // also while the LEDs are being updated
 +#endif
 +      if (strip.isUpdating()) return;
 +      if (vinReady && millis() - vinLast >= vinInterval) readVin();
-+#if defined(LEDCTRL_FAN_GUARD) && !defined(WLED_DISABLE_MQTT)
++#if defined(LEDCTRL_GUARD) && !defined(WLED_DISABLE_MQTT)
 +      guardMqttLoop();
 +#endif
 +#ifdef LEDCTRL_INA_B_ADDR
-+      if (inaReady && millis() - inaShown >= inaInterval) {
++      if (millis() - inaShown >= inaInterval) {
 +        inaShown = millis();
-+#ifndef LEDCTRL_FAN_GUARD                                   // otherwise guardLoop() reads the chip
++#ifndef LEDCTRL_GUARD                                       // otherwise guardLoop() reads the chip
 +        readIna();
 +#endif
 +#ifndef WLED_DISABLE_MQTT
@@ -545,10 +623,12 @@ index 00000000..39cfd611
 +#endif
 +    }
 +
++#if defined(LEDCTRL_INA_B_ADDR) || defined(LEDCTRL_GUARD)
++    void onMqttConnect(bool sessionPresent) override {        // publish all values again after a reconnect
 +#ifdef LEDCTRL_INA_B_ADDR
-+    void onMqttConnect(bool sessionPresent) override {
-+      inaAmpsSent = inaVoltsSent = inaWattsSent = -1000.0f;   // publish all values again after a reconnect
-+#ifdef LEDCTRL_FAN_GUARD
++      inaAmpsSent = inaVoltsSent = inaWattsSent = -1000.0f;
++#endif
++#ifdef LEDCTRL_GUARD
 +      guardSendAll = true;
 +#endif
 +    }
@@ -565,6 +645,7 @@ index 00000000..39cfd611
 +          info.add(F(" %"));
 +        } else info.add(ledPwmFail ? F("PWM not available") : F("pin not available"));
 +      }
++#ifdef LEDCTRL_LAN_LED_PIN
 +      if (lanPin >= 0) {
 +        JsonArray info = user.createNestedArray(F("RJ45 jack LEDs"));
 +        if (lanReady) {
@@ -572,6 +653,7 @@ index 00000000..39cfd611
 +          info.add(F(" %"));
 +        } else info.add(lanPwmFail ? F("PWM not available") : F("pin not available"));
 +      }
++#endif
 +      if (fanPin >= 0) {
 +        JsonArray info = user.createNestedArray(F("Fan supply 12 V"));
 +        if (fanReady) info.add(fanOnNow ? F("on") : F("off"));
@@ -579,7 +661,7 @@ index 00000000..39cfd611
 +      }
 +#ifdef LEDCTRL_INA_B_ADDR
 +      {
-+        const bool ok = inaReady && inaOk;
++        const bool ok = inaOk;
 +        JsonArray cur = user.createNestedArray(F("Group B current"));
 +        JsonArray vol = user.createNestedArray(F("Group B voltage"));
 +        JsonArray pow = user.createNestedArray(F("Group B power"));
@@ -594,26 +676,56 @@ index 00000000..39cfd611
 +        }
 +      }
 +#endif
-+#ifdef LEDCTRL_FAN_GUARD
++#ifdef LEDCTRL_GUARD
 +      {
 +        const int pct = (guard.scale * 100 + 128) / 256;
-+        JsonArray info = user.createNestedArray(F("Fan monitor"));
++        JsonArray info;
++#ifdef LEDCTRL_FAN_GUARD
++        info = user.createNestedArray(F("Fan monitor"));
 +        info.add(guardStateText());
++#endif
 +        info = user.createNestedArray(F("Current limit"));
 +        info.add(roundf(guard.limitA * 10.0f) / 10.0f);
-+        info.add(guard.limitA > guardCfg.limitNoFanA + 0.01f ? F(" A (fan running)") : F(" A (without running fan)"));
++#ifdef LEDCTRL_FAN_GUARD
++        info.add(guardCfg.limitFanA <= guardCfg.limitNoFanA + 0.01f ? F(" A") : guard.limitA > guardCfg.limitNoFanA + 0.01f ? F(" A (fan running)") : F(" A (without running fan)"));
++#else
++        info.add(F(" A"));
++#endif
++#ifdef LEDCTRL_INA_B_ADDR
++        info = user.createNestedArray(F("Current limit per group"));
++        info.add(roundf(guardCfg.limitGroupA * 10.0f) / 10.0f);
++        info.add(F(" A"));
++#endif
++        info = user.createNestedArray(F("Measured current"));
++#ifdef LEDCTRL_INA_B_ADDR
++        const bool measured = guardAmpsOk && inaOk;
++#else
++        const bool measured = guardAmpsOk;
++#endif
++        if (guard.noAmps) info.add(F("INA226 not available"));
++        else { info.add(roundf(guard.totalA * 100.0f) / 100.0f); info.add(F(" A")); }
 +        info = user.createNestedArray(F("Brightness limit"));
 +        info.add(pct);
 +        info.add(F(" %"));
++        guardMessages(user);
 +        JsonObject o = root.createNestedObject(FPSTR(_name));   // for programs: /json/info
++#ifdef LEDCTRL_FAN_GUARD
 +        o[F("fan")]              = guardStateText();
 +        o[F("fan-fault")]        = guard.fault;
 +        o[F("fan-known")]        = guard.remembered;
 +        o[F("fan-rpm")]          = (int)guard.rpm;
++#endif
 +        o[F("current-limit-A")]  = roundf(guard.limitA * 10.0f) / 10.0f;
-+        if (guardAmpsOk) o[F("current-A")] = roundf(guardAmps * 100.0f) / 100.0f;
++        if (measured) o[F("current-A")] = roundf(guard.totalA * 100.0f) / 100.0f;
++#ifdef LEDCTRL_INA_B_ADDR
++        o[F("group-limit-A")]    = roundf(guardCfg.limitGroupA * 10.0f) / 10.0f;
++        if (guardAmpsOk) o[F("group-A-A")] = roundf(guardAmpsA * 100.0f) / 100.0f;
++        if (inaOk)       o[F("group-B-A")] = roundf(fabsf(inaAmps) * 100.0f) / 100.0f;
++#endif
 +        o[F("brightness-limit")] = pct;
 +        o[F("limited-by")]       = guardReasonText();
++        o[F("overload")]         = guard.overload;
++        o[F("overload-count")]   = guard.overloads;
 +      }
 +#endif
 +      if (vinPin >= 0) {
@@ -626,10 +738,17 @@ index 00000000..39cfd611
 +    }
 +
 +    void addToJsonState(JsonObject& root) override {
-+      if (ledChannel == 255 && lanChannel == 255 && !fanReady) return;
++#ifdef LEDCTRL_LAN_LED_PIN
++      const bool lan = lanChannel != 255;
++#else
++      const bool lan = false;
++#endif
++      if (ledChannel == 255 && !lan && !fanReady) return;
 +      JsonObject state = root.createNestedObject(FPSTR(_name));
 +      if (ledChannel != 255) state[FPSTR(_ledBri)] = ledBriNow;
++#ifdef LEDCTRL_LAN_LED_PIN
 +      if (lanChannel != 255) state[FPSTR(_lanBri)] = lanBriNow;
++#endif
 +      if (fanReady) state[FPSTR(_fanOn)]  = fanOnNow;
 +    }
 +
@@ -642,10 +761,12 @@ index 00000000..39cfd611
 +        ledBriNow = (uint8_t)constrain(bri, 0, 255);
 +        writeLed();
 +      }
++#ifdef LEDCTRL_LAN_LED_PIN
 +      if (getJsonValue(state[FPSTR(_lanBri)], bri)) {
 +        lanBriNow = (uint8_t)constrain(bri, 0, 255);
 +        writeLan();
 +      }
++#endif
 +      if (state[FPSTR(_fanOn)].is<bool>()) {
 +        fanOnNow = state[FPSTR(_fanOn)].as<bool>();
 +        writeFan();
@@ -656,16 +777,25 @@ index 00000000..39cfd611
 +      JsonObject top = root.createNestedObject(FPSTR(_name));
 +      top[FPSTR(_ledPin)]    = ledPin;
 +      top[FPSTR(_ledBri)]    = ledBri;
++#ifdef LEDCTRL_LAN_LED_PIN
 +      top[FPSTR(_lanPin)]    = lanPin;
 +      top[FPSTR(_lanBri)]    = lanBri;
++#endif
 +      top[FPSTR(_fanPin)]    = fanPin;
 +      top[FPSTR(_fanOn)]     = fanOn;
 +      top[FPSTR(_vinPin)]    = vinPin;
 +      top[FPSTR(_vinFactor)] = vinFactor;
 +#ifdef LEDCTRL_FAN_GUARD
 +      top[FPSTR(_fanMode)]   = guardCfg.mode;
++#endif
++#ifdef LEDCTRL_GUARD
 +      top[FPSTR(_limNoFan)]  = guardCfg.limitNoFanA;
++#ifdef LEDCTRL_FAN_GUARD
 +      top[FPSTR(_limFan)]    = guardCfg.limitFanA;
++#endif
++#ifdef LEDCTRL_INA_B_ADDR
++      top[FPSTR(_limGroup)]  = guardCfg.limitGroupA;
++#endif
 +      top[FPSTR(_tempLim)]   = guardCfg.tempLimitC;
 +      top[FPSTR(_hass)]      = guardHass;
 +#endif
@@ -673,7 +803,9 @@ index 00000000..39cfd611
 +
 +    void appendConfigData(Print& uiScript) override {
 +      uiScript.print(F("addInfo('LED-Controller:status-LED-brightness',1,'status LEDs: 0 = off, 255 = full');"));
++#ifdef LEDCTRL_LAN_LED_PIN
 +      uiScript.print(F("addInfo('LED-Controller:LAN-LED-brightness',1,'RJ45 jack LEDs: 0 = off, 255 = full');"));
++#endif
 +      uiScript.print(F("addInfo('LED-Controller:fan-supply-on',1,'12 V supply of the fan connector');"));
 +      uiScript.print(F("addInfo('LED-Controller:VIN-divider-factor',1,'sum of the divider resistors / lower resistor');"));
 +#ifdef LEDCTRL_FAN_GUARD
@@ -681,6 +813,14 @@ index 00000000..39cfd611
 +      uiScript.print(F("addInfo('LED-Controller:fan-mode',1,'no fan: clears the stored fan and the alarm');"));
 +      uiScript.print(F("addInfo('LED-Controller:current-limit-without-fan',1,'A, can only be lowered');"));
 +      uiScript.print(F("addInfo('LED-Controller:current-limit-with-fan',1,'A, only while the fan is running');"));
++#endif
++#ifdef LEDCTRL_GUARD
++#ifndef LEDCTRL_FAN_GUARD
++      uiScript.print(F("addInfo('LED-Controller:current-limit',1,'A, can only be lowered');"));
++#endif
++#ifdef LEDCTRL_INA_B_ADDR
++      uiScript.print(F("addInfo('LED-Controller:current-limit-per-group',1,'A, outputs 1 to 4 and 5 to 8, can only be lowered');"));
++#endif
 +      uiScript.print(F("addInfo('LED-Controller:temperature-limit',1,'&deg;C, above this the brightness is reduced');"));
 +#endif
 +    }
@@ -690,67 +830,92 @@ index 00000000..39cfd611
 +      if (top.isNull()) return false;                    // defaults of the build settings apply
 +
 +      int8_t newLedPin = ledPin;
-+      int8_t newLanPin = lanPin;
 +      int8_t newFanPin = fanPin;
 +      int8_t newVinPin = vinPin;
 +      int    bri       = ledBri;
-+      int    lanBriNew = lanBri;
 +      getJsonValue(top[FPSTR(_ledPin)], newLedPin);
-+      getJsonValue(top[FPSTR(_lanPin)], newLanPin);
 +      getJsonValue(top[FPSTR(_fanPin)], newFanPin);
 +      getJsonValue(top[FPSTR(_vinPin)], newVinPin);
 +      getJsonValue(top[FPSTR(_ledBri)], bri);
++#ifdef LEDCTRL_LAN_LED_PIN
++      int8_t newLanPin = lanPin;
++      int    lanBriNew = lanBri;
++      getJsonValue(top[FPSTR(_lanPin)], newLanPin);
 +      getJsonValue(top[FPSTR(_lanBri)], lanBriNew);
++#endif
 +      getJsonValue(top[FPSTR(_fanOn)], fanOn);
 +      getJsonValue(top[FPSTR(_vinFactor)], vinFactor);
++#ifdef LEDCTRL_GUARD
++      // The limits can only be lowered. The highest values are the calculated ratings of the board (build settings). A stored
++      // value above them (for example from an older firmware with higher limits) is replaced.
 +#ifdef LEDCTRL_FAN_GUARD
-+      // The limits can only be lowered. The highest values are the calculated ratings of the board (build settings).
 +      int mode = guardCfg.mode;
 +      getJsonValue(top[FPSTR(_fanMode)], mode);
 +      guardCfg.mode = (mode == fanguard::MODE_PRESENT || mode == fanguard::MODE_NONE) ? mode : fanguard::MODE_AUTO;
-+      getJsonValue(top[FPSTR(_limNoFan)], guardCfg.limitNoFanA);
 +      getJsonValue(top[FPSTR(_limFan)], guardCfg.limitFanA);
++#endif
++      getJsonValue(top[FPSTR(_limNoFan)], guardCfg.limitNoFanA);
 +      getJsonValue(top[FPSTR(_tempLim)], guardCfg.tempLimitC);
 +      getJsonValue(top[FPSTR(_hass)], guardHass);
 +      if (!(guardCfg.limitNoFanA >= 0.5f && guardCfg.limitNoFanA <= LEDCTRL_LIMIT_NOFAN_MA / 1000.0f)) guardCfg.limitNoFanA = LEDCTRL_LIMIT_NOFAN_MA / 1000.0f;
 +      if (!(guardCfg.limitFanA >= guardCfg.limitNoFanA && guardCfg.limitFanA <= LEDCTRL_LIMIT_FAN_MA / 1000.0f)) guardCfg.limitFanA = LEDCTRL_LIMIT_FAN_MA / 1000.0f;
++#ifdef LEDCTRL_INA_B_ADDR
++      getJsonValue(top[FPSTR(_limGroup)], guardCfg.limitGroupA);
++      if (!(guardCfg.limitGroupA >= 0.5f && guardCfg.limitGroupA <= LEDCTRL_LIMIT_GROUP_MA / 1000.0f)) guardCfg.limitGroupA = LEDCTRL_LIMIT_GROUP_MA / 1000.0f;
++#endif
 +      if (!(guardCfg.tempLimitC >= 50.0f && guardCfg.tempLimitC <= 85.0f)) guardCfg.tempLimitC = LEDCTRL_TEMP_LIMIT_C;
 +      guardSendAll = true;
 +#endif
 +      ledBri = (uint8_t)constrain(bri, 0, 255);
 +      if (!(vinFactor > 0.0f)) vinFactor = LEDCTRL_VIN_FACTOR;
-+      lanBri = (uint8_t)constrain(lanBriNew, 0, 255);
 +      ledBriNow = ledBri;
++#ifdef LEDCTRL_LAN_LED_PIN
++      lanBri = (uint8_t)constrain(lanBriNew, 0, 255);
 +      lanBriNow = lanBri;
++#endif
 +      fanOnNow  = fanOn;
 +
 +      if (!initDone) {                                   // first call at boot, before setup()
 +        ledPin = newLedPin;
++#ifdef LEDCTRL_LAN_LED_PIN
 +        lanPin = newLanPin;
++#endif
 +        fanPin = newFanPin;
 +        vinPin = newVinPin;
 +      } else {                                           // settings page saved
 +        if (newLedPin != ledPin) { deinitLed(); ledPin = newLedPin; initLed(); }
++#ifdef LEDCTRL_LAN_LED_PIN
 +        if (newLanPin != lanPin) { deinitLan(); lanPin = newLanPin; initLan(); }
++#endif
 +        if (newFanPin != fanPin) { deinitFan(); fanPin = newFanPin; initFan(); }
 +        if (newVinPin != vinPin) { deinitVin(); vinPin = newVinPin; initVin(); }
 +        writeLed();
++#ifdef LEDCTRL_LAN_LED_PIN
 +        writeLan();
++#endif
 +        writeFan();
 +        if (vinReady) readVin();
 +      }
-+#ifdef LEDCTRL_FAN_GUARD
++#ifdef LEDCTRL_GUARD
 +      if (top[FPSTR(_hass)].isNull()) return false;         // write missing keys
++#ifdef LEDCTRL_INA_B_ADDR
++      if (top[FPSTR(_limGroup)].isNull()) return false;
 +#endif
-+      return !top[FPSTR(_vinFactor)].isNull() && !top[FPSTR(_lanPin)].isNull() && !top[FPSTR(_lanBri)].isNull();   // false: write missing keys
++#endif
++#ifdef LEDCTRL_LAN_LED_PIN
++      if (top[FPSTR(_lanPin)].isNull() || top[FPSTR(_lanBri)].isNull()) return false;
++#endif
++      return !top[FPSTR(_vinFactor)].isNull();               // false: write missing keys
 +    }
 +};
 +
 +const char LEDControllerBoardUsermod::_name[]      PROGMEM = "LED-Controller";
 +const char LEDControllerBoardUsermod::_ledPin[]    PROGMEM = "status-LED-pin";
 +const char LEDControllerBoardUsermod::_ledBri[]    PROGMEM = "status-LED-brightness";
++#ifdef LEDCTRL_LAN_LED_PIN
 +const char LEDControllerBoardUsermod::_lanPin[]    PROGMEM = "LAN-LED-pin";
 +const char LEDControllerBoardUsermod::_lanBri[]    PROGMEM = "LAN-LED-brightness";
++#endif
 +const char LEDControllerBoardUsermod::_fanPin[]    PROGMEM = "fan-supply-off-pin";
 +const char LEDControllerBoardUsermod::_fanOn[]     PROGMEM = "fan-supply-on";
 +const char LEDControllerBoardUsermod::_vinPin[]    PROGMEM = "VIN-pin";
@@ -759,6 +924,13 @@ index 00000000..39cfd611
 +const char LEDControllerBoardUsermod::_fanMode[]   PROGMEM = "fan-mode";
 +const char LEDControllerBoardUsermod::_limNoFan[]  PROGMEM = "current-limit-without-fan";
 +const char LEDControllerBoardUsermod::_limFan[]    PROGMEM = "current-limit-with-fan";
++#elif defined(LEDCTRL_GUARD)
++const char LEDControllerBoardUsermod::_limNoFan[]  PROGMEM = "current-limit";
++#endif
++#ifdef LEDCTRL_GUARD
++#ifdef LEDCTRL_INA_B_ADDR
++const char LEDControllerBoardUsermod::_limGroup[]  PROGMEM = "current-limit-per-group";
++#endif
 +const char LEDControllerBoardUsermod::_tempLim[]   PROGMEM = "temperature-limit";
 +const char LEDControllerBoardUsermod::_hass[]      PROGMEM = "HA-discovery";
 +#endif
@@ -767,10 +939,10 @@ index 00000000..39cfd611
 +REGISTER_USERMOD(led_controller_board);
 diff --git a/usermods/LED_Controller_board/fan_guard.h b/usermods/LED_Controller_board/fan_guard.h
 new file mode 100644
-index 00000000..23a234c8
+index 00000000..53bede60
 --- /dev/null
 +++ b/usermods/LED_Controller_board/fan_guard.h
-@@ -0,0 +1,231 @@
+@@ -0,0 +1,334 @@
 +/*
 + * LED-Controller boards: fan monitor and current limit
 + *
@@ -792,6 +964,17 @@ index 00000000..23a234c8
 + *   with three wires are switched on and off quickly at partial speed and then often give no usable speed signal.
 + *   A board on which no speed has ever been measured gives no alarm, unless the setting is "fan present".
 + * - The alarm clears itself as soon as a plausible speed is measured again.
++ * - Boards without a fan connector use the setting "no fan"; then only the lower total current applies.
++ * - Boards with two input groups (two fuses, two measuring resistors) have an additional limit per group. The limit that
++ *   is exceeded most decides. The brightness is reduced for all outputs together.
++ * - Too much current: the brightness goes down at once. It rises again only if the highest demand of the last 16 s leaves
++ *   room (93 % of the limit), not before 10 s after the last reduction, and slowly (2 % per second). An effect that
++ *   repeats within this time therefore gets a constant brightness and does not pump.
++ * - No valid current measurement for 5 s: at most half brightness. With two groups the valid group is still limited.
++ * - Too warm: less brightness from the temperature limit on, more only after the board has cooled down by 2 K.
++ * - If the current stays above the limit although the brightness is reduced to 15 % or less, an overload is reported
++ *   (short circuit, LEDs that receive no data, a load that does not follow the brightness). The brightness stays at the
++ *   minimum. The firmware cannot switch such a load off.
 + * - The brightness changes only in small steps. The stored brightness is never changed.
 + */
 +#pragma once
@@ -812,6 +995,7 @@ index 00000000..23a234c8
 +  uint8_t mode;              // MODE_NONE: the speed signal is ignored, the lower limit always applies, no alarm
 +  float limitNoFanA;         // total current without a running fan
 +  float limitFanA;           // total current with a running fan
++  float limitGroupA;         // current of one input group, 0 = the board has only one group
 +  float tempLimitC;          // above this board temperature the brightness is reduced
 +};
 +
@@ -822,10 +1006,32 @@ index 00000000..23a234c8
 +  uint8_t  duty;             // present PWM value of the fan, 0 to 255
 +  bool     supplyOn;         // 12 V supply of the fan connector
 +  uint32_t ampsSeq;          // changes with every new current measurement
-+  bool     ampsOk;
-+  float    amps;
++  uint8_t  groups;           // number of measured input groups, 1 or 2
++  bool     ampsOk[2];
++  float    amps[2];
++  bool     frozen;           // the LEDs are not updated at the moment (firmware update): no overload report
 +  bool     tempOk;
 +  float    tempC;
++};
++
++// Highest value of the last 16 s, in 8 sections of 2 s
++class PeakWindow {
++  public:
++    void add(uint32_t now, float value) {
++      const uint32_t n = now >> 11;
++      const uint8_t  i = n & 7;
++      if (!used[i] || number[i] != n) { used[i] = true; number[i] = n; peak[i] = value; }
++      else if (value > peak[i]) peak[i] = value;
++    }
++    float highest(uint32_t now) const {
++      float m = 0.0f;
++      for (uint8_t i = 0; i < 8; i++) if (used[i] && (((now >> 11) - number[i]) & 0x1FFFFF) < 8 && peak[i] > m) m = peak[i];
++      return m;                                              // also correct when millis() overflows
++    }
++  private:
++    bool     used[8]   = {};
++    uint32_t number[8] = {};
++    float    peak[8]   = {};
 +};
 +
 +class FanGuard {
@@ -846,11 +1052,20 @@ index 00000000..23a234c8
 +    static constexpr int      kScaleNoAmps  = 128;     // half brightness if the current cannot be measured
 +    static constexpr float    kTempRange    = 15.0f;   // K, from full to the lowest brightness
 +    static constexpr float    kTempFloor    = 0.30f;
++    static constexpr float    kTempBack     = 2.0f;    // K, cooler by this value before the brightness rises again
 +    static constexpr uint32_t kTempStart    = 120000;  // ms, the sensor may report its reset value 85.0 after the start
 +    static constexpr uint32_t kTempConfirm  = 70000;   // ms, a jump of more than 15 K has to last for two readings
 +    static constexpr int      kScaleMin     = 8;
 +    static constexpr int      kStepDown     = 10;      // of 256 per 100 ms
-+    static constexpr int      kStepUp       = 2;
++    static constexpr int      kStepUp       = 1;       // of 256 per 200 ms
++    static constexpr int      kStepMin      = 4;       // of 256, smaller increases are not made
++    static constexpr uint32_t kHoldUp       = 10000;   // ms after the last reduction until the brightness rises again
++    static constexpr float    kDownTo       = 0.97f;   // of the limit, target of a reduction
++    static constexpr float    kDownMax      = 0.70f;   // at most 30 % less per measurement
++    static constexpr float    kUpTo         = 0.93f;   // of the limit, target of an increase
++    static constexpr int      kOverScale    = 38;      // 15 %: a current above the limit at this brightness is an overload
++    static constexpr uint32_t kOverTime     = 5000;    // ms until the overload is reported
++    static constexpr uint32_t kOverClear    = 10000;   // ms below the limit until the report ends
 +
 +    // results
 +    State state      = STATE_NO_SIGNAL;
@@ -865,15 +1080,20 @@ index 00000000..23a234c8
 +    bool  byCurrent  = false;     // reduced because of the current
 +    bool  byTemp     = false;     // reduced because of the temperature
 +    bool  noAmps     = false;     // reduced because the current cannot be measured
++    bool  tempKnown  = false;     // a plausible temperature is measured
++    bool  overload   = false;     // the current stays above the limit although the brightness is reduced
++    uint16_t overloads = 0;       // number of overload reports since the start
++    uint8_t  byGroup = 0;         // last reduction because of: 0 = total current, 1 = group A, 2 = group B
++    float totalA     = 0.0f;      // sum of the valid groups
 +
 +    void update(const Config &c, const Input &in) {
 +      if (!started) {
 +        started = true; t0 = tWindow = tStep = tAmps = tLow = tLastGood = tRunCmd = in.now;
-+        p0 = in.pulses; seq = in.ampsSeq; limitA = c.limitNoFanA;
++        tHold = tOver = tOk = in.now; p0 = in.pulses; seq = in.ampsSeq; limitA = c.limitNoFanA;
 +      }
 +      speed(in);
 +      decide(c, in);
-+      current(in);
++      current(c, in);
 +      temperature(c, in);
 +      apply(in);
 +    }
@@ -887,7 +1107,11 @@ index 00000000..23a234c8
 +    uint8_t  good = 0, streak = 0;
 +    float    target = 1.0f;      // from the current control
 +    float    tempScale = 1.0f, temp = 0.0f, jump = 0.0f;
-+    bool     jumping = false;
++    bool     jumping = false, over = false, rising = false;
++    float    tempHeld = 0.0f;    // temperature that applies to the reduction, follows a decrease with a distance of 2 K
++    int      scaleMax = 256;     // highest factor since the last measurement: the current belongs to it at most
++    uint32_t tHold = 0, tOver = 0, tOk = 0, halfStep = 0;
++    PeakWindow peakTotal, peakGroup;   // current of the last 16 s, converted to full brightness
 +
 +    static uint32_t since(uint32_t now, uint32_t t) { return now - t; }     // also correct when millis() overflows
 +
@@ -932,8 +1156,8 @@ index 00000000..23a234c8
 +
 +      // full speed is requested before the lower limit is reached, and released only after a longer time with less current
 +      if (!in.supplyOn) needFull = false;
-+      else if (ampsValid(in) && in.amps > 0.85f * c.limitNoFanA) { needFull = true; tLow = in.now; }
-+      else if (ampsValid(in) && in.amps > 0.70f * c.limitNoFanA) tLow = in.now;
++      else if (allValid(in) && load(c, in, c.limitNoFanA) > 0.85f) { needFull = true; tLow = in.now; }
++      else if (allValid(in) && load(c, in, c.limitNoFanA) > 0.70f) tLow = in.now;
 +      else if (since(in.now, tLow) >= kReleaseTime) needFull = false;
 +      wantFull = needFull || probing || fault;               // after a failure full speed stays on: attempt to restart the fan
 +
@@ -946,41 +1170,83 @@ index 00000000..23a234c8
 +      limitA = (running && !fault && in.supplyOn && in.duty >= kDutyFull) ? c.limitFanA : c.limitNoFanA;
 +    }
 +
-+    bool ampsValid(const Input &in) const { return in.ampsOk && isfinite(in.amps); }
++    static uint8_t groupCount(const Input &in) { return in.groups == 2 ? 2 : 1; }
++    static bool valid(const Input &in, uint8_t g) { return in.ampsOk[g] && isfinite(in.amps[g]) && in.amps[g] >= 0.0f; }
++    static bool allValid(const Input &in) { return valid(in, 0) && (groupCount(in) == 1 || valid(in, 1)); }
 +
-+    void current(const Input &in) {
++    // Highest current of a single group, total of the valid groups
++    static float highestGroup(const Input &in, uint8_t &group) {
++      float m = 0.0f; group = 0;
++      for (uint8_t g = 0; g < groupCount(in); g++) if (valid(in, g) && in.amps[g] >= m) { m = in.amps[g]; group = g; }
++      return m;
++    }
++    static float total(const Input &in) {
++      float s = 0.0f;
++      for (uint8_t g = 0; g < groupCount(in); g++) if (valid(in, g)) s += in.amps[g];
++      return s;
++    }
++
++    // Current in relation to the limit that is used most, 1.0 = limit
++    static float load(const Config &c, const Input &in, float limitTotal) {
++      uint8_t g;
++      const float t = total(in) / limitTotal, h = c.limitGroupA > 0.0f ? highestGroup(in, g) / c.limitGroupA : 0.0f;
++      return t > h ? t : h;
++    }
++
++    void current(const Config &c, const Input &in) {
++      if (scale > scaleMax) scaleMax = scale;
 +      if (in.ampsSeq != seq) {
 +        seq = in.ampsSeq;
-+        if (ampsValid(in)) {
-+          tAmps = in.now;
-+          const float a = in.amps < 0.1f ? 0.1f : in.amps;
-+          if (a > limitA) {                                  // too much: down at once, at most 30 % per measurement
-+            float f = 0.97f * limitA / a;
-+            if (f < 0.70f) f = 0.70f;
-+            const float base = target < (float)scale / 256.0f ? target : (float)scale / 256.0f;   // start from what is really applied
-+            target = base * f;
-+          } else if (target < 1.0f && a < 0.965f * limitA) {  // room: up slowly
-+            float f = 0.975f * limitA / a;
-+            if (f > 1.03f) f = 1.03f;
-+            target *= f;
-+          }
-+          if (target > 1.0f) target = 1.0f;
-+          if (target < 0.03f) target = 0.03f;
-+        }
++        if (allValid(in)) tAmps = in.now;
++        if (valid(in, 0) || (groupCount(in) == 2 && valid(in, 1))) control(c, in);
++        scaleMax = scale;
 +      }
 +      noAmps = since(in.now, tAmps) >= kAmpsTimeout;
 +    }
 +
++    void control(const Config &c, const Input &in) {
++      const float applied = (float)scaleMax / 256.0f;
++      uint8_t g = 0;
++      const float hg = highestGroup(in, g);
++      totalA = total(in);
++      peakTotal.add(in.now, totalA / applied);
++      if (c.limitGroupA > 0.0f) peakGroup.add(in.now, hg / applied);
++      const float a = load(c, in, limitA);
++      if (a > 1.0f) {                                        // too much: down at once, starting from what is really applied
++        float f = kDownTo / a;
++        if (f < kDownMax) f = kDownMax;
++        if (applied * f < target) target = applied * f;
++        if (target < 0.03f) target = 0.03f;
++        byGroup = (c.limitGroupA > 0.0f && hg / c.limitGroupA >= totalA / limitA) ? g + 1 : 0;
++      } else if (target < 1.0f) {                            // room for the highest demand of the last seconds: up
++        float up = 1.0f;
++        const float pt = peakTotal.highest(in.now), pg = peakGroup.highest(in.now);
++        if (pt * up > kUpTo * limitA) up = kUpTo * limitA / pt;
++        if (c.limitGroupA > 0.0f && pg * up > kUpTo * c.limitGroupA) up = kUpTo * c.limitGroupA / pg;
++        if (up > target * 1.03f || up >= 1.0f) target = up;
++      }
++      // A load that follows the brightness cannot exceed the limit at 15 % brightness: the fuse would have opened before.
++      if (a > 1.0f && scaleMax <= kOverScale && !in.frozen) {
++        if (!over) { over = true; tOver = in.now; }
++        if (since(in.now, tOver) >= kOverTime && !overload) { overload = true; if (overloads < 65535) overloads++; }
++      } else over = false;
++      if (a > 1.0f) tOk = in.now;
++      else if (overload && since(in.now, tOk) >= kOverClear) overload = false;
++    }
++
 +    void temperature(const Config &c, const Input &in) {
-+      if (!in.tempOk || !isfinite(in.tempC) || in.tempC < -40.0f || in.tempC > 125.0f) return;       // the last valid value stays
++      tempKnown = in.tempOk && isfinite(in.tempC) && in.tempC >= -40.0f && in.tempC <= 125.0f;
++      if (!tempKnown) return;                                // the last valid value stays
 +      if (in.tempC == 85.0f && since(in.now, t0) < kTempStart) return;
 +      if (haveTemp && fabsf(in.tempC - temp) > 15.0f) {
 +        if (!jumping || fabsf(in.tempC - jump) > 5.0f) { jumping = true; jump = in.tempC; tJump = in.now; }
 +        if (since(in.now, tJump) < kTempConfirm) return;
 +      }
++      if (!haveTemp || in.tempC > tempHeld) tempHeld = in.tempC;
++      else if (in.tempC < tempHeld - kTempBack) tempHeld = in.tempC + kTempBack;
 +      jumping = false; haveTemp = true; temp = in.tempC;
-+      const float over = temp - c.tempLimitC;
-+      tempScale = over <= 0.0f ? 1.0f : 1.0f - (1.0f - kTempFloor) * over / kTempRange;
++      const float above = tempHeld - c.tempLimitC;
++      tempScale = above <= 0.0f ? 1.0f : 1.0f - (1.0f - kTempFloor) * above / kTempRange;
 +      if (tempScale < kTempFloor) tempScale = kTempFloor;
 +    }
 +
@@ -995,9 +1261,18 @@ index 00000000..23a234c8
 +      if (!steps) return;
 +      tStep += steps * 100;
 +      if (steps > 5) steps = 5;                              // after a pause no large jump
-+      const int down = kStepDown * (int)steps, up = kStepUp * (int)steps;
-+      if (want < scale)      scale = scale - want > down ? scale - down : want;
-+      else if (want > scale) scale = want - scale > up ? scale + up : want;
++      const int down = kStepDown * (int)steps;
++      if (noAmps) tHold = in.now;                            // a measurement that fails again and again must not cause pumping
++      if (want < scale) {
++        scale = scale - want > down ? scale - down : want;
++        tHold = in.now; rising = false; halfStep = 0;
++      } else if (want == scale) rising = false;
++      else if (since(in.now, tHold) >= kHoldUp && (rising || want >= 256 || want - scale >= kStepMin)) {
++        rising = true; halfStep += steps;
++        const int up = kStepUp * (int)(halfStep / 2);
++        halfStep %= 2;
++        scale = want - scale > up ? scale + up : want;
++      }
 +    }
 +};
 +
@@ -1090,6 +1365,24 @@ index a0939f08..bd710bb9 100644
 +void     lcFanRequestFull(bool on) { pwm_fan.lcSetFull(on); }
 +float    lcFanTemperature(bool &ok) { return pwm_fan.lcTemperature(ok); }
 \ No newline at end of file
+diff --git a/usermods/Temperature/Temperature.cpp b/usermods/Temperature/Temperature.cpp
+index 6dcaa70c..43ff7c8a 100644
+--- a/usermods/Temperature/Temperature.cpp
++++ b/usermods/Temperature/Temperature.cpp
+@@ -379,4 +379,11 @@ static void mode_temperature() {
+ 
+ 
+ static UsermodTemperature temperature;
+-REGISTER_USERMOD(temperature);
+\ No newline at end of file
++REGISTER_USERMOD(temperature);
++
++// --- LED-Controller boards: interface for the temperature limit of the usermod LED_Controller_board ---
++float lcBoardTemperature(bool &ok) {
++  const float t = temperature.getTemperatureC();
++  ok = t > -100.0f;
++  return t;
++}
 diff --git a/wled00/fcn_declare.h b/wled00/fcn_declare.h
 index 6201a191..246a6916 100644
 --- a/wled00/fcn_declare.h

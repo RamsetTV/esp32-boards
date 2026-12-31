@@ -82,7 +82,7 @@ V2.7.0 is the first published revision of the [LED-Controller Max](../README.md)
 | ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB quad PSRAM), soldered; onboard USB-C port J20 for the firmware |
 | PCB | 4 copper layers, 2 oz on all layers, 100 × 100 mm, all parts on the top side |
 | Power supply | 12 to 24 V at the XT60 connector J1, at the screw terminal J21 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A |
-| Outputs | eight outputs for LED strips at the screw terminals J12 to J19 (+, data, −), all at the supply voltage; outputs 1 to 4 and 5 to 8 form two groups, each with its own fuse (F1, F1b: 15 A) and its own current measurement; each output has a fuse F3 to F10 (7.5 A); the DC socket J2 has the fuse F11 (5 A) |
+| Outputs | eight outputs for LED strips at the screw terminals J12 to J19 (+, data, −), all at the supply voltage; outputs 1 to 4 and 5 to 8 form two groups, each with its own fuse (F1, F1b: 5 A) and its own current measurement; each output has a fuse F3 to F10 (7.5 A); the DC socket J2 has the fuse F11 (5 A) |
 | Level shifter | SN74HCT240 (U13) and a protection stage in each data output |
 | 5 V supply | LMR36520 (U10) for the control electronics |
 | 3.3 V supply | switching regulator LMR51610 (U21) |
@@ -94,8 +94,8 @@ V2.7.0 is the first published revision of the [LED-Controller Max](../README.md)
 
 ## Currents
 
-- Each group of four outputs: at most 10 A continuous (group fuse F1 or F1b: 15 A). Each output: fuse 7.5 A.
-- In total at most 20 A continuous in a closed enclosure at a room temperature of 40 °C (22 A at 25 °C). The limit is the derating of the group fuses.
+- Each group of four outputs: at most 4 A continuous (group fuse F1 or F1b: 5 A, not 15 A). Each output: fuse 7.5 A. With a group fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistors Q1 and Q1b and the output terminals above their limits (calculated, not measured).
+- In total at most 8 A continuous, with and without a fan, with the air inside the enclosure at up to 45 °C (a higher value printed on the board does not apply).
 - DC socket J2: 5 A (fuse F11).
 - The current values apply to 2 oz copper on all layers. They are calculated and have not been measured.
 
@@ -229,7 +229,7 @@ Die V2.7.0 ist die erste veröffentlichte Fassung des [LED-Controllers Max](../R
 | ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB Quad-PSRAM), aufgelötet; Onboard-USB-C-Anschluss J20 für die Firmware |
 | Platine | 4 Kupferlagen, 2 oz auf allen Lagen, 100 × 100 mm, alle Bauteile auf der Oberseite |
 | Versorgung | 12 bis 24 V am XT60-Anschluss J1, an der Schraubklemme J21 oder an der DC-Buchse J2; Verpolschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A |
-| Ausgänge | acht Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J19 (+, Daten, −), alle mit der Versorgungsspannung; die Ausgänge 1 bis 4 und 5 bis 8 bilden zwei Gruppen mit je eigener Sicherung (F1, F1b: 15 A) und eigener Strommessung; jeder Ausgang hat eine Sicherung F3 bis F10 (7,5 A); die DC-Buchse J2 hat die Sicherung F11 (5 A) |
+| Ausgänge | acht Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J19 (+, Daten, −), alle mit der Versorgungsspannung; die Ausgänge 1 bis 4 und 5 bis 8 bilden zwei Gruppen mit je eigener Sicherung (F1, F1b: 5 A) und eigener Strommessung; jeder Ausgang hat eine Sicherung F3 bis F10 (7,5 A); die DC-Buchse J2 hat die Sicherung F11 (5 A) |
 | Pegelwandler | SN74HCT240 (U13) und eine Schutzstufe in jedem Datenausgang |
 | 5-V-Versorgung | LMR36520 (U10) für die Steuerelektronik |
 | 3,3-V-Versorgung | Schaltregler LMR51610 (U21) |
@@ -241,8 +241,8 @@ Die V2.7.0 ist die erste veröffentlichte Fassung des [LED-Controllers Max](../R
 
 ## Ströme
 
-- Jede Gruppe aus vier Ausgängen: höchstens 10 A Dauerstrom (Gruppensicherung F1 bzw. F1b: 15 A). Jeder Ausgang: Sicherung 7,5 A.
-- Insgesamt höchstens 20 A Dauerstrom in einem geschlossenen Gehäuse bei 40 °C Raumtemperatur (22 A bei 25 °C). Die Grenze ist die Minderung der Belastbarkeit der Gruppensicherungen.
+- Jede Gruppe aus vier Ausgängen: höchstens 4 A Dauerstrom (Gruppensicherung F1 bzw. F1b: 5 A, nicht 15 A). Jeder Ausgang: Sicherung 7,5 A. Mit Gruppensicherungen von 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, die Transistoren Q1 und Q1b und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
+- Insgesamt höchstens 8 A Dauerstrom, mit und ohne Lüfter, bei Luft im Gehäuse bis 45 °C (ein höherer Aufdruck auf der Platine gilt nicht).
 - DC-Buchse J2: 5 A (Sicherung F11).
 - Die Stromwerte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
 

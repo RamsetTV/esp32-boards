@@ -90,8 +90,8 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 |---|---|
 | ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB PSRAM), soldered; onboard USB-C port J3 for the firmware |
 | PCB | 4 copper layers, 93.98 × 93.98 mm (corner at the top right: radius 1.016 mm), all parts on the top side |
-| Power supply | 12 to 24 V at the XT60 connector J1 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A; the printed fuse values are 15 A for J1 and 5 A for J2 |
-| Outputs | four outputs for LED strips at the screw terminals J12 to J15 (+, data, −); each output has a fuse F3 to F6 (printed: 7.5 A); printed on the board: maximum 5 A per output and 12 A in total |
+| Power supply | 12 to 24 V at the XT60 connector J1 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A; fuses: F1 7.5 A for J1, F2 5 A for J2 |
+| Outputs | four outputs for LED strips at the screw terminals J12 to J15 (+, data, −); each output has a fuse F3 to F6 (printed: 7.5 A); at most 5 A per output and 6 A in total (calculated, not measured; a higher value printed on the board does not apply) |
 | Level shifter | SN74HCT245 (U13) with 330 Ω series resistors in the data lines |
 | 5 V supply | LMR36520 (U10), 5 V for the control electronics; the control electronics can also be supplied through USB (diode D4) |
 | Current measurement | INA226 (U5) with a 1 mΩ measuring resistor (RS1); separate measuring lines to the resistor |
@@ -141,8 +141,9 @@ The schematic is available as a PDF: [sheets (A4)](schematic/LED-Controller-Lite
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (4)</b></summary>
+<summary><b>Open points (5)</b></summary>
 
+- The main fuse F1 has a value of 7.5 A, not 15 A as printed on the board. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured). No copper weight is specified for this revision; the values are therefore calculated for 1 oz on the outer layers.
 - The revision has not been tested in hardware. This includes the firmware, the dimming of the status LEDs, the switching of the fan supply and the entry into the download mode.
 - At the USB-C socket J3, the solder mask bridges between the pads are 0.12 mm wide in the Gerber archive. The automatic check of JLCPCB (JLCDFM) marks these bridges.
 - At the pad of the converter U10 (pin 9), a via lies inside the pad. This is intended for the thermal connection.
@@ -269,8 +270,8 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 |---|---|
 | ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB PSRAM), aufgelötet; Onboard-USB-C-Anschluss J3 für die Firmware |
 | Platine | 4 Kupferlagen, 93,98 × 93,98 mm (Ecke oben rechts: Radius 1,016 mm), alle Bauteile auf der Oberseite |
-| Stromversorgung | 12 bis 24 V am XT60-Anschluss J1 oder an der DC-Buchse J2; Verpolungsschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A; die aufgedruckten Sicherungswerte sind 15 A für J1 und 5 A für J2 |
-| Ausgänge | vier Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J15 (+, Daten, −); jeder Ausgang hat eine Sicherung F3 bis F6 (aufgedruckt: 7,5 A); auf der Platine aufgedruckt: höchstens 5 A je Ausgang und 12 A insgesamt |
+| Stromversorgung | 12 bis 24 V am XT60-Anschluss J1 oder an der DC-Buchse J2; Verpolungsschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A; Sicherungen: F1 7,5 A für J1, F2 5 A für J2 |
+| Ausgänge | vier Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J15 (+, Daten, −); jeder Ausgang hat eine Sicherung F3 bis F6 (aufgedruckt: 7,5 A); höchstens 5 A je Ausgang und 6 A insgesamt (gerechnet, nicht gemessen; ein höherer Aufdruck auf der Platine gilt nicht) |
 | Pegelwandler | SN74HCT245 (U13) mit 330-Ω-Vorwiderständen in den Datenleitungen |
 | 5-V-Versorgung | LMR36520 (U10), 5 V für die Steuerelektronik; die Steuerelektronik kann auch über USB versorgt werden (Diode D4) |
 | Strommessung | INA226 (U5) mit einem 1-mΩ-Messwiderstand (RS1); eigene Messleitungen zum Widerstand |
@@ -320,8 +321,9 @@ Der Schaltplan liegt als PDF vor: [Blätter (A4)](schematic/LED-Controller-Lite_
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (4)</b></summary>
+<summary><b>Offene Punkte (5)</b></summary>
 
+- Die Hauptsicherung F1 hat einen Wert von 7,5 A, nicht 15 A wie auf der Platine aufgedruckt. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen). Für diese Fassung ist keine Kupferstärke festgelegt; die Werte sind deshalb für 1 oz auf den Außenlagen gerechnet.
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, das Dimmen der Status-LEDs, das Schalten der Lüfterversorgung und den Übergang in den Download-Modus.
 - An der USB-C-Buchse J3 sind die Lötstopplack-Stege zwischen den Pads im Gerber-Archiv 0,12 mm breit. Die automatische Prüfung von JLCPCB (JLCDFM) markiert diese Stege.
 - Am Pad des Wandlers U10 (Pin 9) liegt ein Via im Pad. Das ist für die thermische Anbindung vorgesehen.

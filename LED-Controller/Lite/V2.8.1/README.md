@@ -88,6 +88,8 @@ V2.8.1 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 
 The technical data of [V2.8.0](../V2.8.0/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
+Currents: at most 8 A in total and 5 A per output, main fuse F1 10 A (calculated for 2 oz copper on all layers, not measured; a higher value printed on the board does not apply).
+
 ## Details
 
 <a name="circuit" id="circuit"></a>
@@ -102,8 +104,9 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (5)</b></summary>
+<summary><b>Open points (6)</b></summary>
 
+- The main fuse F1 has a value of 10 A, not 15 A. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured).
 - The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
@@ -128,7 +131,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8.0 at a load of 1 A on the 5 V rail.
 - The protection diode against overvoltage at the supply is replaced by a type with a higher pulse rating, with new pads. <sub><sup>*6</sup></sub>
 - Lower on-resistance of the switching transistor Q1 of the reverse-polarity protection at the input J1 and a larger capacitor at its gate. The turn-on behaviour of the transistor must be measured on the first build. <sub><sup>*7</sup></sub>
-- The main fuse F1 stays 15 A. The fuse holder (XF-506P) is rated 15 A per contact, so with a 15 A fuse it runs at its limit; at the design current of 12 A it is loaded to 80 %.
+- The main fuse F1 has a value of 10 A. The fuse holder (XF-506P) is rated 15 A per contact; at the rated current of 8 A it is loaded to 53 %.
 - The tracks from the DC socket J2 are wider (60 to 100 mil instead of 50 mil).
 - Adjustments for the manufacture with 2 oz copper: the land pattern of the USB-C socket J3 follows the datasheet, and at J3 and at several small parts the solder mask openings of the pads are no longer enlarged. Between pads of different nets the solder mask bridges are now at least 0.22 mm wide on the whole board (before: 0.12 mm at J3; JLCPCB states a minimum of 0.20 mm for 2 oz copper).
 - Electrolytic capacitors with a longer rated life (5000 h) at the inputs of the regulators. <sub><sup>*8</sup></sub>
@@ -252,6 +255,8 @@ Die V2.8.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 
 Es gelten die technischen Daten der [V2.8.0](../V2.8.0/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
 
+Ströme: höchstens 8 A gesamt und 5 A je Ausgang, Hauptsicherung F1 10 A (gerechnet für 2 oz Kupfer auf allen Lagen, nicht gemessen; ein höherer Aufdruck auf der Platine gilt nicht).
+
 ## Einzelheiten
 
 <a name="schaltung" id="schaltung"></a>
@@ -266,8 +271,9 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (5)</b></summary>
+<summary><b>Offene Punkte (6)</b></summary>
 
+- Die Hauptsicherung F1 hat einen Wert von 10 A, nicht 15 A. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
@@ -292,7 +298,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.0.
 - Die Schutzdiode gegen Überspannung an der Versorgung ist durch einen Typ mit höherer Impulsleistung ersetzt, mit neuen Pads. <sub><sup>*6</sup></sub>
 - Geringerer Durchlasswiderstand des Schalttransistors Q1 im Verpolschutz am Eingang J1 und ein größerer Kondensator an seinem Gate. Das Einschaltverhalten des Transistors ist am ersten Aufbau zu messen. <sub><sup>*7</sup></sub>
-- Die Hauptsicherung F1 bleibt bei 15 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; mit einer 15-A-Sicherung läuft er also an seiner Grenze. Beim Auslegungsstrom von 12 A ist er zu 80 % belastet.
+- Die Hauptsicherung F1 hat einen Wert von 10 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; beim Nennstrom von 8 A ist er zu 53 % belastet.
 - Die Leiterbahnen von der DC-Buchse J2 sind breiter (60 bis 100 mil statt 50 mil).
 - Anpassungen für die Fertigung mit 2 oz Kupfer: Das Landmuster der USB-C-Buchse J3 folgt dem Datenblatt, und an J3 und an einigen kleinen Bauteilen sind die Lötstopplack-Öffnungen der Pads nicht mehr vergrößert. Zwischen Pads verschiedener Netze sind die Lötstopplack-Stege jetzt auf der ganzen Platine mindestens 0,22 mm breit (vorher 0,12 mm an J3; JLCPCB nennt für 2 oz Kupfer mindestens 0,20 mm).
 - Elektrolytkondensatoren mit längerer Nennlebensdauer (5000 h) an den Reglereingängen. <sub><sup>*8</sup></sub>

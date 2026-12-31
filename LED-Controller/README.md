@@ -145,7 +145,7 @@ These variants are not recommended for new builds. Their files stay online.
 | Outputs with the supply voltage | 4 | 4 | 4 | 4 |
 | Supply voltage | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | LED strip voltage | 12–24 V | 12–24 V and 5 V | 12–24 V and 5 V | 12–24 V and 5 V |
-| Maximum total current at the input <sub><sup>*1</sup></sub> | 6 A (main fuse 7.5 A) | 12 A | 12 A | 12 A |
+| Maximum total current at the input <sub><sup>*1</sup></sub> | 6 A (main fuse 7.5 A) | 6 A (main fuse 7.5 A) | 6 A (main fuse 7.5 A) | 6 A (main fuse 7.5 A) |
 | USB-C port (firmware only, no supply) | on DevKit | on DevKit | on DevKit | onboard |
 | Size in mm | 94 × 94 | 139.7 × 94 | 139.7 × 94 | 139.7 × 94 |
 | Push button | ✅ | ✅ | ✅ | ✅ |
@@ -342,7 +342,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 | Ausgänge mit der Versorgungsspannung | 4 | 4 | 4 | 4 |
 | Versorgungsspannung | 12–24 V | 12–24 V | 12–24 V | 12–24 V |
 | Spannung der LED-Streifen | 12–24 V | 12–24 V und 5 V | 12–24 V und 5 V | 12–24 V und 5 V |
-| Höchster Gesamtstrom am Eingang <sub><sup>*1</sup></sub> | 6 A (Hauptsicherung 7,5 A) | 12 A | 12 A | 12 A |
+| Höchster Gesamtstrom am Eingang <sub><sup>*1</sup></sub> | 6 A (Hauptsicherung 7,5 A) | 6 A (Hauptsicherung 7,5 A) | 6 A (Hauptsicherung 7,5 A) | 6 A (Hauptsicherung 7,5 A) |
 | USB-C-Anschluss (nur Firmware, keine Versorgung) | auf dem DevKit | auf dem DevKit | auf dem DevKit | onboard |
 | Größe in mm | 94 × 94 | 139,7 × 94 | 139,7 × 94 | 139,7 × 94 |
 | Taster | ✅ | ✅ | ✅ | ✅ |

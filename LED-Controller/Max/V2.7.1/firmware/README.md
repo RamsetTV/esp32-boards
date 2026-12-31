@@ -66,7 +66,7 @@ WLED asks for the Wi-Fi data at the first start. After that, the following setti
 - **Network:** the cable is plugged into J22. The board receives its address from the router (DHCP). Without a Wi-Fi configuration WLED opens its access point at the start and closes it again as soon as the Ethernet connection is established (behaviour of WLED 16.0.1, derived from the source code).
 - **Infrared receiver:** GPIO 11 is preset. The type of the remote control is selected under "LED & Hardware", section "IR Remote".
 - **Status LEDs and RJ45 LEDs:** the brightness is set under "Usermods", group "LED-Controller".
-- **Brightness limiter:** the value "Maximum PSU Current" under "LED & Hardware" has the default value of WLED. It is set to a value that matches the power supply.
+- **Brightness limiter:** the value "Maximum PSU Current" under "LED & Hardware" has the default value of WLED. It is set to a value that matches the power supply, and to at most 8000 mA, the continuous current of the board for all outputs together.
 - **Usermods:** the microphone (AudioReactive) and the current measurement (INA226) are switched off at the first start. They are switched on under "Usermods".
 
 ## Update
@@ -184,7 +184,7 @@ WLED fragt beim ersten Start nach den WLAN-Daten. Danach werden in WLED die folg
 - **Netzwerk:** Das Kabel wird in J22 gesteckt. Die Platine bezieht ihre Adresse vom Router (DHCP). Ohne WLAN-Einstellung öffnet WLED beim Start seinen Zugangspunkt und schließt ihn wieder, sobald die Ethernet-Verbindung besteht (Verhalten von WLED 16.0.1, aus dem Quellcode abgeleitet).
 - **Infrarot-Empfänger:** GPIO 11 ist voreingestellt. Der Typ der Fernbedienung wird unter „LED & Hardware“, Abschnitt „IR Remote“, ausgewählt.
 - **Status-LEDs und RJ45-LEDs:** Die Helligkeit wird unter „Usermods“, Gruppe „LED-Controller“, eingestellt.
-- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt.
+- **Helligkeitsbegrenzung:** Der Wert „Maximum PSU Current“ unter „LED & Hardware“ hat den Standardwert von WLED. Er wird auf einen Wert eingestellt, der zum Netzteil passt, und auf höchstens 8000 mA, den Dauerstrom der Platine für alle Ausgänge zusammen.
 - **Usermods:** Das Mikrofon (AudioReactive) und die Strommessung (INA226) sind beim ersten Start ausgeschaltet. Sie werden unter „Usermods“ eingeschaltet.
 
 <a name="update-1" id="update-1"></a>

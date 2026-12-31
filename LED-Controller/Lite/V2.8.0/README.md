@@ -79,6 +79,8 @@ V2.8.0 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 
 The technical data of [V2.7.0](../V2.7.0/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
+Currents: at most 8 A in total and 5 A per output, main fuse F1 10 A (calculated for 2 oz copper on all layers, not measured; a higher value printed on the board does not apply).
+
 ## Details
 
 <a name="circuit" id="circuit"></a>
@@ -93,8 +95,9 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (5)</b></summary>
+<summary><b>Open points (6)</b></summary>
 
+- The main fuse F1 has a value of 10 A, not 15 A. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured).
 - The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
 - At the USB-C socket J3 the solder mask bridges between the pads are 0.12 mm wide. For 2 oz copper, JLCPCB states a minimum of 0.20 mm.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
@@ -211,6 +214,8 @@ Die V2.8.0 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 
 Es gelten die technischen Daten der [V2.7.0](../V2.7.0/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
 
+Ströme: höchstens 8 A gesamt und 5 A je Ausgang, Hauptsicherung F1 10 A (gerechnet für 2 oz Kupfer auf allen Lagen, nicht gemessen; ein höherer Aufdruck auf der Platine gilt nicht).
+
 ## Einzelheiten
 
 <a name="schaltung" id="schaltung"></a>
@@ -225,8 +230,9 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (5)</b></summary>
+<summary><b>Offene Punkte (6)</b></summary>
 
+- Die Hauptsicherung F1 hat einen Wert von 10 A, nicht 15 A. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
 - An der USB-C-Buchse J3 sind die Lötstopplack-Stege zwischen den Pads 0,12 mm breit. Für 2 oz Kupfer nennt JLCPCB mindestens 0,20 mm.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.

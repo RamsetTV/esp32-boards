@@ -91,7 +91,7 @@ V2.8.2 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 All messages of the check have been evaluated; none of them requires a change to the board. Not passed: the gap at the measuring line, see the note below.</sub><br>
-<sub>*3 Calculated, not measured: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
+<sub>*3 Calculated, not measured: 8 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked with the data of V2.8.1; outline, mounting holes and connectors of V2.8.2 are the same.</sub><br>
 <sub>*5 Image of V2.8.1; the pin assignment of V2.8.2 is the same.</sub>
 
@@ -100,7 +100,7 @@ V2.8.2 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 
 ## Ratings
 
-Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output; 11 A with the fan lid. J11 pin 6 (5 V) supplies at most 0.4 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 8 A total, 5 A per output, with and without a fan (a higher value printed on the board does not apply). Main fuse F1: 10 A, not 15 A. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured). J11 pin 6 (5 V) supplies at most 0.4 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
 
 ## Technical data
 
@@ -255,7 +255,7 @@ Die V2.8.2 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine. Nicht bestanden: der Spalt an der Messleitung, siehe Hinweis unten.</sub><br>
-<sub>*3 Gerechnet, nicht gemessen: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
+<sub>*3 Gerechnet, nicht gemessen: 8 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft mit den Daten der V2.8.1; Umriss, Befestigungslöcher und Anschlüsse der V2.8.2 sind gleich.</sub><br>
 <sub>*5 Image der V2.8.1; die Pinbelegung der V2.8.2 ist gleich.</sub>
 
@@ -264,7 +264,7 @@ Die V2.8.2 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 
 ## Belastbarkeit
 
-Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang; 11 A mit Lüfterdeckel. J11 Pin 6 (5 V) liefert höchstens 0,4 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 8 A gesamt, 5 A je Ausgang, mit und ohne Lüfter (ein höherer Aufdruck auf der Platine gilt nicht). Hauptsicherung F1: 10 A, nicht 15 A. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen). J11 Pin 6 (5 V) liefert höchstens 0,4 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
 
 ## Technische Daten
 
