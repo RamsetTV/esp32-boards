@@ -1,0 +1,75 @@
+# Checks links, listed files, checksums and manufacturing data, and builds the ESPHome
+# configurations that were changed. Started by hand it checks every SHA256SUMS file.
+name: Check repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # a newer commit replaces the run of a pull request; every push to main is checked
+  group: check-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  files:
+    name: Links, files and checksums
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      # history without file contents; the scripts load only the files they need
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Check the files
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 .github/scripts/check_repo.py --base "$BASE"
+      - name: Select firmware builds
+        id: plan
+        if: ${{ !cancelled() && github.event_name != 'workflow_dispatch' }}
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 .github/scripts/firmware.py plan --base "$BASE"
+
+  firmware:
+    name: ${{ matrix.name }} (ESPHome ${{ matrix.esphome }})
+    needs: files
+    if: ${{ !cancelled() && needs.files.outputs.count > 0 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.files.outputs.builds) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github
+            ${{ matrix.folder }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install ESPHome
+        env:
+          ESPHOME_VERSION: ${{ matrix.esphome }}
+        run: pip install "esphome==$ESPHOME_VERSION"
+      - name: Build
+        env:
+          FOLDER: ${{ matrix.folder }}
+        run: python3 .github/scripts/firmware.py build "$FOLDER"
