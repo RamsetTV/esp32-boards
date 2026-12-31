@@ -71,8 +71,9 @@ V2.8.1 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (3)</b></summary>
+<summary><b>Known issues and limits of this revision (4)</b></summary>
 
+- **Main fuse F1:** a fuse of 7.5 A is used, not 15 A. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the transistor Q1 and the terminals above their limits (calculated for V2.8.4, which has the same current paths, not measured).
 - **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
 - **Only USB connected:** the level shifter is then supplied and drives the data line of an LED strip that has no supply.
 - **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
@@ -102,7 +103,7 @@ All values in this section are calculated from the board data, the schematic and
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 Checked before the last correction of the text printed on the board. Copper, solder mask, solder paste, holes and outline are identical to the checked files. All messages of the check have been evaluated; none of them requires a change to the board.</sub><br>
-<sub>*3 Calculated, not measured: 10 A in total and 5 A per output in a closed enclosure with 45 °C air inside; the margin is small.</sub><br>
+<sub>*3 Calculated, not measured: 6 A in total and 5 A per output in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Checked on an earlier state of V2.8.1; some small parts were moved slightly afterwards.</sub>
 
 </details>
@@ -110,8 +111,8 @@ All values in this section are calculated from the board data, the schematic and
 
 ## Currents
 
-- Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 10 A total, 5 A per output. J11 pin 6 (5 V) supplies at most 0.3 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
-- Fuses: main fuse F1 15 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
+- Calculated continuous ratings (design, not yet measured) in a closed enclosure (45 °C inside, ASA or ABS): 6 A total, 5 A per output (a higher value printed on the board does not apply). J11 pin 6 (5 V) supplies at most 0.3 A, J11 pin 1 (3.3 V) at most 0.1 A for external devices. Semiconductors keep 15 K below their limit, fuses follow the manufacturer's derating.
+- Fuses: main fuse F1 7.5 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
 - The values are calculated with little reserve at three places (output fuses, diode D12, ambient of the module). They are to be measured on the first build.
 
 **USB-C port J3:** it is intended only for installing the firmware. The capacitance at the port is about 56 µF (nominal value); USB 2.0 specifies at most 10 µF. A weak USB port can switch off briefly when the cable is plugged in.
@@ -159,7 +160,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - The thermal pad of the regulator follows the land pattern of the manufacturer. The ground vias sit next to the pad under the solder mask, not in the pad, and the pad is connected to the ground copper without thermal relief. By calculation the regulator runs about 10 K cooler than in V2.8.0 at a load of 1 A on the 5 V rail.
 - The protection diode against overvoltage at the supply is replaced by a type with a higher pulse rating, with new pads. <sub><sup>*7</sup></sub>
 - Lower on-resistance of the switching transistor Q1 of the reverse-polarity protection at the input J1 and a larger capacitor at its gate. The turn-on behaviour of the transistor must be measured on the first build. <sub><sup>*8</sup></sub>
-- The main fuse F1 stays 15 A. The fuse holder (XF-506P) is rated 15 A per contact, so with a 15 A fuse it runs at its limit; at the rated current of 10 A it is loaded to 67 %.
+- The main fuse F1 has a value of 7.5 A. The fuse holder (XF-506P) is rated 15 A per contact; at the rated current of 6 A it is loaded to 40 %.
 - Electrolytic capacitors with a longer rated life (5000 h) at the inputs of the regulators. <sub><sup>*9</sup></sub>
 - Firmware: the Wi-Fi transmit power stays at the default of the firmware (19.5 dBm). A build switch `WLED_TX_POWER` is added; a lower value is intended only after a measurement of the signal strength on the first build. <sub><sup>*10</sup></sub>
 - Lettering on the board in upper case letters with a new font and a new title block ("LED-CONTROLLER" and "MINI V2.8.1"). The logo on the top side is 20 % smaller and moved, so that it no longer covers pads. The GPIO table on the bottom side is set anew; before, the slotted pad of the fuse holder F2 cut through two of its lines. The designators of C8 and C9 are no longer printed. <sub><sup>*11</sup></sub>
@@ -297,8 +298,9 @@ Die V2.8.1 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (3)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (4)</b></summary>
 
+- **Hauptsicherung F1:** Es wird eine Sicherung mit 7,5 A eingesetzt, nicht 15 A. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Transistor Q1 und die Klemmen über ihre Grenzwerte (gerechnet für die V2.8.4, die dieselben Strompfade hat, nicht gemessen).
 - **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
 - **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat.
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
@@ -328,7 +330,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Geprüft vor der letzten Korrektur des Aufdrucks. Kupfer, Lötstopplack, Lotpaste, Bohrungen und Umriss sind mit den geprüften Dateien identisch. Alle Meldungen der Prüfung sind bewertet; keine erfordert eine Änderung der Platine.</sub><br>
-<sub>*3 Gerechnet, nicht gemessen: 10 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft; die Reserve ist klein.</sub><br>
+<sub>*3 Gerechnet, nicht gemessen: 6 A gesamt und 5 A je Ausgang im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Geprüft an einem früheren Stand der V2.8.1; einige kleine Bauteile sind danach geringfügig verschoben worden.</sub>
 
 </details>
@@ -336,8 +338,8 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Ströme
 
-- Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 10 A gesamt, 5 A je Ausgang. J11 Pin 6 (5 V) liefert höchstens 0,3 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
-- Sicherungen: Hauptsicherung F1 15 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
+- Gerechnete Dauerwerte (Entwurf, noch nicht gemessen) im geschlossenen Gehäuse (45 °C innen, ASA oder ABS): 6 A gesamt, 5 A je Ausgang (ein höherer Aufdruck auf der Platine gilt nicht). J11 Pin 6 (5 V) liefert höchstens 0,3 A, J11 Pin 1 (3,3 V) höchstens 0,1 A für fremde Geräte. Halbleiter halten 15 K Abstand zu ihrer Grenze, Sicherungen folgen dem Derating des Herstellers.
+- Sicherungen: Hauptsicherung F1 7,5 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
 - Die Werte sind an drei Stellen mit wenig Reserve gerechnet (Ausgangssicherungen, Diode D12, Umgebung des Moduls). Sie sind am ersten Aufbau zu messen.
 
 **USB-C-Anschluss J3:** Er dient nur dem Aufspielen der Firmware. Die Kapazität am Anschluss beträgt rund 56 µF (Nennwert); USB 2.0 nennt höchstens 10 µF. Ein schwacher USB-Anschluss kann beim Einstecken kurz abschalten.
@@ -385,7 +387,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Das Wärmepad des Reglers folgt dem Landmuster des Herstellers. Die Masse-Vias sitzen neben dem Pad unter dem Lötstopplack, nicht im Pad, und das Pad ist ohne Wärmefalle an die Massefläche angebunden. Laut Rechnung bleibt der Regler bei 1 A Last an der 5-V-Schiene etwa 10 K kühler als in der V2.8.0.
 - Die Schutzdiode gegen Überspannung an der Versorgung ist durch einen Typ mit höherer Impulsleistung ersetzt, mit neuen Pads. <sub><sup>*7</sup></sub>
 - Geringerer Durchlasswiderstand des Schalttransistors Q1 im Verpolschutz am Eingang J1 und ein größerer Kondensator an seinem Gate. Das Einschaltverhalten des Transistors ist am ersten Aufbau zu messen. <sub><sup>*8</sup></sub>
-- Die Hauptsicherung F1 bleibt bei 15 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; mit einer 15-A-Sicherung läuft er also an seiner Grenze. Beim Nennstrom von 10 A ist er zu 67 % belastet.
+- Die Hauptsicherung F1 hat einen Wert von 7,5 A. Der Sicherungshalter (XF-506P) ist für 15 A je Kontakt ausgelegt; beim Nennstrom von 6 A ist er zu 40 % belastet.
 - Elektrolytkondensatoren mit längerer Nennlebensdauer (5000 h) an den Reglereingängen. <sub><sup>*9</sup></sub>
 - Firmware: Die WLAN-Sendeleistung bleibt beim Standardwert der Firmware (19,5 dBm). Ein Build-Schalter `WLED_TX_POWER` kommt hinzu; ein niedrigerer Wert ist nur nach einer Messung der Signalstärke am ersten Aufbau vorgesehen. <sub><sup>*10</sup></sub>
 - Beschriftung auf der Platine in Großbuchstaben mit neuer Schrift und neuem Titelblock („LED-CONTROLLER“ und „MINI V2.8.1“). Das Logo auf der Oberseite ist 20 % kleiner und versetzt, sodass es keine Pads mehr überdeckt. Die GPIO-Tabelle auf der Unterseite ist neu gesetzt; vorher schnitt das Schlitzpad des Sicherungshalters F2 zwei ihrer Zeilen. Die Bezeichner von C8 und C9 sind nicht mehr gedruckt. <sub><sup>*11</sup></sub>

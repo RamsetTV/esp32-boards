@@ -71,8 +71,9 @@ V2.8.0 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (3)</b></summary>
+<summary><b>Known issues and limits of this revision (4)</b></summary>
 
+- **Main fuse F1:** a fuse of 7.5 A is used, not 15 A. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the transistor Q1 and the terminals above their limits (calculated for V2.8.4, not measured).
 - **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
 - **Only USB connected:** the level shifter is then supplied and drives the data line of an LED strip that has no supply.
 - **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
@@ -101,8 +102,8 @@ All values in this section are calculated from the board data, the schematic and
 
 ## Currents
 
-- Design value: 12 A in total through the input terminal J1 (for example 2 × 6 A at the outputs); main fuse F1 15 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
-- In a closed enclosure the heating limits the continuous current, not the copper. The calculation gives 9 to 12 A at a room temperature of 25 °C and 6 to 10 A at 35 °C. These values are an upper estimate and have not been measured.
+- Design value: 6 A in total through the input terminal J1, 5 A per output (a higher value printed on the board does not apply); main fuse F1 7.5 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
+- In a closed enclosure the heating limits the continuous current, not the copper. According to an estimate, 6 A are still possible at a room temperature of 35 °C. This has not been measured.
 
 ## Details
 
@@ -233,8 +234,9 @@ Die V2.8.0 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (3)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (4)</b></summary>
 
+- **Hauptsicherung F1:** Es wird eine Sicherung mit 7,5 A eingesetzt, nicht 15 A. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Transistor Q1 und die Klemmen über ihre Grenzwerte (gerechnet für die V2.8.4, nicht gemessen).
 - **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
 - **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat.
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
@@ -263,8 +265,8 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Ströme
 
-- Auslegungswert: 12 A gesamt über die Eingangsklemme J1 (zum Beispiel 2 × 6 A an den Ausgängen); Hauptsicherung F1 15 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
-- In einem geschlossenen Gehäuse begrenzt die Erwärmung den Dauerstrom, nicht das Kupfer. Die Rechnung ergibt 9 bis 12 A bei 25 °C Raumtemperatur und 6 bis 10 A bei 35 °C. Diese Werte sind eine obere Abschätzung und nicht gemessen.
+- Auslegungswert: 6 A gesamt über die Eingangsklemme J1, 5 A je Ausgang (ein höherer Aufdruck auf der Platine gilt nicht); Hauptsicherung F1 7,5 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
+- In einem geschlossenen Gehäuse begrenzt die Erwärmung den Dauerstrom, nicht das Kupfer. Nach einer Abschätzung sind 6 A auch bei 35 °C Raumtemperatur noch möglich. Das ist nicht gemessen.
 
 ## Einzelheiten
 
