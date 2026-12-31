@@ -101,7 +101,7 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 | USB 2.0 data lines passed through | ✅ |
 | USB 3 and SBU lines passed through <sub><sup>*5</sup></sub> | ✅ |
 | Overcurrent shutdown <sub><sup>*6</sup></sub> | ✅ |
-| Short-circuit shutdown in hardware <sub><sup>*7</sup></sub> | ✅ |
+| Switches off after a short circuit, in hardware <sub><sup>*7</sup></sub> | ✅ |
 | Overvoltage shutdown <sub><sup>*8</sup></sub> | ✅ |
 | Temperature shutdown <sub><sup>*9</sup></sub> | ✅ |
 | Wi-Fi (2.4 GHz) | ✅ |
@@ -117,7 +117,7 @@ The board with its seven heatsinks and its fan is designed for a continuous curr
 <sub>*4 The receptacle and the plug can both be the side of the power supply. Only one side may carry a supply voltage when the Smart Plug switches on.</sub><br>
 <sub>*5 Design target 5 Gbit/s (USB 3.2 Gen 1). The data rate has not been measured.</sub><br>
 <sub>*6 More than 5.15 A for longer than 1 s: shutdown by the firmware.</sub><br>
-<sub>*7 At 8 A (design value). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself.</sub><br>
+<sub>*7 At 8 A (design value). The measuring device switches off without the program flow of the firmware; the firmware sets the limit at the start. The Smart Plug does not limit the current, it switches off; the power supply has to limit its current itself. This is not a protection against a short circuit during operation: the switching transistor can be destroyed before; see the notes on operation on the page of the revision.</sub><br>
 <sub>*8 First stage at 22.5 V as delivered, with the setting "Allow more than 20 V" at 52.0 V, second independent stage in hardware at 52.35 to 56.04 V (calculated). The shutdown disconnects the device; it does not limit voltage spikes.</sub><br>
 <sub>*9 By the firmware at an estimated connector temperature of 70 °C, with one sensor at each connector (calculated).</sub><br>
 <sub>*10 Six pads for the first installation of the firmware: GND, 3V3, EN, IO9, RX, TX.</sub>
@@ -256,7 +256,7 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 | USB-2.0-Datenleitungen werden durchgeleitet | ✅ |
 | USB-3- und SBU-Leitungen werden durchgeleitet <sub><sup>*5</sup></sub> | ✅ |
 | Überstromabschaltung <sub><sup>*6</sup></sub> | ✅ |
-| Kurzschlussabschaltung in Hardware <sub><sup>*7</sup></sub> | ✅ |
+| Schaltet nach einem Kurzschluss ab, in Hardware <sub><sup>*7</sup></sub> | ✅ |
 | Überspannungsabschaltung <sub><sup>*8</sup></sub> | ✅ |
 | Temperaturabschaltung <sub><sup>*9</sup></sub> | ✅ |
 | WLAN (2,4 GHz) | ✅ |
@@ -272,7 +272,7 @@ Die Platine ist mit ihren sieben Kühlkörpern und ihrem Lüfter für einen Daue
 <sub>*4 Sowohl die Buchse als auch der Stecker kann die Seite des Netzteils sein. Beim Einschalten darf nur eine Seite eine Versorgungsspannung führen.</sub><br>
 <sub>*5 Entwurfsziel 5 Gbit/s (USB 3.2 Gen 1). Die Datenrate ist nicht gemessen.</sub><br>
 <sub>*6 Mehr als 5,15 A länger als 1 s: Abschaltung durch die Firmware.</sub><br>
-<sub>*7 Bei 8 A (Entwurfswert). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen.</sub><br>
+<sub>*7 Bei 8 A (Entwurfswert). Der Messbaustein schaltet ohne den Programmablauf der Firmware ab; die Firmware stellt den Grenzwert beim Start ein. Der Smart Plug begrenzt den Strom nicht, er schaltet ab; das Netzteil muss seinen Strom selbst begrenzen. Das ist kein Schutz gegen einen Kurzschluss im Betrieb: Der Schalttransistor kann vorher zerstört werden; siehe die Hinweise zum Betrieb auf der Seite der Fassung.</sub><br>
 <sub>*8 Erste Stufe im Lieferzustand bei 22,5 V, mit der Einstellung „Allow more than 20 V“ bei 52,0 V, zweite unabhängige Stufe in Hardware bei 52,35 bis 56,04 V (gerechnet). Die Abschaltung trennt das Gerät; sie begrenzt keine Spannungsspitzen.</sub><br>
 <sub>*9 Durch die Firmware bei einer geschätzten Temperatur der Steckverbinder von 70 °C, mit je einem Fühler an beiden Steckverbindern (gerechnet).</sub><br>
 <sub>*10 Sechs Flächen für die erste Installation der Firmware: GND, 3V3, EN, IO9, RX, TX.</sub>

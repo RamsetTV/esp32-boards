@@ -127,7 +127,7 @@ Design values, not measured. The thresholds and reactions are listed under [Prot
 | Hazard | Protection |
 |---|---|
 | Current too high | yes: switches off above 3.2 A after 1 s; needs the running firmware |
-| Short circuit during operation | yes, from 6.5 A, if the power supply limits its current, as USB Power Delivery supplies do |
+| Short circuit during operation | **no**: the Smart Plug switches off from 6.5 A, but the switching transistor can be destroyed before; see the notes on operation |
 | Voltage too high | yes: switches off from about 22.5 V. The device receives the higher voltage for the short time until then |
 | Hot connectors | yes: switches off at an estimated 70 °C; needs the running firmware |
 | Current from the device back into the power supply | only while the output is off. While it is on, current flows in both directions, within the same limits |
@@ -159,7 +159,7 @@ Only the designators of connectors, integrated circuits, measuring pads and the 
 | Event | Reaction (design values, not measured) |
 |---|---|
 | Overcurrent | more than 3.2 A for longer than 1 s: shutdown by the firmware |
-| Short circuit | from 6.5 A in either direction: the INA237 switches off through a hardware line and stores the fault; the firmware sets the limit at the start |
+| Short circuit | from 6.5 A in either direction: the INA237 switches off through a hardware line and stores the fault; the firmware sets the limit at the start. This does not protect the switching transistor, see the notes on operation |
 | Overvoltage, first stage | 22.5 V: INA237, through the same hardware line |
 | Overvoltage, second stage | 22.35 to 25.98 V (calculated, including tolerances): LM2903 with the voltage reference CJ431, one comparator for each side, independent of the firmware |
 | Overheating | shutdown by the firmware before 70 °C at a connector |
@@ -167,7 +167,7 @@ Only the designators of connectors, integrated circuits, measuring pads and the 
 | Crash of the firmware | the restarted program switches the output off at its very beginning, after about half a second (estimate); until then the hardware limits apply |
 | Firmware stands still while the output is on | a watchdog in the ESP32 with its own clock resets it after about 3 s, the output goes off; until then the hardware limits for current and voltage apply |
 
-The Smart Plug does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. With large capacitors in the power supply or without its current limit, a short circuit can damage the switch, which may then no longer disconnect; see the notes on operation. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
+The Smart Plug does not limit the current; it switches off. The power supply has to limit its current itself, as USB Power Delivery supplies do. Before the shutdown, the capacitors in the power supply discharge through the switch. A short circuit can therefore damage the switch, which may then no longer disconnect; see the notes on operation. The shutdown disconnects the device from the power supply. It does not limit voltage spikes. After a stored fault the output stays off until it is switched on again in Home Assistant or the connection is unplugged and plugged in again.
 
 </details>
 
@@ -178,7 +178,7 @@ The Smart Plug does not limit the current; it switches off. The power supply has
 
 - **Switching on:** The firmware is designed to switch on only while the input carries 5 V. If a higher voltage is already negotiated, for example after switching off in Home Assistant, switching on stays locked until the cable is unplugged and plugged in again. The power supply then starts at 5 V, the Smart Plug switches on, and the devices negotiate the higher voltage again. Sources with a fixed voltage above 5 V and without USB Power Delivery cannot be switched on.
 - **Short circuit before switching on:** the output switches on only at 5 V, and the measuring device checks the current quickly for the first 0.5 s. A short circuit that already exists therefore meets the lowest voltage of the power supply.
-- **Short circuit while the output is on:** the capacitors at the output of the power supply discharge through the switching transistor before the Smart Plug can switch off. The transistor can be destroyed and conduct permanently; the Smart Plug then no longer switches off. The risk increases with the voltage, with the capacitance at the output of the power supply and with the temperature. The capacitance limits stated here before were too high and have been withdrawn. New limits are being calculated.
+- **Short circuit while the output is on:** the Smart Plug does not protect against this. The capacitors at the output of the power supply discharge through the switching transistor before the Smart Plug can switch off. By calculation, the transistor stays within its limits in usual operation with a power supply of up to about 1500 µF at 20 V; this applies up to 60 °C on the board and with a cable of about 1 m, where the cable and the power supply together have at least 0.12 Ω. With a shorter or thicker cable the limit is lower. On a hot board and with unfavourable component tolerances it is much lower. Above the limit, a short circuit can destroy the transistor. The transistor can then conduct permanently, and the Smart Plug no longer switches off. All values are calculated, not measured.
 - **Not intended for EPR:** the devices negotiate the voltage directly, and the Smart Plug cannot prevent a voltage above 20 V (or 21 V with PPS). If the devices negotiate such a voltage, the Smart Plug switches off.
 - **Largest current:** the board is intended for power supplies and devices that agree on at most 3 A. With a cable rated for 5 A and a power supply above 60 W a device can draw more than 3 A; the Smart Plug then switches off.
 - **Adapter from receptacle to plug:** the USB Type-C specification does not define this kind of adapter. The Smart Plug adds a voltage drop to that of the cable, about 0.18 V at 3 A (calculated). Short cables are recommended for high currents.
@@ -387,7 +387,7 @@ Auslegungswerte, nicht gemessen. Die Schwellen und Reaktionen stehen unter „Sc
 | Gefahr | Schutz |
 |---|---|
 | Zu hoher Strom | ja: schaltet über 3,2 A nach 1 s ab; braucht die laufende Firmware |
-| Kurzschluss im Betrieb | ja, ab 6,5 A, wenn das Netzteil seinen Strom begrenzt, wie es Netzteile mit USB Power Delivery tun |
+| Kurzschluss im Betrieb | **nein**: Der Smart Plug schaltet ab 6,5 A ab, der Schalttransistor kann aber vorher zerstört werden; siehe die Hinweise zum Betrieb |
 | Zu hohe Spannung | ja: schaltet ab etwa 22,5 V ab. Bis dahin liegt die höhere Spannung für kurze Zeit am Gerät an |
 | Heiße Steckverbinder | ja: schaltet bei geschätzten 70 °C ab; braucht die laufende Firmware |
 | Strom vom Gerät zurück in das Netzteil | nur bei ausgeschaltetem Ausgang. Bei eingeschaltetem Ausgang fließt Strom in beide Richtungen, mit denselben Grenzen |
@@ -419,7 +419,7 @@ Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Sch
 | Ereignis | Reaktion (Entwurfswerte, nicht gemessen) |
 |---|---|
 | Überstrom | mehr als 3,2 A länger als 1 s: Abschaltung durch die Firmware |
-| Kurzschluss | ab 6,5 A in beiden Richtungen: Der INA237 schaltet über eine Hardware-Leitung ab und speichert die Störung; die Firmware stellt den Grenzwert beim Start ein |
+| Kurzschluss | ab 6,5 A in beiden Richtungen: Der INA237 schaltet über eine Hardware-Leitung ab und speichert die Störung; die Firmware stellt den Grenzwert beim Start ein. Das schützt den Schalttransistor nicht, siehe die Hinweise zum Betrieb |
 | Überspannung, erste Stufe | 22,5 V: INA237, über dieselbe Hardware-Leitung |
 | Überspannung, zweite Stufe | 22,35 bis 25,98 V (gerechnet, mit Toleranzen): LM2903 mit der Spannungsreferenz CJ431, ein Komparator je Seite, unabhängig von der Firmware |
 | Übertemperatur | Abschaltung durch die Firmware vor 70 °C an einem Steckverbinder |
@@ -427,7 +427,7 @@ Auf der Platine sind nur die Bezeichner der Steckverbinder, der integrierten Sch
 | Absturz der Firmware | das neu gestartete Programm schaltet den Ausgang ganz am Anfang aus, nach etwa einer halben Sekunde (geschätzt); bis dahin gelten die Grenzen der Hardware |
 | Stillstand der Firmware bei eingeschaltetem Ausgang | ein Watchdog im ESP32 mit eigenem Takt setzt ihn nach etwa 3 s zurück, der Ausgang geht aus; bis dahin gelten die Hardwaregrenzen für Strom und Spannung |
 
-Der Smart Plug begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Bei großen Kondensatoren im Netzteil oder ohne dessen Strombegrenzung kann ein Kurzschluss den Schalter beschädigen, der dann möglicherweise nicht mehr trennt; siehe die Hinweise zum Betrieb. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
+Der Smart Plug begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seinen Strom selbst begrenzen, wie es Netzteile mit USB Power Delivery tun. Vor der Abschaltung entladen sich die Kondensatoren im Netzteil über den Schalter. Ein Kurzschluss kann den Schalter deshalb beschädigen, der dann möglicherweise nicht mehr trennt; siehe die Hinweise zum Betrieb. Die Abschaltung trennt das Gerät vom Netzteil. Sie begrenzt keine Spannungsspitzen. Nach einer gespeicherten Störung bleibt der Ausgang aus, bis er in Home Assistant wieder eingeschaltet oder die Verbindung aus- und wieder eingesteckt wird.
 
 </details>
 
@@ -438,7 +438,7 @@ Der Smart Plug begrenzt den Strom nicht, er schaltet ab. Das Netzteil muss seine
 
 - **Einschalten:** Die Firmware soll nur einschalten, solange am Eingang 5 V anliegen. Ist bereits eine höhere Spannung ausgehandelt, zum Beispiel nach dem Ausschalten in Home Assistant, bleibt das Einschalten gesperrt, bis das Kabel aus- und wieder eingesteckt wird. Das Netzteil beginnt dann mit 5 V, der Smart Plug schaltet ein, und die Geräte handeln die höhere Spannung neu aus. Quellen mit einer festen Spannung über 5 V ohne USB Power Delivery lassen sich nicht einschalten.
 - **Kurzschluss vor dem Einschalten:** Der Ausgang schaltet nur bei 5 V ein, und der Messbaustein prüft den Strom in den ersten 0,5 s schnell. Ein schon bestehender Kurzschluss trifft deshalb auf die niedrigste Spannung des Netzteils.
-- **Kurzschluss bei eingeschaltetem Ausgang:** Die Kondensatoren am Ausgang des Netzteils entladen sich über den Schalttransistor, bevor der Smart Plug abschalten kann. Der Transistor kann dabei zerstört werden und dauerhaft leiten; der Smart Plug schaltet dann nicht mehr ab. Die Gefahr steigt mit der Spannung, mit der Kapazität am Ausgang des Netzteils und mit der Temperatur. Die bisher hier genannten Grenzen für die Kapazität waren zu hoch und sind zurückgenommen. Neue Grenzen werden berechnet.
+- **Kurzschluss bei eingeschaltetem Ausgang:** Davor schützt der Smart Plug nicht. Die Kondensatoren am Ausgang des Netzteils entladen sich über den Schalttransistor, bevor der Smart Plug abschalten kann. Nach der Rechnung bleibt der Transistor im üblichen Betrieb mit einem Netzteil bis etwa 1500 µF bei 20 V innerhalb seiner Grenzen; das gilt bis 60 °C auf der Platine und mit einem Kabel von etwa 1 m, wobei Kabel und Netzteil zusammen mindestens 0,12 Ω haben. Bei kürzerem oder dickerem Kabel liegt die Grenze niedriger. Auf einer heißen Platine und bei ungünstigen Bauteiltoleranzen liegt sie deutlich niedriger. Oberhalb der Grenze kann ein Kurzschluss den Transistor zerstören. Der Transistor kann danach dauerhaft leiten, und der Smart Plug schaltet nicht mehr ab. Alle Werte sind gerechnet, nicht gemessen.
 - **Nicht für EPR vorgesehen:** Die Geräte handeln die Spannung direkt aus, und der Smart Plug kann eine Spannung über 20 V (bei PPS 21 V) nicht verhindern. Handeln die Geräte eine solche Spannung aus, schaltet der Smart Plug ab.
 - **Größter Strom:** Die Platine ist für Netzteile und Geräte vorgesehen, die höchstens 3 A vereinbaren. Mit einem Kabel für 5 A und einem Netzteil über 60 W kann ein Gerät mehr als 3 A aufnehmen; der Smart Plug schaltet dann ab.
 - **Zwischenstück von Buchse auf Stecker:** Die USB-Type-C-Spezifikation sieht ein solches Zwischenstück nicht vor. Der Smart Plug verursacht einen Spannungsabfall zusätzlich zu dem des Kabels, etwa 0,18 V bei 3 A (gerechnet). Bei hohen Strömen sind kurze Kabel empfehlenswert.
