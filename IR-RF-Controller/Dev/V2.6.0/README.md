@@ -284,6 +284,8 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 - ESD protection diode at the 3.5 mm socket for an external infrared transmitter.
 - Changed GPIO assignment, see the table below.
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -581,6 +583,8 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 - Erweiterungsanschluss J4 neu belegt: 3,3 V, GND, TX (GPIO1), IO36 (über JP1), GND. Jeder Signalstift und der 3,3-V-Stift haben eine ESD-Schutzdiode. Der 3,3-V-Stift wird über eine rückstellende Sicherung (200 mA Haltestrom) versorgt.
 - ESD-Schutzdiode an der 3,5-mm-Buchse für einen externen Infrarot-Sender.
 - Geänderte GPIO-Belegung, siehe die Tabelle unten.
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

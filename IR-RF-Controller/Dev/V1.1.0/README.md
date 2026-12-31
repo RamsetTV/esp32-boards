@@ -153,6 +153,8 @@ What can be done:
 </details>
 <!-- /checks -->
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -320,6 +322,8 @@ Was getan werden kann:
 
 </details>
 <!-- /checks -->
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

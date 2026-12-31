@@ -150,6 +150,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - One track of the isolated DMX ground (GND_ISO) is wider (0.61 mm instead of 0.51 mm).
 - The circuit, the parts and their positions are the same as in V2.6.0.
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -314,6 +316,8 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung
 - Größere Pads an der Abschirmung der USB-C-Buchse J1 und an den Haltestiften des Schalters SW2, sodass der Restring mindestens 0,254 mm beträgt.
 - Eine Leiterbahn der isolierten DMX-Masse (GND_ISO) ist breiter (0,61 mm statt 0,51 mm).
 - Die Schaltung, die Bauteile und ihre Lage sind dieselben wie bei der V2.6.0.
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

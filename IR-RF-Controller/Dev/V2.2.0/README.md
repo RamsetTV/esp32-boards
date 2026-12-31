@@ -142,6 +142,8 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 
 - The version label on the board is changed. Apart from this label, the manufacturing data agree with those of V2.1.0.
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -297,6 +299,8 @@ Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe 
 ## Änderungen gegenüber der V2.1.0
 
 - Der Versionsaufdruck auf der Platine ist geändert. Abgesehen von diesem Aufdruck stimmen die Fertigungsdaten mit denen der V2.1.0 überein.
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

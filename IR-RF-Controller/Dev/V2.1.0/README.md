@@ -128,6 +128,8 @@ What can be done on a board of this revision:
 - The 3.5 mm socket is moved 2.1 mm toward the board edge.
 - The power LED can be switched off and dimmed by the ESP32 (transistor Q3 at GPIO2; R3 is changed back to 1 kΩ).
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -271,6 +273,8 @@ Was an einer Platine dieser Fassung getan werden kann:
 - Der Infrarot-Empfänger ist versetzt.
 - Die 3,5-mm-Buchse ist um 2,1 mm zum Platinenrand hin versetzt.
 - Die Betriebs-LED lässt sich über den ESP32 abschalten und dimmen (Transistor Q3 an GPIO2; R3 ist wieder 1 kΩ).
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

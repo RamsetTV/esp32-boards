@@ -303,6 +303,8 @@ Circuit, parts, part positions, pin assignment, enclosure and the outline of the
 
 </details>
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -626,6 +628,8 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Pla
 <sub>*2 Nach Angabe von JLCPCB soll ein Schlitz mindestens doppelt so lang wie breit sein. Die Breite von 0,9 mm steht in der Zeichnung des Schalters; die Zeichnung zeigt eine Länge von 1,5 mm. Die Metalllaschen sind 0,4 mm × 1,0 mm groß (Zeichnung). Die sechs Kontaktstifte halten den Schalter in seiner Lage; in Richtung der Schlitze lässt er sich vor dem Löten um etwa 0,23 mm statt etwa 0,20 mm je Seite verschieben (gerechnet mit den Nennmaßen).</sub>
 
 </details>
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

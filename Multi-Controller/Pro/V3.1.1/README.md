@@ -321,6 +321,8 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 </details>
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -662,6 +664,8 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 <sub>*5 Aus dem Layout gerechnet: Das Kupfer des PoE-Eingangs hält mindestens 3 mm Abstand zur Masse, außer wo die Bauteile einen kleineren Abstand vorgeben (Stifte der RJ45-Buchse zum Schirm etwa 2,1 mm, Pads des Kondensators C24 über der Trennung 2,4 mm).</sub>
 
 </details>
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 

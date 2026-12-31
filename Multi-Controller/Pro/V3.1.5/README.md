@@ -281,6 +281,8 @@ Pin assignment, outline of the board and position of all connectors are the same
 
 </details>
 
+**Accessories:** the axes of the antenna connector J6 and the 3.5 mm socket J7 are 8.89 mm apart. The foot of the antenna at J6 and the plug at J7 may therefore have a diameter of at most 17.5 mm together, for example 10 mm and 7.5 mm. The value is calculated from the drill data of this revision.
+
 ## Files
 
 | Folder | Content |
@@ -587,6 +589,8 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 Pin-Belegung, Umriss der Platine und Lage aller Anschlüsse sind dieselben wie bei der V3.1.4. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die Änderungen der [V3.1.4](../V3.1.4/README.md#deutsch) und der Fassungen davor.
 
 </details>
+
+**Zubehör:** Die Achsen der Antennenbuchse J6 und der 3,5-mm-Buchse J7 liegen 8,89 mm auseinander. Der Fuß der Antenne an J6 und der Stecker an J7 dürfen deshalb zusammen höchstens 17,5 mm Durchmesser haben, zum Beispiel 10 mm und 7,5 mm. Der Wert ist aus den Bohrdaten dieser Fassung gerechnet.
 
 ## Dateien
 
