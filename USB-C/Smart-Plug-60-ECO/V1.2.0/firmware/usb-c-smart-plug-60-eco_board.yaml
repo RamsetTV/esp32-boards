@@ -91,9 +91,10 @@ usbc_smart_plug:
     # current: 85 - chip_error - k0 - (t_self + k1) x (1.025 x I)^2, 74 degree C without load, 58 at 3.2 A. It stays
     # above the temperature at which the rule above switches off, so it only acts if this rule fails. Calculated.
     t_hw: 85.0
-    # INA237 conversion: bus, shunt and temperature 1052 us each, average of 4. Source: short-circuit design (2026-12-20).
-    # A short circuit at 20 V stays inside the safe operating area with it (calculated, source capacitors up to 4700 uF).
-    adc_config: 0xFB69
+    # INA237 conversion: shunt 4120 us, bus 280 us, temperature 150 us, no average (since 1.1.2). A short circuit is switched off
+    # after the capacitors of the source have discharged. A switch-off during the discharge would interrupt a high current, which
+    # raises the voltage at the input. Calculated, not measured.
+    adc_config: 0xF7D0
     # Switch-on check: 500 ms with fast conversion of the shunt voltage (280 us, register AAE8h). Source: ECO plan 14.5
     on_check: 500
     # ---- Only on this board ----

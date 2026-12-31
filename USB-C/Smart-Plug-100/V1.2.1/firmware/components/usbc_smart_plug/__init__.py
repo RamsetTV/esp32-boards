@@ -63,7 +63,7 @@ LIMITS = {
     "chip_line": LINE_SCHEMA,
     "cold_line": LINE_SCHEMA,
     # 1052 us per value with an average of 4, or 4120 us shunt / 280 us bus / 150 us temperature
-    "adc_config": cv.All(cv.hex_uint16_t, cv.one_of(0xFB69, 0xF7D0)),
+    "adc_config": cv.All(cv.hex_uint16_t, cv.one_of(0xFB69, 0xF7D0, 0xF790)),
     "on_check": cv.int_range(100, 1000),
     "drop_ohm": _number(0, 0.1),
 }

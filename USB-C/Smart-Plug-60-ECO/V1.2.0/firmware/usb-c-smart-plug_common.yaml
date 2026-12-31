@@ -39,7 +39,8 @@
 # =====================================================================
 
 substitutions:
-  firmware_version: "1.1.0"    # 1.0.0: first version; 1.1.0: after three switch-offs by temperature the output stays off
+  # 1.1.1: "Switch on only at 5 V" is on as delivered; 1.1.2: other measuring times of the INA237 for the short-circuit switch-off
+  firmware_version: "1.1.2"    # 1.0.0: first version; 1.1.0: after three switch-offs by temperature the output stays off
 
 esphome:
   name: ${name}

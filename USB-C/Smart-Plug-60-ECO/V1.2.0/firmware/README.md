@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-This folder contains the ESPHome configuration for the USB-C Smart Plug 60 ECO, revision V1.2.0. **Firmware 1.1.0:** the output no longer switches on and off without end when a connector becomes too warm. The other protection functions are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
+This folder contains the ESPHome configuration for the USB-C Smart Plug 60 ECO, revision V1.2.0. **Firmware 1.1.2:** a short circuit during operation is switched off only after most of the charge of the capacitors in the power supply has flowed off, which reduces the load on the switching transistor (calculated). **Firmware 1.1.0:** the output no longer switches on and off without end when a connector becomes too warm. The other protection functions are unchanged. The firmware switches the USB-C connection from Home Assistant, measures voltage, current and power, and switches off on overcurrent, short circuit, overvoltage and overtemperature.
 
 **Status:** this revision has the status design. The configuration passes the check `esphome config`, and the ready-made image was compiled with ESPHome 2026.12.2. The protection logic was simulated on a computer. **The firmware has not been tested on real hardware.** All limits are calculated and have to be checked on the first board (section "Notes for the first board").
 
@@ -110,7 +110,7 @@ The first run should use a laboratory power supply with current limit. The follo
 
 # Firmware für USB-C Smart Plug 60 ECO V1.2.0
 
-Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 60 ECO, Fassung V1.2.0. **Firmware 1.1.0:** Der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die übrigen Schutzfunktionen sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
+Dieser Ordner enthält die ESPHome-Konfiguration für den USB-C Smart Plug 60 ECO, Fassung V1.2.0. **Firmware 1.1.2:** Ein Kurzschluss im Betrieb wird erst abgeschaltet, wenn der größte Teil der Ladung aus den Kondensatoren des Netzteils abgeflossen ist; das belastet den Schalttransistor weniger (gerechnet). **Firmware 1.1.0:** Der Ausgang schaltet nicht mehr endlos aus und ein, wenn eine Steckstelle zu warm wird. Die übrigen Schutzfunktionen sind unverändert. Die Firmware schaltet die USB-C-Verbindung aus Home Assistant, misst Spannung, Strom und Leistung und schaltet bei Überstrom, Kurzschluss, Überspannung und Übertemperatur ab.
 
 **Status:** Diese Fassung hat den Status Design. Die Konfiguration besteht die Prüfung `esphome config`, und das fertige Abbild wurde mit ESPHome 2026.12.2 gebaut. Die Schutzlogik wurde am Rechner simuliert. **Die Firmware wurde nicht auf echter Hardware getestet.** Alle Grenzwerte sind gerechnet und müssen an der ersten Platine geprüft werden (Abschnitt „Hinweise für die erste Platine“).
 
