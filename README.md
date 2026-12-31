@@ -140,7 +140,7 @@ Feedback, bug reports and build experience are equally valuable.
 
 ## Licence
 
-All content is licensed under [CC BY-NC-SA 4.0](LICENSE). You may build, change and share it if you name the author and use the same licence. **Commercial use is not permitted.**
+All content is licensed under [CC BY-NC-SA 4.0](LICENSE). You may build, change and share it if you name the author and use the same licence. **Commercial use is not permitted.** Commercial use and sale are possible only by arrangement with me. Enquiries are welcome, for example as an [issue](https://github.com/RamsetTV/esp32-boards/issues).
 
 The 3D views of the boards (`*_3d*.png`) are rendered with part models of the KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and with simple bodies drawn from the datasheets. The credit for the KiCad library is given voluntarily.
 
@@ -316,7 +316,7 @@ Rückmeldungen, Fehlerberichte und Erfahrungen aus dem Nachbau sind ebenso wertv
 
 ## Lizenz
 
-Alle Inhalte stehen unter der Lizenz [CC BY-NC-SA 4.0](LICENSE). Die Inhalte dürfen nachgebaut, geändert und weitergegeben werden, wenn der Verfasser genannt und dieselbe Lizenz verwendet wird. **Eine kommerzielle Nutzung ist nicht erlaubt.**
+Alle Inhalte stehen unter der Lizenz [CC BY-NC-SA 4.0](LICENSE). Die Inhalte dürfen nachgebaut, geändert und weitergegeben werden, wenn der Verfasser genannt und dieselbe Lizenz verwendet wird. **Eine kommerzielle Nutzung ist nicht erlaubt.** Gewerbliche Nutzung und Verkauf sind nur nach Absprache mit mir möglich. Anfragen sind willkommen, zum Beispiel als [Issue](https://github.com/RamsetTV/esp32-boards/issues).
 
 Die 3D-Ansichten der Platinen (`*_3d*.png`) sind mit Bauteilmodellen der KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und mit einfachen Körpern nach Datenblatt gerendert. Der Hinweis auf die KiCad-Bibliothek erfolgt freiwillig.
 
