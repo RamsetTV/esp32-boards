@@ -1,4 +1,4 @@
-<img src="../images/banner/ir-rf-controller.jpg" width="100%" alt="IR-RF-Controller, picture: preview of the new board V2.9.0 from the design">
+<img src="../images/banner/ir-rf-controller.jpg" width="100%" alt="IR-RF-Controller, picture: 3D view of V2.9.0">
 
 # IR-RF-Controller
 
@@ -6,16 +6,16 @@
 
 The IR-RF-Controller controls devices by radio (433 and 868 MHz) and by infrared. It is operated from Home Assistant. The firmware is ESPHome.
 
-## New board, in planning
+## Current board
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="../images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller V2.9.0, preview from the design"><br>
-<b>IR-RF-Controller V2.9.0</b><br>
-<img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br>
+<a href="V2.9.0/README.md"><img src="../images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller V2.9.0"></a><br>
+<b><a href="V2.9.0/README.md">IR-RF-Controller V2.9.0</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Radio (433 and 868 MHz) and infrared with 8 LEDs, soldered ESP32 module, supply through USB-C, 56 x 50 mm. No DMX512, no relay and no expansion header.<br>
-<sub>The picture is a preview from the design and can still change. The board is not tested in hardware. Its files follow with the publication.</sub>
+<sub>Newest revision: V2.9.0, with schematic, manufacturing data, firmware and enclosure. The board is not tested in hardware.</sub>
 </td>
 </tr>
 </table>
@@ -81,16 +81,16 @@ The board files are licensed under CC BY-NC-SA 4.0 (see the [main page](../READM
 
 Der IR-RF-Controller steuert Geräte über Funk (433 und 868 MHz) und über Infrarot. Er wird aus Home Assistant bedient. Die Firmware ist ESPHome.
 
-## Neue Platine, in Planung
+## Aktuelle Platine
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="../images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller V2.9.0, preview from the design"><br>
-<b>IR-RF-Controller V2.9.0</b><br>
-<img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br>
+<a href="V2.9.0/README.md#deutsch"><img src="../images/tiles/ir-rf-controller.jpg" width="100%" alt="3D: IR-RF-Controller V2.9.0"></a><br>
+<b><a href="V2.9.0/README.md#deutsch">IR-RF-Controller V2.9.0</a></b><br>
+<img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Funk (433 und 868 MHz) und Infrarot mit 8 LEDs, aufgelötetes ESP32-Modul, Versorgung über USB-C, 56 x 50 mm. Kein DMX512, kein Relais und kein Erweiterungsanschluss.<br>
-<sub>Das Bild ist eine Vorschau aus dem Entwurf und kann sich noch ändern. Die Platine ist nicht in Hardware getestet. Ihre Dateien folgen mit der Veröffentlichung.</sub>
+<sub>Neueste Fassung: V2.9.0, mit Schaltplan, Fertigungsdaten, Firmware und Gehäuse. Die Platine ist nicht in Hardware getestet.</sub>
 </td>
 </tr>
 </table>

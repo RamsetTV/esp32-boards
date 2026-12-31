@@ -7,7 +7,7 @@
 The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrared and by DMX512. It is operated from Home Assistant. The firmware is ESPHome. The ESP32 DevKitC module (38 pins) is plugged into socket strips on the board. The board is supplied with 5 V through USB-C. From revision V2.6.0 the board has separate DMX ports for input and output.
 
 > [!WARNING]
-> **Discontinued.** The Dev is no longer developed and is not recommended for new builds. The successor with a soldered ESP32-S3 module, LAN and PoE is the [Multi-Controller Pro](../../Multi-Controller/Pro/README.md). A new, smaller IR-RF-Controller without DMX512 is in planning. The files of the revisions V1.1.0 to V2.8.3 stay online.
+> **Discontinued.** The Dev is no longer developed and is not recommended for new builds. The successor with a soldered ESP32-S3 module, LAN and PoE is the [Multi-Controller Pro](../../Multi-Controller/Pro/README.md). A smaller board without DMX512, relay and expansion header is the [IR-RF-Controller V2.9.0](../V2.9.0/README.md). The files of the revisions V1.1.0 to V2.8.3 stay online.
 >
 > **Prototype, work in progress.** Only revision V1.1.0 is verified in hardware (partly), see the [page of V1.1.0](V1.1.0/README.md#known-issues). All newer revisions have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
 
@@ -149,7 +149,7 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 
 > **⚠️ Warnung**
 >
-> **Eingestellt.** Die Dev wird nicht mehr weiterentwickelt und ist für Neubauten nicht empfohlen. Der Nachfolger mit aufgelötetem ESP32-S3-Modul, LAN und PoE ist der [Multi-Controller Pro](../../Multi-Controller/Pro/README.md#deutsch). Ein neuer, kleinerer IR-RF-Controller ohne DMX512 ist in Planung. Die Dateien der Fassungen V1.1.0 bis V2.8.3 bleiben online.
+> **Eingestellt.** Die Dev wird nicht mehr weiterentwickelt und ist für Neubauten nicht empfohlen. Der Nachfolger mit aufgelötetem ESP32-S3-Modul, LAN und PoE ist der [Multi-Controller Pro](../../Multi-Controller/Pro/README.md#deutsch). Eine kleinere Platine ohne DMX512, Relais und Erweiterungsanschluss ist der [IR-RF-Controller V2.9.0](../V2.9.0/README.md#deutsch). Die Dateien der Fassungen V1.1.0 bis V2.8.3 bleiben online.
 >
 > **Prototyp, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise), siehe die [Seite der V1.1.0](V1.1.0/README.md#bekannte-fehler). Alle neueren Fassungen haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
 

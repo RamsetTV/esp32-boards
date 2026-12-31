@@ -1,0 +1,814 @@
+# =====================================================================
+#  Board: IR-RF-Controller V2.9.0, ESP32-S3-MINI-1-N8 soldered on the board, supply through USB-C
+#  Framework: ESP-IDF. Needs ESPHome 2026.12.0 or newer. Compiled with ESPHome 2026.12.2.
+#
+#  Status: Design. The firmware has not been run on this board revision. The pin assignment is taken from the
+#  schematic of revision V2.9.0.
+#
+#  Functions:
+#   - CC1101 radio modules for 433 MHz (E07-400MM10S) and 868 MHz (E07-900MM10S): transmit and
+#     receive, learning and playback from Home Assistant (ir_rf_proxy), with a limit of the air time per hour
+#     (own component rf_tx_limit).
+#   - Infrared transmitter (eight LEDs and a jack for an external IR emitter) with a limit of the send time and a
+#     current limiter that is switched on only while a code is sent (own component ir_tx_limit).
+#   - Infrared receiver (TSOP4838). 12 memory slots for codes that are learned on the board.
+#   - Push button, power LED and status LED. Both LEDs can be dimmed by the ESP32-S3.
+#   - Bluetooth proxy for Home Assistant.
+#   - Thermal safety net for the Wi-Fi transmit power (package wlan_sicherheitsnetz.yaml).
+#
+#  Pin assignment (ESP32-S3-MINI-1 module U12; net names as in the schematic):
+#
+#   GPIO | Net         | Function
+#   -----+-------------+-----------------------------------------------------------------
+#     0  | BOOT        | BOOT button SW2. Strapping pin. Not used.
+#     1  | IR_RX       | Infrared receiver (TSOP4838)
+#     2  | GDO2_433    | 433 MHz module, GDO2 = receive data
+#     4  | CS_433      | Chip select of the 433 MHz module
+#     5  | MOSI        | SPI MOSI of both radio modules
+#     6  | BTN         | Push button SW1, pressed = low
+#     7  | GDO0_868    | 868 MHz module, GDO0 = transmit data
+#    13  | IR_FLT      | Fault output of the current limiter U14 (open drain, low = switched off)
+#    14  | IR_EN       | Enable input of the current limiter U14, pull-down R12
+#    15  | GDO2_868    | 868 MHz module, GDO2 = receive data
+#    16  | CS_868      | Chip select of the 868 MHz module
+#    19  | USB_DN      | USB D-
+#    20  | USB_DP      | USB D+
+#    38  | LED_S1      | Status LED
+#    40  | MISO        | SPI MISO of both radio modules
+#    41  | SCK         | SPI clock of both radio modules
+#    42  | GDO0_433    | 433 MHz module, GDO0 = transmit data
+#    43  | U0TX        | UART0 TX (test point). The boot ROM writes its messages here at 115200 baud.
+#    44  | U0RX        | UART0 RX (test point)
+#    47  | IR_TX       | Infrared transmitter, transistor Q1
+#    48  | LED_W       | Power LED (white) through transistor Q3
+# =====================================================================
+
+substitutions:
+  name: ir-rf-controller
+  friendly_name: IR-RF-Controller
+
+packages:
+  # Thermal safety net. The threshold is taken from the Multi-Controller Pro V3.1.5 and has to be confirmed for this
+  # board on the first sample.
+  wlan_netz: !include
+    file: wlan_sicherheitsnetz.yaml
+    vars: {temp_grenze_wlan: "81", wlan_leistung_qdbm: "82"}
+
+esphome:
+  name: ${name}
+  min_version: 2026.12.0    # older versions do not transmit with "gdo0_pin" in the component cc1101
+  friendly_name: ${friendly_name}
+  project:
+    name: esp32-boards.ir-rf-controller
+    version: "2.9.0"
+  # A CC1101 keeps its state while the ESP32 restarts. Before every regular restart (also after an OTA update) both
+  # radio modules therefore leave transmit mode.
+  on_shutdown:
+    then:
+      - cc1101.set_idle: cc433
+      - cc1101.set_idle: cc868
+
+esp32:
+  board: esp32-s3-devkitc-1          # module ESP32-S3-MINI-1-N8 (8 MB flash, no PSRAM)
+  flash_size: 8MB
+  cpu_frequency: 160MHz
+  framework:
+    type: esp-idf
+
+external_components:
+  # Own components (folder components next to this file): early reset of the radio modules, limits of the infrared send time and of the air time.
+  - source:
+      type: local
+      path: components
+    components: [cc1101_early_reset, ir_tx_limit, rf_tx_limit]
+
+# The log goes to the USB-C socket (USB_SERIAL_JTAG) and through the network.
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+
+# The keys and the network data are added by the file that includes this one.
+api:
+  # No restart without a connection (default of ESPHome: 15min).
+  reboot_timeout: 0s
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+    # The main loop stops during an update. The enable pulse of the infrared LEDs ends without the processor (at most 1 s).
+
+wifi:
+  # No restart without a Wi-Fi connection (default of ESPHome: 15min). The firmware keeps trying to connect.
+  reboot_timeout: 0s
+  ap:
+    ssid: "IR-RF-Controller Setup"
+  output_power: 20.5dB
+  power_save_mode: LIGHT
+
+captive_portal:
+
+# ---------------------------------------------------------------------
+#  Bluetooth proxy (passes BLE devices in the room on to Home Assistant)
+# ---------------------------------------------------------------------
+esp32_ble_tracker:
+  # Half of the time is left for Wi-Fi: less heat in the small enclosure.
+  scan_parameters:
+    active: true
+    interval: 320ms
+    window: 160ms
+
+bluetooth_proxy:
+  active: true
+
+# ---------------------------------------------------------------------
+#  Outputs
+# ---------------------------------------------------------------------
+output:
+  # Power LED LED1 (white), switched by transistor Q3 from GPIO48.
+  - platform: ledc
+    id: power_led_output
+    pin: GPIO48
+    frequency: 1000Hz
+  # Status LED S1. It shows the status of the device (see "light" below). Its brightness is limited
+  # with the number "Status LED S1 brightness".
+  - platform: ledc
+    id: led_s1_output
+    pin: GPIO38
+    frequency: 1000Hz
+
+# ---------------------------------------------------------------------
+#  Settings (in Home Assistant under "Configuration" of the device)
+# ---------------------------------------------------------------------
+number:
+  # How often a stored code is sent per key press. 1 suits most devices (Samsung, LG, NEC ...),
+  # Sony devices need 3. For toggle keys (on/off) do not set it higher than necessary.
+  - platform: template
+    name: "IR repeats"
+    id: ir_repeats
+    icon: mdi:repeat
+    entity_category: config
+    mode: box
+    min_value: 1
+    max_value: 5
+    step: 1
+    initial_value: 1
+    restore_value: true
+    optimistic: true
+
+  # ---- Brightness of status LED S1 ----
+  # Upper limit of the PWM level of S1. It applies to the status indication and to manual switching.
+  - platform: template
+    name: "Status LED S1 brightness"
+    id: led_s1_brightness
+    icon: mdi:brightness-6
+    entity_category: config
+    unit_of_measurement: "%"
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 100
+    restore_value: true
+    optimistic: true
+    on_value:
+      - output.set_max_power:
+          id: led_s1_output
+          max_power: !lambda "return x / 100.0f;"
+
+# ---- Selectors ----
+select:
+  # Memory slot used by "Learn IR" and "Clear IR slot"
+  - platform: template
+    name: "IR slot"
+    id: ir_slot
+    icon: mdi:numeric
+    entity_category: config
+    options: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]
+    initial_option: "1"
+    optimistic: true
+
+light:
+  # Power LED (white), can be switched and dimmed
+  - platform: monochromatic
+    name: "Power LED"
+    id: power_led
+    output: power_led_output
+    restore_mode: RESTORE_DEFAULT_ON
+    default_transition_length: 0s
+    icon: mdi:led-on
+  # Status LED S1: blinks on network problems, on warnings and while Home Assistant is not connected, off = everything in order.
+  # While no problem is shown, it can be switched like a normal light.
+  - platform: status_led
+    name: "Status LED S1"
+    id: led_s1
+    output: led_s1_output
+    restore_mode: ALWAYS_OFF
+
+button:
+  # Buttons with a fixed infrared code can be added here, for example with remote_transmitter.transmit_nec
+  # (transmitter_id: ir_tx). Other devices are learned with the block "Learn IR codes on the board" below.
+
+  # ===== Learn IR codes on the board =====
+  # 1. Select "IR slot".  2. Press "Learn IR".  3. Point the remote control at receiver U5 from
+  # 20-50 cm and press the key ONCE BRIEFLY. "IR learn status" shows the result. The code stays on the board
+  # (also after a restart and a firmware update) and is sent with "IR key <slot>".
+  - platform: template
+    name: "Learn IR"
+    icon: mdi:record-rec
+    entity_category: config
+    on_press:
+      - script.execute: ir_learn
+  - platform: template
+    name: "Clear IR slot"
+    icon: mdi:delete-outline
+    entity_category: config
+    on_press:
+      - lambda: |-
+          const int idx = id(ir_slot).active_index().value_or(0);
+          id(ir_memory)[idx * 201] = 0;
+          char b[48];
+          snprintf(b, sizeof(b), "Slot %d cleared", idx + 1);
+          id(ir_status).publish_state(b);
+  - platform: template
+    name: "IR key 01"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 1 }
+  - platform: template
+    name: "IR key 02"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 2 }
+  - platform: template
+    name: "IR key 03"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 3 }
+  - platform: template
+    name: "IR key 04"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 4 }
+  - platform: template
+    name: "IR key 05"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 5 }
+  - platform: template
+    name: "IR key 06"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 6 }
+  - platform: template
+    name: "IR key 07"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 7 }
+  - platform: template
+    name: "IR key 08"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 8 }
+  - platform: template
+    name: "IR key 09"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 9 }
+  - platform: template
+    name: "IR key 10"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 10 }
+  - platform: template
+    name: "IR key 11"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 11 }
+  - platform: template
+    name: "IR key 12"
+    icon: mdi:remote
+    on_press:
+      - script.execute: { id: ir_send, slot: 12 }
+
+  - platform: restart
+    name: "Restart"
+    entity_category: config
+
+globals:
+  # IR memory: 12 slots of 201 values each. Value 0 of a slot = number of timings (0 = empty), followed by the
+  # timings in microseconds (positive = IR on, negative = pause). Stored in the flash of the board; it survives
+  # a restart and a firmware update.
+  - id: ir_memory
+    type: std::array<int16_t, 2412>
+    restore_value: true
+  - id: ir_learn_active            # true = the next received IR code is stored in the selected slot
+    type: bool
+    restore_value: false
+    initial_value: 'false'
+  # Radio coordination (see the comment above the section "cc1101"): start time in ms of the running 433 MHz /
+  # 868 MHz transmission, 0 = not transmitting. A value older than 15 s counts as finished
+  # (one code takes at most 10 s, see "rf_tx_limit").
+  - id: rf433_tx_start
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+  - id: rf868_tx_start
+    type: uint32_t
+    restore_value: false
+    initial_value: '0'
+
+# Safety net of the radio transmitters: one code takes at most 10 s (max_code of "rf_tx_limit"). If the end of a code is
+# not reported within 15 s, both radio modules are set back to receive, which ends the transmission. If the firmware
+# itself hangs, the task watchdog of the ESP32-S3 restarts it after 5 s; meanwhile R15 and R16 hold the data lines of the
+# modules at 0, so there is no carrier (OOK).
+interval:
+  - interval: 1s
+    then:
+      - if:
+          condition:
+            lambda: |-
+              const uint32_t now = millis();
+              return (id(rf433_tx_start) != 0 && int32_t(now - id(rf433_tx_start)) >= 15000) ||
+                     (id(rf868_tx_start) != 0 && int32_t(now - id(rf868_tx_start)) >= 15000);
+          then:
+            - logger.log:
+                level: WARN
+                format: "Radio transmission without an end: modules set back to receive"
+            - lambda: |-
+                const uint32_t now = millis();
+                if (id(rf433_tx_start) != 0 && int32_t(now - id(rf433_tx_start)) >= 15000) id(rf433_tx_start) = 0;
+                if (id(rf868_tx_start) != 0 && int32_t(now - id(rf868_tx_start)) >= 15000) id(rf868_tx_start) = 0;
+            - script.execute: rf_restore_rx
+
+# ---------------------------------------------------------------------
+#  Scripts
+# ---------------------------------------------------------------------
+script:
+  # Puts both radio modules back to receive 10 ms after the last running transmission has ended. While a module
+  # transmits, the receiver of the other one is idle (see the comment above the section "cc1101"). A transmission
+  # that starts within the 10 ms stops this script.
+  - id: rf_restore_rx
+    mode: restart
+    then:
+      - delay: 10ms
+      - if:
+          condition:
+            lambda: |-
+              const uint32_t now = millis();
+              return (id(rf433_tx_start) == 0 || int32_t(now - id(rf433_tx_start)) >= 15000) &&
+                     (id(rf868_tx_start) == 0 || int32_t(now - id(rf868_tx_start)) >= 15000);
+          then:
+            - cc1101.begin_rx: cc433
+            - cc1101.begin_rx: cc868
+
+  # ---- Learn and send own IR codes ----
+  # Learning: for 20 s the next complete code from the IR receiver is stored (see remote_receiver ir_rx).
+  - id: ir_learn
+    mode: restart
+    then:
+      - lambda: |-
+          id(ir_learn_active) = true;
+          char b[96];
+          snprintf(b, sizeof(b), "Waiting for the remote control (slot %d) - press the key once briefly now", (int) id(ir_slot).active_index().value_or(0) + 1);
+          id(ir_status).publish_state(b);
+      - delay: 20s
+      - lambda: |-
+          if (id(ir_learn_active)) {
+            id(ir_learn_active) = false;
+            id(ir_status).publish_state("No code received - press 'Learn IR' again");
+          }
+  # Sending: output the stored code of a slot (1..12) with a 38 kHz carrier
+  - id: ir_send
+    mode: queued
+    max_runs: 4
+    parameters:
+      slot: int
+    then:
+      - if:
+          condition:
+            lambda: "return slot >= 1 && slot <= 12 && id(ir_memory)[(slot - 1) * 201] > 0;"
+          then:
+            - remote_transmitter.transmit_raw:
+                transmitter_id: ir_tx
+                carrier_frequency: 38kHz
+                code: !lambda |-
+                  const int o = (slot - 1) * 201;
+                  const int n = id(ir_memory)[o];
+                  std::vector<int32_t> v;
+                  v.reserve(n);
+                  for (int i = 1; i <= n; i++) v.push_back(id(ir_memory)[o + i]);
+                  return v;
+                repeat:
+                  times: !lambda "return (uint32_t) id(ir_repeats).state;"
+                  wait_time: 40ms
+            - delay: 250ms
+          else:
+            - lambda: |-
+                char b[48];
+                snprintf(b, sizeof(b), "Slot %d is empty - learn a code first", slot);
+                id(ir_status).publish_state(b);
+
+# ---------------------------------------------------------------------
+#  Push button (GPIO6, pressed = low) and messages
+#  short press: send the code of the selected IR slot | long press (3 to 10 s): learn a code for this slot
+# ---------------------------------------------------------------------
+binary_sensor:
+  # On for one minute after a code was refused by the limit of the infrared send time (block "ir_tx_limit")
+  - platform: template
+    name: "IR send limit"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: "return id(ir_tx)->refused_recently();"
+  # On from the moment the current limiter of the infrared LEDs has switched off until a code was sent without a fault
+  - platform: template
+    name: "IR output fault"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: "return id(ir_tx)->has_fault();"
+  # On if the infrared output stays off until the next restart (the limiter has switched off four times in a row)
+  - platform: template
+    name: "IR output off"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: "return id(ir_tx)->is_locked();"
+  # On for one minute after a radio code was refused by the limit of the air time (block "rf_tx_limit")
+  - platform: template
+    name: "433 MHz send limit"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: "return id(rf433_tx)->refused_recently();"
+  - platform: template
+    name: "868 MHz send limit"
+    device_class: problem
+    entity_category: diagnostic
+    lambda: "return id(rf868_tx)->refused_recently();"
+
+  - platform: gpio
+    name: "Button"
+    id: btn
+    pin:
+      number: GPIO6
+      inverted: true
+    filters:
+      - delayed_on_off: 30ms
+    on_click:
+      - min_length: 30ms
+        max_length: 800ms
+        then:
+          - script.execute: { id: ir_send, slot: !lambda "return (int) id(ir_slot).active_index().value_or(0) + 1;" }
+      - min_length: 3s
+        max_length: 10s
+        then:
+          - script.execute: ir_learn
+
+
+# ---------------------------------------------------------------------
+#  Radio: SPI bus and 2 x CC1101
+# ---------------------------------------------------------------------
+spi:
+  id: rf_spi
+  clk_pin: GPIO41
+  miso_pin: GPIO40
+  mosi_pin: GPIO5
+
+# First action after every start, before the safe mode of ESPHome, Wi-Fi and Bluetooth: both radio modules are reset, and
+# the internal pull-down resistors at their data lines GDO0 are on until the modules are set up. A module that was
+# transmitting when the ESP32 restarted (reset button, crash, short dip of the supply) would otherwise stay in transmit
+# mode. R15 and R16 hold the lines at 0 as well. A missing or defective module delays the start by at most
+# about 10 ms. The numbers are the pins of "spi", "cc1101" and "remote_transmitter" below.
+cc1101_early_reset:
+  clk_pin: GPIO41
+  miso_pin: GPIO40
+  mosi_pin: GPIO5
+  modules:
+    - cs_pin: GPIO4
+      gdo0_pin: GPIO42
+    - cs_pin: GPIO16
+      gdo0_pin: GPIO7
+
+# Radio coordination of the two modules (the second harmonic of 433.92 MHz is 867.84 MHz, inside the 868 MHz
+# receive band, and the two antennas are close together):
+#  - While one module transmits, the receiver of the other module is set to idle, so that it reports nothing
+#    to Home Assistant. Transmissions are never delayed, dropped or interrupted: a transmitter that is
+#    requested while the other one is on air starts immediately, as before.
+#  - Both modules return to receive 10 ms after the last running transmission has ended (script rf_restore_rx).
+# output_power: 10 dBm is the default of the ESPHome component and the maximum of the E07 modules. A lower value
+# (for example 5 or 0) reduces the range, the coupling into the other module and the harmonics.
+# "gdo0_pin": in receive mode the CC1101 puts the received data on GDO0 as well (IOCFG0 = 0x0D). With this entry the ESP32
+# drives the line only while it transmits; without it both outputs would work against each other during reception.
+cc1101:
+  - id: cc433
+    cs_pin: GPIO4
+    gdo0_pin:
+      number: GPIO42
+      allow_other_uses: true
+    frequency: 433.92MHz
+    modulation_type: ASK/OOK
+    output_power: 10          # dBm, see the comment above
+  - id: cc868
+    cs_pin: GPIO16
+    gdo0_pin:
+      number: GPIO7
+      allow_other_uses: true
+    frequency: 868.30MHz
+    modulation_type: ASK/OOK
+    output_power: 10          # dBm, see the comment above
+
+# RMT of the ESP32-S3: 4 transmit and 4 receive channels with 48 symbols each. Receive channels copy longer
+# signals in parts (up to 192 symbols per signal). The IR receiver uses DMA.
+remote_transmitter:
+  # Everything that sends infrared codes uses "ir_tx" (block "ir_tx_limit" below), never this entry directly.
+  - id: ir_tx_led
+    pin: GPIO47
+    # Do not raise it: R17 and C61 are designed for 19 %. From about 22 % on U14 can reach its limit and switch off.
+    carrier_duty_percent: 19%
+    non_blocking: true
+    rmt_symbols: 48
+  - id: rf433_tx_module
+    pin:                     # GDO0 433, shared with "cc1101"
+      number: GPIO42
+      allow_other_uses: true
+    carrier_duty_percent: 100%
+    non_blocking: true
+    rmt_symbols: 48
+    on_transmit:
+      - script.stop: rf_restore_rx
+      # The other transmitter is not on air: its module is receiving and is set to idle. A module that transmits
+      # is never touched, and this frame is sent immediately in every case.
+      - if:
+          condition:
+            lambda: "return id(rf868_tx_start) == 0 || int32_t(millis() - id(rf868_tx_start)) >= 15000;"
+          then:
+            - cc1101.set_idle: cc868
+      - lambda: "id(rf433_tx_start) = std::max<uint32_t>(millis(), 1);"
+      - cc1101.begin_tx: cc433
+    on_complete:
+      - lambda: "id(rf433_tx_start) = 0;"
+      - script.execute: rf_restore_rx
+  - id: rf868_tx_module
+    pin:                     # GDO0 868, shared with "cc1101"
+      number: GPIO7
+      allow_other_uses: true
+    carrier_duty_percent: 100%
+    non_blocking: true
+    rmt_symbols: 48
+    on_transmit:
+      - script.stop: rf_restore_rx
+      # The other transmitter is not on air: its module is receiving and is set to idle. A module that transmits
+      # is never touched, and this frame is sent immediately in every case.
+      - if:
+          condition:
+            lambda: "return id(rf433_tx_start) == 0 || int32_t(millis() - id(rf433_tx_start)) >= 15000;"
+          then:
+            - cc1101.set_idle: cc433
+      - lambda: "id(rf868_tx_start) = std::max<uint32_t>(millis(), 1);"
+      - cc1101.begin_tx: cc868
+    on_complete:
+      - lambda: "id(rf868_tx_start) = 0;"
+      - script.execute: rf_restore_rx
+
+# Limit of the infrared send time: at most 9 s within any 60 s and at most 60 s within any 10 minutes (length of
+# the codes with their pauses and repeats). Continuous transmission would overheat the infrared LEDs in the closed
+# enclosure. It counts all codes: learned ones, own buttons and codes sent by Home Assistant. A code that would
+# exceed a limit is not sent; the log shows a warning and "IR send limit" is on for one minute. A usual remote
+# control code takes 0.05 to 0.15 s. After a restart the first code is possible after about one minute.
+# U14 supplies the infrared LEDs only while a code is sent (enable_pin, one pulse of at most 1 s that ends without the processor). If U14
+# reports a fault, the next code is possible after 30 s; after the fourth fault in a row the output stays off.
+ir_tx_limit:
+  id: ir_tx
+  transmitter_id: ir_tx_led
+  max_per_minute: 9s
+  max_per_10_minutes: 60s
+  enable_pin: GPIO14
+  fault_pin: GPIO13
+
+# Limit of the air time per hour. ETSI EN 300 220-2 V3.1.1 (2017-02), clause 4.3.3 (page 12), annex B table B.1:
+# band H 433.05 to 434.79 MHz 10 mW, 10 % (page 21); band M 868.0 to 868.6 MHz 25 mW e.r.p., 1 % (page 22).
+# The defaults stay below them: 330 s and 33 s per hour. A code that would exceed the limit is not sent, and
+# neither is a single code of more than 10 s with its pauses and repeats (max_code). The counter
+# is kept during a restart and starts at 0 after a power failure. Everything that sends radio codes uses these entries,
+# never the entries "rf433_tx_module" and "rf868_tx_module" directly.
+rf_tx_limit:
+  - id: rf433_tx
+    transmitter_id: rf433_tx_module
+    frequency: 433.92MHz
+  - id: rf868_tx
+    transmitter_id: rf868_tx_module
+    frequency: 868.30MHz
+
+remote_receiver:
+  - id: ir_rx
+    pin:
+      number: GPIO1
+      inverted: true
+    use_dma: true
+    rmt_symbols: 256
+    filter_symbols: 2        # stray light: drop receptions with at most 2 pulses (real codes have 12 or more)
+    dump: all
+    on_raw:
+      # Learning: the next complete code is stored in the selected slot
+      - lambda: |-
+          if (!id(ir_learn_active)) return;
+          const int n = x.size();
+          if (n < 16) return;                       // stray light, fragments, repeat codes
+          const int idx = id(ir_slot).active_index().value_or(0);
+          char b[96];
+          id(ir_learn_active) = false;
+          id(ir_learn).stop();
+          if (n > 200) {
+            snprintf(b, sizeof(b), "Code too long (%d timings, max. 200) - not saved", n);
+            id(ir_status).publish_state(b);
+            return;
+          }
+          const int o = idx * 201;
+          for (int i = 0; i < n; i++) {
+            int32_t v = x[i];
+            if (v > 32767) v = 32767;
+            if (v < -32767) v = -32767;
+            id(ir_memory)[o + 1 + i] = (int16_t) v;
+          }
+          id(ir_memory)[o] = (int16_t) n;
+          snprintf(b, sizeof(b), "Slot %d learned (%d timings) - send with 'IR key %02d'", idx + 1, n, idx + 1);
+          id(ir_status).publish_state(b);
+    # Plain text of the last received code for known protocols (for looking up and documenting)
+    on_samsung:
+      - lambda: |-
+          char b[48];
+          snprintf(b, sizeof(b), "Samsung 0x%08lX (%d bits)", (unsigned long) x.data, (int) x.nbits);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
+    on_nec:
+      - lambda: |-
+          char b[48];
+          snprintf(b, sizeof(b), "NEC address 0x%04X command 0x%04X", (unsigned) x.address, (unsigned) x.command);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
+    on_sony:
+      - lambda: |-
+          char b[48];
+          snprintf(b, sizeof(b), "Sony 0x%lX (%d bits)", (unsigned long) x.data, (int) x.nbits);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
+    on_rc5:
+      - lambda: |-
+          char b[48];
+          snprintf(b, sizeof(b), "RC5 address 0x%02X command 0x%02X", (unsigned) x.address, (unsigned) x.command);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
+    on_panasonic:
+      - lambda: |-
+          char b[56];
+          snprintf(b, sizeof(b), "Panasonic address 0x%04X command 0x%08lX", (unsigned) x.address, (unsigned long) x.command);
+          if (id(ir_last).state != b) id(ir_last).publish_state(b);
+  - id: rf433_rx
+    pin: GPIO2               # GDO2 433
+    rmt_symbols: 48
+    tolerance: 50%
+    filter: 250us
+    idle: 4ms
+    dump: [rc_switch]
+  - id: rf868_rx
+    pin: GPIO15              # GDO2 868
+    rmt_symbols: 48
+    tolerance: 50%
+    filter: 250us
+    idle: 4ms
+    dump: [rc_switch]
+
+# ---------------------------------------------------------------------
+#  IR / RF proxy: learn and replay signals in Home Assistant
+#  Note: ESPHome marks this component as experimental.
+# ---------------------------------------------------------------------
+infrared:
+  - platform: ir_rf_proxy
+    name: "IR transmitter"
+    remote_transmitter_id: ir_tx
+  - platform: ir_rf_proxy
+    name: "IR receiver"
+    receiver_frequency: 38kHz
+    remote_receiver_id: ir_rx
+
+radio_frequency:
+  - platform: ir_rf_proxy
+    name: "433 MHz transmitter"
+    frequency: 433.92MHz
+    remote_transmitter_id: rf433_tx
+    on_control:
+      then:
+        - if:
+            condition:
+              lambda: "return x.get_frequency().has_value() && *x.get_frequency() > 0;"
+            then:
+              # a frequency outside of the band is not set, and "rf_tx_limit" refuses the code
+              - lambda: "id(rf433_tx)->set_next_frequency(*x.get_frequency());"
+              - if:
+                  condition:
+                    lambda: "return id(rf433_tx)->is_in_band(*x.get_frequency());"
+                  then:
+                    - cc1101.set_frequency:
+                        id: cc433
+                        value: !lambda "return *x.get_frequency();"
+  - platform: ir_rf_proxy
+    name: "433 MHz receiver"
+    frequency: 433.92MHz
+    remote_receiver_id: rf433_rx
+  - platform: ir_rf_proxy
+    name: "868 MHz transmitter"
+    frequency: 868.30MHz
+    remote_transmitter_id: rf868_tx
+    on_control:
+      then:
+        - if:
+            condition:
+              lambda: "return x.get_frequency().has_value() && *x.get_frequency() > 0;"
+            then:
+              # a frequency outside of the band is not set, and "rf_tx_limit" refuses the code
+              - lambda: "id(rf868_tx)->set_next_frequency(*x.get_frequency());"
+              - if:
+                  condition:
+                    lambda: "return id(rf868_tx)->is_in_band(*x.get_frequency());"
+                  then:
+                    - cc1101.set_frequency:
+                        id: cc868
+                        value: !lambda "return *x.get_frequency();"
+  - platform: ir_rf_proxy
+    name: "868 MHz receiver"
+    frequency: 868.30MHz
+    remote_receiver_id: rf868_rx
+
+# ---------------------------------------------------------------------
+#  Infrared, own codes: feedback and free name fields
+# ---------------------------------------------------------------------
+text_sensor:
+  - platform: template
+    name: "IR learn status"
+    id: ir_status
+    icon: mdi:information-outline
+    update_interval: never
+  - platform: template
+    name: "IR last received"
+    id: ir_last
+    icon: mdi:remote-tv
+    update_interval: never
+
+text:
+  - platform: template
+    name: "IR key 01 name"
+    <<: &ir_name
+      mode: text
+      max_length: 24
+      optimistic: true
+      restore_value: true
+      entity_category: config
+      icon: mdi:label-outline
+  - platform: template
+    name: "IR key 02 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 03 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 04 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 05 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 06 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 07 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 08 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 09 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 10 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 11 name"
+    <<: *ir_name
+  - platform: template
+    name: "IR key 12 name"
+    <<: *ir_name
+
+# ---------------------------------------------------------------------
+#  Sensors
+# ---------------------------------------------------------------------
+sensor:
+  - platform: uptime
+    name: "Uptime"
+
+  # Air time of the last hour in percent of the limit
+  - platform: template
+    name: "433 MHz air time"
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: 60s
+    lambda: "return id(rf433_tx)->get_used_percent();"
+  - platform: template
+    name: "868 MHz air time"
+    unit_of_measurement: "%"
+    accuracy_decimals: 1
+    entity_category: diagnostic
+    update_interval: 60s
+    lambda: "return id(rf868_tx)->get_used_percent();"
