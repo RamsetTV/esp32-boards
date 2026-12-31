@@ -3,6 +3,7 @@
 // Coordinates as on the board: x to the right, y from the rear wall (sockets) to the front, z = 0 is the top side of the board.
 // Material: ASA or ABS. Four countersunk screws M3 x 12 from below, four threaded inserts M3 (outer diameter 4.6 mm, 5.7 mm long) in the lid.
 part = "all";
+brand = true;                                   // small lettering "RamsetTV" on the lid; false only for the preview picture
 $fn = 64; e = 0.01;
 W = 56; D = 50; pcb = 1.6;                      // board
 gap = 0.4; wall = 2.6; lap = 1.2;               // clearance to the board, wall, inner half of the joint (outer half 1.25 mm)
@@ -75,8 +76,8 @@ module lid() difference() {
   engraving(); }
 
 module engraving() {
-  translate([W / 2, 14, top_z - 0.5]) linear_extrude(2) text("RamsetTV", size = 6.5, font = font, halign = "center", valign = "center");
-  translate([W / 2, 5.5, top_z - 0.5]) linear_extrude(2) text("IR-RF-Controller", size = 4, font = font, halign = "center", valign = "center");
+  if (brand) translate([W - 0.5, 0.5, top_z - 0.5]) linear_extrude(2) text("RamsetTV", size = 3, font = font, halign = "right", valign = "baseline");
+  translate([W / 2, 12, top_z - 0.5]) linear_extrude(2) text("IR-RF-Controller", size = 4, font = font, halign = "center", valign = "center");
   translate([key[0], key[1] - 7.2, top_z - 0.5]) linear_extrude(2) text("BUTTON", size = 2.8, font = font, halign = "center", valign = "center");
   translate([boot[0], boot[1] + 5.8, top_z - 0.5]) linear_extrude(2) text("BOOT", size = 2.8, font = font, halign = "center", valign = "center");
   translate([lamps[0][0] - 3.2, lamps[0][1], top_z - 0.5]) linear_extrude(2) text("PWR", size = 2.8, font = font, halign = "right", valign = "center");
