@@ -123,7 +123,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (6)</b></summary>
+<summary><b>Open points (7)</b></summary>
 
 - The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection of the 5 V rail, the protection stage and the entry into the download mode.
 - Isolation of the network cable: the circuit diagram in the datasheet of the RJ45 socket J22 does not show the pins 7 and 8. The isolation assumes that these pins are not connected inside the socket. This has to be checked with a continuity tester on a socket. If they are connected to the cable side, only about 0.62 mm remain to other copper (pin 7 to a track on the top side, taken from the Gerber files) instead of the about 1.4 mm that are needed by calculation.
@@ -131,6 +131,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter, the turn-on of the reverse-polarity protection, the crosstalk into the microphone and the temperatures of the board at the current limits. Without a cable at J20 the voltage at VBUS falls to 0 V within a few milliseconds.
 - One fuse holder should be test-fitted before soldering.
 - The enclosure for this revision is in [`enclosure/`](enclosure/README.md); it is a design and not verified by a print.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 
 </details>
 
@@ -294,7 +295,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (6)</b></summary>
+<summary><b>Offene Punkte (7)</b></summary>
 
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, den Schutz der 5-V-Schiene, die Schutzstufe und den Wechsel in den Download-Modus.
 - Isolation des Netzwerkkabels: Das Schaltbild im Datenblatt der RJ45-Buchse J22 zeigt die Stifte 7 und 8 nicht. Die Isolation setzt voraus, dass diese Stifte in der Buchse nicht verbunden sind. Das ist mit einem Durchgangsprüfer an einer Buchse zu klären. Sind sie mit der Kabelseite verbunden, bleiben zu anderem Kupfer nur etwa 0,62 mm (Stift 7 zu einer Leiterbahn auf der Oberseite, aus den Gerber-Dateien) statt der rechnerisch nötigen etwa 1,4 mm.
@@ -302,6 +303,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter, das Einschalten des Verpolschutzes, das Übersprechen ins Mikrofon und die Temperaturen der Platine an den Stromgrenzen. Ohne Kabel an J20 fällt die Spannung an VBUS innerhalb weniger Millisekunden auf 0 V.
 - Ein Sicherungshalter sollte vor dem Löten probegesteckt werden.
 - Das Gehäuse für diese Fassung liegt in [`enclosure/`](enclosure/README.md#deutsch); es ist ein Entwurf und nicht durch einen Druck geprüft.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 
 </details>
 

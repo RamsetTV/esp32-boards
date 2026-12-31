@@ -95,7 +95,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (6)</b></summary>
+<summary><b>Open points (7)</b></summary>
 
 - The main fuse F1 has a value of 10 A, not 15 A. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured).
 - The revision has not been tested in hardware. This includes the firmware, the protection stage and the entry into the download mode.
@@ -103,6 +103,7 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
 - The enclosure is the enclosure of V2.7.0 (see [`enclosure/`](enclosure/README.md)). The connectors, the mounting holes and the outline are unchanged; the new parts are flat surface-mounted parts.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 
 </details>
 
@@ -230,7 +231,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (6)</b></summary>
+<summary><b>Offene Punkte (7)</b></summary>
 
 - Die Hauptsicherung F1 hat einen Wert von 10 A, nicht 15 A. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Schutzstufe und den Wechsel in den Download-Modus.
@@ -238,6 +239,7 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
 - Das Gehäuse ist das Gehäuse der V2.7.0 (siehe [`enclosure/`](enclosure/README.md#deutsch)). Die Anschlüsse, die Befestigungslöcher und der Umriss sind unverändert; die neuen Bauteile sind flache oberflächenmontierte Bauteile.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 
 </details>
 

@@ -141,13 +141,14 @@ The schematic is available as a PDF: [sheets (A4)](schematic/LED-Controller-Lite
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (5)</b></summary>
+<summary><b>Open points (6)</b></summary>
 
 - The main fuse F1 has a value of 7.5 A, not 15 A as printed on the board. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured). No copper weight is specified for this revision; the values are therefore calculated for 1 oz on the outer layers.
 - The revision has not been tested in hardware. This includes the firmware, the dimming of the status LEDs, the switching of the fan supply and the entry into the download mode.
 - At the USB-C socket J3, the solder mask bridges between the pads are 0.12 mm wide in the Gerber archive. The automatic check of JLCPCB (JLCDFM) marks these bridges.
 - At the pad of the converter U10 (pin 9), a via lies inside the pad. This is intended for the thermal connection.
 - The Coilcraft inductor L2 (XAL5050-103MEC) and the ESP32-S3 module each have a single source.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 
 </details>
 
@@ -321,13 +322,14 @@ Der Schaltplan liegt als PDF vor: [Blätter (A4)](schematic/LED-Controller-Lite_
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (5)</b></summary>
+<summary><b>Offene Punkte (6)</b></summary>
 
 - Die Hauptsicherung F1 hat einen Wert von 7,5 A, nicht 15 A wie auf der Platine aufgedruckt. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen). Für diese Fassung ist keine Kupferstärke festgelegt; die Werte sind deshalb für 1 oz auf den Außenlagen gerechnet.
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, das Dimmen der Status-LEDs, das Schalten der Lüfterversorgung und den Übergang in den Download-Modus.
 - An der USB-C-Buchse J3 sind die Lötstopplack-Stege zwischen den Pads im Gerber-Archiv 0,12 mm breit. Die automatische Prüfung von JLCPCB (JLCDFM) markiert diese Stege.
 - Am Pad des Wandlers U10 (Pin 9) liegt ein Via im Pad. Das ist für die thermische Anbindung vorgesehen.
 - Die Coilcraft-Spule L2 (XAL5050-103MEC) und das ESP32-S3-Modul haben jeweils nur eine Bezugsquelle.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 
 </details>
 

@@ -125,13 +125,14 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (5)</b></summary>
+<summary><b>Open points (6)</b></summary>
 
 - The revision has not been tested in hardware. This includes the firmware, the protection of the 5 V rail, the protection stage and the entry into the download mode.
 - The level shifter SN74AHCT540PWR had a limited stock at LCSC at the time of the design.
 - The inductor L2 (Coilcraft XAL5050-103MEC) and the ESP32-S3 module each have a single source.
 - Measurements on the first build: Wi-Fi signal strength with and without the build switch, the clock rate of a 400 kHz bus, the current measurement against a multimeter and the turn-on of the reverse-polarity protection.
 - The enclosure is the one of V2.8.1 (outline, mounting holes and connectors are unchanged; the parts added since then are at most 2.7 mm high). It is in [`enclosure/`](enclosure/README.md) as a copy. It is a design and not verified by a print.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 
 </details>
 
@@ -296,13 +297,14 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (5)</b></summary>
+<summary><b>Offene Punkte (6)</b></summary>
 
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, den Schutz der 5-V-Schiene, die Schutzstufe und den Wechsel in den Download-Modus.
 - Der Pegelwandler SN74AHCT540PWR hatte zur Zeit des Entwurfs bei LCSC einen begrenzten Bestand.
 - Die Spule L2 (Coilcraft XAL5050-103MEC) und das ESP32-S3-Modul haben je nur eine Bezugsquelle.
 - Messungen am ersten Aufbau: Signalstärke des WLAN mit und ohne den Build-Schalter, die Taktrate eines 400-kHz-Busses, die Strommessung gegen ein Multimeter und das Einschalten des Verpolschutzes.
 - Das Gehäuse ist das der V2.8.1 (Umriss, Befestigungslöcher und Anschlüsse sind unverändert; die seither neuen Bauteile sind höchstens 2,7 mm hoch). Es liegt als Kopie in [`enclosure/`](enclosure/README.md#deutsch). Es ist ein Entwurf und nicht durch einen Druck geprüft.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 
 </details>
 
