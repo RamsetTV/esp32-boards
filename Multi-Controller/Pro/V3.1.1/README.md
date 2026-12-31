@@ -55,6 +55,10 @@ Pro V3.1.1 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 > - **DMX isolation:** it breaks ground loops; it is not an isolation for mains voltage. [Details](#dmx)
 > - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The electronic fuse at the input does not react. [Details and what to do](#ir-fault)
 
+**Radio modules after a restart:** if the ESP32 restarts while a radio module transmits, the module can continue to send a carrier until it is reset. Firmware published before 31 December 2026 does not reset the modules in the safe mode of ESPHome; the current firmware resets them first after every start. In the download mode no firmware runs: there the carrier ends only when the board is disconnected from every supply, including USB. Only a pull-down resistor at the data line GDO0 of each module would prevent it in every case; this revision does not have these resistors. All of this is derived from the datasheets, the circuit and the program. It has not been observed or measured on a board. [Details](firmware/README.md#radio-modules-after-a-restart)
+
+**Infrared transmitter:** firmware published before 31 December 2026 transmits with a duty cycle of 50 %. By calculation, the infrared LEDs can then exceed the limits of their datasheets at a supply voltage near 5.5 V: the pulses of LED4 and LED7 reach about 210 mA (permitted at 50 %: 200 mA), and the average current of LED2 and LED3 reaches about 115 mA (permitted: 100 mA). The current firmware uses 33 %. The average current then stays below 80 mA, and the calculated range is about 93 % of the previous one. Current and range have not been measured on a board.
+
 <a name="ir-fault" id="ir-fault"></a>
 
 <details>
@@ -115,7 +119,7 @@ Corrected in [V3.1.5](../V3.1.5/README.md) with a current limiter in front of th
 <summary><b>Notes *1 to *4</b></summary>
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
-<sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 50 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
+<sub>*1 Two parts are still open: the calculated pulse current of the infrared LEDs LED2 and LED3 (167 mA at 33 % duty cycle) is not covered by the datasheet, and the case size of the polymer capacitor 220 µF / 16 V is not listed in the manufacturer catalogue. All other parts were checked on the final state without deviation.</sub><br>
 <sub>*2 Checked on 2026-12-26 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. All messages have been evaluated. The note on manufacturing at the top of this page applies. The two slots of the slide switch SW3 are 0.9 mm wide and 1.5 mm long; JLCPCB states a length of at least twice the width. The reported gaps below 0.09 mm are between copper of the same net.</sub><br>
 <sub>*3 Values of V3.1.0 carried over, changes calculated in addition; the calculation requires the limits of the infrared transmission time and of the Wi-Fi power in the firmware.</sub><br>
 <sub>*4 Checked with the data of V3.1.1; the infrared receiver reaches into its opening as intended, the solder pads of some part models differ in position from the manufacturing data.</sub>
@@ -386,6 +390,10 @@ Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 > - **DMX-Trennung:** Sie unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung. [Einzelheiten](#dmx-1)
 > - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die elektronische Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](#ir-fault-de)
 
+**Funkmodule nach einem Neustart:** Startet der ESP32 neu, während ein Funkmodul sendet, kann das Modul weiter einen Träger senden, bis es zurückgesetzt wird. Firmware, die vor dem 31.12.2026 veröffentlicht wurde, setzt die Module im abgesicherten Modus von ESPHome nicht zurück; die aktuelle Firmware setzt sie nach jedem Start als Erstes zurück. Im Download-Modus läuft keine Firmware: Dort endet der Träger erst, wenn die Platine von jeder Versorgung getrennt wird, auch von USB. In jedem Fall verhindern würde ihn nur ein Pull-down-Widerstand an der Datenleitung GDO0 jedes Moduls; diese Fassung hat keine solchen Widerstände. All das ist aus den Datenblättern, der Schaltung und dem Programm abgeleitet. An einer Platine wurde es weder beobachtet noch gemessen. [Einzelheiten](firmware/README.md#funkmodule-nach-einem-neustart)
+
+**Infrarot-Sender:** Firmware, die vor dem 31.12.2026 veröffentlicht wurde, sendet mit einem Tastgrad von 50 %. Rechnerisch können die Infrarot-LEDs dann bei einer Versorgung nahe 5,5 V die Grenzen ihrer Datenblätter überschreiten: Die Impulse von LED4 und LED7 erreichen etwa 210 mA (bei 50 % erlaubt: 200 mA), und der Mittelwert von LED2 und LED3 erreicht etwa 115 mA (erlaubt: 100 mA). Die aktuelle Firmware verwendet 33 %. Der Mittelwert bleibt dann unter 80 mA, und die gerechnete Reichweite beträgt etwa 93 % der bisherigen. Strom und Reichweite sind an keiner Platine gemessen.
+
 <a name="ir-fault-de" id="ir-fault-de"></a>
 
 <details>
@@ -453,7 +461,7 @@ Die Pro V3.1.1 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 <summary><b>Anmerkungen *1 bis *4</b></summary>
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
-<sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 50 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
+<sub>*1 Offen sind zwei Teile: Der gerechnete Impulsstrom der Infrarot-LEDs LED2 und LED3 (167 mA bei 33 % Tastgrad) ist vom Datenblatt nicht gedeckt, und die Bauform des Polymerkondensators 220 µF / 16 V steht nicht im Katalog des Herstellers. Alle übrigen Teile sind am Endstand ohne Abweichung geprüft.</sub><br>
 <sub>*2 Stand 26.12.2026. Geprüft mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Alle Meldungen sind ausgewertet. Es gilt der Hinweis zur Fertigung oben auf dieser Seite. Die zwei Langlöcher des Schiebeschalters SW3 sind 0,9 mm breit und 1,5 mm lang; JLCPCB nennt als Länge mindestens das Doppelte der Breite. Die gemeldeten Spalte unter 0,09 mm liegen zwischen Kupfer desselben Netzes.</sub><br>
 <sub>*3 Werte der V3.1.0 übernommen, Änderungen ergänzend gerechnet; die Rechnung setzt die Begrenzung der Infrarot-Sendezeit und der WLAN-Leistung durch die Firmware voraus.</sub><br>
 <sub>*4 Geprüft mit den Daten der V3.1.1; der Infrarot-Empfänger ragt wie vorgesehen in seine Öffnung, einzelne Bauteilmodelle weichen in der Lage der Lötflächen von den Fertigungsdaten ab.</sub>

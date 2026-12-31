@@ -53,6 +53,8 @@ Pro V3.1.3 is a revision of the [IR-RF-Controller Pro](../README.md). It has the
 > - **DMX isolation:** it breaks ground loops; it is not an isolation for mains voltage. [Details](#dmx)
 > - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The electronic fuse at the input does not react. [Details and what to do](#ir-fault)
 
+**Radio modules after a restart:** if the ESP32 restarts while a radio module transmits, the module can continue to send a carrier until it is reset. Firmware published before 31 December 2026 does not reset the modules in the safe mode of ESPHome; the current firmware resets them first after every start. In the download mode no firmware runs: there the carrier ends only when the board is disconnected from every supply, including USB. Only a pull-down resistor at the data line GDO0 of each module would prevent it in every case; this revision does not have these resistors. All of this is derived from the datasheets, the circuit and the program. It has not been observed or measured on a board. [Details](firmware/README.md#radio-modules-after-a-restart)
+
 <a name="ir-fault" id="ir-fault"></a>
 
 <details>
@@ -289,13 +291,13 @@ This assignment is also printed on the board ("GPIO (ESPHome)").
 
 - The copper areas and the tracks of the board side keep a distance of about 1.6 mm to the unused pins 7 and 8 of the RJ45 socket J12, on all copper layers. In V3.1.2, a track on the bottom side was only about 0.55 mm away from pin 7. This track, the signal for the activity LED of the socket, now takes a different path. <sub><sup>*1</sup></sub>
 - The push buttons SW1 and SW2 are now GT-TW084A-H015-L1 (G-Switch), specified for −40 to +85 °C, instead of TS-1187A-B-A-B, for which the manufacturer states +70 °C in one document and +85 °C in another. Height, operating force and solder pads are the same; the button extensions of the enclosure fit unchanged.
-- The infrared LEDs LED2 and LED3 are now TSAL6100 (Vishay) instead of IR333-A: the datasheet of the previous type does not cover the pulse current of this circuit. The duty cycle of the infrared carrier in the firmware is 33 % instead of 50 %. The calculated range of all four LEDs together is about 20 % larger along the axis than before; for LED4 and LED7 alone it is about 7 % smaller. The holes, the position and the polarity are the same.
+- The infrared LEDs LED2 and LED3 are now TSAL6100 (Vishay) instead of IR333-A: the datasheet of the previous type does not cover the pulse current of this circuit. The duty cycle of the infrared carrier in the firmware is 33 % instead of the 50 % that the firmware of the previous revision used until 31 December 2026. The calculated range of all four LEDs together is about 20 % larger along the axis than before; for LED4 and LED7 alone it is about 7 % smaller. The holes, the position and the polarity are the same.
 - The logo and the octopus on the bottom side are centred on the board.
 - The name and the revision of the board are printed at the top edge of the bottom side. The lines of the pin list on the bottom side start at a common left edge.
 - The type of each infrared LED is printed next to it: 6100 at LED2 and LED3 (TSAL6100), 6400 at LED4 and LED7 (TSAL6400). The designator U5 of the infrared receiver is printed as well.
 - The new revision number is printed on the board.
 
-Circuit, all other parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.2. The firmware differs only in the revision number that it reports and in the duty cycle of the infrared carrier. The [changes of V3.1.2](../V3.1.2/README.md#changes-from-v311) and of [V3.1.1](../V3.1.1/README.md#changes-from-v310) apply, including the current measurement of DMX OUT.
+Circuit, all other parts, part positions, pin assignment, enclosure and the outline of the board are the same as in V3.1.2. The firmware differs only in the revision number that it reports. The [changes of V3.1.2](../V3.1.2/README.md#changes-from-v311) and of [V3.1.1](../V3.1.1/README.md#changes-from-v310) apply, including the current measurement of DMX OUT.
 
 <sub>*1 The datasheet of the socket does not show these pins, see "Isolation of the network cable" in the section [Power supply](#power-supply).</sub>
 
@@ -371,6 +373,8 @@ Die Pro V3.1.3 ist eine Fassung des [IR-RF-Controllers Pro](../README.md#deutsch
 > - **Relais:** max 30 V DC / 2 A. [Einzelheiten](#technische-daten)
 > - **DMX-Trennung:** Sie unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung. [Einzelheiten](#dmx-1)
 > - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die elektronische Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](#ir-fault-de)
+
+**Funkmodule nach einem Neustart:** Startet der ESP32 neu, während ein Funkmodul sendet, kann das Modul weiter einen Träger senden, bis es zurückgesetzt wird. Firmware, die vor dem 31.12.2026 veröffentlicht wurde, setzt die Module im abgesicherten Modus von ESPHome nicht zurück; die aktuelle Firmware setzt sie nach jedem Start als Erstes zurück. Im Download-Modus läuft keine Firmware: Dort endet der Träger erst, wenn die Platine von jeder Versorgung getrennt wird, auch von USB. In jedem Fall verhindern würde ihn nur ein Pull-down-Widerstand an der Datenleitung GDO0 jedes Moduls; diese Fassung hat keine solchen Widerstände. All das ist aus den Datenblättern, der Schaltung und dem Programm abgeleitet. An einer Platine wurde es weder beobachtet noch gemessen. [Einzelheiten](firmware/README.md#funkmodule-nach-einem-neustart)
 
 <a name="ir-fault-de" id="ir-fault-de"></a>
 
@@ -615,13 +619,13 @@ Diese Belegung steht auch auf der Platine (Aufdruck „GPIO (ESPHome)“).
 
 - Die Kupferflächen und die Leiterbahnen der Platinenseite halten auf allen Kupferlagen etwa 1,6 mm Abstand zu den unbenutzten Stiften 7 und 8 der RJ45-Buchse J12. Bei der V3.1.2 lag eine Leiterbahn auf der Unterseite nur etwa 0,55 mm neben Stift 7. Diese Bahn, das Signal für die Aktivitäts-LED der Buchse, hat jetzt einen anderen Weg. <sub><sup>*1</sup></sub>
 - Die Taster SW1 und SW2 sind jetzt GT-TW084A-H015-L1 (G-Switch), angegeben für −40 bis +85 °C, statt TS-1187A-B-A-B, für den der Hersteller in einem Dokument +70 °C und in einem anderen +85 °C nennt. Bauhöhe, Betätigungskraft und Lötflächen sind gleich; die Tasterverlängerungen des Gehäuses passen unverändert.
-- Die Infrarot-LEDs LED2 und LED3 sind jetzt TSAL6100 (Vishay) statt IR333-A: das Datenblatt des bisherigen Typs deckt den Impulsstrom dieser Schaltung nicht ab. Der Tastgrad des Infrarotträgers in der Firmware beträgt 33 % statt 50 %. Die gerechnete Reichweite aller vier LEDs zusammen ist in der Achse etwa 20 % größer als bisher; für LED4 und LED7 allein ist sie etwa 7 % kleiner. Bohrungen, Lage und Polung sind gleich.
+- Die Infrarot-LEDs LED2 und LED3 sind jetzt TSAL6100 (Vishay) statt IR333-A: das Datenblatt des bisherigen Typs deckt den Impulsstrom dieser Schaltung nicht ab. Der Tastgrad des Infrarotträgers in der Firmware beträgt 33 % statt der 50 %, die die Firmware der vorigen Fassung bis zum 31.12.2026 verwendete. Die gerechnete Reichweite aller vier LEDs zusammen ist in der Achse etwa 20 % größer als bisher; für LED4 und LED7 allein ist sie etwa 7 % kleiner. Bohrungen, Lage und Polung sind gleich.
 - Logo und Oktopus auf der Unterseite sitzen auf der Mitte der Platine.
 - Name und Fassung der Platine stehen am oberen Rand der Unterseite. Die Zeilen der Pin-Liste auf der Unterseite beginnen an einer gemeinsamen linken Kante.
 - Neben jeder Infrarot-LED steht ihr Typ: 6100 an LED2 und LED3 (TSAL6100), 6400 an LED4 und LED7 (TSAL6400). Auch der Bezeichner U5 des Infrarot-Empfängers ist aufgedruckt.
 - Die neue Fassungsnummer ist auf der Platine aufgedruckt.
 
-Schaltung, alle übrigen Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet, und im Tastgrad des Infrarotträgers. Es gelten die Änderungen der [V3.1.2](../V3.1.2/README.md#deutsch) und der [V3.1.1](../V3.1.1/README.md#deutsch) einschließlich der Strommessung von DMX OUT.
+Schaltung, alle übrigen Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Platine sind dieselben wie bei der V3.1.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die Änderungen der [V3.1.2](../V3.1.2/README.md#deutsch) und der [V3.1.1](../V3.1.1/README.md#deutsch) einschließlich der Strommessung von DMX OUT.
 
 <sub>*1 Das Datenblatt der Buchse zeigt diese Stifte nicht, siehe „Isolation des Netzwerkkabels“ im Abschnitt [Stromversorgung](#stromversorgung).</sub>
 

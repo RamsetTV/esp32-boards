@@ -51,7 +51,11 @@ Pro V3.1.5 is a revision of the [Multi-Controller Pro](../README.md). It has the
 > - **Fog machine on DMX OUT:** the firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. [Details](#dmx)
 > - **Relay:** max 30 V DC / 2 A. [Details](#technical-data)
 > - **DMX isolation:** it breaks ground loops; it is not an isolation for mains voltage. [Details](#dmx)
-> - **Infrared transmitter:** if the infrared LEDs stay off after a fault, the current limiter U18 has switched them off. They work again after the board has been disconnected from the supply and connected again. If this happens repeatedly, the board has a fault. [Details](#changes-from-v314)
+> - **Infrared transmitter:** if the infrared LEDs stay off after a fault, the current limiter U18 has switched them off. They work again after the board has been disconnected from the supply and connected again. [Details](#changes-from-v314)
+
+**Radio modules after a restart:** if the ESP32 restarts while a radio module transmits, the module can continue to send a carrier until it is reset. Firmware published before 31 December 2026 does not reset the modules in the safe mode of ESPHome; the current firmware resets them first after every start. In the download mode no firmware runs: there the carrier ends only when the board is disconnected from every supply, including USB. Only a pull-down resistor at the data line GDO0 of each module would prevent it in every case; this revision does not have these resistors. All of this is derived from the datasheets, the circuit and the program. It has not been observed or measured on a board. [Details](firmware/README.md#radio-modules-after-a-restart)
+
+**Infrared output:** by calculation, every infrared pulse reaches the current limit of U18. The datasheet does not state whether the switch-off time of U18 (5 to 10 ms) starts again after each pause between the pulses. If it does not, U18 switches the infrared LEDs off shortly after the start of a transmission, and they work again only after the board has been disconnected from the supply. This is calculated and has not been tested on a board. V3.1.6, in which this is changed, is in preparation.
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
@@ -346,7 +350,11 @@ Die Pro V3.1.5 ist eine Fassung des [Multi-Controllers Pro](../README.md#deutsch
 > - **Nebelmaschine an DMX OUT:** Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. [Einzelheiten](#dmx-1)
 > - **Relais:** max 30 V DC / 2 A. [Einzelheiten](#technische-daten)
 > - **DMX-Trennung:** Sie unterbricht Masseschleifen; sie ist keine Trennung für Netzspannung. [Einzelheiten](#dmx-1)
-> - **Infrarot-Sender:** Bleiben die Infrarot-LEDs nach einem Fehler aus, hat der Strombegrenzer U18 sie abgeschaltet. Sie arbeiten wieder, nachdem die Platine von der Versorgung getrennt und wieder angeschlossen wurde. Geschieht das wiederholt, ist die Platine defekt. [Einzelheiten](#änderungen-v314)
+> - **Infrarot-Sender:** Bleiben die Infrarot-LEDs nach einem Fehler aus, hat der Strombegrenzer U18 sie abgeschaltet. Sie arbeiten wieder, nachdem die Platine von der Versorgung getrennt und wieder angeschlossen wurde. [Einzelheiten](#änderungen-v314)
+
+**Funkmodule nach einem Neustart:** Startet der ESP32 neu, während ein Funkmodul sendet, kann das Modul weiter einen Träger senden, bis es zurückgesetzt wird. Firmware, die vor dem 31.12.2026 veröffentlicht wurde, setzt die Module im abgesicherten Modus von ESPHome nicht zurück; die aktuelle Firmware setzt sie nach jedem Start als Erstes zurück. Im Download-Modus läuft keine Firmware: Dort endet der Träger erst, wenn die Platine von jeder Versorgung getrennt wird, auch von USB. In jedem Fall verhindern würde ihn nur ein Pull-down-Widerstand an der Datenleitung GDO0 jedes Moduls; diese Fassung hat keine solchen Widerstände. All das ist aus den Datenblättern, der Schaltung und dem Programm abgeleitet. An einer Platine wurde es weder beobachtet noch gemessen. [Einzelheiten](firmware/README.md#funkmodule-nach-einem-neustart)
+
+**Infrarot-Ausgang:** Rechnerisch erreicht jeder Infrarotimpuls die Stromgrenze von U18. Das Datenblatt gibt nicht an, ob die Abschaltzeit von U18 (5 bis 10 ms) nach jeder Pause zwischen den Impulsen neu beginnt. Beginnt sie nicht neu, schaltet U18 die Infrarot-LEDs kurz nach dem Beginn einer Sendung ab, und sie arbeiten erst wieder, nachdem die Platine von der Versorgung getrennt wurde. Das ist berechnet und an keiner Platine erprobt. Die V3.1.6, in der das geändert ist, ist in Vorbereitung.
 
 <details>
 <summary><b>Vollständige Beschreibung</b></summary>

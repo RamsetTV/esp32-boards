@@ -49,6 +49,8 @@ V2.8.3 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 > - **Fog machine on DMX OUT:** the firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. [Details](#technical-data)
 > - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The fuse at the input does not react. [Details and what to do](#ir-fault)
 
+**Radio modules after a restart:** if the ESP32 restarts while a radio module transmits, the module can continue to send a carrier until it is reset. Firmware published before 31 December 2026 does not reset the modules in the safe mode of ESPHome; the current firmware resets them first after every start. In the download mode no firmware runs: there the carrier ends only when the board is disconnected from every supply, including USB. Only a pull-down resistor at the data line GDO0 of each module would prevent it in every case; this revision does not have these resistors. All of this is derived from the datasheets, the circuit and the program. It has not been observed or measured on a board. [Details](firmware/README.md#radio-modules-after-a-restart)
+
 <a name="ir-fault" id="ir-fault"></a>
 
 <details>
@@ -138,17 +140,17 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). Comp
 
 ## Changes from V2.8.2
 
-- The infrared LEDs LED2 and LED3 are now TSAL6100 (Vishay) instead of IR333-A: the datasheet of the previous type does not cover the pulse current of this circuit. The duty cycle of the infrared carrier in the firmware is 33 % instead of 50 %. The calculated range of all four LEDs together is about 20 % larger along the axis than before; for LED4 and LED7 alone it is about 7 % smaller. The holes, the position and the polarity are the same.
+- The infrared LEDs LED2 and LED3 are now TSAL6100 (Vishay) instead of IR333-A: the datasheet of the previous type does not cover the pulse current of this circuit. The duty cycle of the infrared carrier in the firmware is 33 % instead of the 50 % that the firmware of the previous revision used until 31 December 2026. The calculated range of all four LEDs together is about 20 % larger along the axis than before; for LED4 and LED7 alone it is about 7 % smaller. The holes, the position and the polarity are the same.
 - The name and the revision of the board are printed at the top edge of the bottom side. The lines of the pin list start at a common left edge on both sides; on the top side the list is moved down, away from the labels of the pin strip J3.
 - The type of each infrared LED is printed below its designator: 6100 at LED2 and LED3 (TSAL6100), 6400 at LED4 and LED7 (TSAL6400).
 - The new revision number is printed on the board.
 
-Circuit, all other parts, part positions, copper, pin assignment, enclosure and the outline are the same as in V2.8.2. The firmware differs only in the revision number that it reports and in the duty cycle of the infrared carrier.
+Circuit, all other parts, part positions, copper, pin assignment, enclosure and the outline are the same as in V2.8.2. The firmware differs only in the revision number that it reports.
 
 <details>
 <summary><b>Changes from V2.8.2: Notes</b></summary>
 
-Circuit, all other parts, part positions, copper, pin assignment, enclosure and the outline are the same as in V2.8.2. The firmware differs only in the revision number that it reports and in the duty cycle of the infrared carrier. The [changes of V2.8.2](../V2.8.2/README.md#changes-from-v281) and of [V2.8.1](../V2.8.1/README.md#changes-from-v280) apply, including the current measurement of DMX OUT.
+Circuit, all other parts, part positions, copper, pin assignment, enclosure and the outline are the same as in V2.8.2. The firmware differs only in the revision number that it reports. The [changes of V2.8.2](../V2.8.2/README.md#changes-from-v281) and of [V2.8.1](../V2.8.1/README.md#changes-from-v280) apply, including the current measurement of DMX OUT.
 
 </details>
 
@@ -218,6 +220,8 @@ Die V2.8.3 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 > - **3,5-mm-Buchse J7:** Kein Kontakt liegt an Masse. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. [Einzelheiten](#technische-daten)
 > - **Nebelmaschine an DMX OUT:** Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. [Einzelheiten](#technische-daten)
 > - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](#ir-fault-de)
+
+**Funkmodule nach einem Neustart:** Startet der ESP32 neu, während ein Funkmodul sendet, kann das Modul weiter einen Träger senden, bis es zurückgesetzt wird. Firmware, die vor dem 31.12.2026 veröffentlicht wurde, setzt die Module im abgesicherten Modus von ESPHome nicht zurück; die aktuelle Firmware setzt sie nach jedem Start als Erstes zurück. Im Download-Modus läuft keine Firmware: Dort endet der Träger erst, wenn die Platine von jeder Versorgung getrennt wird, auch von USB. In jedem Fall verhindern würde ihn nur ein Pull-down-Widerstand an der Datenleitung GDO0 jedes Moduls; diese Fassung hat keine solchen Widerstände. All das ist aus den Datenblättern, der Schaltung und dem Programm abgeleitet. An einer Platine wurde es weder beobachtet noch gemessen. [Einzelheiten](firmware/README.md#funkmodule-nach-einem-neustart)
 
 <a name="ir-fault-de" id="ir-fault-de"></a>
 
@@ -315,17 +319,17 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Gegenüber de
 
 ## Änderungen gegenüber der V2.8.2
 
-- Die Infrarot-LEDs LED2 und LED3 sind jetzt TSAL6100 (Vishay) statt IR333-A: das Datenblatt des bisherigen Typs deckt den Impulsstrom dieser Schaltung nicht ab. Der Tastgrad des Infrarotträgers in der Firmware beträgt 33 % statt 50 %. Die gerechnete Reichweite aller vier LEDs zusammen ist in der Achse etwa 20 % größer als bisher; für LED4 und LED7 allein ist sie etwa 7 % kleiner. Bohrungen, Lage und Polung sind gleich.
+- Die Infrarot-LEDs LED2 und LED3 sind jetzt TSAL6100 (Vishay) statt IR333-A: das Datenblatt des bisherigen Typs deckt den Impulsstrom dieser Schaltung nicht ab. Der Tastgrad des Infrarotträgers in der Firmware beträgt 33 % statt der 50 %, die die Firmware der vorigen Fassung bis zum 31.12.2026 verwendete. Die gerechnete Reichweite aller vier LEDs zusammen ist in der Achse etwa 20 % größer als bisher; für LED4 und LED7 allein ist sie etwa 7 % kleiner. Bohrungen, Lage und Polung sind gleich.
 - Name und Fassung der Platine stehen am oberen Rand der Unterseite. Die Zeilen der Pin-Liste beginnen auf beiden Seiten an einer gemeinsamen linken Kante; auf der Oberseite steht die Liste weiter unten, weg von den Beschriftungen der Stiftreihe J3.
 - Unter dem Bezeichner jeder Infrarot-LED steht ihr Typ: 6100 an LED2 und LED3 (TSAL6100), 6400 an LED4 und LED7 (TSAL6400).
 - Die neue Fassungsnummer ist auf der Platine gedruckt.
 
-Schaltung, alle übrigen Bauteile, Bauteillagen, Kupfer, Pin-Belegung, Gehäuse und der Umriss sind dieselben wie bei der V2.8.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet, und im Tastgrad des Infrarotträgers.
+Schaltung, alle übrigen Bauteile, Bauteillagen, Kupfer, Pin-Belegung, Gehäuse und der Umriss sind dieselben wie bei der V2.8.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet.
 
 <details>
 <summary><b>Änderungen gegenüber der V2.8.2: Anmerkungen</b></summary>
 
-Schaltung, alle übrigen Bauteile, Bauteillagen, Kupfer, Pin-Belegung, Gehäuse und der Umriss sind dieselben wie bei der V2.8.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet, und im Tastgrad des Infrarotträgers. Es gelten die Änderungen der [V2.8.2](../V2.8.2/README.md#deutsch) und der [V2.8.1](../V2.8.1/README.md#deutsch) einschließlich der Strommessung von DMX OUT.
+Schaltung, alle übrigen Bauteile, Bauteillagen, Kupfer, Pin-Belegung, Gehäuse und der Umriss sind dieselben wie bei der V2.8.2. Die Firmware unterscheidet sich nur in der Fassungsnummer, die sie meldet. Es gelten die Änderungen der [V2.8.2](../V2.8.2/README.md#deutsch) und der [V2.8.1](../V2.8.1/README.md#deutsch) einschließlich der Strommessung von DMX OUT.
 
 </details>
 

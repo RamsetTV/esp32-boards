@@ -78,6 +78,10 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 > [!CAUTION]
 > - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. [Details and what to do](#ir-fault)
 
+**Radio modules after a restart:** if the ESP32 restarts while a radio module transmits, the module can continue to send a carrier until it is reset. Firmware published before 31 December 2026 does not reset the modules in the safe mode of ESPHome; the current firmware resets them first after every start. In the download mode no firmware runs: there the carrier ends only when the board is disconnected from every supply, including USB. Only a pull-down resistor at the data line GDO0 of each module would prevent it in every case; this revision does not have these resistors. All of this is derived from the datasheets, the circuit and the program. It has not been observed or measured on a board. [Details](firmware/README.md#radio-modules-after-a-restart)
+
+**Infrared transmitter:** firmware published before 31 December 2026 transmits with a duty cycle of 50 %. By calculation, the infrared LEDs can then exceed the limits of their datasheets at a supply voltage near 5.5 V: the pulses of LED4 and LED7 reach about 210 mA (permitted at 50 %: 200 mA), and the average current of LED2 and LED3 reaches about 115 mA (permitted: 100 mA). The current firmware uses 33 %. The average current then stays below 80 mA, and the calculated range is about 93 % of the previous one. Current and range have not been measured on a board.
+
 <a name="ir-fault" id="ir-fault"></a>
 
 <details>
@@ -110,15 +114,9 @@ What can be done on a board of this revision:
 | Thermal calculation | ❌ | | |
 | Thermal simulation | ❌ | | |
 | Enclosure fit check | ❌ | | |
-| Firmware built <sub><sup>*1</sup></sub> | ⚠️ | | |
+| Firmware built | ✅ | | |
 
-<details>
-<summary><b>Notes *1</b></summary>
-
-<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub><br>
-<sub>*1 The image was built for revision V1.1.0 and also applies to this revision.</sub>
-
-</details>
+<sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending or no record for this older revision</sub>
 <!-- /checks -->
 
 <a name="changes-from-v13" id="changes-from-v13"></a>
@@ -140,7 +138,7 @@ A known fault of this revision that is corrected in a later revision concerns th
 | [`schematic/`](schematic/) | Schematic as two PDFs: the drawn sheets in A4 ([`IR-RF-Controller-Dev_V2.0.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.0.0_schematic_sheets_A4.pdf)) and the overview page in A3 ([`IR-RF-Controller-Dev_V2.0.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.0.0_schematic_overview_A3.pdf)) |
 | [`docs/`](docs/) | Calculations: [`Calculation_V2.0.0.md`](docs/Calculation_V2.0.0.md) |
 | [`manufacturing/`](manufacturing/) | Manufacturing data: Gerber archive, BOM and CPL, see the [README](manufacturing/README.md) |
-| [`firmware/`](firmware/README.md) | Copy of the firmware of V1.1.0 (same pin assignment): ESPHome configuration; the firmware compiles but has not been run on this board revision |
+| [`firmware/`](firmware/README.md) | Firmware of V1.1.0 (same pin assignment), set for V2.0.0 with its own duty cycle of the infrared carrier and its own image: ESPHome configuration; the firmware compiles but has not been run on this board revision |
 | [`enclosure/`](enclosure/README.md) | Print files and source files for the 3D-printed enclosure of this revision, with the full description |
 
 ---
@@ -227,6 +225,10 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 > [!CAUTION]
 > - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. [Einzelheiten und Abhilfe](#ir-fault-de)
 
+**Funkmodule nach einem Neustart:** Startet der ESP32 neu, während ein Funkmodul sendet, kann das Modul weiter einen Träger senden, bis es zurückgesetzt wird. Firmware, die vor dem 31.12.2026 veröffentlicht wurde, setzt die Module im abgesicherten Modus von ESPHome nicht zurück; die aktuelle Firmware setzt sie nach jedem Start als Erstes zurück. Im Download-Modus läuft keine Firmware: Dort endet der Träger erst, wenn die Platine von jeder Versorgung getrennt wird, auch von USB. In jedem Fall verhindern würde ihn nur ein Pull-down-Widerstand an der Datenleitung GDO0 jedes Moduls; diese Fassung hat keine solchen Widerstände. All das ist aus den Datenblättern, der Schaltung und dem Programm abgeleitet. An einer Platine wurde es weder beobachtet noch gemessen. [Einzelheiten](firmware/README.md#funkmodule-nach-einem-neustart)
+
+**Infrarot-Sender:** Firmware, die vor dem 31.12.2026 veröffentlicht wurde, sendet mit einem Tastgrad von 50 %. Rechnerisch können die Infrarot-LEDs dann bei einer Versorgung nahe 5,5 V die Grenzen ihrer Datenblätter überschreiten: Die Impulse von LED4 und LED7 erreichen etwa 210 mA (bei 50 % erlaubt: 200 mA), und der Mittelwert von LED2 und LED3 erreicht etwa 115 mA (erlaubt: 100 mA). Die aktuelle Firmware verwendet 33 %. Der Mittelwert bleibt dann unter 80 mA, und die gerechnete Reichweite beträgt etwa 93 % der bisherigen. Strom und Reichweite sind an keiner Platine gemessen.
+
 <a name="ir-fault-de" id="ir-fault-de"></a>
 
 <details>
@@ -259,15 +261,9 @@ Was an einer Platine dieser Fassung getan werden kann:
 | Wärmekalkulation | ❌ | | |
 | Temperatursimulation | ❌ | | |
 | Passformprüfung Gehäuse | ❌ | | |
-| Firmware erstellt <sub><sup>*1</sup></sub> | ⚠️ | | |
+| Firmware erstellt | ✅ | | |
 
-<details>
-<summary><b>Anmerkungen *1</b></summary>
-
-<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub><br>
-<sub>*1 Das Image wurde für die Fassung V1.1.0 gebaut und gilt auch für diese Fassung.</sub>
-
-</details>
+<sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend oder kein Nachweis zu dieser älteren Fassung</sub>
 <!-- /checks -->
 
 <a name="änderungen-gegenüber-der-v13" id="änderungen-gegenüber-der-v13"></a>
@@ -289,7 +285,7 @@ Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert i
 | [`schematic/`](schematic/) | Schaltplan als zwei PDF: die gezeichneten Blätter in A4 ([`IR-RF-Controller-Dev_V2.0.0_schematic_sheets_A4.pdf`](schematic/IR-RF-Controller-Dev_V2.0.0_schematic_sheets_A4.pdf)) und die Gesamtseite in A3 ([`IR-RF-Controller-Dev_V2.0.0_schematic_overview_A3.pdf`](schematic/IR-RF-Controller-Dev_V2.0.0_schematic_overview_A3.pdf)) |
 | [`docs/`](docs/) | Berechnungen: [`Calculation_V2.0.0.md`](docs/Calculation_V2.0.0.md#deutsch) |
 | [`manufacturing/`](manufacturing/) | Fertigungsdaten: Gerber-Archiv, BOM und CPL, siehe die [README](manufacturing/README.md#deutsch) |
-| [`firmware/`](firmware/README.md#deutsch) | Kopie der Firmware der V1.1.0 (gleiche Pin-Belegung): ESPHome-Konfiguration; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
+| [`firmware/`](firmware/README.md#deutsch) | Firmware der V1.1.0 (gleiche Pin-Belegung), für die V2.0.0 eingestellt mit eigenem Tastgrad des Infrarotträgers und eigenem Image: ESPHome-Konfiguration; die Firmware lässt sich übersetzen, auf dieser Fassung der Platine wurde sie noch nicht betrieben |
 | [`enclosure/`](enclosure/README.md#deutsch) | Druckdateien und Quelldateien für das 3D-gedruckte Gehäuse dieser Fassung, mit vollständiger Beschreibung |
 
 </details>

@@ -156,10 +156,17 @@ packages:
 
 esphome:
   name: ${name}
+  min_version: 2026.12.0    # older versions do not transmit with "gdo0_pin" in the component cc1101
   friendly_name: ${friendly_name}
   project:
     name: esp32-boards.ir-rf-controller
     version: "2.8.1"
+  # A CC1101 keeps its state while the ESP32 restarts. Before every regular restart (also after an OTA update) both
+  # radio modules therefore leave transmit mode.
+  on_shutdown:
+    then:
+      - cc1101.set_idle: cc433
+      - cc1101.set_idle: cc868
   on_boot:      # a list, so that the entry of the package dmx_startnull.yaml is kept
     - priority: -100
       then:
@@ -183,11 +190,11 @@ external_components:
   - source: github://KoenBreeman/ESPHome_fork@c3f867583da1f37d1c1bf1ecd1fdf863885e7350
     components: [dmx, uart]
     refresh: never
-  # Own components (folder components next to this file): DMX IN receiver, limit of the infrared send time.
+  # Own components (folder components next to this file): early reset of the radio modules, DMX IN receiver, limit of the infrared send time.
   - source:
       type: local
       path: components
-    components: [dmx512_rx, ir_tx_limit]
+    components: [cc1101_early_reset, dmx512_rx, ir_tx_limit]
 
 # Header J4 pin 3 is connected to GPIO1 (UART0 TX). With a baud rate other than 0 the log messages
 # would appear on J4. The log is therefore available only through the network (API, ESPHome).
@@ -1013,6 +1020,21 @@ spi:
   miso_pin: GPIO19
   mosi_pin: GPIO23
 
+# First action after every start, before the safe mode of ESPHome, Wi-Fi and Bluetooth: both radio modules are reset, and
+# the internal pull-down resistors at their data lines GDO0 are on until the modules are set up. A module that was
+# transmitting when the ESP32 restarted (reset button, crash, short dip of the supply) would otherwise stay in transmit
+# mode; the board has no pull-down resistors on these lines. A missing or defective module delays the start by at most
+# about 10 ms. The numbers are the pins of "spi", "cc1101" and "remote_transmitter" below.
+cc1101_early_reset:
+  clk_pin: GPIO18
+  miso_pin: GPIO19
+  mosi_pin: GPIO23
+  modules:
+    - cs_pin: GPIO5
+      gdo0_pin: GPIO32
+    - cs_pin: GPIO21
+      gdo0_pin: GPIO25
+
 # Radio coordination of the two modules (the second harmonic of 433.92 MHz is 867.84 MHz, inside the 868 MHz
 # receive band, and the two antennas are close together):
 #  - While one module transmits, the receiver of the other module is set to idle, so that it reports nothing
@@ -1021,14 +1043,22 @@ spi:
 #  - Both modules return to receive 10 ms after the last running transmission has ended (script rf_restore_rx).
 # output_power: 10 dBm is the default of the ESPHome component and the maximum of the E07 modules. A lower value
 # (for example 5 or 0) reduces the range, the coupling into the other module and the harmonics.
+# "gdo0_pin": in receive mode the CC1101 puts the received data on GDO0 as well (IOCFG0 = 0x0D). With this entry the ESP32
+# drives the line only while it transmits; without it both outputs would work against each other during reception.
 cc1101:
   - id: cc433
     cs_pin: GPIO5
+    gdo0_pin:
+      number: GPIO32
+      allow_other_uses: true
     frequency: 433.92MHz
     modulation_type: ASK/OOK
     output_power: 10          # dBm, see the comment above
   - id: cc868
     cs_pin: GPIO21
+    gdo0_pin:
+      number: GPIO25
+      allow_other_uses: true
     frequency: 868.30MHz
     modulation_type: ASK/OOK
     output_power: 10          # dBm, see the comment above
@@ -1039,13 +1069,16 @@ remote_transmitter:
   # Everything that sends infrared codes uses "ir_tx" (block "ir_tx_limit" below), never this entry directly.
   - id: ir_tx_led
     pin: GPIO13
-    # 50 % is within the datasheet limits of all three IR strings on boards from V2.0 (R6 12 ohm,
-    # R7 56 ohm 0.25 W at the jack J7), also with an external emitter at J7.
-    carrier_duty_percent: 50%
+    # 33 %: at 50 % the infrared LEDs could exceed the limits of their datasheets at a supply voltage near 5.5 V (calculated):
+    # the pulses of LED4 / LED7 (TSAL6400, 200 mA at 50 %) and the average current of LED2 / LED3 (IR333-A, 100 mA).
+    # Do not raise it. An external emitter at the jack J7 (R7 56 ohm) works with this value as well.
+    carrier_duty_percent: 33%
     non_blocking: true
     rmt_symbols: 64
   - id: rf433_tx
-    pin: GPIO32              # GDO0 433
+    pin:                     # GDO0 433, shared with "cc1101"
+      number: GPIO32
+      allow_other_uses: true
     carrier_duty_percent: 100%
     non_blocking: true
     rmt_symbols: 64
@@ -1058,13 +1091,15 @@ remote_transmitter:
             lambda: "return id(rf868_tx_start) == 0 || millis() - id(rf868_tx_start) >= 30000;"
           then:
             - cc1101.set_idle: cc868
-      - lambda: "id(rf433_tx_start) = millis() + 1;"
+      - lambda: "id(rf433_tx_start) = std::max<uint32_t>(millis(), 1);"
       - cc1101.begin_tx: cc433
     on_complete:
       - lambda: "id(rf433_tx_start) = 0;"
       - script.execute: rf_restore_rx
   - id: rf868_tx
-    pin: GPIO25              # GDO0 868
+    pin:                     # GDO0 868, shared with "cc1101"
+      number: GPIO25
+      allow_other_uses: true
     carrier_duty_percent: 100%
     non_blocking: true
     rmt_symbols: 64
@@ -1077,7 +1112,7 @@ remote_transmitter:
             lambda: "return id(rf433_tx_start) == 0 || millis() - id(rf433_tx_start) >= 30000;"
           then:
             - cc1101.set_idle: cc433
-      - lambda: "id(rf868_tx_start) = millis() + 1;"
+      - lambda: "id(rf868_tx_start) = std::max<uint32_t>(millis(), 1);"
       - cc1101.begin_tx: cc868
     on_complete:
       - lambda: "id(rf868_tx_start) = 0;"
