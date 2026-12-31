@@ -1,0 +1,21 @@
+name: Build report / Nachbau
+description: Experience from building or using a board
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and revision / Platine und Version
+      placeholder: DMX Mini USB V1.5.0
+    validations:
+      required: true
+  - type: textarea
+    id: works
+    attributes:
+      label: Tested functions / Getestete Funktionen
+      description: What works, and what does not? English or German. / Was funktioniert, was nicht? Englisch oder Deutsch.
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos and measurements / Fotos und Messwerte

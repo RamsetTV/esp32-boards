@@ -1,0 +1,34 @@
+name: Report a fault / Fehler melden
+description: A fault in a board, the firmware, an enclosure or the documentation
+body:
+  - type: input
+    id: board
+    attributes:
+      label: Board and revision / Platine und Version
+      placeholder: LED-Controller Lite V2.8.8
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Bereich
+      options:
+        - Board or schematic / Platine oder Schaltplan
+        - Firmware
+        - Enclosure / Gehäuse
+        - Manufacturing data / Fertigungsdaten
+        - Documentation / Dokumentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description / Beschreibung
+      description: What happens, and what did you expect? English or German. / Was passiert, und was wurde erwartet? Englisch oder Deutsch.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Measurements, log, photos / Messwerte, Log, Fotos
+      description: Please remove passwords and Wi-Fi names from logs. / Bitte Passwörter und WLAN-Namen aus Logs entfernen.

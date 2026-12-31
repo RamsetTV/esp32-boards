@@ -1,0 +1,19 @@
+name: Commercial use / Gewerbliche Nutzung
+description: Enquiry about commercial use or sale. Issues are public. / Anfrage zu gewerblicher Nutzung oder Verkauf. Issues sind öffentlich.
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please do not write any confidential data here. / Issues sind öffentlich. Bitte hier keine vertraulichen Daten angeben.
+  - type: input
+    id: board
+    attributes:
+      label: Board / Platine
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Planned use / Geplante Nutzung
+      description: For example purpose, quantity and country. English or German. / Zum Beispiel Zweck, Stückzahl und Land. Englisch oder Deutsch.
+    validations:
+      required: true
