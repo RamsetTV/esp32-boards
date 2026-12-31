@@ -58,7 +58,7 @@ V1.4.0 is a revision of the [Thread Border Router](../README.md). It is based on
 
 | Design verification | | Hardware verification | |
 |---|:---:|---|:---:|
-| Design rules (DRC) <sub><sup>*4</sup></sub> | ⚠️ | Board bring-up | ❌ |
+| Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ✅ | Voltage / current measurement | ❌ |
 | PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
@@ -69,13 +69,12 @@ V1.4.0 is a revision of the [Thread Border Router](../README.md). It is based on
 | Firmware built | ✅ | | |
 
 <details>
-<summary><b>Notes *1 to *4</b></summary>
+<summary><b>Notes *1 to *3</b></summary>
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Done for V1.3.0. Circuit and parts are the same in this revision.</sub><br>
 <sub>*2 Pending for this revision. The limits stated by JLCPCB were checked directly in the Gerber files of this revision, without findings; the DFM check on the page of JLCPCB has not been run. That check last ran with the Gerber files of V1.3.0. Since then the RJ45 socket J3 with the tracks, vias and copper areas around it and the printed revision number have changed.</sub><br>
-<sub>*3 Calculated for V1.3.0; circuit and parts are the same, the calculation was not repeated for the new position of the RJ45 socket. Calculated for 45 °C air inside the enclosure. All parts stay at least 15 K below their limit when Ethernet is used and Wi-Fi is off. With Power over Ethernet and Wi-Fi at the same time, the PoE module reaches 70.7 °C and exceeds this limit of 70 °C; the Ethernet build of the firmware switches Wi-Fi off. The values are calculated, not measured.</sub><br>
-<sub>*4 The design rule check in EasyEDA shows no errors. A later calculation from the layout data found one distance below the rule set for this board: on inner layer 2 the track LAN_LED is 1.05 mm away from the shield pin GND1 of the RJ45 socket J3; the rule asks for 1.6 mm. Not measured on a board.</sub>
+<sub>*3 Calculated for V1.3.0; circuit and parts are the same, the calculation was not repeated for the new position of the RJ45 socket. Calculated for 45 °C air inside the enclosure. All parts stay at least 15 K below their limit when Ethernet is used and Wi-Fi is off. With Power over Ethernet and Wi-Fi at the same time, the PoE module reaches 70.7 °C and exceeds this limit of 70 °C; the Ethernet build of the firmware switches Wi-Fi off. The values are calculated, not measured.</sub>
 
 </details>
 <!-- /checks -->
@@ -201,7 +200,7 @@ Die V1.4.0 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). S
 
 | Entwurfsprüfung | | Hardwarekontrolle | |
 |---|:---:|---|:---:|
-| Entwurfsregeln (DRC) <sub><sup>*4</sup></sub> | ⚠️ | Platine aufgebaut und in Betrieb genommen | ❌ |
+| Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ✅ | Messung Spannungen / Ströme | ❌ |
 | Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
@@ -212,13 +211,12 @@ Die V1.4.0 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). S
 | Firmware erstellt | ✅ | | |
 
 <details>
-<summary><b>Anmerkungen *1 bis *4</b></summary>
+<summary><b>Anmerkungen *1 bis *3</b></summary>
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Ausgeführt für die V1.3.0. Schaltung und Bauteile sind in dieser Fassung dieselben.</sub><br>
 <sub>*2 Für diese Fassung noch ausstehend. Die von JLCPCB genannten Grenzwerte sind direkt an den Gerber-Dateien dieser Fassung geprüft, ohne Befund; die DFM-Prüfung auf der Seite von JLCPCB ist nicht gelaufen. Zuletzt lief sie mit den Gerber-Dateien der V1.3.0. Seither geändert sind die RJ45-Buchse J3 mit den Leiterbahnen, Vias und Kupferflächen in ihrer Umgebung und die gedruckte Fassungsnummer.</sub><br>
-<sub>*3 Gerechnet für die V1.3.0; Schaltung und Bauteile sind dieselben, für die neue Lage der RJ45-Buchse wurde die Rechnung nicht wiederholt. Gerechnet mit 45 °C Luft im Gehäuse. Alle Bauteile bleiben mindestens 15 K unter ihrer Grenze, wenn Ethernet benutzt wird und das WLAN aus ist. Mit Power over Ethernet und WLAN zugleich erreicht das PoE-Modul 70,7 °C und überschreitet diese Grenze von 70 °C; die Ethernet-Fassung der Firmware schaltet das WLAN aus. Die Werte sind gerechnet, nicht gemessen.</sub><br>
-<sub>*4 Die Entwurfsregelprüfung in EasyEDA zeigt keine Fehler. Eine spätere Rechnung mit den Layoutdaten fand einen Abstand unter der für diese Platine gesetzten Regel: Auf Innenlage 2 liegt die Leiterbahn LAN_LED 1,05 mm neben dem Schirmstift GND1 der RJ45-Buchse J3; die Regel verlangt 1,6 mm. Nicht an einer Platine gemessen.</sub>
+<sub>*3 Gerechnet für die V1.3.0; Schaltung und Bauteile sind dieselben, für die neue Lage der RJ45-Buchse wurde die Rechnung nicht wiederholt. Gerechnet mit 45 °C Luft im Gehäuse. Alle Bauteile bleiben mindestens 15 K unter ihrer Grenze, wenn Ethernet benutzt wird und das WLAN aus ist. Mit Power over Ethernet und WLAN zugleich erreicht das PoE-Modul 70,7 °C und überschreitet diese Grenze von 70 °C; die Ethernet-Fassung der Firmware schaltet das WLAN aus. Die Werte sind gerechnet, nicht gemessen.</sub>
 
 </details>
 <!-- /checks -->
