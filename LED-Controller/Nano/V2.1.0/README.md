@@ -58,7 +58,7 @@ V2.1.0 is the first revision of the [LED-Controller Nano](../README.md). The mod
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (7)</b></summary>
+<summary><b>Known issues and limits of this revision (8)</b></summary>
 
 - **USB and the supply voltage of the LED strip must not be connected at the same time.** If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).
 - **The inductor L1** has a saturation current of 1.3 to 1.6 A. This is lower than the current limit of the step-down converter (up to 1.95 A). Corrected from V2.2.0.
@@ -67,6 +67,7 @@ V2.1.0 is the first revision of the [LED-Controller Nano](../README.md). The mod
 - **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the fuse F1 of the board, so a power supply with overcurrent protection is to be used.
 - **Operation with 5 V:** with a 5 V power supply, the level shifter receives about 4.5 V. This is the lower limit of its supply range (4.5 to 5.5 V).
 - **No buffer capacitor:** the board has no electrolytic capacitor at the input. For a long LED strip, a capacitor of 470 to 1000 µF is recommended directly at the start of the strip.
+- **Connecting to a 24 V supply that is already switched on:** when the plug is inserted, the voltage behind the diode D2 can rise for a short time above 45 V, the limit of the 5 V regulator U3. At 24 V, insert the plug first and then switch on the supply, or fit an aluminium electrolytic capacitor of 470 µF (at least 35 V) at the start of the strip, with a cable of at most 0.5 m from the board and with the fuse F1 inserted. A 12 V supply is not affected. Calculated, not measured.
 
 All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
 
@@ -177,7 +178,7 @@ Die V2.1.0 ist die erste Fassung des [LED-Controllers Nano](../README.md#deutsch
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (7)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (8)</b></summary>
 
 - **USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein.** Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung hergeleitet, nicht getestet).
 - **Die Spule L1** hat einen Sättigungsstrom von 1,3 bis 1,6 A. Das ist weniger als die Strombegrenzung des Abwärtswandlers (bis 1,95 A). Ab V2.2.0 korrigiert.
@@ -186,6 +187,7 @@ Die V2.1.0 ist die erste Fassung des [LED-Controllers Nano](../README.md#deutsch
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Sicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
 - **Betrieb mit 5 V:** Mit einem 5-V-Netzteil erhält der Pegelwandler etwa 4,5 V. Das ist die untere Grenze seines Versorgungsbereichs (4,5 bis 5,5 V).
 - **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
+- **Anschließen an ein schon eingeschaltetes 24-V-Netzteil:** Beim Einstecken kann die Spannung hinter der Diode D2 kurz über 45 V steigen, die Grenze des 5-V-Reglers U3. Bei 24 V zuerst einstecken und danach das Netzteil einschalten, oder einen Aluminium-Elektrolytkondensator von 470 µF (mindestens 35 V) am Anfang des Streifens einsetzen, mit höchstens 0,5 m Leitung ab der Platine und mit eingesetzter Sicherung F1. Ein 12-V-Netzteil ist nicht betroffen. Gerechnet, nicht gemessen.
 
 Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
 

@@ -126,7 +126,7 @@ Circuit, parts, part positions, pin assignment, enclosure and the outline of the
 ## Known limits
 
 - The reverse polarity protection circuits U1 and U2 (LM74700) have no capacitor at their output. The datasheet asks for at least 100 nF.
-- The input capacitors C32 and C33 of the 5 V converter U10 have an effective capacitance of about 3.8 µF at 24 V. The datasheet asks for at least 4.7 µF; at 12 V this value is reached. The capacitor C34 at the input pin has 100 nF instead of 220 nF. The values are calculated.
+- **Input capacitors of the 5 V converter at 24 V:** C32, C33 and C34 together have an effective capacitance of only about 2.8 µF at 24 V. The datasheet of U10 asks for at least 4.7 µF, and for 220 nF instead of 100 nF at C34. At 12 V about 6.9 µF are effective, which is sufficient. If the board is ordered with assembly, C32 and C33 can be replaced in the parts list by CL31B475KBHNNNE (LCSC C51205) and C34 by CL10B224KB8NNNC (LCSC C64705). The footprints stay the same, and about 4.7 µF are then effective at 24 V. Calculated, not measured.
 - The 3.3 V regulator U11 becomes warm: at an assumed power loss of 0.8 W (about 0.47 A) its thermal pad is by calculation about 62 K warmer than the air at the board, and the chip about 12 K more. Up to about 35 °C air temperature at the board, a reserve of 15 K remains to the limit of 125 °C.
 - When an output fuse is removed, the green LED of this output can receive up to about 23 V in reverse direction.
 - The data terminals are not protected against the supply voltage of the LED strip.
@@ -281,7 +281,7 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Gehäuse und der Umriss der Pla
 ## Bekannte Grenzen
 
 - Die Verpolschutz-Bausteine U1 und U2 (LM74700) haben keinen Kondensator am Ausgang. Das Datenblatt verlangt mindestens 100 nF.
-- Die Eingangskondensatoren C32 und C33 des 5-V-Wandlers U10 haben bei 24 V eine wirksame Kapazität von etwa 3,8 µF. Das Datenblatt verlangt mindestens 4,7 µF; bei 12 V wird dieser Wert erreicht. Der Kondensator C34 am Eingangsstift hat 100 nF statt 220 nF. Die Werte sind gerechnet.
+- **Eingangskondensatoren des 5-V-Wandlers bei 24 V:** C32, C33 und C34 haben bei 24 V zusammen nur etwa 2,8 µF wirksame Kapazität. Das Datenblatt von U10 verlangt mindestens 4,7 µF und an C34 220 nF statt 100 nF. Bei 12 V sind etwa 6,9 µF wirksam, das reicht aus. Wird die Platine bestückt bestellt, lassen sich in der Stückliste C32 und C33 durch CL31B475KBHNNNE (LCSC C51205) und C34 durch CL10B224KB8NNNC (LCSC C64705) ersetzen. Die Bauformen bleiben gleich, und bei 24 V sind dann etwa 4,7 µF wirksam. Gerechnet, nicht gemessen.
 - Der 3,3-V-Regler U11 wird warm: Bei angenommenen 0,8 W Verlustleistung (etwa 0,47 A) ist sein Wärmepad laut Rechnung etwa 62 K wärmer als die Luft an der Platine, der Chip noch etwa 12 K mehr. Bis etwa 35 °C Lufttemperatur an der Platine bleiben 15 K Reserve zur Grenze von 125 °C.
 - Ist eine Ausgangssicherung gezogen, kann die grüne LED dieses Ausgangs bis etwa 23 V in Sperrrichtung bekommen.
 - Die Datenklemmen sind nicht gegen die Versorgungsspannung des LED-Streifens geschützt.

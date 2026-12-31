@@ -65,7 +65,7 @@ The title printed on the board reads "LED Controller V2.2"; the schematic PDFs c
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (6)</b></summary>
+<summary><b>Known issues and limits of this revision (7)</b></summary>
 
 - **Position of the microphone connectors:** a round INMP441 module with a diameter of 15 mm protrudes 0.39 mm over the top edge of the board and covers the outline of the infrared receiver U16 by 1.45 mm in the plan view. According to the heights in the datasheets, the module does not touch the receiver. Corrected from V2.5.0.
 - **Input for USB-C Power Delivery:** the controller U3 (CH224Q) requests 20 V when the jumper JP1 is open and 12 V when JP1 is closed, as printed on the board. 20 V does not match the usual strip voltages: it is too low for 24 V strips and too high for 12 V strips. The outputs 1 to 4 carry the input voltage, so a 12 V strip at these outputs receives 20 V when JP1 is open. Not every USB-C power supply offers 12 V. The input is removed in V2.6.0.
@@ -73,6 +73,7 @@ The title printed on the board reads "LED Controller V2.2"; the schematic PDFs c
 - **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 - **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has the following value: 7.5 A with the XT60 connector J1 (a higher value printed on the board does not apply), 5 A or less with the DC socket J2. At most 6 A in total (calculated, not measured). Through the DC socket J2: 4 A continuous. With a fuse of 15 A in F1, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured). External 5 V supply at the terminal J4: 6 A continuous with a fuse of 7.5 A in F2 (higher values printed on the board do not apply; calculated, not measured).
 - **Name of the fuse holders in the placement file:** the fuse holders are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
+- **Input capacitors of the 5 V converter at 24 V:** C32, C33 and C34 together have an effective capacitance of only about 2.8 µF at 24 V. The datasheet of U10 asks for at least 4.7 µF, and for 220 nF instead of 100 nF at C34. At 12 V about 6.9 µF are effective, which is sufficient. If the board is ordered with assembly, C32 and C33 can be replaced in the parts list by CL31B475KBHNNNE (LCSC C51205) and C34 by CL10B224KB8NNNC (LCSC C64705). The footprints stay the same, and about 4.7 µF are then effective at 24 V. Calculated, not measured.
 
 All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
 
@@ -185,7 +186,7 @@ Der Titel auf der Platine lautet „LED Controller V2.2“; die Schaltplan-PDF t
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (6)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (7)</b></summary>
 
 - **Lage der Mikrofonanschlüsse:** Ein rundes INMP441-Modul mit 15 mm Durchmesser ragt 0,39 mm über die obere Platinenkante und überdeckt in der Draufsicht den Umriss des Infrarot-Empfängers U16 um 1,45 mm. Nach den Höhen in den Datenblättern berührt das Modul den Empfänger nicht. Ab V2.5.0 korrigiert.
 - **Eingang für USB-C Power Delivery:** Der Baustein U3 (CH224Q) fordert bei offenem Jumper JP1 20 V und bei geschlossenem JP1 12 V an, wie auf der Platine aufgedruckt. 20 V passen zu keiner üblichen Streifenspannung: zu wenig für 24-V-Streifen und zu viel für 12-V-Streifen. Die Ausgänge 1 bis 4 führen die Eingangsspannung; ein 12-V-Streifen an diesen Ausgängen erhält bei offenem JP1 20 V. Nicht jedes USB-C-Netzteil bietet 12 V an. Der Eingang entfällt in der V2.6.0.
@@ -193,6 +194,7 @@ Der Titel auf der Platine lautet „LED Controller V2.2“; die Schaltplan-PDF t
 - **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 - **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat folgenden Wert: 7,5 A am XT60-Anschluss J1 (ein höherer Aufdruck auf der Platine gilt nicht), höchstens 5 A an der DC-Buchse J2. Insgesamt höchstens 6 A (gerechnet, nicht gemessen). Über die DC-Buchse J2: 4 A dauerhaft. Mit 15 A in F1 erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen). Externe 5-V-Versorgung an der Klemme J4: 6 A dauerhaft mit einer Sicherung von 7,5 A in F2 (höhere Aufdrucke auf der Platine gelten nicht; gerechnet, nicht gemessen).
 - **Name der Sicherungshalter in der Bestückungsdatei:** Die Sicherungshalter sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
+- **Eingangskondensatoren des 5-V-Wandlers bei 24 V:** C32, C33 und C34 haben bei 24 V zusammen nur etwa 2,8 µF wirksame Kapazität. Das Datenblatt von U10 verlangt mindestens 4,7 µF und an C34 220 nF statt 100 nF. Bei 12 V sind etwa 6,9 µF wirksam, das reicht aus. Wird die Platine bestückt bestellt, lassen sich in der Stückliste C32 und C33 durch CL31B475KBHNNNE (LCSC C51205) und C34 durch CL10B224KB8NNNC (LCSC C64705) ersetzen. Die Bauformen bleiben gleich, und bei 24 V sind dann etwa 4,7 µF wirksam. Gerechnet, nicht gemessen.
 
 Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
 
