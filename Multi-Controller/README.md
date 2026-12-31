@@ -22,7 +22,7 @@ Soldered ESP32-S3 module, LAN with Power over Ethernet; separate DMX ports for i
 </td>
 <td width="50%" valign="top">
 <b>Multi-Controller without LAN and PoE</b><br>
-In planning. There are no files yet.
+Planned. There are no files yet.
 </td>
 </tr>
 </table>
@@ -77,7 +77,7 @@ Aufgel√∂tetes ESP32-S3-Modul, LAN mit Power over Ethernet; getrennte DMX-Anschl√
 </td>
 <td width="50%" valign="top">
 <b>Multi-Controller ohne LAN und PoE</b><br>
-In Planung. Es gibt noch keine Dateien.
+Geplant. Es gibt noch keine Dateien.
 </td>
 </tr>
 </table>

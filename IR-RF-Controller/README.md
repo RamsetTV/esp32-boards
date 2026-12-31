@@ -45,7 +45,7 @@ Plug-in ESP32 DevKitC (38 pins), radio, infrared, DMX512 and relay, supply throu
 <table>
 <tr><td colspan="5"><b>Status marks</b></td></tr>
 <tr>
-<td width="20%" align="center" valign="top"><img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br><sub>Design in progress, files follow.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/planned.svg" height="20" alt="PLANNED"><br><sub>Design in progress, files follow.</sub></td>
 <td width="20%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Checked by calculation and design tools, not tested in hardware.</sub></td>
 <td width="20%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>A part of the functions is tested in hardware. Known faults are listed.</sub></td>
 <td width="20%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>All functions are tested in hardware.</sub></td>
@@ -120,7 +120,7 @@ Gestecktes ESP32 DevKitC (38 Pin), Funk, Infrarot, DMX512 und Relais, Versorgung
 <table>
 <tr><td colspan="5"><b>Statusmarken</b></td></tr>
 <tr>
-<td width="20%" align="center" valign="top"><img src="../images/status/in-planning.svg" height="20" alt="IN PLANNING"><br><sub>Entwurf in Arbeit, Dateien folgen.</sub></td>
+<td width="20%" align="center" valign="top"><img src="../images/status/planned.svg" height="20" alt="PLANNED"><br><sub>Entwurf in Arbeit, Dateien folgen.</sub></td>
 <td width="20%" align="center" valign="top"><img src="../images/status/design.svg" height="20" alt="DESIGN"><br><sub>Mit Rechnung und Entwurfswerkzeugen geprüft, nicht in Hardware getestet.</sub></td>
 <td width="20%" align="center" valign="top"><img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"><br><sub>Ein Teil der Funktionen ist in Hardware getestet. Bekannte Fehler sind aufgeführt.</sub></td>
 <td width="20%" align="center" valign="top"><img src="../images/status/tested.svg" height="20" alt="TESTED"><br><sub>Alle Funktionen sind in Hardware geprüft.</sub></td>
