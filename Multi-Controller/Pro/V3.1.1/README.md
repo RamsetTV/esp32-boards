@@ -72,7 +72,7 @@ What can be done on a board of this revision:
 - **With a reduced range:** R6 is fitted with 39 Ω and R19, R21, R22 and R23 with 27 Ω (size 1206, 0.5 W), and R7 with 150 Ω (size 0603, 0.25 W). In case of the fault the current is then about 0.2 A, the LEDs carry less than 80 mA, and the resistors stay at or below about 105 °C. The range of the infrared transmitter falls to about 60 %.
 - **A fuse cannot be added afterwards** without cutting tracks: the resistors are connected to the 5 V track at separate points.
 
-Corrected in the next revision with a current limiter in front of the infrared LEDs that switches off.
+Corrected in [V3.1.5](../V3.1.5/README.md) with a current limiter in front of the infrared LEDs that switches off.
 
 </details>
 
@@ -403,7 +403,7 @@ Was an einer Platine dieser Fassung getan werden kann:
 - **Mit kleinerer Reichweite:** R6 wird mit 39 Ω bestückt, R19, R21, R22 und R23 mit 27 Ω (Größe 1206, 0,5 W) und R7 mit 150 Ω (Größe 0603, 0,25 W). Im Fehlerfall fließen dann etwa 0,2 A, die LEDs führen weniger als 80 mA, und die Widerstände bleiben bei höchstens etwa 105 °C. Die Reichweite des Infrarot-Senders sinkt auf etwa 60 %.
 - **Eine Sicherung lässt sich nicht nachrüsten**, ohne Leiterbahnen zu trennen: Die Widerstände sind an getrennten Stellen mit der 5-V-Leitung verbunden.
 
-In der nächsten Fassung behoben durch einen Strombegrenzer vor den Infrarot-LEDs, der abschaltet.
+Behoben in der [V3.1.5](../V3.1.5/README.md#deutsch) durch einen Strombegrenzer vor den Infrarot-LEDs, der abschaltet.
 
 </details>
 

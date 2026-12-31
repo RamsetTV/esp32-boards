@@ -18,7 +18,7 @@ The Multi-Controller controls devices by radio (433 and 868 MHz), by infrared, b
 <b><a href="Pro/">Pro</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Soldered ESP32-S3 module, LAN with Power over Ethernet; separate DMX ports for input and output<br>
-<sub>Newest revision: V3.1.4</sub>
+<sub>Newest revision: V3.1.5</sub>
 </td>
 <td width="50%" valign="top">
 <b>Multi-Controller without LAN and PoE</b><br>
@@ -73,7 +73,7 @@ Der Multi-Controller steuert Geräte über Funk (433 und 868 MHz), über Infraro
 <b><a href="Pro/README.md#deutsch">Pro</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"><br>
 Aufgelötetes ESP32-S3-Modul, LAN mit Power over Ethernet; getrennte DMX-Anschlüsse für Eingang und Ausgang<br>
-<sub>Neueste Fassung: V3.1.4</sub>
+<sub>Neueste Fassung: V3.1.5</sub>
 </td>
 <td width="50%" valign="top">
 <b>Multi-Controller ohne LAN und PoE</b><br>
