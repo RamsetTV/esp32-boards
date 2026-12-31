@@ -21,7 +21,7 @@ snaps = [[0, 16], [0, 45], [0, 65], [1, 15], [1, 67]];
 arms = [];
 nail_x = 55;
 vents = [[8.5, 8.5, 20.6, 22.0], [32, 6.5, 47.1, 14.0], [69, 6.5, 75.1, 24.0]];
-labels = [["SMART PLUG 240", 38.5, 25.0, 3.2], ["MAX 48V", 38.5, 19.0, 3.0]];
+labels = [["SMART PLUG 240", 38.5, 25.0, 3.2], ["20V 5A", 38.5, 19.0, 3.0]];
 include <smart_plug_lib.scad>
 include <smart_plug_flat_lib.scad>
 out_flat(part);

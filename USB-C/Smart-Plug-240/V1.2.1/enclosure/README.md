@@ -45,7 +45,7 @@ Further parts: 5 heatsinks 14 × 14 × 10 mm, 2 heatsinks 8.8 × 8.8 × 5 mm, th
 - **Programming pads TP1 to TP6:** 6 holes with a diameter of 1.7 mm in the lid, pitch 2.54 mm, for spring contacts up to about 1.5 mm. Each hole continues as a shaft down to the board. An engraved arrow marks the first hole (GND); then follow 3V3, EN, IO9, RX and TX.
 - **LED1:** a light shaft with a bore of 1.8 mm reaches from the lid down to the LED.
 - **Ventilation of the board:** slots with a width of 0.8 mm in the lid; this is narrower than the wire of a common paper clip (about 1 mm).
-- **Markings (engraved, 0.6 mm deep):** `SMART PLUG 240` / `MAX 48V` on the lid.
+- **Markings (engraved, 0.6 mm deep):** `SMART PLUG 240` / `20V 5A` on the lid. This is the range as delivered. The board of this revision still shows `MAX 48V`: this is the highest voltage it was designed for, not a release, and the print on the board can only be changed with a new revision.
 
 Outer dimensions: 118.9 × 41.5 × 18.4 mm (length × width × height) without the plug. The board measures 80 × 30 × 1.0 mm.
 
@@ -173,7 +173,7 @@ Weitere Teile: 5 Kühlkörper 14 × 14 × 10 mm, 2 Kühlkörper 8,8 × 8,8 × 5 
 - **Programmierpads TP1 bis TP6:** 6 Löcher mit 1,7 mm Durchmesser im Deckel, Raster 2,54 mm, für Federkontakte bis etwa 1,5 mm. Jedes Loch setzt sich als Schacht bis zur Platine fort. Ein vertiefter Pfeil markiert das erste Loch (GND); danach folgen 3V3, EN, IO9, RX und TX.
 - **LED1:** Ein Lichtschacht mit 1,8 mm Bohrung reicht vom Deckel bis zur LED.
 - **Lüftung der Platine:** Schlitze mit 0,8 mm Breite im Deckel; das ist schmaler als der Draht einer üblichen Büroklammer (etwa 1 mm).
-- **Beschriftung (vertieft, 0,6 mm):** `SMART PLUG 240` / `MAX 48V` auf dem Deckel.
+- **Beschriftung (vertieft, 0,6 mm):** `SMART PLUG 240` / `20V 5A` auf dem Deckel. Das ist der Bereich im Lieferzustand. Die Platine dieser Fassung zeigt noch `MAX 48V`: Das ist die höchste Spannung, für die sie ausgelegt wurde, keine Freigabe, und der Aufdruck auf der Platine lässt sich erst mit einer neuen Fassung ändern.
 
 Außenmaße: 118,9 × 41,5 × 18,4 mm (Länge × Breite × Höhe) ohne den Stecker. Die Platine misst 80 × 30 × 1,0 mm.
 
