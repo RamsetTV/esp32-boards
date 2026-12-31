@@ -8,8 +8,6 @@ The LED-Controller Lite controls up to four addressable LED strips with a supply
 
 > [!WARNING]
 > **Prototype, work in progress.** The Lite has not been tested in hardware. Revisions V2.7.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 and V2.8.8 have the status design.
->
-> **Manufacturing is not recommended for V2.8.2 to V2.8.4.** The reasons are on the pages of these revisions.
 
 ## Newest revision
 
@@ -122,10 +120,6 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 <details>
 <summary><b>Notes on the files</b></summary>
 
-- V2.8.1 and V2.8.2: placement files for JLCPCB downloaded before 2026-12-23 contain a wrong rotation of C8 and C9 and must not be used. The files in the folders are corrected.
-- V2.8.2, V2.8.3 and V2.8.4: a measuring line of the current measurement runs too close to the supply copper, and the displayed current can be too high. Manufacturing these revisions is not recommended; the fault is corrected in V2.8.5.
-- V2.8.5: the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Use of V2.8.6 is recommended.
-- V2.8.6: use of V2.8.7 or a later revision is recommended for a new order: the copper rings of the vias are wider, and two copper distances meet the stricter value that JLCPCB names for 2 oz copper (0.16 mm).
 - The manufacturing data are exports of the design. They have not been verified by a production run. The folder `manufacturing` of the revision states this in a README.
 - The documents are in English. The collapsible German block at the end of each page contains the German text.
 
@@ -149,8 +143,6 @@ Der LED-Controller Lite steuert bis zu vier adressierbare LED-Streifen mit einer
 > **⚠️ Warnung**
 >
 > **Prototyp, Work in Progress.** Die Lite ist nicht in Hardware getestet. Die Fassungen V2.7.0, V2.8.0, V2.8.1, V2.8.2, V2.8.3, V2.8.4, V2.8.5, V2.8.6, V2.8.7 und V2.8.8 haben den Status Entwurf.
->
-> **Von der Fertigung wird abgeraten: V2.8.2 bis V2.8.4.** Die Gründe stehen auf den Seiten dieser Fassungen.
 
 ## Neueste Fassung
 
@@ -263,10 +255,6 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 <details>
 <summary><b>Hinweise zu den Dateien</b></summary>
 
-- V2.8.1 und V2.8.2: Vor dem 23.12.2026 heruntergeladene Bestückungsdateien für JLCPCB enthalten eine falsche Drehung von C8 und C9 und dürfen nicht verwendet werden. Die Dateien in den Ordnern sind berichtigt.
-- V2.8.2, V2.8.3 und V2.8.4: Eine Messleitung der Strommessung läuft zu nah am Versorgungskupfer, der angezeigte Strom kann zu hoch sein. Die Fertigung dieser Fassungen wird nicht empfohlen; der Fehler ist in der V2.8.5 behoben.
-- V2.8.5: Die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Empfohlen wird die V2.8.6.
-- V2.8.6: Für eine neue Bestellung wird die V2.8.7 oder eine neuere Fassung empfohlen: Die Kupferringe der Vias sind breiter, und zwei Kupferabstände halten den strengeren Wert ein, den JLCPCB für 2 oz Kupfer nennt (0,16 mm).
 - Die Fertigungsdaten sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Der Ordner `manufacturing` der Fassung weist in einer README darauf hin.
 - Die Dokumente sind in englischer Sprache. Der aufklappbare deutsche Block am Ende jeder Seite enthält den deutschen Text.
 

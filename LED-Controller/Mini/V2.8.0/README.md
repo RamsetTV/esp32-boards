@@ -68,6 +68,19 @@ V2.8.0 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 
 </details>
 
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues and limits of this revision (3)</b></summary>
+
+- **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
+- **Only USB connected:** the level shifter is then supplied and drives the data line of an LED strip that has no supply.
+- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
+
+All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -214,6 +227,19 @@ Die V2.8.0 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 *Oberseite (links) und Unterseite (rechts, von unten gesehen), auf dieselbe Weise gerendert.*
 
 *Oberseite (links) und Unterseite (rechts, von unten gesehen) der unbestückten Platine, erzeugt aus den Gerber-Dateien dieser Fassung in [`manufacturing/`](manufacturing/). Bauteile sind nicht dargestellt.*
+
+</details>
+
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (3)</b></summary>
+
+- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
+- **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat.
+- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
+
+Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
 
 </details>
 

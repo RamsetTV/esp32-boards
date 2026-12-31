@@ -7,7 +7,7 @@
 The LED-Controller Max Eco is the Max Eco Dev with a soldered ESP32-S3 module and an onboard USB-C port for the firmware instead of the plug-in DevKit: four outputs with the supply voltage (12 to 24 V) and four outputs with 5 V.
 
 > [!WARNING]
-> **Do not build this board any more. The current version is the [Max](../Max/README.md).** On revision V2.6.0 the thermal pads of the voltage regulators are poorly connected to the ground copper. According to a calculation, the regulators can become too hot under load. This has been calculated, not measured.
+> **Do not build this board any more. The current version is the [Max](../Max/README.md).**
 >
 > **Discontinued, replaced by the [Max](../Max/README.md).** This variant is not developed further. The files stay online for reference; they are not recommended for new builds.
 
@@ -114,7 +114,7 @@ Der LED-Controller Max Eco ist die Max Eco Dev mit aufgelötetem Modul ESP32-S3 
 
 > **⚠️ Warnung**
 >
-> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).** Bei der Fassung V2.6.0 sind die Wärmepads der Spannungsregler schlecht an die Massefläche angebunden. Laut Rechnung können die Regler unter Last zu heiß werden. Das ist gerechnet, nicht gemessen.
+> **Diese Platine nicht mehr nachbauen, bitte die aktuelle Version nehmen: [Max](../Max/README.md#deutsch).**
 >
 > **Eingestellt, ersetzt durch die [Max](../Max/README.md#deutsch).** Diese Variante wird nicht weiterentwickelt. Die Dateien bleiben zum Nachschlagen online; für neue Nachbauten werden sie nicht empfohlen.
 

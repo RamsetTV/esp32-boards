@@ -9,7 +9,7 @@
 V1.1.0 is the first revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. Date of the revision: 2026-11-02.
 
 > [!WARNING]
-> **Status: hardware-verified revision (partly).** The known issues are listed below: [Known issues](#known-issues). The functions that have been tested are listed on the page of the IR-RF-Controller Dev: [What has been tested on V1.1.0](../README.md#what-has-been-tested-on-v110).
+> **Status: hardware-verified revision (partly).** The known issues are listed below: [Known issues](#known-issues). The functions that have been tested are listed on this page: [What has been tested](#what-has-been-tested).
 >
 > **Note on the fog function:** earlier firmware for this revision, published before 23 December 2026, has a gap. If the switch "Fog" was switched on while its start was blocked (fog machine not ready or transmitter off), it was still shown as on, and a change of "Fog density" could then start fog without the maximum time. The gap is closed in the current [firmware of this revision](firmware/README.md). [Details](#notes-on-this-revision)
 
@@ -114,6 +114,16 @@ What can be done:
 
 </details>
 
+<a name="what-has-been-tested" id="what-has-been-tested"></a>
+
+<details>
+<summary><b>What has been tested on this revision</b></summary>
+
+- The revision has been operated with ESPHome. Radio, infrared and the DMX output have been used in this operation.
+- Sending and receiving DMX512 between two boards has been tested. The test report is in the repository [esphome-dmx-tests](https://github.com/RamsetTV/esphome-dmx-tests).
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -165,7 +175,7 @@ Die V1.1.0 ist die erste Fassung des [IR-RF-Controller Dev](../README.md#deutsch
 
 > **⚠️ Warnung**
 >
-> **Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler stehen weiter unten: [Bekannte Fehler](#bekannte-fehler). Die getesteten Funktionen stehen auf der Seite des IR-RF-Controllers Dev: [Was auf der V1.1.0 getestet ist](../README.md#deutsch).
+> **Status: in Hardware geprüfte Fassung (teilweise).** Die bekannten Fehler stehen weiter unten: [Bekannte Fehler](#bekannte-fehler). Die getesteten Funktionen stehen auf dieser Seite: [Was getestet ist](#was-getestet-ist).
 >
 > **Hinweis zur Nebelfunktion:** Frühere Firmware für diese Fassung, veröffentlicht vor dem 23. Dezember 2026, hat eine Lücke. Wurde der Schalter „Fog“ eingeschaltet, während sein Start gesperrt war (Nebelmaschine nicht bereit oder Sender aus), wurde er trotzdem als eingeschaltet angezeigt, und eine Änderung von „Fog density“ konnte dann Nebel ohne die Höchstdauer starten. [Einzelheiten](#hinweise-zu-dieser-fassung)
 
@@ -267,6 +277,16 @@ Was getan werden kann:
 - **DMX-Baustein ISO3082:** Laut Datenblatt ist er für 200 kbit/s ausgelegt. DMX512 verwendet 250 kbit/s. In allen bisherigen Tests mit kurzen Leitungen hat er fehlerfrei gesendet und empfangen. Ab V2.0.0 verwendet der Entwurf den ISO3088.
 - **U2 (LM66100) sperrt keinen Rückstrom.** U2 verbindet die 3,3-V-Versorgung der Platine mit dem 3,3-V-Pin des DevKits. Der Freigabe-Pin von U2 liegt an Masse. Laut Datenblatt sperrt das Bauteil Rückstrom nur, wenn dieser Pin mit seinem Ausgang verbunden ist. Ab V2.0.0 korrigiert.
 - **Die Betriebs-LED** ist hell und lässt sich nicht abschalten. Ab V2.1.0 ist sie abschaltbar.
+
+</details>
+
+<a name="was-getestet-ist" id="was-getestet-ist"></a>
+
+<details>
+<summary><b>Was auf dieser Fassung getestet ist</b></summary>
+
+- Die Fassung wurde mit ESPHome betrieben. Funk, Infrarot und der DMX-Ausgang wurden dabei verwendet.
+- Das Senden und Empfangen von DMX512 zwischen zwei Platinen ist getestet. Der Testbericht steht im Repository [esphome-dmx-tests](https://github.com/RamsetTV/esphome-dmx-tests).
 
 </details>
 

@@ -28,7 +28,7 @@ Radio (433 and 868 MHz) and infrared with 8 LEDs, soldered ESP32 module, supply 
 The Dev is not recommended for new builds. Its files stay online.
 
 > [!WARNING]
-> **Prototypes, work in progress.** Only revision V1.1.0 is verified in hardware (partly). It has faults; they are listed on the [page of V1.1.0](Dev/V1.1.0/README.md#known-issues) and are corrected in the newer revisions. All other revisions of the Dev have the status design.
+> **Prototypes, work in progress.** Only revision V1.1.0 is verified in hardware (partly), see the [page of V1.1.0](Dev/V1.1.0/README.md#known-issues). All other revisions of the Dev have the status design.
 
 <table>
 <tr>
@@ -37,7 +37,7 @@ The Dev is not recommended for new builds. Its files stay online.
 <b><a href="Dev/">Dev</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"> <img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
 Plug-in ESP32 DevKitC (38 pins), radio, infrared, DMX512 and relay, supply through USB-C<br>
-<sub>Last revision: V2.8.3<br>V1.1.0 is partly tested and has known faults.</sub>
+<sub>Last revision: V2.8.3<br>V1.1.0 is partly tested.</sub>
 </td>
 </tr>
 </table>
@@ -55,7 +55,7 @@ Plug-in ESP32 DevKitC (38 pins), radio, infrared, DMX512 and relay, supply throu
 
 <a name="revisions" id="revisions"></a><a name="known-issues" id="known-issues"></a><a name="what-has-been-tested-on-v11" id="what-has-been-tested-on-v11"></a><a name="what-has-been-tested-on-v110" id="what-has-been-tested-on-v110"></a>
 
-On the page of the Dev: [revisions](Dev/README.md#revisions), [what has been tested on V1.1.0](Dev/README.md#what-has-been-tested-on-v110).
+On the page of the Dev: [revisions](Dev/README.md#revisions); on the page of V1.1.0: [what has been tested](Dev/V1.1.0/README.md#what-has-been-tested).
 
 <details>
 <summary><b>Names changed, older links</b></summary>
@@ -103,7 +103,7 @@ Die Dev ist für Neubauten nicht empfohlen. Ihre Dateien bleiben online.
 
 > **⚠️ Warnung**
 >
-> **Prototypen, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Sie hat Fehler; sie stehen auf der [Seite der V1.1.0](Dev/V1.1.0/README.md#bekannte-fehler) und sind in den neueren Fassungen korrigiert. Alle anderen Fassungen der Dev haben den Status Entwurf.
+> **Prototypen, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise), siehe die [Seite der V1.1.0](Dev/V1.1.0/README.md#bekannte-fehler). Alle anderen Fassungen der Dev haben den Status Entwurf.
 
 <table>
 <tr>
@@ -112,7 +112,7 @@ Die Dev ist für Neubauten nicht empfohlen. Ihre Dateien bleiben online.
 <b><a href="Dev/README.md#deutsch">Dev</a></b><br>
 <img src="../images/status/design.svg" height="20" alt="DESIGN"> <img src="../images/status/tested-partly.svg" height="20" alt="TESTED (PARTLY)"> <img src="../images/status/discontinued.svg" height="20" alt="DISCONTINUED"><br>
 Gestecktes ESP32 DevKitC (38 Pin), Funk, Infrarot, DMX512 und Relais, Versorgung über USB-C<br>
-<sub>Letzte Fassung: V2.8.3<br>V1.1.0 ist teilweise geprüft und hat bekannte Fehler.</sub>
+<sub>Letzte Fassung: V2.8.3<br>V1.1.0 ist teilweise geprüft.</sub>
 </td>
 </tr>
 </table>
@@ -128,7 +128,7 @@ Gestecktes ESP32 DevKitC (38 Pin), Funk, Infrarot, DMX512 und Relais, Versorgung
 </tr>
 </table>
 
-Die Fassungen und die Testergebnisse stehen auf der Seite der [Dev](Dev/README.md#deutsch).
+Auf der Seite der Dev: [Fassungen](Dev/README.md#deutsch); auf der Seite der V1.1.0: [Was getestet ist](Dev/V1.1.0/README.md#was-getestet-ist).
 
 <details>
 <summary><b>Umbenennungen, ältere Links</b></summary>

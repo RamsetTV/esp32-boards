@@ -62,6 +62,26 @@ The title printed on the board reads "LED Controller V2.1"; the schematic PDFs c
 
 </details>
 
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues and limits of this revision (10)</b></summary>
+
+- **U12 (LM66100) does not block reverse current** when the 12 to 24 V supply is switched off while the ESP32 DevKit is still connected to USB. USB must be disconnected before the supply is switched off. Corrected from V2.2.0.
+- **The inductor L2** has a saturation current of 2.35 A. This is lower than the current limit of the 5 V converter U10, which supplies the ESP32 module and the logic. This is only relevant during an overload or a short circuit of this supply. Corrected from V2.2.0.
+- **The diodes D8 and D9** are of the type B5819W. D8 carries the complete current of the 5 V supply from U10 (ESP32 module, level shifter, fan connector J10 and pin 6 of J11). D9 carries the same current when the board is supplied only through the external 5 V input J4. A B5819W becomes too hot at about 0.8 A. Corrected from V2.2.0 (PMEG4030ER for 3 A).
+- **Fan jumper JP3 in position 2–3:** when the fan is switched off, the speed signal line can apply more than 3.6 V to GPIO 39. JP3 stays in position 1–2. WLED controls a 4-pin fan through its PWM line. Corrected from V2.2.0.
+- **Position of the microphone connectors:** a round INMP441 module with a diameter of 15 mm protrudes 0.39 mm over the top edge of the board and covers the outline of the infrared receiver U16 by 1.45 mm in the plan view. According to the heights in the datasheets, the module does not touch the receiver. Corrected from V2.5.0.
+- **Input for USB-C Power Delivery:** the controller U3 (CH224Q) requests 20 V when the jumper JP1 is open and 12 V when JP1 is closed, as printed on the board. 20 V does not match the usual strip voltages: it is too low for 24 V strips and too high for 12 V strips. The outputs 1 to 4 carry the input voltage, so a 12 V strip at these outputs receives 20 V when JP1 is open. Not every USB-C power supply offers 12 V. The input is removed in V2.6.0.
+- **Copper areas of the 5 V supply without overlap:** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../../Max/README.md) does not have this fault.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
+- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has the following value: 15 A with the XT60 connector J1, 5 A or less with the DC socket J2.
+- **Name of the fuse holders in the placement file:** the fuse holders are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
+
+All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -94,7 +114,7 @@ Known faults of this revision that are corrected in a later revision concern U12
 <details>
 <summary><b>Changes from the first state (V2.0.0): Notes</b></summary>
 
-Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diodes D8 and D9, the fan jumper JP3, the position of the microphone connectors and the input for USB-C Power Delivery. Details are on the page of the Max Dev: [Known issues of V2.1.0 to V2.5.0](../README.md#known-issues).
+Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diodes D8 and D9, the fan jumper JP3, the position of the microphone connectors and the input for USB-C Power Delivery. Details: [Known issues](#known-issues).
 
 </details>
 
@@ -174,6 +194,26 @@ Der Titel auf der Platine lautet „LED Controller V2.1“; die Schaltplan-PDF t
 
 </details>
 
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (10)</b></summary>
+
+- **U12 (LM66100) sperrt keinen Rückstrom**, wenn die Versorgung mit 12 bis 24 V abgeschaltet wird, während das ESP32 DevKit noch mit USB verbunden ist. Vor dem Abschalten der Versorgung muss USB getrennt werden. Ab V2.2.0 korrigiert.
+- **Die Spule L2** hat einen Sättigungsstrom von 2,35 A. Das ist weniger als die Strombegrenzung des 5-V-Wandlers U10, der das ESP32-Modul und die Logik versorgt. Das ist nur bei Überlast oder bei einem Kurzschluss dieser Versorgung von Bedeutung. Ab V2.2.0 korrigiert.
+- **Die Dioden D8 und D9** sind vom Typ B5819W. Über D8 fließt der gesamte Strom der 5-V-Versorgung aus U10 (ESP32-Modul, Pegelwandler, Lüfteranschluss J10 und Pin 6 von J11). Über D9 fließt derselbe Strom, wenn die Platine nur über den externen 5-V-Eingang J4 versorgt wird. Eine B5819W wird bei etwa 0,8 A zu heiß. Ab V2.2.0 korrigiert (PMEG4030ER für 3 A).
+- **Lüfter-Jumper JP3 in Stellung 2–3:** Wenn der Lüfter abgeschaltet ist, kann die Leitung des Drehzahlsignals mehr als 3,6 V an GPIO 39 anlegen. JP3 bleibt in Stellung 1–2. WLED regelt einen 4-poligen Lüfter über dessen PWM-Leitung. Ab V2.2.0 korrigiert.
+- **Lage der Mikrofonanschlüsse:** Ein rundes INMP441-Modul mit 15 mm Durchmesser ragt 0,39 mm über die obere Platinenkante und überdeckt in der Draufsicht den Umriss des Infrarot-Empfängers U16 um 1,45 mm. Nach den Höhen in den Datenblättern berührt das Modul den Empfänger nicht. Ab V2.5.0 korrigiert.
+- **Eingang für USB-C Power Delivery:** Der Baustein U3 (CH224Q) fordert bei offenem Jumper JP1 20 V und bei geschlossenem JP1 12 V an, wie auf der Platine aufgedruckt. 20 V passen zu keiner üblichen Streifenspannung: zu wenig für 24-V-Streifen und zu viel für 12-V-Streifen. Die Ausgänge 1 bis 4 führen die Eingangsspannung; ein 12-V-Streifen an diesen Ausgängen erhält bei offenem JP1 20 V. Nicht jedes USB-C-Netzteil bietet 12 V an. Der Eingang entfällt in der V2.6.0.
+- **Kupferflächen der 5-V-Versorgung ohne Überlappung:** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../../Max/README.md#deutsch) hat diesen Fehler nicht.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
+- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat folgenden Wert: 15 A am XT60-Anschluss J1, höchstens 5 A an der DC-Buchse J2.
+- **Name der Sicherungshalter in der Bestückungsdatei:** Die Sicherungshalter sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
+
+Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
+
+</details>
+
 <!-- checks -->
 ## Prüfungen
 
@@ -206,7 +246,7 @@ Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, 
 <details>
 <summary><b>Änderungen gegenüber dem ersten Stand (V2.0.0): Anmerkungen</b></summary>
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Dioden D8 und D9, den Lüfter-Jumper JP3, die Lage der Mikrofonanschlüsse und den Eingang für USB-C Power Delivery. Einzelheiten stehen auf der Seite der Max Dev: [Bekannte Fehler der V2.1.0 bis V2.5.0](../README.md#deutsch).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Dioden D8 und D9, den Lüfter-Jumper JP3, die Lage der Mikrofonanschlüsse und den Eingang für USB-C Power Delivery. Einzelheiten: [Bekannte Fehler](#bekannte-fehler).
 
 </details>
 

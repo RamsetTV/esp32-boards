@@ -62,6 +62,21 @@ The text printed on the board and the schematic PDFs carry the earlier name "Max
 
 </details>
 
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues and limits of this revision (5)</b></summary>
+
+- **Position of the microphone connectors:** a round INMP441 module with a diameter of 15 mm protrudes 0.39 mm over the top edge of the board and covers the outline of the infrared receiver U16 by 1.45 mm in the plan view. According to the heights in the datasheets, the module does not touch the receiver. Corrected from V2.5.0.
+- **Copper areas of the 5 V supply without overlap:** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../../Max/README.md) does not have this fault.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
+- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The fuse values printed next to F1 apply to the main fuse F1: 15 A with the XT60 connector J1, 5 A or less with the DC socket J2.
+- **Name of the fuse holders in the placement file:** the fuse holders are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
+
+All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -87,7 +102,7 @@ The text printed on the board and the schematic PDFs carry the earlier name "Max
 - After a check against the datasheets, four points are corrected, in the same way as on the [Lite Dev V2.3.0](../../Lite-Dev/V2.3.0/README.md): the enable pin of U12 is connected to the output of the part, the inductor L2 has a higher saturation current (XAL5050-103MEC instead of SMNR5040-100MT), the Schottky diode D8 is a PMEG4030ER for 3 A instead of a B5819W, and the diode D11 replaces the resistor R57 in the speed signal line of the fan.
 - The fuse values for the inputs are printed next to F1 ("Fuse: J1 15A - J2 5A").
 
-A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1.0 to V2.5.0](../README.md#known-issues).
+A known fault of this revision that is corrected in a later revision concerns the position of the microphone connectors. Details: [Known issues](#known-issues).
 
 ## Files
 
@@ -165,6 +180,21 @@ Der Aufdruck auf der Platine und die Schaltplan-PDF tragen den früheren Namen �
 
 </details>
 
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (5)</b></summary>
+
+- **Lage der Mikrofonanschlüsse:** Ein rundes INMP441-Modul mit 15 mm Durchmesser ragt 0,39 mm über die obere Platinenkante und überdeckt in der Draufsicht den Umriss des Infrarot-Empfängers U16 um 1,45 mm. Nach den Höhen in den Datenblättern berührt das Modul den Empfänger nicht. Ab V2.5.0 korrigiert.
+- **Kupferflächen der 5-V-Versorgung ohne Überlappung:** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../../Max/README.md#deutsch) hat diesen Fehler nicht.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
+- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Für die Hauptsicherung F1 gelten die neben F1 aufgedruckten Werte: 15 A am XT60-Anschluss J1, höchstens 5 A an der DC-Buchse J2.
+- **Name der Sicherungshalter in der Bestückungsdatei:** Die Sicherungshalter sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
+
+Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
+
+</details>
+
 <!-- checks -->
 ## Prüfungen
 
@@ -190,7 +220,7 @@ Der Aufdruck auf der Platine und die Schaltplan-PDF tragen den früheren Namen �
 - Nach einer Prüfung gegen die Datenblätter sind vier Punkte korrigiert, auf dieselbe Weise wie auf der [Lite Dev V2.3.0](../../Lite-Dev/V2.3.0/README.md#deutsch): Der Freigabe-Pin von U12 ist mit dem Ausgang des Bauteils verbunden, die Spule L2 hat einen höheren Sättigungsstrom (XAL5050-103MEC statt SMNR5040-100MT), die Schottky-Diode D8 ist eine PMEG4030ER für 3 A statt einer B5819W, und die Diode D11 ersetzt den Widerstand R57 in der Leitung des Drehzahlsignals des Lüfters.
 - Die Sicherungswerte für die Eingänge sind neben F1 aufgedruckt („Fuse: J1 15A - J2 5A“).
 
-Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Max Eco Dev: [Bekannte Fehler der V2.1.0 bis V2.5.0](../README.md#deutsch).
+Ein bekannter Fehler dieser Fassung, der in einer späteren Fassung korrigiert ist, betrifft die Lage der Mikrofonanschlüsse. Einzelheiten: [Bekannte Fehler](#bekannte-fehler).
 
 ## Dateien
 

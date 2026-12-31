@@ -66,6 +66,38 @@ V2.6.0 is a revision of the [LED-Controller Mini](../README.md) with a soldered 
 
 </details>
 
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues and limits of this revision (11)</b></summary>
+
+- **Three places with a small distance between a track and a solder pad.** The distance is 4.3 to 5.0 mil (0.11 to 0.13 mm) at U11 pin 3, Q1 pin 9 and U3 pin 14. This is above the manufacturer's minimum of 3.5 mil (0.09 mm), and the design rule check reports no error.
+- **Name of the fuse holders in the placement file.** The fuse holders F1, F3 and F4 are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
+- **Microphone module:** the two socket strips for the microphone have a row spacing of 7.62 mm. This spacing has not been verified on an INMP441 module.
+- **Text on the bottom side:** the texts "Ausgang 1 - max. 5A" and "Ausgang 2 - max. 5A" each lie over four covered vias. The print can be slightly interrupted at these places.
+- **Inductor L2:** the solder pads are completely under the body of the part. The part cannot be soldered with a soldering iron. Hot air is required. Whether an assembly service has this inductor in stock has not been checked.
+- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 7.5 A. The fuses F3 and F4 of the outputs have a value of 7.5 A each. Each output is designed for a continuous current of 5 A, and both outputs together for 6 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
+- **R47 and R48** (330 Ω in the data lines) are protective resistors. If a data line touches a supply voltage of 24 V, the resistor is destroyed and the other parts remain intact. The resistor must then be replaced. From V2.8.0 on, a protection stage takes over this task.
+- **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
+- **Operation with 5 V:** at least about 4.6 V must arrive at the input of the board. With long, thin supply lines and a high current, the supply of the level shifter otherwise falls below 4.5 V.
+- **Only USB connected:** the level shifter is then supplied and drives the data line of an LED strip that has no supply. The 330 Ω resistor limits the current to about 12 mA.
+- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
+
+All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
+
+</details>
+
+<a name="what-has-been-tested" id="what-has-been-tested"></a>
+
+<details>
+<summary><b>What has been checked on this revision</b></summary>
+
+- Automatic checks of revision V2.6.0 (run on 2026-11-26): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (94 parts, no pin differences). A separate connection check found no open connection in the 56 nets that it checks (all nets except ground). There are no track ends without a connection.
+- Not checked: the voltage drop in the power path at a supply of 5 V and the heating in an enclosure. The current-carrying capacity of the copper areas was not recalculated. Electromagnetic compatibility was not examined.
+- These checks do not prove that the board works.
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -105,7 +137,7 @@ This revision has no schematic PDF of its own. The circuit is the same as in [V2
 
 - The microphone connectors are moved by 3.81 mm, so that a round microphone module no longer covers the pin header J11.
 
-The open points of this revision and the limits that apply to all revisions are listed on the page of the LED-Controller Mini: [Known issues](../README.md#known-issues).
+The open points and the limits of this revision are listed on this page: [Known issues](#known-issues).
 
 ## Files
 
@@ -187,6 +219,38 @@ Die V2.6.0 ist eine Fassung des [LED-Controllers Mini](../README.md#deutsch) mit
 
 </details>
 
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (11)</b></summary>
+
+- **Drei Stellen mit geringem Abstand zwischen einer Leiterbahn und einer Lötfläche.** Der Abstand beträgt 4,3 bis 5,0 mil (0,11 bis 0,13 mm) an U11 Pin 3, Q1 Pin 9 und U3 Pin 14. Das liegt über dem Mindestwert des Fertigers von 3,5 mil (0,09 mm), und die Prüfung der Entwurfsregeln meldet keinen Fehler.
+- **Name der Sicherungshalter in der Bestückungsdatei.** Die Sicherungshalter F1, F3 und F4 sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
+- **Mikrofonmodul:** Die beiden Buchsenleisten für das Mikrofon haben einen Reihenabstand von 7,62 mm. Dieser Abstand ist nicht an einem INMP441-Modul überprüft.
+- **Beschriftung auf der Unterseite:** Die Texte „Ausgang 1 - max. 5A“ und „Ausgang 2 - max. 5A“ liegen jeweils über vier abgedeckten Durchkontaktierungen. Der Druck kann an diesen Stellen leicht unterbrochen sein.
+- **Spule L2:** Die Lötflächen liegen vollständig unter dem Gehäuse des Bauteils. Das Bauteil lässt sich nicht mit einem Lötkolben löten. Dafür ist Heißluft erforderlich. Ob ein Bestückungsdienst diese Spule vorrätig hat, ist nicht geprüft.
+- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 7,5 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 6 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
+- **R47 und R48** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung eine Versorgungsspannung von 24 V berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden. Ab V2.8.0 übernimmt eine Schutzstufe diese Aufgabe.
+- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
+- **Betrieb mit 5 V:** Am Eingang der Platine müssen mindestens etwa 4,6 V ankommen. Bei langen, dünnen Zuleitungen und hohem Strom sinkt die Versorgung des Pegelwandlers sonst unter 4,5 V.
+- **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat. Der Widerstand von 330 Ω begrenzt den Strom auf etwa 12 mA.
+- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
+
+Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
+
+</details>
+
+<a name="was-getestet-ist" id="was-getestet-ist"></a>
+
+<details>
+<summary><b>Was an dieser Fassung geprüft ist</b></summary>
+
+- Automatische Prüfungen der Fassung V2.6.0 (ausgeführt am 26.11.2026): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (94 Bauteile, keine Abweichung bei den Anschlüssen). Eine eigene Verbindungsprüfung hat in den 56 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung.
+- Nicht geprüft: der Spannungsabfall im Leistungsweg bei einer Versorgung mit 5 V und die Erwärmung in einem Gehäuse. Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Die elektromagnetische Verträglichkeit wurde nicht untersucht.
+- Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
+
+</details>
+
 <!-- checks -->
 ## Prüfungen
 
@@ -226,7 +290,7 @@ Diese Fassung hat keinen eigenen Schaltplan als PDF. Die Schaltung ist dieselbe 
 
 - Die Mikrofonanschlüsse sind um 3,81 mm versetzt, sodass ein rundes Mikrofonmodul die Stiftleiste J11 nicht mehr überdeckt.
 
-Die offenen Punkte dieser Fassung und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Mini: [Bekannte Punkte](../README.md#deutsch).
+Die offenen Punkte und die Grenzen dieser Fassung stehen auf dieser Seite: [Bekannte Fehler](#bekannte-fehler).
 
 ## Dateien
 

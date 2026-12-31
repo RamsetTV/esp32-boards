@@ -62,6 +62,25 @@ The text printed on the board and the schematic PDFs carry the earlier name "Max
 
 </details>
 
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues and limits of this revision (9)</b></summary>
+
+- **U12 (LM66100) does not block reverse current** when the 12 to 24 V supply is switched off while the ESP32 DevKit is still connected to USB. USB must be disconnected before the supply is switched off. Corrected from V2.2.0.
+- **The inductor L2** has a saturation current of 2.35 A. This is lower than the current limit of the 5 V converter U10, which supplies the ESP32 module and the logic. This is only relevant during an overload or a short circuit of this supply. Corrected from V2.2.0.
+- **The diode D8** is of the type B5819W. It carries the complete current of the 5 V supply from U10 (ESP32 module, level shifter, fan connector J10 and pin 6 of J11) and becomes too hot at about 0.8 A. Corrected from V2.2.0 (PMEG4030ER for 3 A).
+- **Fan jumper JP3 in position 2–3:** when the fan is switched off, the speed signal line can apply more than 3.6 V to GPIO 39. JP3 stays in position 1–2. WLED controls a 4-pin fan through its PWM line. Corrected from V2.2.0.
+- **Position of the microphone connectors:** a round INMP441 module with a diameter of 15 mm protrudes 0.39 mm over the top edge of the board and covers the outline of the infrared receiver U16 by 1.45 mm in the plan view. According to the heights in the datasheets, the module does not touch the receiver. Corrected from V2.5.0.
+- **Copper areas of the 5 V supply without overlap:** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../../Max/README.md) does not have this fault.
+- **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
+- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has the following value: 15 A with the XT60 connector J1, 5 A or less with the DC socket J2.
+- **Name of the fuse holders in the placement file:** the fuse holders are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
+
+All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -89,7 +108,7 @@ The text printed on the board and the schematic PDFs carry the earlier name "Max
 
 The first state V2.0.0 is not published.
 
-Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details are on the page of the Max Eco Dev: [Known issues of V2.1.0 to V2.5.0](../README.md#known-issues).
+Known faults of this revision that are corrected in a later revision concern U12 (LM66100), the inductor L2, the diode D8, the fan jumper JP3 and the position of the microphone connectors. Details: [Known issues](#known-issues).
 
 ## Files
 
@@ -167,6 +186,25 @@ Der Aufdruck auf der Platine und die Schaltplan-PDF tragen den früheren Namen �
 
 </details>
 
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (9)</b></summary>
+
+- **U12 (LM66100) sperrt keinen Rückstrom**, wenn die Versorgung mit 12 bis 24 V abgeschaltet wird, während das ESP32 DevKit noch mit USB verbunden ist. Vor dem Abschalten der Versorgung muss USB getrennt werden. Ab V2.2.0 korrigiert.
+- **Die Spule L2** hat einen Sättigungsstrom von 2,35 A. Das ist weniger als die Strombegrenzung des 5-V-Wandlers U10, der das ESP32-Modul und die Logik versorgt. Das ist nur bei Überlast oder bei einem Kurzschluss dieser Versorgung von Bedeutung. Ab V2.2.0 korrigiert.
+- **Die Diode D8** ist vom Typ B5819W. Über sie fließt der gesamte Strom der 5-V-Versorgung aus U10 (ESP32-Modul, Pegelwandler, Lüfteranschluss J10 und Pin 6 von J11). Sie wird bei etwa 0,8 A zu heiß. Ab V2.2.0 korrigiert (PMEG4030ER für 3 A).
+- **Lüfter-Jumper JP3 in Stellung 2–3:** Wenn der Lüfter abgeschaltet ist, kann die Leitung des Drehzahlsignals mehr als 3,6 V an GPIO 39 anlegen. JP3 bleibt in Stellung 1–2. WLED regelt einen 4-poligen Lüfter über dessen PWM-Leitung. Ab V2.2.0 korrigiert.
+- **Lage der Mikrofonanschlüsse:** Ein rundes INMP441-Modul mit 15 mm Durchmesser ragt 0,39 mm über die obere Platinenkante und überdeckt in der Draufsicht den Umriss des Infrarot-Empfängers U16 um 1,45 mm. Nach den Höhen in den Datenblättern berührt das Modul den Empfänger nicht. Ab V2.5.0 korrigiert.
+- **Kupferflächen der 5-V-Versorgung ohne Überlappung:** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../../Max/README.md#deutsch) hat diesen Fehler nicht.
+- **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
+- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat folgenden Wert: 15 A am XT60-Anschluss J1, höchstens 5 A an der DC-Buchse J2.
+- **Name der Sicherungshalter in der Bestückungsdatei:** Die Sicherungshalter sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
+
+Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
+
+</details>
+
 <!-- checks -->
 ## Prüfungen
 
@@ -194,7 +232,7 @@ Der Aufdruck auf der Platine und die Schaltplan-PDF tragen den früheren Namen �
 
 Der erste Stand V2.0.0 ist nicht veröffentlicht.
 
-Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Diode D8, den Lüfter-Jumper JP3 und die Lage der Mikrofonanschlüsse. Einzelheiten stehen auf der Seite der Max Eco Dev: [Bekannte Fehler der V2.1.0 bis V2.5.0](../README.md#deutsch).
+Bekannte Fehler dieser Fassung, die in einer späteren Fassung korrigiert sind, betreffen U12 (LM66100), die Spule L2, die Diode D8, den Lüfter-Jumper JP3 und die Lage der Mikrofonanschlüsse. Einzelheiten: [Bekannte Fehler](#bekannte-fehler).
 
 ## Dateien
 

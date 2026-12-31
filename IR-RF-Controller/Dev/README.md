@@ -9,7 +9,7 @@ The IR-RF-Controller Dev controls devices by radio (433 and 868 MHz), by infrare
 > [!WARNING]
 > **Discontinued.** The Dev is no longer developed and is not recommended for new builds. The successor with a soldered ESP32-S3 module, LAN and PoE is the [Multi-Controller Pro](../../Multi-Controller/Pro/README.md). A new, smaller IR-RF-Controller without DMX512 is in planning. The files of the revisions V1.1.0 to V2.8.3 stay online.
 >
-> **Prototype, work in progress.** Only revision V1.1.0 is verified in hardware (partly). V1.1.0 has faults. They are listed on the [page of V1.1.0](V1.1.0/README.md#known-issues) and are corrected in the newer revisions. All newer revisions have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
+> **Prototype, work in progress.** Only revision V1.1.0 is verified in hardware (partly), see the [page of V1.1.0](V1.1.0/README.md#known-issues). All newer revisions have the status design. The ready-made firmware images are built but have not yet been tested on real hardware.
 
 ## Last revision
 
@@ -116,13 +116,6 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 
 The revisions V1.x and V2.x are two development lines. V1.3.0 continues the line of V1.1.0. V2.0.0 is a reworked design that starts from V1.3.0. The newest revision of the line V1 is [V1.4.0](V1.4.0/README.md).
 
-<a name="what-has-been-tested-on-v11" id="what-has-been-tested-on-v11"></a>
-
-## What has been tested on V1.1.0
-
-- The revision has been operated with ESPHome. Radio, infrared and the DMX output have been used in this operation.
-- Sending and receiving DMX512 between two boards has been tested. The test report is in the repository [esphome-dmx-tests](https://github.com/RamsetTV/esphome-dmx-tests).
-
 <a name="notes-on-the-files" id="notes-on-the-files"></a>
 
 <details>
@@ -158,7 +151,7 @@ Der IR-RF-Controller Dev steuert Geräte über Funk (433 und 868 MHz), über Inf
 >
 > **Eingestellt.** Die Dev wird nicht mehr weiterentwickelt und ist für Neubauten nicht empfohlen. Der Nachfolger mit aufgelötetem ESP32-S3-Modul, LAN und PoE ist der [Multi-Controller Pro](../../Multi-Controller/Pro/README.md#deutsch). Ein neuer, kleinerer IR-RF-Controller ohne DMX512 ist in Planung. Die Dateien der Fassungen V1.1.0 bis V2.8.3 bleiben online.
 >
-> **Prototyp, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise). Die V1.1.0 hat Fehler. Sie stehen auf der [Seite der V1.1.0](V1.1.0/README.md#bekannte-fehler) und sind in den neueren Fassungen korrigiert. Alle neueren Fassungen haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
+> **Prototyp, Work in Progress.** Nur die Fassung V1.1.0 ist in Hardware geprüft (teilweise), siehe die [Seite der V1.1.0](V1.1.0/README.md#bekannte-fehler). Alle neueren Fassungen haben den Status Entwurf. Die fertigen Firmware-Images sind gebaut, aber noch nicht auf echter Hardware getestet.
 
 ## Letzte Fassung
 
@@ -264,13 +257,6 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </table>
 
 Die Fassungen V1.x und V2.x sind zwei Entwicklungslinien. Die V1.3.0 führt die Linie der V1.1.0 fort. Die V2.0.0 ist ein überarbeiteter Entwurf, der von der V1.3.0 ausgeht. Die neueste Fassung der Linie V1 ist die [V1.4.0](V1.4.0/README.md#deutsch).
-
-<a name="was-auf-der-v11-getestet-ist" id="was-auf-der-v11-getestet-ist"></a>
-
-## Was auf der V1.1.0 getestet ist
-
-- Die Fassung wurde mit ESPHome betrieben. Funk, Infrarot und der DMX-Ausgang wurden dabei verwendet.
-- Das Senden und Empfangen von DMX512 zwischen zwei Platinen ist getestet. Der Testbericht steht im Repository [esphome-dmx-tests](https://github.com/RamsetTV/esphome-dmx-tests).
 
 <a name="hinweise-zu-den-dateien" id="hinweise-zu-den-dateien"></a>
 

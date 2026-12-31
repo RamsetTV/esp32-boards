@@ -8,8 +8,6 @@ The Thread Border Router is a board that connects a Thread network with the home
 
 > [!WARNING]
 > **Status: alpha, in development.** This board is a design. The firmware is built, but it has not run on a board yet. The information on this page describes the design. The automatic checks do not prove that the board works.
->
-> **Manufacturing is not recommended for V1.1.0.** The reason is on the page of this revision.
 
 ## Newest revision
 
@@ -70,8 +68,6 @@ Der Thread Border Router ist eine Platine, die ein Thread-Netz über Ethernet od
 > **⚠️ Warnung**
 >
 > **Status: Alpha, in Entwicklung.** Diese Platine ist ein Entwurf. Die Firmware ist gebaut, lief aber noch auf keiner Platine. Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
->
-> **Von der Fertigung wird abgeraten: V1.1.0.** Der Grund steht auf der Seite dieser Fassung.
 
 ## Neueste Fassung
 

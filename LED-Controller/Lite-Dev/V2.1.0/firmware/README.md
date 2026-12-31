@@ -34,7 +34,7 @@ The images were compiled from the files in this folder with WLED 16.0.1. The opt
 
 The firmware is installed through the USB port of the ESP32 DevKitC.
 
-**V2.1.0:** the part U12 does not block reverse current (see [Known issues of V2.0.0](../../README.md#known-issues)). USB must be disconnected before the 12 to 24 V supply is switched off.
+**V2.1.0:** the part U12 does not block reverse current (see [Known issues](../README.md#known-issues)). USB must be disconnected before the 12 to 24 V supply is switched off.
 
 1. The ESP32 DevKitC is connected to the computer with a USB cable.
 2. The file `LED-Controller-Lite-Dev_V2.1.0_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite-Dev_V2.1.0_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
@@ -122,7 +122,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt. D
 
 Die Firmware wird über den USB-Anschluss des ESP32 DevKitC aufgespielt.
 
-**V2.1.0:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Fehler der V2.0.0](../../README.md#deutsch)). Vor dem Abschalten der Versorgung mit 12 bis 24 V muss USB getrennt werden.
+**V2.1.0:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Fehler](../README.md#bekannte-fehler)). Vor dem Abschalten der Versorgung mit 12 bis 24 V muss USB getrennt werden.
 
 1. Das ESP32 DevKitC wird über ein USB-Kabel mit dem Computer verbunden.
 2. Die Datei `LED-Controller-Lite-Dev_V2.1.0_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32 write-flash 0x0 LED-Controller-Lite-Dev_V2.1.0_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.

@@ -55,6 +55,24 @@ V2.4.0 is a revision of the [LED-Controller Nano](../README.md) with a soldered 
 
 </details>
 
+<a name="known-issues" id="known-issues"></a>
+
+<details>
+<summary><b>Known issues and limits of this revision (8)</b></summary>
+
+- **USB and the supply voltage of the LED strip must not be connected at the same time.** If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).
+- **Capacitor C7 is very close to U2.** The distance between the two parts is about 0.3 mm. The distance between their solder pads is 19.5 mil (0.5 mm). This is not a fault, but it leaves little room for soldering by hand.
+- **Name of U2 in the placement file.** The step-down converter U2 is the LMR51610YDBVR. The BOM and the schematic PDFs name this part. In the column "Device" of the placement file (CPL), U2 still has the name TPS560430XDBVR. This is the part of the first state of 2026-11-09. Both parts have the same pin assignment.
+- **Inductor L1:** the solder pads are completely under the body of the part. The part cannot be soldered with a soldering iron. Hot air is required. Whether an assembly service has this inductor in stock has not been checked.
+- **Fuse:** the fuse holder F1 is made for blade fuses of the type Mini. A fuse of 4 A is used. The DC socket is the only input. It is designed for 5 A according to its part number (DC-005K-5A-2.0). Its datasheet does not state a current value.
+- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the fuse F1 of the board, so a power supply with overcurrent protection is to be used.
+- **Operation with 5 V:** with a 5 V power supply, the level shifter receives about 4.5 V. This is the lower limit of its supply range (4.5 to 5.5 V).
+- **No buffer capacitor:** the board has no electrolytic capacitor at the input. For a long LED strip, a capacitor of 470 to 1000 µF is recommended directly at the start of the strip.
+
+All values in this section are calculated from the board data, the schematic and the datasheets. They were not measured on a board.
+
+</details>
+
 <!-- checks -->
 ## Checks
 
@@ -101,7 +119,7 @@ The open points of revision V2.5.0 also apply to this revision: the small distan
 <details>
 <summary><b>Changes from V2.3.0: Notes</b></summary>
 
-The open points of revision V2.5.0 also apply to this revision: the small distance between C7 and U2, the name of U2 in the placement file and the inductor L1, which can only be soldered with hot air. These points and the limits that apply to all revisions are listed on the page of the LED-Controller Nano: [Known issues](../README.md#known-issues).
+The open points of revision V2.5.0 also apply to this revision: the small distance between C7 and U2, the name of U2 in the placement file and the inductor L1, which can only be soldered with hot air. The open points and the limits of this revision are listed on this page: [Known issues](#known-issues).
 
 </details>
 
@@ -174,6 +192,24 @@ Die V2.4.0 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 
 </details>
 
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
+<details>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (8)</b></summary>
+
+- **USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein.** Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung hergeleitet, nicht getestet).
+- **Der Kondensator C7 liegt sehr nah an U2.** Der Abstand zwischen den beiden Bauteilen beträgt etwa 0,3 mm. Der Abstand zwischen ihren Lötflächen beträgt 19,5 mil (0,5 mm). Das ist kein Fehler, lässt aber wenig Platz für das Löten von Hand.
+- **Name von U2 in der Bestückungsdatei.** Der Abwärtswandler U2 ist der LMR51610YDBVR. Die BOM und die Schaltplan-PDFs nennen dieses Bauteil. In der Spalte „Device“ der Bestückungsdatei (CPL) trägt U2 noch den Namen TPS560430XDBVR. Das ist das Bauteil des ersten Stands vom 09.11.2026. Beide Bauteile haben dieselbe Anschlussbelegung.
+- **Spule L1:** Die Lötflächen liegen vollständig unter dem Gehäuse des Bauteils. Das Bauteil lässt sich nicht mit einem Lötkolben löten. Dafür ist Heißluft erforderlich. Ob ein Bestückungsdienst diese Spule vorrätig hat, ist nicht geprüft.
+- **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Es wird eine Sicherung mit 4 A eingesetzt. Die DC-Buchse ist der einzige Eingang. Sie ist laut ihrer Typenbezeichnung für 5 A ausgelegt (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
+- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Sicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
+- **Betrieb mit 5 V:** Mit einem 5-V-Netzteil erhält der Pegelwandler etwa 4,5 V. Das ist die untere Grenze seines Versorgungsbereichs (4,5 bis 5,5 V).
+- **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
+
+Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. Sie wurden nicht an einer Platine gemessen.
+
+</details>
+
 <!-- checks -->
 ## Prüfungen
 
@@ -220,7 +256,7 @@ Die offenen Punkte der Fassung V2.5.0 gelten auch für diese Fassung: der gering
 <details>
 <summary><b>Änderungen gegenüber der V2.3.0: Anmerkungen</b></summary>
 
-Die offenen Punkte der Fassung V2.5.0 gelten auch für diese Fassung: der geringe Abstand zwischen C7 und U2, der Name von U2 in der Bestückungsdatei und die Spule L1, die sich nur mit Heißluft löten lässt. Diese Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Nano: [Bekannte Punkte](../README.md#deutsch).
+Die offenen Punkte der Fassung V2.5.0 gelten auch für diese Fassung: der geringe Abstand zwischen C7 und U2, der Name von U2 in der Bestückungsdatei und die Spule L1, die sich nur mit Heißluft löten lässt. Die offenen Punkte und die Grenzen dieser Fassung stehen auf dieser Seite: [Bekannte Fehler](#bekannte-fehler).
 
 </details>
 

@@ -97,7 +97,7 @@ The board has a voltage divider for the input voltage on GPIO 36 (R8 100 kΩ, R9
 <details>
 <summary><b>Circuit</b></summary>
 
-The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in [V2.6.0](../V2.6.0/README.md). The open points and the limits that apply to all revisions are listed on the page of the LED-Controller Lite Dev: [Known issues of V2.0.0](../README.md#known-issues).
+The schematic is available as PDF in the folder [`schematic/`](schematic/). The circuit is the same as in [V2.6.0](../V2.6.0/README.md). The open points and the limits of this revision are listed on this page: [Known issues](#known-issues).
 
 </details>
 
@@ -111,6 +111,8 @@ Only faults are corrected. There are no new functions.
 
 Circuit, parts, part positions, pin assignment, firmware, enclosure and the outline of the board are the same as in V2.6.1; all other copper is unchanged. The changes of [V2.6.1](../V2.6.1/README.md#changes-from-v260) from V2.6.0 apply as well.
 
+<a name="known-issues" id="known-issues"></a>
+
 ## Known limits
 
 - **Supply voltage:** The nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
@@ -120,6 +122,10 @@ Circuit, parts, part positions, pin assignment, firmware, enclosure and the outl
 - When an output fuse is removed, the green LED of this output can receive up to about 23 V in reverse direction.
 - The data terminals are not protected against the supply voltage of the LED strip.
 - The watchdog of WLED is switched off in the firmware images.
+- **Temperature sensor:** the DS18B20-compatible sensor on the tested boards of V2.0.0 reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
+- **R47 to R50** (330 Ω in the data lines) are protective resistors. If a data line touches the supply voltage, the resistor is destroyed and the other parts remain intact. The resistor must then be replaced.
+- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 7.5 A. The continuous total current is at most 6 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
+- **Buck converter LMR36520 (U10):** the bootstrap capacitor C36, the VCC capacitor C35 and the feedback resistor R24 are connected through longer tracks than the layout guidelines of the datasheet specify. Measured in the manufacturing data of all revisions from V2.0.0 to V2.6.2, the tracks are 24 to 30 mm (C36, switch node), 12 mm (C35) and 19 to 20 mm (R24) long. On the [Lite](../../Lite/README.md) these parts are placed directly at the converter.
 
 ## Files
 
@@ -237,7 +243,7 @@ Die Platine hat an GPIO 36 einen Spannungsteiler für die Eingangsspannung (R8 1
 <details>
 <summary><b>Schaltung</b></summary>
 
-Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist dieselbe wie bei der [V2.6.0](../V2.6.0/README.md#deutsch). Die offenen Punkte und die Grenzen, die für alle Fassungen gelten, stehen auf der Seite des LED-Controllers Lite Dev: [Bekannte Fehler der V2.0.0](../README.md#deutsch).
+Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Schaltung ist dieselbe wie bei der [V2.6.0](../V2.6.0/README.md#deutsch). Die offenen Punkte und die Grenzen dieser Fassung stehen auf dieser Seite: [Bekannte Fehler](#bekannte-fehler).
 
 </details>
 
@@ -251,6 +257,8 @@ Berichtigt sind nur Fehler. Neue Funktionen gibt es nicht.
 
 Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Firmware, Gehäuse und der Umriss der Platine sind dieselben wie bei der V2.6.1; alles übrige Kupfer ist unverändert. Es gelten auch die Änderungen der [V2.6.1](../V2.6.1/README.md#deutsch) gegenüber der V2.6.0.
 
+<a name="bekannte-fehler" id="bekannte-fehler"></a>
+
 ## Bekannte Grenzen
 
 - **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
@@ -260,6 +268,10 @@ Schaltung, Bauteile, Bauteillagen, Pin-Belegung, Firmware, Gehäuse und der Umri
 - Ist eine Ausgangssicherung gezogen, kann die grüne LED dieses Ausgangs bis etwa 23 V in Sperrrichtung bekommen.
 - Die Datenklemmen sind nicht gegen die Versorgungsspannung des LED-Streifens geschützt.
 - Der Watchdog von WLED ist in den Firmware-Images ausgeschaltet.
+- **Temperatursensor:** Der DS18B20-kompatible Sensor auf den getesteten Platinen der V2.0.0 meldet eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
+- **R47 bis R50** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung die Versorgungsspannung berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden.
+- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 7,5 A. Der dauerhafte Gesamtstrom beträgt höchstens 6 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
+- **Schaltregler LMR36520 (U10):** Der Bootstrap-Kondensator C36, der VCC-Kondensator C35 und der Rückführwiderstand R24 sind über längere Leitungswege angeschlossen, als die Layoutvorgabe des Datenblatts verlangt. In den Fertigungsdaten aller Fassungen von V2.0.0 bis V2.6.2 gemessen, sind die Wege 24 bis 30 mm (C36, Schaltknoten), 12 mm (C35) und 19 bis 20 mm (R24) lang. Beim [Lite](../../Lite/README.md#deutsch) sitzen diese Bauteile direkt am Schaltregler.
 
 ## Dateien
 

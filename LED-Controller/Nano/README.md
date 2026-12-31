@@ -8,8 +8,6 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 > [!WARNING]
 > **Prototype, work in progress.** No revision of the Nano has been tested in hardware. All revisions have the status design.
->
-> **USB and the supply voltage of the LED strip must not be connected at the same time.**
 
 ## Newest revision
 
@@ -47,7 +45,7 @@ Not available: Voltage, current and power measurement · Temperature sensor · F
 <sub>*2 One output with a blade fuse (type Mini, 4 A); the data line is driven by a level shifter. From V2.6.1: calculated continuous rating 3 A (printed: "OUTPUT - MAX. 3A", up to V2.6.1 in mixed case); data line to the first LED at most about 1.5 m.</sub><br>
 <sub>*3 BOOT button, also used as the button for WLED; the board has no reset button.</sub><br>
 <sub>*4 12–24 V from V2.6.1 (V2.1.0 to V2.6.0: 5–24 V). DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5) with reverse polarity protection; nominal voltage at most 24 V, absolute limit 26 V.</sub><br>
-<sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip. USB and the supply voltage of the LED strip must not be connected at the same time. If the step-down converter U2 fails with a short circuit, the supply voltage reaches the USB data lines and can damage the connected computer (derived from the circuit, not tested).</sub><br>
+<sub>*5 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strip.</sub><br>
 <sub>*6 The ESP32-C3 module has Bluetooth; WLED does not use it.</sub>
 
 </details>
@@ -88,46 +86,9 @@ V2.6.4 is the current revision. It differs from V2.6.3 in the print (fuse value 
 <details>
 <summary><b>Notes on the revisions</b></summary>
 
-V2.6.4 is the current revision. It differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6.0 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6.0 differs from V2.5.0 only in the text printed on the board and in the pads of J1 and J3. The known issues and the test results below were written for V2.5.0 and apply to V2.6.0 in the same way.
+V2.6.4 is the current revision. It differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6.0 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6.0 differs from V2.5.0 only in the text printed on the board and in the pads of J1 and J3.
 
 </details>
-
-## Known Issues
-
-No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
-
-<a name="v25" id="v25"></a><a name="v250" id="v250"></a>
-
-<details>
-<summary><b>V2.5.0 (9)</b></summary>
-
-- **Capacitor C7 is very close to U2.** The distance between the two parts is about 0.3 mm. The distance between their solder pads is 19.5 mil (0.5 mm). This is not a fault, but it leaves little room for soldering by hand.
-- **Name of U2 in the placement file.** The step-down converter U2 is the LMR51610YDBVR. The BOM and the schematic PDFs name this part. In the column "Device" of the placement file (CPL), U2 still has the name TPS560430XDBVR. This is the part of the first state of 2026-11-09. Both parts have the same pin assignment.
-- **Inductor L1 (from V2.2.0):** the solder pads are completely under the body of the part. The part cannot be soldered with a soldering iron. Hot air is required. Whether an assembly service has this inductor in stock has not been checked.
-
-Faults of older revisions that are corrected in a later revision:
-
-- **V2.1.0: the inductor L1** has a saturation current of 1.3 to 1.6 A. This is lower than the current limit of the step-down converter (up to 1.95 A). Corrected from V2.2.0.
-- **V2.1.0 and V2.2.0: the title on the bottom side** of the board is printed mirrored. Corrected from V2.3.0.
-
-Limits that apply to all revisions:
-
-- **Fuse:** the fuse holder F1 is made for blade fuses of the type Mini. A fuse of 4 A is used. The DC socket is the only input. It is designed for 5 A according to its part number (DC-005K-5A-2.0). Its datasheet does not state a current value.
-- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the fuse F1 of the board, so a power supply with overcurrent protection is to be used.
-- **Operation with 5 V:** with a 5 V power supply, the level shifter receives about 4.5 V. This is the lower limit of its supply range (4.5 to 5.5 V).
-- **No buffer capacitor:** the board has no electrolytic capacitor at the input. For a long LED strip, a capacitor of 470 to 1000 µF is recommended directly at the start of the strip.
-
-All values in this section are calculated from the board data, the schematic and the datasheets. Nothing was measured on a board.
-
-</details>
-
-## What has been tested
-
-- Nothing has been tested in hardware. All revisions have the status design.
-- Automatic checks of revision V2.5.0 (last run on 2026-11-23): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (43 parts, 150 pins). A separate connection check found no open connection in the 24 nets that it checks (all nets except ground). There are no track ends without a connection, no vias in solder pads and no copper in the antenna zone.
-- The pin assignment of the integrated circuits and of the ESP32-C3 module was compared with the datasheets of the manufacturers on 2026-11-23. No wiring error was found.
-- Not checked: the current-carrying capacity of the copper areas was not recalculated. Heating and electromagnetic compatibility were not examined.
-- These checks do not prove that the board works.
 
 <a name="firmware" id="firmware"></a>
 
@@ -167,8 +128,6 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 > **⚠️ Warnung**
 >
 > **Prototyp, Work in Progress.** Keine Fassung des Nano ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
->
-> **USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein.**
 
 ## Neueste Fassung
 
@@ -206,7 +165,7 @@ Nicht vorhanden: Messung von Spannung, Strom und Leistung · Temperatursensor ·
 <sub>*2 Ein Ausgang mit einer Flachsicherung (Typ Mini, 4 A); die Datenleitung wird über einen Pegelwandler getrieben. Ab V2.6.1: gerechneter Dauerwert 3 A (Aufdruck „OUTPUT - MAX. 3A“, bis V2.6.1 in gemischter Schreibweise); Datenleitung bis zur ersten LED höchstens etwa 1,5 m.</sub><br>
 <sub>*3 BOOT-Taster, zugleich Taster für WLED; die Platine hat keinen Reset-Taster.</sub><br>
 <sub>*4 12–24 V ab V2.6.1 (V2.1.0 bis V2.6.0: 5–24 V). DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5) mit Verpolungsschutz; Nennspannung höchstens 24 V, absolute Grenze 26 V.</sub><br>
-<sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen. USB und die Versorgungsspannung des LED-Streifens dürfen nicht gleichzeitig angeschlossen sein. Fällt der Abwärtswandler U2 mit einem Kurzschluss aus, liegt die Versorgungsspannung an den USB-Datenleitungen und kann den angeschlossenen Computer beschädigen (aus der Schaltung abgeleitet, nicht getestet).</sub><br>
+<sub>*5 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht den LED-Streifen.</sub><br>
 <sub>*6 Das ESP32-C3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 
 </details>
@@ -247,46 +206,9 @@ V2.6.4 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.3 im Aufdru
 <details>
 <summary><b>Hinweise zu den Fassungen</b></summary>
 
-V2.6.4 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6.0 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6.0 unterscheidet sich von der V2.5.0 nur im Aufdruck auf der Platine und in den Pads von J1 und J3. Die bekannten Punkte und die Prüfergebnisse unten wurden für die V2.5.0 geschrieben und gelten für die V2.6.0 ebenso.
+V2.6.4 ist die aktuelle Fassung. Sie unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6.0 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6.0 unterscheidet sich von der V2.5.0 nur im Aufdruck auf der Platine und in den Pads von J1 und J3.
 
 </details>
-
-## Bekannte Fehler
-
-Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
-
-<a name="v25-1" id="v25-1"></a><a name="v250-1" id="v250-1"></a>
-
-<details>
-<summary><b>V2.5.0 (9)</b></summary>
-
-- **Der Kondensator C7 liegt sehr nah an U2.** Der Abstand zwischen den beiden Bauteilen beträgt etwa 0,3 mm. Der Abstand zwischen ihren Lötflächen beträgt 19,5 mil (0,5 mm). Das ist kein Fehler, lässt aber wenig Platz für das Löten von Hand.
-- **Name von U2 in der Bestückungsdatei.** Der Abwärtswandler U2 ist der LMR51610YDBVR. Die BOM und die Schaltplan-PDFs nennen dieses Bauteil. In der Spalte „Device“ der Bestückungsdatei (CPL) trägt U2 noch den Namen TPS560430XDBVR. Das ist das Bauteil des ersten Stands vom 09.11.2026. Beide Bauteile haben dieselbe Anschlussbelegung.
-- **Spule L1 (ab V2.2.0):** Die Lötflächen liegen vollständig unter dem Gehäuse des Bauteils. Das Bauteil lässt sich nicht mit einem Lötkolben löten. Dafür ist Heißluft erforderlich. Ob ein Bestückungsdienst diese Spule vorrätig hat, ist nicht geprüft.
-
-Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
-
-- **V2.1.0: Die Spule L1** hat einen Sättigungsstrom von 1,3 bis 1,6 A. Das ist weniger als die Strombegrenzung des Abwärtswandlers (bis 1,95 A). Ab V2.2.0 korrigiert.
-- **V2.1.0 und V2.2.0: Der Titel auf der Unterseite** der Platine ist spiegelverkehrt gedruckt. Ab V2.3.0 korrigiert.
-
-Grenzen, die für alle Fassungen gelten:
-
-- **Sicherung:** Der Sicherungshalter F1 ist für Flachsicherungen des Typs Mini ausgelegt. Es wird eine Sicherung mit 4 A eingesetzt. Die DC-Buchse ist der einzige Eingang. Sie ist laut ihrer Typenbezeichnung für 5 A ausgelegt (DC-005K-5A-2.0). Ihr Datenblatt nennt keinen Stromwert.
-- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Sicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
-- **Betrieb mit 5 V:** Mit einem 5-V-Netzteil erhält der Pegelwandler etwa 4,5 V. Das ist die untere Grenze seines Versorgungsbereichs (4,5 bis 5,5 V).
-- **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
-
-Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. An einer Platine wurde nichts gemessen.
-
-</details>
-
-## Was getestet ist
-
-- In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
-- Automatische Prüfungen der Fassung V2.5.0 (zuletzt am 23.11.2026 ausgeführt): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (43 Bauteile, 150 Anschlüsse). Eine eigene Verbindungsprüfung hat in den 24 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung, keine Durchkontaktierungen in Lötflächen und kein Kupfer in der Antennenzone.
-- Die Anschlussbelegung der integrierten Schaltungen und des ESP32-C3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen. Dabei wurde kein Verdrahtungsfehler gefunden.
-- Nicht geprüft: Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Erwärmung und elektromagnetische Verträglichkeit wurden nicht untersucht.
-- Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 <a name="firmware-1" id="firmware-1"></a>
 

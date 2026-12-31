@@ -8,8 +8,6 @@ The LED-Controller Mini controls up to two addressable LED strips with a supply 
 
 > [!WARNING]
 > **Prototype, work in progress.** No revision of the Mini has been tested in hardware. All revisions have the status design.
->
-> **Manufacturing is not recommended for V2.1.0 to V2.8.2.** The reasons are on the pages of these revisions.
 
 ## Newest revision
 
@@ -102,66 +100,7 @@ Revision V2.8.0 is named V2.8 on the board, in the schematics and in older links
 </tr>
 </table>
 
-**Electronic fuse in the 5 V supply (from V2.8.2):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed.
-
 V2.8.7 is the current revision; the number V2.7.0 was not published. The open points of V2.8.7 are listed on the [page of V2.8.7](V2.8.7/README.md#open-points).
-
-**V2.8.3:** use of V2.8.7 is recommended for a new order: the copper rings of seven vias are wider, and no print lies on the pads.
-
-**V2.8.2:** the output capacitor C73 of the 5 V regulator is connected only at the corner of its pad, and the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Manufacturing this revision is not recommended; both points are corrected in V2.8.3.
-
-<details>
-<summary><b>Notes on the revisions</b></summary>
-
-**Electronic fuse in the 5 V supply (from V2.8.2):** after a short circuit or an overload of the 5 V supply, for example at pin 6 of the pin header J11, the electronic fuse switches off, and it stays off after the cause has been removed. To switch it on again, the 12–24 V supply and the USB cable have to be disconnected for at least 5 minutes (calculated, not measured). With supply over USB only, it is not in the current path. Details are on the [page of V2.8.2](V2.8.2/README.md).
-
-**V2.8.2:** the output capacitor C73 of the 5 V regulator is connected only at the corner of its pad, and the solder mask bridges at the electronic fuse are only 0.13 mm wide at the narrowest place. Manufacturing this revision is not recommended; both points are corrected in V2.8.3. The sections "Known issues" and "What has been tested" below describe V2.6.0.
-
-</details>
-
-## Known Issues
-
-No revision has been tested in hardware. The points below come from the checks of the design and not from operation.
-
-<a name="v26" id="v26"></a><a name="v260" id="v260"></a>
-
-<details>
-<summary><b>V2.6.0 (15)</b></summary>
-
-- **Three places with a small distance between a track and a solder pad.** The distance is 4.3 to 5.0 mil (0.11 to 0.13 mm) at U11 pin 3, Q1 pin 9 and U3 pin 14. This is above the manufacturer's minimum of 3.5 mil (0.09 mm), and the design rule check reports no error.
-- **Name of the fuse holders in the placement file.** The fuse holders F1, F3 and F4 are the part XF-506P (LCSC C492610). In the columns "Device" and "Footprint" of the placement file (CPL) they still have the name XF-505P. According to the datasheets, both types have the same pin pattern, and both are made for Mini blade fuses.
-- **Microphone module:** the two socket strips for the microphone have a row spacing of 7.62 mm. This spacing has not been verified on an INMP441 module.
-- **Text on the bottom side:** the texts "Ausgang 1 - max. 5A" and "Ausgang 2 - max. 5A" each lie over four covered vias. The print can be slightly interrupted at these places.
-- **Inductor L2 (from V2.2.0):** the solder pads are completely under the body of the part. The part cannot be soldered with a soldering iron. Hot air is required. Whether an assembly service has this inductor in stock has not been checked.
-
-Faults of older revisions that are corrected in a later revision:
-
-- **V2.1.0: U12 (LM66100) does not block reverse current.** The enable pin of U12 is connected to ground. According to the datasheet, the part blocks reverse current only if this pin is connected to its output. Corrected from V2.2.0.
-- **V2.1.0: the inductor L2** has a saturation current of 2.35 A. This is lower than the current limit of the 5 V converter (2.4 to 3.6 A). Corrected from V2.2.0.
-- **V2.1.0 to V2.5.0: the microphone connectors are too close to the pin header J11.** A round INMP441 module would cover the pin header J11 by about 2 mm. The microphone module and plugs on pins 2 to 5 of J11 could then not be used at the same time. Pins 2 and 5 are also used for the motion sensor. Corrected from V2.6.0: the distance between a module with a diameter of 15 mm and plugs on J11 is 1.90 mm.
-
-Limits that apply to all revisions:
-
-- **Copper areas without overlap (V2.1.0 to V2.8.2):** several copper areas of the supply only touch at their edges. Manufacturing these revisions is not recommended; the note on the page of each revision names the places. This is corrected in V2.8.3.
-- **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has a value of 7.5 A. The fuses F3 and F4 of the outputs have a value of 7.5 A each. Each output is designed for a continuous current of 5 A, and both outputs together for 6 A. If the board is supplied through the DC socket, a fuse of 5 A or less is used in F1.
-- **R47 and R48 up to V2.6.0** (330 Ω in the data lines) are protective resistors. If a data line touches a supply voltage of 24 V, the resistor is destroyed and the other parts remain intact. The resistor must then be replaced. From V2.8.0 on, a protection stage takes over this task; see the pages of these revisions.
-- **Temperature sensor:** the Mini uses the same sensor type as the Lite Dev (DS18B20U(MY), LCSC C22360666). On the Lite Dev V2.0.0, a sensor of this type reports a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. Whether every sensor of this type behaves in this way is not known.
-- **Operation with 5 V:** at least about 4.6 V must arrive at the input of the board. With long, thin supply lines and a high current, the supply of the level shifter otherwise falls below 4.5 V.
-- **Only USB connected:** the level shifter is then supplied and drives the data line of an LED strip that has no supply. Up to V2.6.0 the 330 Ω resistor limits the current to about 12 mA.
-- **Supply voltage:** the nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuse F1 of the board, so a power supply with overcurrent protection is to be used.
-
-All values in this section are calculated from the board data, the schematic and the datasheets. Nothing was measured on a board.
-
-</details>
-
-## What has been tested
-
-- Nothing has been tested in hardware. All revisions have the status design.
-- Automatic checks of revision V2.6.0 (run on 2026-11-26): the design rule check in EasyEDA Pro reports no errors. The netlists of the schematic and of the board are identical (94 parts, no pin differences). A separate connection check found no open connection in the 56 nets that it checks (all nets except ground). There are no track ends without a connection.
-- The circuit of revision V2.2.0 was compared part by part with the circuit of the Lite Dev on 2026-11-22. The parts that differ from the Lite Dev were checked against the datasheets. No circuit fault was found.
-- The pin assignment of the integrated circuits and of the ESP32-S3 module was compared with the datasheets of the manufacturers on 2026-11-23 (revision V2.5.0). No wiring error was found.
-- Not checked: the voltage drop in the power path at a supply of 5 V and the heating in an enclosure. The current-carrying capacity of the copper areas was not recalculated. Electromagnetic compatibility was not examined.
-- These checks do not prove that the board works.
 
 <a name="firmware" id="firmware"></a>
 
@@ -201,8 +140,6 @@ Der LED-Controller Mini steuert bis zu zwei adressierbare LED-Streifen mit einer
 > **⚠️ Warnung**
 >
 > **Prototyp, Work in Progress.** Keine Fassung des Mini ist in Hardware getestet. Alle Fassungen haben den Status Entwurf.
->
-> **Von der Fertigung wird abgeraten: V2.1.0 bis V2.8.2.** Die Gründe stehen auf den Seiten dieser Fassungen.
 
 ## Neueste Fassung
 
@@ -295,66 +232,7 @@ Die Fassung V2.8.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </tr>
 </table>
 
-**Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.2):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist.
-
 V2.8.7 ist die aktuelle Fassung; die Nummer V2.7.0 wurde nicht veröffentlicht. Die offenen Punkte der V2.8.7 stehen auf der [Seite der V2.8.7](V2.8.7/README.md#deutsch).
-
-**V2.8.3:** Für eine neue Bestellung wird die V2.8.7 empfohlen: Die Kupferringe von sieben Vias sind breiter, und auf den Pads liegt kein Aufdruck.
-
-**V2.8.2:** Der Ausgangskondensator C73 des 5-V-Reglers ist nur an der Ecke seines Pads angeschlossen, und die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Die Fertigung dieser Fassung wird nicht empfohlen; beide Punkte sind in der V2.8.3 behoben.
-
-<details>
-<summary><b>Hinweise zu den Fassungen</b></summary>
-
-**Elektronische Sicherung in der 5-V-Versorgung (ab der V2.8.2):** Nach einem Kurzschluss oder einer Überlast der 5-V-Versorgung, zum Beispiel an Pin 6 der Stiftleiste J11, schaltet die elektronische Sicherung ab und bleibt auch dann aus, wenn die Ursache behoben ist. Zum Wiedereinschalten müssen die 12–24-V-Versorgung und das USB-Kabel mindestens 5 Minuten getrennt sein (gerechnet, nicht gemessen). Bei Versorgung nur über USB liegt sie nicht im Stromweg. Einzelheiten stehen auf der [Seite der V2.8.2](V2.8.2/README.md#deutsch).
-
-**V2.8.2:** Der Ausgangskondensator C73 des 5-V-Reglers ist nur an der Ecke seines Pads angeschlossen, und die Lötstopplack-Stege an der elektronischen Sicherung sind an der engsten Stelle nur 0,13 mm breit. Die Fertigung dieser Fassung wird nicht empfohlen; beide Punkte sind in der V2.8.3 behoben. Die Abschnitte „Bekannte Punkte“ und „Was getestet ist“ unten beschreiben die V2.6.0.
-
-</details>
-
-## Bekannte Fehler
-
-Keine Fassung ist in Hardware getestet. Die folgenden Punkte stammen aus den Prüfungen des Entwurfs und nicht aus dem Betrieb.
-
-<a name="v26-1" id="v26-1"></a><a name="v260-1" id="v260-1"></a>
-
-<details>
-<summary><b>V2.6.0 (15)</b></summary>
-
-- **Drei Stellen mit geringem Abstand zwischen einer Leiterbahn und einer Lötfläche.** Der Abstand beträgt 4,3 bis 5,0 mil (0,11 bis 0,13 mm) an U11 Pin 3, Q1 Pin 9 und U3 Pin 14. Das liegt über dem Mindestwert des Fertigers von 3,5 mil (0,09 mm), und die Prüfung der Entwurfsregeln meldet keinen Fehler.
-- **Name der Sicherungshalter in der Bestückungsdatei.** Die Sicherungshalter F1, F3 und F4 sind das Bauteil XF-506P (LCSC C492610). In den Spalten „Device“ und „Footprint“ der Bestückungsdatei (CPL) tragen sie noch den Namen XF-505P. Laut den Datenblättern haben beide Typen dasselbe Anschlussbild, und beide sind für Mini-Flachsicherungen ausgelegt.
-- **Mikrofonmodul:** Die beiden Buchsenleisten für das Mikrofon haben einen Reihenabstand von 7,62 mm. Dieser Abstand ist nicht an einem INMP441-Modul überprüft.
-- **Beschriftung auf der Unterseite:** Die Texte „Ausgang 1 - max. 5A“ und „Ausgang 2 - max. 5A“ liegen jeweils über vier abgedeckten Durchkontaktierungen. Der Druck kann an diesen Stellen leicht unterbrochen sein.
-- **Spule L2 (ab V2.2.0):** Die Lötflächen liegen vollständig unter dem Gehäuse des Bauteils. Das Bauteil lässt sich nicht mit einem Lötkolben löten. Dafür ist Heißluft erforderlich. Ob ein Bestückungsdienst diese Spule vorrätig hat, ist nicht geprüft.
-
-Fehler älterer Fassungen, die in einer späteren Fassung korrigiert sind:
-
-- **V2.1.0: U12 (LM66100) sperrt keinen Rückstrom.** Der Freigabe-Pin von U12 liegt an Masse. Laut Datenblatt sperrt das Bauteil Rückstrom nur, wenn dieser Pin mit seinem Ausgang verbunden ist. Ab V2.2.0 korrigiert.
-- **V2.1.0: Die Spule L2** hat einen Sättigungsstrom von 2,35 A. Das ist weniger als die Strombegrenzung des 5-V-Wandlers (2,4 bis 3,6 A). Ab V2.2.0 korrigiert.
-- **V2.1.0 bis V2.5.0: Die Mikrofonanschlüsse liegen zu nah an der Stiftleiste J11.** Ein rundes INMP441-Modul würde die Stiftleiste J11 um etwa 2 mm überdecken. Das Mikrofonmodul und Stecker auf den Pins 2 bis 5 von J11 ließen sich dann nicht gleichzeitig verwenden. Die Pins 2 und 5 werden auch für den Bewegungsmelder verwendet. Ab V2.6.0 korrigiert: Der Abstand zwischen einem Modul mit 15 mm Durchmesser und Steckern auf J11 beträgt 1,90 mm.
-
-Grenzen, die für alle Fassungen gelten:
-
-- **Kupferflächen ohne Überlappung (V2.1.0 bis V2.8.2):** Mehrere Kupferflächen der Versorgung berühren sich nur an ihren Kanten. Die Fertigung dieser Fassungen wird nicht empfohlen; der Hinweis auf der Seite der jeweiligen Fassung nennt die Stellen. Das ist in der V2.8.3 behoben.
-- **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat einen Wert von 7,5 A. Die Sicherungen F3 und F4 der Ausgänge haben einen Wert von je 7,5 A. Jeder Ausgang ist für einen Dauerstrom von 5 A ausgelegt, beide Ausgänge zusammen für 6 A. Wenn die Platine über die DC-Buchse versorgt wird, wird in F1 eine Sicherung mit höchstens 5 A eingesetzt.
-- **R47 und R48 bis V2.6.0** (330 Ω in den Datenleitungen) sind Schutzwiderstände. Wenn eine Datenleitung eine Versorgungsspannung von 24 V berührt, wird der Widerstand zerstört und die übrigen Bauteile bleiben unbeschädigt. Der Widerstand muss danach ersetzt werden. Ab V2.8.0 übernimmt eine Schutzstufe diese Aufgabe; siehe die Seiten dieser Fassungen.
-- **Temperatursensor:** Der Mini verwendet denselben Sensortyp wie die Lite Dev (DS18B20U(MY), LCSC C22360666). Auf der Lite Dev V2.0.0 meldet ein Sensor dieses Typs eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Ob sich jeder Sensor dieses Typs so verhält, ist nicht bekannt.
-- **Betrieb mit 5 V:** Am Eingang der Platine müssen mindestens etwa 4,6 V ankommen. Bei langen, dünnen Zuleitungen und hohem Strom sinkt die Versorgung des Pegelwandlers sonst unter 4,5 V.
-- **Nur USB angeschlossen:** Der Pegelwandler ist dann versorgt und treibt die Datenleitung eines LED-Streifens, der keine Versorgung hat. Bis V2.6.0 begrenzt der Widerstand von 330 Ω den Strom auf etwa 12 mA.
-- **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor der Hauptsicherung F1 der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
-
-Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und den Datenblättern berechnet. An einer Platine wurde nichts gemessen.
-
-</details>
-
-## Was getestet ist
-
-- In Hardware ist nichts getestet. Alle Fassungen haben den Status Entwurf.
-- Automatische Prüfungen der Fassung V2.6.0 (ausgeführt am 26.11.2026): Die Prüfung der Entwurfsregeln in EasyEDA Pro meldet keine Fehler. Die Netzlisten von Schaltplan und Platine sind identisch (94 Bauteile, keine Abweichung bei den Anschlüssen). Eine eigene Verbindungsprüfung hat in den 56 Netzen, die sie prüft (alle Netze außer Masse), keine offene Verbindung gefunden. Es gibt keine Leiterbahnenden ohne Verbindung.
-- Die Schaltung der Fassung V2.2.0 wurde am 22.11.2026 Bauteil für Bauteil mit der Schaltung der Lite Dev verglichen. Die Bauteile, die von der Lite Dev abweichen, wurden gegen die Datenblätter geprüft. Dabei wurde kein Schaltungsfehler gefunden.
-- Die Anschlussbelegung der integrierten Schaltungen und des ESP32-S3-Moduls wurde am 23.11.2026 mit den Datenblättern der Hersteller verglichen (Fassung V2.5.0). Dabei wurde kein Verdrahtungsfehler gefunden.
-- Nicht geprüft: der Spannungsabfall im Leistungsweg bei einer Versorgung mit 5 V und die Erwärmung in einem Gehäuse. Die Strombelastbarkeit der Kupferflächen wurde nicht nachgerechnet. Die elektromagnetische Verträglichkeit wurde nicht untersucht.
-- Diese Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 <a name="firmware-1" id="firmware-1"></a>
 

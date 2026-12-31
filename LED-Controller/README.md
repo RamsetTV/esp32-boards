@@ -8,8 +8,6 @@ The LED controllers control addressable LED strips. The firmware is WLED and the
 
 > [!WARNING]
 > **Prototypes, work in progress.** Only the Lite Dev has a revision that is verified in hardware (V2.0.0, partly). All other variants and revisions have the status design and have not been tested in hardware. The firmware of the newest revisions is built but has not yet been tested on real hardware.
->
-> **Manufacturing is not recommended for:** [Lite](Lite/) V2.8.2 to V2.8.4; [Mini](Mini/) V2.1.0 to V2.8.2. The reasons are on the pages of these revisions.
 
 ## Variants that are developed further
 
@@ -133,7 +131,7 @@ These variants are not recommended for new builds. Their files stay online.
 
 | Variant | Short description | State |
 |---|---|---|
-| [Lite Dev](Lite-Dev/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued, replaced by the [Lite](Lite/); not recommended for new builds. V2.0.0 is partly verified in hardware and has known faults. V2.1.0 to V2.6.2 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
+| [Lite Dev](Lite-Dev/) | 4 outputs, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued, replaced by the [Lite](Lite/); not recommended for new builds. V2.0.0 is partly verified in hardware. V2.1.0 to V2.6.2 contain the corrections and have the status design. Ready-made firmware images are available for every revision. |
 | [Max Eco Dev](Max-Eco-Dev/) | 4 outputs with the supply voltage and 4 outputs with 5 V, 12 to 24 V, plug-in ESP32 DevKitC | Discontinued, replaced by the [Max](Max/). Revisions V2.1.0 to V2.6.0, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
 | [Max Dev](Max-Dev/) | same as Max Eco Dev, with an additional input for an external 5 V supply | Discontinued, replaced by the [Max](Max/). Revisions V2.1.0 to V2.6.0, all with the status design. Ready-made firmware images are available for every revision. Not recommended for new builds. |
 | [Max Eco](Max-Eco/) | same as Max Eco Dev, with a soldered ESP32-S3 module | Discontinued, replaced by the [Max](Max/). Revision V2.6.0 with the status design. Not recommended for new builds. |
@@ -207,8 +205,6 @@ Die LED-Controller steuern adressierbare LED-Streifen. Die Firmware ist WLED, di
 > **⚠️ Warnung**
 >
 > **Prototypen, Work in Progress.** Nur die Lite Dev hat eine Fassung, die in Hardware geprüft ist (V2.0.0, teilweise). Alle anderen Varianten und Fassungen haben den Status Entwurf und sind nicht in Hardware getestet. Die Firmware der neuesten Fassungen ist gebaut, aber noch nicht auf echter Hardware getestet.
->
-> **Von der Fertigung wird abgeraten bei:** [Lite](Lite/README.md#deutsch) V2.8.2 bis V2.8.4; [Mini](Mini/README.md#deutsch) V2.1.0 bis V2.8.2. Die Gründe stehen auf den Seiten dieser Fassungen.
 
 ## Varianten, die weiterentwickelt werden
 
@@ -332,7 +328,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 
 | Variante | Kurzbeschreibung | Stand |
 |---|---|---|
-| [Lite Dev](Lite-Dev/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt, ersetzt durch die [Lite](Lite/README.md#deutsch); für Neubauten nicht empfohlen. V2.0.0 ist teilweise in Hardware geprüft und hat bekannte Fehler. V2.1.0 bis V2.6.2 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. |
+| [Lite Dev](Lite-Dev/README.md#deutsch) | 4 Ausgänge, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt, ersetzt durch die [Lite](Lite/README.md#deutsch); für Neubauten nicht empfohlen. V2.0.0 ist teilweise in Hardware geprüft. V2.1.0 bis V2.6.2 enthalten die Korrekturen und haben den Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. |
 | [Max Eco Dev](Max-Eco-Dev/README.md#deutsch) | 4 Ausgänge mit der Versorgungsspannung und 4 Ausgänge mit 5 V, 12 bis 24 V, gestecktes ESP32 DevKitC | Eingestellt, ersetzt durch die [Max](Max/README.md#deutsch). Fassungen V2.1.0 bis V2.6.0, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
 | [Max Dev](Max-Dev/README.md#deutsch) | wie Max Eco Dev, mit einem zusätzlichen Eingang für eine externe 5-V-Versorgung | Eingestellt, ersetzt durch die [Max](Max/README.md#deutsch). Fassungen V2.1.0 bis V2.6.0, alle mit dem Status Entwurf. Für jede Fassung sind fertige Firmware-Images vorhanden. Für Neubauten nicht empfohlen. |
 | [Max Eco](Max-Eco/README.md#deutsch) | wie Max Eco Dev, mit aufgelötetem ESP32-S3-Modul | Eingestellt, ersetzt durch die [Max](Max/README.md#deutsch). Fassung V2.6.0 mit dem Status Entwurf. Für Neubauten nicht empfohlen. |

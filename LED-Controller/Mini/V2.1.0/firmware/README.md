@@ -36,7 +36,7 @@ The images were compiled from the files in this folder with WLED 16.0.1 (build e
 
 The firmware is installed through the onboard USB-C port.
 
-**V2.1.0:** the part U12 does not block reverse current (see [Known issues](../../README.md#known-issues)). During the installation through USB, no LED strip should be connected to the board.
+**V2.1.0:** the part U12 does not block reverse current (see [Known issues](../README.md#known-issues)). During the installation through USB, no LED strip should be connected to the board.
 
 1. The board is connected to the computer with a USB cable.
 2. The file `LED-Controller-Mini_V2.6.0_WLED-16.0.1_full.bin` is installed with esptool 5 or later: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Mini_V2.6.0_WLED-16.0.1_full.bin`. With esptool 4 the command is `write_flash` instead of `write-flash`.
@@ -136,7 +136,7 @@ Die Images wurden aus den Dateien in diesem Ordner mit WLED 16.0.1 übersetzt (B
 
 Die Firmware wird über den Onboard-USB-C-Anschluss aufgespielt.
 
-**V2.1.0:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Punkte](../../README.md#deutsch)). Während der Installation über USB sollte kein LED-Streifen an der Platine angeschlossen sein.
+**V2.1.0:** Das Bauteil U12 sperrt keinen Rückstrom (siehe [Bekannte Fehler](../README.md#bekannte-fehler)). Während der Installation über USB sollte kein LED-Streifen an der Platine angeschlossen sein.
 
 1. Die Platine wird über ein USB-Kabel mit dem Computer verbunden.
 2. Die Datei `LED-Controller-Mini_V2.6.0_WLED-16.0.1_full.bin` wird mit esptool 5 oder neuer aufgespielt: `esptool --chip esp32s3 write-flash 0x0 LED-Controller-Mini_V2.6.0_WLED-16.0.1_full.bin`. Mit esptool 4 heißt der Befehl `write_flash` statt `write-flash`.
