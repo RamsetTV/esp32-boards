@@ -60,9 +60,10 @@ V2.6.0 is the first published revision of the [LED-Controller Max Eco](../README
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (1)</b></summary>
+<summary><b>Known issues and limits of this revision (2)</b></summary>
 
 - **Input capacitors of the 5 V converter at 24 V:** C32, C33 and C34 together have an effective capacitance of only about 2.8 µF at 24 V. The datasheet of U10 asks for at least 4.7 µF, and for 220 nF instead of 100 nF at C34. At 12 V about 6.9 µF are effective, which is sufficient. If the board is ordered with assembly, C32 and C33 can be replaced in the parts list by CL31B475KBHNNNE (LCSC C51205) and C34 by CL10B224KB8NNNC (LCSC C64705). The footprints stay the same, and about 4.7 µF are then effective at 24 V. Calculated, not measured.
+- **Input capacitors of U6:** C13, C14 and C15 are connected to the input pin of U6 through long traces (C13 and C14 about 23 mm, C15 about 5.5 mm). The datasheet asks for them to be placed as close as possible. The absolute limit of this pin is 42 V, for at most 400 ms 45 V. At 24 V and 4 A, the calculated voltage peaks are between about 30 and 62 V, at 12 V and 4 A between about 16 and 45 V. The value depends on the switching speed of U6, which the datasheet does not state. Calculated, not measured.
 
 </details>
 
@@ -203,9 +204,10 @@ Die V2.6.0 ist die erste veröffentlichte Fassung des [LED-Controllers Max Eco](
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (1)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (2)</b></summary>
 
 - **Eingangskondensatoren des 5-V-Wandlers bei 24 V:** C32, C33 und C34 haben bei 24 V zusammen nur etwa 2,8 µF wirksame Kapazität. Das Datenblatt von U10 verlangt mindestens 4,7 µF und an C34 220 nF statt 100 nF. Bei 12 V sind etwa 6,9 µF wirksam, das reicht aus. Wird die Platine bestückt bestellt, lassen sich in der Stückliste C32 und C33 durch CL31B475KBHNNNE (LCSC C51205) und C34 durch CL10B224KB8NNNC (LCSC C64705) ersetzen. Die Bauformen bleiben gleich, und bei 24 V sind dann etwa 4,7 µF wirksam. Gerechnet, nicht gemessen.
+- **Eingangskondensatoren von U6:** C13, C14 und C15 sind über lange Leiterbahnen mit dem Eingang von U6 verbunden (C13 und C14 etwa 23 mm, C15 etwa 5,5 mm). Das Datenblatt verlangt sie so nah wie möglich. Die absolute Grenze dieses Anschlusses ist 42 V, für höchstens 400 ms 45 V. Bei 24 V und 4 A liegen die gerechneten Spannungsspitzen zwischen etwa 30 und 62 V, bei 12 V und 4 A zwischen etwa 16 und 45 V. Der Wert hängt von der Schaltgeschwindigkeit von U6 ab, die das Datenblatt nicht nennt. Gerechnet, nicht gemessen.
 
 </details>
 
