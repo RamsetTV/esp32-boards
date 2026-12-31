@@ -20,6 +20,7 @@ Each revision of the [LED-Controller Nano](../README.md) has its own folder `enc
 | V2.6.2 | [`V2.6.2/enclosure/`](../V2.6.2/enclosure/README.md) | design | Same print files as V2.6.0. |
 | V2.6.3 | [`V2.6.3/enclosure/`](../V2.6.3/enclosure/README.md) | design | Same print files as V2.6.0. |
 | V2.6.4 | [`V2.6.4/enclosure/`](../V2.6.4/enclosure/README.md) | design | Openings enclose the connectors; the lid can be removed with the wires connected. |
+| V2.6.5 | [`V2.6.5/enclosure/`](../V2.6.5/enclosure/README.md) | design | As V2.6.4; lower sill below the output terminal, stepped joint between base and lid in the rounded corners. |
 
 ## Licence
 
@@ -52,6 +53,7 @@ Jede Fassung des [LED-Controller Nano](../README.md#deutsch) hat einen eigenen O
 | V2.6.2 | [`V2.6.2/enclosure/`](../V2.6.2/enclosure/README.md#deutsch) | Entwurf | Dieselben Druckdateien wie für V2.6.0. |
 | V2.6.3 | [`V2.6.3/enclosure/`](../V2.6.3/enclosure/README.md#deutsch) | Entwurf | Dieselben Druckdateien wie für V2.6.0. |
 | V2.6.4 | [`V2.6.4/enclosure/`](../V2.6.4/enclosure/README.md#deutsch) | Entwurf | Öffnungen umschließen die Anschlüsse; der Deckel lässt sich mit angeschlossenen Leitungen abnehmen. |
+| V2.6.5 | [`V2.6.5/enclosure/`](../V2.6.5/enclosure/README.md#deutsch) | Entwurf | Wie V2.6.4; niedrigere Schwelle unter der Ausgangsklemme, Stufe in der Fuge zwischen Boden und Deckel an den runden Ecken. |
 
 ## Lizenz
 
