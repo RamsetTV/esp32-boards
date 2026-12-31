@@ -108,6 +108,8 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <details>
 <summary><b>Open points</b></summary>
 
+- The main fuse F1 has the following value: 7.5 A with the XT60 connector J1 (a higher value printed on the board does not apply), 5 A or less with the DC socket J2. At most 6 A in total (calculated, not measured). Through the DC socket J2: 4 A continuous.
+
 The revision has not been tested in hardware. This variant is not developed further: faults that are found and corrected on the [Max](../../Max/README.md) are not corrected on this variant.
 
 </details>
@@ -239,6 +241,8 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 
 <details>
 <summary><b>Offene Punkte</b></summary>
+
+- Die Hauptsicherung F1 hat folgenden Wert: 7,5 A am XT60-Anschluss J1 (ein höherer Aufdruck auf der Platine gilt nicht), höchstens 5 A an der DC-Buchse J2. Insgesamt höchstens 6 A (gerechnet, nicht gemessen). Über die DC-Buchse J2: 4 A dauerhaft.
 
 Die Fassung ist nicht in Hardware getestet. Diese Variante wird nicht weiterentwickelt: Fehler, die auf der [Max](../../Max/README.md#deutsch) gefunden und behoben werden, werden auf dieser Variante nicht behoben.
 

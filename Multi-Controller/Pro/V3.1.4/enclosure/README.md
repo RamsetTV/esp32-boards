@@ -25,7 +25,7 @@ This folder contains the print files, the source files and the description for t
 | `multi-controller-pro_lid_V3.1.4.stl` | 1 | Lid with the screw posts, the upper half of the frames around the connectors, the support ribs and the shafts. |
 | `multi-controller-pro_button.stl` | 2 | Button extension. A pin through a hole in the lid. One piece for each of the two push buttons of the board (the second one is SW2, BOOT). |
 
-The file names are German: `boden` is the base, `deckel` is the lid and `stoessel` is the button extension. `platine_V3.1.4-Pro` names the board revision for which the files were made.
+The part names in the source file are German: `boden` is the base, `deckel` is the lid and `stoessel` is the button extension.
 
 ## Properties of this board revision
 
@@ -196,7 +196,7 @@ Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung f
 | `multi-controller-pro_lid_V3.1.4.stl` | 1 | Deckel mit den Schraubdomen, der oberen Hälfte der Rahmen um die Anschlüsse, den Stützrippen und den Schächten. |
 | `multi-controller-pro_button.stl` | 2 | Tasterverlängerung. Ein Stift durch ein Loch im Deckel. Je ein Teil für jeden der beiden Taster der Platine (der zweite ist SW2, BOOT). |
 
-Die Dateinamen sind deutsch: `boden` bedeutet Boden, `deckel` Deckel und `stoessel` Tasterverlängerung. `platine_V3.1.4-Pro` nennt die Fassung der Platine, für die die Dateien erstellt wurden.
+Die Teilenamen in der Quelldatei sind deutsch: `boden` bedeutet Boden, `deckel` Deckel und `stoessel` Tasterverlängerung.
 
 ## Eigenschaften dieser Fassung der Platine
 

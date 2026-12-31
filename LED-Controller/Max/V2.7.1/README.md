@@ -95,7 +95,7 @@ V2.7.1 is a revision of the [LED-Controller Max](../README.md). It is based on [
 - Each group of four outputs: at most 4 A continuous (group fuse F1 or F1b: 5 A, not 15 A). Each output: fuse 7.5 A. With a group fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistors Q1 and Q1b and the output terminals above their limits (calculated, not measured).
 - In total at most 8 A continuous, with and without a fan, with the air inside the enclosure at up to 45 °C (a higher value printed on the board does not apply). <sub><sup>*11</sup></sub>
 - Planned in the firmware (not yet built): the brightness is reduced when the fan stops (no tacho signal while it should run) or when the temperature sensor U17 on the board reports overtemperature.
-- DC socket J2: 5 A (fuse F11).
+- Through the DC socket J2: 4 A continuous; its fuse F11 has 5 A.
 - The current values apply to 2 oz copper on all layers. They are calculated and have not been measured.
 
 ## Details
@@ -283,7 +283,7 @@ Die V2.7.1 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 - Jede Gruppe aus vier Ausgängen: höchstens 4 A Dauerstrom (Gruppensicherung F1 bzw. F1b: 5 A, nicht 15 A). Jeder Ausgang: Sicherung 7,5 A. Mit Gruppensicherungen von 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, die Transistoren Q1 und Q1b und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
 - Insgesamt höchstens 8 A Dauerstrom, mit und ohne Lüfter, bei Luft im Gehäuse bis 45 °C (ein höherer Aufdruck auf der Platine gilt nicht). <sub><sup>*11</sup></sub>
 - In der Firmware geplant (noch nicht gebaut): Die Helligkeit wird gesenkt, wenn der Lüfter steht (kein Tachosignal, obwohl er laufen soll) oder wenn der Temperatursensor U17 auf der Platine Übertemperatur meldet.
-- DC-Buchse J2: 5 A (Sicherung F11).
+- Über die DC-Buchse J2: 4 A dauerhaft; ihre Sicherung F11 hat 5 A.
 - Die Stromwerte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen.
 
 ## Einzelheiten

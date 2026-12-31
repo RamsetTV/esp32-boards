@@ -90,7 +90,7 @@ The text printed on the board, the schematic PDFs and the manufacturing files ca
 |---|---|
 | ESP module | ESP32-S3-WROOM-1-N8R2 (8 MB flash, 2 MB PSRAM), soldered; onboard USB-C port J3 for the firmware |
 | PCB | 4 copper layers, 93.98 × 93.98 mm (corner at the top right: radius 1.016 mm), all parts on the top side |
-| Power supply | 12 to 24 V at the XT60 connector J1 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A; fuses: F1 7.5 A for J1, F2 5 A for J2 |
+| Power supply | 12 to 24 V at the XT60 connector J1 or at the DC socket J2; reverse polarity protection with two LM74700 controllers and MOSFETs; TVS diode SMCJ26A; fuses: F1 7.5 A for J1, F2 5 A for J2; through J2 at most 4 A continuous |
 | Outputs | four outputs for LED strips at the screw terminals J12 to J15 (+, data, −); each output has a fuse F3 to F6 (printed: 7.5 A); at most 5 A per output and 6 A in total (calculated, not measured; a higher value printed on the board does not apply) |
 | Level shifter | SN74HCT245 (U13) with 330 Ω series resistors in the data lines |
 | 5 V supply | LMR36520 (U10), 5 V for the control electronics; the control electronics can also be supplied through USB (diode D4) |
@@ -270,7 +270,7 @@ Der Aufdruck auf der Platine, die Schaltplan-PDF und die Fertigungsdateien trage
 |---|---|
 | ESP-Modul | ESP32-S3-WROOM-1-N8R2 (8 MB Flash, 2 MB PSRAM), aufgelötet; Onboard-USB-C-Anschluss J3 für die Firmware |
 | Platine | 4 Kupferlagen, 93,98 × 93,98 mm (Ecke oben rechts: Radius 1,016 mm), alle Bauteile auf der Oberseite |
-| Stromversorgung | 12 bis 24 V am XT60-Anschluss J1 oder an der DC-Buchse J2; Verpolungsschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A; Sicherungen: F1 7,5 A für J1, F2 5 A für J2 |
+| Stromversorgung | 12 bis 24 V am XT60-Anschluss J1 oder an der DC-Buchse J2; Verpolungsschutz mit zwei LM74700-Controllern und MOSFETs; TVS-Diode SMCJ26A; Sicherungen: F1 7,5 A für J1, F2 5 A für J2; über J2 höchstens 4 A dauerhaft |
 | Ausgänge | vier Ausgänge für LED-Streifen an den Schraubklemmen J12 bis J15 (+, Daten, −); jeder Ausgang hat eine Sicherung F3 bis F6 (aufgedruckt: 7,5 A); höchstens 5 A je Ausgang und 6 A insgesamt (gerechnet, nicht gemessen; ein höherer Aufdruck auf der Platine gilt nicht) |
 | Pegelwandler | SN74HCT245 (U13) mit 330-Ω-Vorwiderständen in den Datenleitungen |
 | 5-V-Versorgung | LMR36520 (U10), 5 V für die Steuerelektronik; die Steuerelektronik kann auch über USB versorgt werden (Diode D4) |

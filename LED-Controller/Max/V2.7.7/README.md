@@ -87,7 +87,7 @@ V2.7.7 is a revision of the [LED-Controller Max](../README.md). It is based on [
 
 **Supply voltage:** The nominal supply voltage must not exceed 24 V. The absolute limit is 26 V. The protection diode at the input sits before the main fuses of the board, so a power supply with overcurrent protection is to be used.
 
-Current limits: each group of four outputs at most 4 A continuous with a fuse of 5 A, in total at most 8 A, pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured. The higher values printed on the board do not apply.
+Current limits: each group of four outputs at most 4 A continuous with a fuse of 5 A, in total at most 8 A, pin 6 of J11 at most 0.3 A, DC socket J2 4 A continuous (its fuse F11 has 5 A). The values apply to 2 oz copper on all layers. They are calculated and have not been measured. The higher values printed on the board do not apply.
 
 **Fan monitoring and current limit:** the firmware of this revision measures the current and limits it to 8 A in total and to 4 A per input group (outputs 1 to 4 and 5 to 8) by reducing the brightness of all outputs. These values apply with and without a fan. A failed fan is reported on the information page of WLED, in `/json/info` and over MQTT; the message clears itself when the fan runs again. The firmware remembers a fan that has been measured once and therefore also reports a fan that stands still from the start. After a fan has been removed, the setting `fan-mode` is changed to "no fan".
 
@@ -265,7 +265,7 @@ Die V2.7.7 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 
 **Versorgungsspannung:** Die Nennspannung der Versorgung darf höchstens 24 V betragen. Die absolute Grenze ist 26 V. Die Schutzdiode am Eingang liegt vor den Hauptsicherungen der Platine; deshalb ist ein Netzteil mit Überstromschutz zu verwenden.
 
-Stromgrenzen: jede Gruppe aus vier Ausgängen höchstens 4 A Dauerstrom mit einer Sicherung mit 5 A, insgesamt höchstens 8 A, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen. Die höheren Werte, die auf der Platine aufgedruckt sind, gelten nicht.
+Stromgrenzen: jede Gruppe aus vier Ausgängen höchstens 4 A Dauerstrom mit einer Sicherung mit 5 A, insgesamt höchstens 8 A, Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 4 A dauerhaft (ihre Sicherung F11 hat 5 A). Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen. Die höheren Werte, die auf der Platine aufgedruckt sind, gelten nicht.
 
 **Lüfterüberwachung und Strombegrenzung:** Die Firmware dieser Fassung misst den Strom und begrenzt ihn auf 8 A insgesamt und auf 4 A je Eingangsgruppe (Ausgänge 1 bis 4 und 5 bis 8), indem sie alle Ausgänge dunkler stellt. Diese Werte gelten mit und ohne Lüfter. Ein ausgefallener Lüfter wird auf der Informationsseite von WLED, in `/json/info` und über MQTT gemeldet; die Meldung hebt sich auf, wenn der Lüfter wieder läuft. Die Firmware merkt sich einen einmal gemessenen Lüfter und meldet deshalb auch einen Lüfter, der schon beim Einschalten steht. Nach dem Ausbau eines Lüfters wird die Einstellung `fan-mode` auf „no fan“ gestellt.
 

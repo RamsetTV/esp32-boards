@@ -60,7 +60,7 @@ Not available: Data outputs protected against overvoltage · Bluetooth (\*12) ·
 <sub>*7 BOOT button, also used as the button for WLED, and RESET button.</sub><br>
 <sub>*8 Pin header J11 with I2C and one GPIO (IO15).</sub><br>
 <sub>*9 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
-<sub>*10 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5), both with reverse polarity protection.</sub><br>
+<sub>*10 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5; at most 4 A continuous), both with reverse polarity protection.</sub><br>
 <sub>*11 USB-C port J3 for installing the firmware; it does not supply the LED strips.</sub><br>
 <sub>*12 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
@@ -167,7 +167,7 @@ Nicht vorhanden: Datenausgänge gegen Überspannung geschützt · Bluetooth (\*1
 <sub>*7 BOOT-Taster, zugleich Taster für WLED, und RESET-Taster.</sub><br>
 <sub>*8 Stiftleiste J11 mit I2C und einem GPIO (IO15).</sub><br>
 <sub>*9 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
-<sub>*10 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5), beide mit Verpolungsschutz.</sub><br>
+<sub>*10 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5; höchstens 4 A dauerhaft), beide mit Verpolungsschutz.</sub><br>
 <sub>*11 USB-C-Anschluss J3 zur Installation der Firmware; er versorgt die LED-Streifen nicht.</sub><br>
 <sub>*12 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 

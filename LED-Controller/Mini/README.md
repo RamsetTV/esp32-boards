@@ -59,7 +59,7 @@ Not available: Fan connector · Bluetooth (\*13) · LAN / PoE · Thread · Radio
 <sub>*8 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
 <sub>*9 From V2.8.0: the firmware sets the brightness; the slide switch SW1 switches the status LEDs off; without firmware they are off.</sub><br>
 <sub>*10 From V2.8.0: protection stage in each data output; according to the calculation, one data output withstands a permanent connection to the supply voltage of the LED strips, all data outputs at the same time only for a short time. This has not been tested.</sub><br>
-<sub>*11 12–24 V from V2.8.0 (V2.1.0 to V2.6.0: 5–24 V); screw terminal and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5), both with reverse polarity protection; from V2.8.0 the DC socket has its own fuse.</sub><br>
+<sub>*11 12–24 V from V2.8.0 (V2.1.0 to V2.6.0: 5–24 V); screw terminal and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5; at most 4 A continuous), both with reverse polarity protection; from V2.8.0 the DC socket has its own fuse.</sub><br>
 <sub>*12 The onboard USB-C port is used to install the firmware; it supplies only the control electronics and not the LED strips.</sub><br>
 <sub>*13 The ESP32-S3 module has Bluetooth; WLED does not use it.</sub>
 
@@ -191,7 +191,7 @@ Nicht vorhanden: Lüfteranschluss · Bluetooth (\*13) · LAN / PoE · Thread · 
 <sub>*8 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
 <sub>*9 Ab V2.8.0: Die Firmware stellt die Helligkeit ein; der Schiebeschalter SW1 schaltet die Status-LEDs ab; ohne Firmware sind sie aus.</sub><br>
 <sub>*10 Ab V2.8.0: Schutzstufe in jedem Datenausgang; nach der Rechnung hält ein Datenausgang eine dauerhafte Verbindung mit der Versorgungsspannung der LED-Streifen aus, alle Datenausgänge gleichzeitig nur kurzzeitig. Das ist nicht getestet.</sub><br>
-<sub>*11 12–24 V ab V2.8.0 (V2.1.0 bis V2.6.0: 5–24 V); Schraubklemme und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5), beide mit Verpolungsschutz; ab V2.8.0 hat die DC-Buchse eine eigene Sicherung.</sub><br>
+<sub>*11 12–24 V ab V2.8.0 (V2.1.0 bis V2.6.0: 5–24 V); Schraubklemme und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5; höchstens 4 A dauerhaft), beide mit Verpolungsschutz; ab V2.8.0 hat die DC-Buchse eine eigene Sicherung.</sub><br>
 <sub>*12 Der Onboard-USB-C-Anschluss dient zur Installation der Firmware; er versorgt nur die Steuerelektronik und nicht die LED-Streifen.</sub><br>
 <sub>*13 Das ESP32-S3-Modul hat Bluetooth; WLED nutzt es nicht.</sub>
 

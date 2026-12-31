@@ -88,7 +88,7 @@ V2.8.1 is a revision of the [LED-Controller Lite](../README.md) with a soldered 
 
 The technical data of [V2.8.0](../V2.8.0/README.md#technical-data) apply, with the changes listed above. The pin assignment is printed on the board and listed in the [README of the firmware](firmware/README.md#pin-assignment).
 
-Currents: at most 8 A in total and 5 A per output, main fuse F1 10 A (calculated for 2 oz copper on all layers, not measured; a higher value printed on the board does not apply).
+Currents: at most 8 A in total and 5 A per output, main fuse F1 10 A, through the DC socket J2 at most 4 A continuous with the fuse F2 of 5 A (calculated for 2 oz copper on all layers, not measured; a higher value printed on the board does not apply).
 
 ## Details
 
@@ -255,7 +255,7 @@ Die V2.8.1 ist eine Fassung des [LED-Controllers Lite](../README.md#deutsch) mit
 
 Es gelten die technischen Daten der [V2.8.0](../V2.8.0/README.md#deutsch) mit den oben genannten Änderungen. Die Pin-Belegung ist auf der Platine gedruckt und steht in der [README der Firmware](firmware/README.md#deutsch).
 
-Ströme: höchstens 8 A gesamt und 5 A je Ausgang, Hauptsicherung F1 10 A (gerechnet für 2 oz Kupfer auf allen Lagen, nicht gemessen; ein höherer Aufdruck auf der Platine gilt nicht).
+Ströme: höchstens 8 A gesamt und 5 A je Ausgang, Hauptsicherung F1 10 A, über die DC-Buchse J2 höchstens 4 A dauerhaft mit der Sicherung F2 von 5 A (gerechnet für 2 oz Kupfer auf allen Lagen, nicht gemessen; ein höherer Aufdruck auf der Platine gilt nicht).
 
 ## Einzelheiten
 

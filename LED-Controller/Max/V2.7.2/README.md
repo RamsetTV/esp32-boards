@@ -95,7 +95,7 @@ V2.7.2 is a revision of the [LED-Controller Max](../README.md). It is based on [
 
 ## Currents
 
-Current limits as in [V2.7.1](../V2.7.1/README.md#currents): each group of four outputs at most 4 A continuous with a fuse of 5 A (F1, F1b; not 15 A), in total at most 8 A, with and without a fan (a higher value printed on the board does not apply), pin 6 of J11 at most 0.3 A, DC socket J2 5 A. The values apply to 2 oz copper on all layers. They are calculated and have not been measured. With a group fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistors Q1 and Q1b and the output terminals above their limits (calculated, not measured).
+Current limits as in [V2.7.1](../V2.7.1/README.md#currents): each group of four outputs at most 4 A continuous with a fuse of 5 A (F1, F1b; not 15 A), in total at most 8 A, with and without a fan (a higher value printed on the board does not apply), pin 6 of J11 at most 0.3 A, DC socket J2 4 A continuous (its fuse F11 has 5 A). The values apply to 2 oz copper on all layers. They are calculated and have not been measured. With a group fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistors Q1 and Q1b and the output terminals above their limits (calculated, not measured).
 
 ## Technical data
 
@@ -262,7 +262,7 @@ Die V2.7.2 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 
 ## Ströme
 
-Stromgrenzen wie bei der [V2.7.1](../V2.7.1/README.md#deutsch): jede Gruppe aus vier Ausgängen höchstens 4 A Dauerstrom mit einer Sicherung mit 5 A (F1, F1b; nicht 15 A), insgesamt höchstens 8 A, mit und ohne Lüfter (ein höherer Aufdruck auf der Platine gilt nicht), Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 5 A. Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen. Mit Gruppensicherungen von 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, die Transistoren Q1 und Q1b und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
+Stromgrenzen wie bei der [V2.7.1](../V2.7.1/README.md#deutsch): jede Gruppe aus vier Ausgängen höchstens 4 A Dauerstrom mit einer Sicherung mit 5 A (F1, F1b; nicht 15 A), insgesamt höchstens 8 A, mit und ohne Lüfter (ein höherer Aufdruck auf der Platine gilt nicht), Pin 6 von J11 höchstens 0,3 A, DC-Buchse J2 4 A dauerhaft (ihre Sicherung F11 hat 5 A). Die Werte gelten für 2 oz Kupfer auf allen Lagen. Sie sind gerechnet und nicht gemessen. Mit Gruppensicherungen von 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, die Transistoren Q1 und Q1b und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
 
 ## Technische Daten
 

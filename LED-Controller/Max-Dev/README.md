@@ -72,7 +72,7 @@ Not available: Data outputs protected against overvoltage · Bluetooth (\*11) ·
 <sub>*6 PIR motion sensor at the pin header J11.</sub><br>
 <sub>*7 Pin header J11 with I2C, one GPIO, 3.3 V and 5 V.</sub><br>
 <sub>*8 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
-<sub>*9 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5), both with reverse polarity protection.</sub><br>
+<sub>*9 XT60 connector and DC socket for plugs 5.5 × 2.1 mm (centre pin 2.0 mm according to the part number and the distributor data; the manufacturer drawing states 2.5 mm, the dimension of the sister part DC-005K-5A-2.5; at most 4 A continuous), both with reverse polarity protection.</sub><br>
 <sub>*10 Terminal J4 for an external 5 V supply of the outputs 5 to 8, with reverse polarity and overvoltage protection.</sub><br>
 <sub>*11 The ESP32 module has Bluetooth; WLED does not use it.</sub><br>
 <sub>*12 V2.6.0 has no input for USB-C Power Delivery. V2.1.0 to V2.5.0 had one (20 V, or 12 V with the jumper JP1 closed). The USB port of the DevKit is used for firmware updates only.</sub>
@@ -216,7 +216,7 @@ Nicht vorhanden: Datenausgänge gegen Überspannung geschützt · Bluetooth (\*1
 <sub>*6 PIR-Bewegungsmelder an der Stiftleiste J11.</sub><br>
 <sub>*7 Stiftleiste J11 mit I2C, einem GPIO, 3,3 V und 5 V.</sub><br>
 <sub>*8 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
-<sub>*9 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5), beide mit Verpolungsschutz.</sub><br>
+<sub>*9 XT60-Anschluss und DC-Buchse für Stecker 5,5 × 2,1 mm (Mittelstift 2,0 mm laut Typenbezeichnung und Händlerdaten; die Herstellerzeichnung nennt 2,5 mm, das Maß des Schwesterteils DC-005K-5A-2.5; höchstens 4 A dauerhaft), beide mit Verpolungsschutz.</sub><br>
 <sub>*10 Klemme J4 für eine externe 5-V-Versorgung der Ausgänge 5 bis 8, mit Verpolungs- und Überspannungsschutz.</sub><br>
 <sub>*11 Das ESP32-Modul hat Bluetooth; WLED nutzt es nicht.</sub><br>
 <sub>*12 Die V2.6.0 hat keinen Eingang für USB-C Power Delivery. Die V2.1.0 bis V2.5.0 hatten einen (20 V, oder 12 V mit geschlossenem Jumper JP1). Der USB-Anschluss des DevKits dient nur für Firmware-Updates.</sub>

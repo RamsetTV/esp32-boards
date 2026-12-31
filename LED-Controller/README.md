@@ -166,7 +166,7 @@ These variants are not recommended for new builds. Their files stay online.
 <sub>*3 The slide switch SW1 switches the status LEDs on or off; the firmware does not dim them.</sub><br>
 <sub>*4 Four outputs (5 to 8) with 5 V, each with its own blade fuse (type Mini).</sub><br>
 <sub>*5 Max Eco Dev, Max Eco: 5 V converter on the board for the outputs 5 to 8, 4 A (design value, not measured).</sub><br>
-<sub>*6 Max Dev: 5 V converter on the board, 4 A, or 12 A with an external 5 V supply at the terminal J4 (design values, not measured).</sub>
+<sub>*6 Max Dev: 5 V converter on the board, 4 A, or 6 A with an external 5 V supply at the terminal J4 (design values, not measured).</sub>
 
 </details>
 
@@ -363,7 +363,7 @@ Diese Varianten werden für Neubauten nicht empfohlen. Ihre Dateien bleiben onli
 <sub>*3 Der Schiebeschalter SW1 schaltet die Status-LEDs ein oder aus; die Firmware dimmt sie nicht.</sub><br>
 <sub>*4 Vier Ausgänge (5 bis 8) mit 5 V, jeder mit eigener Flachsicherung (Typ Mini).</sub><br>
 <sub>*5 Max Eco Dev, Max Eco: 5-V-Wandler auf der Platine für die Ausgänge 5 bis 8, 4 A (Auslegungswert, nicht gemessen).</sub><br>
-<sub>*6 Max Dev: 5-V-Wandler auf der Platine, 4 A, oder 12 A mit einer externen 5-V-Versorgung an der Klemme J4 (Auslegungswerte, nicht gemessen).</sub>
+<sub>*6 Max Dev: 5-V-Wandler auf der Platine, 4 A, oder 6 A mit einer externen 5-V-Versorgung an der Klemme J4 (Auslegungswerte, nicht gemessen).</sub>
 
 </details>
 

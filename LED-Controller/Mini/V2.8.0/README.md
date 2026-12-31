@@ -102,7 +102,7 @@ All values in this section are calculated from the board data, the schematic and
 
 ## Currents
 
-- Design value: 6 A in total through the input terminal J1, 5 A per output (a higher value printed on the board does not apply); main fuse F1 7.5 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A (fuse F2).
+- Design value: 6 A in total through the input terminal J1, 5 A per output (a higher value printed on the board does not apply); main fuse F1 7.5 A, output fuses F3 and F4 7.5 A each. Through the DC socket J2: 4 A continuous; its fuse F2 has 5 A.
 - In a closed enclosure the heating limits the continuous current, not the copper. According to an estimate, 6 A are still possible at a room temperature of 35 °C. This has not been measured.
 
 ## Details
@@ -265,7 +265,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 ## Ströme
 
-- Auslegungswert: 6 A gesamt über die Eingangsklemme J1, 5 A je Ausgang (ein höherer Aufdruck auf der Platine gilt nicht); Hauptsicherung F1 7,5 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A (Sicherung F2).
+- Auslegungswert: 6 A gesamt über die Eingangsklemme J1, 5 A je Ausgang (ein höherer Aufdruck auf der Platine gilt nicht); Hauptsicherung F1 7,5 A, Ausgangssicherungen F3 und F4 je 7,5 A. Über die DC-Buchse J2: 4 A dauerhaft; ihre Sicherung F2 hat 5 A.
 - In einem geschlossenen Gehäuse begrenzt die Erwärmung den Dauerstrom, nicht das Kupfer. Nach einer Abschätzung sind 6 A auch bei 35 °C Raumtemperatur noch möglich. Das ist nicht gemessen.
 
 ## Einzelheiten
