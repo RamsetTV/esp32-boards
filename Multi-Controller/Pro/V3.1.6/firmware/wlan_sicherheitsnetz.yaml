@@ -1,0 +1,69 @@
+# =====================================================================
+#  Thermal safety net (package).
+#  Full Wi-Fi transmit power in normal operation. Only when the chip temperature reaches
+#  ${temp_grenze_wlan} C the firmware lowers the transmit power one step every 30 s
+#  (full / 17 / 14 / 11 / 8.5 dBm, never above the configured power). Below ${temp_grenze_wlan} - 5 C it
+#  raises the power again step by step, back to the full configured power.
+#  Without a valid chip temperature for 5 min it goes to step 2 (14 dBm) and writes a warning.
+#
+#  Use:
+#    packages:
+#      wlan_netz: !include
+#        file: wlan_sicherheitsnetz.yaml
+#        vars: {temp_grenze_wlan: "94", wlan_leistung_qdbm: "82"}
+#  temp_grenze_wlan: threshold of the board (calculation per board, sensor tolerance 3 K included)
+#  wlan_leistung_qdbm: configured transmit power (wifi: output_power) in 0.25 dBm, e.g. 20.5 dBm = 82, 20 dBm = 80
+# =====================================================================
+esphome:
+  includes:
+    - <esp_wifi.h>   # esp_wifi_set_max_tx_power()
+
+globals:
+  - id: wlan_stufe
+    type: int
+    restore_value: false
+    initial_value: "0"
+
+sensor:
+  - platform: internal_temperature
+    id: chip_temp
+    name: "Chip temperature"
+    update_interval: 10s
+
+interval:
+  - interval: 30s
+    then:
+      - lambda: |-
+          static uint32_t ohne_wert_s = 0;            // seconds without a valid chip temperature
+          const float t = id(chip_temp).state;
+          const int8_t voll = ${wlan_leistung_qdbm};    // configured power in 0.25 dBm
+          // transmit power steps in 0.25 dBm (esp_wifi_set_max_tx_power); no step above the configured power
+          static const int8_t stufen[] = {${wlan_leistung_qdbm}, 68, 56, 44, 34};
+          int s = id(wlan_stufe);
+          if (std::isnan(t)) {
+            // sensor without value for 5 min -> at least step 2 (14 dBm) and a warning
+            ohne_wert_s += 30;
+            if (ohne_wert_s < 300) return;
+            if (ohne_wert_s == 300) {
+              ESP_LOGW("thermal", "No valid chip temperature for 5 min: Wi-Fi transmit power at least step 2");
+            }
+            if (s < 2) s = 2;
+          } else {
+            ohne_wert_s = 0;
+            if (t >= ${temp_grenze_wlan} && s < 4) {
+              s++;
+            } else if (t <= ${temp_grenze_wlan} - 5 && s > 0) {
+              s--;
+            }
+          }
+          const bool wechsel = (s != id(wlan_stufe));
+          const int8_t p = (stufen[s] < voll) ? stufen[s] : voll;
+          if (wechsel) {
+            ESP_LOGW("thermal", "Chip %.1f C: Wi-Fi transmit power step %d (%.2f dBm)", t, s, p / 4.0f);
+          }
+          id(wlan_stufe) = s;
+          // also on the way back to step 0 (full power again); steps > 0 are repeated every 30 s,
+          // because a restart of the Wi-Fi begins again with the configured power
+          if (s > 0 || wechsel) {
+            esp_wifi_set_max_tx_power(p);
+          }
