@@ -9,6 +9,8 @@
 V2.1.0 is a revision of the [LED-Controller Max Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-08.
 
 > [!WARNING]
+> **The 5 V outputs carry less current than printed on the board.** The thermal pad of the 5 V converter U6 is poorly connected to the ground copper. According to a calculation, U6 can become too hot under load. This has been calculated, not measured. [Details](#known-issues)
+>
 > **Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
 
 <table>
@@ -65,8 +67,11 @@ The title printed on the board reads "LED Controller V2.1"; the schematic PDFs c
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (12)</b></summary>
+<summary><b>Known issues and limits of this revision (15)</b></summary>
 
+- **Current of the 5 V outputs:** for the outputs 5 to 8 together, at most 2.5 A at a supply voltage of 12 V and at most 1 A at higher voltages up to 24 V, with an air temperature at the board of up to 45 °C. The 4 A printed on the board does not apply. The thermal pad of the converter U6 is connected to the ground copper only through one via and a short, narrow piece of copper, so its heat is not carried away well enough. At 24 V and 4 A, U6 would exceed 160 °C according to the calculation and switch off; the datasheet recommends at most 125 °C. This limit concerns only the internal supply, not an external 5 V supply at the terminal J4. Calculated, not measured.
+- **Total current printed on the board:** the 12 A printed next to the outputs 1 to 4 does not apply. At most 6 A in total apply to the whole board (calculated, not measured).
+- **Status LEDs switched off with SW1:** the LEDs LED7 to LED15 have no blocking diodes. When the slide switch SW1 switches the status LEDs off, LED7 and LED12 to LED15 receive up to about 17 V in reverse direction at a supply voltage of 24 V. At an output without a fuse, the LED of this output receives up to about 22 V. The datasheets allow 5 V, so the LEDs can be damaged. When SW1 is in the position “AN” (on), this does not occur. Calculated, not measured.
 - **U12 (LM66100) does not block reverse current** when the 12 to 24 V supply is switched off while the ESP32 DevKit is still connected to USB. USB must be disconnected before the supply is switched off. Corrected from V2.2.0.
 - **The inductor L2** has a saturation current of 2.35 A. This is lower than the current limit of the 5 V converter U10, which supplies the ESP32 module and the logic. This is only relevant during an overload or a short circuit of this supply. Corrected from V2.2.0.
 - **The diodes D8 and D9** are of the type B5819W. D8 carries the complete current of the 5 V supply from U10 (ESP32 module, level shifter, fan connector J10 and pin 6 of J11). D9 carries the same current when the board is supplied only through the external 5 V input J4. A B5819W becomes too hot at about 0.8 A. Corrected from V2.2.0 (PMEG4030ER for 3 A).
@@ -143,6 +148,8 @@ Die V2.1.0 ist eine Fassung des [LED-Controllers Max Dev](../README.md#deutsch) 
 
 > **⚠️ Warnung**
 >
+> **Die 5-V-Ausgänge liefern weniger Strom als aufgedruckt.** Das Wärmepad des 5-V-Wandlers U6 ist schlecht mit der Massefläche verbunden. Nach der Rechnung kann U6 unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. [Einzelheiten](#bekannte-fehler)
+>
 > **Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
 
 <table>
@@ -199,8 +206,11 @@ Der Titel auf der Platine lautet „LED Controller V2.1“; die Schaltplan-PDF t
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (12)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (15)</b></summary>
 
+- **Strom der 5-V-Ausgänge:** Für die Ausgänge 5 bis 8 gelten zusammen höchstens 2,5 A bei 12 V Versorgungsspannung und höchstens 1 A bei höheren Spannungen bis 24 V, bei einer Lufttemperatur an der Platine bis 45 °C. Die aufgedruckten 4 A gelten nicht. Das Wärmepad des Wandlers U6 ist nur über eine Durchkontaktierung und ein kurzes, schmales Kupferstück mit der Massefläche verbunden und gibt seine Wärme deshalb zu schlecht ab. Bei 24 V und 4 A würde U6 nach der Rechnung 160 °C überschreiten und abschalten; das Datenblatt empfiehlt höchstens 125 °C. Diese Grenze betrifft nur die interne Versorgung, nicht eine externe 5-V-Versorgung an der Klemme J4. Gerechnet, nicht gemessen.
+- **Aufgedruckter Gesamtstrom:** Die aufgedruckten 12 A an den Ausgängen 1 bis 4 gelten nicht. Für die gesamte Platine gelten höchstens 6 A (gerechnet, nicht gemessen).
+- **Status-LEDs mit SW1 ausgeschaltet:** Die LEDs LED7 bis LED15 haben keine Sperrdioden. Schaltet der Schiebeschalter SW1 die Status-LEDs aus, bekommen LED7 und LED12 bis LED15 bei 24 V Versorgungsspannung bis etwa 17 V in Sperrrichtung. An einem Ausgang ohne Sicherung bekommt die LED dieses Ausgangs bis etwa 22 V. Die Datenblätter erlauben 5 V, die LEDs können also beschädigt werden. Steht SW1 auf „AN“, tritt das nicht auf. Gerechnet, nicht gemessen.
 - **U12 (LM66100) sperrt keinen Rückstrom**, wenn die Versorgung mit 12 bis 24 V abgeschaltet wird, während das ESP32 DevKit noch mit USB verbunden ist. Vor dem Abschalten der Versorgung muss USB getrennt werden. Ab V2.2.0 korrigiert.
 - **Die Spule L2** hat einen Sättigungsstrom von 2,35 A. Das ist weniger als die Strombegrenzung des 5-V-Wandlers U10, der das ESP32-Modul und die Logik versorgt. Das ist nur bei Überlast oder bei einem Kurzschluss dieser Versorgung von Bedeutung. Ab V2.2.0 korrigiert.
 - **Die Dioden D8 und D9** sind vom Typ B5819W. Über D8 fließt der gesamte Strom der 5-V-Versorgung aus U10 (ESP32-Modul, Pegelwandler, Lüfteranschluss J10 und Pin 6 von J11). Über D9 fließt derselbe Strom, wenn die Platine nur über den externen 5-V-Eingang J4 versorgt wird. Eine B5819W wird bei etwa 0,8 A zu heiß. Ab V2.2.0 korrigiert (PMEG4030ER für 3 A).

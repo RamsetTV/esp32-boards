@@ -9,6 +9,8 @@
 V2.5.0 is a revision of the [LED-Controller Max Eco Dev](../README.md) with a plug-in ESP32 DevKitC (38 pins). Date of the revision: 2026-11-26.
 
 > [!WARNING]
+> **The 5 V outputs carry less current than printed on the board.** The thermal pad of the 5 V converter U6 is poorly connected to the ground copper. According to a calculation, U6 can become too hot under load. This has been calculated, not measured. [Details](#known-issues)
+>
 > **Status: design, discontinued.** The information on this page describes the design. The automatic checks do not prove that the board works. The Max Eco Dev with a plug-in ESP32 DevKit is not developed further and is not recommended for new builds. The successor is the [Max](../../Max/README.md).
 
 <table>
@@ -65,8 +67,11 @@ The text printed on the board carries the earlier name "Max Eco". The name of th
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (6)</b></summary>
+<summary><b>Known issues and limits of this revision (9)</b></summary>
 
+- **Current of the 5 V outputs:** for the outputs 5 to 8 together, at most 2.5 A at a supply voltage of 12 V and at most 1 A at higher voltages up to 24 V, with an air temperature at the board of up to 45 °C. The 4 A printed on the board does not apply. The thermal pad of the converter U6 is connected to the ground copper only through one via and a short, narrow piece of copper, so its heat is not carried away well enough. At 24 V and 4 A, U6 would exceed 160 °C according to the calculation and switch off; the datasheet recommends at most 125 °C. Calculated, not measured.
+- **Total current printed on the board:** the 12 A printed next to the outputs 1 to 4 does not apply. At most 6 A in total apply to the whole board (calculated, not measured).
+- **Status LEDs switched off with SW1:** the LEDs LED7 to LED15 have no blocking diodes. When the slide switch SW1 switches the status LEDs off, LED7 and LED12 to LED15 receive up to about 17 V in reverse direction at a supply voltage of 24 V. At an output without a fuse, the LED of this output receives up to about 22 V. The datasheets allow 5 V, so the LEDs can be damaged. When SW1 is in the position “AN” (on), this does not occur. Calculated, not measured.
 - **Copper areas of the 5 V supply without overlap:** between the transistor Q8 and the measuring resistor RS2, the copper areas only touch at their edges in two places, on the top and on the bottom layer. The areas probably merge during manufacturing, but this is not proven. Without these connections the whole current of the 5 V outputs flows through a thin trace, which can become too hot. This was found in the manufacturing data and has not been tested on a board. The successor [Max](../../Max/README.md) does not have this fault.
 - **Temperature sensor:** U17 is the same type as on the [Lite Dev](../../Lite-Dev/README.md) (DS18B20U(MY)). The sensors on the tested Lite Dev boards report a serial number with an invalid checksum. Unmodified WLED ignores such a sensor. The patch in the `firmware` folders accepts it.
 - **Fuses:** the fuse holders are made for blade fuses of the type Mini. The main fuse F1 has the following value: 7.5 A with the XT60 connector J1 (a higher value printed on the board does not apply), 5 A or less with the DC socket J2. At most 6 A in total (calculated, not measured). Through the DC socket J2: 4 A continuous. With a fuse of 15 A, a continuous overload that does not yet open the fuse heats the input connector, the transistor Q1 and the output terminals above their limits (calculated, not measured).
@@ -139,6 +144,8 @@ Die V2.5.0 ist eine Fassung des [LED-Controllers Max Eco Dev](../README.md#deuts
 
 > **⚠️ Warnung**
 >
+> **Die 5-V-Ausgänge liefern weniger Strom als aufgedruckt.** Das Wärmepad des 5-V-Wandlers U6 ist schlecht mit der Massefläche verbunden. Nach der Rechnung kann U6 unter Last zu heiß werden. Das ist gerechnet, nicht gemessen. [Einzelheiten](#bekannte-fehler)
+>
 > **Status: Entwurf, eingestellt.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert. Die Max Eco Dev mit gestecktem ESP32 DevKit wird nicht weiterentwickelt und für Neubauten nicht empfohlen. Der Nachfolger ist die [Max](../../Max/README.md#deutsch).
 
 <table>
@@ -195,8 +202,11 @@ Der Aufdruck auf der Platine trägt den früheren Namen „Max Eco“. Der Name 
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (6)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (9)</b></summary>
 
+- **Strom der 5-V-Ausgänge:** Für die Ausgänge 5 bis 8 gelten zusammen höchstens 2,5 A bei 12 V Versorgungsspannung und höchstens 1 A bei höheren Spannungen bis 24 V, bei einer Lufttemperatur an der Platine bis 45 °C. Die aufgedruckten 4 A gelten nicht. Das Wärmepad des Wandlers U6 ist nur über eine Durchkontaktierung und ein kurzes, schmales Kupferstück mit der Massefläche verbunden und gibt seine Wärme deshalb zu schlecht ab. Bei 24 V und 4 A würde U6 nach der Rechnung 160 °C überschreiten und abschalten; das Datenblatt empfiehlt höchstens 125 °C. Gerechnet, nicht gemessen.
+- **Aufgedruckter Gesamtstrom:** Die aufgedruckten 12 A an den Ausgängen 1 bis 4 gelten nicht. Für die gesamte Platine gelten höchstens 6 A (gerechnet, nicht gemessen).
+- **Status-LEDs mit SW1 ausgeschaltet:** Die LEDs LED7 bis LED15 haben keine Sperrdioden. Schaltet der Schiebeschalter SW1 die Status-LEDs aus, bekommen LED7 und LED12 bis LED15 bei 24 V Versorgungsspannung bis etwa 17 V in Sperrrichtung. An einem Ausgang ohne Sicherung bekommt die LED dieses Ausgangs bis etwa 22 V. Die Datenblätter erlauben 5 V, die LEDs können also beschädigt werden. Steht SW1 auf „AN“, tritt das nicht auf. Gerechnet, nicht gemessen.
 - **Kupferflächen der 5-V-Versorgung ohne Überlappung:** Zwischen dem Transistor Q8 und dem Messwiderstand RS2 berühren sich die Kupferflächen an zwei Stellen nur an ihren Kanten, oben und unten. In der Fertigung verschmelzen die Flächen wahrscheinlich, belegt ist das nicht. Ohne diese Verbindungen fließt der gesamte Strom der 5-V-Ausgänge über eine dünne Leiterbahn, die zu heiß werden kann. Das ist in den Fertigungsdaten gefunden und nicht an einer Platine geprüft. Der Nachfolger [Max](../../Max/README.md#deutsch) hat diesen Fehler nicht.
 - **Temperatursensor:** U17 ist derselbe Typ wie auf der [Lite Dev](../../Lite-Dev/README.md#deutsch) (DS18B20U(MY)). Die Sensoren auf den getesteten Platinen der Lite Dev melden eine Seriennummer mit ungültiger Prüfsumme. Unverändertes WLED ignoriert einen solchen Sensor. Der Patch in den Ordnern `firmware` akzeptiert ihn.
 - **Sicherungen:** Die Sicherungshalter sind für Flachsicherungen des Typs Mini ausgelegt. Die Hauptsicherung F1 hat folgenden Wert: 7,5 A am XT60-Anschluss J1 (ein höherer Aufdruck auf der Platine gilt nicht), höchstens 5 A an der DC-Buchse J2. Insgesamt höchstens 6 A (gerechnet, nicht gemessen). Über die DC-Buchse J2: 4 A dauerhaft. Mit 15 A erwärmt eine dauernde Überlast, bei der die Sicherung noch nicht öffnet, den Eingangsstecker, den Transistor Q1 und die Ausgangsklemmen über ihre Grenzwerte (gerechnet, nicht gemessen).
