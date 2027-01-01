@@ -4,7 +4,7 @@
 
 *Deutsche Fassung: [unten zum Aufklappen](#deutsch).*
 
-Circuit boards for radio, infrared, DMX512, LED strips, USB-C power and Thread. Each revision has its own folder with the published files, for example manufacturing data and firmware. Revision numbers consist of three parts. V2.8.0 is the revision that is named V2.8 on the board, in the schematics and in older links; the same applies to all revisions up to 2026-12-28 whose number ends in .0.
+Circuit boards for radio, infrared, DMX512, LED strips, USB-C power, Thread and switching computers. Each revision has its own folder with the published files, for example manufacturing data and firmware. Revision numbers consist of three parts. V2.8.0 is the revision that is named V2.8 on the board, in the schematics and in older links; the same applies to all revisions up to 2026-12-28 whose number ends in .0.
 
 > [!WARNING]
 > **Prototypes, not finished products.** Only these revisions have been tested in hardware, each of them partly: IR-RF-Controller Dev V1.1.0, LED-Controller Lite Dev V2.0.0. All other revisions have the status design and have not been tested in hardware. The firmware of the newest revisions is built but has not yet been tested on real hardware. Rebuilding a board is at the builder's own risk. [Details](#what-prototype-means-here)
@@ -67,6 +67,16 @@ New, smaller board V2.9.0 (56 x 50 mm) with radio (433 and 868 MHz) and infrared
 </td>
 </tr>
 <tr>
+<td width="50%" valign="top">
+<a href="PC-Switch/"><img src="images/tiles/pc-switch.jpg" width="100%" alt="3D: PC-Switch"></a><br>
+<b><a href="PC-Switch/">PC-Switch</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Switches a computer on and off from Home Assistant, over Wi-Fi; the buttons of the case keep working.<br>
+<sub>Newest: V1.0.0 · ESPHome</sub>
+</td>
+<td width="50%"></td>
+</tr>
+<tr>
 <td colspan="2" valign="top">
 <b>Status marks</b><br><br>
 <img src="images/status/planned.svg" height="20" alt="PLANNED"><br>
@@ -95,6 +105,7 @@ Further boards are in preparation.
 | [DMX](DMX/) | DMX512 boards with a galvanically isolated DMX port that receives or sends, connected to Home Assistant through Wi-Fi, LAN or Power over Ethernet. [Nano USB](DMX/Nano-USB/) (USB-C, Wi-Fi, XLR3), [Mini USB](DMX/Mini-USB/) (USB-C, Wi-Fi, XLR3 and XLR5), [Duo USB](DMX/Duo-USB/) (USB-C, Wi-Fi, two DMX channels), [Nano LAN](DMX/Nano-LAN/) (LAN, PoE, XLR3), [Mini LAN](DMX/Mini-LAN/) (LAN, PoE, XLR3 and XLR5) and [Duo LAN](DMX/Duo-LAN/) (LAN, PoE, two DMX channels) are published. Firmware: ESPHome | [Nano USB](DMX/Nano-USB/) V1.4.1, [Mini USB](DMX/Mini-USB/) V1.5.0, [Nano LAN](DMX/Nano-LAN/) V1.3.1, [Mini LAN](DMX/Mini-LAN/) V1.5.0, [Duo USB](DMX/Duo-USB/) V1.3.1 and [Duo LAN](DMX/Duo-LAN/) V1.2.1 have the status design. Their firmware is built but has not yet been tested on real hardware. |
 | [USB-C](USB-C/) | Boards for USB-C power supplies, controlled from Home Assistant. The USB-C Smart Plug is a smart plug for USB-C: it is plugged in between a power supply and a device, is switched on and off from Home Assistant, sends telemetry (voltage, current, power, temperatures) and switches off in the event of a fault. Variants (design values): [Smart Plug 60 ECO](USB-C/Smart-Plug-60-ECO/) (20 V, 3 A, USB 2.0), [Smart Plug 60](USB-C/Smart-Plug-60/) (20 V, 3 A, USB 3), [Smart Plug 100](USB-C/Smart-Plug-100/) (20 V, 5 A) and [Smart Plug 240](USB-C/Smart-Plug-240/) (as delivered 20 V, 5 A; designed for up to 48 V). The [Smart Hub](USB-C/Smart-Hub/) distributes the power of one power supply to four USB-C ports, switches and measures every port and works as a USB 3.2 Gen 1 hub. Firmware: ESPHome | The Smart Plugs 60 and 60 ECO have the revision V1.2.0, 100 and 240 the revision V1.2.1, all with the status design. The Smart Hub has the revision V1.0.0 with the status design. All currents are calculated and have not been measured. The firmware is built but has not yet been tested on real hardware. |
 | [Thread Border Router](Thread-Border-Router/) | Thread border router for Home Assistant with Ethernet, Power over Ethernet and Wi-Fi (ESP32-S3 with ESP32-H2 as Thread radio) | Alpha, in development: V1.0.0 to V1.4.0 are designs; the firmware for V1.2.0 to V1.4.0 is built but has not yet run on a board. |
+| [PC-Switch](PC-Switch/) | Small board inside a computer, between the case and the mainboard. Home Assistant switches the computer on, shuts it down and sees whether it is running. The buttons and LEDs of the case keep working. Firmware: ESPHome | V1.0.0 has the status design. The firmware is built but has not yet been tested on real hardware. |
 
 </details>
 
@@ -155,6 +166,7 @@ Exceptions:
 - The `firmware` folders of the IR-RF-Controller and the Multi-Controller contain ESPHome configurations, my own ESPHome component `ir_tx_limit` and, from V2.6.0, my own ESPHome component `dmx512_rx`. A firmware compiled from them contains the ESPHome runtime. For these files the GNU General Public License version 3 (GPLv3) applies.
 - The `firmware` folders of the DMX boards contain ESPHome configurations. A firmware compiled from them contains the ESPHome runtime, which is licensed under the GNU General Public License version 3 (GPLv3), the ESPHome component `dmx` from the pull request #23521 of the ESPHome project, the library esp_dmx (MIT licence) and ESP-IDF (Apache License 2.0). For these files the GPLv3 applies. The licence texts of esp_dmx and ESP-IDF are in the files `LICENSE-esp_dmx` and `LICENSE-esp-idf` of each of these folders. The README of each `firmware` folder lists the sources and licences.
 - The `firmware` folders of the USB-C boards contain ESPHome configurations and my own ESPHome components. A firmware compiled from them contains the ESPHome runtime, which is licensed under the GNU General Public License version 3 (GPLv3), and ESP-IDF (Apache License 2.0). For these files the GPLv3 applies. The licence text of ESP-IDF is in the file `LICENSE-esp-idf` of each of these folders.
+- The `firmware` folder of the PC-Switch contains an ESPHome configuration and ready-made firmware images. They contain the ESPHome runtime, which is licensed under the GNU General Public License version 3 (GPLv3), and ESP-IDF (Apache License 2.0). For these files the GPLv3 applies. The licence texts are in the same folder.
 - My logo, the RAMSET logo in the title blocks of the schematics and my avatar artwork (including the octopus) are not covered by the CC licence. All rights reserved; they may not be used, changed or redistributed separately from the unchanged documents they appear in.
 
 Each `firmware` folder contains its own `LICENSE` file.
@@ -179,7 +191,7 @@ WLED, ESPHome, Home Assistant, Espressif and ESP32, EasyEDA, JLCPCB and LCSC are
 
 # Platinen für Home Assistant – Arbeitsstand
 
-Platinen für Funk, Infrarot, DMX512, LED-Streifen, USB-C-Versorgung und Thread. Jede Fassung hat einen eigenen Ordner mit den veröffentlichten Dateien, zum Beispiel Fertigungsdaten und Firmware. Die Nummern der Fassungen bestehen aus drei Zahlen. V2.8.0 ist die Fassung, die auf der Platine, in den Schaltplänen und in älteren Links als V2.8 bezeichnet ist; das gilt entsprechend für alle Fassungen bis zum 28.12.2026, deren Nummer auf .0 endet.
+Platinen für Funk, Infrarot, DMX512, LED-Streifen, USB-C-Versorgung, Thread und das Schalten von Computern. Jede Fassung hat einen eigenen Ordner mit den veröffentlichten Dateien, zum Beispiel Fertigungsdaten und Firmware. Die Nummern der Fassungen bestehen aus drei Zahlen. V2.8.0 ist die Fassung, die auf der Platine, in den Schaltplänen und in älteren Links als V2.8 bezeichnet ist; das gilt entsprechend für alle Fassungen bis zum 28.12.2026, deren Nummer auf .0 endet.
 
 > **⚠️ Warnung**
 >
@@ -243,6 +255,16 @@ Neue, kleinere Platine V2.9.0 (56 x 50 mm) mit Funk (433 und 868 MHz) und Infrar
 </td>
 </tr>
 <tr>
+<td width="50%" valign="top">
+<a href="PC-Switch/README.md#deutsch"><img src="images/tiles/pc-switch.jpg" width="100%" alt="3D: PC-Switch"></a><br>
+<b><a href="PC-Switch/README.md#deutsch">PC-Switch</a></b><br>
+<img src="images/status/design.svg" height="20" alt="DESIGN"><br>
+Schaltet einen Computer aus Home Assistant ein und aus, über WLAN; die Taster des Gehäuses arbeiten weiter.<br>
+<sub>Neueste: V1.0.0 · ESPHome</sub>
+</td>
+<td width="50%"></td>
+</tr>
+<tr>
 <td colspan="2" valign="top">
 <b>Statusmarken</b><br><br>
 <img src="images/status/planned.svg" height="20" alt="PLANNED"><br>
@@ -271,6 +293,7 @@ Weitere Platinen sind in Vorbereitung.
 | [DMX](DMX/README.md#deutsch) | DMX512-Platinen mit galvanisch getrenntem DMX-Anschluss, der empfängt oder sendet, angebunden an Home Assistant über WLAN, LAN oder Power over Ethernet. [Nano USB](DMX/Nano-USB/README.md#deutsch) (USB-C, WLAN, XLR3), [Mini USB](DMX/Mini-USB/README.md#deutsch) (USB-C, WLAN, XLR3 und XLR5), [Duo USB](DMX/Duo-USB/README.md#deutsch) (USB-C, WLAN, zwei DMX-Kanäle), [Nano LAN](DMX/Nano-LAN/README.md#deutsch) (LAN, PoE, XLR3), [Mini LAN](DMX/Mini-LAN/README.md#deutsch) (LAN, PoE, XLR3 und XLR5) und [Duo LAN](DMX/Duo-LAN/README.md#deutsch) (LAN, PoE, zwei DMX-Kanäle) sind veröffentlicht. Firmware: ESPHome | [Nano USB](DMX/Nano-USB/README.md#deutsch) V1.4.1, [Mini USB](DMX/Mini-USB/README.md#deutsch) V1.5.0, [Nano LAN](DMX/Nano-LAN/README.md#deutsch) V1.3.1, [Mini LAN](DMX/Mini-LAN/README.md#deutsch) V1.5.0, [Duo USB](DMX/Duo-USB/README.md#deutsch) V1.3.1 und [Duo LAN](DMX/Duo-LAN/README.md#deutsch) V1.2.1 haben den Status Entwurf. Ihre Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
 | [USB-C](USB-C/README.md#deutsch) | Platinen für USB-C-Netzteile, gesteuert aus Home Assistant. Der USB-C Smart Plug ist ein smarter Stecker für USB-C: Er wird zwischen ein Netzteil und ein Gerät gesteckt und über Home Assistant ein- und ausgeschaltet, liefert Telemetrie (Spannung, Strom, Leistung, Temperaturen) und schaltet im Fehlerfall ab. Varianten (Entwurfswerte): [Smart Plug 60 ECO](USB-C/Smart-Plug-60-ECO/README.md#deutsch) (20 V, 3 A, USB 2.0), [Smart Plug 60](USB-C/Smart-Plug-60/README.md#deutsch) (20 V, 3 A, USB 3), [Smart Plug 100](USB-C/Smart-Plug-100/README.md#deutsch) (20 V, 5 A) und [Smart Plug 240](USB-C/Smart-Plug-240/README.md#deutsch) (im Lieferzustand 20 V, 5 A; ausgelegt bis 48 V). Der [Smart Hub](USB-C/Smart-Hub/README.md#deutsch) verteilt die Leistung eines Netzteils auf vier USB-C-Ports, schaltet und misst jeden Port und arbeitet als USB-3.2-Gen-1-Hub. Firmware: ESPHome | Die Smart Plugs 60 und 60 ECO haben die Fassung V1.2.0, 100 und 240 die Fassung V1.2.1, alle mit dem Status Entwurf. Der Smart Hub hat die Fassung V1.0.0 mit dem Status Entwurf. Alle Ströme sind gerechnet und nicht gemessen. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
 | [Thread Border Router](Thread-Border-Router/README.md#deutsch) | Thread Border Router für Home Assistant mit Ethernet, Power over Ethernet und WLAN (ESP32-S3 mit ESP32-H2 als Thread-Funk) | Alpha, in Entwicklung: Die V1.0.0 bis V1.4.0 sind Entwürfe; die Firmware der V1.2.0 bis V1.4.0 ist übersetzt, aber noch auf keiner Platine gelaufen. |
+| [PC-Switch](PC-Switch/README.md#deutsch) | Kleine Platine im Computer, zwischen Gehäuse und Mainboard. Home Assistant schaltet den Computer ein, fährt ihn herunter und sieht, ob er läuft. Die Taster und LEDs des Gehäuses arbeiten weiter. Firmware: ESPHome | Die V1.0.0 hat den Status Entwurf. Die Firmware ist gebaut, aber noch nicht auf echter Hardware getestet. |
 
 </details>
 
@@ -331,6 +354,7 @@ Ausnahmen:
 - Die Ordner `firmware` des IR-RF-Controllers und des Multi-Controllers enthalten ESPHome-Konfigurationen, meine eigene ESPHome-Komponente `ir_tx_limit` und ab der V2.6.0 meine eigene ESPHome-Komponente `dmx512_rx`. Eine daraus übersetzte Firmware enthält die ESPHome-Laufzeit. Für diese Dateien gilt die GNU General Public License Version 3 (GPLv3).
 - Die Ordner `firmware` der DMX-Platinen enthalten ESPHome-Konfigurationen. Eine daraus übersetzte Firmware enthält die ESPHome-Laufzeit, die unter der GNU General Public License Version 3 (GPLv3) steht, die ESPHome-Komponente `dmx` aus dem Pull Request #23521 des ESPHome-Projekts, die Bibliothek esp_dmx (MIT-Lizenz) und ESP-IDF (Apache License 2.0). Für diese Dateien gilt die GPLv3. Die Lizenztexte von esp_dmx und ESP-IDF stehen in den Dateien `LICENSE-esp_dmx` und `LICENSE-esp-idf` jedes dieser Ordner. Die README jedes Ordners `firmware` nennt die Quellen und Lizenzen.
 - Die `firmware`-Ordner der USB-C-Platinen enthalten ESPHome-Konfigurationen und meine eigenen ESPHome-Komponenten. Eine daraus übersetzte Firmware enthält die Laufzeitumgebung von ESPHome, die unter der GNU General Public License Version 3 (GPLv3) steht, und ESP-IDF (Apache License 2.0). Für diese Dateien gilt die GPLv3. Der Lizenztext von ESP-IDF liegt in der Datei `LICENSE-esp-idf` in jedem dieser Ordner.
+- Der Ordner `firmware` des PC-Switch enthält eine ESPHome-Konfiguration und fertige Firmware-Abbilder. Sie enthalten die ESPHome-Laufzeit, die unter der GNU General Public License Version 3 (GPLv3) steht, und ESP-IDF (Apache License 2.0). Für diese Dateien gilt die GPLv3. Die Lizenztexte liegen im selben Ordner.
 - Mein Logo, das RAMSET-Logo in den Schriftfeldern der Schaltpläne und meine Avatar-Grafik (einschließlich des Oktopus) fallen nicht unter die CC-Lizenz. Alle Rechte vorbehalten; sie dürfen nicht verwendet, verändert oder getrennt von den unveränderten Dokumenten, in denen sie vorkommen, weitergegeben werden.
 
 Jeder Ordner `firmware` enthält eine eigene Datei `LICENSE`.

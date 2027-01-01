@@ -1,0 +1,228 @@
+# =====================================================================
+#  PC-Switch V1.0.0 - common part: pins, inputs, outputs and operation
+#  Used by pc-switch.yaml (own network data) and pc-switch_neutral.yaml (ready-made image).
+#
+#  GPIO0   relay K1, parallel to the power button     GPIO3   power LED of the computer (optocoupler, low = LED on)
+#  GPIO1   relay K2, parallel to the reset button     GPIO7   status LED of the board
+#  GPIO9   button BOOT                                GPIO18/GPIO19  USB-C
+#
+#  Both relays have a 10 kOhm resistor to ground. Without a running program they are open.
+#
+#  Status: compiled, not tested on real hardware.
+# =====================================================================
+
+substitutions:
+  name: pc-switch
+  friendly_name: PC-Switch
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  id: api_server
+  reboot_timeout: 0s          # no restart while Home Assistant is not available
+
+ota:
+  - platform: esphome
+    id: ota_esphome
+    on_begin:
+      - script.execute: release_all
+
+safe_mode:                    # after ten failed starts only Wi-Fi and updates run, both relays stay open
+
+wifi:
+  ap:                         # access point with setup page, if no known network is found
+    ssid: "${friendly_name} Setup"
+
+captive_portal:
+improv_serial:                # Wi-Fi setup through USB-C
+
+output:
+  - platform: gpio
+    id: out_power
+    pin: GPIO0
+  - platform: gpio
+    id: out_reset
+    pin: GPIO1
+  - platform: ledc
+    id: out_status
+    pin: GPIO7
+    frequency: 1000Hz
+
+light:
+  - platform: monochromatic
+    name: Status LED
+    output: out_status
+    restore_mode: RESTORE_DEFAULT_ON
+    initial_state:
+      state: true
+      brightness: 20%
+    entity_category: config
+
+binary_sensor:
+  - platform: gpio
+    id: pc_running
+    name: Computer running
+    device_class: running
+    pin:
+      number: GPIO3
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on_off: 3s    # a change counts after 3 s; while the power LED flashes faster, the last state stays
+
+number:
+  - platform: template
+    id: press_time
+    name: Press time
+    unit_of_measurement: ms
+    min_value: 100
+    max_value: 2000
+    step: 100
+    initial_value: 500
+    restore_value: true
+    optimistic: true
+    entity_category: config
+
+select:
+  - platform: template
+    id: button_mode
+    name: Power button mode
+    options:
+      - Pulse
+      - Hold
+    initial_option: Pulse
+    restore_value: true
+    optimistic: true
+    entity_category: config
+
+script:
+  - id: release_all
+    then:
+      - script.stop: press_power
+      - script.stop: press_reset
+      - output.turn_off: out_power
+      - output.turn_off: out_reset
+
+  - id: press_power
+    mode: single              # a press that is already running is not repeated
+    parameters:
+      duration: int
+    then:
+      - output.turn_off: out_reset
+      - output.turn_on: out_power
+      - delay: !lambda "return duration;"
+      - output.turn_off: out_power
+      - script.execute: settle_time
+
+  - id: press_reset
+    mode: single
+    then:
+      - output.turn_off: out_power
+      - output.turn_on: out_reset
+      - delay: 300ms
+      - output.turn_off: out_reset
+
+  # After a press the state of the power LED is only known after some seconds. During this time
+  # "Power on" and "Shut down" are ignored, so that a double click does not switch the computer off again.
+  - id: settle_time
+    mode: restart
+    then:
+      - delay: 5s
+
+button:
+  - platform: template
+    name: Power on
+    on_press:
+      - if:
+          condition:
+            and:
+              - lambda: 'return id(pc_running).has_state() && !id(pc_running).state;'
+              - not:
+                  script.is_running: settle_time
+          then:
+            - script.execute:
+                id: press_power
+                duration: !lambda "return (int) id(press_time).state;"
+
+  - platform: template
+    name: Shut down
+    on_press:
+      - if:
+          condition:
+            and:
+              - lambda: 'return id(pc_running).has_state() && id(pc_running).state;'
+              - not:
+                  script.is_running: settle_time
+          then:
+            - script.execute:
+                id: press_power
+                duration: !lambda "return (int) id(press_time).state;"
+
+  - platform: template
+    name: Force off
+    on_press:
+      - if:
+          condition:
+            switch.is_on: release_switch
+          then:
+            - switch.turn_off: release_switch
+            - script.execute:
+                id: press_power
+                duration: 8000
+
+  - platform: template
+    name: Reset
+    on_press:
+      - if:
+          condition:
+            switch.is_on: release_switch
+          then:
+            - switch.turn_off: release_switch
+            - script.execute: press_reset
+
+switch:
+  - platform: template
+    id: release_switch
+    name: Enable force off and reset
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - delay: 15s
+      - switch.turn_off: release_switch
+
+  # Pulse: one press with the set press time. Hold: pressed until the switch is turned off, at most 15 s.
+  - platform: template
+    id: power_button
+    name: Power button
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    turn_on_action:
+      - if:
+          condition:
+            lambda: 'return id(button_mode).current_option() == "Hold";'
+          then:
+            - script.execute:
+                id: press_power
+                duration: 15000
+          else:
+            - script.execute:
+                id: press_power
+                duration: !lambda "return (int) id(press_time).state;"
+      - script.wait: press_power
+      - switch.template.publish:
+          id: power_button
+          state: false
+    turn_off_action:
+      - script.execute: release_all

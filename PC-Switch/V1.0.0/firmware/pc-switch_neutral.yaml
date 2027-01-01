@@ -1,0 +1,20 @@
+# =====================================================================
+#  PC-Switch V1.0.0 - configuration of the ready-made firmware image
+#  It contains no network data and no key, and it does not need the file secrets.yaml.
+#
+#  First start: the board opens the access point "PC-Switch Setup" without a password. The Wi-Fi network is
+#  selected on the setup page that opens after connecting. The setup is also possible through USB-C.
+#  The image accepts OTA updates without a key. After the first setup it is to be replaced by pc-switch.yaml with an own key.
+#
+#  Status: compiled, not tested on real hardware.
+# =====================================================================
+
+packages:
+  board: !include pc-switch_common.yaml
+
+esphome:
+  name_add_mac_suffix: true   # several boards with the same image in one network
+
+# Home Assistant sets the key at runtime.
+api:
+  encryption: {}
