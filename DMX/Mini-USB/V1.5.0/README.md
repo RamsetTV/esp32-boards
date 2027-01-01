@@ -73,7 +73,7 @@ V1.5.0 is a revision of the [DMX Mini USB](../README.md). It is based on [V1.4.0
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ✅ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -85,7 +85,7 @@ V1.5.0 is a revision of the [DMX Mini USB](../README.md). It is based on [V1.4.0
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 All parts were checked against the datasheets on the final state; the loads are calculated, not measured.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V1.4.0. Since then the DMX sockets J2 and J3 with the tracks, vias and copper areas around them and the printed revision number have changed. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
+<sub>*2 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page always calculates with 1 oz copper outside and 0.5 oz inside, which matches this board. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
 <sub>*3 Calculated, not measured, for continuous usual operation: DMX sent into a terminated line, Wi-Fi connected, receiver counted as always on and 5 % transmission; with the enclosure of V1.4.0. **Recommended room temperature: at most 35 °C**; in the pessimistic case of the enclosure model 26 °C. The limiting part is the USB-C socket J1. With a permanently high Wi-Fi load (200 mA on average), which does not occur with this firmware in usual operation, it is 31 °C (pessimistic case 22 °C). Semiconductors, modules, inductors and capacitors keep a margin of 15 K to their maximum operating temperature; for the 3.3 V converter U8 this applies to the junction, not to the ambient rating of 85 °C. The push button, the LEDs, the USB-C socket and the XLR sockets keep a margin of only 5 K to the maximum operating temperature stated in their datasheets (USB-C and XLR 80 °C, the others 85 °C), because I found no type with a noticeably larger reserve. During continuous Wi-Fi transmission at full power the firmware has to limit the power.</sub>
 
 </details>
@@ -312,7 +312,7 @@ Die V1.5.0 ist eine Fassung des [DMX Mini USB](../README.md#deutsch). Sie baut a
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ✅ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -324,7 +324,7 @@ Die V1.5.0 ist eine Fassung des [DMX Mini USB](../README.md#deutsch). Sie baut a
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Alle Teile am Endstand gegen die Datenblätter geprüft; Belastungen gerechnet, nicht gemessen.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V1.4.0. Seither geändert sind die DMX-Buchsen J2 und J3 mit den Leiterbahnen, Vias und Kupferflächen in ihrer Umgebung und die gedruckte Fassungsnummer. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
+<sub>*2 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet immer mit 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Gerechnet, nicht gemessen, für dauernden üblichen Betrieb: DMX-Senden in eine abgeschlossene Leitung, WLAN verbunden, Empfänger als dauernd eingeschaltet gerechnet und 5 % Senden; mit dem Gehäuse der V1.4.0. **Empfohlene Raumtemperatur: höchstens 35 °C**; im ungünstigen Fall des Gehäusemodells 26 °C. Begrenzend ist die USB-C-Buchse J1. Bei dauernd hoher WLAN-Last (im Mittel 200 mA), die mit dieser Firmware im üblichen Betrieb nicht vorkommt, sind es 31 °C (ungünstiger Fall 22 °C). Halbleiter, Module, Spulen und Kondensatoren behalten dabei 15 K Abstand zu ihrer höchsten Betriebstemperatur; beim 3,3-V-Wandler U8 gilt das für die Sperrschicht, nicht für die Umgebungsangabe von 85 °C. Taster, LEDs, USB-C-Buchse und XLR-Buchsen behalten nur 5 K Abstand zu der im Datenblatt genannten höchsten Betriebstemperatur (USB-C und XLR 80 °C, übrige 85 °C), weil ich keinen Typ mit merklich mehr Reserve gefunden habe. Bei dauerndem WLAN-Senden mit voller Leistung muss die Firmware die Leistung begrenzen.</sub>
 
 </details>
