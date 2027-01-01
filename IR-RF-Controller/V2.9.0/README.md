@@ -66,7 +66,7 @@ V2.9.0 is the first revision of the small [IR-RF-Controller](../README.md). It c
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test <sub><sup>*4</sup></sub> | ❌ |
 | Datasheet check | ✅ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*1</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*1</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -77,7 +77,7 @@ V2.9.0 is the first revision of the small [IR-RF-Controller](../README.md). It c
 <summary><b>Notes *1 to *4</b></summary>
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
-<sub>*1 The manufacturing data were checked with own tools against the limits of the manufacturer; the check at the manufacturer is pending.</sub><br>
+<sub>*1 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page always calculates with 1 oz copper outside and 0.5 oz inside, which matches this board. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. Three solder pads of U8 are 0.249 mm wide; JLCPCB states 0.25 mm. Rounded, the value is met. JLCPCB states 0.20 mm between via holes and 0.45 mm between pad holes, but no value for a via hole next to a slot or mounting hole. The smallest such distance on this board is 0.37 mm.</sub><br>
 <sub>*2 Calculated, not measured. In the closed enclosure, with the published firmware and the Bluetooth proxy on, the calculation allows a room temperature of 49 °C in the normal case of the enclosure model and 43 °C in the pessimistic case, with a margin of 15 K to the 85 °C of the ESP32-S3 module. The calculation needs the settings of the published firmware (processor clock 160 MHz, Wi-Fi power saving, limits of the infrared send time). Without them it is 44 °C and 37 °C.</sub><br>
 <sub>*3 Checked in the model, not verified by a print.</sub><br>
 <sub>*4 One point is measured on the first board: whether a radio module can send a carrier for a short time when the firmware restarts or crashes. If the firmware hangs, this could take up to 5 seconds, until the watchdog restarts the ESP32-S3.</sub>
@@ -306,7 +306,7 @@ Die V2.9.0 ist die erste Fassung des kleinen [IR-RF-Controllers](../README.md#de
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest <sub><sup>*4</sup></sub> | ❌ |
 | Datenblattkontrolle | ✅ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*1</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*1</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -317,7 +317,7 @@ Die V2.9.0 ist die erste Fassung des kleinen [IR-RF-Controllers](../README.md#de
 <summary><b>Anmerkungen *1 bis *4</b></summary>
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
-<sub>*1 Die Fertigungsdaten sind mit eigenen Werkzeugen gegen die Grenzwerte des Herstellers geprüft; die Prüfung beim Hersteller steht aus.</sub><br>
+<sub>*1 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet immer mit 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. Drei Lötflächen von U8 sind 0,249 mm breit; JLCPCB nennt 0,25 mm. Gerundet ist der Wert eingehalten. JLCPCB nennt 0,20 mm zwischen Via-Bohrungen und 0,45 mm zwischen Lötlöchern, aber keinen Wert für eine Via-Bohrung neben einem Schlitz oder Befestigungsloch. Der kleinste solche Abstand auf dieser Platine beträgt 0,37 mm.</sub><br>
 <sub>*2 Gerechnet, nicht gemessen. Im geschlossenen Gehäuse erlaubt die Rechnung mit der veröffentlichten Firmware und eingeschaltetem Bluetooth-Proxy eine Raumtemperatur von 49 °C im normalen und 43 °C im ungünstigen Fall des Gehäusemodells, mit 15 K Abstand zu den 85 °C des ESP32-S3-Moduls. Die Rechnung setzt die Einstellungen der veröffentlichten Firmware voraus (Prozessortakt 160 MHz, WLAN-Stromsparen, Grenzen der Infrarot-Sendezeit). Ohne sie sind es 44 °C und 37 °C.</sub><br>
 <sub>*3 Im Modell geprüft, nicht durch einen Druck.</sub><br>
 <sub>*4 Ein Punkt wird an der ersten Platine gemessen: ob ein Funkmodul beim Neustart oder Absturz der Firmware kurz einen Träger senden kann. Hängt die Firmware, könnte das bis zu 5 Sekunden dauern, bis der Watchdog den ESP32-S3 neu startet.</sub>
