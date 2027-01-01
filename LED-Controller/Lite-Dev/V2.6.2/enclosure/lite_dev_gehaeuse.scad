@@ -50,11 +50,13 @@ FR = [
   ["T", U16_X - 4.9, U16_X + 4.8, 5.55, [["rund", U16_X, 5.55, 5.2]], 0, 0, 0],                               // IR receiver U16: lens d 5.0
 ];
 // Output terminals J12 .. J15 (1729131, 15.24 x 10.0, faces 1.27 behind the board edge), same values as on the Max: sill in the base up
-// to 1.0 mm above the board, just below the wire entries; above it the hood with a lining up to 0.2 mm in front of the faces, open downwards.
+// to 0.6 mm above the board (below the wires and below the collar of a 1.5 mm2 ferrule); above it the hood with a lining up to 0.2 mm in front of the faces, open downwards.
 // The hood lifts straight up with all wires connected. Openings 0.3 mm smaller than the blocks at the sides and at the top.
 TW = [["B", 1.27, [for (u = [10.16, 26.67, 43.18, 59.69]) [u, 15.24, 10.0]]]];
 out_z = [1.1, 1.2, 9.5];       // joint, lower and upper edge of the outline above the board
 FR_OUT = [["B", 1.0, 68.9, out_z[0], [for (b = TW[0][2]) ["eck", b[0], out_z[1], b[1] - 1.0, out_z[2] - out_z[1], 0]], 0, 0, [-0.3, 1.07, 1.6, 0.2, 69.5]]];
+// base only: same entry with the joint at 0.7, so that the sill ends 0.6 above the board (the lids keep the joint at out_z[0])
+FR_OUT_BASE = [[for (i = [0 : len(FR_OUT[0]) - 1]) i == 3 ? 0.7 : FR_OUT[0][i]]];
 
 // Pocket in the outer face around the lever of SW1 (room for the fingertip; the lever ends about 1 mm in front of the outer face).
 // Floor 1.5 mm in front of the board edge, all sides 45 degrees. The wall is 0.3 mm thicker inside, so that 1.2 mm remain behind the floor.
@@ -90,8 +92,8 @@ module web_hood() {
 }
 module base_frames(tb = tabs) {
   difference() {
-    union() { base(tb, base_walls); fr_base_add(FR); fr_base_add(FR_OUT); sw1_pad_base(); }
-    fr_base_cuts(FR); fr_base_cuts(FR_OUT); sw1_pocket(); sw1_slot(); ir_cone();
+    union() { base(tb, base_walls); fr_base_add(FR); fr_base_add(FR_OUT_BASE); sw1_pad_base(); }
+    fr_base_cuts(FR); fr_base_cuts(FR_OUT_BASE); sw1_pocket(); sw1_slot(); ir_cone();
   }
   web_base();
 }

@@ -4,6 +4,8 @@
 
 These manufacturing files are an export of revision V2.6.2 as designed. **The files have not been verified by a production run.** The automatic checks (design rules, netlist compared with the schematic) passed, but that does not prove that the board works. The page of the revision ([README.md](../README.md)) is to be read before an order is placed. Every order is at the risk of the person who places it.
 
+**Parts list changed on 2027-01-01:** C32 and C33 are now 4.7 µF (LCSC C29823) instead of 10 µF (C13585), and C34 is 220 nF (C64705) instead of 100 nF (C14663). The change is in both BOM files. The footprints, the CPL and the Gerber files are unchanged. The schematic still shows the previous values. Details: [page of the revision](../README.md#known-limits).
+
 ## Folders
 
 Both folders contain files with the same names: the Gerber archive `Gerber_LED-Controller-Lite-Dev_V2.6.2.zip`, the bill of materials `BOM_LED-Controller-Lite-Dev_V2.6.2.csv` and the placement file `CPL_LED-Controller-Lite-Dev_V2.6.2.csv`.
@@ -35,6 +37,8 @@ The board has four copper layers. All parts are on the top side. The through-hol
 # Entwurf
 
 Diese Fertigungsdaten sind ein Export der Fassung V2.6.2, wie sie entworfen ist. **Die Dateien sind nicht durch eine Fertigung geprüft.** Die automatischen Prüfungen (Entwurfsregeln, Vergleich der Netzliste mit dem Schaltplan) sind bestanden. Das beweist aber nicht, dass die Platine funktioniert. Für eine Bestellung gilt die Seite der Fassung ([README.md](../README.md#deutsch)). Die Bestellung erfolgt auf eigene Verantwortung.
+
+**Stückliste geändert am 01.01.2027:** C32 und C33 sind jetzt 4,7 µF (LCSC C29823) statt 10 µF (C13585), C34 ist 220 nF (C64705) statt 100 nF (C14663). Die Änderung steht in beiden BOM-Dateien. Die Bauformen, die CPL und die Gerber-Dateien sind unverändert. Der Schaltplan zeigt noch die bisherigen Werte. Einzelheiten: [Seite der Fassung](../README.md#bekannte-grenzen).
 
 ## Ordner
 
