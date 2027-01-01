@@ -66,7 +66,7 @@ Not available: Data outputs protected against overvoltage · Bluetooth (\*10) ·
 <summary><b>Notes *1 to *11</b></summary>
 
 <sub>*1 2.4 GHz Wi-Fi of the plug-in ESP32 DevKitC.</sub><br>
-<sub>*2 Four outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter with a 330 Ω protective resistor in each line.</sub><br>
+<sub>*2 Four outputs, each with its own blade fuse (type Mini); the data lines are driven by a level shifter with a 330 Ω series resistor in each line.</sub><br>
 <sub>*3 Supply voltage and total current at the input, measured with a measuring resistor and a measuring circuit that also reports the power.</sub><br>
 <sub>*4 Fan connector with PWM speed control and speed signal.</sub><br>
 <sub>*5 Socket strips for an I2S microphone module (INMP441), for audio-reactive effects in WLED.</sub><br>
@@ -207,7 +207,7 @@ Nicht vorhanden: Datenausgänge gegen Überspannung geschützt · Bluetooth (\*1
 <summary><b>Anmerkungen *1 bis *11</b></summary>
 
 <sub>*1 WLAN mit 2,4 GHz über das gesteckte ESP32 DevKitC.</sub><br>
-<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben, mit einem Schutzwiderstand von 330 Ω in jeder Leitung.</sub><br>
+<sub>*2 Vier Ausgänge, jeder mit eigener Flachsicherung (Typ Mini); die Datenleitungen werden über einen Pegelwandler getrieben, mit einem Vorwiderstand von 330 Ω in jeder Leitung.</sub><br>
 <sub>*3 Versorgungsspannung und Gesamtstrom am Eingang, gemessen mit einem Messwiderstand und einer Messschaltung, die auch die Leistung meldet.</sub><br>
 <sub>*4 Lüfteranschluss mit PWM-Drehzahlregelung und Drehzahlsignal.</sub><br>
 <sub>*5 Buchsenleisten für ein I2S-Mikrofonmodul (INMP441), für musikgesteuerte Effekte in WLED.</sub><br>
