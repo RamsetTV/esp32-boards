@@ -4,7 +4,7 @@
 
 **The openings of this enclosure enclose the connectors.** It is based on the enclosure of [V2.7.2](../../V2.7.2/enclosure/README.md).
 
-**The files of this folder fit only the board revision V2.7.8.** On this revision the LAN socket J22 is 2.80 mm further out than on V2.7.0 to V2.7.7, and its front ends flush with the outer side of the wall. The base and the lids in the folders of V2.7.0 to V2.7.7 do not fit V2.7.8, and the base and the lids of this folder do not fit the older revisions.
+**The files of this folder fit only the board revisions V2.7.8 and V2.7.9.** On this revision the LAN socket J22 is 2.80 mm further out than on V2.7.0 to V2.7.7, and its front ends flush with the outer side of the wall. The base and the lids in the folders of V2.7.0 to V2.7.7 do not fit V2.7.8, and the base and the lids of this folder do not fit the older revisions.
 
 This folder contains the print files, the source files and the description for the 3D-printed enclosure for the [LED-Controller Max V2.7.8](../README.md). The enclosure consists of a base and a lid. The board lies between the base and the lid. Four screws hold the three parts together. The base has four tabs for mounting on a wall.
 
@@ -149,7 +149,7 @@ The files in this folder are licensed under CC BY-NC-SA 4.0, like the board. The
 
 **Die Öffnungen dieses Gehäuses umschließen die Anschlüsse.** Grundlage ist das Gehäuse der [V2.7.2](../../V2.7.2/enclosure/README.md#deutsch).
 
-**Die Dateien dieses Ordners passen nur auf die Fassung V2.7.8 der Platine.** Bei dieser Fassung sitzt die LAN-Buchse J22 2,80 mm weiter außen als bei der V2.7.0 bis V2.7.7, und ihre Vorderseite schließt bündig mit der Außenseite der Wand ab. Der Boden und die Deckel in den Ordnern der V2.7.0 bis V2.7.7 passen nicht auf die V2.7.8, und der Boden und die Deckel dieses Ordners passen nicht auf die älteren Fassungen.
+**Die Dateien dieses Ordners passen nur auf die Fassungen V2.7.8 und V2.7.9 der Platine.** Bei dieser Fassung sitzt die LAN-Buchse J22 2,80 mm weiter außen als bei der V2.7.0 bis V2.7.7, und ihre Vorderseite schließt bündig mit der Außenseite der Wand ab. Der Boden und die Deckel in den Ordnern der V2.7.0 bis V2.7.7 passen nicht auf die V2.7.8, und der Boden und die Deckel dieses Ordners passen nicht auf die älteren Fassungen.
 
 Dieser Ordner enthält die Druckdateien, die Quelldateien und die Beschreibung für das 3D-gedruckte Gehäuse für den [LED-Controller Max V2.7.8](../README.md#deutsch). Das Gehäuse besteht aus einem Boden und einem Deckel. Die Platine liegt zwischen Boden und Deckel. Vier Schrauben halten die drei Teile zusammen. Der Boden hat vier Laschen für die Befestigung an einer Wand.
 

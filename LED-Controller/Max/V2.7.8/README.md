@@ -7,6 +7,8 @@
 V2.7.8 is a revision of the [LED-Controller Max](../README.md). It is based on [V2.7.7](../V2.7.7/README.md). Date of the revision: 2026-12-30.
 
 > [!WARNING]
+> **Replaced by [V2.7.9](../V2.7.9/README.md).** The print on the board V2.7.8 states "MAX 15.5 A / 19 A WITH FAN"; permitted are 8 A in total and 4 A per group of four outputs. No fuse value is printed at the fuse holders: F1, F1b and F11 take 5 A, F3 to F10 take 7.5 A.
+>
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 >
 > **Copper weight for the order: 2 oz on the outer layers and on the inner layers.** The board is designed for this copper weight. Details are in the [README of the manufacturing files](manufacturing/README.md).
@@ -125,8 +127,9 @@ The schematic is available as PDF in the folder [`schematic/`](schematic/). The 
 <a name="open-points" id="open-points"></a>
 
 <details>
-<summary><b>Open points (7)</b></summary>
+<summary><b>Open points (8)</b></summary>
 
+- **Print:** the current values printed on the top side are too high and the fuse values are missing. This is changed in [V2.7.9](../V2.7.9/README.md).
 - The revision has not been tested in hardware. This includes the firmware, the Ethernet connection, the protection of the 5 V rail, the protection stage and the entry into the download mode.
 - Isolation of the network cable: the circuit diagram in the datasheet of the RJ45 socket J22 does not show the pins 7 and 8. The isolation assumes that these pins are not connected inside the socket. This has to be checked with a continuity tester on a socket. If they are connected to the cable side, only about 0.62 mm remain to other copper (pin 7 to a track on the top side, taken from the Gerber files) instead of the about 1.4 mm that are needed by calculation.
 - The board size of 100 × 100 mm is the largest size in the lowest price class of JLCPCB.
@@ -179,6 +182,8 @@ The [changes of V2.7.7](../V2.7.7/README.md#changes-from-v276), of [V2.7.6](../V
 Die V2.7.8 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie baut auf der [V2.7.7](../V2.7.7/README.md#deutsch) auf. Datum der Fassung: 30.12.2026.
 
 > **⚠️ Warnung**
+>
+> **Ersetzt durch die [V2.7.9](../V2.7.9/README.md#deutsch).** Auf der Platine der V2.7.8 steht „MAX 15.5 A / 19 A WITH FAN“; zulässig sind 8 A insgesamt und 4 A je Gruppe aus vier Ausgängen. An den Sicherungshaltern ist kein Wert aufgedruckt: F1, F1b und F11 erhalten 5 A, F3 bis F10 erhalten 7,5 A.
 >
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 >
@@ -298,8 +303,9 @@ Der Schaltplan liegt als PDF im Ordner [`schematic/`](schematic/). Die Netzliste
 <a name="offene-punkte" id="offene-punkte"></a>
 
 <details>
-<summary><b>Offene Punkte (7)</b></summary>
+<summary><b>Offene Punkte (8)</b></summary>
 
+- **Aufdruck:** Die auf der Oberseite aufgedruckten Stromwerte sind zu hoch, und die Sicherungswerte fehlen. Das ist in der [V2.7.9](../V2.7.9/README.md#deutsch) geändert.
 - Die Fassung ist nicht in Hardware getestet. Das betrifft auch die Firmware, die Ethernet-Verbindung, den Schutz der 5-V-Schiene, die Schutzstufe und den Wechsel in den Download-Modus.
 - Isolation des Netzwerkkabels: Das Schaltbild im Datenblatt der RJ45-Buchse J22 zeigt die Stifte 7 und 8 nicht. Die Isolation setzt voraus, dass diese Stifte in der Buchse nicht verbunden sind. Das ist mit einem Durchgangsprüfer an einer Buchse zu klären. Sind sie mit der Kabelseite verbunden, bleiben zu anderem Kupfer nur etwa 0,62 mm (Stift 7 zu einer Leiterbahn auf der Oberseite, aus den Gerber-Dateien) statt der rechnerisch nötigen etwa 1,4 mm.
 - Die Größe von 100 × 100 mm ist die größte Größe in der günstigsten Preisklasse von JLCPCB.
