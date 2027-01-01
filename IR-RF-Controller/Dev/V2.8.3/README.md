@@ -7,11 +7,13 @@
 V2.8.3 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in ESP32 DevKitC. It is based on [V2.8.2](../V2.8.2/README.md). The pin assignment of the ESP32 is the one of V2.8.0, with one exception: from V2.8.1, GPIO39 carries the push button and the measurement of the DMX OUT driver current. Date of the revision: 2026-12-27.
 
 > [!WARNING]
+> **Do not build this board any more.** The Dev is discontinued, V2.8.3 is its last revision. The successor with a soldered ESP32-S3 module, LAN and PoE is the [Multi-Controller Pro](../../../Multi-Controller/Pro/README.md). A smaller board without DMX512, relay and expansion header is the [IR-RF-Controller V2.9.0](../../V2.9.0/README.md).
+>
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center">V2.8.3</td><td align="center">2026‑12‑27</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V2.8.3</td><td align="center">2026‑12‑27</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
 <tr><td colspan="3"><b>Files:</b> <a href="schematic/">Schematic</a> · <a href="manufacturing/README.md">Manufacturing data</a> · <a href="firmware/README.md">Firmware</a> · <a href="enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
@@ -45,7 +47,7 @@ V2.8.3 is a revision of the [IR-RF-Controller Dev](../README.md) with a plug-in 
 ## Before the first use
 
 > [!CAUTION]
-> - **3.5 mm socket J7:** no contact is ground. Only a bare infrared LED at the end of a cable may be connected. [Details](#technical-data)
+> - **3.5 mm socket J7:** no contact is ground. Only a bare infrared LED at the end of a cable may be connected. If the sleeve or another switched contact touches ground, for example through a metal enclosure or the cable of another device, all infrared LEDs carry current continuously and the board becomes hot (up to about 85 °C at the enclosure next to the LEDs, calculated). The fuse does not react. In this case the plug is pulled out of J7 and the board is disconnected from the supply. [Details](#ir-fault)
 > - **Fog machine on DMX OUT:** the firmware cannot stop the fog when the board has no supply or when the DMX cable is pulled out during the fog. [Details](#technical-data)
 > - **Infrared transmitter:** if the transistor Q1 fails with a short circuit, a continuous current flows, and the resistors and infrared LEDs exceed their limits. The fuse at the input does not react. [Details and what to do](#ir-fault)
 
@@ -182,11 +184,13 @@ Die V2.8.3 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 
 > **⚠️ Warnung**
 >
+> **Diese Platine nicht mehr nachbauen.** Die Dev ist eingestellt, die V2.8.3 ist ihre letzte Fassung. Der Nachfolger mit aufgelötetem Modul ESP32-S3, LAN und PoE ist der [Multi-Controller Pro](../../../Multi-Controller/Pro/README.md#deutsch). Eine kleinere Platine ohne DMX512, Relais und Erweiterungsstecker ist der [IR-RF-Controller V2.9.0](../../V2.9.0/README.md#deutsch).
+>
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center">V2.8.3</td><td align="center">27.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td align="center">V2.8.3</td><td align="center">27.12.2026</td><td align="center"><img src="../../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
 <tr><td colspan="3"><b>Dateien:</b> <a href="schematic/">Schaltplan</a> · <a href="manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="firmware/README.md#deutsch">Firmware</a> · <a href="enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
@@ -219,7 +223,7 @@ Die V2.8.3 ist eine Fassung des [IR-RF-Controllers Dev](../README.md#deutsch) mi
 
 ## Vor der ersten Verwendung
 
-> - **3,5-mm-Buchse J7:** Kein Kontakt liegt an Masse. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. [Einzelheiten](#technische-daten)
+> - **3,5-mm-Buchse J7:** Kein Kontakt liegt an Masse. Angeschlossen werden darf nur eine freie Infrarot-LED am Ende eines Kabels. Berührt der Schaft oder ein anderer geschalteter Kontakt Masse, zum Beispiel über ein Metallgehäuse oder das Kabel eines anderen Geräts, führen alle Infrarot-LEDs dauernd Strom, und die Platine wird heiß (bis etwa 85 °C am Gehäuse neben den LEDs, gerechnet). Die Sicherung reagiert nicht. In diesem Fall wird der Stecker aus J7 gezogen und die Platine von der Versorgung getrennt. [Einzelheiten](#ir-fault-de)
 > - **Nebelmaschine an DMX OUT:** Die Firmware kann den Nebel nicht beenden, wenn die Platine keine Versorgung hat oder das DMX-Kabel während des Nebelns gezogen wird. [Einzelheiten](#technische-daten)
 > - **Infrarot-Sender:** Fällt der Transistor Q1 mit einem Kurzschluss aus, fließt Dauerstrom, und Widerstände und Infrarot-LEDs überschreiten ihre Grenzwerte. Die Sicherung am Eingang reagiert nicht. [Einzelheiten und Abhilfe](#ir-fault-de)
 
