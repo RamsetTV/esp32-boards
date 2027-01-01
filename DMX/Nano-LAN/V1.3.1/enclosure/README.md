@@ -66,7 +66,7 @@ No file in this folder is verified by a print.
 
 ## Heat
 
-**Calculated:** the power loss in the enclosure is about 2.2 W in normal operation (sending DMX into a terminated line, average Wi-Fi traffic, supply over PoE). A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives a thermal resistance of about 8.0 K/W, 10.4 K/W in a pessimistic case. The air inside is then about 18 K warmer than the room, 24 K in the pessimistic case. The recommended room temperature is at most 17 °C (pessimistic case), in the normal case of the model 23 °C; the limiting part is the USB-C socket J1, see the note on the thermal calculation in the [board description](../README.md). The model does not count the upper row of slots as an outlet and does not include the friction in the narrow slots; the friction alone would raise the values by about 2 to 5 K. The slots must stay free.
+**Calculated:** the power loss in the enclosure is about 1.6 W in normal operation (sending DMX into a terminated line, LAN connected and Wi-Fi off, supply over PoE). A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives a thermal resistance of about 8.4 K/W, 11.2 K/W in a pessimistic case. The air inside is then about 13 K warmer than the room, 17 K in the pessimistic case. The recommended room temperature is at most 35 °C, in the pessimistic case 33 °C; the limiting part is the USB-C socket J1, see the note on the thermal calculation in the [board description](../README.md). The model does not count the upper row of slots as an outlet and does not include the friction in the narrow slots; the friction alone would raise the values by about 2 to 5 K. The slots must stay free.
 
 The calculation was made for the enclosure of V1.3.0; the front wall now has one slot less in each row.
 
@@ -82,7 +82,7 @@ For warmer rooms I designed a second lid that is 10 mm higher. It fits the same 
 - **Jumper shaft:** 10 mm deeper, the opening is unchanged. The top of the header lies about 30 mm below the outer face of the lid; long-nose pliers are needed.
 - **Release lever (PUSH):** as with the standard lid; it lies in front of the wall.
 
-**Calculated, not measured:** the thermal resistance falls from 8.0 to 7.0 K/W, in the pessimistic case from 10.4 to 9.1 K/W. The room temperature at which every part still has at least 5 K to its maximum rating rises from about 23 to 25 °C, in the pessimistic case from about 17 to 20 °C. The model does not count the upper row of slots as an outlet; counted, the values for the high lid would be about 27 and 23 °C. The friction in the narrow slots is not included and would lower all values by about 1 to 5 K.
+**Calculated, not measured:** the thermal resistance falls from 8.4 to 7.4 K/W, in the pessimistic case from 11.2 to 9.8 K/W. The room temperature at which every part still has at least 5 K to its maximum rating rises from about 37 to 39 °C in usual operation, in the pessimistic case from about 33 to 35 °C. The model does not count the upper row of slots as an outlet; counted, the values for the high lid would be higher. The friction in the narrow slots is not included and would lower all values by about 1 to 5 K.
 
 ```
 openscad -o dmx_nano_lan_v131_lid_high.stl -D "part=\"lid\"" -D "board=\"nano_lan_v131\"" -D "extra_h=10" dmx_gehaeuse.scad
@@ -250,7 +250,7 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
 ## Wärme
 
-**Gerechnet:** Die Verlustleistung im Gehäuse beträgt im Normalbetrieb etwa 2,2 W (DMX senden in eine abgeschlossene Leitung, mittlerer WLAN-Verkehr, Versorgung über PoE). Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt einen Wärmewiderstand von etwa 8,0 K/W, im ungünstigen Fall 10,4 K/W. Die Luft innen ist dann etwa 18 K wärmer als der Raum, im ungünstigen Fall 24 K. Die empfohlene Raumtemperatur beträgt höchstens 17 °C (ungünstiger Fall), im normalen Fall des Modells 23 °C; begrenzend ist die USB-C-Buchse J1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Das Modell zählt die obere Schlitzreihe nicht als Auslass und enthält nicht die Reibung in den schmalen Schlitzen; die Reibung allein würde die Werte um etwa 2 bis 5 K erhöhen. Die Schlitze müssen frei bleiben.
+**Gerechnet:** Die Verlustleistung im Gehäuse beträgt im Normalbetrieb etwa 1,6 W (DMX senden in eine abgeschlossene Leitung, LAN verbunden und WLAN aus, Versorgung über PoE). Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt einen Wärmewiderstand von etwa 8,4 K/W, im ungünstigen Fall 11,2 K/W. Die Luft innen ist dann etwa 13 K wärmer als der Raum, im ungünstigen Fall 17 K. Die empfohlene Raumtemperatur beträgt höchstens 35 °C, im ungünstigen Fall 33 °C; begrenzend ist die USB-C-Buchse J1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Das Modell zählt die obere Schlitzreihe nicht als Auslass und enthält nicht die Reibung in den schmalen Schlitzen; die Reibung allein würde die Werte um etwa 2 bis 5 K erhöhen. Die Schlitze müssen frei bleiben.
 
 Gerechnet wurde mit dem Gehäuse der V1.3.0; die Frontwand hat jetzt in jeder Reihe einen Schlitz weniger.
 
@@ -266,7 +266,7 @@ Für wärmere Räume habe ich einen zweiten Deckel entworfen, der 10 mm höher i
 - **Schacht der Steckbrücke:** 10 mm tiefer, die Öffnung ist unverändert. Die Oberkante der Stiftleiste liegt etwa 30 mm unter der Außenseite des Deckels; nötig ist eine Spitzzange.
 - **Entriegelung (PUSH):** wie beim Standarddeckel; sie liegt vor der Wand.
 
-**Gerechnet, nicht gemessen:** Der Wärmewiderstand sinkt von 8,0 auf 7,0 K/W, im ungünstigen Fall von 10,4 auf 9,1 K/W. Die Raumtemperatur, bei der jedes Bauteil noch mindestens 5 K Abstand zu seinem Höchstwert hat, steigt von etwa 23 auf 25 °C, im ungünstigen Fall von etwa 17 auf 20 °C. Das Modell zählt die obere Schlitzreihe nicht als Auslass; mitgezählt wären es mit dem hohen Deckel etwa 27 und 23 °C. Die Reibung in den schmalen Schlitzen ist nicht enthalten und würde alle Werte um etwa 1 bis 5 K senken.
+**Gerechnet, nicht gemessen:** Der Wärmewiderstand sinkt von 8,4 auf 7,4 K/W, im ungünstigen Fall von 11,2 auf 9,8 K/W. Die Raumtemperatur, bei der jedes Bauteil noch mindestens 5 K Abstand zu seinem Höchstwert hat, steigt im üblichen Betrieb von etwa 37 auf 39 °C, im ungünstigen Fall von etwa 33 auf 35 °C. Das Modell zählt die obere Schlitzreihe nicht als Auslass; mitgezählt wären die Werte mit dem hohen Deckel höher. Die Reibung in den schmalen Schlitzen ist nicht enthalten und würde alle Werte um etwa 1 bis 5 K senken.
 
 Die Befehle für die Kommandozeile stehen in der englischen Fassung oben.
 

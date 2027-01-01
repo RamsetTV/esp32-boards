@@ -59,7 +59,7 @@ No file in this folder is verified by a print.
 
 ## Heat
 
-Power loss in the enclosure: calculated 2.3 W with DMX sent into a terminated line at both ports and an average Wi-Fi load. A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives an air temperature inside of about 17 K above the room, 24 K in a pessimistic case. The recommended room temperature is at most 25 °C (pessimistic case), in the normal case of the model 32 °C; the limiting part is LED1, see the note on the thermal calculation in the [board description](../README.md). The slots must stay free: covered slots raise the air temperature considerably. No temperature was measured.
+Power loss in the enclosure: calculated 2.2 W with DMX sent into a terminated line at both ports and usual Wi-Fi traffic. A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives an air temperature inside of about 16 K above the room, 23 K in a pessimistic case. The recommended room temperature is at most 35 °C, in the pessimistic case 28 °C; the limiting part is LED1, see the note on the thermal calculation in the [board description](../README.md). The slots must stay free: covered slots raise the air temperature considerably. No temperature was measured.
 
 ## Printing
 
@@ -213,7 +213,7 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
 ## Wärme
 
-Verlustleistung im Gehäuse: gerechnet 2,3 W, wenn DMX in eine abgeschlossene Leitung gesendet wird (beide Anschlüsse), bei mittlerer WLAN-Last. Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt innen etwa 17 K über der Raumtemperatur, im ungünstigen Fall 24 K. Die empfohlene Raumtemperatur beträgt höchstens 25 °C (ungünstiger Fall), im normalen Fall des Modells 32 °C; begrenzend ist die LED1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Die Schlitze müssen frei bleiben: Verdeckte Schlitze erhöhen die Lufttemperatur deutlich. Gemessen wurde keine Temperatur.
+Verlustleistung im Gehäuse: gerechnet 2,2 W, wenn DMX in eine abgeschlossene Leitung gesendet wird (beide Anschlüsse), bei üblichem WLAN-Verkehr. Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt innen etwa 16 K über der Raumtemperatur, im ungünstigen Fall 23 K. Die empfohlene Raumtemperatur beträgt höchstens 35 °C, im ungünstigen Fall 28 °C; begrenzend ist die LED1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Die Schlitze müssen frei bleiben: Verdeckte Schlitze erhöhen die Lufttemperatur deutlich. Gemessen wurde keine Temperatur.
 
 ## Drucken
 

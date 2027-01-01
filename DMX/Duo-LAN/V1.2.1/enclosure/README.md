@@ -66,7 +66,7 @@ No file in this folder is verified by a print.
 
 ## Heat
 
-Power loss in the enclosure: calculated 3.3 W with DMX sent into a terminated line at both ports and an average Wi-Fi load, supply over PoE. A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives an air temperature inside of about 19 K above the room, 25 K in a pessimistic case. The recommended room temperature is at most 17 °C (pessimistic case), in the normal case of the model 23 °C; the limiting part is the USB-C socket J1, see the note on the thermal calculation in the [board description](../README.md). The slots must stay free: covered slots raise the air temperature considerably. No temperature was measured.
+Power loss in the enclosure: calculated 2.8 W with DMX sent into a terminated line at both ports and LAN connected and Wi-Fi off, supply over PoE. A simple model (heat transfer through the walls, air flow through the slots, lid on top) gives an air temperature inside of about 16 K above the room, 23 K in a pessimistic case. The recommended room temperature is at most 32 °C, in the pessimistic case 26 °C; the limiting part is the USB-C socket J1, see the note on the thermal calculation in the [board description](../README.md). The slots must stay free: covered slots raise the air temperature considerably. No temperature was measured.
 
 ## High lid (optional)
 
@@ -78,7 +78,7 @@ For warmer rooms I designed a second lid that is 10 mm higher. It fits the same 
 - **Jumper shaft:** 10 mm deeper, the opening is unchanged. The top of the header lies about 30 mm below the outer face of the lid; long-nose pliers are needed.
 - **Release lever (PUSH):** pressed from the front as before; from above it lies 10 mm deeper.
 
-**Calculated, not measured:** the thermal resistance falls from 5.8 to 4.9 K/W, in the pessimistic case from 7.7 to 6.6 K/W. The room temperature at which every part still has at least 5 K to its maximum rating rises from about 23 to 26 °C, in the pessimistic case from about 17 to 21 °C. The model does not count the upper row of slots as an outlet; counted, the values for the high lid would be about 28 and 23 °C. The friction in the narrow slots is not included and would lower all values by about 1 to 5 K.
+**Calculated, not measured:** the thermal resistance falls from 5.9 to 5.2 K/W, in the pessimistic case from 8.1 to 7.1 K/W. The room temperature at which every part still has at least 5 K to its maximum rating rises from about 32 to 34 °C in usual operation, in the pessimistic case from about 26 to 28 °C. The model does not count the upper row of slots as an outlet; counted, the values for the high lid would be higher. The friction in the narrow slots is not included and would lower all values by about 1 to 5 K.
 
 ```
 openscad -o dmx_duo_lan_v121_lid_high.stl -D "part=\"lid\"" -D "board=\"duo_lan_v121\"" -D "extra_h=10" dmx_gehaeuse.scad
@@ -246,7 +246,7 @@ Keine Datei in diesem Ordner ist durch einen Druck geprüft.
 
 ## Wärme
 
-Verlustleistung im Gehäuse: gerechnet 3,3 W, wenn DMX in eine abgeschlossene Leitung gesendet wird (beide Anschlüsse), bei mittlerer WLAN-Last, Versorgung über PoE. Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt innen etwa 19 K über der Raumtemperatur, im ungünstigen Fall 25 K. Die empfohlene Raumtemperatur beträgt höchstens 17 °C (ungünstiger Fall), im normalen Fall des Modells 23 °C; begrenzend ist die USB-C-Buchse J1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Die Schlitze müssen frei bleiben: Verdeckte Schlitze erhöhen die Lufttemperatur deutlich. Gemessen wurde keine Temperatur.
+Verlustleistung im Gehäuse: gerechnet 2,8 W, wenn DMX in eine abgeschlossene Leitung gesendet wird (beide Anschlüsse), bei verbundenem LAN und ausgeschaltetem WLAN, Versorgung über PoE. Ein einfaches Modell (Wärmeübergang durch die Wände, Luftstrom durch die Schlitze, Deckel oben) ergibt innen etwa 16 K über der Raumtemperatur, im ungünstigen Fall 23 K. Die empfohlene Raumtemperatur beträgt höchstens 32 °C, im ungünstigen Fall 26 °C; begrenzend ist die USB-C-Buchse J1, siehe die Fußnote zur Wärmekalkulation in der [Beschreibung der Platine](../README.md#deutsch). Die Schlitze müssen frei bleiben: Verdeckte Schlitze erhöhen die Lufttemperatur deutlich. Gemessen wurde keine Temperatur.
 
 ## Hoher Deckel (optional)
 
@@ -258,7 +258,7 @@ Für wärmere Räume habe ich einen zweiten Deckel entworfen, der 10 mm höher i
 - **Schacht der Steckbrücke:** 10 mm tiefer, die Öffnung ist unverändert. Die Oberkante der Stiftleiste liegt etwa 30 mm unter der Außenseite des Deckels; nötig ist eine Spitzzange.
 - **Entriegelung (PUSH):** wird wie bisher von vorn gedrückt; von oben liegt sie 10 mm tiefer.
 
-**Gerechnet, nicht gemessen:** Der Wärmewiderstand sinkt von 5,8 auf 4,9 K/W, im ungünstigen Fall von 7,7 auf 6,6 K/W. Die Raumtemperatur, bei der jedes Bauteil noch mindestens 5 K Abstand zu seinem Höchstwert hat, steigt von etwa 23 auf 26 °C, im ungünstigen Fall von etwa 17 auf 21 °C. Das Modell zählt die obere Schlitzreihe nicht als Auslass; mitgezählt wären es mit dem hohen Deckel etwa 28 und 23 °C. Die Reibung in den schmalen Schlitzen ist nicht enthalten und würde alle Werte um etwa 1 bis 5 K senken.
+**Gerechnet, nicht gemessen:** Der Wärmewiderstand sinkt von 5,9 auf 5,2 K/W, im ungünstigen Fall von 8,1 auf 7,1 K/W. Die Raumtemperatur, bei der jedes Bauteil noch mindestens 5 K Abstand zu seinem Höchstwert hat, steigt im üblichen Betrieb von etwa 32 auf 34 °C, im ungünstigen Fall von etwa 26 auf 28 °C. Das Modell zählt die obere Schlitzreihe nicht als Auslass; mitgezählt wären die Werte mit dem hohen Deckel höher. Die Reibung in den schmalen Schlitzen ist nicht enthalten und würde alle Werte um etwa 1 bis 5 K senken.
 
 Die Befehle für die Kommandozeile stehen in der englischen Fassung oben.
 
