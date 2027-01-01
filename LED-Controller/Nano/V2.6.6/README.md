@@ -73,7 +73,7 @@ All values in this section are calculated from the board data, the schematic and
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ✅ | | |
 | Thermal simulation | ❌ | | |
@@ -85,7 +85,7 @@ All values in this section are calculated from the board data, the schematic and
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. The parts are the same as in V2.6.5.</sub><br>
-<sub>*2 The DFM check of JLCPCB has not been done for this revision. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
+<sub>*2 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page calculates with 1 oz copper, which matches this board. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
 <sub>*3 Calculated, not measured: 3 A continuous in a closed enclosure with 45 °C air inside.</sub><br>
 <sub>*4 Outline, mounting holes and parts are the same as in V2.6.5; the calculation of V2.6.5 applies (board, base and lid do not intersect). Not checked with a print.</sub><br>
 <sub>*5 The images have the same content as those of V2.6.5, because the pin assignment is the same. They were checked for private data and have not been installed on a board.</sub>
@@ -213,7 +213,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ✅ | | |
 | Temperatursimulation | ❌ | | |
@@ -225,7 +225,7 @@ Alle Werte in diesem Abschnitt sind aus den Platinendaten, dem Schaltplan und de
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Die Teile sind dieselben wie bei der V2.6.5.</sub><br>
-<sub>*2 Die DFM-Prüfung von JLCPCB ist für diese Fassung noch nicht gemacht. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
+<sub>*2 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet mit 1 oz Kupfer, das entspricht dieser Platine. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Gerechnet, nicht gemessen: 3 A Dauerstrom im geschlossenen Gehäuse bei 45 °C Innenluft.</sub><br>
 <sub>*4 Umriss, Befestigungslöcher und Bauteile sind dieselben wie bei der V2.6.5; deren Rechnung gilt (Platine, Boden und Deckel überschneiden sich nicht). Nicht mit einem Druck geprüft.</sub><br>
 <sub>*5 Die Images haben denselben Inhalt wie die der V2.6.5, weil die Pin-Belegung dieselbe ist. Sie sind auf private Angaben geprüft und auf keiner Platine installiert.</sub>

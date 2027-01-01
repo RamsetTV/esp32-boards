@@ -63,7 +63,7 @@ V2.6.2 is the last revision of the [LED-Controller Lite Dev](../README.md) with 
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*3</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*3</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -76,7 +76,7 @@ V2.6.2 is the last revision of the [LED-Controller Lite Dev](../README.md) with 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Checked part by part on an earlier state of the board; for this revision the changed places were checked again. The remaining deviations from the datasheets are listed under [Known limits](#known-limits).</sub><br>
 <sub>*2 The thermal paths of the regulators U10 and U11 are calculated for V2.6.1 and are unchanged, all other values for an earlier state. The limit is 6 A in total with the air inside the enclosure at up to 45 °C. The values are calculated, not measured.</sub><br>
-<sub>*3 Pending for this revision: the DFM check of JLCPCB has not yet run with the files of this revision. For V2.6.1 it has run; the two places that it found are corrected here: the solder mask opening at pad 5 of U5 (I2C_SCL) is 0.143 mm away from the neighbouring 3.3 V track (0.079 mm in V2.6.1; JLCPCB states at least 0.09 mm), and no print lies in the openings of U17. The limits stated by JLCPCB for 1 oz copper outside and 0.5 oz inside were checked in the Gerber files of this revision; all layers were compared with V2.6.1 and differ only at these two places and in the printed revision number. The solder mask must not be ordered in black or white, because the narrowest web is 0.118 mm wide. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub>
+<sub>*3 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page always calculates with 1 oz copper outside and 0.5 oz inside, which matches this board. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. The solder mask must not be ordered in black or white, because the narrowest web is 0.118 mm wide. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub>
 
 </details>
 <!-- /checks -->
@@ -208,7 +208,7 @@ Die V2.6.2 ist die letzte Fassung des [LED-Controllers Lite Dev](../README.md#de
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*3</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*3</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -221,7 +221,7 @@ Die V2.6.2 ist die letzte Fassung des [LED-Controllers Lite Dev](../README.md#de
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Teil für Teil geprüft an einem früheren Stand der Platine; für diese Fassung sind die geänderten Stellen nachgeprüft. Die verbliebenen Abweichungen von den Datenblättern stehen unter „Bekannte Grenzen“.</sub><br>
 <sub>*2 Für die V2.6.1 gerechnet und unverändert sind die Wärmewege der Regler U10 und U11, alle übrigen Werte für einen früheren Stand. Die Grenze sind 6 A gesamt bei Luft im Gehäuse bis 45 °C. Die Werte sind gerechnet, nicht gemessen.</sub><br>
-<sub>*3 Für diese Fassung noch ausstehend: Die DFM-Prüfung von JLCPCB ist mit den Dateien dieser Fassung noch nicht gelaufen. Für die V2.6.1 ist sie gelaufen; die zwei Stellen, die sie gefunden hat, sind hier behoben: Die Lötstopp-Öffnung an Pad 5 von U5 (I2C_SCL) liegt 0,143 mm neben der benachbarten 3,3-V-Bahn (0,079 mm bei der V2.6.1; JLCPCB nennt mindestens 0,09 mm), und in den Öffnungen von U17 liegt kein Aufdruck. Die von JLCPCB genannten Grenzwerte für 1 oz Kupfer außen und 0,5 oz innen sind an den Gerber-Dateien dieser Fassung geprüft; alle Lagen sind mit der V2.6.1 verglichen und unterscheiden sich nur an diesen zwei Stellen und in der aufgedruckten Fassungsnummer. Der Lötstopplack darf nicht in Schwarz oder Weiß bestellt werden, weil der schmalste Steg 0,118 mm breit ist. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub>
+<sub>*3 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet immer mit 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. Der Lötstopplack darf nicht in Schwarz oder Weiß bestellt werden, weil der schmalste Steg 0,118 mm breit ist. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub>
 
 </details>
 <!-- /checks -->

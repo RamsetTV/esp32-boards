@@ -63,7 +63,7 @@ V2.7.9 is a revision of the [LED-Controller Max](../README.md). It is based on [
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -75,7 +75,7 @@ V2.7.9 is a revision of the [LED-Controller Max](../README.md). It is based on [
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 The DC socket is still open: its current and voltage ratings (5 A, 24 V) are given only in the distributor data, not in the manufacturer drawing. All other parts taken over from V2.7.3 were checked without deviation. The semiconductors, the fuse and the resistor R87 added in V2.7.4 were checked against their datasheets.</sub><br>
-<sub>*2 Pending for this revision. The check last ran with the Gerber files of V2.7.7. Since then the socket J22 and the resistors R53, R103 and R104 with the tracks and copper areas around them and the print have changed. Compared with V2.7.8 only the print differs; the limits stated by JLCPCB for 2 oz copper were checked in the Gerber files of V2.7.8. To be selected for the order: 2 oz copper on all layers, see the [manufacturing page](manufacturing/README.md).</sub><br>
+<sub>*2 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page always calculates with 1 oz copper outside and 0.5 oz inside. This board has 2 oz on all layers; the values for it were checked in the Gerber files. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. At two places the check page reports a distance although there is no copper at the measuring point; the limits are met there. For the copper ring of vias at 2 oz JLCPCB states no value; the smallest one here is 0.10 mm. To be selected for the order: 2 oz copper on all layers, see the [manufacturing page](manufacturing/README.md).</sub><br>
 <sub>*3 Calculated for V2.7.1 and carried over; the influence of the changes is only estimated. The electronic fuse U24 replaces the diode D13; by calculation it dissipates about 0.04 W instead of 0.2 to 0.3 W.</sub><br>
 <sub>*4 Checked in the 3D model with all part bodies, not with a printed enclosure. The enclosures up to V2.7.7 do not fit, because the LAN socket J22 is 2.80 mm further out. Outline, mounting holes and parts are the same as in V2.7.8; the check of V2.7.8 applies.</sub><br>
 <sub>*5 Images built on 2026-12-31, the same content for V2.7.3 to V2.7.9 (same pins), checked for private data; not installed on a board. The fan monitoring has been tested with a model on a computer.</sub>
@@ -235,7 +235,7 @@ Die V2.7.9 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ⚠️ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -247,7 +247,7 @@ Die V2.7.9 ist eine Fassung des [LED-Controllers Max](../README.md#deutsch). Sie
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Die DC-Buchse ist offen: Strom und Spannung (5 A, 24 V) stehen nur in den Händlerdaten, nicht in der Herstellerzeichnung. Alle übrigen aus der V2.7.3 übernommenen Teile sind ohne Abweichung geprüft. Die mit der V2.7.4 neuen Halbleiter, die Sicherung und der Widerstand R87 sind anhand ihrer Datenblätter geprüft.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Zuletzt lief die Prüfung mit den Gerber-Dateien der V2.7.7. Seither geändert sind die Buchse J22 und die Widerstände R53, R103 und R104 mit den Leiterbahnen und Kupferflächen in ihrer Umgebung und der Aufdruck. Gegenüber der V2.7.8 ist nur der Aufdruck anders; die von JLCPCB für 2 oz Kupfer genannten Grenzwerte sind an den Gerber-Dateien der V2.7.8 geprüft. Für die Bestellung zu wählen: 2 oz Kupfer auf allen Lagen, siehe [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
+<sub>*2 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet immer mit 1 oz Kupfer außen und 0,5 oz innen. Diese Platine hat auf allen Lagen 2 oz; die Werte dafür sind an den Gerber-Dateien geprüft. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. An zwei Stellen meldet die Prüfseite einen Abstand, obwohl am Messpunkt kein Kupfer liegt; die Grenzwerte sind dort eingehalten. Für den Kupferring von Vias nennt JLCPCB bei 2 oz keinen Wert; der kleinste beträgt hier 0,10 mm. Für die Bestellung zu wählen: 2 oz Kupfer auf allen Lagen, siehe [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Gerechnet für die V2.7.1 und übernommen; der Einfluss der Änderungen ist nur abgeschätzt. Die elektronische Sicherung U24 ersetzt die Diode D13; nach der Rechnung setzt sie etwa 0,04 W statt 0,2 bis 0,3 W um.</sub><br>
 <sub>*4 Im 3D-Modell mit allen Bauteilkörpern geprüft, nicht an einem gedruckten Gehäuse. Die Gehäuse bis zur V2.7.7 passen nicht, weil die LAN-Buchse J22 2,80 mm weiter außen sitzt. Umriss, Befestigungslöcher und Bauteile sind dieselben wie bei der V2.7.8; deren Prüfung gilt.</sub><br>
 <sub>*5 Images vom 31.12.2026, gleicher Inhalt für die V2.7.3 bis V2.7.9 (gleiche Pins), auf private Angaben geprüft; auf keiner Platine installiert. Die Lüfterüberwachung ist mit einem Modell am Computer getestet.</sub>

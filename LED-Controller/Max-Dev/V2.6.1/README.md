@@ -65,7 +65,7 @@ V2.6.1 is the last revision of the [LED-Controller Max Dev](../README.md) with a
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*4</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*4</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -79,7 +79,7 @@ V2.6.1 is the last revision of the [LED-Controller Max Dev](../README.md) with a
 <sub>*1 Checked part by part on V2.6.0; for this revision the changed places were checked again. The remaining deviations from the datasheets are listed under [Known limits](#known-limits).</sub><br>
 <sub>*2 The regulators U6, U10 and U11 are calculated for this revision with an air temperature at the board of 45 °C, all other values for an earlier state. The limit is 6 A in total. The values are calculated, not measured.</sub><br>
 <sub>*3 There is no enclosure for this revision.</sub><br>
-<sub>*4 Pending: the DFM check of JLCPCB has not yet run with the files of this revision. The limits stated by JLCPCB for 1 oz copper outside and 0.5 oz inside were checked in the Gerber files. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub>
+<sub>*4 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page always calculates with 1 oz copper outside and 0.5 oz inside, which matches this board. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. The solder mask must not be ordered in black or white, because the narrowest web is 0.118 mm wide. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub>
 
 </details>
 <!-- /checks -->
@@ -218,7 +218,7 @@ Die V2.6.1 ist die letzte Fassung des [LED-Controllers Max Dev](../README.md#deu
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*4</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*4</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*2</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -232,7 +232,7 @@ Die V2.6.1 ist die letzte Fassung des [LED-Controllers Max Dev](../README.md#deu
 <sub>*1 Teil für Teil geprüft an der V2.6.0; für diese Fassung sind die geänderten Stellen nachgeprüft. Die verbliebenen Abweichungen von den Datenblättern stehen unter „Bekannte Grenzen“.</sub><br>
 <sub>*2 Für diese Fassung gerechnet sind die Regler U6, U10 und U11 bei 45 °C Lufttemperatur an der Platine, alle übrigen Werte für einen früheren Stand. Die Grenze sind 6 A gesamt. Die Werte sind gerechnet, nicht gemessen.</sub><br>
 <sub>*3 Für diese Fassung gibt es kein Gehäuse.</sub><br>
-<sub>*4 Noch ausstehend: Die DFM-Prüfung von JLCPCB ist mit den Dateien dieser Fassung noch nicht gelaufen. Die von JLCPCB genannten Grenzwerte für 1 oz Kupfer außen und 0,5 oz innen sind an den Gerber-Dateien geprüft. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub>
+<sub>*4 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet immer mit 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. Der Lötstopplack darf nicht in Schwarz oder Weiß bestellt werden, weil der schmalste Steg 0,118 mm breit ist. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub>
 
 </details>
 <!-- /checks -->
