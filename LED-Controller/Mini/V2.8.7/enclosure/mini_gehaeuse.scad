@@ -93,7 +93,7 @@ j11_opening  = [37.0, 54.0];
 button_to = p281 ? 59.6 : 72.9;
 
 // ---- V2.8.1: closed frames without gaps (rahmen_lib.scad) ----
-// Outputs J12 / J13 (face 1.27 mm behind the board edge): sill in the base up to 1.0 mm above the board, just below the wires; above it the
+// Outputs J12 / J13 (face 1.27 mm behind the board edge): sill in the base up to 0.6 mm above the board (below the wires and the collar of a 1.5 mm2 ferrule); above it the
 // hood with a lining up to 0.2 mm in front of the face, open downwards: the hood lifts off with all wires connected.
 TW = p281 ? [["B", 1.27, [[10.16, 15.24, 10.06], [26.67, 15.24, 10.06]]]] : [];
 // J1 + J2 share one entry, joint 5.5 mm above the board (half height of the DC socket). J1: the wall in front of the block is 1.35 mm
@@ -108,6 +108,8 @@ FR = p281 ? [
   ["T", 41.0, 50.0, 2.55, [["eck", 44.704, 1.55, 4.2, 2.0, 0]], 0, 0, 0, sw_recess],
   ["T", 49.0, 57.7, 4.0, [["rund", 54.381, 4.0, 3.5]], 0, 0, 0, sw_recess],
 ] : [];
+// base only: output entry (first of FR) with the joint at 0.7, so that the sill ends 0.6 above the board (the lid keeps the joint at 1.1)
+FR_BASE = p281 ? [for (n = [0 : len(FR) - 1]) n == 0 ? [for (i = [0 : len(FR[0]) - 1]) i == 3 ? 0.7 : FR[0][i]] : FR[n]] : [];
 j1_front = -1.255;
 module j1_pocket() { if (p281) fr_box("B", 38.572 - fr_gap, 54.392 + fr_gap, j1_front - fr_gap, 1.0, -fr_gap, 14.2); }
 // IR receiver in socket J4 (body x 24.94 .. 30.94, 9.5 .. 16.45 mm above the board): closed window, 0.3 mm around the receiver,
@@ -219,7 +221,7 @@ module ir_plug() {
   fr_box("T", ir_win[0] + g, ir_win[1] - g, d + 0.79, -c + 0.01, ir_win[2] + g, ir_win[3] - g);
   hull() { fr_box("T", ir_win[0] + g, ir_win[1] - g, d + 0.8, d + 0.81, ir_win[2] + g, ir_win[3] - g); fr_box("T", ir_win[0] - 0.8 + g, ir_win[1] + 0.8 - g, d, d + 0.01, ir_win[2] - 0.8 + g, ir_win[3] + 0.8 - g); }
 }
-module base_part() { difference() { union() { base(tabs, base_walls); fr_base_add(FR); } dc_recess(); usb_recess_(); fr_base_cuts(FR); j1_pocket(); } }
+module base_part() { difference() { union() { base(tabs, base_walls); fr_base_add(FR_BASE); } dc_recess(); usb_recess_(); fr_base_cuts(FR_BASE); j1_pocket(); } }
 
 if (part == "base")       base_part();
 if (part == "lid")      print_pose(H) lid_part();
