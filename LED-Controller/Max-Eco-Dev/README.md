@@ -17,11 +17,11 @@ The LED-Controller Max Eco Dev has four outputs with the supply voltage (12 to 2
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.0/README.md">V2.6.0</a></td><td align="center">2026‑12‑12</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.6.0/schematic/">Schematic</a> · <a href="V2.6.0/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.0/firmware/README.md">Firmware</a></td></tr>
+<tr><td align="center"><a href="V2.6.1/README.md">V2.6.1</a></td><td align="center">2027‑01‑01</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6.1/schematic/">Schematic</a> · <a href="V2.6.1/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.1/firmware/README.md">Firmware</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Max-Eco-Dev_V2.6.0_3d.png" alt="3D view of the LED-Controller Max Eco Dev V2.6.0" width="640">
+<img src="../images/LED-Controller-Max-Eco-Dev_V2.6.1_3d.png" alt="3D view of the LED-Controller Max Eco Dev V2.6.1" width="640">
 
 <a name="more-about-this-variant" id="more-about-this-variant"></a>
 
@@ -37,7 +37,7 @@ Until 2026-12-10 the name of this variant was "Max Eco". The schematic PDFs of V
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.6.0 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.6.1 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -93,6 +93,7 @@ Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links
 | [V2.4.0](V2.4.0/README.md) | 2026‑11‑22 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | XT60 connector and DC socket moved toward the board edge |
 | [V2.5.0](V2.5.0/README.md) | 2026‑11‑26 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data (Gerber, BOM, CPL), firmware settings and firmware images | microphone connectors moved 5.08 mm away from the top edge, so that a round microphone module fits on the board |
 | [V2.6.0](V2.6.0/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic; assembly drawing (coming soon) | larger copper-free zone below the antenna; footprint of the push button SW2 with the pins 3 and 4 at GND; larger pads at the plated holes and slots; text printed on the board in English |
+| [V2.6.1](V2.6.1/README.md) | 2027‑01‑01 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, firmware settings and firmware images, schematic, assembly drawing | faults from the check against the datasheets corrected: 5 V converter U6, regulator U11, current measurement, copper areas of the 5 V supply, status LEDs, capacitors C32 to C34; corrected currents and fuse values printed on the board |
 | [Max V2.7.0](../Max/V2.7.0/README.md) | 2026‑12‑12 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | see the page [Max](../Max/README.md) | successor with a soldered ESP32-S3 module instead of the plug-in DevKit |
 
 <table>
@@ -105,7 +106,7 @@ Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links
 </tr>
 </table>
 
-The revisions V2.1.0 to V2.6.0 with a plug-in ESP32 DevKit are discontinued and replaced by the [Max](../Max/README.md). They are not developed further and are not recommended for new builds. There is no enclosure for this variant.
+The revisions V2.1.0 to V2.6.1 with a plug-in ESP32 DevKit are discontinued and replaced by the [Max](../Max/README.md). They are not developed further and are not recommended for new builds. There is no enclosure for this variant.
 
 <a name="firmware" id="firmware"></a>
 
@@ -123,7 +124,7 @@ Every revision folder contains a `firmware` folder with the WLED build settings 
 
 - The manufacturing data are exports of the design. They have not been verified by a production run. Each `manufacturing` folder states this in a README.
 - In V2.1.0 to V2.5.0, the placement file (CPL) lists all 182 parts. The BOM lists 151 parts. The following 31 parts are missing in the BOM: the fuse holders F1 and F3 to F10, the XT60 connector J1, the DC socket J2, the socket strips J5 to J9, the fan connector J10, the pin header J11, the output terminals J12 to J19, the jumper headers JP2 and JP3, the slide switch SW1, the push button SW2 and the infrared receiver U16. The CPL file names these parts. All of them are through-hole parts, which are excluded from the BOM in the design.
-- The schematic PDFs of V2.1.0 to V2.3.0 are in German, those of V2.6.0 in English. V2.4.0 and V2.5.0 have no schematic PDF of their own; their circuit is the same as in V2.3.0.
+- The schematic PDFs of V2.1.0 to V2.3.0 are in German, those of V2.6.0 and V2.6.1 in English. V2.4.0 and V2.5.0 have no schematic PDF of their own; their circuit is the same as in V2.3.0.
 
 </details>
 
@@ -132,7 +133,7 @@ Every revision folder contains a `firmware` folder with the WLED build settings 
 <details>
 <summary><b>Open points</b></summary>
 
-The open points are listed on the [page of V2.6.0](V2.6.0/README.md#open-points).
+The limits of the newest revision are listed on the [page of V2.6.1](V2.6.1/README.md#known-limits).
 
 </details>
 
@@ -159,11 +160,11 @@ Der LED-Controller Max Eco Dev hat vier Ausgänge mit der Versorgungsspannung (1
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.0/README.md#deutsch">V2.6.0</a></td><td align="center">12.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.0/schematic/">Schaltplan</a> · <a href="V2.6.0/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.0/firmware/README.md#deutsch">Firmware</a></td></tr>
+<tr><td align="center"><a href="V2.6.1/README.md#deutsch">V2.6.1</a></td><td align="center">01.01.2027</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"> <img src="../../images/status/discontinued.svg" height="20" alt="DISCONTINUED"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.1/schematic/">Schaltplan</a> · <a href="V2.6.1/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.1/firmware/README.md#deutsch">Firmware</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Max-Eco-Dev_V2.6.0_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.6.0" width="640">
+<img src="../images/LED-Controller-Max-Eco-Dev_V2.6.1_3d.png" alt="3D-Ansicht des LED-Controllers Max Eco Dev V2.6.1" width="640">
 
 <a name="weiteres-zu-dieser-variante" id="weiteres-zu-dieser-variante"></a>
 
@@ -179,7 +180,7 @@ Bis zum 10.12.2026 hieß diese Variante „Max Eco“. Die Schaltplan-PDF der V2
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.6.0 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.6.1 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -235,6 +236,7 @@ Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 | [V2.4.0](V2.4.0/README.md#deutsch) | 22.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | XT60-Anschluss und DC-Buchse zum Platinenrand hin versetzt |
 | [V2.5.0](V2.5.0/README.md#deutsch) | 26.11.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten (Gerber, BOM, CPL), Firmware-Einstellungen und Firmware-Images | Mikrofonanschlüsse um 5,08 mm von der oberen Kante weg versetzt, sodass ein rundes Mikrofonmodul auf die Platine passt |
 | [V2.6.0](V2.6.0/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan; Bestückungsplan (folgt) | größere kupferfreie Zone unter der Antenne; Footprint des Tasters SW2 mit den Pins 3 und 4 an GND; größere Pads an den durchkontaktierten Bohrungen und Schlitzen; Aufdruck auf der Platine englisch |
+| [V2.6.1](V2.6.1/README.md#deutsch) | 01.01.2027 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Firmware-Einstellungen und Firmware-Images, Schaltplan, Bestückungsplan | Fehler aus der Prüfung gegen die Datenblätter berichtigt: 5-V-Wandler U6, Regler U11, Strommessung, Kupferflächen der 5-V-Versorgung, Status-LEDs, Kondensatoren C32 bis C34; berichtigte Ströme und Sicherungswerte auf der Platine |
 | [Max V2.7.0](../Max/V2.7.0/README.md#deutsch) | 12.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | siehe die Seite [Max](../Max/README.md#deutsch) | Nachfolger mit aufgelötetem ESP32-S3-Modul anstelle des gesteckten DevKits |
 
 <table>
@@ -247,7 +249,7 @@ Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </tr>
 </table>
 
-Die Fassungen V2.1.0 bis V2.6.0 mit gestecktem ESP32 DevKit sind eingestellt und werden durch die [Max](../Max/README.md#deutsch) ersetzt. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Für diese Variante gibt es kein Gehäuse.
+Die Fassungen V2.1.0 bis V2.6.1 mit gestecktem ESP32 DevKit sind eingestellt und werden durch die [Max](../Max/README.md#deutsch) ersetzt. Sie werden nicht weiterentwickelt und für Neubauten nicht empfohlen. Für diese Variante gibt es kein Gehäuse.
 
 <a name="firmware-1" id="firmware-1"></a>
 
@@ -265,7 +267,7 @@ Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstel
 
 - Die Fertigungsdaten sind Exporte des Entwurfs. Sie sind nicht durch eine Fertigung geprüft. Jeder Ordner `manufacturing` weist in einer README darauf hin.
 - In V2.1.0 bis V2.5.0 enthält die Bestückungsdatei (CPL) alle 182 Bauteile. Die BOM enthält 151 Bauteile. Die folgenden 31 Bauteile fehlen in der BOM: die Sicherungshalter F1 und F3 bis F10, der XT60-Anschluss J1, die DC-Buchse J2, die Buchsenleisten J5 bis J9, der Lüfteranschluss J10, die Stiftleiste J11, die Ausgangsklemmen J12 bis J19, die Stiftleisten JP2 und JP3, der Schiebeschalter SW1, der Taster SW2 und der Infrarot-Empfänger U16. Die CPL-Datei nennt diese Bauteile. Alle sind bedrahtete Bauteile, die im Entwurf von der BOM ausgenommen sind.
-- Die Schaltplan-PDF der V2.1.0 bis V2.3.0 sind in deutscher Sprache, die der V2.6.0 in englischer Sprache. V2.4.0 und V2.5.0 haben keinen eigenen Schaltplan als PDF; ihre Schaltung ist dieselbe wie in der V2.3.0.
+- Die Schaltplan-PDF der V2.1.0 bis V2.3.0 sind in deutscher Sprache, die der V2.6.0 und der V2.6.1 in englischer Sprache. V2.4.0 und V2.5.0 haben keinen eigenen Schaltplan als PDF; ihre Schaltung ist dieselbe wie in der V2.3.0.
 
 </details>
 
@@ -274,7 +276,7 @@ Jeder Fassungsordner enthält einen Ordner `firmware` mit den WLED-Build-Einstel
 <details>
 <summary><b>Offene Punkte</b></summary>
 
-Die offenen Punkte stehen auf der [Seite der V2.6.0](V2.6.0/README.md#deutsch).
+Die Grenzen der neuesten Fassung stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch).
 
 </details>
 
