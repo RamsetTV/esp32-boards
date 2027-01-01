@@ -61,7 +61,7 @@ V1.4.0 is a revision of the [Thread Border Router](../README.md). It is based on
 | Design rules (DRC) | ✅ | Board bring-up | ❌ |
 | Schematic / PCB cross-check | ✅ | Firmware test | ❌ |
 | Datasheet check <sub><sup>*1</sup></sub> | ✅ | Voltage / current measurement | ❌ |
-| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ❌ | Temperature measurement | ❌ |
+| PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) | ❌ | Enclosure test / fit check | ❌ |
 | Thermal calculation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Thermal simulation | ❌ | | |
@@ -73,7 +73,7 @@ V1.4.0 is a revision of the [Thread Border Router](../README.md). It is based on
 
 <sub>✅ verified · ⚠️ with limitations, see the note · ❌ pending</sub><br>
 <sub>*1 Done for V1.3.0. Circuit and parts are the same in this revision.</sub><br>
-<sub>*2 Pending for this revision. The limits stated by JLCPCB were checked directly in the Gerber files of this revision, without findings; the DFM check on the page of JLCPCB has not been run. That check last ran with the Gerber files of V1.3.0. Since then the RJ45 socket J3 with the tracks, vias and copper areas around it and the printed revision number have changed.</sub><br>
+<sub>*2 Checked on 2027-01-01 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation. The check page always calculates with 1 oz copper outside and 0.5 oz inside, which matches this board. The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. At one place the check page reports a distance although there is no copper at the measuring point; the limits are met there.</sub><br>
 <sub>*3 Calculated for V1.3.0; circuit and parts are the same, the calculation was not repeated for the new position of the RJ45 socket. Calculated for 45 °C air inside the enclosure. All parts stay at least 15 K below their limit when Ethernet is used and Wi-Fi is off. With Power over Ethernet and Wi-Fi at the same time, the PoE module reaches 70.7 °C and exceeds this limit of 70 °C; the Ethernet build of the firmware switches Wi-Fi off. The values are calculated, not measured.</sub>
 
 </details>
@@ -203,7 +203,7 @@ Die V1.4.0 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). S
 | Entwurfsregeln (DRC) | ✅ | Platine aufgebaut und in Betrieb genommen | ❌ |
 | Gegenprüfung Schaltplan / Platine | ✅ | Firmwaretest | ❌ |
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ✅ | Messung Spannungen / Ströme | ❌ |
-| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ❌ | Messung Temperatur | ❌ |
+| Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) | ❌ | Gehäusetest / Passformprüfung | ❌ |
 | Wärmekalkulation <sub><sup>*3</sup></sub> | ⚠️ | | |
 | Temperatursimulation | ❌ | | |
@@ -215,7 +215,7 @@ Die V1.4.0 ist eine Fassung des [Thread Border Routers](../README.md#deutsch). S
 
 <sub>✅ kontrolliert · ⚠️ mit Einschränkung, siehe Fußnote · ❌ ausstehend</sub><br>
 <sub>*1 Ausgeführt für die V1.3.0. Schaltung und Bauteile sind in dieser Fassung dieselben.</sub><br>
-<sub>*2 Für diese Fassung noch ausstehend. Die von JLCPCB genannten Grenzwerte sind direkt an den Gerber-Dateien dieser Fassung geprüft, ohne Befund; die DFM-Prüfung auf der Seite von JLCPCB ist nicht gelaufen. Zuletzt lief sie mit den Gerber-Dateien der V1.3.0. Seither geändert sind die RJ45-Buchse J3 mit den Leiterbahnen, Vias und Kupferflächen in ihrer Umgebung und die gedruckte Fassungsnummer.</sub><br>
+<sub>*2 Geprüft am 01.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung. Die Prüfseite rechnet immer mit 1 oz Kupfer außen und 0,5 oz innen, das entspricht dieser Platine. Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. An einer Stelle meldet die Prüfseite einen Abstand, obwohl am Messpunkt kein Kupfer liegt; die Grenzwerte sind dort eingehalten.</sub><br>
 <sub>*3 Gerechnet für die V1.3.0; Schaltung und Bauteile sind dieselben, für die neue Lage der RJ45-Buchse wurde die Rechnung nicht wiederholt. Gerechnet mit 45 °C Luft im Gehäuse. Alle Bauteile bleiben mindestens 15 K unter ihrer Grenze, wenn Ethernet benutzt wird und das WLAN aus ist. Mit Power over Ethernet und WLAN zugleich erreicht das PoE-Modul 70,7 °C und überschreitet diese Grenze von 70 °C; die Ethernet-Fassung der Firmware schaltet das WLAN aus. Die Werte sind gerechnet, nicht gemessen.</sub>
 
 </details>
