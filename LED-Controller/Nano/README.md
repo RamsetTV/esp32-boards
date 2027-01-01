@@ -13,16 +13,16 @@ The LED-Controller Nano controls one addressable LED strip with a supply voltage
 
 <table>
 <tr><th>Revision</th><th>Date</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.5/README.md">V2.6.5</a></td><td align="center">2026‑12‑31</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Files:</b> <a href="V2.6.5/schematic/">Schematic</a> · <a href="V2.6.5/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.5/firmware/README.md">Firmware</a> · <a href="V2.6.5/enclosure/README.md">Enclosure</a></td></tr>
+<tr><td align="center"><a href="V2.6.6/README.md">V2.6.6</a></td><td align="center">2027‑01‑01</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Files:</b> <a href="V2.6.6/schematic/">Schematic</a> · <a href="V2.6.6/manufacturing/README.md">Manufacturing data</a> · <a href="V2.6.6/firmware/README.md">Firmware</a> · <a href="V2.6.6/enclosure/README.md">Enclosure</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Nano_V2.6.5_3d.png" alt="3D view of the LED-Controller Nano V2.6.5" width="480">
+<img src="../images/LED-Controller-Nano_V2.6.6_3d.png" alt="3D view of the LED-Controller Nano V2.6.6" width="480">
 
 <details>
 <summary><b>Origin of the pictures</b></summary>
 
-*Revision V2.6.5 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
+*Revision V2.6.6 (design). 3D view, rendered from the Gerber, BOM and placement files of this revision. Part models: KiCad library (kicad-packages3D, CC BY-SA 4.0 with the KiCad design exception) and simple bodies drawn from the datasheets.*
 
 </details>
 
@@ -71,6 +71,7 @@ Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links
 | [V2.6.3](V2.6.3/README.md) | 2026‑12‑27 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6.0), enclosure (as in V2.6.0), schematic | guide holes of the USB-C connector corrected; overlapping copper areas; no print on pads; circuit and parts as in V2.6.2 |
 | [V2.6.4](V2.6.4/README.md) | 2026‑12‑28 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images, enclosure (as in V2.6.0), schematic | fuse value 4 A on the board, current limit of WLED preset to 3 A; logo centred on the bottom side; circuit, parts and copper as in V2.6.3 |
 | [V2.6.5](V2.6.5/README.md) | 2026‑12‑31 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6.4), enclosure, schematic | 5 V regulator for up to 60 V, diodes for 60 V and input capacitors for 100 V, so that the board can be connected to a 24 V supply that is already switched on; capacitors C10 and C11 closer to the regulator; enclosure with a lower sill and a stepped joint in the corners |
+| [V2.6.6](V2.6.6/README.md) | 2027‑01‑01 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | manufacturing data for JLCPCB and for other manufacturers, assembly drawing, firmware settings and firmware images (as in V2.6.5), enclosure (as in V2.6.5), schematic | the electronics are supplied behind the fuse F1 |
 
 <table>
 <tr><td colspan="4"><b>Status marks</b></td></tr>
@@ -82,12 +83,12 @@ Revision V2.6.0 is named V2.6 on the board, in the schematics and in older links
 </tr>
 </table>
 
-V2.6.5 is the current revision. It has a 5 V regulator, diodes and capacitors with higher voltage ratings, so that the board can be connected to a 24 V supply that is already switched on. V2.6.4 differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1.
+V2.6.6 is the current revision. Its fuse F1 also protects the electronics of the board. V2.6.5 has a 5 V regulator, diodes and capacitors with higher voltage ratings, so that the board can be connected to a 24 V supply that is already switched on. V2.6.4 differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1.
 
 <details>
 <summary><b>Notes on the revisions</b></summary>
 
-V2.6.5 is the current revision. It has a 5 V regulator, diodes and capacitors with higher voltage ratings, so that the board can be connected to a 24 V supply that is already switched on. V2.6.4 differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6.0 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6.0 differs from V2.5.0 only in the text printed on the board and in the pads of J1 and J3.
+V2.6.6 is the current revision. Its fuse F1 also protects the electronics of the board. V2.6.5 has a 5 V regulator, diodes and capacitors with higher voltage ratings, so that the board can be connected to a 24 V supply that is already switched on. V2.6.4 differs from V2.6.3 in the print (fuse value 4 A, logo centred) and in the presettings of the firmware (current limit of WLED 3 A). V2.6.3 corrects the guide holes of the USB-C connector, some copper areas and the print; circuit and parts are those of V2.6.1. V2.6.2 differs from V2.6.1 only in the printed text; the changes from V2.6.0 are listed on the [page of V2.6.1](V2.6.1/README.md). V2.6.0 differs from V2.5.0 only in the text printed on the board and in the pads of J1 and J3.
 
 </details>
 
@@ -134,16 +135,16 @@ Der LED-Controller Nano steuert einen adressierbaren LED-Streifen mit einer Vers
 
 <table>
 <tr><th>Fassung</th><th>Datum</th><th>Status</th></tr>
-<tr><td align="center"><a href="V2.6.5/README.md#deutsch">V2.6.5</a></td><td align="center">31.12.2026</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
-<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.5/schematic/">Schaltplan</a> · <a href="V2.6.5/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.5/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.5/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
+<tr><td align="center"><a href="V2.6.6/README.md#deutsch">V2.6.6</a></td><td align="center">01.01.2027</td><td align="center"><img src="../../images/status/design.svg" height="20" alt="DESIGN"></td></tr>
+<tr><td colspan="3"><b>Dateien:</b> <a href="V2.6.6/schematic/">Schaltplan</a> · <a href="V2.6.6/manufacturing/README.md#deutsch">Fertigungsdaten</a> · <a href="V2.6.6/firmware/README.md#deutsch">Firmware</a> · <a href="V2.6.6/enclosure/README.md#deutsch">Gehäuse</a></td></tr>
 </table>
 
-<img src="../images/LED-Controller-Nano_V2.6.5_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.5" width="480">
+<img src="../images/LED-Controller-Nano_V2.6.6_3d.png" alt="3D-Ansicht des LED-Controllers Nano V2.6.6" width="480">
 
 <details>
 <summary><b>Herkunft der Bilder</b></summary>
 
-*Fassung V2.6.5 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
+*Fassung V2.6.6 (Entwurf). 3D-Ansicht, gerendert aus den Gerber-, Stücklisten- und Bestückungsdateien dieser Fassung. Bauteilmodelle: KiCad-Bibliothek (kicad-packages3D, CC BY-SA 4.0 mit der KiCad-Ausnahme für Designs) und einfache Körper nach Datenblatt.*
 
 </details>
 
@@ -192,6 +193,7 @@ Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 | [V2.6.3](V2.6.3/README.md#deutsch) | 27.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6.0), Gehäuse (wie V2.6.0), Schaltplan | Führungslöcher der USB-C-Buchse berichtigt; überdeckte Kupferflächen; kein Aufdruck auf Pads; Schaltung und Bauteile wie bei der V2.6.2 |
 | [V2.6.4](V2.6.4/README.md#deutsch) | 28.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images, Gehäuse (wie V2.6.0), Schaltplan | Sicherungswert 4 A auf der Platine, Stromgrenze von WLED auf 3 A voreingestellt; Logo auf der Unterseite mittig; Schaltung, Bauteile und Kupfer wie bei der V2.6.3 |
 | [V2.6.5](V2.6.5/README.md#deutsch) | 31.12.2026 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6.4), Gehäuse, Schaltplan | 5-V-Regler bis 60 V, Dioden für 60 V und Eingangskondensatoren für 100 V, damit die Platine an ein schon eingeschaltetes 24-V-Netzteil angeschlossen werden kann; Kondensatoren C10 und C11 näher am Regler; Gehäuse mit niedrigerer Schwelle und einer Stufe in der Fuge an den Ecken |
+| [V2.6.6](V2.6.6/README.md#deutsch) | 01.01.2027 | <img src="../../images/status/design.svg" height="20" alt="DESIGN"> | Fertigungsdaten für JLCPCB und für andere Hersteller, Bestückungsplan, Firmware-Einstellungen und Firmware-Images (wie V2.6.5), Gehäuse (wie V2.6.5), Schaltplan | die Elektronik wird hinter der Sicherung F1 versorgt |
 
 <table>
 <tr><td colspan="4"><b>Statusmarken</b></td></tr>
@@ -203,12 +205,12 @@ Die Fassung V2.6.0 ist auf der Platine, in den Schaltplänen und in älteren Lin
 </tr>
 </table>
 
-V2.6.5 ist die aktuelle Fassung. Sie hat einen 5-V-Regler, Dioden und Kondensatoren für höhere Spannungen, damit die Platine an ein schon eingeschaltetes 24-V-Netzteil angeschlossen werden kann. Die V2.6.4 unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1.
+V2.6.6 ist die aktuelle Fassung. Bei ihr schützt die Sicherung F1 auch die Elektronik der Platine. Die V2.6.5 hat einen 5-V-Regler, Dioden und Kondensatoren für höhere Spannungen, damit die Platine an ein schon eingeschaltetes 24-V-Netzteil angeschlossen werden kann. Die V2.6.4 unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1.
 
 <details>
 <summary><b>Hinweise zu den Fassungen</b></summary>
 
-V2.6.5 ist die aktuelle Fassung. Sie hat einen 5-V-Regler, Dioden und Kondensatoren für höhere Spannungen, damit die Platine an ein schon eingeschaltetes 24-V-Netzteil angeschlossen werden kann. Die V2.6.4 unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6.0 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6.0 unterscheidet sich von der V2.5.0 nur im Aufdruck auf der Platine und in den Pads von J1 und J3.
+V2.6.6 ist die aktuelle Fassung. Bei ihr schützt die Sicherung F1 auch die Elektronik der Platine. Die V2.6.5 hat einen 5-V-Regler, Dioden und Kondensatoren für höhere Spannungen, damit die Platine an ein schon eingeschaltetes 24-V-Netzteil angeschlossen werden kann. Die V2.6.4 unterscheidet sich von der V2.6.3 im Aufdruck (Sicherungswert 4 A, Logo mittig) und in den Voreinstellungen der Firmware (Stromgrenze von WLED 3 A). Die V2.6.3 berichtigt die Führungslöcher der USB-C-Buchse, einige Kupferflächen und den Aufdruck; Schaltung und Bauteile sind die der V2.6.1. Die V2.6.2 unterscheidet sich von der V2.6.1 nur im Aufdruck; die Änderungen gegenüber der V2.6.0 stehen auf der [Seite der V2.6.1](V2.6.1/README.md#deutsch). Die V2.6.0 unterscheidet sich von der V2.5.0 nur im Aufdruck auf der Platine und in den Pads von J1 und J3.
 
 </details>
 

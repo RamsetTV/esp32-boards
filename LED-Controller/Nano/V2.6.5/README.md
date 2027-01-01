@@ -7,6 +7,8 @@
 V2.6.5 is a revision of the [LED-Controller Nano](../README.md) with a soldered ESP32-C3 module (ESP32-C3-MINI-1-H4X). It is based on [V2.6.4](../V2.6.4/README.md). Date of the revision: 2026-12-31.
 
 > [!WARNING]
+> **Replaced by [V2.6.6](../V2.6.6/README.md).** In V2.6.5 the fuse F1 protects only the LED output; the 3.3 V and 5 V supply and the protection diode are connected before it.
+>
 > **Status: design.** The information on this page describes the design. The automatic checks do not prove that the board works.
 
 <table>
@@ -56,8 +58,9 @@ V2.6.5 is a revision of the [LED-Controller Nano](../README.md) with a soldered 
 <a name="known-issues" id="known-issues"></a>
 
 <details>
-<summary><b>Known issues and limits of this revision (2)</b></summary>
+<summary><b>Known issues and limits of this revision (3)</b></summary>
 
+- **Fuse F1:** the fuse protects only the LED output. A short circuit in the electronics is switched off only by the power supply. This is changed in [V2.6.6](../V2.6.6/README.md).
 - **Inductor L1:** the solder pads are completely under the body of the part. The part cannot be soldered with a soldering iron. Hot air is required. Whether an assembly service has this inductor in stock has not been checked.
 - **No buffer capacitor:** the board has no electrolytic capacitor at the input. For a long LED strip, a capacitor of 470 to 1000 µF is recommended directly at the start of the strip.
 
@@ -152,6 +155,8 @@ Die V2.6.5 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 
 > **⚠️ Warnung**
 >
+> **Ersetzt durch die [V2.6.6](../V2.6.6/README.md#deutsch).** Bei der V2.6.5 schützt die Sicherung F1 nur den LED-Ausgang; die 3,3-V- und die 5-V-Versorgung und die Schutzdiode liegen davor.
+>
 > **Status: Entwurf.** Die Angaben auf dieser Seite beschreiben den Entwurf. Die automatischen Prüfungen beweisen nicht, dass die Platine funktioniert.
 
 <table>
@@ -201,8 +206,9 @@ Die V2.6.5 ist eine Fassung des [LED-Controllers Nano](../README.md#deutsch) mit
 <a name="bekannte-fehler" id="bekannte-fehler"></a>
 
 <details>
-<summary><b>Bekannte Fehler und Grenzen dieser Fassung (2)</b></summary>
+<summary><b>Bekannte Fehler und Grenzen dieser Fassung (3)</b></summary>
 
+- **Sicherung F1:** Die Sicherung schützt nur den LED-Ausgang. Einen Kurzschluss in der Elektronik schaltet nur das Netzteil ab. Das ist in der [V2.6.6](../V2.6.6/README.md#deutsch) geändert.
 - **Spule L1:** Die Lötflächen liegen vollständig unter dem Gehäuse des Bauteils. Das Bauteil lässt sich nicht mit einem Lötkolben löten. Dafür ist Heißluft erforderlich. Ob ein Bestückungsdienst diese Spule vorrätig hat, ist nicht geprüft.
 - **Kein Pufferkondensator:** Die Platine hat keinen Elektrolytkondensator am Eingang. Für einen langen LED-Streifen wird ein Kondensator von 470 bis 1000 µF direkt am Anfang des Streifens empfohlen.
 
