@@ -274,6 +274,7 @@ The files of this board are licensed under CC BY-NC-SA 4.0. The licence text is 
 This project is privately funded. Donations are used to manufacture and test the prototypes. Any support is voluntary.
 
 <p>
+  <a href="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen"><img src="../../images/donate_gofundme.png" height="38" alt="Donate on GoFundMe"></a>
   <a href="https://ko-fi.com/ramset"><img src="../../images/donate_kofi.png" height="38" alt="Support on Ko-fi"></a>
   <a href="https://www.paypal.com/paypalme/Ramset2020"><img src="../../images/donate_paypal.png" height="38" alt="PayPal"></a>
 </p>
@@ -558,6 +559,7 @@ Die Dateien dieser Platine stehen unter CC BY-NC-SA 4.0. Der Lizenztext steht in
 Dieses Projekt ist privat finanziert. Spenden dienen dazu, die Prototypen fertigen zu lassen und zu testen. Jede Unterstützung ist freiwillig.
 
 <p>
+  <a href="https://www.gofundme.com/f/platinen-furs-smart-home-prototypen-bauen-und-testen"><img src="../../images/donate_gofundme_de.png" height="38" alt="Spenden auf GoFundMe"></a>
   <a href="https://ko-fi.com/ramset"><img src="../../images/donate_kofi_de.png" height="38" alt="Unterstützen auf Ko-fi"></a>
   <a href="https://www.paypal.com/paypalme/Ramset2020"><img src="../../images/donate_paypal.png" height="38" alt="PayPal"></a>
 </p>
