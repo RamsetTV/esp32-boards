@@ -181,6 +181,11 @@ The board needs 5 V that are also present while the computer is switched off. On
 | USB-C | J3 to a 5 V supply | independent of the computer |
 
 - **Adapter:** it is plugged between the 24-pin cable and the mainboard and leads out +5VSB (violet wire) and GND (black wire). One example is the Aqua Computer 53047. I have not tried it. The pitch of its plug is not confirmed; for this reason the board has both a pin header and a screw terminal. The high current of the mainboard stays in the adapter.
+
+  <img src="../images/PC-Switch_V1.0.0_wiring_en.png" alt="Drawing: 24-pin adapter between the power supply unit and the mainboard, violet and black wire to J2 of the PC-Switch, J4 to the case, J5 to the mainboard" width="720">
+
+  *Own simplified drawing, not a photo. J1 can be used instead of J2. The antenna is not shown.*
+
 - **Internal USB:** the setting "ErP" or "ErP Ready" in the BIOS must be **off**, otherwise many mainboards switch off the USB supply. Test before the installation: the computer is shut down, and a USB lamp is connected to a front socket of the same header. If it lights up, this way works. The board takes its supply only from pin 1 and is not a USB device for the computer.
 - SATA and Molex connectors are not suitable. They carry no voltage while the computer is off.
 
@@ -460,6 +465,11 @@ Die Platine braucht 5 V, die auch bei ausgeschaltetem Computer anliegen. Einer v
 | USB-C | J3 an eine 5-V-Versorgung | unabhängig vom Computer |
 
 - **Adapter:** Er wird zwischen das 24-polige Kabel und das Mainboard gesteckt und führt +5VSB (violette Leitung) und GND (schwarze Leitung) heraus. Ein Beispiel ist der Aqua Computer 53047. Ich habe ihn nicht erprobt. Das Rastermaß seines Steckers ist nicht belegt; deshalb hat die Platine eine Stiftleiste und eine Schraubklemme. Der hohe Strom des Mainboards bleibt im Adapter.
+
+  <img src="../images/PC-Switch_V1.0.0_wiring_de.png" alt="Zeichnung: 24-poliger Adapter zwischen Netzteil und Mainboard, violette und schwarze Leitung an J2 des PC-Switch, J4 zum Gehäuse, J5 zum Mainboard" width="720">
+
+  *Eigene vereinfachte Zeichnung, kein Foto. Statt J2 kann J1 verwendet werden. Die Antenne ist nicht gezeigt.*
+
 - **Interner USB:** Die Einstellung „ErP“ oder „ErP Ready“ im BIOS muss **aus** sein, sonst schalten viele Mainboards die USB-Versorgung ab. Prüfung vor dem Einbau: Der Computer wird heruntergefahren, und an eine Frontbuchse desselben Anschlusses kommt eine USB-Lampe. Leuchtet sie, funktioniert dieser Weg. Die Platine entnimmt ihre Versorgung nur an Stift 1 und ist für den Computer kein USB-Gerät.
 - SATA- und Molex-Stecker sind nicht geeignet. Sie sind bei ausgeschaltetem Computer spannungslos.
 
