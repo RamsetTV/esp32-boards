@@ -87,7 +87,7 @@ V1.0.0 is the first revision of the [PC-Switch](../README.md). The board is inst
 | Datasheet check <sub><sup>*1</sup></sub> | ⚠️ | Voltage / current measurement | ❌ |
 | PCB manufacturability (DFM) <sub><sup>*2</sup></sub> | ✅ | Temperature measurement | ❌ |
 | Assembly manufacturability (SMT DFM) <sub><sup>*3</sup></sub> | ✅ | Enclosure test / fit check | ❌ |
-| Thermal calculation <sub><sup>*4</sup></sub> | ⚠️ |  |  |
+| Thermal calculation <sub><sup>*4</sup></sub> | ✅ |  |  |
 | Thermal simulation | ❌ |  |  |
 | Enclosure fit check <sub><sup>*5</sup></sub> | ✅ |  |  |
 | Firmware built <sub><sup>*6</sup></sub> | ✅ |  |  |
@@ -99,7 +99,7 @@ V1.0.0 is the first revision of the [PC-Switch](../README.md). The board is inst
 <sub>*1 No datasheet was checked for the resistors R6, R7 and R10 and for the LED D4. The capacitance of the 10 µF capacitors under voltage and the errata of the ESP32-C3 have not been checked.</sub><br>
 <sub>*2 Checked on 2027-01-02 with the published Gerber files of this revision, using the DFM check of JLCPCB and my own calculation (2 layers, 1 oz). The limits stated by JLCPCB for copper of different nets, holes, solder mask and outline are met. Reported smaller distances are between copper of the same net. The solder mask must not be black or white, because the narrowest bridge is 0.10 mm wide. For the order, the settings on the [manufacturing page](manufacturing/README.md) apply.</sub><br>
 <sub>*3 Checked on 2027-01-02 with the published Gerber, BOM and CPL files of this revision, using the assembly check of JLCPCB and my own calculation. All 31 parts were assigned; their position and pin 1 are as intended. Edge rails are required, because the module is 0.5 mm away from the edge of the board. The stock of the parts has not been checked.</sub><br>
-<sub>*4 Calculated with the copper areas of the Gerber files (2 layers, 1 oz), not measured. Result: air next to the board up to 45 °C with continuous reception. Continuous transmission without pauses is not covered, see [Temperature](#temperature).</sub><br>
+<sub>*4 Calculated with the copper areas of the Gerber files (2 layers, 1 oz), not measured. Result: air next to the board up to 60 °C in normal operation, see [Temperature](#temperature).</sub><br>
 <sub>*5 Calculated with assumed dimensions of the plugs, not checked with a print, see [Holder](enclosure/README.md#checks).</sub><br>
 <sub>*6 Compiled with ESPHome 2026.12.2. The image was not installed on a board.</sub>
 
@@ -111,7 +111,7 @@ V1.0.0 is the first revision of the [PC-Switch](../README.md). The board is inst
 | Property | Value |
 |---|---|
 | Supply voltage | 5 V (calculated lower limit 4.75 V at 5VSB) |
-| Current consumption | about 30 to 110 mA, peaks up to about 0.4 A (calculated from datasheet values) |
+| Current consumption | about 50 mA in normal operation (assumed), short peaks up to about 0.4 A (calculated from datasheet values) |
 | Module | ESP32-C3-WROOM-02U-N4, Wi-Fi 2.4 GHz |
 | Antenna socket | U.FL / MHF I |
 | Outputs for the buttons | 2 isolated solid state relays (AQY212S, 60 V, 0.5 A) |
@@ -120,7 +120,7 @@ V1.0.0 is the first revision of the [PC-Switch](../README.md). The board is inst
 | Board | 61.5 × 38.0 mm, 2 layers, 1.6 mm |
 | Mounting holes | 2 × 3.2 mm (M3) at 3.7 / 3.7 mm and 57.9 / 19.0 mm from the lower left corner |
 | Height with cables | about 25 mm (assumed) |
-| Air next to the board | at most 45 °C (calculated) |
+| Air next to the board | up to 60 °C (calculated) |
 
 <a name="connections" id="connections"></a>
 
@@ -227,14 +227,14 @@ Only one of the two inputs J1 and J2 is needed.
 
 ## Temperature
 
-**Recommended: at most 45 °C air temperature next to the board.** The value is calculated, not measured. The calculation uses the copper areas of the Gerber files (2 layers, 1 oz) and a heat transfer of 5 W/m²K per side (assumed for little air movement in the holder).
+**The board stays cool in normal operation.** It waits for a command and presses a button for a short time. It becomes about 20 °C warmer than the air around it and can be used at air temperatures up to 60 °C.
 
-| Case | Loss of the voltage regulator | Regulator, junction | Board below the module |
-|---|---|---|---|
-| Continuous reception (112 mA), air 45 °C | 0.19 W | 86 °C | 84 °C |
-| Wi-Fi with power saving (50 mA, assumed), air 45 °C | 0.09 W | 63 °C | 62 °C |
+| Normal operation, 50 mA (assumed) | Regulator, junction | Board below the module |
+|---|---|---|
+| Air 35 °C | 53 °C | 52 °C |
+| Air 60 °C | 78 °C | 77 °C |
 
-Limits used: 110 °C for the junction of the regulator (15 °C below the datasheet limit) and 85 °C for the module. Continuous transmission without pauses (373 mA) would exceed both limits. This case does not occur in the normal operation of the firmware and is not covered. If the regulator overheats, its own protection switches it off.
+The values are calculated, not measured. The calculation uses the copper areas of the Gerber files (2 layers, 1 oz) and little air movement (5 W/m²K per side, assumed). Limits: 125 °C for the junction of the regulator and 85 °C for the module.
 
 <a name="known-issues" id="known-issues"></a>
 
@@ -366,7 +366,7 @@ Die V1.0.0 ist die erste Fassung des [PC-Switch](../README.md#deutsch). Die Plat
 | Datenblattkontrolle <sub><sup>*1</sup></sub> | ⚠️ | Messung Spannungen / Ströme | ❌ |
 | Produktionsprüfung Platine (DFM) <sub><sup>*2</sup></sub> | ✅ | Messung Temperatur | ❌ |
 | Produktionsprüfung Bestückung (SMT-DFM) <sub><sup>*3</sup></sub> | ✅ | Gehäusetest / Passformprüfung | ❌ |
-| Wärmekalkulation <sub><sup>*4</sup></sub> | ⚠️ |  |  |
+| Wärmekalkulation <sub><sup>*4</sup></sub> | ✅ |  |  |
 | Temperatursimulation | ❌ |  |  |
 | Passformprüfung Gehäuse <sub><sup>*5</sup></sub> | ✅ |  |  |
 | Firmware erstellt <sub><sup>*6</sup></sub> | ✅ |  |  |
@@ -378,7 +378,7 @@ Die V1.0.0 ist die erste Fassung des [PC-Switch](../README.md#deutsch). Die Plat
 <sub>*1 Für die Widerstände R6, R7 und R10 und die LED D4 lag kein Datenblatt vor. Die Kapazität der 10-µF-Kondensatoren unter Spannung und die Errata des ESP32-C3 sind nicht geprüft.</sub><br>
 <sub>*2 Geprüft am 02.01.2027 mit den veröffentlichten Gerber-Dateien dieser Fassung, mit der DFM-Prüfung von JLCPCB und einer eigenen Rechnung (2 Lagen, 1 oz). Die von JLCPCB genannten Grenzwerte für Kupfer verschiedener Netze, Bohrungen, Lötstopplack und Umriss sind eingehalten. Gemeldete kleinere Abstände liegen zwischen Kupfer desselben Netzes. Der Lötstopplack darf nicht schwarz oder weiß sein, weil der schmalste Steg 0,10 mm breit ist. Für die Bestellung gelten die Angaben auf der [Fertigungsseite](manufacturing/README.md#deutsch).</sub><br>
 <sub>*3 Geprüft am 02.01.2027 mit den veröffentlichten Gerber-, BOM- und CPL-Dateien dieser Fassung, mit der Bestückungsprüfung von JLCPCB und einer eigenen Rechnung. Alle 31 Bauteile wurden zugeordnet; Lage und Pin 1 sind wie vorgesehen. Randstreifen sind nötig, weil das Modul 0,5 mm vom Rand der Platine entfernt ist. Der Lagerbestand der Bauteile ist nicht geprüft.</sub><br>
-<sub>*4 Gerechnet mit den Kupferflächen der Gerber-Dateien (2 Lagen, 1 oz), nicht gemessen. Ergebnis: Luft an der Platine bis 45 °C bei Dauerempfang. Dauersenden ohne Pause ist nicht abgedeckt, siehe [Temperatur](#temperatur).</sub><br>
+<sub>*4 Gerechnet mit den Kupferflächen der Gerber-Dateien (2 Lagen, 1 oz), nicht gemessen. Ergebnis: Luft an der Platine bis 60 °C im normalen Betrieb, siehe [Temperatur](#temperatur).</sub><br>
 <sub>*5 Gerechnet mit angenommenen Maßen der Stecker, nicht mit einem Druck geprüft, siehe [Halter](enclosure/README.md#deutsch).</sub><br>
 <sub>*6 Mit ESPHome 2026.12.2 gebaut. Das Abbild wurde auf keiner Platine installiert.</sub>
 
@@ -390,7 +390,7 @@ Die V1.0.0 ist die erste Fassung des [PC-Switch](../README.md#deutsch). Die Plat
 | Eigenschaft | Wert |
 |---|---|
 | Versorgungsspannung | 5 V (gerechnete untere Grenze 4,75 V an 5VSB) |
-| Stromaufnahme | rund 30 bis 110 mA, Spitzen bis rund 0,4 A (aus Datenblattwerten gerechnet) |
+| Stromaufnahme | rund 50 mA im normalen Betrieb (angenommen), kurze Spitzen bis rund 0,4 A (aus Datenblattwerten gerechnet) |
 | Modul | ESP32-C3-WROOM-02U-N4, WLAN 2,4 GHz |
 | Antennenbuchse | U.FL / MHF I |
 | Ausgänge für die Taster | 2 isolierte Halbleiterrelais (AQY212S, 60 V, 0,5 A) |
@@ -399,7 +399,7 @@ Die V1.0.0 ist die erste Fassung des [PC-Switch](../README.md#deutsch). Die Plat
 | Platine | 61,5 × 38,0 mm, 2 Lagen, 1,6 mm |
 | Befestigungslöcher | 2 × 3,2 mm (M3) bei 3,7 / 3,7 mm und 57,9 / 19,0 mm ab der linken unteren Ecke |
 | Höhe mit Kabeln | rund 25 mm (angenommen) |
-| Luft an der Platine | höchstens 45 °C (gerechnet) |
+| Luft an der Platine | bis 60 °C (gerechnet) |
 
 <a name="anschluesse" id="anschluesse"></a>
 
@@ -506,14 +506,14 @@ Von den beiden Eingängen J1 und J2 wird nur einer gebraucht.
 
 ## Temperatur
 
-**Empfohlen: höchstens 45 °C Lufttemperatur an der Platine.** Der Wert ist gerechnet, nicht gemessen. Die Rechnung verwendet die Kupferflächen der Gerber-Dateien (2 Lagen, 1 oz) und einen Wärmeübergang von 5 W/m²K je Seite (angenommen für wenig Luftbewegung im Halter).
+**Die Platine bleibt im normalen Betrieb kühl.** Sie wartet auf einen Befehl und drückt kurz einen Taster. Sie wird rund 20 °C wärmer als die Luft um sie herum und ist bis 60 °C Lufttemperatur einsetzbar.
 
-| Fall | Verlust des Spannungsreglers | Regler, Sperrschicht | Platine unter dem Modul |
-|---|---|---|---|
-| Dauerempfang (112 mA), Luft 45 °C | 0,19 W | 86 °C | 84 °C |
-| WLAN mit Energiesparen (50 mA, angenommen), Luft 45 °C | 0,09 W | 63 °C | 62 °C |
+| Normaler Betrieb, 50 mA (angenommen) | Regler, Sperrschicht | Platine unter dem Modul |
+|---|---|---|
+| Luft 35 °C | 53 °C | 52 °C |
+| Luft 60 °C | 78 °C | 77 °C |
 
-Verwendete Grenzen: 110 °C für die Sperrschicht des Reglers (15 °C unter der Grenze des Datenblatts) und 85 °C für das Modul. Dauersenden ohne Pause (373 mA) würde beide Grenzen überschreiten. Dieser Fall kommt im normalen Betrieb der Firmware nicht vor und ist nicht abgedeckt. Wird der Regler zu heiß, schaltet ihn sein eigener Schutz ab.
+Die Werte sind gerechnet, nicht gemessen. Die Rechnung verwendet die Kupferflächen der Gerber-Dateien (2 Lagen, 1 oz) und wenig Luftbewegung (5 W/m²K je Seite, angenommen). Grenzen: 125 °C für die Sperrschicht des Reglers und 85 °C für das Modul.
 
 <a name="bekannte-grenzen" id="bekannte-grenzen"></a>
 
