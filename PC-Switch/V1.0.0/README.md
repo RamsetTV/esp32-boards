@@ -139,12 +139,19 @@ The front side with the USB-C connector points towards the viewer. Pin 1 of each
 | J7 | internal USB 2.0, to the mainboard |
 | SW1 / SW2 | RESET / BOOT of the board (not of the computer) |
 
+<table>
+<tr>
+<td valign="top">
+
 **J1 and J2 (5VSB)**
 
 | Pin | Signal |
 |:---:|---|
 | 1 | GND |
 | 2 | +5 V (5VSB) |
+
+</td>
+<td valign="top">
 
 **J4 and J5 (front panel, assignment according to Intel)**
 
@@ -156,6 +163,9 @@ The front side with the USB-C connector points towards the viewer. Pin 1 of each
 | 7 | Reset (+) | 8 | Power button (−) |
 | 9 | not connected | 10 | coding, pin pulled out |
 
+</td>
+<td valign="top">
+
 **J6 and J7 (internal USB 2.0)**
 
 | Pin | Signal | Pin | Signal |
@@ -165,6 +175,10 @@ The front side with the USB-C connector points towards the viewer. Pin 1 of each
 | 5 | D+, port 1 | 6 | D+, port 2 |
 | 7 | GND | 8 | GND |
 | 9 | coding, pin pulled out | 10 | connected through |
+
+</td>
+</tr>
+</table>
 
 J4 and J5 are connected 1:1, and so are J6 and J7. Mainboards with a different assignment are connected with single wires.
 
@@ -424,12 +438,19 @@ Die Seite mit der USB-C-Buchse zeigt zum Betrachter. Stift 1 jedes Anschlusses i
 | J7 | interner USB 2.0, zum Mainboard |
 | SW1 / SW2 | RESET / BOOT der Platine (nicht des Computers) |
 
+<table>
+<tr>
+<td valign="top">
+
 **J1 und J2 (5VSB)**
 
 | Stift | Signal |
 |:---:|---|
 | 1 | GND |
 | 2 | +5 V (5VSB) |
+
+</td>
+<td valign="top">
 
 **J4 und J5 (Frontanschluss, Belegung nach Intel)**
 
@@ -441,6 +462,9 @@ Die Seite mit der USB-C-Buchse zeigt zum Betrachter. Stift 1 jedes Anschlusses i
 | 7 | Reset (+) | 8 | Ein-Taster (−) |
 | 9 | nicht verbunden | 10 | Codierung, Stift gezogen |
 
+</td>
+<td valign="top">
+
 **J6 und J7 (interner USB 2.0)**
 
 | Stift | Signal | Stift | Signal |
@@ -450,6 +474,10 @@ Die Seite mit der USB-C-Buchse zeigt zum Betrachter. Stift 1 jedes Anschlusses i
 | 5 | D+, Anschluss 1 | 6 | D+, Anschluss 2 |
 | 7 | GND | 8 | GND |
 | 9 | Codierung, Stift gezogen | 10 | durchverbunden |
+
+</td>
+</tr>
+</table>
 
 J4 und J5 sind 1:1 verbunden, ebenso J6 und J7. Mainboards mit anderer Belegung werden mit einzelnen Leitungen angeschlossen.
 
